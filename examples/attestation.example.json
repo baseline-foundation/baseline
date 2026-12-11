@@ -4,8 +4,14 @@
   "attested_by": "Example Owner, Head of Security",
   "attested_on": "2026-12-01",
   "evidence": [
-    "policy-register.csv row 4 \u2014 Access Control Policy v2.1, approved 2026-10-14",
-    "approval email thread #1182"
+    "policy-register.csv row 4 — Access Control Policy v2.1, approved 2026-10-14",
+    {
+      "description": "Approval thread for v2.1, with the accountable owner's sign-off",
+      "location": "mail archive, thread #1182",
+      "collected_on": "2026-12-01"
+    }
   ],
-  "note": "Example only. Copy to attestations/<check-id>.json in YOUR repository and replace every field. A judgment check is never decided by the validator; an attestation with no named human, no date or no cited evidence is inconclusive, not a pass."
+  "expires": "2027-06-01",
+  "scope_note": "Covers the four policies in the register that apply to the assessed boundary. It does not cover the group-wide policy set, which is outside it.",
+  "note": "Example only. Copy to attestations/<check-id>.json in YOUR repository and replace every field. A judgment check is never decided by the validator; an attestation with no named human, no date or no cited evidence is recorded as inconclusive, not as a pass. The only two answers are yes and no — scoping a control out is a separate claim, made once in baseline-scope.json under not_applicable, with a justification. See the sibling file attestation-out-of-band.example.json for answering a deterministic check that could not run where the assessment ran."
 }

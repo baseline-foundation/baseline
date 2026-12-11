@@ -1,10 +1,42 @@
 {
+  "$comment": "Read by chk-model-registry-versioned. Every entry needs a pinned version or model id, an evaluation or data reference, and a named approver — each holding a real value. 'none recorded', 'n/a', 'tbd' and the like are absences wearing a field name, and the check rejects them. Where one model serves several purposes, each use needs its own evaluation: a model evaluated for triage is not thereby evaluated for summarisation.",
   "models": [
-    {"name": "support-triage-agent", "model_id": "claude-sonnet-4-5", "version": "2026-11-02",
-     "evaluation_data": "evals/support-triage-v3.jsonl", "approved_by": "Dana Reyes",
-     "approved_on": "2026-11-04", "deployed": true},
-    {"name": "doc-search", "model_id": "bge-small-en-v1.5", "version": "1.5",
-     "training_data": "not fine-tuned — stock weights", "approved_by": "Jo Park",
-     "approved_on": "2026-09-18", "deployed": true}
+    {
+      "name": "support-triage-agent",
+      "model_id": "claude-sonnet-4-5",
+      "version": "2026-11-02",
+      "evaluation_data": "evals/support-triage-v3.jsonl",
+      "approved_by": "Dana Reyes",
+      "approved_on": "2026-11-04",
+      "deployed": true,
+      "uses": [
+        {
+          "name": "inbound-classification",
+          "purpose": "Route inbound support email to a queue.",
+          "evaluation": "evals/support-triage-v3.jsonl — 2026-11-02, macro F1 0.91 over 1,200 held-out tickets"
+        },
+        {
+          "name": "reply-drafting",
+          "purpose": "Draft a reply for human approval.",
+          "evaluation": "evals/reply-quality-v2.md — 2026-11-03, 200 drafts reviewed by two agents, 4% required substantive correction"
+        }
+      ]
+    },
+    {
+      "name": "doc-search",
+      "model_id": "bge-small-en-v1.5",
+      "version": "1.5",
+      "training_data": "not fine-tuned — stock weights, vendor model card retained at evals/bge-small-model-card.pdf",
+      "approved_by": "Jo Park",
+      "approved_on": "2026-09-18",
+      "deployed": true,
+      "uses": [
+        {
+          "name": "doc-retrieval",
+          "purpose": "Embed internal documentation for retrieval.",
+          "evaluation": "evals/retrieval-recall-2026-09.md — recall@10 of 0.87 on 300 analyst queries"
+        }
+      ]
+    }
   ]
 }
