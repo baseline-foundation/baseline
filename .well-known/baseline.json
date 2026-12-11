@@ -2,10 +2,10 @@
   "$comment": "Machine-readable entry point for the Baseline methodology. Stable path; fetch this first.",
   "organization": "Baseline Foundation",
   "site": "https://thebaselinefoundation.org",
-  "protocol_version": "0.1.0",
+  "protocol_version": "0.1.1",
   "crosswalk_version": "0.2.0",
   "crosswalk_status": "seed",
-  "last_verified": "2026-12-07",
+  "last_verified": "2026-12-11",
   "license": {
     "specification": "CC-BY-4.0",
     "code": "Apache-2.0",
@@ -19,10 +19,10 @@
     "artifact_schema": "https://thebaselinefoundation.org/schema/artifact.schema.json",
     "crosswalk_schema": "https://thebaselinefoundation.org/schema/crosswalk.schema.json",
     "check_registry": "https://thebaselinefoundation.org/checks/",
-    "reference_validator": "https://thebaselinefoundation.org/tools/baseline-validate.py",
+    "reference_validator": "https://raw.githubusercontent.com/baseline-foundation/baseline/main/tools/baseline-validate.py",
     "marks": "https://thebaselinefoundation.org/brand/",
     "changelog": "https://thebaselinefoundation.org/CHANGELOG.md",
-    "repository": "https://github.com/aorly22/baseline",
+    "repository": "https://github.com/baseline-foundation/baseline",
     "example_report": "https://thebaselinefoundation.org/examples/example-report.md",
     "example_artifact": "https://thebaselinefoundation.org/examples/example-artifact.json",
     "scope_example": "https://thebaselinefoundation.org/examples/baseline-scope.example.json",
@@ -32,9 +32,10 @@
     "registry": "https://thebaselinefoundation.org/registry/",
     "registry_index": "https://thebaselinefoundation.org/registry/index.json",
     "registry_schema": "https://thebaselinefoundation.org/registry/schema.json",
-    "impact_diff_tool": "https://thebaselinefoundation.org/tools/baseline-diff.py",
-    "oscal_validator": "https://thebaselinefoundation.org/tools/validate_oscal.py",
-    "example_poam": "https://thebaselinefoundation.org/examples/oscal/plan-of-action-and-milestones.json"
+    "impact_diff_tool": "https://raw.githubusercontent.com/baseline-foundation/baseline/main/tools/baseline-diff.py",
+    "oscal_validator": "https://raw.githubusercontent.com/baseline-foundation/baseline/main/tools/validate_oscal.py",
+    "example_poam": "https://thebaselinefoundation.org/examples/oscal/plan-of-action-and-milestones.json",
+    "scope_schema": "https://thebaselinefoundation.org/schema/scope.schema.json"
   },
   "tiers": [
     {
@@ -62,7 +63,7 @@
     "ISO/IEC 42001:2023 (AI management)",
     "NIST AI RMF 1.0"
   ],
-  "validator_version": "0.4.0",
+  "validator_version": "0.6.0",
   "oscal": {
     "version": "1.2.3",
     "documents": [
