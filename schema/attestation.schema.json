@@ -50,6 +50,37 @@
       "type": "string",
       "description": "What the answer does and does not cover, where the check's question is broader than what was examined."
     },
+    "out_of_band": {
+      "type": "object",
+      "description": "Present when this attestation answers a DETERMINISTIC check that could not execute where the assessment ran — network egress blocked, a tool absent, a setting held in a system the check cannot query. The test was performed, just not here. Recording where and when turns 'rests on an assertion' into 'Examine, evidence collected at this time from this host', which is a materially stronger line in a report and lets a reviewer judge whether the conditions still hold.",
+      "required": ["reason", "collected_at", "collected_from"],
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "type": "string",
+          "minLength": 10,
+          "description": "Why the check could not run in the assessment environment. 'Network egress is blocked in the CI runner', not 'unavailable'."
+        },
+        "collected_at": {
+          "type": "string",
+          "description": "RFC 3339 timestamp of when the evidence was gathered, not when this file was written. A date alone is acceptable where the hour does not matter."
+        },
+        "collected_from": {
+          "type": "string",
+          "minLength": 3,
+          "description": "The host, network or account the evidence was gathered from, specifically enough that someone could repeat it."
+        },
+        "procedure": {
+          "type": "string",
+          "description": "The command or steps performed, so a reviewer can run the same thing. The closest this record gets to the test it stands in for."
+        },
+        "output_digest": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "SHA-256 of the captured output, where it was kept. Optional, and worth more than the rest of this block combined."
+        }
+      }
+    },
     "expires": {
       "type": "string",
       "format": "date",
