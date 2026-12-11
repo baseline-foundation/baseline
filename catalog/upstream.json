@@ -1,7 +1,7 @@
 {
   "$comment": "Upstream sources the Baseline crosswalk is pinned to. Re-verified on the cadence in verification.cadence; see .github/workflows/upstream-check.yml.",
   "schema": "https://thebaselinefoundation.org/schema/upstream.schema.json",
-  "baseline_protocol_version": "0.1.0",
+  "baseline_protocol_version": "0.1.1",
   "verification": {
     "last_verified": "2026-12-11",
     "verified_by": "Baseline Foundation",
