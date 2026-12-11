@@ -1,6 +1,6 @@
 # The Baseline Protocol
 
-**Version 0.1.0 · 2026-12-07 · Status: draft for public comment**
+**Version 0.1.1 · 2026-12-11 · Status: draft for public comment**
 Published by the Baseline Foundation · <https://thebaselinefoundation.org>
 Licensed CC BY 4.0. Implementations are not required to be licensed to anyone.
 
@@ -197,6 +197,71 @@ misstates the assessment, and the Protocol forbids it.
 Frameworks with no published OSCAL catalog MUST be carried as properties rather than
 mapped onto control identifiers they do not have.
 
+6.14 **Deviations.** A check may fail for a reason the operator judges not to be a
+defect — a credential pattern matched inside a fixture, a port opened only in a test
+harness. An implementation MAY let the assessed organization record a **deviation**, and
+where it does:
+
+- the check MUST still execute, its real result MUST be recorded, and its evidence MUST
+  remain in the evidence index. A deviation adds information; it never removes a result;
+- the deviation MUST name the human who declared it, the date, a justification, and the
+  specific paths or matches it covers. A deviation that names a check and nothing else is
+  not a deviation, it is a silencer;
+- the deviation MUST carry an expiry date. An implementation MUST NOT supply a default:
+  an unexpiring deviation becomes invisible, and invisible suppression is how a check
+  stops being a control;
+- an expired deviation MUST be ignored and reported as lapsed, not dropped;
+- the control MUST NOT be reported as satisfied. Its status is an exception with an
+  accepted deviation. Baseline records that a human accepted a finding; it does not decide
+  the finding was wrong. Whether to accept it is the assessor's judgment, which is exactly
+  the kind of judgment §3.2 says the Protocol narrows rather than eliminates;
+- the report MUST present each deviation beside the raw output of the check it covers.
+
+An implementation MUST NOT infer a deviation from a path. Excluding test, fixture or
+example directories from a credential check by convention would make a real leaked key in
+a test file invisible, which is a common way real credentials escape.
+
+**Known limitation.** A check reports an exit code, not a list of findings, so an
+implementation cannot verify that a deviation covers exactly what failed and nothing more.
+Until checks emit file-and-line findings, the reviewer makes that comparison by eye, and
+the report MUST give them both halves to compare.
+
+6.15 **Not applicable has one source.** A control is not applicable only where the assessed
+organization declares it so, with a written justification, in its scope declaration. An
+implementation MUST NOT derive "not applicable" from a check result or from an attestation.
+
+A check that finds nothing to inspect has not established that a control does not apply. It
+has established that it found nothing, and a system whose infrastructure is provisioned
+elsewhere looks identical from where the check stands to one that has no infrastructure at
+all. The two differ in the only way that matters to an assessor, and only the organization
+can tell them apart. Such a check MUST report inconclusive, and SHOULD say what would have
+to be true for the control to be scoped out.
+
+The same reasoning excludes attestations. Scoping a control out is a single claim with a
+single justification; accepting it in two places invites two different reasons, of which the
+assessor sees one.
+
+6.16 **Attestation where a test cannot run.** Where a deterministic check cannot be executed
+— the tool is absent, the endpoint unreachable, the setting held in a system the check cannot
+query — an implementation MAY accept a signed attestation in its place. Where it does:
+
+ - the result MUST be recorded as Examine/Interview, never as Test;
+ - the record MUST retain the check's own output stating why the test could not run; and
+ - the report MUST say, at the point the result appears, that it rests on an assertion.
+
+This is not a weakening. An assessor distinguishes tested from asserted as a matter of
+course, and a named person's signed answer is worth more than an inconclusive that reflects
+only the workspace the check happened to run in. What matters is that the record never lets
+the second be mistaken for the first.
+
+6.17 **The record MUST NOT leak what it reports.** A report quotes check output, and a
+credential check's output contains the string it matched. An implementation MUST mask
+credential-shaped values in any check output it reproduces, preserving the file and line so
+the finding stays actionable. Where Baseline's own committed output would otherwise be
+re-scanned as source, the paths excluded MUST be declared by the organization and listed in
+the report: an exclusion the reader cannot see is indistinguishable from a blind spot. This
+does not relax 6.14 — paths are still never inferred, only declared.
+
 ---
 
 ## 7. Policy
@@ -231,7 +296,7 @@ denotes Attested; the two-check mark denotes Certified.
 
 ## 9. Conformance
 
-An implementation conforms to Protocol 0.1.0 when it:
+An implementation conforms to Protocol 0.1.1 when it:
 
 1. resolves controls from a published catalog and states the crosswalk version used;
 2. distinguishes deterministic from judgment checks, and never converts one to the other;
@@ -243,9 +308,19 @@ An implementation conforms to Protocol 0.1.0 when it:
    software license;
 8. reports results in each mapped standard's own numbering, not only its own;
 9. distinguishes "no check defined" from "not applicable", and carries a justification
-   for the second; and
+   for the second;
 10. carries, or explicitly records the absence of, an implementation statement and an
-    accountable role for every control in scope.
+    accountable role for every control in scope;
+11. where it supports deviations, never reports a deviated control as satisfied, requires
+    an expiry on every deviation, and keeps the underlying result and its evidence in the
+    record;
+12. accepts "not applicable" **only** from the assessed organization's scope declaration,
+    never from a check result, and never from an attestation (§6.15);
+13. records a result established by attestation as Examine/Interview, distinctly from one
+    established by Test, including where an attestation answered a deterministic check
+    that could not be executed (§6.16); and
+14. masks credential-shaped values in any check output it reproduces, and declares in the
+    record any path excluded from scanning (§6.17).
 
 ---
 
