@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thebaselinefoundation.org/schema/attestation.schema.json",
+  "title": "Baseline attestation",
+  "description": "One signed answer to one check, written by a named human. It is read for a judgment check, which this tooling never decides on its own, and as a last resort for a deterministic check that could not be executed — in that case the report says so, and records the method as Examine/Interview rather than Test. An attestation that cites no evidence is an opinion, and is recorded as inconclusive rather than accepted.",
+  "type": "object",
+  "required": ["check", "answer", "attested_by", "attested_on", "evidence"],
+  "additionalProperties": true,
+  "properties": {
+    "check": {
+      "type": "string",
+      "pattern": "^chk-[a-z0-9-]+$",
+      "description": "The check this answers, e.g. chk-mfa-enforced."
+    },
+    "answer": {
+      "enum": ["yes", "no"],
+      "description": "Only yes or no. 'not applicable' is not an answer a check can receive: scoping a control out is a separate claim, made once in baseline-scope.json under not_applicable, with a justification. Allowing it here would let the same claim be made in two places for different reasons, and only one of them reaches the assessor. The validator also accepts true/false and pass/fail as synonyms, and records anything else as inconclusive."
+    },
+    "attested_by": {
+      "type": "string",
+      "minLength": 3,
+      "description": "A named human and their role — 'Dana Okafor, Head of Platform'. Not a team, not a system, not an email alias. Someone has to be answerable for this."
+    },
+    "attested_on": {
+      "type": "string",
+      "format": "date",
+      "description": "The date the person examined the evidence, not the date the file was written."
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "description": "What was examined, specifically enough that someone else could look at the same thing: a document and its version, a console export and its date, a ticket id, a screenshot path in the evidence store. An attestation with no citation tells a reader that someone believed something.",
+      "items": {
+        "oneOf": [
+          {"type": "string", "minLength": 3},
+          {
+            "type": "object",
+            "required": ["description"],
+            "properties": {
+              "description": {"type": "string", "minLength": 3},
+              "location": {"type": "string"},
+              "collected_on": {"type": "string", "format": "date"},
+              "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+            }
+          }
+        ]
+      }
+    },
+    "scope_note": {
+      "type": "string",
+      "description": "What the answer does and does not cover, where the check's question is broader than what was examined."
+    },
+    "expires": {
+      "type": "string",
+      "format": "date",
+      "description": "Optional but worth setting. An attestation describes a state of affairs on a date; an undated belief about an unchanging system is how a control quietly stops being one."
+    }
+  }
+}
