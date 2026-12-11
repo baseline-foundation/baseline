@@ -3,6 +3,58 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.6.0] — 2026-12-11
+
+Protocol 0.1.1 · crosswalk 0.2.0 · validator 0.6.0.
+
+**Two of the fixes in 0.5.0 were themselves false passes, and both were introduced while
+improving this project's own score.** That is worth stating plainly rather than burying:
+the widening looked like a defensible generalisation at the time, it raised the
+Foundation's satisfied count, and nobody would have caught it from the inside. An external
+run did, the same day. The Foundation's own record drops from 10 satisfied to 8 as a
+result, and the two controls concerned are now undetermined, which is what they always
+were.
+
+**Fixed — `chk-iac-present` accepted `.htaccess` as a baseline configuration.** A repository
+passed BL-CM-01 on five files of web access rules, which declare what a server permits on a
+path and nothing about how the system or the account hosting it is provisioned. Also
+reverted: any CI workflow counting as configuration. A pipeline now counts only where it
+**demonstrably deploys**, verified by what the file does — `terraform apply`, `kubectl
+apply`, `aws s3 sync`, `docker push` and the like — not by living in `.github/workflows/`.
+When web server rules are present the check says explicitly that they are not evidence for
+this control, and where they might be evidence instead.
+
+**Fixed — `chk-dependency-scan` read "no lockfile" as "no dependencies".** A repository
+passed BL-RA-01 while loading five libraries from public CDNs, one pinned to a GitHub
+branch, none carrying Subresource Integrity hashes. An absence of a manifest is not an
+absence of components — the same mistake the not-applicable rule was written to stop, three
+sections further down the same release. Before concluding there is nothing to scan, the
+check now looks for remotely loaded scripts and stylesheets, vendored minified libraries,
+native project files and submodules, and reports inconclusive with the list and an SRI
+count when it finds any. Inconclusive rather than failing, because the detection is
+heuristic and a scan may exist outside the repository.
+
+**Fixed — `chk-least-functionality` searched files that could not contain the problem.** It
+matched any `.yaml` in the repository, so it would scan a test workflow for world-open
+ingress, find none, and pass. All three checks now share one definition of what counts as
+an infrastructure declaration, in `tools/checks/_lib.sh`, because they had drifted apart
+once already.
+
+**Fixed — `chk-model-registry-versioned` checked evaluation per model, not per use.** An
+entry passed while citing evaluation data for one use and `"none recorded"` for another
+under the same model. A model evaluated for triage is not thereby evaluated for
+summarisation. Each listed use now needs its own evaluation reference.
+
+**Added — `out_of_band` on an attestation.** Where a deterministic check cannot run in the
+assessment environment but the test was genuinely performed somewhere else, the attestation
+can now record why it could not run, when and where the evidence was collected, the
+procedure, and a digest of the captured output. The report then reads *"Examine — the test
+could not run here (reason), and was performed out of band: evidence collected
+&lt;time&gt; from &lt;host&gt;"* rather than leaving the control undetermined or implying it
+was tested in place. It remains an assertion, and the report says so: it rests on the named
+person having run it and on the stated conditions still holding.
+`examples/attestation-out-of-band.example.json` shows the shape.
+
 ## [0.5.0] — 2026-12-11
 
 Protocol 0.1.1 · crosswalk 0.2.0 · validator 0.6.0.

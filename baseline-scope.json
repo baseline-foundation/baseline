@@ -96,9 +96,9 @@
       ]
     },
     "BL-CM-03": {
-      "statement": "The reference tooling is Python standard library and POSIX shell with no third-party runtime dependency, and the published site is static files with no server-side execution. There is no service surface to reduce because none was added.",
+      "statement": "Inside the boundary there is no service surface: the published site is static files with no server-side execution, and the reference tooling is Python standard library and POSIX shell with no third-party runtime dependency. The server's own services and ports are the hosting provider's to administer and sit outside the boundary, which is why this control is scoped out rather than claimed.",
       "responsible_role": "maintainer",
-      "status": "implemented",
+      "status": "not-applicable",
       "components": [
         "reference-tooling",
         "site"
@@ -163,6 +163,7 @@
     "BL-AI-06": "No third-party model or AI service is a supplier to this system. GitHub and the hosting provider are suppliers, and they are covered by the supply-chain and availability controls rather than this one.",
     "BL-AI-08": "An AI incident scenario presumes an AI system that could have one. BL-IR-01 covers incident response for the system that does exist.",
     "BL-AI-10": "No training or fine-tuning data exists. Nothing in the boundary trains, tunes or embeds anything.",
+    "BL-CM-03": "The boundary excludes the hosting account the site is served from, and that account is where this control's subject lives: the services running on the server and the ports it listens on are administered by the hosting provider, not by this project. What is inside the boundary \u2014 static files with no server-side execution and tooling with no third-party runtime dependency \u2014 has no service surface to reduce. Note what this exclusion does not claim: that the server is minimally configured. Nobody here can see that, and saying so would be asserting something we cannot check.",
     "BL-SC-02": "Everything the system holds at rest is published deliberately: the specification, the crosswalk, the check registry, the tooling and the site. There is no non-public data store in the boundary, so there is nothing whose confidentiality encryption at rest would protect. Note what this exclusion does NOT cover \u2014 the hosting account's own credentials sit outside this boundary and are the hosting provider's control, not ours."
   },
   "deviations": {
