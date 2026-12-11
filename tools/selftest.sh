@@ -42,12 +42,61 @@ print("\n".join("  FAIL " + p for p in problems) if problems
 sys.exit(1 if problems else 0)
 PY
 
-step "3. check scripts are executable and parse"
+step "3. check scripts parse, run without the executable bit, and claim no not-applicable"
+# Deliberately NOT testing for +x. A copy of Baseline that arrived as a zip, or through a
+# filesystem that drops permission bits, has no executable bit on anything — and a check
+# that cannot be executed returns inconclusive, so every deterministic result would
+# quietly disappear while the run still looked clean. Every check command invokes the
+# interpreter explicitly instead, which is what this gate enforces.
 for f in tools/checks/*.sh; do
-  [ -x "$f" ] || bad "$f is not executable"
   bash -n "$f" 2>/dev/null || bad "$f has a syntax error"
+  # Only a justified entry in baseline-scope.json makes a control not applicable. A check
+  # sees an absence of files, which is indistinguishable from a system it cannot read.
+  grep -qE '(^|[^0-9])exit 3( |$)' "$f" && bad "$f exits 3 (not-applicable); a check cannot scope a control out"
 done
+python3 - <<'PY' || fail=1
+import glob, json, sys
+problems = []
+for p in sorted(glob.glob("checks/chk-*.json")):
+    d = json.load(open(p))
+    cmd = (d.get("run") or {}).get("command")
+    if not cmd:
+        continue
+    if cmd.lstrip().startswith('"$BASELINE_HOME'):
+        problems.append(f"{d['id']} runs a script directly; it must invoke the "
+                        f"interpreter (bash \"$BASELINE_HOME/...\") so a copy without "
+                        f"the executable bit still works")
+print("\n".join("  FAIL " + p for p in problems) if problems
+      else "  ok   every check command invokes its interpreter explicitly")
+sys.exit(1 if problems else 0)
+PY
 [ "$fail" -eq 0 ] && ok "$(ls tools/checks/*.sh | wc -l | tr -d ' ') check scripts"
+
+step "3.1 version strings agree"
+python3 - <<'PY' || fail=1
+import json, pathlib, re, sys
+problems = []
+version = pathlib.Path("VERSION").read_text().strip()
+changelog = pathlib.Path("CHANGELOG.md").read_text()
+m = re.search(r"^## \[([0-9]+\.[0-9]+\.[0-9]+)\]", changelog, re.M)
+latest = m.group(1) if m else None
+if latest != version:
+    problems.append(f"VERSION is {version} but the newest CHANGELOG entry is {latest}")
+wk = json.loads(pathlib.Path(".well-known/baseline.json").read_text())
+cw = json.loads(pathlib.Path("catalog/crosswalk.json").read_text())
+if wk.get("crosswalk_version") != cw.get("crosswalk_version"):
+    problems.append(f".well-known says crosswalk {wk.get('crosswalk_version')}, "
+                    f"crosswalk.json says {cw.get('crosswalk_version')}")
+index = pathlib.Path("index.html").read_text()
+for label, value in (("Protocol", wk.get("protocol_version")),
+                     ("Crosswalk", cw.get("crosswalk_version"))):
+    if value and value not in index:
+        problems.append(f"index.html does not mention {label} {value}")
+print("\n".join("  FAIL " + p for p in problems) if problems
+      else f"  ok   release {version}, protocol {wk.get('protocol_version')}, "
+           f"crosswalk {cw.get('crosswalk_version')} agree everywhere")
+sys.exit(1 if problems else 0)
+PY
 
 step "4. validator runs end to end, against a fixture and against itself"
 tmp=$(mktemp -d)
@@ -81,7 +130,47 @@ step "7. impact diff runs between two artifacts"
 python3 tools/baseline-diff.py "$tmp/a.json" "$tmp/self.json" --out "$tmp/impact.md" >/dev/null 2>&1 \
   && ok "diff produced $(wc -l < "$tmp/impact.md" | tr -d ' ') lines" || bad "diff"
 
-step "8. registry entries match their artifacts"
+step "8. deviations never produce a satisfied control"
+python3 tools/selftest_deviations.py || fail=1
+
+step "8.1 the diff tool handles every status the validator can emit"
+python3 - "$tmp" <<'PY' || fail=1
+import importlib.util, json, sys, pathlib
+tmp = pathlib.Path(sys.argv[1])
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+bd = load("bd", "tools/baseline-diff.py")
+bv = load("bv", "tools/baseline-validate.py")
+
+missing = [d for d in bv.DETAIL_SEVERITY if d not in bd.SEVERITY_ORDER]
+problems = [f"baseline-diff.py does not know status {d!r}" for d in missing]
+
+# Every pair must be comparable without raising, including a status from a newer validator.
+base = json.loads((tmp / "self.json").read_text())
+for detail in bv.DETAIL_SEVERITY + ["some-future-status"]:
+    before = json.loads(json.dumps(base))
+    after = json.loads(json.dumps(base))
+    for c in after["controls"]:
+        c["status_detail"] = detail
+    for std in after["standards"].values():
+        for ref in std["references"].values():
+            ref["status_detail"] = detail
+    try:
+        bd.render(bd.diff(before, after))
+    except Exception as exc:
+        problems.append(f"diff raised {type(exc).__name__} on status {detail!r}: {exc}")
+
+print("\n".join("  FAIL " + p for p in problems) if problems
+      else f"  ok   diff handles all {len(bv.DETAIL_SEVERITY)} statuses and an unknown one")
+sys.exit(1 if problems else 0)
+PY
+
+step "9. registry entries match their artifacts"
 python3 - <<'PY' || fail=1
 import json, hashlib, pathlib, sys
 idx = pathlib.Path("registry/index.json")

@@ -51,11 +51,14 @@ FINDING_STATE = {
     "undetermined": "not-satisfied",
     "awaiting-attestation": "not-satisfied",
     "no-check-defined": "not-satisfied",
+    # A deviation is an accepted finding, never a satisfied control. OSCAL carries the
+    # acceptance on the risk (status deviation-approved), not on the finding.
+    "deviation-accepted": "not-satisfied",
 }
 
 # OSCAL finding-status reason is a token; FedRAMP uses pass / fail / other.
-REASON = {"exception": "fail", "partial": "fail", "undetermined": "other",
-          "awaiting-attestation": "other", "no-check-defined": "other"}
+REASON = {"exception": "fail", "partial": "fail", "deviation-accepted": "fail",
+          "undetermined": "other", "awaiting-attestation": "other", "no-check-defined": "other"}
 
 # Baseline implementation status -> OSCAL implementation-status state
 IMPL_STATE = {"implemented": "implemented", "partial": "partial", "planned": "planned",
@@ -153,6 +156,28 @@ def _framework_props(maps):
 
 
 # ------------------------------------------------------------------ SSP
+
+def _deviation_bits(dev, run_finished):
+    """OSCAL's risk object has no remarks field. The correct home for 'who accepted this,
+    when, and why' is a risk-log entry with a status change — which is also a better
+    record than a free-text note."""
+    props = [{"name": "deviation-type", "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": dev["type"]},
+             {"name": "deviation-declared-by", "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": dev["declared_by"]},
+             {"name": "deviation-expires", "value": dev["expires"]}]
+    log = {"entries": [{
+        "uuid": u5("risklog", dev["declared_by"], dev["declared_on"], dev["expires"]),
+        "title": "Deviation accepted",
+        "description": dev["justification"],
+        "start": dev["declared_on"] + "T00:00:00Z",
+        "status-change": "deviation-approved",
+        "remarks": (f"Declared by {dev['declared_by']} on {dev['declared_on']}, expiring "
+                    f"{dev['expires']}. The underlying check result and its evidence are "
+                    f"unchanged and remain in this record; the control is not satisfied."),
+    }]}
+    return props, log
+
 
 def build_ssp(artifact, scope):
     subject = artifact["subject"]
@@ -350,6 +375,7 @@ def build_assessment_results(artifact):
 
     risks = []
     for f in artifact["findings"]:
+        dev = (f.get("deviation") or [None])[0]
         risks.append({
             "uuid": u5("risk", f["id"], run["started"]),
             "title": f"{f['control']} — {f['control_title']}",
@@ -358,7 +384,7 @@ def build_assessment_results(artifact):
                           + "; ".join(f"{k}: {', '.join(v)}" for k, v in sorted(f["affects"].items())) + "."),
             "props": [{"name": "severity", "value": f["severity"]},
                       {"name": "baseline-finding", "ns": "https://thebaselinefoundation.org/ns/oscal", "value": f["id"]}],
-            "status": "open",
+            "status": "deviation-approved" if dev else "open",
             "deadline": f["due"] + "T00:00:00Z",
             "related-observations": [{"observation-uuid": obs_uuid_by_check[c]}
                                      for c in f["failed_checks"] if c in obs_uuid_by_check],
@@ -370,6 +396,10 @@ def build_assessment_results(artifact):
                                 f"re-run the validator. Owner: {f['owner']}. Due {f['due']}."),
             }],
         })
+        if dev:
+            extra_props, risk_log = _deviation_bits(dev, run["finished"])
+            risks[-1]["props"] = risks[-1]["props"] + extra_props
+            risks[-1]["risk-log"] = risk_log
     risk_uuid_by_finding = {f["id"]: u5("risk", f["id"], run["started"]) for f in artifact["findings"]}
 
     findings = []
@@ -394,6 +424,11 @@ def build_assessment_results(artifact):
                                                "found in the system.")
             elif control["status_detail"] == "awaiting-attestation":
                 target["status"]["remarks"] = "Judgment item with no valid attestation at the time of the run."
+            elif control["status_detail"] == "deviation-accepted":
+                target["status"]["remarks"] = ("The check failed and a named person accepted the "
+                                               "result as a recorded deviation. The control is not "
+                                               "satisfied; see the related risk for the "
+                                               "justification and its expiry.")
             fnd = {
                 "uuid": u5("finding", control["id"], cid, run["started"]),
                 "title": f"{cid} — {control['title']}",
@@ -460,6 +495,7 @@ def build_poam(artifact):
 
     observations, risks, items = [], [], []
     for f in artifact["findings"]:
+        dev = (f.get("deviation") or [None])[0]
         risk_uuid = u5("risk", f["id"], run["started"])
         obs_uuids = []
         for check_id in f["failed_checks"]:
@@ -487,19 +523,33 @@ def build_poam(artifact):
             "statement": (f"Affected references: "
                           + "; ".join(f"{k}: {', '.join(v)}" for k, v in sorted(f["affects"].items())) + "."),
             "props": [{"name": "severity", "value": f["severity"]}],
-            "status": "open",
+            "status": "deviation-approved" if dev else "open",
             "deadline": f["due"] + "T00:00:00Z",
         })
+        if dev:
+            extra_props, risk_log = _deviation_bits(dev, run["finished"])
+            risks[-1]["props"] = risks[-1]["props"] + extra_props
+            risks[-1]["risk-log"] = risk_log
         items.append({
             "uuid": u5("poam-item", f["id"], run["started"]),
             "title": f"{f['id']} — {f['control']}",
-            "description": (f"{f['condition']} Remediate and re-run the validator. "
-                            f"Severity {f['severity']}; due {f['due']}."),
+            "description": ((f"{f['condition']} Accepted as a {dev['type']} deviation by "
+                             f"{dev['declared_by']} until {dev['expires']}; re-assess on expiry."
+                             ) if dev else
+                            (f"{f['condition']} Remediate and re-run the validator. "
+                             f"Severity {f['severity']}; due {f['due']}.")),
             "props": [{"name": "severity", "value": f["severity"]},
                       {"name": "owner", "ns": "https://thebaselinefoundation.org/ns/oscal", "value": f["owner"]},
                       {"name": "opened", "value": f["opened"]},
                       {"name": "scheduled-completion-date", "value": f["due"]},
                       {"name": "baseline-control", "ns": "https://thebaselinefoundation.org/ns/oscal", "value": f["control"]}],
+            # The role the organization named for this control in baseline-scope.json. A
+            # corrective action with no owner is a note; this is where a consuming tool
+            # reads who it belongs to.
+            "responsible-parties": ([{
+                "role-id": f["owner_role"],
+                "party-uuids": [u5("party", f["owner_role"])],
+            }] if f.get("owner_role") and f.get("owner_party") else []),
             "related-observations": [{"observation-uuid": o} for o in obs_uuids],
             "related-risks": [{"risk-uuid": risk_uuid}],
         })
@@ -516,7 +566,8 @@ def build_poam(artifact):
     doc = {"plan-of-action-and-milestones": {
         "uuid": u5("poam", subject["name"], run["started"]),
         "metadata": metadata(f"{subject['name']} — plan of action and milestones (Baseline)",
-                             run["finished"], artifact["baseline"]["crosswalk_version"]),
+                             run["finished"], artifact["baseline"]["crosswalk_version"],
+                             *_roles_and_parties({"roles": subject.get("roles", [])})),
         "import-ssp": {"href": "./system-security-plan.json"},
         "system-id": {"id": subject["name"],
                       "identifier-type": "https://thebaselinefoundation.org/ns/oscal"},

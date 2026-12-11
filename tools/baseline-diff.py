@@ -31,14 +31,30 @@ import datetime as dt
 import json
 import sys
 
-SEVERITY_ORDER = ["exception", "partial", "undetermined", "awaiting-attestation",
-                  "no-check-defined", "not-applicable", "satisfied"]
+# Must stay in step with DETAIL_SEVERITY in baseline-validate.py. A status this tool does
+# not know about used to raise ValueError half way through a diff; now it sorts to the
+# worst end and says so, because a crash is the one outcome that tells a reader nothing.
+SEVERITY_ORDER = ["exception", "partial", "deviation-accepted", "undetermined",
+                  "awaiting-attestation", "no-check-defined", "not-applicable", "satisfied"]
 
 LABEL = {
     "satisfied": "Satisfied", "exception": "Exception", "partial": "Partially satisfied",
+    "deviation-accepted": "Exception — deviation accepted",
     "undetermined": "Undetermined", "awaiting-attestation": "Awaiting attestation",
     "no-check-defined": "No check defined", "not-applicable": "Not applicable",
 }
+
+
+def rank(detail: str) -> int:
+    """Severity index for a status, including one written by a newer validator."""
+    try:
+        return SEVERITY_ORDER.index(detail)
+    except ValueError:
+        return -1
+
+
+def label(detail: str) -> str:
+    return LABEL.get(detail, f"{detail} (unrecognised status)")
 
 STANDARD_NAMES = {
     "nist_800_53_r5": "NIST SP 800-53 Rev. 5",
@@ -53,7 +69,7 @@ STANDARD_NAMES = {
 
 
 def worsened(before: str, after: str) -> bool:
-    return SEVERITY_ORDER.index(after) < SEVERITY_ORDER.index(before)
+    return rank(after) < rank(before)
 
 
 def diff(before: dict, after: dict) -> dict:
@@ -163,7 +179,7 @@ def render(d: dict) -> str:
         L.append("| Control | Was | Now | Re-run |")
         L.append("|---|---|---|---|")
         for t in regressions:
-            L.append(f"| **{t['control']}** — {t['title']} | {LABEL[t['from']]} | {LABEL[t['to']]} "
+            L.append(f"| **{t['control']}** — {t['title']} | {label(t['from'])} | {label(t['to'])} "
                      f"| {', '.join(t['checks']) or '—'} |")
         L.append("")
         for t in regressions:
@@ -174,7 +190,7 @@ def render(d: dict) -> str:
     if improvements:
         L.append("## 2. Closed since the last run\n")
         for t in improvements:
-            L.append(f"- **{t['control']}** — {t['title']}: {LABEL[t['from']]} → {LABEL[t['to']]}")
+            L.append(f"- **{t['control']}** — {t['title']}: {label(t['from'])} → {label(t['to'])}")
         L.append("")
 
     if remapped or new_controls:
@@ -206,7 +222,7 @@ def render(d: dict) -> str:
         L.append("| Framework | References that moved | New references |")
         L.append("|---|---|---|")
         for std, imp in sorted(d["framework_impact"].items()):
-            moved = ", ".join(f"{m['reference']} ({LABEL[m['from']]}→{LABEL[m['to']]})" for m in imp["moved"][:6])
+            moved = ", ".join(f"{m['reference']} ({label(m['from'])}→{label(m['to'])})" for m in imp["moved"][:6])
             if len(imp["moved"]) > 6:
                 moved += f" +{len(imp['moved']) - 6} more"
             new = ", ".join(imp["new_references"][:8]) or "—"

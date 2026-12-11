@@ -40,16 +40,40 @@ import shutil
 import subprocess
 import sys
 
-VALIDATOR_VERSION = "0.4.0"
+VALIDATOR_VERSION = "0.6.0"
 OSCAL_TARGET = "1.2.3"
 
 # worst-wins ordering for check results
-STATUS_RANK = ["pass", "not-applicable", "requires-attestation", "inconclusive", "fail"]
+STATUS_RANK = ["pass", "requires-attestation", "inconclusive", "fail"]
+
+# Values shaped like credentials are masked everywhere this program writes check output.
+# A report that quotes the string a secret scanner matched becomes the next run's finding,
+# and an assessment record should not be a place secrets go to live.
+SECRET_SHAPES = [
+    (re.compile(r"(?i)\b(sk|rk|pk)-[A-Za-z0-9_\-]{16,}"), "sk-<redacted>"),
+    (re.compile(r"(?i)\bAKIA[0-9A-Z]{16}\b"), "AKIA<redacted>"),
+    (re.compile(r"(?i)\bgh[pousr]_[A-Za-z0-9]{20,}"), "ghp_<redacted>"),
+    (re.compile(r"(?i)\bxox[baprs]-[A-Za-z0-9\-]{10,}"), "xox<redacted>"),
+    (re.compile(r"(?i)\b(AIza[0-9A-Za-z_\-]{30,})"), "AIza<redacted>"),
+    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"), "-----BEGIN PRIVATE KEY----- <redacted>"),
+    (re.compile(r"(?i)\b(api[_-]?key|secret|token|password|passwd)\b(\s*[:=]\s*)"
+                r"[\"']?([^\s\"',;]{8,})[\"']?"), r"\1\2<redacted>"),
+]
+
+
+def redact(text: str) -> str:
+    """Mask credential-shaped values. File names and line numbers survive; the value does not."""
+    if not text:
+        return text
+    for pattern, replacement in SECRET_SHAPES:
+        text = pattern.sub(replacement, text)
+    return text
 
 # control-level detail codes, in reporting order of severity
 DETAIL_LABEL = {
     "satisfied": "Satisfied",
     "exception": "Exception",
+    "deviation-accepted": "Exception — deviation accepted",
     "partial": "Partially satisfied",
     "undetermined": "Undetermined (not tested)",
     "awaiting-attestation": "Awaiting attestation",
@@ -61,6 +85,7 @@ DETAIL_LABEL = {
 VOCABULARY = [
     ("satisfied", "satisfied", "No exceptions noted", "Conforming"),
     ("exception", "other than satisfied", "Exception noted", "Nonconformity"),
+    ("deviation-accepted", "other than satisfied (deviation approved)", "Exception noted, accepted by management", "Nonconformity with accepted justification"),
     ("partial", "other than satisfied", "Exception noted", "Minor nonconformity"),
     ("undetermined", "not assessed", "Test not performed", "Not assessed"),
     ("awaiting-attestation", "not assessed", "Management assertion outstanding", "Evidence outstanding"),
@@ -116,7 +141,7 @@ def natural_key(ref: str):
 
 # --------------------------------------------------------------------------- run
 
-def run_deterministic(check, target, baseline_home, timeout_default=120):
+def run_deterministic(check, target, baseline_home, output_paths=(), timeout_default=120):
     spec = check.get("run") or {}
     command = spec.get("command")
     if not command:
@@ -131,6 +156,10 @@ def run_deterministic(check, target, baseline_home, timeout_default=120):
         env = dict(os.environ)
         env["BASELINE_HOME"] = baseline_home   # check scripts live here
         env["BASELINE_TARGET"] = target        # the repository under assessment
+        # Paths holding Baseline's own output, declared in baseline-scope.json. Source-scanning
+        # checks skip them so a committed report does not become the next run's finding. The
+        # list is printed in §1 of the report: an exclusion nobody can see is a hole.
+        env["BASELINE_OUTPUT_PATHS"] = "\n".join(output_paths)
         proc = subprocess.run(["bash", "-c", command], cwd=target, env=env,
                               capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
@@ -138,32 +167,54 @@ def run_deterministic(check, target, baseline_home, timeout_default=120):
     except OSError as exc:
         return "inconclusive", [{"type": "note", "detail": f"could not execute: {exc}"}]
 
-    out = (proc.stdout or "").strip()
-    err = (proc.stderr or "").strip()
+    out = redact((proc.stdout or "").strip())
+    err = redact((proc.stderr or "").strip())
     evidence = [{
         "type": "command-output",
         "command": command,
         "exit_code": proc.returncode,
         "stdout": out[-4000:],
         "stderr": err[-1000:],
+        "redacted": True,
         "collected": now(),
     }]
     if proc.returncode == 127:
-        evidence[0]["detail"] = "check script not found or not executable"
+        evidence[0]["detail"] = "check script not found"
+        return "inconclusive", evidence
+    if proc.returncode == 126:
+        # A copy that arrived as a zip has no executable bits. Every check command invokes
+        # its interpreter explicitly for this reason; if one still shells out directly, say
+        # so loudly rather than returning a bare inconclusive that looks like a quiet gap.
+        evidence[0]["detail"] = ("check script is not executable and was invoked directly. "
+                                 "Check commands must invoke the interpreter "
+                                 '(bash "$BASELINE_HOME/tools/checks/...") so a copy '
+                                 "without permission bits still runs.")
         return "inconclusive", evidence
     if proc.returncode == 0:
         return "pass", evidence
     if proc.returncode == 1:
         return "fail", evidence
     if proc.returncode == 3:
-        return "not-applicable", evidence
+        # Exit 3 used to mean not-applicable. A check cannot scope a control out: it sees
+        # an absence of files, which is indistinguishable from a system it cannot read.
+        # Only a justified entry in baseline-scope.json makes a control not applicable.
+        evidence[0]["detail"] = ("check reported not-applicable (exit 3); a check cannot scope a "
+                                 "control out, so this is recorded as inconclusive. To exclude the "
+                                 "control, add a justified entry to not_applicable in baseline-scope.json")
+        return "inconclusive", evidence
     return "inconclusive", evidence
 
 
-def read_attestation(check, target):
+ATTESTATION_YES = ("yes", "true", "pass")
+ATTESTATION_NO = ("no", "false", "fail")
+
+
+def read_attestation(check, target, required=True):
     rel = check.get("attestation_path") or f"attestations/{check['id']}.json"
     path = os.path.join(target, rel)
     if not os.path.exists(path):
+        if not required:
+            return None, None, None, None
         return "requires-attestation", [{"type": "note", "detail": f"no attestation at {rel}"}], None, None
     try:
         att = load_json(path)
@@ -179,16 +230,53 @@ def read_attestation(check, target):
     if not cited:
         return "inconclusive", [{"type": "note", "detail": f"{rel} cites no evidence"}], attester, date
     evidence = [{"type": "attestation", "path": rel, "cites": cited, "collected": now()}]
-    if answer in ("yes", "true", "pass"):
+    if answer in ATTESTATION_YES:
         return "pass", evidence, attester, date
-    if answer in ("no", "false", "fail"):
+    if answer in ATTESTATION_NO:
         return "fail", evidence, attester, date
-    if answer in ("n/a", "not-applicable"):
-        return "not-applicable", evidence, attester, date
+    if answer in ("n/a", "na", "not-applicable"):
+        # Not applicable is a scoping decision with a written justification, recorded once in
+        # baseline-scope.json. Accepting it here would let the same claim be made in two places
+        # with different reasons, and only one of them reaches the assessor.
+        evidence[0]["detail"] = ("attestation answers 'not applicable'; scoping a control out "
+                                 "belongs in not_applicable in baseline-scope.json, with a "
+                                 "justification. Recorded as inconclusive.")
+        return "inconclusive", evidence, attester, date
+    evidence[0]["detail"] = (f"answer {answer!r} is not one of "
+                             f"{', '.join(ATTESTATION_YES + ATTESTATION_NO)}")
     return "inconclusive", evidence, attester, date
 
 
 # ------------------------------------------------------------------- aggregation
+
+def load_deviations(scope, today_date):
+    """Return {check_id: [deviation, ...]} with each marked active or lapsed.
+
+    A deviation never changes what a check found. It records that a named human accepted
+    the finding, for a stated reason, until a stated date."""
+    out = {}
+    for check_id, entries in (scope.get("deviations") or {}).items():
+        rows = []
+        for d in entries:
+            row = dict(d)
+            missing = [k for k in ("type", "justification", "declared_by", "declared_on", "expires")
+                       if not d.get(k)]
+            if not d.get("paths") and not d.get("matches"):
+                missing.append("paths or matches")
+            row["problems"] = missing
+            try:
+                expires = dt.date.fromisoformat(str(d.get("expires", "")))
+                row["lapsed"] = expires < today_date
+                row["days_remaining"] = (expires - today_date).days
+            except ValueError:
+                row["problems"] = missing + ["expires is not a date"]
+                row["lapsed"] = True
+                row["days_remaining"] = None
+            row["active"] = not row["lapsed"] and not row["problems"]
+            rows.append(row)
+        out[check_id] = rows
+    return out
+
 
 def control_status(ids, status_by_check):
     """Return (status, detail) for one control from its checks' statuses."""
@@ -196,12 +284,10 @@ def control_status(ids, status_by_check):
         return "not-evidenced", "no-check-defined"
 
     statuses = [status_by_check[c] for c in ids]
-    if all(s == "not-applicable" for s in statuses):
-        return "not-evidenced", "not-applicable"
 
     mapped = []
     for s in statuses:
-        if s == "pass" or s == "not-applicable":
+        if s == "pass":
             mapped.append("pass")
         elif s == "fail":
             mapped.append("fail")
@@ -219,8 +305,8 @@ def control_status(ids, status_by_check):
     return "not-evidenced", "awaiting-attestation"
 
 
-DETAIL_SEVERITY = ["exception", "partial", "undetermined", "awaiting-attestation",
-                   "no-check-defined", "not-applicable", "satisfied"]
+DETAIL_SEVERITY = ["exception", "partial", "deviation-accepted", "undetermined",
+                   "awaiting-attestation", "no-check-defined", "not-applicable", "satisfied"]
 
 
 def worst_detail(details):
@@ -266,7 +352,9 @@ def main():
             print(f"warning: ignoring unreadable {scope_path}: {exc}", file=sys.stderr)
     excluded = scope.get("not_applicable") or {}
     implementation = scope.get("implementation") or {}
+    output_paths = scope.get("output_paths") or []
 
+    deviations = load_deviations(scope, today())
     checks = [load_json(p) for p in sorted(glob.glob(os.path.join(checks_dir, "chk-*.json")))]
     by_id = {c["id"]: c for c in checks}
 
@@ -275,9 +363,20 @@ def main():
     ev_seq = 0
 
     for check in checks:
+        fallback = False
         if check["kind"] == "deterministic":
-            status, evidence = run_deterministic(check, target, root)
+            status, evidence = run_deterministic(check, target, root, output_paths)
             attester = date = None
+            if status == "inconclusive":
+                # A test that cannot run leaves the question open, not answered. Where the
+                # organization has signed an answer anyway, record it — as Examine/Interview,
+                # plainly marked, never as a test result.
+                a_status, a_evidence, a_attester, a_date = read_attestation(
+                    check, target, required=False)
+                if a_status in ("pass", "fail"):
+                    fallback = True
+                    evidence = evidence + a_evidence
+                    status, attester, date = a_status, a_attester, a_date
         else:
             status, evidence, attester, date = read_attestation(check, target)
 
@@ -308,10 +407,14 @@ def main():
                 "retention_days": (check.get("evidence") or {}).get("retention_days", 400),
             })
 
+        dev_rows = deviations.get(check["id"], [])
         row = {"id": check["id"], "kind": check["kind"], "status": status,
+               "deviations": dev_rows,
                "title": check["title"], "controls": check["controls"],
                "severity": check.get("severity", "moderate"),
-               "method": METHOD[check["kind"]],
+               "method": ("Examine / Interview (test not executable)" if fallback
+                          else METHOD[check["kind"]]),
+               "evidenced_by_attestation": fallback,
                "objective": check.get("question") or (check.get("evidence") or {}).get("expect", ""),
                "evidence": evidence, "evidence_ids": ev_ids}
         if attester:
@@ -324,6 +427,19 @@ def main():
     finished = now()
     status_by_check = {r["id"]: r["status"] for r in results}
     ev_by_check = {r["id"]: r["evidence_ids"] for r in results}
+    method_by_check = {r["id"]: r["method"] for r in results}
+
+    roles_by_id = {r["id"]: r for r in (scope.get("roles") or []) if r.get("id")}
+
+    def owner_of(control_id):
+        """The role the organization named for this control, resolved to a person or party."""
+        role_id = (implementation.get(control_id) or {}).get("responsible_role") or ""
+        if not role_id:
+            return "unassigned", "", ""
+        role = roles_by_id.get(role_id, {})
+        label = role.get("title") or role_id
+        party = role.get("party") or ""
+        return (f"{label} ({party})" if party else label), role_id, party
 
     # ---- controls
     controls_out = []
@@ -333,6 +449,13 @@ def main():
             status, detail = "not-evidenced", "not-applicable"
         else:
             status, detail = control_status(ids, status_by_check)
+            # A deviation does not change the check's result; it records that a human
+            # accepted it. The control stays an exception, flagged as deviated.
+            if detail in ("exception", "partial"):
+                failing = [c for c in ids if status_by_check[c] == "fail"]
+                covered = [c for c in failing if any(d["active"] for d in deviations.get(c, []))]
+                if failing and len(covered) == len(failing):
+                    detail = "deviation-accepted"
         controls_out.append({
             "id": control["id"],
             "title": control["title"],
@@ -341,7 +464,7 @@ def main():
             "status_detail": detail,
             "verifiability": control.get("verifiability", ""),
             "checks": ids,
-            "methods": sorted({METHOD[by_id[c]["kind"]] for c in ids}) if ids else [],
+            "methods": sorted({method_by_check[c] for c in ids}) if ids else [],
             "evidence_ids": [e for c in ids for e in ev_by_check[c]],
             "justification": excluded.get(control["id"], ""),
             "implementation": implementation.get(control["id"], {}),
@@ -374,7 +497,7 @@ def main():
     # ---- exceptions register
     findings, f_seq = [], 0
     for control in controls_out:
-        if control["status_detail"] not in ("exception", "partial"):
+        if control["status_detail"] not in ("exception", "partial", "deviation-accepted"):
             continue
         f_seq += 1
         sev = "moderate"
@@ -384,6 +507,7 @@ def main():
                 if REMEDIATION_DAYS[s] < REMEDIATION_DAYS[sev]:
                     sev = s
         failed = [c for c in control["checks"] if status_by_check[c] == "fail"]
+        owner, owner_role, owner_party = owner_of(control["id"])
         findings.append({
             "id": f"F-{f_seq:03d}",
             "control": control["id"],
@@ -393,10 +517,14 @@ def main():
             "failed_checks": failed,
             "evidence_ids": sorted({e for c in failed for e in ev_by_check[c]}),
             "affects": {std: refs for std, refs in control["maps"].items()},
-            "owner": "unassigned",
+            "owner": owner,
+            "owner_role": owner_role,
+            "owner_party": owner_party,
             "opened": str(today()),
             "due": str(today() + dt.timedelta(days=REMEDIATION_DAYS[sev])),
             "state": "open",
+            "deviation": ([d for c in control["checks"] for d in deviations.get(c, []) if d["active"]]
+                          if control["status_detail"] == "deviation-accepted" else []),
         })
 
     artifact = {
@@ -412,6 +540,7 @@ def main():
             "repository": git_remote(target),
             "commit": git_commit(target),
             "boundary": args.boundary or scope.get("boundary", ""),
+            "output_paths": output_paths,
             "components": scope.get("components", []),
             "roles": scope.get("roles", []),
             "system": scope.get("system", {}),
@@ -433,6 +562,7 @@ def main():
         },
         "checks": results,
         "controls": controls_out,
+        "deviations": {k: v for k, v in deviations.items() if v},
         "standards": standards,
         "findings": findings,
         "evidence_index": evidence_index,
@@ -463,16 +593,27 @@ def main():
               + (f"  ({len(problems)} structural problem(s))" if problems else "  (structural check clean)"),
               file=sys.stderr)
 
-    failed_n = sum(1 for c in controls_out if c["status"] in ("fail", "partial"))
+    deviated_n = sum(1 for c in controls_out if c["status_detail"] == "deviation-accepted")
+    failed_n = sum(1 for c in controls_out
+                   if c["status"] in ("fail", "partial") and c["status_detail"] != "deviation-accepted")
     unclear = sum(1 for c in controls_out if c["status_detail"] in
                   ("undetermined", "awaiting-attestation", "no-check-defined"))
-    print(f"\n{len(controls_out)} controls: {failed_n} exception(s), {unclear} not tested, "
-          f"{len(findings)} finding(s). Artifact: {args.out}  Report: {args.report}", file=sys.stderr)
+    lapsed = [(c, d) for c, rows in deviations.items() for d in rows if d["lapsed"]]
+    invalid = [(c, d) for c, rows in deviations.items() for d in rows if d["problems"]]
+    for check_id, d in lapsed:
+        print(f"  deviation LAPSED for {check_id} (expired {d.get('expires')}) — not applied",
+              file=sys.stderr)
+    for check_id, d in invalid:
+        print(f"  deviation INVALID for {check_id}: missing {', '.join(d['problems'])} — not applied",
+              file=sys.stderr)
+    print(f"\n{len(controls_out)} controls: {failed_n} exception(s), {deviated_n} deviated, "
+          f"{unclear} not tested, {len(findings)} finding(s). "
+          f"Artifact: {args.out}  Report: {args.report}", file=sys.stderr)
 
     if args.fail_on == "never":
         return 0
     if args.fail_on == "any":
-        return 1 if (failed_n or unclear) else 0
+        return 1 if (failed_n or unclear or deviated_n) else 0
     return 1 if failed_n else 0
 
 
@@ -520,6 +661,16 @@ def render_report(a):
     L.append(f"| Run | {run['started']} → {run['finished']} |")
     L.append("")
     L.append(f"**Independence.** {a['assessor']['independence']}\n")
+
+    if s.get("output_paths"):
+        L.append("**Paths excluded from source scanning.** Baseline's own output is committed to "
+                 "this repository, and a report that quotes what a secret scanner matched would "
+                 "otherwise become the next run's finding. These paths are skipped by the "
+                 "source-scanning checks only, and are declared in `baseline-scope.json`:\n")
+        for p in s["output_paths"]:
+            L.append(f"- `{p}`")
+        L.append("\nNothing else is excluded, and values matching credential patterns are masked "
+                 "in §6.1 wherever they appear — the file and line survive, the value does not.\n")
 
     if s.get("components"):
         L.append("### 1.1 Components in scope\n")
@@ -644,7 +795,8 @@ def render_report(a):
         L.append("| Finding | Control | Severity | Condition | Evidence | Owner | Opened | Due |")
         L.append("|---|---|---|---|---|---|---|---|")
         for f in a["findings"]:
-            L.append(f"| **{f['id']}** | {f['control']} | {f['severity']} | {f['condition']} "
+            mark = " · **deviation accepted**" if f.get("deviation") else ""
+            L.append(f"| **{f['id']}** | {f['control']}{mark} | {f['severity']} | {f['condition']} "
                      f"| {', '.join(f['evidence_ids']) or '—'} | {f['owner']} | {f['opened']} | {f['due']} |")
         L.append("")
         for f in a["findings"]:
@@ -654,6 +806,49 @@ def render_report(a):
             L.append(f"Affects {affected}.  ")
             L.append(f"Remediation due {f['due']} ({REMEDIATION_DAYS[f['severity']]} days, "
                      f"{f['severity']} severity). Owner: {f['owner']}.\n")
+
+    # 5.1 deviations
+    devs = a.get("deviations") or {}
+    active = [(cid, d) for cid, rows in devs.items() for d in rows if d.get("active")]
+    lapsed = [(cid, d) for cid, rows in devs.items() for d in rows if d.get("lapsed")]
+    invalid = [(cid, d) for cid, rows in devs.items() for d in rows if d.get("problems")]
+    if devs:
+        L.append("### 5.1 Accepted deviations\n")
+        L.append("A deviation records that a named person accepted a failing result. It does not "
+                 "change what the check found, and it never makes a control satisfied — the raw "
+                 "output is in §6.1, beside each deviation, so you can judge whether the "
+                 "justification covers everything the check reported.\n")
+        status_now = {r["id"]: r["status"] for r in a["checks"]}
+        if active:
+            L.append("| Check | Type | Covers | Declared by | On | Expires | Justification |")
+            L.append("|---|---|---|---|---|---|---|")
+            for cid, d in active:
+                covers = ", ".join(d.get("paths", []) or d.get("matches", []))
+                L.append(f"| `{cid}` | {d['type']} | {covers} | {d['declared_by']} | {d['declared_on']} "
+                         f"| {d['expires']} ({d['days_remaining']} days) | {d['justification']} |")
+            L.append("")
+        unused = [(cid, d) for cid, d in active if status_now.get(cid) != "fail"]
+        if unused:
+            L.append("**Declared but not needed this run.** These deviations stand against checks "
+                     "that did not fail. Nothing was suppressed, but a deviation outliving the "
+                     "finding it was written for is how a standing exemption forms unnoticed — "
+                     "withdraw them or let them expire.\n")
+            for cid, d in unused:
+                L.append(f"- `{cid}` — currently **{status_now.get(cid, 'not run')}**, declared by "
+                         f"{d.get('declared_by','—')}, expires {d.get('expires')}")
+            L.append("")
+        if lapsed:
+            L.append("**Lapsed — not applied.** These deviations expired; the findings they covered "
+                     "are reported as ordinary exceptions again.\n")
+            for cid, d in lapsed:
+                L.append(f"- `{cid}` expired {d.get('expires')} — declared by {d.get('declared_by','—')}")
+            L.append("")
+        if invalid:
+            L.append("**Incomplete — not applied.** A deviation needs a type, a justification, a named "
+                     "person, a date, an expiry, and the paths or matches it covers.\n")
+            for cid, d in invalid:
+                L.append(f"- `{cid}`: missing {', '.join(d['problems'])}")
+            L.append("")
 
     # 6. evidence index
     L.append("## 6. Evidence index\n")
@@ -677,6 +872,16 @@ def render_report(a):
             L.append(f"Objective: {r['objective']}  ")
         if r.get("attested_by"):
             L.append(f"Attested by {r['attested_by']} on {r['attested_on']}  ")
+        if r.get("evidenced_by_attestation"):
+            L.append("_This test could not be executed here. The result below comes from a signed "
+                     "attestation, not from a test — the command output states why the test could "
+                     "not run._  ")
+        for d in r.get("deviations", []):
+            state = "accepted" if d.get("active") else ("lapsed" if d.get("lapsed") else "not applied")
+            covers = ", ".join(d.get("paths", []) or d.get("matches", []))
+            L.append(f"Deviation ({d.get('type')}, {state}): {d.get('justification')}  ")
+            L.append(f"Covers {covers}. Declared by {d.get('declared_by')} on {d.get('declared_on')}, "
+                     f"expires {d.get('expires')}.  ")
         for e in r["evidence"]:
             if e.get("type") == "command-output":
                 head = (e.get("stdout") or "").splitlines()[:6]
@@ -706,9 +911,12 @@ def render_report(a):
     for code, oscal, soc2, iso in VOCABULARY:
         L.append(f"| {DETAIL_LABEL[code]} | {oscal} | {soc2} | {iso} |")
     L.append("")
-    L.append("*Not applicable* requires a written justification, recorded in §3. *No check defined* "
-             "means the Baseline registry has no test for that control yet — a gap in the tooling, "
-             "not a finding against the system. The two are never merged.\n")
+    L.append("*Not applicable* requires a written justification in `baseline-scope.json`, recorded "
+             "in §3. **A check cannot make a control not applicable.** A check that finds nothing "
+             "to inspect cannot tell the difference between a control that does not apply and a "
+             "system it could not read, so it reports *undetermined*. *No check defined* means the "
+             "Baseline registry has no test for that control yet — a gap in the tooling, not a "
+             "finding against the system. The three are never merged.\n")
 
     if a.get("oscal_package"):
         L.append("## Appendix B. Machine-readable package\n")
@@ -731,6 +939,10 @@ def render_report(a):
              "across a period.")
     L.append("- Judgment items were decided by the named attester, not by this program. Their "
              "sufficiency is a matter for the reviewer in §7.")
+    if a.get("deviations"):
+        L.append("- A check reports an exit code, not a list of findings, so this record cannot "
+                 "verify that a deviation covers exactly what the check reported and nothing "
+                 "more. §5.1 and §6.1 give both halves; the comparison is the reviewer's.")
     if a["baseline"]["tier"] == "attested":
         L.append("- This is an **Attested** record. Execution and reporting were controlled by the "
                  "assessed organization and carry no independence claim.")
