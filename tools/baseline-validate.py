@@ -230,6 +230,14 @@ def read_attestation(check, target, required=True):
     if not cited:
         return "inconclusive", [{"type": "note", "detail": f"{rel} cites no evidence"}], attester, date
     evidence = [{"type": "attestation", "path": rel, "cites": cited, "collected": now()}]
+    oob = att.get("out_of_band")
+    if isinstance(oob, dict):
+        missing = [k for k in ("reason", "collected_at", "collected_from") if not oob.get(k)]
+        if missing:
+            evidence[0]["detail"] = ("out_of_band is present but incomplete, missing "
+                                     + ", ".join(missing) + "; it is recorded but adds nothing"
+                                     " a reviewer can act on")
+        evidence[0]["out_of_band"] = oob
     if answer in ATTESTATION_YES:
         return "pass", evidence, attester, date
     if answer in ATTESTATION_NO:
@@ -364,6 +372,7 @@ def main():
 
     for check in checks:
         fallback = False
+        out_of_band = None
         if check["kind"] == "deterministic":
             status, evidence = run_deterministic(check, target, root, output_paths)
             attester = date = None
@@ -377,6 +386,8 @@ def main():
                     fallback = True
                     evidence = evidence + a_evidence
                     status, attester, date = a_status, a_attester, a_date
+                    out_of_band = next((e.get("out_of_band") for e in a_evidence
+                                        if e.get("out_of_band")), None)
         else:
             status, evidence, attester, date = read_attestation(check, target)
 
@@ -412,9 +423,11 @@ def main():
                "deviations": dev_rows,
                "title": check["title"], "controls": check["controls"],
                "severity": check.get("severity", "moderate"),
-               "method": ("Examine / Interview (test not executable)" if fallback
+               "method": (("Examine (test performed elsewhere)" if out_of_band
+                           else "Examine / Interview (test not executable)") if fallback
                           else METHOD[check["kind"]]),
                "evidenced_by_attestation": fallback,
+               "out_of_band": out_of_band,
                "objective": check.get("question") or (check.get("evidence") or {}).get("expect", ""),
                "evidence": evidence, "evidence_ids": ev_ids}
         if attester:
@@ -873,9 +886,22 @@ def render_report(a):
         if r.get("attested_by"):
             L.append(f"Attested by {r['attested_by']} on {r['attested_on']}  ")
         if r.get("evidenced_by_attestation"):
-            L.append("_This test could not be executed here. The result below comes from a signed "
-                     "attestation, not from a test — the command output states why the test could "
-                     "not run._  ")
+            oob = r.get("out_of_band")
+            if oob:
+                L.append(f"_Examine — the test could not run here ({oob.get('reason')}), and was "
+                         f"performed out of band: evidence collected {oob.get('collected_at')} "
+                         f"from {oob.get('collected_from')}._  ")
+                if oob.get("procedure"):
+                    L.append(f"Procedure: `{oob['procedure']}`  ")
+                if oob.get("output_digest"):
+                    L.append(f"Captured output SHA-256: `{oob['output_digest'][:32]}…`  ")
+                L.append("_A test performed elsewhere is still an assertion to this record: it "
+                         "rests on the named person having run it, and on the conditions above "
+                         "still holding._  ")
+            else:
+                L.append("_This test could not be executed here, and no out-of-band collection is "
+                         "recorded. The result below comes from a signed attestation, not from a "
+                         "test — the command output states why the test could not run._  ")
         for d in r.get("deviations", []):
             state = "accepted" if d.get("active") else ("lapsed" if d.get("lapsed") else "not applied")
             covers = ", ".join(d.get("paths", []) or d.get("matches", []))
