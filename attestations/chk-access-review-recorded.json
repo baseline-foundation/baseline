@@ -1,0 +1,15 @@
+{
+  "check": "chk-access-review-recorded",
+  "answer": "yes",
+  "attested_by": "Ari Orlinsky, Maintainer",
+  "attested_on": "2026-12-11",
+  "evidence": [
+    {
+      "description": "Review of the complete access list at the creation of the baseline-foundation organization: one owner, no other members, no outside collaborators, no deploy keys on the repository, no stale access to remove.",
+      "location": "github.com/orgs/baseline-foundation/people",
+      "collected_on": "2026-12-11"
+    }
+  ],
+  "scope_note": "The review was genuine but trivial, because the list has one entry. No recurring review cadence is yet defined; that is a weaker position than this 'yes' suggests on its own, and it is why the next review date is recorded as an expiry on this attestation rather than left open.",
+  "expires": "2027-06-30"
+}

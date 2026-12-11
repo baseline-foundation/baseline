@@ -1,0 +1,15 @@
+{
+  "check": "chk-ir-exercise-evidence",
+  "answer": "no",
+  "attested_by": "Ari Orlinsky, Maintainer",
+  "attested_on": "2026-12-11",
+  "evidence": [
+    {
+      "description": "SECURITY.md describes how to report a vulnerability and how the project will respond. No incident has occurred and no tabletop exercise has been run against that process in the last twelve months.",
+      "location": "SECURITY.md",
+      "collected_on": "2026-12-11"
+    }
+  ],
+  "scope_note": "A documented process that has never been exercised is a document. The control asks whether it works, and nobody has found out.",
+  "expires": "2027-06-30"
+}

@@ -1,0 +1,15 @@
+{
+  "check": "chk-mfa-enforced",
+  "answer": "no",
+  "attested_by": "Ari Orlinsky, Maintainer",
+  "attested_on": "2026-12-11",
+  "evidence": [
+    {
+      "description": "GitHub account security settings for the sole account with push and organization-owner rights; two-factor authentication is not enabled.",
+      "location": "github.com/settings/security",
+      "collected_on": "2026-12-11"
+    }
+  ],
+  "scope_note": "Recorded as a finding rather than left untested. One unprotected credential controls a published specification and the organization that owns it; compromise of it would let someone alter a document other organizations rely on. Enabling 2FA is on the remediation list and requires no co-ordination with anyone.",
+  "expires": "2027-06-30"
+}

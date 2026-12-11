@@ -1,0 +1,15 @@
+{
+  "check": "chk-authorization-enforced",
+  "answer": "yes",
+  "attested_by": "Ari Orlinsky, Maintainer",
+  "attested_on": "2026-12-11",
+  "evidence": [
+    {
+      "description": "GitHub organization and repository permission model. The baseline-foundation organization has one owner and no other members or outside collaborators; push to the default branch requires org membership with write access, which is granted by role rather than by convention.",
+      "location": "github.com/orgs/baseline-foundation/people",
+      "collected_on": "2026-12-11"
+    }
+  ],
+  "scope_note": "The system has no authenticated users and makes no runtime authorization decision: it is a static site and a repository. The only access decision in the boundary is who may change what is published, and that is enforced by the hosting platform's permission model, not by code in this repository. The deterministic check cannot see that and correctly reported inconclusive.",
+  "expires": "2027-06-30"
+}

@@ -1,0 +1,19 @@
+{
+  "check": "chk-ai-acceptable-use",
+  "answer": "yes",
+  "attested_by": "Ari Orlinsky, Maintainer",
+  "attested_on": "2026-12-11",
+  "evidence": [
+    {
+      "description": "AI-USE.md version 1.0, approved 2026-12-11 by the maintainer, review period 12 months. States what assistance is used, what it may and may not be used for \u2014 explicitly not deciding a control result, writing an implementation statement, or justifying an exclusion \u2014 and that authorship by a model transfers no responsibility.",
+      "location": "AI-USE.md",
+      "collected_on": "2026-12-11"
+    },
+    {
+      "description": "Everyone in scope has seen it: commit rights are held by one person, the author and approver of the document.",
+      "collected_on": "2026-12-11"
+    }
+  ],
+  "scope_note": "This attestation cites version 1.0 specifically. If AI-USE.md changes materially, this attestation is stale and must be renewed rather than inherited.",
+  "expires": "2027-06-30"
+}

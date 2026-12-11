@@ -1,0 +1,20 @@
+{
+  "check": "chk-shadow-ai-detection",
+  "answer": "yes",
+  "attested_by": "Ari Orlinsky, Maintainer",
+  "attested_on": "2026-12-11",
+  "evidence": [
+    {
+      "description": "AI-USE.md version 1.0 section 1 declares the AI assistance used to build this project \u2014 Anthropic's Claude, used interactively by the maintainer. The use is known, disclosed and sanctioned, which is the opposite of shadow.",
+      "location": "AI-USE.md",
+      "collected_on": "2026-12-11"
+    },
+    {
+      "description": "Complete list of people with commit rights: one, the maintainer, who is the person making this attestation.",
+      "location": "github.com/orgs/baseline-foundation/people",
+      "collected_on": "2026-12-11"
+    }
+  ],
+  "scope_note": "With one person holding all commit rights, looking for AI use outside the declared set is self-knowledge rather than a detection capability, and this attestation would not survive the project growing. It expires accordingly. Recorded here because a project publishing ten AI governance controls should state plainly that it is itself built with AI assistance.",
+  "expires": "2027-06-30"
+}

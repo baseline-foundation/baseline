@@ -1,0 +1,15 @@
+{
+  "check": "chk-log-review-cadence",
+  "answer": "no",
+  "attested_by": "Ari Orlinsky, Maintainer",
+  "attested_on": "2026-12-11",
+  "evidence": [
+    {
+      "description": "GitHub retains an organization audit log and the full Actions run history, so the events exist and are reviewable. No cadence for reviewing them is defined, no review has been performed, and no anomaly-handling process exists.",
+      "location": "github.com/organizations/baseline-foundation/settings/audit-log",
+      "collected_on": "2026-12-11"
+    }
+  ],
+  "scope_note": "This is the gap BL-AU-01 does not cover: logs being generated and retained is not the same as anyone looking at them. BL-AU-01 is satisfied; this is not.",
+  "expires": "2027-06-30"
+}

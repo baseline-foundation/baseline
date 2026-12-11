@@ -1,0 +1,20 @@
+{
+  "check": "chk-remediation-sla",
+  "answer": "no",
+  "attested_by": "Ari Orlinsky, Maintainer",
+  "attested_on": "2026-12-11",
+  "evidence": [
+    {
+      "description": "Three Dependabot pull requests opened and merged the same day, 2026-12-11, closing a Node 20 deprecation across three actions.",
+      "location": "github.com/baseline-foundation/baseline/pulls?q=is:pr+is:merged",
+      "collected_on": "2026-12-11"
+    },
+    {
+      "description": "Nine defects reported from the first external run were fixed and released as 0.4.0 the same day.",
+      "location": "CHANGELOG.md",
+      "collected_on": "2026-12-11"
+    }
+  ],
+  "scope_note": "Answered 'no' although remediation has in practice been immediate. The control asks whether severities are assigned and whether findings are closed within a DEFINED window, and no window is written down anywhere. Fast is not the same as governed: a project that fixes things quickly because the maintainer happens to be attentive has no control, it has a habit. Defining the window is on the remediation list.",
+  "expires": "2027-06-30"
+}

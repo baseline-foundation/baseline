@@ -1,0 +1,25 @@
+{
+  "check": "chk-policy-approved",
+  "answer": "yes",
+  "attested_by": "Ari Orlinsky, Maintainer",
+  "attested_on": "2026-12-11",
+  "evidence": [
+    {
+      "description": "SECURITY.md \u2014 vulnerability reporting and the project's position that a false pass is its most serious defect class. Current, in version control, approved by the maintainer.",
+      "location": "SECURITY.md",
+      "collected_on": "2026-12-11"
+    },
+    {
+      "description": "CONTRIBUTING.md \u2014 how changes are proposed and what a crosswalk correction must carry.",
+      "location": "CONTRIBUTING.md",
+      "collected_on": "2026-12-11"
+    },
+    {
+      "description": "AI-USE.md version 1.0 \u2014 AI acceptable use, approved 2026-12-11, review period 12 months.",
+      "location": "AI-USE.md",
+      "collected_on": "2026-12-11"
+    }
+  ],
+  "scope_note": "Three policies, all published, all version controlled, each approved by the maintainer, who is the accountable role for this system. None is older than its review period. What this does not claim: a wider information-security policy set of the kind a larger organization would hold. The boundary is a specification repository and a static site.",
+  "expires": "2027-06-30"
+}

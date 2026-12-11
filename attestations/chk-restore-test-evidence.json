@@ -1,0 +1,14 @@
+{
+  "check": "chk-restore-test-evidence",
+  "answer": "no",
+  "attested_by": "Ari Orlinsky, Maintainer",
+  "attested_on": "2026-12-11",
+  "evidence": [
+    {
+      "description": "No restore has been performed or verified. The repository exists on GitHub and in local clones, which is redundancy, not a tested recovery: nobody has rebuilt the published site or the repository from a backup and confirmed the result works.",
+      "collected_on": "2026-12-11"
+    }
+  ],
+  "scope_note": "The site is deployed by hand from a zip to a shared host, so recovery depends on a manual procedure that has never been rehearsed. The gap is real and is on the remediation list.",
+  "expires": "2027-06-30"
+}
