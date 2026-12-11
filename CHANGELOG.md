@@ -3,6 +3,33 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.6.1] — 2026-12-11
+
+**`chk-branch-protection` could not tell "unprotected" from "unreadable".** Reading the
+protection settings needs admin scope, which a CI token does not have, so a protected
+branch and an unprotected one produced the same failure. The branch object itself is
+readable without admin scope and says whether the branch is protected at all, so the check
+now distinguishes the two and says what closing it would cost: an admin-scoped token in the
+assessment environment is a long-lived credential with rights over the repository, and an
+attestation is the better trade.
+
+**`ADOPTING.md` taught the tooling and not the work.** It never mentioned `output_paths`,
+`not_applicable` or out-of-band attestations, so an adopter following it would arrive at a
+first run full of untested controls with no idea that most of them were scope work rather
+than a tooling gap. It now says where the numbers actually move — justified exclusions,
+declaring what checks need, answering judgment controls honestly — and warns against the
+fourth move, which is widening a check until it passes. Two were widened that way in 0.5.0
+and both were false passes.
+
+**Registry schema is 0.2.0, and says so.** The summary shape changed incompatibly in 0.5.0
+— seven counts that reconcile, where `not_tested` had folded three outcomes together and
+accepted deviations were not counted at all — but `registry_version` stayed at 0.1.0. A
+consumer written against the old shape under-reports what was left untested.
+
+**`.well-known/baseline.json` now publishes** the attestation schema, both attestation
+examples, `AI-USE.md` and this project's own scope file. They existed and were unreachable
+from the machine-readable entry point, which is the only thing an adopter's tooling reads.
+
 ## [0.6.0] — 2026-12-11
 
 Protocol 0.1.1 · crosswalk 0.2.0 · validator 0.6.0.

@@ -35,13 +35,52 @@ four things an assessor asks for before looking at a single test result:
 - **roles** — who is accountable, by name;
 - **implementation statements** — how each control is implemented, in your words.
 
-Plus any control you are scoping out, each with a written justification, because "not
-applicable" is a claim you are making and "we have no check for it" is not.
+- **`not_applicable`** — any control you are scoping out, each with a written
+  justification, because "not applicable" is a claim you are making and "we have no check
+  for it" is not;
+- **`output_paths`** — where you commit Baseline's own output, so the source-scanning
+  checks skip it.
 
 The implementation statements matter as much as the tests. A report that says a control
 passed, with no statement of how it is implemented or who owns it, is not reviewable —
 §3.2 of the report reconciles the two halves and names every control that has one
 without the other.
+
+### Why `output_paths` exists
+
+If you commit `report.md`, the next run scans it. The report quotes what the secret
+scanner matched, so the record of a finding becomes the next finding. Declare the folder:
+
+```json
+"output_paths": ["compliance/baseline/"]
+```
+
+Values matching credential patterns are masked wherever check output is reproduced — the
+file and line survive, the value does not — and every declared exclusion is printed in §1
+of the report, because an exclusion the reader cannot see is indistinguishable from a
+blind spot. Scope it to the output folder and nothing else. This is not a way to exclude
+source: §6.14 of the Protocol still forbids inferring exclusions from paths.
+
+### The part that actually moves the numbers
+
+Most of what reads as "not tested" on a first run is not a tooling gap. It is scope work
+nobody has done yet. The Foundation's own record went from 4 satisfied and 19 untested of
+26, to 8 satisfied, 6 exceptions, 1 accepted deviation, 9 justified exclusions and 2
+untested — without hiding anything. Three moves did it:
+
+1. **Write justified exclusions.** The test to apply: *could a reasonable assessor read my
+   boundary and disagree?* If yes, the control stays in scope and reads as untested or as
+   an exception, however that looks. If no, write the sentence and scope it out. This is
+   the Statement of Applicability every ISO certificate carries.
+2. **Declare what the checks need.** `evidence/endpoints.txt` makes transport security
+   testable instead of skipped. An inventory file makes the AI checks testable.
+3. **Answer the judgment controls honestly** (§4). Several of the Foundation's own answers
+   are *no*. Those became exceptions with owners and due dates — a better document than one
+   calling them untested.
+
+Resist the fourth move, which is widening a check until it passes. Two checks were widened
+that way in 0.5.0 and both produced false passes that an outside run caught within a day.
+The score is not the artifact; the record is.
 
 ## 3. Run the validator from outside the build
 
@@ -107,7 +146,37 @@ Judgment checks wait for a human. Create `attestations/<check-id>.json` (templat
 ```
 
 An attestation with no named human, no date, or no cited evidence is `inconclusive`,
-not a pass. That is deliberate.
+not a pass. That is deliberate. The only two answers are `yes` and `no` — scoping a
+control out is a separate claim, made once in `not_applicable` with a justification, so
+that the same claim cannot be made in two places for two different reasons.
+
+**Answering `no` is worth doing.** It produces an exception with an owner and a due date,
+which is a stronger record than leaving the control untested. Five of the Foundation's own
+eleven attestations say no.
+
+### When a deterministic check cannot run where you assess
+
+A test that could not execute leaves the question open — but if you performed it
+*somewhere else*, say so. An attestation can answer a deterministic check, and
+`out_of_band` records the circumstances (template:
+[`examples/attestation-out-of-band.example.json`](examples/attestation-out-of-band.example.json)):
+
+```json
+"out_of_band": {
+  "reason": "The CI runner has no outbound egress, so the check cannot reach the endpoints.",
+  "collected_at": "2026-12-11T09:14:00Z",
+  "collected_from": "ops-workstation-04, corporate network",
+  "procedure": "echo | openssl s_client -connect www.example.com:443 -tls1_2",
+  "output_digest": "<sha256 of the captured output>"
+}
+```
+
+The report then reads *"Examine — the test could not run here (reason), and was performed
+out of band: evidence collected &lt;time&gt; from &lt;host&gt;"*, with the procedure printed
+so a reviewer can repeat it. The result is recorded as **Examine**, never as **Test**, and
+the check's own output saying why it could not run stays in the record. It is still an
+assertion: it rests on the named person having run it, and on the stated conditions still
+holding. Write the real command.
 
 ## 5. Close gaps, then re-run — don't re-audit
 
