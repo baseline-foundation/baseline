@@ -85,11 +85,11 @@ for path in sys.argv[1:]:
             continue
         entries_seen += 1
         label = entry.get("name") or entry.get("id") or f"entry {i}"
+        EVAL_NAMES = ("evaluation", "eval", "dataset", "training_data", "data")
         for field, names in (
             ("a pinned version or model id", ("version", "model_id", "modelId",
                                               "revision", "checkpoint", "snapshot")),
-            ("a training or evaluation reference", ("evaluation", "eval", "dataset",
-                                                    "training_data", "data")),
+            ("a training or evaluation reference", EVAL_NAMES),
             ("a named approver", ("approved_by", "approver", "sign_off",
                                   "signed_off_by", "reviewed_by")),
         ):
@@ -100,6 +100,25 @@ for path in sys.argv[1:]:
             elif not real(value):
                 problems.append(f"{path} :: {label}: {field} is present but empty or a "
                                 f"placeholder ({value!r})")
+
+        # One model can serve several purposes, and an evaluation for one says nothing
+        # about another. An entry-level check passed when a use recorded "none recorded"
+        # beside a use that cited data — which is the placeholder problem again, one level
+        # down. Every listed use needs its own evaluation reference.
+        uses = entry.get("uses") or entry.get("use_cases") or entry.get("purposes")
+        if isinstance(uses, list):
+            for j, use in enumerate(uses):
+                if not isinstance(use, dict):
+                    continue
+                use_label = use.get("name") or use.get("purpose") or use.get("id") or f"use {j}"
+                ev = first(use, *EVAL_NAMES)
+                if ev is None:
+                    problems.append(f"{path} :: {label} :: {use_label}: this use cites no "
+                                    f"evaluation of its own. A model evaluated for one "
+                                    f"purpose is not evaluated for another.")
+                elif not real(ev):
+                    problems.append(f"{path} :: {label} :: {use_label}: evaluation is "
+                                    f"{ev!r}, which records an absence rather than a result.")
 
 if problems:
     print(f"FAIL: model registry does not record what it claims to ({len(problems)} problem(s))")

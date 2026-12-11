@@ -25,6 +25,23 @@ baseline_is_output_path() {
   return 1
 }
 
+# Files that declare how a system is provisioned or configured — infrastructure as code,
+# container and orchestration definitions, platform manifests.
+#
+# One definition, used by every check that reasons about infrastructure, because they kept
+# drifting apart: chk-iac-present once accepted any .htaccess, and chk-least-functionality
+# once accepted any .yaml file at all and then passed for finding no violations in a test
+# workflow. "I searched files that could not contain the problem and did not find it" is a
+# false pass wearing a search result.
+#
+# NOT included, deliberately: .htaccess, nginx.conf and web.config. They govern what a
+# server permits on a path. That is worth evidence of its own; it is not a statement about
+# how the system or the account hosting it is provisioned.
+baseline_infra_files() {
+  local files="$1"
+  printf '%s\n' "$files" | grep -E '(\.tf$|\.tfvars$|\.bicep$|k8s/.*\.ya?ml$|.*deployment\.ya?ml$|(^|/)docker-compose(\.[a-z]+)?\.ya?ml$|(^|/)Dockerfile([.-][A-Za-z0-9_-]+)?$|(^|/)(playbook|site)\.ya?ml$|(^|/)Chart\.ya?ml$|(^|/)(cdk|serverless|template|samconfig)\.(ya?ml|json|toml)$|(^|/)Pulumi\.ya?ml$|(^|/)(vercel|netlify|fly|railway|app|render)\.(json|toml|ya?ml)$|cloudformation.*\.(ya?ml|json)$)' || true
+}
+
 # True when a declared value is present and is not a stand-in for one.
 baseline_is_real_value() {
   local v
