@@ -7,7 +7,7 @@
   ],
   "severity": "high",
   "run": {
-    "command": "\"$BASELINE_HOME/tools/checks/model_registry_versioned.sh\"",
+    "command": "bash \"$BASELINE_HOME/tools/checks/model_registry_versioned.sh\"",
     "requires": [
       "git"
     ],

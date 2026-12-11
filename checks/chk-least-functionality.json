@@ -7,7 +7,7 @@
   ],
   "severity": "high",
   "run": {
-    "command": "\"$BASELINE_HOME/tools/checks/least_functionality.sh\"",
+    "command": "bash \"$BASELINE_HOME/tools/checks/least_functionality.sh\"",
     "requires": [
       "git",
       "grep"

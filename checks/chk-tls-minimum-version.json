@@ -7,7 +7,7 @@
   ],
   "severity": "high",
   "run": {
-    "command": "\"$BASELINE_HOME/tools/checks/tls_minimum_version.sh\"",
+    "command": "bash \"$BASELINE_HOME/tools/checks/tls_minimum_version.sh\"",
     "requires": [
       "openssl"
     ],

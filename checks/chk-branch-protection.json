@@ -7,7 +7,7 @@
   ],
   "severity": "high",
   "run": {
-    "command": "\"$BASELINE_HOME/tools/checks/branch_protection.sh\"",
+    "command": "bash \"$BASELINE_HOME/tools/checks/branch_protection.sh\"",
     "requires": [
       "gh"
     ],

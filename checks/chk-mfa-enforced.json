@@ -7,7 +7,7 @@
   ],
   "severity": "high",
   "run": {
-    "command": "\"$BASELINE_HOME/tools/checks/mfa_enforced.sh\"",
+    "command": "bash \"$BASELINE_HOME/tools/checks/mfa_enforced.sh\"",
     "requires": [
       "gh"
     ],

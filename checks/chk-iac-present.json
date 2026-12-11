@@ -6,7 +6,7 @@
     "BL-CM-01"
   ],
   "run": {
-    "command": "\"$BASELINE_HOME/tools/checks/iac_present.sh\"",
+    "command": "bash \"$BASELINE_HOME/tools/checks/iac_present.sh\"",
     "requires": [
       "git"
     ],

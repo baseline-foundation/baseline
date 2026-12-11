@@ -7,7 +7,7 @@
   ],
   "severity": "high",
   "run": {
-    "command": "\"$BASELINE_HOME/tools/checks/ai_inventory_present.sh\"",
+    "command": "bash \"$BASELINE_HOME/tools/checks/ai_inventory_present.sh\"",
     "requires": [
       "git"
     ],

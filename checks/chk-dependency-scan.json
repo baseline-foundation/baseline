@@ -7,7 +7,7 @@
   ],
   "severity": "high",
   "run": {
-    "command": "\"$BASELINE_HOME/tools/checks/dependency_scan.sh\"",
+    "command": "bash \"$BASELINE_HOME/tools/checks/dependency_scan.sh\"",
     "requires": [
       "git"
     ],

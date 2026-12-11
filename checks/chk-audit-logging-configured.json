@@ -6,7 +6,7 @@
     "BL-AU-01"
   ],
   "run": {
-    "command": "\"$BASELINE_HOME/tools/checks/audit_logging_configured.sh\"",
+    "command": "bash \"$BASELINE_HOME/tools/checks/audit_logging_configured.sh\"",
     "requires": [
       "grep"
     ],

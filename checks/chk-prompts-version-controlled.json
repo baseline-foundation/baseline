@@ -6,7 +6,7 @@
     "BL-AI-02"
   ],
   "run": {
-    "command": "\"$BASELINE_HOME/tools/checks/prompts_version_controlled.sh\"",
+    "command": "bash \"$BASELINE_HOME/tools/checks/prompts_version_controlled.sh\"",
     "requires": [
       "git",
       "grep"

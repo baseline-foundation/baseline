@@ -7,7 +7,7 @@
   ],
   "severity": "high",
   "run": {
-    "command": "\"$BASELINE_HOME/tools/checks/authorization_enforced.sh\"",
+    "command": "bash \"$BASELINE_HOME/tools/checks/authorization_enforced.sh\"",
     "requires": [
       "git",
       "grep"
