@@ -8,7 +8,7 @@ contact with the Foundation required.
 ## 1. Take the files
 
 ```bash
-git clone https://github.com/aorly22/baseline.git baseline
+git clone https://github.com/baseline-foundation/baseline.git baseline
 ```
 
 Or fetch just what you need — every file is served over HTTPS at
@@ -125,7 +125,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: git clone --depth 1 https://github.com/aorly22/baseline.git /tmp/baseline
+      - run: git clone --depth 1 https://github.com/baseline-foundation/baseline.git /tmp/baseline
       - run: python3 /tmp/baseline/tools/baseline-validate.py --target . --out artifact.json --report report.md
       - uses: actions/upload-artifact@v4
         with:
@@ -179,6 +179,40 @@ checkable.
 **Certified** requires execution and reporting controlled by someone other than you,
 plus assessor sign-off where a standard legally requires it. You cannot self-issue it.
 See [`brand/BRAND.md`](brand/BRAND.md).
+
+## 8b. When a check fails for the wrong reason
+
+A credential pattern matching a fixture in a redaction test, a port opened only in a test
+harness — a real failure of the check, not a defect in the system. Do not edit the fixture
+and do not teach the check to skip test paths: a real key in a test file is still a real
+leaked key, and that is a common way credentials escape.
+
+Record a deviation in `baseline-scope.json` instead:
+
+```json
+"deviations": {
+  "chk-ai-keys-not-in-source": [{
+    "type": "false-positive",
+    "paths": ["src/export-to-git.php"],
+    "justification": "Fixtures in the redaction self-test; never issued keys.",
+    "declared_by": "Dana Reyes, Head of Security",
+    "declared_on": "2026-12-11",
+    "expires": "2027-06-11"
+  }]
+}
+```
+
+What that does, and does not do:
+
+- the check still runs, still fails, and its output stays in the evidence index;
+- the control becomes **an exception with an accepted deviation** — never satisfied;
+- `--fail-on fail` stops treating it as a build break, so the check does not get deleted
+  out of frustration; `--fail-on any` still reports it;
+- the expiry is required and has no default. On expiry it lapses, the finding returns as
+  an ordinary exception, and someone looks again;
+- the report prints the deviation beside the raw output, because the validator cannot
+  verify the justification covers everything the check reported. That comparison is the
+  reviewer's, and §5.1 gives them both halves.
 
 ## 9. See what changed, then re-run only what moved
 

@@ -3,6 +3,127 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.4.0] — 2026-12-11
+
+Protocol 0.1.1 · crosswalk 0.2.0 · validator 0.6.0.
+
+Everything here came out of the first run against a real codebase that nobody had tuned
+for. The findings were almost all of one kind — a result that looked more definite than
+the evidence behind it — which is the failure mode this project exists to prevent, so
+they are fixed as defects rather than filed as improvements.
+
+**A check can no longer declare a control not applicable** (Protocol §6.15, conformance
+clause 12). Two checks returned NOT APPLICABLE when they found no infrastructure or
+dataset files, and the report duly excluded the controls — for a system whose scope file
+carried implementation statements for both. A check that finds nothing has established
+that it found nothing; a system provisioned elsewhere looks identical from where it
+stands. Exit code 3 is retired: the validator records it as inconclusive, with a note
+saying where the claim belongs, and the self-test fails any check script that still uses
+it. Attestations answering "not applicable" are treated the same way.
+
+**Four checks that passed on a word now parse structure.** They were matching keywords and
+reporting the match as evidence: a guardrail check that passed on weather-forecast files
+containing "blocked"; a prompt check that passed on status pages containing `system:`; an
+authorization check that passed on patch scripts mentioning authorization; a model-registry
+check that passed on field *names*, so `"evaluation": "none recorded"` satisfied it.
+
+- `chk-guardrail-logging-configured` reads the `guardrails` block of `ai-inventory.json`,
+  requires a control point that exists, an action on violation, and a log sink the control
+  point actually references.
+- `chk-prompts-version-controlled` requires prompt artifacts — tracked files whose purpose
+  is to hold prompt text, or paths the AI inventory declares — and fails on empty ones.
+- `chk-model-registry-versioned` parses the registry and rejects placeholder values:
+  `none`, `n/a`, `tbd`, `pending`, `not recorded` and the like are absences, not answers.
+- `chk-authorization-enforced` passes only on a policy artifact a policy engine evaluates
+  (OPA, Casbin, Cerbos, Oso). With keyword matches alone it returns inconclusive **and
+  prints them with file and line**, so a reviewer can settle in a minute what a pattern
+  cannot settle at all.
+
+**A check that cannot reach something says so.** `chk-tls-minimum-version` tested
+reachability first; run without network egress it had been reporting an endpoint that
+refuses TLS 1.0/1.1 and completes 1.2/1.3 as a failed handshake. A false fail is the mirror
+of a false pass and damages the record the same way. Partial coverage is no longer a pass
+either. `chk-mfa-enforced` now detects a personal account rather than returning an
+indefinite inconclusive, and says what would close it.
+
+**Added — attestation where a test cannot run** (Protocol §6.16, conformance clause 13).
+A deterministic check that comes back inconclusive can be answered by a signed attestation.
+The result is recorded as Examine/Interview, never as Test; the check's own output saying
+why it could not run stays in the record; and the report says at the point of the result
+that it rests on an assertion. This is what makes `chk-mfa-enforced` closable for an
+organization whose MFA is enforced at an identity provider no check can query.
+
+**Added — findings carry an owner.** Every finding and every POA&M item now resolves the
+`responsible_role` from the scope file through `roles` to a named party, instead of
+reporting `Owner: unassigned` beside a scope file that named someone for every control.
+The OSCAL POA&M carries it as `responsible-parties` with the party resolved in metadata.
+
+**Added — the record no longer leaks what it reports** (Protocol §6.17, conformance clause
+14). A committed `report.md` quotes check output, including the credential-shaped strings a
+secret scanner matched, so committing it made the next run fail on the report itself.
+Credential-shaped values are now masked wherever check output is reproduced — file and line
+survive, the value does not — and `output_paths` in the scope file declares where Baseline's
+own output lives so source scanning skips it. Declared exclusions are printed in §1 of every
+report: an exclusion the reader cannot see is indistinguishable from a blind spot. Paths are
+still never inferred, only declared (§6.14 is unchanged).
+
+**Fixed — `baseline-diff.py` crashed on a deviated artifact.** `SEVERITY_ORDER` predated
+`deviation-accepted`, so comparing two artifacts raised `ValueError` part way through. It
+now ranks an unknown status at the worst end and labels it as unrecognised, and a new
+self-test gate diffs an artifact in every status the validator can emit, plus one it cannot,
+so the two files cannot drift apart again.
+
+**Fixed — version strings disagreed.** `VERSION` said 0.1.0 while the changelog said 0.3.1,
+which makes an artifact citing a validator version unreproducible by anyone else. A
+self-test gate now checks `VERSION`, the newest changelog entry, `.well-known/baseline.json`,
+`catalog/crosswalk.json` and the version block in `index.html` against each other.
+
+**Fixed — a copy without executable bits ran no checks at all.** Check commands invoked
+their scripts directly, so they needed the executable bit set. Anyone who obtained Baseline
+as a zip — or through a filesystem that drops permission bits — got all sixteen
+deterministic checks back as inconclusive while the run still printed a tidy summary. That
+is the exact failure this project exists to catch, in its own distribution path. Every
+command now invokes the interpreter explicitly (`bash "$BASELINE_HOME/tools/checks/…"`),
+exit code 126 is reported with the reason rather than as a bare inconclusive, and a
+self-test gate rejects any check definition that shells out directly. Verified by stripping
+every executable bit from a copy and running it: sixteen of sixteen still execute.
+
+**Added — `schema/attestation.schema.json`.** The example used `"answer": "yes"` with nothing
+anywhere stating the allowed answers. There are two, and the schema says why there are not
+three.
+
+**Changed — the repository moved** to `baseline-foundation/baseline`, under its own GitHub
+organization. A specification published from an individual's account asks a reader to trust a
+person; one published from an organization asks them to trust a body that can take
+maintainers, outlive its founder and be audited.
+
+## [0.3.1] — 2026-12-11
+
+**Added — deviations.** A check can fail for a reason that is not a defect: a credential
+pattern matching a fixture in a redaction self-test, for instance. The answer is neither
+to edit the fixture nor to teach the check to skip test paths — a real key in a test file
+is still a real leaked key. A `deviations` block in `baseline-scope.json` now records that
+a named person accepted a failing result, with a justification, a date and a **required**
+expiry.
+
+- The check still runs, still fails, and its evidence stays in the index. A deviation adds
+  information; it never removes a result.
+- The control becomes `deviation-accepted` — an exception, **never satisfied**. Baseline
+  records that a human accepted a finding; it does not decide the finding was wrong.
+- Expiry is required with no default, and a lapsed deviation is reported as lapsed rather
+  than dropped. An incomplete one is reported and not applied.
+- Report §5.1 lists deviations beside the raw check output, because the validator cannot
+  verify a justification covers everything the check reported — a limitation now stated in
+  the spec and in the report's appendix.
+- OSCAL: the risk carries `status: deviation-approved` with a `risk-log` entry recording
+  who accepted it and why; the finding stays `not-satisfied`. (`risk` has no `remarks`
+  field — found by validation, not by reading.)
+- `--fail-on fail` no longer breaks on a deviated exception; `--fail-on any` still does.
+- Protocol §6.14 and conformance clause 11. New `schema/scope.schema.json`.
+- Self-test gate 8 asserts a deviation can never produce a satisfied control, that the
+  check's own result is untouched, that evidence is retained, and that expiry is enforced.
+- Validator 0.5.0.
+
 ## [0.3.0] — 2026-12-11
 
 Crosswalk 0.2.0. AI governance, the three missing checks, and the pieces the architecture

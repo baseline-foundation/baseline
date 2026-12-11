@@ -34,7 +34,7 @@ a relationship with the Baseline Foundation.
 ## Run it in two minutes
 
 ```bash
-git clone https://github.com/aorly22/baseline.git
+git clone https://github.com/baseline-foundation/baseline.git
 cd /path/to/your/project
 python3 /path/to/baseline/tools/baseline-validate.py \
   --target . \

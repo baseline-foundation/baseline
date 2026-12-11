@@ -459,7 +459,7 @@
         <a class="btn" href="#adopt">Get the files</a>
         <a class="btn btn--ghost" href="#implementation">Read the approach</a>
       </div>
-      <p class="note-line">Protocol 0.1.0 · Crosswalk 0.2.0 · Free to take and run — no account, no license fee.</p>
+      <p class="note-line">Protocol 0.1.1 · Crosswalk 0.2.0 · Free to take and run — no account, no license fee.</p>
 
       <div class="standards">
         <div class="std-head">
@@ -818,7 +818,7 @@
       <div class="res-grid">
         <a class="res rv" href="/spec/baseline-protocol-v0.1.md">
           <span class="kind">Specification · CC BY 4.0</span>
-          <h3>Baseline Protocol 0.1.0</h3>
+          <h3>Baseline Protocol 0.1.1</h3>
           <p>How controls are resolved, what counts as evidence, what each tier may claim, and the conformance rules an implementation has to meet.</p>
           <span class="path">/spec/baseline-protocol-v0.1.md</span>
         </a>
@@ -828,11 +828,11 @@
           <p>26 Baseline controls — including a ten-control AI family — mapped across eight frameworks: SP 800-53 r5, SP 800-171 r3, ISO 27001:2022, SOC 2, HIPAA, ISO 42001 and the NIST AI RMF.</p>
           <span class="path">/catalog/crosswalk.json</span>
         </a>
-        <a class="res rv" href="/tools/baseline-validate.py">
+        <a class="res rv" href="https://github.com/baseline-foundation/baseline/blob/main/tools/baseline-validate.py">
           <span class="kind">Code · Apache-2.0</span>
           <h3>Reference validator</h3>
           <p>Runs the registry against a repository from outside the build, aggregates to controls and standards, writes the artifact and report. Python 3.9, no dependencies.</p>
-          <span class="path">/tools/baseline-validate.py</span>
+          <span class="path">github.com/baseline-foundation/baseline → tools/baseline-validate.py</span>
         </a>
         <a class="res rv" href="/checks/">
           <span class="kind">Registry · 27 checks</span>
@@ -876,11 +876,11 @@
           <p>What a crosswalk change means for one system: regressions first, then what was remapped, then the exact checks to re-run. Produced by <code>tools/baseline-diff.py</code>.</p>
           <span class="path">/examples/example-impact-report.md</span>
         </a>
-        <a class="res rv" href="/tools/validate_oscal.py">
+        <a class="res rv" href="https://github.com/baseline-foundation/baseline/blob/main/tools/validate_oscal.py">
           <span class="kind">Verification · check our work</span>
           <h3>Validate the OSCAL yourself</h3>
           <p>Reads all four documents through the NIST models, then imports them into a scratch trestle workspace for the full validator set. A missing validator is a skip, never a pass.</p>
-          <span class="path">/tools/validate_oscal.py · tools/selftest.sh</span>
+          <span class="path">github.com/baseline-foundation/baseline → tools/</span>
         </a>
         <a class="res rv" href="/catalog/upstream.json">
           <span class="kind">Currency · verified monthly</span>
@@ -892,7 +892,7 @@
 
       <div class="clone rv">
         <span class="c"># take it</span><br>
-        git clone https://github.com/aorly22/baseline.git<br><br>
+        git clone https://github.com/baseline-foundation/baseline.git<br><br>
         <span class="c"># run it against your repo, from outside the build</span><br>
         python3 baseline/tools/baseline-validate.py --target . \<br>
         &nbsp;&nbsp;--subject <span class="p">"my-service"</span> --boundary <span class="p">"Production API and datastore"</span> \<br>
@@ -959,7 +959,7 @@
       </p>
       <div class="cta-row rv">
         <a class="btn" href="/ADOPTING.md">Adoption guide</a>
-        <a class="btn btn--ghost" href="https://github.com/aorly22/baseline">View the repository</a>
+        <a class="btn btn--ghost" href="https://github.com/baseline-foundation/baseline">View the repository</a>
       </div>
       <p class="site-line rv"><a class="site-link" href="https://thebaselinefoundation.org">thebaselinefoundation.org</a></p>
       <p class="note-line rv">Corrections to the crosswalk are the most useful contribution we can receive.</p>
@@ -975,7 +975,7 @@
       <span>Built on OSCAL &amp; the Secure Controls Framework</span>
     </div>
     <div class="frow">
-      <span>Protocol 0.1.0 · Crosswalk 0.2.0 (seed) · Verified 2026-12-11</span>
+      <span>Protocol 0.1.1 · Crosswalk 0.2.0 (seed) · Verified 2026-12-11</span>
       <span>Spec CC BY 4.0 · Code Apache-2.0 · Marks reserved</span>
       <span><a class="site-link" href="/.well-known/baseline.json">/.well-known/baseline.json</a></span>
     </div>

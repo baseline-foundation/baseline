@@ -1,0 +1,84 @@
+{
+  "$comment": "Baseline's own scope declaration. The Foundation runs the validator against this repository and publishes the result in registry/blr-baseline-foundation/. Nothing here is decorative: a project that asks adopters to declare their boundary, name their owners and justify their exclusions has no standing to leave its own blank. For the annotated template, see examples/baseline-scope.example.json.",
+
+  "subject": "baseline",
+  "boundary": "The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from.",
+
+  "output_paths": [],
+  "$output_paths_comment": "Empty on purpose. This repository does not commit its own assessment output — registry/blr-baseline-foundation/ holds a published record, not a working artifact, and the fixture credentials below are handled by a recorded deviation rather than by excluding the path. Excluding a path hides a real key committed there; a deviation leaves the finding visible and names who accepted it.",
+
+  "system": {
+    "status": "under-development",
+    "sensitivity": "low",
+    "information_types": [
+      {
+        "title": "Published specification and mappings",
+        "description": "The Protocol text, the crosswalk, the check registry and the reference tooling. All of it is intended to be public."
+      }
+    ]
+  },
+
+  "roles": [
+    {
+      "id": "maintainer",
+      "title": "Maintainer",
+      "party": "Ari Orlinsky"
+    }
+  ],
+
+  "components": [
+    {
+      "name": "specification",
+      "type": "documentation",
+      "description": "spec/, catalog/ and schema/ — the Protocol, the crosswalk and the record formats."
+    },
+    {
+      "name": "reference-tooling",
+      "type": "software",
+      "description": "tools/ — the validator, the OSCAL exporter, the impact diff and the check scripts. Runs on the assessed repository from outside it."
+    },
+    {
+      "name": "site",
+      "type": "service",
+      "description": "The static site at thebaselinefoundation.org, deployed from this tree."
+    }
+  ],
+
+  "implementation": {
+    "BL-CM-01": {
+      "statement": "Every change lands through a pull request. The self-validate workflow runs the full self-test, the reference validator and OSCAL validation on every push, and a failure blocks the merge. Dependabot opens update pull requests weekly.",
+      "responsible_role": "maintainer",
+      "status": "implemented",
+      "components": ["reference-tooling", "specification"]
+    },
+    "BL-AU-01": {
+      "statement": "GitHub records every push, pull request, workflow run and settings change in the organization audit log. The repository holds no runtime logs of its own because it runs nothing at runtime.",
+      "responsible_role": "maintainer",
+      "status": "implemented",
+      "components": ["specification"]
+    },
+    "BL-RA-01": {
+      "statement": "Dependabot scans the GitHub Actions workflows weekly; the reference tooling has no third-party runtime dependencies at all, by design, so that an adopter can read every line that produces their evidence.",
+      "responsible_role": "maintainer",
+      "status": "implemented",
+      "components": ["reference-tooling"]
+    }
+  },
+
+  "not_applicable": {},
+  "$not_applicable_comment": "Deliberately empty while the tooling is under development. Several controls currently report undetermined for this repository — infrastructure as code, encryption at rest, TLS configuration — and the honest reading is that they are untested here, not that they do not apply. Writing a justification to make a report look finished is the failure this project exists to prevent, and it would be visible in §3.2 of our own report.",
+
+  "deviations": {
+    "chk-ai-keys-not-in-source": [
+      {
+        "type": "false-positive",
+        "paths": ["tools/selftest_deviations.py", "examples/example-artifact.json"],
+        "justification": "The deviation self-test asserts that an accepted deviation never turns a failing check into a satisfied control. To do that it needs a check that genuinely fails, so it contains credential-shaped strings that are not credentials and never were — no provider ever issued them and no account exists to use them. The example artifact embeds the output of that self-test. The fixtures are not edited or moved to make the check pass, because a real key in a test file is still a real leaked key and teaching the check to skip test paths would hide it.",
+        "declared_by": "Ari Orlinsky, Maintainer",
+        "declared_on": "2026-12-11",
+        "expires": "2027-06-30"
+      }
+    ]
+  },
+  "$deviations_comment": "One deviation, for one check, covering two named files. The general secret check does not match these fixtures, so no deviation is declared for it — a deviation standing against a check that passes is clutter at best and a quiet licence at worst, and the report now flags any that are declared but unused."
+}

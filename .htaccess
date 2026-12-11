@@ -1,0 +1,19 @@
+# Baseline - thebaselinefoundation.org
+# Serve adoption-kit source files as readable text rather than downloads.
+#
+# Apache (cPanel) defaults .md, .py and .sh to application/octet-stream, which
+# makes every Adopt link download instead of display. GitHub Pages does not need
+# this file and ignores it.
+
+AddDefaultCharset UTF-8
+
+AddType text/plain .md
+AddType text/plain .markdown
+AddType text/plain .txt
+AddType text/plain .sh
+AddType text/plain .py
+AddType text/plain .example
+AddType text/yaml .yml
+AddType text/yaml .yaml
+AddType application/json .json
+AddType image/svg+xml .svg
