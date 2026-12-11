@@ -4,10 +4,14 @@
 /impact.md
 /oscal/
 
-# Local assessment inputs for whoever is running against this repo
-/attestations/
+# Local assessment inputs.
+#
+# This repository is both the tool and a subject: it carries baseline-scope.json and is
+# assessed by CI on every push. Its own attestations and endpoint declaration are
+# therefore COMMITTED, not ignored — an attestation that exists only on a maintainer's
+# laptop is not evidence, and a published record nobody can reproduce is a claim.
+# Adopters decide separately whether to commit theirs; see evidence/README.md.
 /evidence/dependency-scan.json
-/evidence/endpoints.txt
 
 # Tooling
 __pycache__/

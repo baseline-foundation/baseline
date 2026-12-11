@@ -3,6 +3,51 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.5.0] — 2026-12-11
+
+Protocol 0.1.1 · crosswalk 0.2.0 · validator 0.6.0.
+
+The Foundation's own published record went from 4 satisfied and 19 untested of 26, to
+**10 satisfied, 5 exceptions, 1 accepted deviation, 8 justified exclusions and 2
+untested**. Nothing was hidden to achieve that. The work was: scoping out what genuinely
+does not apply and writing down why, answering the judgment controls honestly, and fixing
+two checks that were reporting an absence of files as an absence of configuration.
+
+**Added — `AI-USE.md`.** Baseline publishes ten AI governance controls, so it now declares
+its own AI use: this repository is written with AI assistance, the assistance may not
+decide a control result, write an implementation statement or justify an exclusion, and
+authorship by a model transfers no responsibility. A project that asks others to declare
+how they use AI and does not declare its own is asking for a courtesy it will not extend.
+
+**Added — the Foundation's attestations are committed**, not ignored. Ten of them, each
+naming a human, a date and what was examined. Four say **no**: multi-factor authentication
+is not enabled on the only account that can publish, backups have never been restore-tested,
+the incident response process has never been exercised, and no remediation window is
+defined. Those are now exceptions with owners and due dates in the record, which is a
+better document than one that called them untested. `.gitignore` no longer excludes
+`attestations/` or `evidence/endpoints.txt` for this repository, because an attestation
+that exists only on a maintainer's laptop is not evidence.
+
+**Fixed — the Registry merged "not applicable" with "not tested".** The Protocol says those
+must never be conflated, and the Registry page conflated them, while dropping accepted
+deviations from the summary entirely so the counts did not add up to the control total. The
+entry now carries seven separate counts, `registry_entry.py` refuses to write an entry whose
+arithmetic does not reconcile, and the page explains what each one means and why a record
+showing its gaps is more credible than one without.
+
+**Fixed — two checks read an absence of files as a finding.** `chk-iac-present` looked only
+for Terraform, Kubernetes and Docker, so a system built and deployed by a pipeline — with
+its configuration sitting in `.github/workflows/` all along — was reported as having no
+baseline configuration. It now recognises CI pipeline definitions and web server config.
+`chk-branch-protection` reported "no approving review required" identically whether
+protection was absent or merely incomplete; it now lists what protection exists, and says
+plainly that a single maintainer cannot satisfy the control alone.
+
+**Fixed — the OSCAL plan of action carried a field OSCAL does not have.** `responsible-parties`
+is not valid on a `poam-item`; the owner now travels as namespaced properties with the role
+id and party uuid resolving against metadata. Caught by the validation gate, which is what
+it is for.
+
 ## [0.4.0] — 2026-12-11
 
 Protocol 0.1.1 · crosswalk 0.2.0 · validator 0.6.0.

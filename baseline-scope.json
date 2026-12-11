@@ -1,12 +1,9 @@
 {
   "$comment": "Baseline's own scope declaration. The Foundation runs the validator against this repository and publishes the result in registry/blr-baseline-foundation/. Nothing here is decorative: a project that asks adopters to declare their boundary, name their owners and justify their exclusions has no standing to leave its own blank. For the annotated template, see examples/baseline-scope.example.json.",
-
   "subject": "baseline",
   "boundary": "The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from.",
-
   "output_paths": [],
-  "$output_paths_comment": "Empty on purpose. This repository does not commit its own assessment output — registry/blr-baseline-foundation/ holds a published record, not a working artifact, and the fixture credentials below are handled by a recorded deviation rather than by excluding the path. Excluding a path hides a real key committed there; a deviation leaves the finding visible and names who accepted it.",
-
+  "$output_paths_comment": "Empty on purpose. This repository does not commit its own assessment output \u2014 registry/blr-baseline-foundation/ holds a published record, not a working artifact, and the fixture credentials below are handled by a recorded deviation rather than by excluding the path. Excluding a path hides a real key committed there; a deviation leaves the finding visible and names who accepted it.",
   "system": {
     "status": "under-development",
     "sensitivity": "low",
@@ -17,7 +14,6 @@
       }
     ]
   },
-
   "roles": [
     {
       "id": "maintainer",
@@ -25,17 +21,16 @@
       "party": "Ari Orlinsky"
     }
   ],
-
   "components": [
     {
       "name": "specification",
       "type": "documentation",
-      "description": "spec/, catalog/ and schema/ — the Protocol, the crosswalk and the record formats."
+      "description": "spec/, catalog/ and schema/ \u2014 the Protocol, the crosswalk and the record formats."
     },
     {
       "name": "reference-tooling",
       "type": "software",
-      "description": "tools/ — the validator, the OSCAL exporter, the impact diff and the check scripts. Runs on the assessed repository from outside it."
+      "description": "tools/ \u2014 the validator, the OSCAL exporter, the impact diff and the check scripts. Runs on the assessed repository from outside it."
     },
     {
       "name": "site",
@@ -43,42 +38,147 @@
       "description": "The static site at thebaselinefoundation.org, deployed from this tree."
     }
   ],
-
   "implementation": {
-    "BL-CM-01": {
-      "statement": "Every change lands through a pull request. The self-validate workflow runs the full self-test, the reference validator and OSCAL validation on every push, and a failure blocks the merge. Dependabot opens update pull requests weekly.",
+    "BL-AC-01": {
+      "statement": "The complete access list is one organization owner, reviewed at the creation of the baseline-foundation organization on 2026-12-11. No recurring review cadence is defined yet; the attestation expires 2027-06-30 to force the next one.",
       "responsible_role": "maintainer",
-      "status": "implemented",
-      "components": ["reference-tooling", "specification"]
+      "status": "partial"
+    },
+    "BL-AC-02": {
+      "statement": "Access is decided by GitHub organization membership and repository role, not by convention. The system itself makes no runtime authorization decision: it is a static site and a repository, with no authenticated users of its own.",
+      "responsible_role": "maintainer",
+      "status": "implemented"
+    },
+    "BL-AI-03": {
+      "statement": "No AI credential exists anywhere in the system, because nothing in the boundary calls a model. The credential-detection checks match fixture strings inside the deviation self-test \u2014 invented for the purpose, issued by nobody. Those fixtures are left in place and the finding is left standing under a recorded deviation, because a real key in a test file is still a real leaked key and teaching the check to skip test paths would conceal one.",
+      "responsible_role": "maintainer",
+      "status": "implemented"
+    },
+    "BL-AI-07": {
+      "statement": "AI assistance used to build this project is declared in AI-USE.md section 1 and is therefore known, sanctioned and disclosed rather than shadow. With commit rights held by one person this is self-knowledge, not a detection capability, and the attestation expires accordingly.",
+      "responsible_role": "maintainer",
+      "status": "partial"
+    },
+    "BL-AI-09": {
+      "statement": "AI-USE.md version 1.0, approved 2026-12-11, states what assistance is used, what it may not be used for \u2014 deciding a control result, writing an implementation statement, justifying an exclusion \u2014 and that authorship by a model transfers no responsibility. Everyone in scope has seen it; there is one of them.",
+      "responsible_role": "maintainer",
+      "status": "implemented"
     },
     "BL-AU-01": {
       "statement": "GitHub records every push, pull request, workflow run and settings change in the organization audit log. The repository holds no runtime logs of its own because it runs nothing at runtime.",
       "responsible_role": "maintainer",
       "status": "implemented",
-      "components": ["specification"]
+      "components": [
+        "specification"
+      ]
+    },
+    "BL-AU-02": {
+      "statement": "Not implemented. GitHub retains an organization audit log and the full Actions history, so the events exist and are reviewable, but no review cadence is defined and none has been performed. BL-AU-01 covers the logs existing; this control covers somebody looking at them, and nobody does.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-CM-01": {
+      "statement": "Every change lands through a pull request. The self-validate workflow runs the full self-test, the reference validator and OSCAL validation on every push, and a failure blocks the merge. Dependabot opens update pull requests weekly.",
+      "responsible_role": "maintainer",
+      "status": "implemented",
+      "components": [
+        "reference-tooling",
+        "specification"
+      ]
+    },
+    "BL-CM-02": {
+      "statement": "The default branch carries protection: the self-validation workflow must pass before a change can land, force pushes and branch deletion are blocked, and the rules are enforced for administrators. It does NOT require an approving review, because the project currently has one maintainer and nobody else can supply one. This control is reported as an exception rather than scoped out, because the gap is real: a single person can land a change to a published specification unreviewed. Closing it means recruiting a second maintainer with merge rights, not changing a setting.",
+      "responsible_role": "maintainer",
+      "status": "partial",
+      "components": [
+        "specification",
+        "reference-tooling"
+      ]
+    },
+    "BL-CM-03": {
+      "statement": "The reference tooling is Python standard library and POSIX shell with no third-party runtime dependency, and the published site is static files with no server-side execution. There is no service surface to reduce because none was added.",
+      "responsible_role": "maintainer",
+      "status": "implemented",
+      "components": [
+        "reference-tooling",
+        "site"
+      ]
+    },
+    "BL-CP-01": {
+      "statement": "Not implemented. The repository exists on GitHub and in local clones, and the site is deployed by hand from an archive, so recovery depends on a manual procedure nobody has rehearsed. Redundancy is not a tested restore.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-IA-01": {
+      "statement": "Not implemented. Two-factor authentication is not enabled on the sole account holding push and organization-owner rights. One unprotected credential controls a published specification and the body that owns it. Remediation requires nothing but doing it.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-IA-02": {
+      "statement": "No credential of any kind is required to run Baseline, so the system holds none. Two secret-detection checks run against every commit. Both match the fixture strings in the deviation self-test, which are recorded as an accepted deviation rather than hidden, because a real key in a test file is still a real leaked key and teaching the check to skip test paths would conceal one.",
+      "responsible_role": "maintainer",
+      "status": "implemented",
+      "components": [
+        "reference-tooling"
+      ]
+    },
+    "BL-IR-01": {
+      "statement": "Partially implemented. SECURITY.md sets out how to report a vulnerability and how the project responds, and names a false pass as the most serious defect class. The process has never been exercised, by incident or tabletop, so nobody knows whether it works.",
+      "responsible_role": "maintainer",
+      "status": "partial"
+    },
+    "BL-PL-01": {
+      "statement": "Three policies are published, version controlled and approved by the maintainer within their review periods: SECURITY.md, CONTRIBUTING.md and AI-USE.md. No wider information-security policy set exists, which is proportionate to a boundary containing a specification and a static site.",
+      "responsible_role": "maintainer",
+      "status": "implemented"
     },
     "BL-RA-01": {
       "statement": "Dependabot scans the GitHub Actions workflows weekly; the reference tooling has no third-party runtime dependencies at all, by design, so that an adopter can read every line that produces their evidence.",
       "responsible_role": "maintainer",
       "status": "implemented",
-      "components": ["reference-tooling"]
+      "components": [
+        "reference-tooling"
+      ]
+    },
+    "BL-SC-01": {
+      "statement": "thebaselinefoundation.org is served over TLS by the hosting provider, with HTTP redirected to HTTPS. The endpoint is declared in evidence/endpoints.txt and tested on every CI run, which refuses the result if TLS 1.1 completes or if TLS 1.2 does not.",
+      "responsible_role": "maintainer",
+      "status": "implemented",
+      "components": [
+        "site"
+      ]
+    },
+    "BL-SI-01": {
+      "statement": "Partially implemented. Findings have in practice been remediated the same day \u2014 three dependency pull requests and nine reported defects on 2026-12-11 \u2014 but no severity scheme or remediation window is written down. Prompt because the maintainer is attentive, which is a habit rather than a control.",
+      "responsible_role": "maintainer",
+      "status": "partial"
     }
   },
-
-  "not_applicable": {},
-  "$not_applicable_comment": "Deliberately empty while the tooling is under development. Several controls currently report undetermined for this repository — infrastructure as code, encryption at rest, TLS configuration — and the honest reading is that they are untested here, not that they do not apply. Writing a justification to make a report look finished is the failure this project exists to prevent, and it would be visible in §3.2 of our own report.",
-
+  "$not_applicable_comment": "Each exclusion is a claim this project makes and must defend, not a way of shortening the list. The test applied to every one of them: could a reasonable assessor read the boundary above and disagree? Where the answer was yes, the control stays in scope and is reported as untested or as an exception, however that reads. Seven AI controls are excluded because the system operates no model \u2014 the repository documents AI governance, which is not the same as doing AI. Two AI controls are deliberately NOT excluded (BL-AI-07, BL-AI-09): they ask whether the people building this use AI tools, and they do.",
+  "not_applicable": {
+    "BL-AI-01": "No AI system, model or agent is in scope. The repository publishes a crosswalk covering AI governance controls and a check registry that tests for them; it operates none itself. An inventory of nothing is not evidence of anything.",
+    "BL-AI-02": "No model, prompt or inference configuration exists in the boundary. The reference tooling is deterministic Python and shell with no model call anywhere in it \u2014 deliberately, so that an adopter can read every line that produces their evidence.",
+    "BL-AI-04": "Adversarial testing presumes a model to test. The tooling has no inference path and no prompt surface; the thing worth attacking here is the crosswalk's correctness, which is handled by review and by the check-defect issue template, not by red-teaming.",
+    "BL-AI-05": "No guardrail exists because no model output is accepted or refused anywhere in the system. Declaring one to satisfy the control would be inventing a control point that does not exist.",
+    "BL-AI-06": "No third-party model or AI service is a supplier to this system. GitHub and the hosting provider are suppliers, and they are covered by the supply-chain and availability controls rather than this one.",
+    "BL-AI-08": "An AI incident scenario presumes an AI system that could have one. BL-IR-01 covers incident response for the system that does exist.",
+    "BL-AI-10": "No training or fine-tuning data exists. Nothing in the boundary trains, tunes or embeds anything.",
+    "BL-SC-02": "Everything the system holds at rest is published deliberately: the specification, the crosswalk, the check registry, the tooling and the site. There is no non-public data store in the boundary, so there is nothing whose confidentiality encryption at rest would protect. Note what this exclusion does NOT cover \u2014 the hosting account's own credentials sit outside this boundary and are the hosting provider's control, not ours."
+  },
   "deviations": {
     "chk-ai-keys-not-in-source": [
       {
         "type": "false-positive",
-        "paths": ["tools/selftest_deviations.py", "examples/example-artifact.json"],
-        "justification": "The deviation self-test asserts that an accepted deviation never turns a failing check into a satisfied control. To do that it needs a check that genuinely fails, so it contains credential-shaped strings that are not credentials and never were — no provider ever issued them and no account exists to use them. The example artifact embeds the output of that self-test. The fixtures are not edited or moved to make the check pass, because a real key in a test file is still a real leaked key and teaching the check to skip test paths would hide it.",
+        "paths": [
+          "tools/selftest_deviations.py",
+          "examples/example-artifact.json"
+        ],
+        "justification": "The deviation self-test asserts that an accepted deviation never turns a failing check into a satisfied control. To do that it needs a check that genuinely fails, so it contains credential-shaped strings that are not credentials and never were \u2014 no provider ever issued them and no account exists to use them. The example artifact embeds the output of that self-test. The fixtures are not edited or moved to make the check pass, because a real key in a test file is still a real leaked key and teaching the check to skip test paths would hide it.",
         "declared_by": "Ari Orlinsky, Maintainer",
         "declared_on": "2026-12-11",
         "expires": "2027-06-30"
       }
     ]
   },
-  "$deviations_comment": "One deviation, for one check, covering two named files. The general secret check does not match these fixtures, so no deviation is declared for it — a deviation standing against a check that passes is clutter at best and a quiet licence at worst, and the report now flags any that are declared but unused."
+  "$deviations_comment": "One deviation, for one check, covering two named files. The general secret check does not match these fixtures, so no deviation is declared for it \u2014 a deviation standing against a check that passes is clutter at best and a quiet licence at worst, and the report now flags any that are declared but unused."
 }
