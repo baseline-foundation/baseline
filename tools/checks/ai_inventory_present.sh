@@ -1,9 +1,28 @@
 #!/usr/bin/env bash
 set -uo pipefail
+. "${BASELINE_HOME:?BASELINE_HOME not set}/tools/checks/_lib.sh"
 command -v git >/dev/null 2>&1 || { echo "INCONCLUSIVE: git not on PATH"; exit 2; }
-inv=$(git ls-files | grep -iE '(ai[-_]inventory|ai/inventory|models?[-_]inventory|agents?[-_]inventory)\.(json|ya?ml|csv|md)$' || true)
+git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "INCONCLUSIVE: not a git work tree, so no file list can be read — an empty list is not an absence of files"; exit 2; }
+
+files=$(git ls-files | grep -vE '(^|/)(vendor|node_modules|third_party)/' || true)
+[ -z "$files" ] && { echo "INCONCLUSIVE: no tracked files"; exit 2; }
+
+inv=$(printf '%s\n' "$files" | grep -iE '(ai[-_]inventory|ai/inventory|models?[-_]inventory|agents?[-_]inventory)\.(json|ya?ml|csv|md)$' || true)
 if [ -z "$inv" ]; then
-  echo "FAIL: no AI system or agent inventory tracked in source (expected ai-inventory.json|yaml or ai/inventory.*)"; exit 1
+  uses_ai=$(baseline_uses_ai "$files")
+  if [ -z "$uses_ai" ]; then
+    echo "INCONCLUSIVE: no AI inventory is tracked, and no AI client library is referenced"
+    echo "in source either. Nothing here distinguishes a system that uses no AI from one"
+    echo "that reaches a model over plain HTTP. If nothing in scope uses a model, scope the"
+    echo "control out in baseline-scope.json with a justification; chk-shadow-ai-detection"
+    echo "is the judgment check that asks a human the same question."
+    exit 2
+  fi
+  echo "FAIL: this system references an AI client library but tracks no inventory of what"
+  echo "it runs, for what purpose, and who owns it. Expected ai-inventory.json|yaml or"
+  echo "ai/inventory.*. Referenced in:"
+  echo "$uses_ai" | head -5
+  exit 1
 fi
 missing=0
 for f in $inv; do

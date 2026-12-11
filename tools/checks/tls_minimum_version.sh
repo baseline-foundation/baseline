@@ -1,22 +1,63 @@
 #!/usr/bin/env bash
+# Reachability first. An endpoint this workspace cannot reach has told us nothing about
+# its TLS configuration, and reporting that as a failed handshake is a false finding —
+# the mirror image of a false pass, and just as damaging to the record.
 set -uo pipefail
+. "${BASELINE_HOME:?BASELINE_HOME not set}/tools/checks/_lib.sh"
 command -v openssl >/dev/null 2>&1 || { echo "INCONCLUSIVE: openssl not on PATH"; exit 2; }
+
 list=evidence/endpoints.txt
-[ -f "$list" ] || { echo "INCONCLUSIVE: no $list — nothing declared in scope"; exit 2; }
-fail=0; checked=0
+[ -f "$list" ] || { echo "INCONCLUSIVE: no $list — no endpoints declared in scope"; exit 2; }
+
+fail=0; passed=0; unreachable=0
+
+reachable() {   # TCP and a TLS hello got through, whatever version was negotiated
+  echo | timeout 15 openssl s_client -connect "$1:443" 2>&1 | grep -q 'CONNECTED('
+}
+
 while read -r host; do
   [ -z "$host" ] && continue
   case "$host" in \#*) continue ;; esac
-  checked=$((checked+1))
-  if echo | timeout 15 openssl s_client -connect "$host:443" -tls1_1 >/dev/null 2>&1; then
-    echo "FAIL: $host accepted TLS 1.1"; fail=1; continue
+
+  if ! reachable "$host"; then
+    echo "INCONCLUSIVE: $host could not be reached from this workspace — no TLS conclusion"
+    echo "  (network egress may be restricted here; run this check from a host that can"
+    echo "   reach the endpoint, or record the result by attestation)"
+    unreachable=$((unreachable+1))
+    continue
   fi
-  if echo | timeout 15 openssl s_client -connect "$host:443" -tls1_2 >/dev/null 2>&1; then
-    echo "ok: $host refuses TLS 1.1, completes TLS 1.2+"
+
+  old=$(echo | timeout 15 openssl s_client -connect "$host:443" -tls1_1 2>&1 || true)
+  if printf '%s' "$old" | grep -qiE 'unknown option|unrecognized|not supported'; then
+    echo "INCONCLUSIVE: $host — this openssl build cannot offer TLS 1.1, so a refusal"
+    echo "  cannot be distinguished from an unsupported probe"
+    unreachable=$((unreachable+1))
+    continue
+  fi
+  if printf '%s' "$old" | grep -q 'Cipher is' && ! printf '%s' "$old" | grep -qi 'Cipher is (NONE)'; then
+    echo "FAIL: $host completed a TLS 1.1 handshake"
+    fail=1
+    continue
+  fi
+
+  new=$(echo | timeout 15 openssl s_client -connect "$host:443" -tls1_2 2>&1 || true)
+  if printf '%s' "$new" | grep -q 'Cipher is' && ! printf '%s' "$new" | grep -qi 'Cipher is (NONE)'; then
+    echo "ok: $host refuses TLS 1.1 and completes TLS 1.2 or higher"
+    passed=$((passed+1))
   else
-    echo "FAIL: $host did not complete a TLS 1.2+ handshake"; fail=1
+    echo "FAIL: $host is reachable but completed no TLS 1.2+ handshake"
+    fail=1
   fi
 done < "$list"
-[ "$checked" -eq 0 ] && { echo "INCONCLUSIVE: endpoint list empty"; exit 2; }
+
 [ "$fail" -eq 1 ] && exit 1
-echo "PASS: $checked endpoint(s) negotiate TLS 1.2 or higher"
+if [ "$passed" -eq 0 ]; then
+  echo "INCONCLUSIVE: no endpoint could be tested ($unreachable unreachable or unprobeable)"
+  exit 2
+fi
+if [ "$unreachable" -gt 0 ]; then
+  echo "INCONCLUSIVE: $passed endpoint(s) negotiate TLS 1.2 or higher, but $unreachable"
+  echo "could not be reached — a partial result is not a pass for the control"
+  exit 2
+fi
+echo "PASS: $passed endpoint(s) refuse TLS 1.1 and negotiate TLS 1.2 or higher"

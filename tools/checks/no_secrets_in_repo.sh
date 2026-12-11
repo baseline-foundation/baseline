@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Exit 0 pass, 1 fail, 2 inconclusive.
 set -uo pipefail
+. "${BASELINE_HOME:?BASELINE_HOME not set}/tools/checks/_lib.sh"
 command -v git >/dev/null 2>&1 || { echo "git not available"; exit 2; }
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "not a git work tree"; exit 2; }
 
@@ -10,6 +11,8 @@ while IFS= read -r f; do
   case "$f" in
     *.lock|*.sum|*.min.js|*.map|attestations/*|evidence/*) continue ;;
   esac
+  # Baseline's own committed output quotes what this check matched last time.
+  baseline_is_output_path "$f" && continue
   if grep -InE "$PATTERNS" -- "$f" 2>/dev/null | grep -vE 'EXAMPLE|PLACEHOLDER|CHANGEME|\$\{|<[A-Z_]+>'; then
     hits=$((hits+1))
   fi

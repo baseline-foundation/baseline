@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail
 command -v git >/dev/null 2>&1 || { echo "INCONCLUSIVE: git not on PATH"; exit 2; }
+git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "INCONCLUSIVE: not a git work tree, so no file list can be read — an empty list is not an absence of files"; exit 2; }
 iac=$(git ls-files | grep -E '(\.tf$|\.tfvars$|\.ya?ml$|Dockerfile|docker-compose\.ya?ml$|template\.ya?ml$)' || true)
 [ -z "$iac" ] && { echo "INCONCLUSIVE: no tracked infrastructure declarations to inspect"; exit 2; }
 
