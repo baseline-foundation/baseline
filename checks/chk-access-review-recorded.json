@@ -1,0 +1,14 @@
+{
+  "id": "chk-access-review-recorded",
+  "title": "Access was reviewed within the defined period and the outcome recorded",
+  "kind": "judgment",
+  "controls": [
+    "BL-AC-01"
+  ],
+  "question": "Within the last review period, did an accountable owner review every account with access to the system boundary, and is the outcome \u2014 including revocations \u2014 recorded?",
+  "evidence": {
+    "expect": "A dated review record naming the reviewer, the accounts examined, and each decision.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-access-review-recorded.json"
+}

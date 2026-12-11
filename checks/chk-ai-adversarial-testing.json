@@ -1,0 +1,15 @@
+{
+  "id": "chk-ai-adversarial-testing",
+  "title": "Adversarial testing has been performed and the findings actioned",
+  "kind": "judgment",
+  "controls": [
+    "BL-AI-04"
+  ],
+  "severity": "high",
+  "question": "Within the last twelve months, was this system tested adversarially \u2014 prompt injection, jailbreak, training-data extraction, tool misuse \u2014 and were the findings either fixed or accepted with a recorded reason?",
+  "evidence": {
+    "expect": "A dated test report naming scope, techniques attempted, findings and their disposition.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-ai-adversarial-testing.json"
+}

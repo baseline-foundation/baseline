@@ -1,0 +1,14 @@
+{
+  "id": "chk-remediation-sla",
+  "title": "Findings are remediated within the defined window",
+  "kind": "judgment",
+  "controls": [
+    "BL-SI-01"
+  ],
+  "question": "For findings opened in the last period, were severities assigned and deadlines met \u2014 and where missed, is there a recorded, time-bounded exception approved by an accountable role?",
+  "evidence": {
+    "expect": "Findings list with severity, opened date, closed date or approved exception.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-remediation-sla.json"
+}

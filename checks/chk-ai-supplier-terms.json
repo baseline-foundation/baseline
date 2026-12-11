@@ -1,0 +1,15 @@
+{
+  "id": "chk-ai-supplier-terms",
+  "title": "AI suppliers are classified and their terms recorded",
+  "kind": "judgment",
+  "controls": [
+    "BL-AI-06"
+  ],
+  "severity": "high",
+  "question": "For every third-party model or AI service in the inventory, has it been classified as a subservice organization (carved out or included), and do the signed terms state retention and whether your data trains their models?",
+  "evidence": {
+    "expect": "Supplier list with classification, signed terms or DPA reference, and the retention and training clauses.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-ai-supplier-terms.json"
+}

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baseline Registry</title>
+<link rel="icon" href="/brand/baseline-verified-attested.svg" type="image/svg+xml">
+<style>
+  :root{--paper:#F7F4ED;--paper2:#FCFAF5;--paper3:#F1ECE1;--ink:#161D2B;--ink2:#2B3444;--soft:#4C5566;
+    --mute:#7A8496;--rule:#DCD5C6;--accent:#B5763A;--verify:#1E6B4B;--bronze:#A9782A;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.62}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+  a{color:inherit}
+  header{border-bottom:1px solid var(--rule);padding:20px 0}
+  .bar{display:flex;align-items:center;gap:26px}
+  .mark{text-decoration:none;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:16px}
+  .mark .d{color:var(--accent)}
+  nav{margin-left:auto;display:flex;gap:22px}
+  nav a{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--soft)}
+  nav a:hover{color:var(--ink)}
+  h1{font-size:clamp(30px,4.4vw,46px);margin:52px 0 0;letter-spacing:-.025em}
+  .lede{margin:20px 0 0;max-width:70ch;font-size:18.5px;color:var(--ink2)}
+  .status{margin-top:24px;border:1px solid var(--rule);border-left:3px solid var(--bronze);
+    background:var(--paper2);padding:18px 20px;font-size:16px;color:var(--soft);max-width:80ch}
+  .status b{color:var(--ink)}
+  table{width:100%;border-collapse:collapse;margin:40px 0 10px;background:var(--paper2);border:1px solid var(--rule)}
+  th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--mute);padding:14px 14px;border-bottom:2px solid var(--ink);font-weight:500}
+  td{padding:16px 14px;border-top:1px solid var(--rule);font-size:15.5px;color:var(--soft);vertical-align:top}
+  td.s{color:var(--ink);font-weight:700}
+  code{font-family:var(--mono);font-size:12px}
+  .tier{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+    border:1px solid var(--rule);padding:3px 7px;white-space:nowrap}
+  .tier.attested{color:var(--verify);border-color:rgba(30,107,75,.4)}
+  .tier.certified{color:var(--bronze);border-color:rgba(169,120,42,.45)}
+  .nums{font-family:var(--mono);font-size:12px;white-space:nowrap}
+  .ok{color:var(--verify)} .ex{color:#A3302A} .nt{color:var(--mute)}
+  .links a{font-family:var(--mono);font-size:11px;color:var(--accent);text-decoration:none;display:block;margin-bottom:3px}
+  .links a:hover{text-decoration:underline}
+  .how{margin:46px 0 0;padding:26px 0 0;border-top:2px solid var(--ink)}
+  .how h2{font-size:24px;margin:0 0 14px}
+  .how p{max-width:76ch;color:var(--soft);margin:0 0 14px}
+  pre{background:var(--ink);color:var(--paper);padding:18px 20px;overflow-x:auto;font-family:var(--mono);font-size:12.5px;line-height:1.8}
+  footer{border-top:1px solid var(--rule);margin-top:48px;padding:22px 0 60px;font-family:var(--mono);
+    font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);
+    display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+  #err{display:none;color:#A3302A;font-family:var(--mono);font-size:13px;margin-top:20px}
+  @media(max-width:760px){td,th{padding:11px 8px;font-size:14px}nav{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="mark" href="/"><span class="d">—</span> Baseline</a>
+  <nav>
+    <a href="/#architecture">Architecture</a><a href="/#tiers">Verification</a>
+    <a href="/#adopt">Adopt</a><a href="/pricing/">Current</a>
+  </nav>
+</div></header>
+
+<div class="wrap">
+  <h1>Registry</h1>
+  <p class="lede">
+    A public record of systems evidenced against the Baseline crosswalk. Every entry is a
+    pointer to evidence, not a certification: the artifact is fetchable, its digest is
+    published, and you can re-run the validator against it yourself.
+  </p>
+  <div class="status" id="status">Loading…</div>
+
+  <table>
+    <thead><tr><th>System</th><th>Tier</th><th>Boundary</th><th>Results</th><th>Run</th><th>Evidence</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p id="err"></p>
+
+  <div class="how">
+    <h2>What an entry does and does not say</h2>
+    <p>
+      <b>It says:</b> this system, with this boundary, was evidenced against this crosswalk
+      version on this date, by this executor, with these results — and here is the artifact,
+      with its digest, so you can check.
+    </p>
+    <p>
+      <b>It does not say</b> the system is compliant with any framework, that the Foundation
+      vouches for it, or that anything was certified. An Attested entry is self-run and
+      self-reported; that is stated on its face. A Certified entry additionally carries the
+      assessor who signed and under what licence, and cannot be self-issued.
+    </p>
+    <p>
+      Entries expire on drift as well as on time. A new crosswalk version or a new commit
+      supersedes an entry, which is why <code>stale_after</code> is short.
+    </p>
+    <h2>Publishing an entry</h2>
+    <pre>python3 tools/registry_entry.py artifact.json \
+    --id blr-your-system --artifact-url https://you.example/baseline/artifact.json</pre>
+    <p>
+      Host the artifact yourself and open a pull request adding the entry to
+      <a href="/registry/index.json">index.json</a>. The Foundation checks that the digest
+      matches the artifact at the URL and that the entry's claims match the artifact's
+      contents — nothing more, and it says so.
+    </p>
+  </div>
+</div>
+
+<footer><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;width:100%">
+  <span>Baseline Registry · entries are self-published</span>
+  <span><a href="/registry/schema.json" style="color:inherit">schema.json</a></span>
+  <span><a href="/registry/index.json" style="color:inherit">index.json</a></span>
+</div></footer>
+
+<script>
+  var esc = function(s){ var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
+  fetch('/registry/index.json').then(function(r){
+    if (!r.ok) throw new Error('registry index unavailable (' + r.status + ')');
+    return r.json();
+  }).then(function(d){
+    document.getElementById('status').innerHTML =
+      '<b>Status:</b> ' + esc(d.status) + ' · registry ' + esc(d.registry_version) +
+      ' · updated ' + esc(d.updated);
+    var rows = (d.entries || []).map(function(e){
+      var s = e.summary || {};
+      return '<tr>' +
+        '<td class="s">' + esc(e.subject) + (e.organization ? '<br><span style="font-weight:400;color:#7A8496;font-size:13px">' + esc(e.organization) + '</span>' : '') + '</td>' +
+        '<td><span class="tier ' + esc(e.tier) + '">' + esc(e.tier) + '</span></td>' +
+        '<td>' + esc(e.boundary) + '</td>' +
+        '<td class="nums"><span class="ok">' + esc(s.satisfied) + ' satisfied</span><br>' +
+          '<span class="ex">' + esc(s.exceptions) + ' exception(s)</span><br>' +
+          '<span class="nt">' + esc(s.not_tested) + ' not tested</span><br>' +
+          '<span class="nt">of ' + esc(s.controls) + ' controls</span></td>' +
+        '<td class="nums">' + esc((e.run_finished || '').slice(0,10)) +
+          '<br><span class="nt">crosswalk ' + esc(e.crosswalk_version) + ' (' + esc(e.crosswalk_status) + ')</span>' +
+          '<br><span class="nt">stale after ' + esc(e.stale_after) + '</span></td>' +
+        '<td class="links">' +
+          (e.artifact ? '<a href="' + esc(e.artifact) + '">artifact.json</a>' : '') +
+          (e.report ? '<a href="' + esc(e.report) + '">report.md</a>' : '') +
+          '<span class="nt" style="font-family:var(--mono);font-size:10px">sha256 ' + esc((e.artifact_sha256||'').slice(0,12)) + '…</span>' +
+        '</td></tr>';
+    }).join('');
+    document.getElementById('rows').innerHTML = rows ||
+      '<tr><td colspan="6" style="text-align:center;padding:40px">No entries yet.</td></tr>';
+  }).catch(function(e){
+    document.getElementById('status').textContent = 'Registry index could not be loaded.';
+    var err = document.getElementById('err');
+    err.style.display = 'block';
+    err.textContent = String(e.message || e);
+  });
+</script>
+</body>
+</html>

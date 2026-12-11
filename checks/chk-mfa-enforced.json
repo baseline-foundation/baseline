@@ -1,0 +1,20 @@
+{
+  "id": "chk-mfa-enforced",
+  "title": "Multi-factor authentication is enforced for privileged access",
+  "kind": "deterministic",
+  "controls": [
+    "BL-IA-01"
+  ],
+  "severity": "high",
+  "run": {
+    "command": "\"$BASELINE_HOME/tools/checks/mfa_enforced.sh\"",
+    "requires": [
+      "gh"
+    ],
+    "timeout_seconds": 60
+  },
+  "evidence": {
+    "expect": "The identity provider or code-hosting organization reports MFA required for all members. Inconclusive when the provider cannot be queried.",
+    "cite": "command-output"
+  }
+}

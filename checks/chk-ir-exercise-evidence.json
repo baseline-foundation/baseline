@@ -1,0 +1,14 @@
+{
+  "id": "chk-ir-exercise-evidence",
+  "title": "The incident response process has been exercised",
+  "kind": "judgment",
+  "controls": [
+    "BL-IR-01"
+  ],
+  "question": "Within the last twelve months, was the incident response process exercised or invoked, and were lessons recorded and assigned?",
+  "evidence": {
+    "expect": "An exercise or incident record with timeline, participants and follow-up actions.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-ir-exercise-evidence.json"
+}

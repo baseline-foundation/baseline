@@ -1,0 +1,21 @@
+{
+  "id": "chk-encryption-at-rest",
+  "title": "Stored data is declared encrypted",
+  "kind": "deterministic",
+  "controls": [
+    "BL-SC-02"
+  ],
+  "severity": "high",
+  "run": {
+    "command": "\"$BASELINE_HOME/tools/checks/encryption_at_rest.sh\"",
+    "requires": [
+      "git",
+      "grep"
+    ],
+    "timeout_seconds": 90
+  },
+  "evidence": {
+    "expect": "Every tracked datastore or bucket declaration enables encryption, and none disables it explicitly.",
+    "cite": "file-and-line"
+  }
+}

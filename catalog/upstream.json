@@ -1,0 +1,134 @@
+{
+  "$comment": "Upstream sources the Baseline crosswalk is pinned to. Re-verified on the cadence in verification.cadence; see .github/workflows/upstream-check.yml.",
+  "schema": "https://thebaselinefoundation.org/schema/upstream.schema.json",
+  "baseline_protocol_version": "0.1.0",
+  "verification": {
+    "last_verified": "2026-12-11",
+    "verified_by": "Baseline Foundation",
+    "cadence": "monthly",
+    "method": "Release pages and publisher sites checked for a newer version than the pin below. AI sources were checked against secondary reporting (advisory and vendor analysis) rather than the primary standards bodies, and are marked accordingly \u2014 confirm before relying on them."
+  },
+  "upstream": [
+    {
+      "id": "nist-sp-800-53",
+      "name": "NIST SP 800-53 security and privacy controls",
+      "pinned_version": "Rev. 5.2.0",
+      "status": "current",
+      "source": "https://github.com/usnistgov/oscal-content",
+      "notes": "Patch release 5.2.0 is the content NIST publishes in OSCAL. FedRAMP's 2026 control reference cites catalog version 5.2.0, last modified 2026-05-11."
+    },
+    {
+      "id": "oscal",
+      "name": "OSCAL (Open Security Controls Assessment Language)",
+      "pinned_version": "1.2.3",
+      "status": "current",
+      "released": "2026-08-07",
+      "source": "https://github.com/usnistgov/OSCAL/releases",
+      "notes": "Artifact records target the OSCAL 1.2.x assessment-results model."
+    },
+    {
+      "id": "oscal-content",
+      "name": "NIST OSCAL content release",
+      "pinned_version": "1.6.0",
+      "status": "current",
+      "released": "2026-10-22",
+      "source": "https://github.com/usnistgov/oscal-content/releases",
+      "notes": "Provides SP 800-53 v5.2.0 content published against OSCAL 1.2.3."
+    },
+    {
+      "id": "nist-sp-800-171",
+      "name": "NIST SP 800-171 protecting CUI",
+      "pinned_version": "Rev. 3",
+      "status": "current",
+      "source": "https://csrc.nist.gov/pubs/sp/800/171/r3/final",
+      "notes": "Rev. 3 renumbers requirements to the 03.xx.xx form used in this crosswalk. DoD contract clauses may still reference Rev. 2 during the CMMC phase-in \u2014 confirm which revision your contract invokes."
+    },
+    {
+      "id": "scf",
+      "name": "Secure Controls Framework",
+      "pinned_version": "2026.3",
+      "status": "current",
+      "source": "https://securecontrolsframework.com/",
+      "notes": "Announced 2026-09-29; 1,591 controls across 34 domains, adding the Quantum Security (QTS) domain. SCF publishes quarterly."
+    },
+    {
+      "id": "fedramp",
+      "name": "FedRAMP",
+      "pinned_version": "2026 Consolidated Rules (Rev5 and 20x tracks)",
+      "status": "current",
+      "source": "https://www.fedramp.gov/2026/reference/controls/",
+      "notes": "Rev5 reference cites SP 800-53 catalog 5.2.0 against OSCAL 1.2.2. Two parallel tracks exist under the 2026 rules; confirm which track and class applies before claiming coverage."
+    },
+    {
+      "id": "iso-27001",
+      "name": "ISO/IEC 27001 information security management",
+      "pinned_version": "2022 (incl. Amd 1:2024)",
+      "status": "current",
+      "source": "https://www.iso.org/standard/27001",
+      "notes": "Annex A reference numbers in this crosswalk use the 2022 structure (A.5\u2013A.8)."
+    },
+    {
+      "id": "soc2",
+      "name": "AICPA Trust Services Criteria (SOC 2)",
+      "pinned_version": "TSC 2017 with revised points of focus (2022)",
+      "status": "current",
+      "source": "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services",
+      "notes": "Crosswalk cites common criteria (CC) references only; availability, confidentiality, processing integrity and privacy criteria are scoped per engagement."
+    },
+    {
+      "id": "hipaa-security-rule",
+      "name": "HIPAA Security Rule",
+      "pinned_version": "45 CFR Part 164 Subpart C, as amended through the 2013 Omnibus Rule",
+      "status": "proposed-update-pending",
+      "source": "https://www.hhs.gov/hipaa/for-professionals/security/index.html",
+      "notes": "The HHS proposed update to the Security Rule remained a proposed rule as of this verification date. Treat the proposed safeguards as planning input, not current obligation, until a final rule publishes."
+    },
+    {
+      "id": "iso-42001",
+      "name": "ISO/IEC 42001:2023 \u2014 AI management system",
+      "pinned_version": "2023",
+      "status": "current",
+      "source": "https://www.iso.org/standard/42001",
+      "confidence": "secondary-source",
+      "notes": "The certifiable AI standard. Clauses 4\u201310 plus Annex A controls. Certification is issued only by bodies accredited under ISO/IEC 42006 \u2014 Baseline evidences these controls, it does not certify them."
+    },
+    {
+      "id": "iso-42006",
+      "name": "ISO/IEC 42006:2025 \u2014 requirements for bodies certifying AI management systems",
+      "pinned_version": "2025",
+      "status": "current",
+      "released": "2025-07",
+      "source": "https://www.iso.org/standard/44546",
+      "confidence": "secondary-source",
+      "notes": "What made accredited ISO 42001 certification possible. UKAS reportedly accredited its first certification body in January 2026, with ANAB and RvA accreditations also reported. Confirm a body's scope on its accreditation body's current schedule before trusting a certificate."
+    },
+    {
+      "id": "nist-ai-rmf",
+      "name": "NIST AI Risk Management Framework",
+      "pinned_version": "1.0 (AI 100-1)",
+      "status": "current",
+      "source": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "confidence": "secondary-source",
+      "notes": "Voluntary. The crosswalk cites GOVERN/MAP/MEASURE/MANAGE subcategories. The Generative AI Profile (NIST AI 600-1) is the companion document for generative systems."
+    },
+    {
+      "id": "aicpa-tqa-9561",
+      "name": "AICPA TQA 9561 \u2014 effect of AI on SOC 1 and SOC 2 examinations",
+      "pinned_version": "issued 2026-09-11",
+      "status": "current",
+      "released": "2026-09-11",
+      "source": "https://www.aicpa-cima.com/",
+      "confidence": "secondary-source",
+      "notes": "Nonauthoritative practice aid. It created no new criteria, no AI module and no new report type: AI is examined through the existing Trust Services Criteria. Any claim of an 'AI SOC 2' is wrong."
+    },
+    {
+      "id": "eu-ai-act",
+      "name": "EU AI Act (Regulation 2024/1689)",
+      "pinned_version": "in force; Digital Omnibus adopted",
+      "status": "phasing-in",
+      "source": "https://artificialintelligenceact.eu/",
+      "confidence": "secondary-source",
+      "notes": "Prohibitions, transparency and GPAI obligations are in force. The Digital Omnibus deferred high-risk obligations to late 2027 per widespread reporting. Dates here are from secondary sources and must be confirmed against the Official Journal before any adopter relies on them."
+    }
+  ]
+}

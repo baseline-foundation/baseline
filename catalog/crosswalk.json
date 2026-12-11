@@ -1,0 +1,804 @@
+{
+  "schema": "https://thebaselinefoundation.org/schema/crosswalk.schema.json",
+  "crosswalk_version": "0.2.0",
+  "protocol_version": "0.1.0",
+  "generated": "2026-12-11",
+  "license": "CC-BY-4.0",
+  "status": "seed",
+  "review_required": true,
+  "disclaimer": "This is a SEED crosswalk published so adopters have a runnable starting point, not an authoritative mapping. Every entry is informative and must be reviewed against the authoritative sources named in basis[] and against your own system boundary before it is relied on in an assessment. Where this crosswalk and the Secure Controls Framework disagree, the SCF mapping governs. The BL-AI family is newer than the rest and rests on a field roughly a year old: ISO/IEC 42006:2025 made accredited ISO/IEC 42001 certification possible, and AICPA TQA 9561 (September 2026) addressed AI in SOC examinations without changing the Trust Services Criteria. No AI-specific criteria exist in SOC 2; the SOC 2 references on AI controls are the existing common criteria that an examination applies to AI. Treat these mappings as a starting point for review by an accredited assessor, not as a settled crosswalk.",
+  "basis": {
+    "nist_800_53_r5": "Rev. 5.2.0",
+    "nist_800_171_r3": "Rev. 3 (03.xx.xx numbering)",
+    "iso_27001_2022": "ISO/IEC 27001:2022 Annex A",
+    "soc2_tsc": "AICPA TSC 2017 (2022 points of focus), common criteria only",
+    "hipaa_security_rule": "45 CFR Part 164 Subpart C",
+    "scf": "2026.3",
+    "see": "catalog/upstream.json",
+    "iso_42001": "ISO/IEC 42001:2023 Annex A",
+    "nist_ai_rmf": "NIST AI RMF 1.0 (AI 100-1), incl. the Generative AI Profile (AI 600-1)"
+  },
+  "verifiability": {
+    "deterministic": "Decidable from code, configuration or artifacts by a script, with no human opinion.",
+    "judgment": "Requires a narrowly scoped human answer supported by cited evidence.",
+    "mixed": "A deterministic part and a judgment part; split into separate checks."
+  },
+  "controls": [
+    {
+      "id": "BL-AC-01",
+      "title": "Account lifecycle is managed and evidenced",
+      "intent": "Accounts are provisioned, reviewed and revoked through a recorded process.",
+      "verifiability": "mixed",
+      "maps": {
+        "nist_800_53_r5": [
+          "AC-2"
+        ],
+        "nist_800_171_r3": [
+          "03.01.01"
+        ],
+        "iso_27001_2022": [
+          "A.5.16",
+          "A.5.18"
+        ],
+        "soc2_tsc": [
+          "CC6.1",
+          "CC6.2",
+          "CC6.3"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(3)",
+          "164.308(a)(4)"
+        ]
+      },
+      "checks": [
+        "chk-access-review-recorded"
+      ]
+    },
+    {
+      "id": "BL-AC-02",
+      "title": "Access is enforced by policy, not convention",
+      "intent": "Authorization decisions are enforced by the system against defined roles or attributes.",
+      "verifiability": "mixed",
+      "maps": {
+        "nist_800_53_r5": [
+          "AC-3",
+          "AC-6"
+        ],
+        "nist_800_171_r3": [
+          "03.01.02",
+          "03.01.05"
+        ],
+        "iso_27001_2022": [
+          "A.5.15",
+          "A.8.2",
+          "A.8.3"
+        ],
+        "soc2_tsc": [
+          "CC6.1",
+          "CC6.3"
+        ],
+        "hipaa_security_rule": [
+          "164.312(a)(1)"
+        ]
+      },
+      "checks": [
+        "chk-authorization-enforced"
+      ]
+    },
+    {
+      "id": "BL-IA-01",
+      "title": "Multi-factor authentication for privileged and remote access",
+      "intent": "Privileged and externally reachable access paths require more than one factor.",
+      "verifiability": "deterministic",
+      "maps": {
+        "nist_800_53_r5": [
+          "IA-2(1)",
+          "IA-2(2)"
+        ],
+        "nist_800_171_r3": [
+          "03.05.03"
+        ],
+        "iso_27001_2022": [
+          "A.8.5"
+        ],
+        "soc2_tsc": [
+          "CC6.1"
+        ],
+        "hipaa_security_rule": [
+          "164.312(d)"
+        ]
+      },
+      "checks": [
+        "chk-mfa-enforced"
+      ]
+    },
+    {
+      "id": "BL-IA-02",
+      "title": "Secrets are not stored in source",
+      "intent": "Credentials, keys and tokens are held in a secret store, never committed to the repository.",
+      "verifiability": "deterministic",
+      "maps": {
+        "nist_800_53_r5": [
+          "IA-5",
+          "SA-15"
+        ],
+        "nist_800_171_r3": [
+          "03.05.07"
+        ],
+        "iso_27001_2022": [
+          "A.5.17",
+          "A.8.24"
+        ],
+        "soc2_tsc": [
+          "CC6.1"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(5)(ii)(D)"
+        ]
+      },
+      "checks": [
+        "chk-no-secrets-in-repo"
+      ]
+    },
+    {
+      "id": "BL-AU-01",
+      "title": "Security-relevant events are logged with sufficient content",
+      "intent": "The system records who did what, to what, and when, for security-relevant events.",
+      "verifiability": "mixed",
+      "maps": {
+        "nist_800_53_r5": [
+          "AU-2",
+          "AU-3"
+        ],
+        "nist_800_171_r3": [
+          "03.03.01",
+          "03.03.02"
+        ],
+        "iso_27001_2022": [
+          "A.8.15"
+        ],
+        "soc2_tsc": [
+          "CC7.2"
+        ],
+        "hipaa_security_rule": [
+          "164.312(b)"
+        ]
+      },
+      "checks": [
+        "chk-audit-logging-configured"
+      ]
+    },
+    {
+      "id": "BL-AU-02",
+      "title": "Logs are reviewed and anomalies are actioned",
+      "intent": "Someone accountable reviews security events on a defined cadence and records the outcome.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_800_53_r5": [
+          "AU-6",
+          "SI-4"
+        ],
+        "nist_800_171_r3": [
+          "03.03.05",
+          "03.14.06"
+        ],
+        "iso_27001_2022": [
+          "A.8.15",
+          "A.8.16"
+        ],
+        "soc2_tsc": [
+          "CC7.2",
+          "CC7.3"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(1)(ii)(D)"
+        ]
+      },
+      "checks": [
+        "chk-log-review-cadence"
+      ]
+    },
+    {
+      "id": "BL-CM-01",
+      "title": "A baseline configuration exists and is version controlled",
+      "intent": "Infrastructure and application configuration is declared in source, not applied by hand.",
+      "verifiability": "deterministic",
+      "maps": {
+        "nist_800_53_r5": [
+          "CM-2",
+          "CM-6"
+        ],
+        "nist_800_171_r3": [
+          "03.04.01",
+          "03.04.02"
+        ],
+        "iso_27001_2022": [
+          "A.8.9"
+        ],
+        "soc2_tsc": [
+          "CC8.1"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(8)"
+        ]
+      },
+      "checks": [
+        "chk-iac-present"
+      ]
+    },
+    {
+      "id": "BL-CM-02",
+      "title": "Changes are reviewed before they reach production",
+      "intent": "A second pair of eyes is required on changes to the protected branch.",
+      "verifiability": "deterministic",
+      "maps": {
+        "nist_800_53_r5": [
+          "CM-3",
+          "SA-11"
+        ],
+        "nist_800_171_r3": [
+          "03.04.03"
+        ],
+        "iso_27001_2022": [
+          "A.8.32",
+          "A.8.29"
+        ],
+        "soc2_tsc": [
+          "CC8.1"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(8)"
+        ]
+      },
+      "checks": [
+        "chk-branch-protection"
+      ]
+    },
+    {
+      "id": "BL-CM-03",
+      "title": "Least functionality \u2014 unused services and ports are off",
+      "intent": "Only the services the system needs are exposed.",
+      "verifiability": "deterministic",
+      "maps": {
+        "nist_800_53_r5": [
+          "CM-7"
+        ],
+        "nist_800_171_r3": [
+          "03.04.06"
+        ],
+        "iso_27001_2022": [
+          "A.8.19"
+        ],
+        "soc2_tsc": [
+          "CC6.6",
+          "CC6.8"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(5)(ii)(B)"
+        ]
+      },
+      "checks": [
+        "chk-least-functionality"
+      ]
+    },
+    {
+      "id": "BL-SC-01",
+      "title": "Data in transit is encrypted with current protocols",
+      "intent": "External interfaces negotiate TLS 1.2 or higher with approved cipher suites.",
+      "verifiability": "deterministic",
+      "maps": {
+        "nist_800_53_r5": [
+          "SC-8",
+          "SC-8(1)",
+          "SC-13"
+        ],
+        "nist_800_171_r3": [
+          "03.13.08",
+          "03.13.11"
+        ],
+        "iso_27001_2022": [
+          "A.8.24"
+        ],
+        "soc2_tsc": [
+          "CC6.7"
+        ],
+        "hipaa_security_rule": [
+          "164.312(e)(1)",
+          "164.312(e)(2)(ii)"
+        ]
+      },
+      "checks": [
+        "chk-tls-minimum-version"
+      ]
+    },
+    {
+      "id": "BL-SC-02",
+      "title": "Data at rest is encrypted",
+      "intent": "Stored data and backups are encrypted with managed keys.",
+      "verifiability": "deterministic",
+      "maps": {
+        "nist_800_53_r5": [
+          "SC-28",
+          "SC-28(1)",
+          "SC-12"
+        ],
+        "nist_800_171_r3": [
+          "03.13.16",
+          "03.13.10"
+        ],
+        "iso_27001_2022": [
+          "A.8.24"
+        ],
+        "soc2_tsc": [
+          "CC6.7"
+        ],
+        "hipaa_security_rule": [
+          "164.312(a)(2)(iv)"
+        ]
+      },
+      "checks": [
+        "chk-encryption-at-rest"
+      ]
+    },
+    {
+      "id": "BL-RA-01",
+      "title": "Dependencies are scanned and known vulnerabilities are tracked",
+      "intent": "Third-party components are inventoried and checked against vulnerability data.",
+      "verifiability": "deterministic",
+      "maps": {
+        "nist_800_53_r5": [
+          "RA-5",
+          "SR-3"
+        ],
+        "nist_800_171_r3": [
+          "03.11.02"
+        ],
+        "iso_27001_2022": [
+          "A.8.8"
+        ],
+        "soc2_tsc": [
+          "CC7.1"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(1)(ii)(A)"
+        ]
+      },
+      "checks": [
+        "chk-dependency-scan"
+      ]
+    },
+    {
+      "id": "BL-SI-01",
+      "title": "Flaws are remediated within a defined window",
+      "intent": "Findings carry a severity and a deadline, and the deadline is met or exceptions are recorded.",
+      "verifiability": "mixed",
+      "maps": {
+        "nist_800_53_r5": [
+          "SI-2"
+        ],
+        "nist_800_171_r3": [
+          "03.14.01"
+        ],
+        "iso_27001_2022": [
+          "A.8.8"
+        ],
+        "soc2_tsc": [
+          "CC7.1"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(5)(ii)(B)"
+        ]
+      },
+      "checks": [
+        "chk-remediation-sla"
+      ]
+    },
+    {
+      "id": "BL-CP-01",
+      "title": "Backups exist and restoration has been tested",
+      "intent": "Recovery is proven by a test, not asserted by a policy document.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_800_53_r5": [
+          "CP-9",
+          "CP-10"
+        ],
+        "nist_800_171_r3": [
+          "03.08.09"
+        ],
+        "iso_27001_2022": [
+          "A.8.13",
+          "A.5.29"
+        ],
+        "soc2_tsc": [
+          "A1.2",
+          "A1.3"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(7)(ii)(A)",
+          "164.308(a)(7)(ii)(D)"
+        ]
+      },
+      "checks": [
+        "chk-restore-test-evidence"
+      ]
+    },
+    {
+      "id": "BL-IR-01",
+      "title": "An incident response process exists and has been exercised",
+      "intent": "Roles, thresholds and notification paths are defined and have been run at least once.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_800_53_r5": [
+          "IR-4",
+          "IR-8"
+        ],
+        "nist_800_171_r3": [
+          "03.06.01",
+          "03.06.03"
+        ],
+        "iso_27001_2022": [
+          "A.5.24",
+          "A.5.26"
+        ],
+        "soc2_tsc": [
+          "CC7.4",
+          "CC7.5"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(6)(ii)"
+        ]
+      },
+      "checks": [
+        "chk-ir-exercise-evidence"
+      ]
+    },
+    {
+      "id": "BL-PL-01",
+      "title": "Policy exists, is current, and is approved by an accountable role",
+      "intent": "Generated or written policy is reviewed and approved by a named human owner.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_800_53_r5": [
+          "PL-1",
+          "PM-1"
+        ],
+        "nist_800_171_r3": [
+          "03.15.01",
+          "03.15.02"
+        ],
+        "iso_27001_2022": [
+          "A.5.1",
+          "A.5.37"
+        ],
+        "soc2_tsc": [
+          "CC1.1",
+          "CC5.3"
+        ],
+        "hipaa_security_rule": [
+          "164.316(a)",
+          "164.316(b)(1)"
+        ]
+      },
+      "checks": [
+        "chk-policy-approved"
+      ]
+    },
+    {
+      "id": "BL-AI-01",
+      "title": "AI systems and agents are inventoried",
+      "intent": "Every model, agent and AI service the system depends on is listed, with an owner.",
+      "verifiability": "deterministic",
+      "maps": {
+        "iso_42001": [
+          "A.4.2",
+          "A.6.2.7"
+        ],
+        "nist_ai_rmf": [
+          "MAP 1.1",
+          "MAP 2.1",
+          "GOVERN 1.6"
+        ],
+        "soc2_tsc": [
+          "CC6.1",
+          "CC3.2"
+        ],
+        "nist_800_53_r5": [
+          "CM-8",
+          "PM-5"
+        ],
+        "iso_27001_2022": [
+          "A.5.9"
+        ]
+      },
+      "checks": [
+        "chk-ai-inventory-present"
+      ]
+    },
+    {
+      "id": "BL-AI-02",
+      "title": "Model, prompt and configuration changes are version controlled",
+      "intent": "What the model was, what it was told, and what changed are reconstructable from source.",
+      "verifiability": "deterministic",
+      "maps": {
+        "iso_42001": [
+          "A.6.2.3",
+          "A.6.2.5",
+          "A.6.2.6"
+        ],
+        "nist_ai_rmf": [
+          "MANAGE 4.1",
+          "MAP 2.2"
+        ],
+        "soc2_tsc": [
+          "CC8.1"
+        ],
+        "nist_800_53_r5": [
+          "CM-3",
+          "CM-4"
+        ],
+        "iso_27001_2022": [
+          "A.8.32"
+        ]
+      },
+      "checks": [
+        "chk-model-registry-versioned",
+        "chk-prompts-version-controlled"
+      ]
+    },
+    {
+      "id": "BL-AI-03",
+      "title": "AI credentials and service accounts are scoped and owned",
+      "intent": "Provider keys and agent identities are inventoried, least-privilege, and never in source.",
+      "verifiability": "deterministic",
+      "maps": {
+        "iso_42001": [
+          "A.4.5",
+          "A.10.3"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN 6.1",
+          "MANAGE 3.1"
+        ],
+        "soc2_tsc": [
+          "CC6.1",
+          "CC6.3"
+        ],
+        "nist_800_53_r5": [
+          "AC-2",
+          "AC-6",
+          "IA-5"
+        ],
+        "iso_27001_2022": [
+          "A.5.17"
+        ]
+      },
+      "checks": [
+        "chk-ai-keys-not-in-source"
+      ]
+    },
+    {
+      "id": "BL-AI-04",
+      "title": "Adversarial and red-team testing is performed and recorded",
+      "intent": "The system has been attacked deliberately \u2014 prompt injection, jailbreak, data extraction \u2014 and the results acted on.",
+      "verifiability": "judgment",
+      "maps": {
+        "iso_42001": [
+          "A.6.2.4"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE 2.7",
+          "MANAGE 2.2"
+        ],
+        "soc2_tsc": [
+          "CC7.1",
+          "CC4.1"
+        ],
+        "nist_800_53_r5": [
+          "CA-8",
+          "RA-5",
+          "SA-11"
+        ],
+        "iso_27001_2022": [
+          "A.8.8",
+          "A.8.29"
+        ]
+      },
+      "checks": [
+        "chk-ai-adversarial-testing"
+      ]
+    },
+    {
+      "id": "BL-AI-05",
+      "title": "Guardrail decisions are logged and reviewable",
+      "intent": "When a filter or policy blocks or allows a model action, the decision is recorded with enough context to review it.",
+      "verifiability": "deterministic",
+      "maps": {
+        "iso_42001": [
+          "A.6.2.6",
+          "A.8.4"
+        ],
+        "nist_ai_rmf": [
+          "MEASURE 2.6",
+          "MANAGE 4.1"
+        ],
+        "soc2_tsc": [
+          "CC7.2"
+        ],
+        "nist_800_53_r5": [
+          "AU-2",
+          "AU-3",
+          "SI-4"
+        ],
+        "iso_27001_2022": [
+          "A.8.15",
+          "A.8.16"
+        ]
+      },
+      "checks": [
+        "chk-guardrail-logging-configured"
+      ]
+    },
+    {
+      "id": "BL-AI-06",
+      "title": "AI suppliers are classified and contracted",
+      "intent": "Third-party model providers are treated as subservice organizations, with terms covering retention and training on your data.",
+      "verifiability": "judgment",
+      "maps": {
+        "iso_42001": [
+          "A.10.2",
+          "A.10.3"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN 6.1",
+          "GOVERN 6.2",
+          "MAP 4.1"
+        ],
+        "soc2_tsc": [
+          "CC9.2"
+        ],
+        "nist_800_53_r5": [
+          "SR-3",
+          "SA-9"
+        ],
+        "iso_27001_2022": [
+          "A.5.19",
+          "A.5.21"
+        ]
+      },
+      "checks": [
+        "chk-ai-supplier-terms"
+      ]
+    },
+    {
+      "id": "BL-AI-07",
+      "title": "Unsanctioned AI use is detected",
+      "intent": "AI tools in use outside the inventory are found, not assumed absent.",
+      "verifiability": "judgment",
+      "maps": {
+        "iso_42001": [
+          "A.9.2",
+          "A.9.4"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN 1.5",
+          "MAP 1.5"
+        ],
+        "soc2_tsc": [
+          "CC6.8",
+          "CC3.2"
+        ],
+        "nist_800_53_r5": [
+          "CM-7",
+          "CM-8"
+        ],
+        "iso_27001_2022": [
+          "A.8.19"
+        ]
+      },
+      "checks": [
+        "chk-shadow-ai-detection"
+      ]
+    },
+    {
+      "id": "BL-AI-08",
+      "title": "AI incident scenarios have been exercised",
+      "intent": "The incident process has been run against an AI-specific failure, not only a conventional breach.",
+      "verifiability": "judgment",
+      "maps": {
+        "iso_42001": [
+          "A.8.4",
+          "A.6.2.6"
+        ],
+        "nist_ai_rmf": [
+          "MANAGE 4.3",
+          "MEASURE 3.3"
+        ],
+        "soc2_tsc": [
+          "CC7.4",
+          "CC7.5"
+        ],
+        "nist_800_53_r5": [
+          "IR-4",
+          "IR-8"
+        ],
+        "iso_27001_2022": [
+          "A.5.24",
+          "A.5.26"
+        ]
+      },
+      "checks": [
+        "chk-ai-incident-exercise"
+      ]
+    },
+    {
+      "id": "BL-AI-09",
+      "title": "AI acceptable use is governed and understood",
+      "intent": "There is a versioned acceptable-use policy, approved, and the people in scope have acknowledged it.",
+      "verifiability": "judgment",
+      "maps": {
+        "iso_42001": [
+          "A.2.2",
+          "A.2.3",
+          "A.3.2",
+          "A.4.6"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN 1.1",
+          "GOVERN 2.1",
+          "GOVERN 2.2"
+        ],
+        "soc2_tsc": [
+          "CC1.1",
+          "CC1.4",
+          "CC2.2"
+        ],
+        "nist_800_53_r5": [
+          "PL-4",
+          "AT-2"
+        ],
+        "iso_27001_2022": [
+          "A.5.1",
+          "A.6.3"
+        ]
+      },
+      "checks": [
+        "chk-ai-acceptable-use"
+      ]
+    },
+    {
+      "id": "BL-AI-10",
+      "title": "Training and fine-tuning data provenance is recorded",
+      "intent": "Where the data came from, what rights apply to it, and what it contains are documented before it trains anything.",
+      "verifiability": "deterministic",
+      "maps": {
+        "iso_42001": [
+          "A.7.3",
+          "A.7.4",
+          "A.7.5",
+          "A.6.2.8"
+        ],
+        "nist_ai_rmf": [
+          "MAP 2.3",
+          "MEASURE 2.2",
+          "GOVERN 1.2"
+        ],
+        "soc2_tsc": [
+          "CC3.2",
+          "P4.1"
+        ],
+        "nist_800_53_r5": [
+          "SI-12",
+          "PM-5"
+        ],
+        "iso_27001_2022": [
+          "A.5.34",
+          "A.8.12"
+        ]
+      },
+      "checks": [
+        "chk-data-provenance-recorded"
+      ]
+    }
+  ]
+}

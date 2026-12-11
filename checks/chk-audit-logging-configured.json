@@ -1,0 +1,19 @@
+{
+  "id": "chk-audit-logging-configured",
+  "title": "Security-relevant events are logged with actor, action, object and time",
+  "kind": "deterministic",
+  "controls": [
+    "BL-AU-01"
+  ],
+  "run": {
+    "command": "\"$BASELINE_HOME/tools/checks/audit_logging_configured.sh\"",
+    "requires": [
+      "grep"
+    ],
+    "timeout_seconds": 60
+  },
+  "evidence": {
+    "expect": "A tracked logging configuration emits structured events carrying actor, action, object and timestamp fields.",
+    "cite": "file-and-line"
+  }
+}

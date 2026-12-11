@@ -1,0 +1,14 @@
+{
+  "id": "chk-policy-approved",
+  "title": "Policy is current and approved by the accountable role",
+  "kind": "judgment",
+  "controls": [
+    "BL-PL-01"
+  ],
+  "question": "Is each policy in scope within its review period and approved by the named accountable role \u2014 and for generated policy, did that role review the generated text rather than only the request to generate it?",
+  "evidence": {
+    "expect": "Policy register with version, approver, approval date and next review date.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-policy-approved.json"
+}

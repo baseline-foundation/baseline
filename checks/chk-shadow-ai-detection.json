@@ -1,0 +1,14 @@
+{
+  "id": "chk-shadow-ai-detection",
+  "title": "Unsanctioned AI use is actively looked for",
+  "kind": "judgment",
+  "controls": [
+    "BL-AI-07"
+  ],
+  "question": "In the last period, did someone actively look for AI tools in use outside the inventory \u2014 egress, SSO, expense or endpoint signals \u2014 and was anything found reconciled?",
+  "evidence": {
+    "expect": "A dated discovery record naming what was searched, what was found, and what happened to it.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-shadow-ai-detection.json"
+}

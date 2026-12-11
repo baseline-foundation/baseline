@@ -1,0 +1,13 @@
+Baseline Protocol, control crosswalk and documentation
+Copyright 2026 Baseline Foundation
+
+Licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+You may share and adapt this material for any purpose, including commercially,
+provided you give appropriate credit, link to the license, and indicate if changes
+were made. You may not suggest the Baseline Foundation endorses you or your use.
+
+This covers: spec/, catalog/ and the prose documentation in this repository.
+Code is licensed under Apache-2.0 (see LICENSE). The Baseline name and the
+verification marks are not licensed by either document — see brand/BRAND.md.

@@ -1,0 +1,22 @@
+{
+  "id": "chk-ai-keys-not-in-source",
+  "title": "AI provider credentials are not committed to the repository",
+  "kind": "deterministic",
+  "controls": [
+    "BL-AI-03",
+    "BL-IA-02"
+  ],
+  "severity": "high",
+  "run": {
+    "command": "\"$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh\"",
+    "requires": [
+      "git",
+      "grep"
+    ],
+    "timeout_seconds": 90
+  },
+  "evidence": {
+    "expect": "No tracked file contains a provider key literal (sk-, anthropic, Bearer token assigned to an AI client) outside placeholders.",
+    "cite": "file-and-line"
+  }
+}

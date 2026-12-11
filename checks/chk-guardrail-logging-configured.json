@@ -1,0 +1,20 @@
+{
+  "id": "chk-guardrail-logging-configured",
+  "title": "Guardrail and moderation decisions are logged",
+  "kind": "deterministic",
+  "controls": [
+    "BL-AI-05"
+  ],
+  "run": {
+    "command": "\"$BASELINE_HOME/tools/checks/guardrail_logging_configured.sh\"",
+    "requires": [
+      "git",
+      "grep"
+    ],
+    "timeout_seconds": 90
+  },
+  "evidence": {
+    "expect": "A tracked guardrail, filter or moderation path that records its verdict, the input reference and the decision reason.",
+    "cite": "file-and-line"
+  }
+}

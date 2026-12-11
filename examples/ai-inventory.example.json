@@ -1,0 +1,11 @@
+{
+  "$comment": "Example AI inventory for the fixture system.",
+  "systems": [
+    {"name": "support-triage-agent", "provider": "anthropic", "model": "claude-sonnet-4-5",
+     "purpose": "Classifies inbound support email and drafts a reply for human approval.",
+     "owner": "Dana Reyes", "data": "customer support correspondence", "autonomy": "suggests only"},
+    {"name": "doc-search", "provider": "self-hosted", "model": "bge-small-en-v1.5",
+     "purpose": "Embeds internal documentation for retrieval.", "owner": "Jo Park",
+     "data": "internal documentation", "autonomy": "retrieval only"}
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "$comment": "Copy to baseline-scope.json in the repository being assessed. The validator reads it automatically. Everything here is what an assessor asks for before looking at a single test result: what is in scope, who owns each control, and how each one is implemented.",
+  "subject": "acme-api",
+  "boundary": "The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics.",
+  "system": {
+    "status": "operational",
+    "sensitivity": "moderate",
+    "impact_level": {
+      "security-objective-confidentiality": "moderate",
+      "security-objective-integrity": "moderate",
+      "security-objective-availability": "low"
+    },
+    "information_types": [
+      {
+        "title": "Customer personal information",
+        "description": "Names, email addresses and billing contacts supplied by customers."
+      },
+      {
+        "title": "Operational telemetry",
+        "description": "Application logs and metrics, scrubbed of payload content."
+      }
+    ],
+    "$comment": "profile_href is deliberately unset. Left unset, import-profile points at a back-matter resource and no tool is forced to fetch anything. Setting it to NIST's published profile URL makes some tools (compliance-trestle, for one) try to resolve it, and NIST's profile uses ../.. relative hrefs that those tools refuse to cache. Set profile_rlink instead to name the profile without forcing resolution, or point profile_href at a resolved catalog you host yourself."
+  },
+  "roles": [
+    {
+      "id": "security-lead",
+      "title": "Head of Security",
+      "party": "Dana Reyes"
+    },
+    {
+      "id": "sre-lead",
+      "title": "SRE Lead",
+      "party": "Sam Idris"
+    },
+    {
+      "id": "eng-manager",
+      "title": "Engineering Manager",
+      "party": "Jo Park"
+    }
+  ],
+  "components": [
+    {
+      "name": "acme-api",
+      "type": "software",
+      "description": "Python service, deployed to ECS from this repository"
+    },
+    {
+      "name": "acme-db",
+      "type": "service",
+      "description": "PostgreSQL 16, managed, single-tenant, holds customer PII"
+    },
+    {
+      "name": "deploy pipeline",
+      "type": "process",
+      "description": "GitHub Actions workflow with OIDC to AWS; no long-lived keys"
+    }
+  ],
+  "implementation": {
+    "BL-IA-01": {
+      "statement": "All human access to the AWS account and to the code host requires WebAuthn or TOTP. The identity provider enforces this at the organization level; there is no local-password path to production. Break-glass credentials are held offline and their use pages the security lead.",
+      "responsible_role": "security-lead",
+      "status": "implemented",
+      "components": [
+        "acme-api",
+        "deploy pipeline"
+      ]
+    },
+    "BL-IA-02": {
+      "statement": "Secrets are held in AWS Secrets Manager and injected at task start. A pre-commit hook and a CI check reject candidate secrets in tracked files; the CI check is the authoritative one, since hooks can be bypassed.",
+      "responsible_role": "eng-manager",
+      "status": "implemented",
+      "components": [
+        "acme-api",
+        "deploy pipeline"
+      ]
+    },
+    "BL-AU-01": {
+      "statement": "The API emits one structured JSON event per request carrying actor, action, object and timestamp, shipped to CloudWatch with a 400-day retention policy. Datastore audit logging is enabled at the engine level.",
+      "responsible_role": "sre-lead",
+      "status": "implemented",
+      "components": [
+        "acme-api",
+        "acme-db"
+      ]
+    },
+    "BL-CM-01": {
+      "statement": "All infrastructure is declared in Terraform in this repository and applied only through the deploy pipeline. Console changes are detected by drift detection and reverted.",
+      "responsible_role": "sre-lead",
+      "status": "implemented",
+      "components": [
+        "deploy pipeline"
+      ]
+    },
+    "BL-CM-02": {
+      "statement": "The default branch requires one approving review and blocks direct pushes. The approval must come from someone other than the author.",
+      "responsible_role": "eng-manager",
+      "status": "implemented",
+      "components": [
+        "deploy pipeline"
+      ]
+    },
+    "BL-RA-01": {
+      "statement": "Dependency scanning runs nightly and on every pull request. Results are written to evidence/dependency-scan.json. Scanning is in place but the scheduled job has not been running since the pipeline migration.",
+      "responsible_role": "eng-manager",
+      "status": "partial",
+      "components": [
+        "acme-api"
+      ]
+    },
+    "BL-PL-01": {
+      "statement": "Policies are held in the policy register, reviewed annually, and approved by the Head of Security. Generated drafts are reviewed line by line before approval, not approved as a batch.",
+      "responsible_role": "security-lead",
+      "status": "implemented"
+    },
+    "BL-SC-02": {
+      "statement": "Encryption at rest is provided by the managed datastore with a customer-managed KMS key. No application-layer encryption is applied.",
+      "responsible_role": "sre-lead",
+      "status": "implemented",
+      "components": [
+        "acme-db"
+      ]
+    }
+  },
+  "not_applicable": {
+    "BL-CP-01": "No persistent state is held in this boundary; the datastore is assessed under a separate boundary with its own artifact."
+  }
+}

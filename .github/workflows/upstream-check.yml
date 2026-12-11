@@ -1,0 +1,87 @@
+name: upstream currency check
+
+# Keeps the security construct honest: fails (and opens an issue) when any standard
+# the crosswalk is pinned to has moved past the pin in catalog/upstream.json.
+on:
+  schedule:
+    - cron: '41 13 3 * *'   # 13:41 UTC on the 3rd of each month
+  workflow_dispatch:
+  push:
+    paths:
+      - 'catalog/upstream.json'
+      - '.github/workflows/upstream-check.yml'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Compare pinned versions against upstream releases
+        id: drift
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY' | tee drift.md
+          import json, subprocess, sys
+
+          pins = {u["id"]: u for u in json.load(open("catalog/upstream.json"))["upstream"]}
+          drift = []
+
+          def latest_release(repo):
+              try:
+                  out = subprocess.run(
+                      ["gh", "api", f"repos/{repo}/releases/latest", "-q", ".tag_name"],
+                      capture_output=True, text=True, timeout=60)
+                  return out.stdout.strip() if out.returncode == 0 else None
+              except Exception:
+                  return None
+
+          watched = {
+              "oscal": ("usnistgov/OSCAL", pins["oscal"]["pinned_version"]),
+              "oscal-content": ("usnistgov/oscal-content", pins["oscal-content"]["pinned_version"]),
+          }
+          for key, (repo, pinned) in watched.items():
+              tag = latest_release(repo)
+              if tag is None:
+                  drift.append(f"- `{key}`: could not read {repo} releases (inconclusive, not a pass)")
+              elif pinned.lstrip("v") not in tag.lstrip("v"):
+                  drift.append(f"- `{key}`: pinned **{pinned}**, upstream latest **{tag}** ({repo})")
+
+          # Sources without a machine-readable release feed get a review prompt, not a silent pass.
+          for key in ("nist-sp-800-53", "nist-sp-800-171", "scf", "fedramp", "iso-27001", "soc2",
+                      "hipaa-security-rule", "iso-42001", "iso-42006", "nist-ai-rmf",
+                      "aicpa-tqa-9561", "eu-ai-act"):
+              p = pins[key]
+              flag = " (secondary source — confirm against the publisher)" if p.get("confidence") == "secondary-source" else ""
+              drift.append(f"- `{key}`: pinned **{p['pinned_version']}**{flag} — verify manually at {p['source']}")
+
+          print("\n".join(drift))
+          print(f"\nLast verified: {json.load(open('catalog/upstream.json'))['verification']['last_verified']}")
+          PY
+
+      - name: Open or update the review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Upstream currency review — $(date -u +%Y-%m)"
+          body="$(cat drift.md)
+
+          Checked automatically by \`.github/workflows/upstream-check.yml\`.
+          When this review is done, update \`catalog/upstream.json\` (\`verification.last_verified\`
+          and any pin that moved), note the change in \`CHANGELOG.md\`, and close this issue."
+          existing=$(gh issue list --search "$title in:title" --state open --json number -q '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body" --label compliance || \
+            gh issue create --title "$title" --body "$body"
+          fi

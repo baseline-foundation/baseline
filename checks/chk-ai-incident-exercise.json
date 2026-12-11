@@ -1,0 +1,14 @@
+{
+  "id": "chk-ai-incident-exercise",
+  "title": "An AI-specific incident scenario has been exercised",
+  "kind": "judgment",
+  "controls": [
+    "BL-AI-08"
+  ],
+  "question": "Within the last twelve months, was the incident process exercised against an AI failure \u2014 harmful output, model compromise, agent taking an unintended action, provider outage \u2014 with lessons assigned?",
+  "evidence": {
+    "expect": "An exercise record with scenario, participants, timeline and follow-up actions.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-ai-incident-exercise.json"
+}

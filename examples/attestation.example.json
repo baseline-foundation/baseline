@@ -1,0 +1,11 @@
+{
+  "check": "chk-policy-approved",
+  "answer": "yes",
+  "attested_by": "Example Owner, Head of Security",
+  "attested_on": "2026-12-01",
+  "evidence": [
+    "policy-register.csv row 4 \u2014 Access Control Policy v2.1, approved 2026-10-14",
+    "approval email thread #1182"
+  ],
+  "note": "Example only. Copy to attestations/<check-id>.json in YOUR repository and replace every field. A judgment check is never decided by the validator; an attestation with no named human, no date or no cited evidence is inconclusive, not a pass."
+}

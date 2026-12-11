@@ -1,0 +1,77 @@
+{
+  "$comment": "Machine-readable entry point for the Baseline methodology. Stable path; fetch this first.",
+  "organization": "Baseline Foundation",
+  "site": "https://thebaselinefoundation.org",
+  "protocol_version": "0.1.0",
+  "crosswalk_version": "0.2.0",
+  "crosswalk_status": "seed",
+  "last_verified": "2026-12-07",
+  "license": {
+    "specification": "CC-BY-4.0",
+    "code": "Apache-2.0",
+    "cost_to_adopt": "none"
+  },
+  "resources": {
+    "protocol": "https://thebaselinefoundation.org/spec/baseline-protocol-v0.1.md",
+    "crosswalk": "https://thebaselinefoundation.org/catalog/crosswalk.json",
+    "upstream_versions": "https://thebaselinefoundation.org/catalog/upstream.json",
+    "check_schema": "https://thebaselinefoundation.org/schema/check.schema.json",
+    "artifact_schema": "https://thebaselinefoundation.org/schema/artifact.schema.json",
+    "crosswalk_schema": "https://thebaselinefoundation.org/schema/crosswalk.schema.json",
+    "check_registry": "https://thebaselinefoundation.org/checks/",
+    "reference_validator": "https://thebaselinefoundation.org/tools/baseline-validate.py",
+    "marks": "https://thebaselinefoundation.org/brand/",
+    "changelog": "https://thebaselinefoundation.org/CHANGELOG.md",
+    "repository": "https://github.com/aorly22/baseline",
+    "example_report": "https://thebaselinefoundation.org/examples/example-report.md",
+    "example_artifact": "https://thebaselinefoundation.org/examples/example-artifact.json",
+    "scope_example": "https://thebaselinefoundation.org/examples/baseline-scope.example.json",
+    "example_oscal": "https://thebaselinefoundation.org/examples/oscal/assessment-results.json",
+    "example_ssp": "https://thebaselinefoundation.org/examples/oscal/system-security-plan.json",
+    "example_assessment_plan": "https://thebaselinefoundation.org/examples/oscal/assessment-plan.json",
+    "registry": "https://thebaselinefoundation.org/registry/",
+    "registry_index": "https://thebaselinefoundation.org/registry/index.json",
+    "registry_schema": "https://thebaselinefoundation.org/registry/schema.json",
+    "impact_diff_tool": "https://thebaselinefoundation.org/tools/baseline-diff.py",
+    "oscal_validator": "https://thebaselinefoundation.org/tools/validate_oscal.py",
+    "example_poam": "https://thebaselinefoundation.org/examples/oscal/plan-of-action-and-milestones.json"
+  },
+  "tiers": [
+    {
+      "id": "attested",
+      "name": "Baseline Verified \u2014 Attested",
+      "executor": "self-hosted",
+      "assessor_signoff": false,
+      "cost": "free"
+    },
+    {
+      "id": "certified",
+      "name": "Baseline Verified \u2014 Certified",
+      "executor": "independent",
+      "assessor_signoff": true,
+      "cost": "commercial"
+    }
+  ],
+  "standards_covered": [
+    "NIST SP 800-53 Rev. 5.2.0",
+    "NIST SP 800-171 Rev. 3",
+    "ISO/IEC 27001:2022",
+    "AICPA TSC 2017 (SOC 2)",
+    "FedRAMP 2026 Consolidated Rules",
+    "HIPAA Security Rule, 45 CFR Part 164 Subpart C",
+    "ISO/IEC 42001:2023 (AI management)",
+    "NIST AI RMF 1.0"
+  ],
+  "validator_version": "0.4.0",
+  "oscal": {
+    "version": "1.2.3",
+    "documents": [
+      "system-security-plan",
+      "assessment-plan",
+      "assessment-results",
+      "plan-of-action-and-milestones"
+    ],
+    "note": "Frameworks with no published OSCAL catalog travel as properties, not as control-ids.",
+    "validated_with": "compliance-trestle 5.2.2 (OSCAL 1.2.1 models); model validation plus trestle validate -a"
+  }
+}

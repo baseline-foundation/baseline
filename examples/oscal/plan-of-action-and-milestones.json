@@ -1,0 +1,180 @@
+{
+  "plan-of-action-and-milestones": {
+    "uuid": "ba3ae155-d48c-54d5-b5b0-31878e271b33",
+    "metadata": {
+      "title": "acme-api \u2014 plan of action and milestones (Baseline)",
+      "last-modified": "2026-12-11T15:14:01+00:00",
+      "version": "0.2.0",
+      "oscal-version": "1.2.3"
+    },
+    "import-ssp": {
+      "href": "./system-security-plan.json"
+    },
+    "system-id": {
+      "id": "acme-api",
+      "identifier-type": "https://thebaselinefoundation.org/ns/oscal"
+    },
+    "poam-items": [
+      {
+        "uuid": "1ed974f2-1fc3-55ea-8675-6cd87cf689ce",
+        "title": "F-001 \u2014 BL-AC-02",
+        "description": "Authorization is enforced in code, not left to convention Remediate and re-run the validator. Severity high; due 2027-01-10.",
+        "props": [
+          {
+            "name": "severity",
+            "value": "high"
+          },
+          {
+            "name": "owner",
+            "ns": "https://thebaselinefoundation.org/ns/oscal",
+            "value": "unassigned"
+          },
+          {
+            "name": "opened",
+            "value": "2026-12-11"
+          },
+          {
+            "name": "scheduled-completion-date",
+            "value": "2027-01-10"
+          },
+          {
+            "name": "baseline-control",
+            "ns": "https://thebaselinefoundation.org/ns/oscal",
+            "value": "BL-AC-02"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "bee06edb-9fac-51c7-8a0a-8e043cb57ae2"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "7000d6ab-2fa4-5496-ae0e-e85d239d6556"
+          }
+        ]
+      },
+      {
+        "uuid": "924eb894-6fed-5c9f-9641-8d7900772fd7",
+        "title": "F-002 \u2014 BL-RA-01",
+        "description": "Dependencies are inventoried and scanned for known vulnerabilities Remediate and re-run the validator. Severity high; due 2027-01-10.",
+        "props": [
+          {
+            "name": "severity",
+            "value": "high"
+          },
+          {
+            "name": "owner",
+            "ns": "https://thebaselinefoundation.org/ns/oscal",
+            "value": "unassigned"
+          },
+          {
+            "name": "opened",
+            "value": "2026-12-11"
+          },
+          {
+            "name": "scheduled-completion-date",
+            "value": "2027-01-10"
+          },
+          {
+            "name": "baseline-control",
+            "ns": "https://thebaselinefoundation.org/ns/oscal",
+            "value": "BL-RA-01"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "909796a2-5853-5132-8e4f-ec74dabc7577"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "229ea871-849f-5e27-838d-a365c26756b2"
+          }
+        ]
+      }
+    ],
+    "observations": [
+      {
+        "uuid": "bee06edb-9fac-51c7-8a0a-8e043cb57ae2",
+        "title": "chk-authorization-enforced",
+        "description": "Check chk-authorization-enforced reported a failure for BL-AC-02.",
+        "methods": [
+          "TEST"
+        ],
+        "collected": "2026-12-11T15:14:01+00:00",
+        "relevant-evidence": [
+          {
+            "description": "command-output from \"$BASELINE_HOME/tools/checks/authorization_enforced.sh\"",
+            "props": [
+              {
+                "name": "evidence-id",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "E-009"
+              },
+              {
+                "name": "sha-256",
+                "value": "4c0b59e7f0a8d8372c4e72fa6914858296da2bfb0256c8ba9341b3c6ffb86a93"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "909796a2-5853-5132-8e4f-ec74dabc7577",
+        "title": "chk-dependency-scan",
+        "description": "Check chk-dependency-scan reported a failure for BL-RA-01.",
+        "methods": [
+          "TEST"
+        ],
+        "collected": "2026-12-11T15:14:01+00:00",
+        "relevant-evidence": [
+          {
+            "description": "command-output from \"$BASELINE_HOME/tools/checks/dependency_scan.sh\"",
+            "props": [
+              {
+                "name": "evidence-id",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "E-012"
+              },
+              {
+                "name": "sha-256",
+                "value": "d1b1cc7880c3804d5a073e38811b1addc6afc42f1df26b576f26b866858040ad"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "risks": [
+      {
+        "uuid": "7000d6ab-2fa4-5496-ae0e-e85d239d6556",
+        "title": "BL-AC-02 \u2014 Access is enforced by policy, not convention",
+        "description": "Authorization is enforced in code, not left to convention",
+        "statement": "Affected references: hipaa_security_rule: 164.312(a)(1); iso_27001_2022: A.5.15, A.8.2, A.8.3; nist_800_171_r3: 03.01.02, 03.01.05; nist_800_53_r5: AC-3, AC-6; soc2_tsc: CC6.1, CC6.3.",
+        "props": [
+          {
+            "name": "severity",
+            "value": "high"
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-01-10T00:00:00Z"
+      },
+      {
+        "uuid": "229ea871-849f-5e27-838d-a365c26756b2",
+        "title": "BL-RA-01 \u2014 Dependencies are scanned and known vulnerabilities are tracked",
+        "description": "Dependencies are inventoried and scanned for known vulnerabilities",
+        "statement": "Affected references: hipaa_security_rule: 164.308(a)(1)(ii)(A); iso_27001_2022: A.8.8; nist_800_171_r3: 03.11.02; nist_800_53_r5: RA-5, SR-3; soc2_tsc: CC7.1.",
+        "props": [
+          {
+            "name": "severity",
+            "value": "high"
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-01-10T00:00:00Z"
+      }
+    ]
+  }
+}

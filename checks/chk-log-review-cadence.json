@@ -1,0 +1,14 @@
+{
+  "id": "chk-log-review-cadence",
+  "title": "Security events are reviewed on the stated cadence",
+  "kind": "judgment",
+  "controls": [
+    "BL-AU-02"
+  ],
+  "question": "Over the last three cadence periods, was the security event review performed on time, and were anomalies either actioned or explicitly dismissed with a reason?",
+  "evidence": {
+    "expect": "Review records for the last three periods, each naming a reviewer and the disposition of anomalies.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-log-review-cadence.json"
+}

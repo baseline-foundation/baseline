@@ -1,0 +1,35 @@
+{
+  "id": "blr-baseline-foundation",
+  "subject": "thebaselinefoundation.org",
+  "boundary": "This repository: the published site, the specification, the crosswalk, the check registry and the reference tooling.",
+  "tier": "attested",
+  "run_finished": "2026-12-11T15:14:22+00:00",
+  "artifact": "https://thebaselinefoundation.org/registry/blr-baseline-foundation/artifact.json",
+  "artifact_sha256": "e2b8c4fa566811a3d842e380507376fcc881d37fcc33a8523fb1328cbb23a55d",
+  "protocol_version": "0.1.0",
+  "crosswalk_version": "0.2.0",
+  "crosswalk_status": "seed",
+  "executor": {
+    "type": "self-hosted",
+    "identifier": ""
+  },
+  "summary": {
+    "controls": 26,
+    "satisfied": 2,
+    "exceptions": 4,
+    "not_tested": 19,
+    "not_applicable": 1,
+    "frameworks": [
+      "hipaa_security_rule",
+      "iso_27001_2022",
+      "iso_42001",
+      "nist_800_171_r3",
+      "nist_800_53_r5",
+      "nist_ai_rmf",
+      "soc2_tsc"
+    ]
+  },
+  "stale_after": "2027-03-11",
+  "organization": "Baseline Foundation",
+  "report": "https://thebaselinefoundation.org/registry/blr-baseline-foundation/report.md"
+}

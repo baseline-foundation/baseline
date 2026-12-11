@@ -1,0 +1,21 @@
+{
+  "id": "chk-authorization-enforced",
+  "title": "Authorization is enforced in code, not left to convention",
+  "kind": "deterministic",
+  "controls": [
+    "BL-AC-02"
+  ],
+  "severity": "high",
+  "run": {
+    "command": "\"$BASELINE_HOME/tools/checks/authorization_enforced.sh\"",
+    "requires": [
+      "git",
+      "grep"
+    ],
+    "timeout_seconds": 90
+  },
+  "evidence": {
+    "expect": "Tracked source contains an authorization layer (policy, middleware, decorator or guard) and at least one test exercising a denial path.",
+    "cite": "file-and-line"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "chk-dependency-scan",
+  "title": "Dependencies are inventoried and scanned for known vulnerabilities",
+  "kind": "deterministic",
+  "controls": [
+    "BL-RA-01"
+  ],
+  "severity": "high",
+  "run": {
+    "command": "\"$BASELINE_HOME/tools/checks/dependency_scan.sh\"",
+    "requires": [
+      "git"
+    ],
+    "timeout_seconds": 300
+  },
+  "evidence": {
+    "expect": "A lockfile is tracked and a scan report dated within 30 days exists at evidence/dependency-scan.json.",
+    "cite": "command-output"
+  }
+}

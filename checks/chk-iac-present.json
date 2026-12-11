@@ -1,0 +1,19 @@
+{
+  "id": "chk-iac-present",
+  "title": "Infrastructure and application configuration is declared in source",
+  "kind": "deterministic",
+  "controls": [
+    "BL-CM-01"
+  ],
+  "run": {
+    "command": "\"$BASELINE_HOME/tools/checks/iac_present.sh\"",
+    "requires": [
+      "git"
+    ],
+    "timeout_seconds": 60
+  },
+  "evidence": {
+    "expect": "At least one tracked declarative configuration file (Terraform, Kubernetes manifest, Compose, Ansible, CloudFormation, Helm).",
+    "cite": "file-and-line"
+  }
+}

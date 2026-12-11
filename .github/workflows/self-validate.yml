@@ -1,0 +1,46 @@
+name: baseline self-validation
+
+# Runs the reference validator over this repository on every change, so the published
+# tooling is always known to execute. Artifact and report are uploaded for inspection.
+on: [push, pull_request, workflow_dispatch]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Self-test
+        run: bash tools/selftest.sh
+
+      - name: Run the reference validator and emit OSCAL
+        run: python3 tools/baseline-validate.py --target . --subject "thebaselinefoundation.org" --boundary "This repository and the published site." --fail-on never --oscal-dir oscal --out artifact.json --report report.md
+
+      - name: Validate the OSCAL package against the NIST models
+        run: |
+          python -m pip install --quiet --upgrade pip
+          python -m pip install --quiet compliance-trestle
+          python3 tools/validate_oscal.py oscal
+
+      - name: Check the published examples are current
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          a = json.load(open("examples/example-artifact.json"))
+          if a["baseline"]["crosswalk_version"] != json.load(open("catalog/crosswalk.json"))["crosswalk_version"]:
+              print("examples/ was generated against a different crosswalk version — regenerate it")
+              sys.exit(1)
+          print("example artifact matches the current crosswalk version")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baseline-artifact
+          path: |
+            artifact.json
+            report.md
+            oscal/

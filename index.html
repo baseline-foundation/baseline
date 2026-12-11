@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baseline — Compliance by construction</title>
+<link rel="canonical" href="https://thebaselinefoundation.org">
+<meta property="og:url" content="https://thebaselinefoundation.org">
+<meta name="description" content="Baseline is an open methodology and reference tooling for building software that is compliant with security standards — from the moment it's architected, not assessed after the fact.">
+<link rel="icon" href="/brand/baseline-verified-attested.svg" type="image/svg+xml">
+<style>
+  :root{
+    --paper:#F7F4ED;
+    --paper-2:#FCFAF5;
+    --paper-3:#F1ECE1;
+    --ink:#161D2B;
+    --ink-2:#2B3444;
+    --ink-soft:#4C5566;
+    --ink-mute:#7A8496;
+    --accent:#B5763A;
+    --accent-soft:#D9A468;
+    --verify:#1E6B4B;
+    --bronze:#A9782A;
+    --rule:#DCD5C6;
+    --rule-strong:#161D2B;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --maxw:1140px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--serif);
+    font-size:17px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:0;
+    background:
+      radial-gradient(900px 520px at 82% -12%, rgba(181,118,58,.10), transparent 70%),
+      radial-gradient(760px 460px at 4% 8%, rgba(22,29,43,.05), transparent 70%);
+  }
+  .wrap{position:relative;z-index:1;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 32px}
+
+  a{color:inherit}
+  h1,h2,h3,h4{margin:0;font-weight:700;letter-spacing:-.015em;line-height:1.12}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:500;
+  }
+  .eyebrow--mute{color:var(--ink-mute)}
+  .num{
+    font-family:var(--mono);
+    font-size:11.5px;
+    letter-spacing:.1em;
+    color:var(--accent);
+    font-weight:600;
+  }
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(247,244,237,.82);
+    backdrop-filter:saturate(160%) blur(12px);
+    -webkit-backdrop-filter:saturate(160%) blur(12px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  header.is-stuck{border-bottom-color:var(--rule)}
+  .bar{display:flex;align-items:center;gap:32px;height:66px}
+  .mark{
+    display:flex;align-items:baseline;gap:.42em;
+    font-size:19px;font-weight:700;letter-spacing:.02em;
+    text-decoration:none;
+  }
+  .mark .dash{color:var(--accent);font-weight:700}
+  .mark .word{text-transform:uppercase;letter-spacing:.055em;font-size:17px}
+  .mark-domain{
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-mute);padding-left:16px;border-left:1px solid var(--rule);
+  }
+  nav{margin-left:auto;display:flex;align-items:center;gap:26px}
+  nav a{
+    font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    text-decoration:none;color:var(--ink-soft);padding:6px 0;position:relative;transition:color .2s;
+  }
+  nav a::after{
+    content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--accent);
+    transition:right .28s cubic-bezier(.2,.7,.2,1);
+  }
+  nav a:hover{color:var(--ink)}
+  nav a:hover::after{right:0}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.6em;
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    text-decoration:none;cursor:pointer;border:1px solid var(--ink);
+    padding:12px 20px;background:var(--ink);color:var(--paper-2);
+    transition:background .22s ease,color .22s ease,transform .22s ease,box-shadow .22s ease;
+  }
+  .btn:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-1px);box-shadow:0 6px 18px rgba(22,29,43,.14)}
+  .btn--ghost{background:transparent;color:var(--ink)}
+  .btn--ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--paper-2)}
+  .btn--sm{padding:9px 15px;font-size:10.5px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:86px 0 0}
+  .hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:40px;flex-wrap:wrap}
+  .hero-claims{
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-mute);text-align:right;line-height:2.15;
+  }
+  h1{
+    font-size:clamp(42px,6.4vw,78px);
+    letter-spacing:-.03em;
+    margin:26px 0 0;
+    max-width:15ch;
+  }
+  h1 em{font-style:normal;color:var(--accent);}
+  .lede{
+    margin:28px 0 0;max-width:62ch;font-size:20px;line-height:1.56;color:var(--ink-2);
+  }
+  .lede strong{font-weight:700;color:var(--ink)}
+  .cta-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:38px}
+  .note-line{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute);margin-top:16px}
+
+  .standards{
+    margin-top:78px;border-top:2px solid var(--rule-strong);border-bottom:2px solid var(--rule-strong);
+    background:var(--paper-2);
+  }
+  .std-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    padding:18px 24px;border-bottom:1px solid var(--rule);
+  }
+  .std-head .label{
+    font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);
+  }
+  .std-head .note{font-size:15.5px;color:var(--ink-soft)}
+  .std-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+  .std-list li{
+    padding:30px 14px 32px;text-align:center;border-left:1px solid var(--rule);
+    font-size:clamp(15px,1.35vw,20px);font-weight:700;letter-spacing:-.01em;line-height:1.25;
+    color:var(--ink);transition:background .25s ease,color .25s ease;position:relative;
+  }
+  .std-list li:first-child{border-left:0}
+  .std-list li:nth-child(4n+1){border-left:0}
+  .std-list li:nth-child(n+5){border-top:1px solid var(--rule)}
+  .std-list li.ai b{color:var(--verify)}
+  .std-list li::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);
+    transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.7,.2,1);
+  }
+  .std-list li:hover{background:var(--paper-3)}
+  .std-list li:hover::after{transform:scaleX(1)}
+  .std-list li span{
+    display:block;margin-top:8px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-mute);font-weight:400;
+  }
+
+  /* ---------- generic section ---------- */
+  section{padding:96px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:2px solid var(--rule-strong);padding-bottom:16px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(28px,3.4vw,40px)}
+  .sec-head .aside{font-family:var(--mono);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-mute);text-align:right}
+  .sec-sub{margin:22px 0 0;max-width:70ch;font-size:18.5px;color:var(--ink-2)}
+
+  /* ---------- problem / shift ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:56px;border-top:1px solid var(--rule)}
+  .split > div{padding:34px 40px 38px}
+  .split > div:first-child{border-right:1px solid var(--rule);padding-left:0}
+  .split > div:last-child{background:var(--paper-2);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);box-shadow:inset 3px 0 0 var(--accent)}
+  .split h3{font-size:26px;margin:16px 0 14px}
+  .split p{margin:0;color:var(--ink-2)}
+  .cost{
+    margin-top:26px;padding-top:20px;border-top:1px solid var(--rule);
+    display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;
+  }
+  .cost .big{font-size:34px;font-weight:700;letter-spacing:-.02em}
+  .cost .cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-mute);max-width:30ch;line-height:1.9}
+  .cost .note{font-size:15.5px;line-height:1.6;color:var(--ink-soft);max-width:46ch}
+  .cost .note b{font-weight:700;color:var(--ink)}
+
+  /* ---------- architecture ---------- */
+  .grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:56px;background:var(--rule);border:1px solid var(--rule)}
+  .cell{
+    background:var(--paper);padding:32px 28px 34px;position:relative;
+    transition:background .28s ease,transform .28s ease;
+  }
+  .cell::after{
+    content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--accent);transition:width .35s cubic-bezier(.2,.7,.2,1);
+  }
+  .cell:hover{background:var(--paper-2)}
+  .cell:hover::after{width:100%}
+  .cell h3{font-size:21px;margin:14px 0 12px;letter-spacing:-.01em}
+  .cell p{margin:0;font-size:16px;color:var(--ink-soft);line-height:1.6}
+  .cell .tag{
+    display:inline-block;margin-top:18px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-mute);border:1px solid var(--rule);padding:4px 8px;
+  }
+
+  /* ---------- tiers ---------- */
+  .tiers{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+  .tier{
+    border:1px solid var(--rule-strong);padding:32px 34px 36px;background:var(--paper-2);
+    display:flex;flex-direction:column;transition:transform .3s ease,box-shadow .3s ease;
+  }
+  .tier:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(22,29,43,.10)}
+  .tier--two{
+    border-color:var(--verify);
+    box-shadow:inset 0 0 0 1px var(--verify);
+    background:linear-gradient(180deg,#FCFAF5 0%,#F6F7F2 100%);
+  }
+  .tier--two:hover{box-shadow:inset 0 0 0 1px var(--verify), 0 14px 34px rgba(30,107,75,.14)}
+  .tier--two .eyebrow{color:var(--verify)}
+  .tier-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}
+  .tier h3{font-size:27px;margin:12px 0 8px}
+  .tier .tier-sub{
+    font-family:var(--mono);font-size:13px;letter-spacing:.06em;color:var(--ink-2);margin:0 0 18px;
+  }
+  .tier--two .tier-sub{color:var(--verify)}
+  .tier p{margin:0;color:var(--ink-soft);font-size:16.5px}
+  .tier ul{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+  .tier li{
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    padding-left:20px;position:relative;color:var(--ink-soft);
+  }
+  .tier li::before{content:"";position:absolute;left:0;top:.52em;width:9px;height:1px;background:var(--accent)}
+  .tier--two li::before{background:var(--verify)}
+  .tier-foot{
+    margin-top:26px;padding-top:18px;border-top:1px solid var(--rule);
+    font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-mute);
+  }
+
+  /* verification marks */
+  .mark-badge{flex:0 0 auto;width:90px;height:90px;display:block;overflow:visible}
+  .mark-badge .glyph{
+    font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+    font-weight:700;font-size:42px;letter-spacing:0;
+  }
+  .tier .mark-badge{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .tier:hover .mark-badge{transform:scale(1.05) rotate(-1.5deg)}
+
+  /* ---------- principle band ---------- */
+  .principle{background:var(--ink);color:var(--paper);padding:0}
+  .principle .wrap{padding-top:80px;padding-bottom:80px}
+  .principle .eyebrow{color:var(--accent-soft)}
+  .principle blockquote{
+    margin:24px 0 0;font-size:clamp(23px,2.9vw,34px);line-height:1.35;font-weight:700;letter-spacing:-.02em;max-width:34ch;
+  }
+  .principle .foot{
+    margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.16);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#8D97A8;
+    display:flex;gap:28px;flex-wrap:wrap;
+  }
+
+  /* ---------- steps ---------- */
+  .steps{margin-top:48px;border-top:1px solid var(--rule)}
+  .step{
+    display:grid;grid-template-columns:78px 1fr;gap:0 28px;padding:30px 0 30px;
+    border-bottom:1px solid var(--rule);transition:background .25s ease;
+  }
+  .step:hover{background:var(--paper-2)}
+  .step .idx{
+    font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:600;padding-top:6px;
+  }
+  .step h3{font-size:22px;margin:0 0 10px}
+  .step p{margin:0;color:var(--ink-soft);font-size:16.5px;max-width:78ch}
+
+  /* ---------- adopt ---------- */
+  .res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:48px;background:var(--rule);border:1px solid var(--rule)}
+  .res{
+    background:var(--paper-2);padding:26px 26px 28px;text-decoration:none;display:flex;flex-direction:column;
+    transition:background .25s ease,transform .25s ease;position:relative;
+  }
+  .res::after{content:"";position:absolute;left:0;top:0;height:2px;width:0;background:var(--verify);transition:width .35s cubic-bezier(.2,.7,.2,1)}
+  .res:hover{background:var(--paper)}
+  .res:hover::after{width:100%}
+  .res .kind{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--verify)}
+  .res h3{font-size:19px;margin:12px 0 8px}
+  .res p{margin:0;font-size:15.5px;color:var(--ink-soft);line-height:1.55}
+  .res .path{
+    margin-top:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--ink-mute);
+    word-break:break-all;
+  }
+  .clone{
+    margin-top:42px;border:1px solid var(--rule-strong);background:var(--ink);color:var(--paper);
+    padding:26px 28px;font-family:var(--mono);font-size:13px;line-height:1.9;overflow-x:auto;
+  }
+  .clone .c{color:#8D97A8}
+  .clone .p{color:var(--accent-soft)}
+  .freepaid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+  .freepaid > div{border:1px solid var(--rule);background:var(--paper-2);padding:24px 26px 26px}
+  .freepaid h4{font-size:17px;margin:10px 0 10px}
+  .freepaid p{margin:0;font-size:15.5px;color:var(--ink-soft)}
+  .freepaid .tagline{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase}
+  .freepaid .free .tagline{color:var(--verify)}
+  .freepaid .paid .tagline{color:var(--bronze)}
+
+  /* ---------- currency ---------- */
+  .currency{
+    margin-top:56px;border:1px solid var(--rule-strong);background:var(--paper-2);
+  }
+  .cur-head{
+    display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:16px 22px;border-bottom:1px solid var(--rule);
+  }
+  .cur-head .label{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  .cur-head .stamp{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute)}
+  .cur-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+  .cur-list li{
+    padding:18px 22px;border-left:1px solid var(--rule);border-top:1px solid var(--rule);
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--ink-2);
+  }
+  .cur-list li:nth-child(-n+3){border-top:0}
+  .cur-list li:nth-child(3n+1){border-left:0}
+  .cur-list li b{display:block;font-family:var(--serif);font-size:15.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);margin-bottom:4px}
+  .cur-list li .flag{color:var(--bronze)}
+  .cur-foot{padding:16px 22px;border-top:1px solid var(--rule);font-size:15px;color:var(--ink-soft)}
+
+  /* ---------- close ---------- */
+  .close{padding:104px 0 96px;text-align:center}
+  .close h2{font-size:clamp(32px,4.6vw,54px);margin:22px auto 0;max-width:22ch}
+  .close .close-lede{margin:24px auto 0;max-width:56ch;font-size:18.5px;color:var(--ink-2)}
+  .close .cta-row{justify-content:center}
+  .site-link{
+    color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(181,118,58,.4);
+    padding-bottom:1px;transition:color .2s,border-color .2s;
+  }
+  .site-link:hover{color:var(--ink);border-color:var(--ink)}
+  .close .site-line{
+    margin:26px 0 0;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:lowercase;
+  }
+
+  footer{border-top:1px solid var(--rule);padding:34px 0 46px}
+  .frow{
+    display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-mute);
+  }
+  .frow + .frow{margin-top:14px;padding-top:14px;border-top:1px solid var(--rule)}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:980px){
+    .grid6{grid-template-columns:repeat(2,1fr)}
+    .std-list{grid-template-columns:repeat(3,1fr)}
+    .std-list li{border-left:1px solid var(--rule)}
+    .std-list li:nth-child(3n+1){border-left:0}
+    .std-list li:nth-child(n+4){border-top:1px solid var(--rule)}
+    .res-grid{grid-template-columns:repeat(2,1fr)}
+    .cur-list{grid-template-columns:repeat(2,1fr)}
+    .cur-list li:nth-child(3n+1){border-left:1px solid var(--rule)}
+    .cur-list li:nth-child(odd){border-left:0}
+    .cur-list li:nth-child(-n+3){border-top:1px solid var(--rule)}
+    .cur-list li:nth-child(-n+2){border-top:0}
+  }
+  @media (max-width:820px){
+    nav{display:none}
+    .mark-domain{display:none}
+    .wrap{padding:0 22px}
+    .hero{padding-top:56px}
+    .hero-claims{text-align:left}
+    section{padding:72px 0}
+    .split{grid-template-columns:1fr}
+    .split > div{padding:30px 0 32px}
+    .split > div:first-child{border-right:0;border-bottom:1px solid var(--rule)}
+    .split > div:last-child{padding:30px 26px 32px;border-right:1px solid var(--rule)}
+    .tiers{grid-template-columns:1fr}
+    .mark-badge{width:68px;height:68px}
+    .tier{padding:28px 26px 32px}
+    .tier-head{gap:14px}
+    .grid6{grid-template-columns:1fr}
+    .res-grid{grid-template-columns:1fr}
+    .freepaid{grid-template-columns:1fr}
+    .cur-list{grid-template-columns:1fr}
+    .cur-list li{border-left:0 !important;border-top:1px solid var(--rule) !important}
+    .cur-list li:first-child{border-top:0 !important}
+    .step{grid-template-columns:1fr;gap:8px}
+    .step .idx{padding-top:0}
+    .std-list{grid-template-columns:repeat(2,1fr)}
+    .std-list li{padding:22px 12px 24px}
+    .std-list li:nth-child(odd){border-left:0}
+    .std-list li:nth-child(n+3){border-top:1px solid var(--rule)}
+    .std-head{padding:16px 18px}
+    .clone{font-size:11.5px;padding:20px}
+  }
+  @media (max-width:520px){
+    body{font-size:16px}
+    .lede{font-size:18px}
+    .cost .big{font-size:28px}
+  }
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap bar">
+    <a class="mark" href="https://thebaselinefoundation.org"><span class="dash">—</span><span class="word">Baseline</span></a>
+    <span class="mark-domain">thebaselinefoundation.org</span>
+    <nav>
+      <a href="#concept">Concept</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#tiers">Verification</a>
+      <a href="#ai">AI</a>
+      <a href="#implementation">Implementation</a>
+      <a href="#adopt">Adopt</a>
+      <a href="/registry/">Registry</a>
+      <a href="/pricing/">Current</a>
+    </nav>
+    <a class="btn btn--ghost btn--sm" href="#adopt">Get the files</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <p class="eyebrow">Concept overview — working architecture</p>
+        <div class="hero-claims">
+          Compliance by construction<br>
+          Security and AI governance<br>
+          Verified independently<br>
+          Open to everyone
+        </div>
+      </div>
+
+      <h1>Compliance by <em>construction</em>.</h1>
+
+      <p class="lede">
+        Baseline is an open methodology and reference tooling for building software that is compliant
+        with security standards — <strong>from the moment it's architected, not assessed after the fact.</strong>
+        One control, mapped once against every applicable standard — security and AI governance
+        alike — generates its own audit-ready artifact as a byproduct of the build itself.
+      </p>
+
+      <div class="cta-row">
+        <a class="btn" href="#adopt">Get the files</a>
+        <a class="btn btn--ghost" href="#implementation">Read the approach</a>
+      </div>
+      <p class="note-line">Protocol 0.1.0 · Crosswalk 0.2.0 · Free to take and run — no account, no license fee.</p>
+
+      <div class="standards">
+        <div class="std-head">
+          <span class="label">Map once — satisfy many</span>
+          <span class="note">One control set, resolved once, evidenced across every standard it touches — security and AI governance together.</span>
+        </div>
+        <ul class="std-list">
+          <li>NIST 800-53<span>Federal baseline</span></li>
+          <li>NIST 800-171<span>CMMC</span></li>
+          <li>ISO 27001<span>Certification</span></li>
+          <li>SOC 2<span>Attestation</span></li>
+          <li>FedRAMP<span>Authorization</span></li>
+          <li>HIPAA<span>Safeguards</span></li>
+          <li>ISO 42001<span>AI management</span></li>
+          <li>NIST AI RMF<span>AI risk</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONCEPT -->
+  <section id="concept">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>The problem, and the shift</h2>
+        <div class="aside">01 — Why Baseline exists</div>
+      </div>
+
+      <div class="split">
+        <div class="rv">
+          <p class="eyebrow eyebrow--mute">The problem</p>
+          <h3>Every framework re-evidences the same controls.</h3>
+          <p>
+            Small organizations pay to translate a system they already built into an assessor's
+            language, over and over — once per standard. It is cost that scales with system
+            complexity, not with actual risk.
+          </p>
+          <div class="cost">
+            <span class="big">$50k–$100k</span>
+            <span class="cap">per standard, spent on translation rather than security</span>
+          </div>
+        </div>
+
+        <div class="rv">
+          <p class="eyebrow">The shift</p>
+          <h3>Resolve the control set at design time.</h3>
+          <p>
+            Derive the applicable controls from a system's own characteristics, then build to them
+            directly. The resulting evidence — code, config, policy, test — is generated once and is
+            valid across every standard it maps to.
+          </p>
+          <div class="cost">
+            <span class="note">Built on <b>OSCAL</b> and the <b>Secure Controls Framework</b> as the control ontology — not a reinvented one.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section id="architecture" style="background:var(--paper-3);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>Six parts, clearly separated</h2>
+        <div class="aside">02 — Working architecture</div>
+      </div>
+      <p class="sec-sub rv">
+        The methodology, the tooling, the commercial service, and the trust record are deliberately
+        distinct things — so that using Baseline never requires buying Baseline.
+      </p>
+
+      <div class="grid6">
+        <div class="cell rv">
+          <span class="num">01</span>
+          <h3>Baseline Foundation</h3>
+          <p>Nonprofit, neutral steward. Owns the spec, the control crosswalk, and the open-source reference tooling. Accepts donations; no fiscal requirement to use the methodology.</p>
+          <span class="tag">Nonprofit steward</span>
+        </div>
+        <div class="cell rv">
+          <span class="num">02</span>
+          <h3>Baseline Protocol</h3>
+          <p>The published, open methodology — how a system's applicable controls are resolved, what qualifies as a valid artifact, and how generated policy routes to the accountable role for approval.</p>
+          <span class="tag">Open spec</span>
+        </div>
+        <div class="cell rv">
+          <span class="num">03</span>
+          <h3>Baseline Core</h3>
+          <p>Free, open-source reference implementation of the Protocol — the crosswalk resolver, artifact generator, and policy workflow engine. Transparent by design; runnable by anyone.</p>
+          <span class="tag">Open source</span>
+        </div>
+        <div class="cell rv">
+          <span class="num">04</span>
+          <h3>Baseline Cloud</h3>
+          <p>Commercial hosted service. Executes and reports validation from infrastructure the assessed company doesn't control — the structural basis for an independence claim. Funds the Foundation.</p>
+          <span class="tag">Commercial</span>
+        </div>
+        <div class="cell rv">
+          <span class="num">05</span>
+          <h3>Baseline Registry</h3>
+          <p>Public, checkable record of verification status — the reference point insurers, agencies, and buyers look up instead of running their own process. <a class="site-link" href="/registry/">Open the Registry</a>.</p>
+          <span class="tag">Public record</span>
+        </div>
+        <div class="cell rv">
+          <span class="num">06</span>
+          <h3>Baseline Partner Network</h3>
+          <p>Independent 3PAOs and licensed assessors, signing off on the specific subset of controls that legally still require a human opinion — narrowed over time, not eliminated by decree.</p>
+          <span class="tag">Human assessors</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIERS -->
+  <section id="tiers">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>Two levels of verification</h2>
+        <div class="aside">03 — What a Baseline mark means</div>
+      </div>
+      <p class="sec-sub rv">
+        The entry tier is accessible to any organization regardless of budget. The higher-assurance
+        tier exists for regulated and higher-criticality systems — and says so plainly.
+      </p>
+
+      <div class="tiers">
+        <div class="tier rv">
+          <div class="tier-head">
+            <div>
+              <p class="eyebrow eyebrow--mute">Tier one</p>
+              <h3>Baseline Verified</h3>
+              <p class="tier-sub">— Attested</p>
+            </div>
+            <svg class="mark-badge" viewBox="0 0 100 100" role="img" aria-label="Baseline Verified — Attested mark">
+              <mask id="ringAttested">
+                <rect x="-4" y="-4" width="108" height="108" fill="#fff"/>
+                <circle cx="70" cy="74" r="13.6" fill="#000"/>
+              </mask>
+              <circle cx="46" cy="50" r="34" fill="none" stroke="#D3CFC5" stroke-width="2.4" mask="url(#ringAttested)"/>
+              <text class="glyph" x="46" y="50" text-anchor="middle" dominant-baseline="central" fill="#161D2B">B</text>
+              <circle cx="70" cy="74" r="11.5" fill="#1E6B4B"/>
+              <path d="M65.2 74.1 L68.6 77.5 L75.4 70.6" fill="none" stroke="#FCFAF5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p>
+            Built and validated with Baseline Core, self-run and self-reported. Transparent and
+            low-cost — the accessible entry point for any organization, regardless of budget.
+          </p>
+          <ul>
+            <li>Self-run with open-source Core</li>
+            <li>Artifacts public and checkable</li>
+            <li>No cost barrier to entry</li>
+          </ul>
+          <p class="tier-foot">Mark and rules: <a class="site-link" href="/brand/BRAND.md">brand/BRAND.md</a></p>
+        </div>
+        <div class="tier tier--two rv">
+          <div class="tier-head">
+            <div>
+              <p class="eyebrow">Tier two</p>
+              <h3>Baseline Verified</h3>
+              <p class="tier-sub">— Certified</p>
+            </div>
+            <svg class="mark-badge" viewBox="0 0 100 100" role="img" aria-label="Baseline Verified — Certified mark">
+              <mask id="ringCertified">
+                <rect x="-4" y="-4" width="108" height="108" fill="#fff"/>
+                <circle cx="70" cy="74" r="13.6" fill="#000"/>
+                <circle cx="72" cy="26" r="13.6" fill="#000"/>
+              </mask>
+              <circle cx="46" cy="50" r="34" fill="none" stroke="#1E6B4B" stroke-width="3" mask="url(#ringCertified)"/>
+              <text class="glyph" x="46" y="50" text-anchor="middle" dominant-baseline="central" fill="#161D2B">B</text>
+              <circle cx="70" cy="74" r="11.5" fill="#1E6B4B"/>
+              <path d="M65.2 74.1 L68.6 77.5 L75.4 70.6" fill="none" stroke="#FCFAF5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="72" cy="26" r="11.5" fill="#A9782A"/>
+              <path d="M67.2 26.1 L70.6 29.5 L77.4 22.6" fill="none" stroke="#FCFAF5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p>
+            Executed and reported through Baseline Cloud, with Partner Network sign-off wherever a
+            standard legally requires an independent human assessor.
+          </p>
+          <ul>
+            <li>Validation run outside your control</li>
+            <li>Licensed assessor sign-off</li>
+            <li>For regulated, higher-criticality systems</li>
+          </ul>
+          <p class="tier-foot">Cannot be self-issued — see Protocol §8</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- AI -->
+  <section id="ai" style="border-top:1px solid var(--rule)">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>AI governance is in the same crosswalk</h2>
+        <div class="aside">04 — AI assurance</div>
+      </div>
+      <p class="sec-sub rv">
+        Accredited ISO/IEC 42001 certification became possible once ISO/IEC 42006:2025 set the rules for
+        the bodies that issue it, and AICPA TQA 9561 put AI inside SOC examinations in September 2026.
+        Both demand the same evidence an AI system already produces — so it belongs in one control set,
+        not a second compliance programme.
+      </p>
+
+      <div class="grid6">
+        <div class="cell rv">
+          <span class="num">01</span>
+          <h3>Inventory and provenance</h3>
+          <p>Every model, agent and AI service listed with an owner and a purpose; every training or evaluation dataset recorded with its source, rights basis, and whether it holds personal data.</p>
+          <span class="tag">BL-AI-01 · BL-AI-10</span>
+        </div>
+        <div class="cell rv">
+          <span class="num">02</span>
+          <h3>Change control that reaches the model</h3>
+          <p>Model versions, system prompts and parameters under version control, with a registry that records the data reference and the human who approved deployment.</p>
+          <span class="tag">BL-AI-02</span>
+        </div>
+        <div class="cell rv">
+          <span class="num">03</span>
+          <h3>Credentials and guardrails</h3>
+          <p>Provider keys scoped, owned and absent from source. Guardrail decisions logged with the input reference and the reason, so a refusal can be reviewed rather than assumed.</p>
+          <span class="tag">BL-AI-03 · BL-AI-05</span>
+        </div>
+        <div class="cell rv">
+          <span class="num">04</span>
+          <h3>Adversarial testing</h3>
+          <p>Prompt injection, jailbreak, training-data extraction and tool misuse attempted deliberately, with findings either fixed or accepted for a recorded reason.</p>
+          <span class="tag">BL-AI-04</span>
+        </div>
+        <div class="cell rv">
+          <span class="num">05</span>
+          <h3>Suppliers and shadow AI</h3>
+          <p>Third-party models treated as subservice organizations, with retention and training-on-your-data terms recorded — and active discovery of the AI nobody told you about.</p>
+          <span class="tag">BL-AI-06 · BL-AI-07</span>
+        </div>
+        <div class="cell rv">
+          <span class="num">06</span>
+          <h3>People and incidents</h3>
+          <p>An approved acceptable-use policy that people have acknowledged, and an incident process exercised against an AI failure rather than only a conventional breach.</p>
+          <span class="tag">BL-AI-08 · BL-AI-09</span>
+        </div>
+      </div>
+
+      <div class="freepaid rv" style="margin-top:40px">
+        <div class="free">
+          <span class="tagline" style="color:var(--verify)">What this is</span>
+          <h4>Evidence, mapped once</h4>
+          <p>Ten AI controls, six of them decided by running code, mapped to ISO/IEC 42001 Annex A, the NIST AI RMF, and the SOC 2 common criteria an examiner now applies to AI — alongside the security controls they overlap with.</p>
+        </div>
+        <div class="paid">
+          <span class="tagline" style="color:var(--bronze)">What this is not</span>
+          <h4>Not an AI certification</h4>
+          <p>ISO/IEC 42001 certificates are issued only by bodies accredited under 42006. There are no AI-specific Trust Services Criteria, so there is no "AI SOC 2" either. Baseline evidences the controls; accredited humans certify.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLE -->
+  <section class="principle">
+    <div class="wrap">
+      <p class="eyebrow rv">Working principle</p>
+      <blockquote class="rv">
+        Independence is a property of who controls execution and reporting — not of a tool's license.
+      </blockquote>
+      <div class="foot rv">
+        <span>Narrow what needs a human</span>
+        <span>Prove the automated majority is reliable</span>
+        <span>Never claim to eliminate independent judgment</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- IMPLEMENTATION -->
+  <section id="implementation">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>Concept to a running pipeline</h2>
+        <div class="aside">05 — Implementation</div>
+      </div>
+      <p class="sec-sub rv">
+        The same shape applies whether this is one app or an ecosystem of them: source the control set
+        once, check for it automatically, and never let the system grading the build be the system
+        that built it.
+      </p>
+
+      <div class="steps">
+        <div class="step rv">
+          <div class="idx">01</div>
+          <div>
+            <h3>Start from an existing control catalog</h3>
+            <p>Pull NIST's OSCAL catalogs (800-53 rev5, 800-171) and the Secure Controls Framework crosswalk as-is. Don't invent a new taxonomy — the goal is interoperability with what auditors and agencies already expect, not a private standard.</p>
+          </div>
+        </div>
+        <div class="step rv">
+          <div class="idx">02</div>
+          <div>
+            <h3>Define one check per atomically verifiable control</h3>
+            <p>Each check is a small script tagged with the control IDs it evidences. Split checks into deterministic (static analysis, config linting, dependency scanning) and judgment-based (a narrowly scoped question answered with cited evidence) — keep the two visibly distinct in the registry.</p>
+          </div>
+        </div>
+        <div class="step rv">
+          <div class="idx">03</div>
+          <div>
+            <h3>Run the validator as its own process</h3>
+            <p>Execute checks against the finished repo from outside the build — a separate script invocation or CI job, never a follow-up question inside the session that wrote the code. This is what keeps the resulting artifact meaningful rather than self-graded.</p>
+          </div>
+        </div>
+        <div class="step rv">
+          <div class="idx">04</div>
+          <div>
+            <h3>Aggregate to control, then to standard</h3>
+            <p>Roll individual check results up to a status per control, then roll controls up per mapped standard in the same pass — one run produces simultaneous status across every framework a control touches.</p>
+          </div>
+        </div>
+        <div class="step rv">
+          <div class="idx">05</div>
+          <div>
+            <h3>Render the audit-ready artifact</h3>
+            <p>Produce the structured record and a human-readable report, citing the exact file and line behind every control's status — then render the same run as OSCAL: a system-security-plan from your implementation statements, an assessment-plan from the check registry, and assessment-results with observations, findings and risks. This is the artifact that stands in for the manual translation work an assessor would otherwise bill for.</p>
+          </div>
+        </div>
+        <div class="step rv">
+          <div class="idx">06</div>
+          <div>
+            <h3>Close gaps, then re-run — don't re-audit</h3>
+            <p>Treat each fail or partial as a scoped fix tied to a specific control and a specific piece of evidence. Re-running after a fix updates the same trail in place, in minutes, instead of restarting a new assessment cycle.</p>
+          </div>
+        </div>
+        <div class="step rv">
+          <div class="idx">07</div>
+          <div>
+            <h3>Scale, then layer on trust infrastructure</h3>
+            <p>Extend the catalog and check registry as more applications join. Once the Attested tier has a real track record, layer on Baseline Cloud, the Registry, and Partner Network sign-off for the subset of controls that still legally require an independent human opinion.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADOPT -->
+  <section id="adopt" style="background:var(--paper-3);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>Take the files and run it</h2>
+        <div class="aside">06 — Adoption kit</div>
+      </div>
+      <p class="sec-sub rv">
+        Everything needed to evidence your own system is served from this domain, under an open
+        licence, with no account and no contact with the Foundation. Fetch
+        <a class="site-link" href="/.well-known/baseline.json">/.well-known/baseline.json</a> to
+        discover all of it programmatically.
+      </p>
+
+      <div class="res-grid">
+        <a class="res rv" href="/spec/baseline-protocol-v0.1.md">
+          <span class="kind">Specification · CC BY 4.0</span>
+          <h3>Baseline Protocol 0.1.0</h3>
+          <p>How controls are resolved, what counts as evidence, what each tier may claim, and the conformance rules an implementation has to meet.</p>
+          <span class="path">/spec/baseline-protocol-v0.1.md</span>
+        </a>
+        <a class="res rv" href="/catalog/crosswalk.json">
+          <span class="kind">Data · seed, review required</span>
+          <h3>Control crosswalk</h3>
+          <p>26 Baseline controls — including a ten-control AI family — mapped across eight frameworks: SP 800-53 r5, SP 800-171 r3, ISO 27001:2022, SOC 2, HIPAA, ISO 42001 and the NIST AI RMF.</p>
+          <span class="path">/catalog/crosswalk.json</span>
+        </a>
+        <a class="res rv" href="/tools/baseline-validate.py">
+          <span class="kind">Code · Apache-2.0</span>
+          <h3>Reference validator</h3>
+          <p>Runs the registry against a repository from outside the build, aggregates to controls and standards, writes the artifact and report. Python 3.9, no dependencies.</p>
+          <span class="path">/tools/baseline-validate.py</span>
+        </a>
+        <a class="res rv" href="/checks/">
+          <span class="kind">Registry · 27 checks</span>
+          <h3>Check registry</h3>
+          <p>Sixteen deterministic checks and eleven judgment checks, each tagged with the controls it evidences. Fork it, extend it, send the general ones back.</p>
+          <span class="path">/checks/chk-*.json</span>
+        </a>
+        <a class="res rv" href="/schema/artifact.schema.json">
+          <span class="kind">Schemas · JSON Schema 2020-12</span>
+          <h3>Check &amp; artifact schemas</h3>
+          <p>Write conforming checks and consume conforming artifacts. The artifact is shaped for transformation into OSCAL assessment results without re-gathering evidence.</p>
+          <span class="path">/schema/*.schema.json</span>
+        </a>
+        <a class="res rv" href="/examples/example-report.md">
+          <span class="kind">Example output · for assessors</span>
+          <h3>A finished assessment package</h3>
+          <p>Scope and implementation statements, control-by-control, the same results in each framework's own numbering, an exceptions register, a hashed evidence index — and the whole run as OSCAL 1.2.3, validated against the NIST models.</p>
+          <span class="path">/examples/example-report.md · /examples/oscal/</span>
+        </a>
+        <a class="res rv" href="/brand/BRAND.md">
+          <span class="kind">Marks · usage rules</span>
+          <h3>Verification marks</h3>
+          <p>SVG and PNG for both tiers, light and dark, with the rules on what each mark may claim. The one part of Baseline that is not openly licensed.</p>
+          <span class="path">/brand/</span>
+        </a>
+        <a class="res rv" href="/ADOPTING.md">
+          <span class="kind">Guide · start to finish</span>
+          <h3>Adoption guide</h3>
+          <p>Declare a boundary, run the validator outside your build, answer the judgment checks, wire it into CI, and extend the registry with checks of your own.</p>
+          <span class="path">/ADOPTING.md</span>
+        </a>
+        <a class="res rv" href="/registry/">
+          <span class="kind">Public record · proof of concept</span>
+          <h3>The Registry</h3>
+          <p>Entries are pointers to evidence, not certifications: each carries the artifact's digest so a reader can fetch it and check. The Foundation's own repository is the first entry — results and all.</p>
+          <span class="path">/registry/</span>
+        </a>
+        <a class="res rv" href="/examples/example-impact-report.md">
+          <span class="kind">Example output · when a standard moves</span>
+          <h3>An impact report</h3>
+          <p>What a crosswalk change means for one system: regressions first, then what was remapped, then the exact checks to re-run. Produced by <code>tools/baseline-diff.py</code>.</p>
+          <span class="path">/examples/example-impact-report.md</span>
+        </a>
+        <a class="res rv" href="/tools/validate_oscal.py">
+          <span class="kind">Verification · check our work</span>
+          <h3>Validate the OSCAL yourself</h3>
+          <p>Reads all four documents through the NIST models, then imports them into a scratch trestle workspace for the full validator set. A missing validator is a skip, never a pass.</p>
+          <span class="path">/tools/validate_oscal.py · tools/selftest.sh</span>
+        </a>
+        <a class="res rv" href="/catalog/upstream.json">
+          <span class="kind">Currency · verified monthly</span>
+          <h3>Upstream version pins</h3>
+          <p>Which release of every standard this is built against, the source for each, and the date it was last verified. Drift is recorded in the changelog.</p>
+          <span class="path">/catalog/upstream.json</span>
+        </a>
+      </div>
+
+      <div class="clone rv">
+        <span class="c"># take it</span><br>
+        git clone https://github.com/aorly22/baseline.git<br><br>
+        <span class="c"># run it against your repo, from outside the build</span><br>
+        python3 baseline/tools/baseline-validate.py --target . \<br>
+        &nbsp;&nbsp;--subject <span class="p">"my-service"</span> --boundary <span class="p">"Production API and datastore"</span> \<br>
+        &nbsp;&nbsp;--out artifact.json --report report.md
+      </div>
+
+      <div class="freepaid">
+        <div class="free rv">
+          <span class="tagline">Free, forever</span>
+          <h4>The method and the tooling</h4>
+          <p>Protocol, crosswalk, schemas, check registry, reference validator, and the Attested mark for systems that run it. No account, no licence fee, no obligation to tell anyone.</p>
+        </div>
+        <div class="paid rv">
+          <span class="tagline">Commercial</span>
+          <h4>Independence and human judgment</h4>
+          <p>Staying current, independent execution, and assessor sign-off where a standard legally requires one. That is what is sold — not access to the method. <a class="site-link" href="/pricing/">See what is free and what is not</a>.</p>
+        </div>
+      </div>
+
+      <!-- CURRENCY -->
+      <div class="currency rv">
+        <div class="cur-head">
+          <span class="label">Upstream versions this is built against</span>
+          <span class="stamp">Last verified 2026-12-11 · re-checked monthly</span>
+        </div>
+        <ul class="cur-list">
+          <li><b>NIST SP 800-53</b>Rev. 5.2.0</li>
+          <li><b>OSCAL</b>1.2.3 — 2026-08-07</li>
+          <li><b>NIST OSCAL content</b>1.6.0 — 2026-10-22</li>
+          <li><b>NIST SP 800-171</b>Rev. 3</li>
+          <li><b>Secure Controls Framework</b>2026.3</li>
+          <li><b>FedRAMP</b>2026 rules — Rev5 &amp; 20x</li>
+          <li><b>ISO/IEC 27001</b>2022, incl. Amd 1:2024</li>
+          <li><b>AICPA TSC (SOC 2)</b>2017, 2022 points of focus</li>
+          <li><b>HIPAA Security Rule</b>2013 Omnibus · <span class="flag">update still proposed</span></li>
+          <li><b>ISO/IEC 42001</b>2023 — AI management</li>
+          <li><b>ISO/IEC 42006</b>2025 — certification bodies</li>
+          <li><b>NIST AI RMF</b>1.0 + GenAI Profile</li>
+          <li><b>AICPA TQA 9561</b>2026-09-11 · <span class="flag">no new criteria</span></li>
+          <li><b>EU AI Act</b>in force · <span class="flag">high-risk deferred to 2027</span></li>
+        </ul>
+        <p class="cur-foot">
+          Machine-readable at <a class="site-link" href="/catalog/upstream.json">/catalog/upstream.json</a>,
+          with the source and verification date for every pin. A scheduled job re-checks these sources
+          monthly and opens an issue when one moves; drift is recorded in
+          <a class="site-link" href="/CHANGELOG.md">the changelog</a>. The crosswalk is published as
+          <b>seed</b> — informative, not assessment-grade, and marked so in the data. The five AI
+          entries were verified against secondary reporting rather than the standards bodies
+          themselves, and are flagged that way in the file: confirm them before you rely on them.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="close" id="follow">
+    <div class="wrap">
+      <p class="eyebrow rv">Open methodology</p>
+      <h2 class="rv">Build it compliant. Prove it once.</h2>
+      <p class="close-lede rv">
+        The protocol, the crosswalk, the schemas and the reference implementation are published here
+        and licensed for anyone to use. If you build software that has to answer to a standard — or
+        you assess software that does — take them and run them.
+      </p>
+      <div class="cta-row rv">
+        <a class="btn" href="/ADOPTING.md">Adoption guide</a>
+        <a class="btn btn--ghost" href="https://github.com/aorly22/baseline">View the repository</a>
+      </div>
+      <p class="site-line rv"><a class="site-link" href="https://thebaselinefoundation.org">thebaselinefoundation.org</a></p>
+      <p class="note-line rv">Corrections to the crosswalk are the most useful contribution we can receive.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="frow">
+      <span>Baseline — open methodology &amp; reference tooling</span>
+      <span><a class="site-link" href="https://thebaselinefoundation.org">thebaselinefoundation.org</a></span>
+      <span>Built on OSCAL &amp; the Secure Controls Framework</span>
+    </div>
+    <div class="frow">
+      <span>Protocol 0.1.0 · Crosswalk 0.2.0 (seed) · Verified 2026-12-11</span>
+      <span>Spec CC BY 4.0 · Code Apache-2.0 · Marks reserved</span>
+      <span><a class="site-link" href="/.well-known/baseline.json">/.well-known/baseline.json</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // sticky header hairline
+  var hdr = document.getElementById('hdr');
+  var onScroll = function(){
+    if (window.scrollY > 8) hdr.classList.add('is-stuck');
+    else hdr.classList.remove('is-stuck');
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // scroll reveal — anything at or above the fold line is revealed, so nothing
+  // can be skipped by a fast scroll or an anchor jump.
+  var items = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+  items.forEach(function(el, i){
+    el.style.transitionDelay = (Math.min(i % 6, 5) * 55) + 'ms';
+  });
+  var queued = false;
+  function sweep(){
+    queued = false;
+    var line = window.innerHeight * 0.92;
+    for (var i = items.length - 1; i >= 0; i--) {
+      if (items[i].getBoundingClientRect().top < line) {
+        items[i].classList.add('in');
+        items.splice(i, 1);
+      }
+    }
+    if (!items.length) {
+      window.removeEventListener('scroll', request);
+      window.removeEventListener('resize', request);
+    }
+  }
+  function request(){
+    if (!queued) { queued = true; requestAnimationFrame(sweep); }
+  }
+  window.addEventListener('scroll', request, {passive:true});
+  window.addEventListener('resize', request);
+  sweep();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thebaselinefoundation.org/schema/artifact.schema.json",
+  "title": "Baseline artifact",
+  "description": "The audit-ready record produced by one validator run. Structured so it can be transformed into an OSCAL assessment-results document without re-gathering evidence.",
+  "type": "object",
+  "required": [
+    "baseline",
+    "subject",
+    "run",
+    "checks",
+    "controls",
+    "standards",
+    "findings",
+    "evidence_index"
+  ],
+  "properties": {
+    "baseline": {
+      "type": "object",
+      "required": [
+        "protocol_version",
+        "crosswalk_version",
+        "tier"
+      ],
+      "properties": {
+        "protocol_version": {
+          "type": "string"
+        },
+        "crosswalk_version": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "attested",
+            "certified"
+          ],
+          "description": "attested: self-run. certified: executed and reported by an independent operator with assessor sign-off."
+        },
+        "oscal_target": {
+          "type": "string",
+          "description": "OSCAL version this record is shaped for, e.g. 1.2.3."
+        }
+      }
+    },
+    "subject": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "repository": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string"
+        },
+        "boundary": {
+          "type": "string",
+          "description": "What is in scope. A record without a boundary cannot be compared to another."
+        },
+        "components": {
+          "type": "array",
+          "description": "Component inventory for the boundary, from baseline-scope.json.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "roles": {
+          "type": "array",
+          "description": "Accountable roles named in the implementation statements.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "party": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "system": {
+          "type": "object",
+          "description": "System characteristics for the OSCAL SSP: status, sensitivity, impact level, information types."
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "started",
+        "finished",
+        "executor"
+      ],
+      "properties": {
+        "started": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "finished": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "executor": {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "self-hosted",
+                "independent"
+              ],
+              "description": "independent means execution and reporting were controlled by a party other than the assessed organization."
+            },
+            "identifier": {
+              "type": "string"
+            }
+          }
+        },
+        "validator_version": {
+          "type": "string"
+        },
+        "period_start": {
+          "type": "string",
+          "description": "Start of the coverage period, when this run closes one."
+        },
+        "coverage": {
+          "enum": [
+            "point-in-time",
+            "period"
+          ],
+          "description": "A single run is point-in-time and says nothing about operating effectiveness over time."
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "deterministic",
+              "judgment"
+            ]
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "inconclusive",
+              "requires-attestation",
+              "not-applicable"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "attested_by": {
+            "type": "string"
+          },
+          "attested_on": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "partial",
+              "inconclusive",
+              "not-evidenced"
+            ]
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status_detail": {
+            "enum": [
+              "satisfied",
+              "exception",
+              "partial",
+              "undetermined",
+              "awaiting-attestation",
+              "no-check-defined",
+              "not-applicable"
+            ],
+            "description": "Why the control has this status. 'no-check-defined' is a gap in the registry; 'not-applicable' is a scoping decision and REQUIRES a justification. They are never merged."
+          },
+          "justification": {
+            "type": "string",
+            "description": "Required when status_detail is not-applicable."
+          },
+          "methods": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Assessment methods applied, in SP 800-53A terms: Test, Examine, Interview."
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "maps": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "implementation": {
+            "type": "object",
+            "description": "The system owner's assertion of how this control is implemented. An assertion, not a test result: the two are never merged.",
+            "properties": {
+              "statement": {
+                "type": "string"
+              },
+              "responsible_role": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "implemented",
+                  "partial",
+                  "planned",
+                  "alternative",
+                  "not-applicable"
+                ]
+              },
+              "components": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "standards": {
+      "type": "object",
+      "description": "Per-standard rollup. Counts only; a standard is never reported as 'compliant' by this record.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "controls_touched": {
+            "type": "integer"
+          },
+          "pass": {
+            "type": "integer"
+          },
+          "fail": {
+            "type": "integer"
+          },
+          "partial": {
+            "type": "integer"
+          },
+          "inconclusive": {
+            "type": "integer"
+          },
+          "not_evidenced": {
+            "type": "integer"
+          },
+          "references": {
+            "type": "object",
+            "description": "Pivot onto the framework's own numbering: each reference an assessor works from, with its result and evidence.",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string"
+                },
+                "status_detail": {
+                  "type": "string"
+                },
+                "baseline_controls": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "evidence_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "assessor": {
+      "type": "object",
+      "description": "Human review of the record. Empty until a reviewer signs.",
+      "properties": {
+        "reviewed_by": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "credential": {
+          "type": "string"
+        },
+        "reviewed_on": {
+          "type": "string"
+        },
+        "independence": {
+          "type": "string",
+          "description": "Statement of who controlled execution and reporting."
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "description": "Exceptions register. One entry per control reporting an exception, with severity, affected framework references, owner and remediation date.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "control",
+          "severity",
+          "opened",
+          "due"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "control": {
+            "type": "string"
+          },
+          "control_title": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "low",
+              "moderate",
+              "high"
+            ]
+          },
+          "condition": {
+            "type": "string"
+          },
+          "failed_checks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "affects": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "owner": {
+            "type": "string"
+          },
+          "opened": {
+            "type": "string"
+          },
+          "due": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "open",
+              "closed",
+              "accepted-risk"
+            ]
+          }
+        }
+      }
+    },
+    "evidence_index": {
+      "type": "array",
+      "description": "Every piece of evidence this run captured, hashed at collection time so a reviewer can confirm it was not edited afterwards.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "collected",
+          "sha256"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "command-output",
+              "attestation",
+              "note"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "collected": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "integer"
+          },
+          "supports_check": {
+            "type": "string"
+          },
+          "supports_controls": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "retention_days": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "oscal_package": {
+      "type": "object",
+      "description": "Where the OSCAL rendering of this run was written, if one was emitted.",
+      "properties": {
+        "oscal_version": {
+          "type": "string"
+        },
+        "directory": {
+          "type": "string"
+        },
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "structural_problems": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thebaselinefoundation.org/schema/check.schema.json",
+  "title": "Baseline check",
+  "description": "One atomically verifiable statement about a system, tagged with the Baseline controls it evidences.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "kind",
+    "controls",
+    "evidence"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^chk-[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 4
+    },
+    "description": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "deterministic",
+        "judgment"
+      ],
+      "description": "deterministic: decided by running 'run' with no human opinion. judgment: decided by a named human answering 'question' with cited evidence."
+    },
+    "controls": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^BL-[A-Z]{2}-[0-9]{2}$"
+      },
+      "description": "Baseline control ids from catalog/crosswalk.json."
+    },
+    "run": {
+      "type": "object",
+      "description": "Required for kind=deterministic. Exit 0 = pass, 1 = fail, 2 = inconclusive (tool or target unavailable), 3 = not applicable. 127 is treated as inconclusive: a missing script is never a pass.",
+      "required": [
+        "command"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "type": "string",
+          "description": "Executed with bash -c, with the assessed repository as the working directory. $BASELINE_HOME points at the Baseline checkout and $BASELINE_TARGET at the repository under assessment, so scripts shipped with Baseline are referenced as \"$BASELINE_HOME/tools/checks/<name>.sh\"."
+        },
+        "requires": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Executables that must be on PATH; absent means the check reports inconclusive, never pass."
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 900,
+          "default": 120
+        }
+      }
+    },
+    "question": {
+      "type": "string",
+      "description": "Required for kind=judgment. One narrowly scoped question a human answers."
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "expect"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "expect": {
+          "type": "string",
+          "description": "What a passing result must show."
+        },
+        "cite": {
+          "enum": [
+            "file-and-line",
+            "command-output",
+            "document",
+            "record"
+          ],
+          "default": "command-output"
+        },
+        "retention_days": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 400
+        }
+      }
+    },
+    "attestation_path": {
+      "type": "string",
+      "description": "For kind=judgment: path to the signed answer, relative to the repo root. Default attestations/<id>.json."
+    },
+    "severity": {
+      "enum": [
+        "low",
+        "moderate",
+        "high"
+      ],
+      "default": "moderate"
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+# Contributing
+
+The crosswalk needs review more than it needs expansion.
+
+## The most valuable contribution
+
+A correction to `catalog/crosswalk.json` from someone who has evidenced these controls for
+real — an assessor, a 3PAO, an auditor, or an engineer who has been through the
+examination. The crosswalk ships marked `seed` precisely because it has not had that
+review. Telling us a mapping is wrong is worth more than adding ten new ones.
+
+Include the authoritative source for your correction. Where this crosswalk and the Secure
+Controls Framework disagree, the SCF governs.
+
+## Adding a check
+
+1. Write `checks/chk-<name>.json` against `schema/check.schema.json`.
+2. Add the check id to the controls it evidences in `catalog/crosswalk.json`.
+3. Put the script in `tools/checks/`, referenced as `"$BASELINE_HOME/tools/checks/<name>.sh"`.
+4. Exit codes: `0` pass, `1` fail, `2` inconclusive, `3` not applicable. **A check that
+   cannot run must exit 2.** Never pass by default — that is the one rule with no
+   exceptions.
+5. Run `bash tools/selftest.sh` before opening the pull request.
+
+Checks worth contributing are the ones true for everyone, not the ones specific to your
+stack. A check that only works against one framework or one cloud belongs in your own
+registry.
+
+## Writing a check that runs against untrusted code
+
+Your script runs with someone else's repository as the working directory. Read, don't
+write. Invoke Python as `python3 -I` so the assessed repository cannot inject modules.
+Don't execute anything you found in the target.
+
+## Changes to the Protocol
+
+Open an issue first. Section 11 lists the questions already known to be open; a change
+that alters what conforming implementations must do increments the minor version.
+
+## Tone of the documentation
+
+Say what is true, including when it is unflattering. The Foundation's own Registry entry
+shows four exceptions and nineteen untested controls because that is the honest result.
+Documentation that oversells the tooling is a defect.

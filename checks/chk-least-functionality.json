@@ -1,0 +1,21 @@
+{
+  "id": "chk-least-functionality",
+  "title": "No service is exposed to the world by default",
+  "kind": "deterministic",
+  "controls": [
+    "BL-CM-03"
+  ],
+  "severity": "high",
+  "run": {
+    "command": "\"$BASELINE_HOME/tools/checks/least_functionality.sh\"",
+    "requires": [
+      "git",
+      "grep"
+    ],
+    "timeout_seconds": 90
+  },
+  "evidence": {
+    "expect": "No tracked infrastructure declares 0.0.0.0/0 or ::/0 ingress, and no container image exposes a management port.",
+    "cite": "file-and-line"
+  }
+}

@@ -1,0 +1,21 @@
+# Run outputs at the repository root — generated, never committed from here.
+/artifact.json
+/report.md
+/impact.md
+/oscal/
+
+# Local assessment inputs for whoever is running against this repo
+/attestations/
+/evidence/dependency-scan.json
+/evidence/endpoints.txt
+
+# Tooling
+__pycache__/
+*.py[cod]
+.trestle/
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db

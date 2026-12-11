@@ -1,0 +1,20 @@
+{
+  "id": "chk-branch-protection",
+  "title": "The default branch requires review before merge",
+  "kind": "deterministic",
+  "controls": [
+    "BL-CM-02"
+  ],
+  "severity": "high",
+  "run": {
+    "command": "\"$BASELINE_HOME/tools/checks/branch_protection.sh\"",
+    "requires": [
+      "gh"
+    ],
+    "timeout_seconds": 60
+  },
+  "evidence": {
+    "expect": "Default branch requires at least one approving review and blocks direct pushes. Reports inconclusive when the host API is unreachable.",
+    "cite": "command-output"
+  }
+}

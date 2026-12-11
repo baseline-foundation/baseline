@@ -1,0 +1,742 @@
+#!/usr/bin/env python3
+"""
+Baseline reference validator (Protocol v0.1.0).
+
+Runs the check registry against a repository from OUTSIDE the build, rolls results
+up to controls and then to every standard those controls map to, and writes one
+audit-ready artifact plus an assessment report laid out the way a third-party
+assessor reads one: control by control, in each framework's own numbering, with
+every status tied to a hashed, dated piece of evidence.
+
+Design rules this implements, from the Protocol:
+  - A check that cannot be executed is UNDETERMINED. It never becomes a pass.
+  - A judgment check is never decided by this program. It waits for a signed
+    attestation naming a human and citing evidence.
+  - A control with no check is reported as "no check defined" — a gap in the
+    tooling — and is never conflated with a control scoped out as not applicable,
+    which requires a written justification.
+  - The artifact records the executor. Self-hosted execution can only ever
+    support the Attested tier.
+
+Standard library only. Python 3.9+.
+
+  python3 tools/baseline-validate.py --target . --out artifact.json --report report.md
+
+Optional, read from the target repository:
+  baseline-scope.json   boundary, component inventory, and justified exclusions
+                        (see examples/baseline-scope.example.json)
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import glob
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+VALIDATOR_VERSION = "0.4.0"
+OSCAL_TARGET = "1.2.3"
+
+# worst-wins ordering for check results
+STATUS_RANK = ["pass", "not-applicable", "requires-attestation", "inconclusive", "fail"]
+
+# control-level detail codes, in reporting order of severity
+DETAIL_LABEL = {
+    "satisfied": "Satisfied",
+    "exception": "Exception",
+    "partial": "Partially satisfied",
+    "undetermined": "Undetermined (not tested)",
+    "awaiting-attestation": "Awaiting attestation",
+    "no-check-defined": "No check defined",
+    "not-applicable": "Not applicable",
+}
+
+# how each detail code maps into the vocabulary each audience already uses
+VOCABULARY = [
+    ("satisfied", "satisfied", "No exceptions noted", "Conforming"),
+    ("exception", "other than satisfied", "Exception noted", "Nonconformity"),
+    ("partial", "other than satisfied", "Exception noted", "Minor nonconformity"),
+    ("undetermined", "not assessed", "Test not performed", "Not assessed"),
+    ("awaiting-attestation", "not assessed", "Management assertion outstanding", "Evidence outstanding"),
+    ("no-check-defined", "not assessed", "Not covered by this engagement", "Outside current scope of testing"),
+    ("not-applicable", "not applicable", "Not applicable", "Excluded in SoA, justified"),
+]
+
+DETAIL_FROM_CONTROL_STATUS = {
+    "pass": "satisfied",
+    "fail": "exception",
+    "partial": "partial",
+    "inconclusive": "undetermined",
+}
+
+# assessment method, in SP 800-53A terms
+METHOD = {"deterministic": "Test", "judgment": "Examine / Interview"}
+
+REMEDIATION_DAYS = {"high": 30, "moderate": 90, "low": 180}
+
+STANDARD_META = {
+    "nist_800_53_r5": ("NIST SP 800-53 Rev. 5", "Control"),
+    "nist_800_171_r3": ("NIST SP 800-171 Rev. 3", "Requirement"),
+    "iso_27001_2022": ("ISO/IEC 27001:2022 Annex A", "Control"),
+    "soc2_tsc": ("AICPA Trust Services Criteria (SOC 2)", "Criterion"),
+    "hipaa_security_rule": ("HIPAA Security Rule, 45 CFR Part 164 Subpart C", "Section"),
+    "scf": ("Secure Controls Framework", "Control"),
+    "iso_42001": ("ISO/IEC 42001:2023 Annex A (AI management)", "Control"),
+    "nist_ai_rmf": ("NIST AI Risk Management Framework 1.0", "Subcategory"),
+}
+
+
+def now() -> str:
+    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
+
+
+def today() -> dt.date:
+    return dt.datetime.now(dt.timezone.utc).date()
+
+
+def load_json(path):
+    with open(path, "r", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def sha256(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8", "replace")).hexdigest()
+
+
+def natural_key(ref: str):
+    """Sort AC-2 before AC-10, CC1.1 before CC6.1, A.5.9 before A.5.15."""
+    return [int(p) if p.isdigit() else p.lower() for p in re.split(r"(\d+)", ref)]
+
+
+# --------------------------------------------------------------------------- run
+
+def run_deterministic(check, target, baseline_home, timeout_default=120):
+    spec = check.get("run") or {}
+    command = spec.get("command")
+    if not command:
+        return "inconclusive", [{"type": "note", "detail": "deterministic check has no run.command"}]
+
+    for tool in spec.get("requires", []):
+        if shutil.which(tool) is None:
+            return "inconclusive", [{"type": "note", "detail": f"required tool not on PATH: {tool}"}]
+
+    timeout = spec.get("timeout_seconds", timeout_default)
+    try:
+        env = dict(os.environ)
+        env["BASELINE_HOME"] = baseline_home   # check scripts live here
+        env["BASELINE_TARGET"] = target        # the repository under assessment
+        proc = subprocess.run(["bash", "-c", command], cwd=target, env=env,
+                              capture_output=True, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired:
+        return "inconclusive", [{"type": "note", "detail": f"timed out after {timeout}s"}]
+    except OSError as exc:
+        return "inconclusive", [{"type": "note", "detail": f"could not execute: {exc}"}]
+
+    out = (proc.stdout or "").strip()
+    err = (proc.stderr or "").strip()
+    evidence = [{
+        "type": "command-output",
+        "command": command,
+        "exit_code": proc.returncode,
+        "stdout": out[-4000:],
+        "stderr": err[-1000:],
+        "collected": now(),
+    }]
+    if proc.returncode == 127:
+        evidence[0]["detail"] = "check script not found or not executable"
+        return "inconclusive", evidence
+    if proc.returncode == 0:
+        return "pass", evidence
+    if proc.returncode == 1:
+        return "fail", evidence
+    if proc.returncode == 3:
+        return "not-applicable", evidence
+    return "inconclusive", evidence
+
+
+def read_attestation(check, target):
+    rel = check.get("attestation_path") or f"attestations/{check['id']}.json"
+    path = os.path.join(target, rel)
+    if not os.path.exists(path):
+        return "requires-attestation", [{"type": "note", "detail": f"no attestation at {rel}"}], None, None
+    try:
+        att = load_json(path)
+    except (OSError, json.JSONDecodeError) as exc:
+        return "inconclusive", [{"type": "note", "detail": f"unreadable attestation {rel}: {exc}"}], None, None
+
+    answer = str(att.get("answer", "")).lower()
+    attester = att.get("attested_by")
+    date = att.get("attested_on")
+    cited = att.get("evidence") or []
+    if not attester or not date:
+        return "inconclusive", [{"type": "note", "detail": f"{rel} lacks attested_by/attested_on"}], attester, date
+    if not cited:
+        return "inconclusive", [{"type": "note", "detail": f"{rel} cites no evidence"}], attester, date
+    evidence = [{"type": "attestation", "path": rel, "cites": cited, "collected": now()}]
+    if answer in ("yes", "true", "pass"):
+        return "pass", evidence, attester, date
+    if answer in ("no", "false", "fail"):
+        return "fail", evidence, attester, date
+    if answer in ("n/a", "not-applicable"):
+        return "not-applicable", evidence, attester, date
+    return "inconclusive", evidence, attester, date
+
+
+# ------------------------------------------------------------------- aggregation
+
+def control_status(ids, status_by_check):
+    """Return (status, detail) for one control from its checks' statuses."""
+    if not ids:
+        return "not-evidenced", "no-check-defined"
+
+    statuses = [status_by_check[c] for c in ids]
+    if all(s == "not-applicable" for s in statuses):
+        return "not-evidenced", "not-applicable"
+
+    mapped = []
+    for s in statuses:
+        if s == "pass" or s == "not-applicable":
+            mapped.append("pass")
+        elif s == "fail":
+            mapped.append("fail")
+        elif s == "requires-attestation":
+            mapped.append("awaiting")
+        else:
+            mapped.append("undetermined")
+
+    if all(m == "pass" for m in mapped):
+        return "pass", "satisfied"
+    if "fail" in mapped:
+        return ("partial", "partial") if "pass" in mapped else ("fail", "exception")
+    if "undetermined" in mapped:
+        return "inconclusive", "undetermined"
+    return "not-evidenced", "awaiting-attestation"
+
+
+DETAIL_SEVERITY = ["exception", "partial", "undetermined", "awaiting-attestation",
+                   "no-check-defined", "not-applicable", "satisfied"]
+
+
+def worst_detail(details):
+    for d in DETAIL_SEVERITY:
+        if d in details:
+            return d
+    return "no-check-defined"
+
+
+# ------------------------------------------------------------------------- main
+
+def main():
+    ap = argparse.ArgumentParser(description="Baseline reference validator")
+    ap.add_argument("--target", default=".", help="repository to assess")
+    ap.add_argument("--crosswalk", default=None)
+    ap.add_argument("--checks", default=None)
+    ap.add_argument("--out", default="artifact.json")
+    ap.add_argument("--report", default="report.md")
+    ap.add_argument("--subject", default=None)
+    ap.add_argument("--boundary", default="", help="one line stating what is in scope")
+    ap.add_argument("--scope", default=None, help="path to baseline-scope.json (default: <target>/baseline-scope.json)")
+    ap.add_argument("--executor", choices=["self-hosted", "independent"], default="self-hosted")
+    ap.add_argument("--executor-id", default="")
+    ap.add_argument("--period-start", default="", help="start of the coverage period, if this run closes one")
+    ap.add_argument("--oscal-dir", default="", help="also emit OSCAL 1.2.x SSP, assessment-plan and assessment-results here")
+    ap.add_argument("--fail-on", choices=["fail", "any", "never"], default="fail")
+    args = ap.parse_args()
+
+    here = os.path.dirname(os.path.abspath(__file__))
+    root = os.path.dirname(here)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    crosswalk = load_json(args.crosswalk or os.path.join(root, "catalog", "crosswalk.json"))
+    checks_dir = args.checks or os.path.join(root, "checks")
+    target = os.path.abspath(args.target)
+
+    scope_path = args.scope or os.path.join(target, "baseline-scope.json")
+    scope = {}
+    if os.path.exists(scope_path):
+        try:
+            scope = load_json(scope_path)
+        except (OSError, json.JSONDecodeError) as exc:
+            print(f"warning: ignoring unreadable {scope_path}: {exc}", file=sys.stderr)
+    excluded = scope.get("not_applicable") or {}
+    implementation = scope.get("implementation") or {}
+
+    checks = [load_json(p) for p in sorted(glob.glob(os.path.join(checks_dir, "chk-*.json")))]
+    by_id = {c["id"]: c for c in checks}
+
+    started = now()
+    results, evidence_index = [], []
+    ev_seq = 0
+
+    for check in checks:
+        if check["kind"] == "deterministic":
+            status, evidence = run_deterministic(check, target, root)
+            attester = date = None
+        else:
+            status, evidence, attester, date = read_attestation(check, target)
+
+        ev_ids = []
+        for item in evidence:
+            ev_seq += 1
+            ev_id = f"E-{ev_seq:03d}"
+            ev_ids.append(ev_id)
+            if item.get("type") == "command-output":
+                content = f"$ {item['command']}\nexit {item['exit_code']}\n{item.get('stdout','')}\n{item.get('stderr','')}"
+                source = item["command"]
+            elif item.get("type") == "attestation":
+                content = json.dumps(item.get("cites", []), sort_keys=True)
+                source = item.get("path", "")
+            else:
+                content = item.get("detail", "")
+                source = "validator"
+            item["id"] = ev_id
+            evidence_index.append({
+                "id": ev_id,
+                "type": item.get("type"),
+                "source": source,
+                "collected": item.get("collected", now()),
+                "sha256": sha256(content),
+                "bytes": len(content.encode("utf-8", "replace")),
+                "supports_check": check["id"],
+                "supports_controls": check["controls"],
+                "retention_days": (check.get("evidence") or {}).get("retention_days", 400),
+            })
+
+        row = {"id": check["id"], "kind": check["kind"], "status": status,
+               "title": check["title"], "controls": check["controls"],
+               "severity": check.get("severity", "moderate"),
+               "method": METHOD[check["kind"]],
+               "objective": check.get("question") or (check.get("evidence") or {}).get("expect", ""),
+               "evidence": evidence, "evidence_ids": ev_ids}
+        if attester:
+            row["attested_by"] = attester
+        if date:
+            row["attested_on"] = date
+        results.append(row)
+        print(f"  {status:<22} {check['id']}", file=sys.stderr)
+
+    finished = now()
+    status_by_check = {r["id"]: r["status"] for r in results}
+    ev_by_check = {r["id"]: r["evidence_ids"] for r in results}
+
+    # ---- controls
+    controls_out = []
+    for control in crosswalk["controls"]:
+        ids = [cid for cid in control.get("checks", []) if cid in by_id]
+        if control["id"] in excluded:
+            status, detail = "not-evidenced", "not-applicable"
+        else:
+            status, detail = control_status(ids, status_by_check)
+        controls_out.append({
+            "id": control["id"],
+            "title": control["title"],
+            "intent": control.get("intent", ""),
+            "status": status,
+            "status_detail": detail,
+            "verifiability": control.get("verifiability", ""),
+            "checks": ids,
+            "methods": sorted({METHOD[by_id[c]["kind"]] for c in ids}) if ids else [],
+            "evidence_ids": [e for c in ids for e in ev_by_check[c]],
+            "justification": excluded.get(control["id"], ""),
+            "implementation": implementation.get(control["id"], {}),
+            "maps": control["maps"],
+        })
+    by_control = {c["id"]: c for c in controls_out}
+
+    # ---- per-standard pivot: each framework's own reference numbers
+    standards = {}
+    for control in controls_out:
+        for std, refs in control["maps"].items():
+            bucket = standards.setdefault(std, {"controls_touched": 0, "pass": 0, "fail": 0,
+                                                "partial": 0, "inconclusive": 0, "not_evidenced": 0,
+                                                "references": {}})
+            bucket["controls_touched"] += 1
+            bucket[control["status"].replace("-", "_")] += 1
+            for ref in refs:
+                entry = bucket["references"].setdefault(ref, {"baseline_controls": [], "details": [],
+                                                              "evidence_ids": []})
+                entry["baseline_controls"].append(control["id"])
+                entry["details"].append(control["status_detail"])
+                entry["evidence_ids"].extend(control["evidence_ids"])
+    for std, bucket in standards.items():
+        for ref, entry in bucket["references"].items():
+            entry["status_detail"] = worst_detail(entry["details"])
+            entry["status"] = DETAIL_LABEL[entry["status_detail"]]
+            entry.pop("details")
+            entry["evidence_ids"] = sorted(set(entry["evidence_ids"]))
+
+    # ---- exceptions register
+    findings, f_seq = [], 0
+    for control in controls_out:
+        if control["status_detail"] not in ("exception", "partial"):
+            continue
+        f_seq += 1
+        sev = "moderate"
+        for cid in control["checks"]:
+            if status_by_check[cid] == "fail":
+                s = by_id[cid].get("severity", "moderate")
+                if REMEDIATION_DAYS[s] < REMEDIATION_DAYS[sev]:
+                    sev = s
+        failed = [c for c in control["checks"] if status_by_check[c] == "fail"]
+        findings.append({
+            "id": f"F-{f_seq:03d}",
+            "control": control["id"],
+            "control_title": control["title"],
+            "severity": sev,
+            "condition": "; ".join(by_id[c]["title"] for c in failed) or control["title"],
+            "failed_checks": failed,
+            "evidence_ids": sorted({e for c in failed for e in ev_by_check[c]}),
+            "affects": {std: refs for std, refs in control["maps"].items()},
+            "owner": "unassigned",
+            "opened": str(today()),
+            "due": str(today() + dt.timedelta(days=REMEDIATION_DAYS[sev])),
+            "state": "open",
+        })
+
+    artifact = {
+        "baseline": {
+            "protocol_version": crosswalk.get("protocol_version", "0.1.0"),
+            "crosswalk_version": crosswalk.get("crosswalk_version", "0.1.0"),
+            "crosswalk_status": crosswalk.get("status", "seed"),
+            "tier": "certified" if args.executor == "independent" else "attested",
+            "oscal_target": OSCAL_TARGET,
+        },
+        "subject": {
+            "name": args.subject or scope.get("subject") or os.path.basename(target),
+            "repository": git_remote(target),
+            "commit": git_commit(target),
+            "boundary": args.boundary or scope.get("boundary", ""),
+            "components": scope.get("components", []),
+            "roles": scope.get("roles", []),
+            "system": scope.get("system", {}),
+        },
+        "run": {
+            "started": started,
+            "finished": finished,
+            "period_start": args.period_start,
+            "coverage": "period" if args.period_start else "point-in-time",
+            "executor": {"type": args.executor, "identifier": args.executor_id},
+            "validator_version": VALIDATOR_VERSION,
+        },
+        "assessor": {
+            "reviewed_by": "", "role": "", "credential": "", "reviewed_on": "",
+            "independence": ("Execution and reporting were controlled by a party other than the "
+                             "assessed organization." if args.executor == "independent" else
+                             "Execution and reporting were controlled by the assessed organization. "
+                             "This record supports the Attested tier only and carries no independence claim."),
+        },
+        "checks": results,
+        "controls": controls_out,
+        "standards": standards,
+        "findings": findings,
+        "evidence_index": evidence_index,
+        "caveat": ("Per-standard results describe control coverage evidenced by this run. They are "
+                   "not a statement of compliance with any standard, and the crosswalk they rest on "
+                   "is marked '%s'." % crosswalk.get("status", "seed")),
+    }
+
+    with open(args.out, "w", encoding="utf-8") as fh:
+        json.dump(artifact, fh, indent=2)
+        fh.write("\n")
+    with open(args.report, "w", encoding="utf-8") as fh:
+        fh.write(render_report(artifact))
+
+    if args.oscal_dir:
+        import oscal_export
+        names, problems = oscal_export.export(artifact, scope, by_id, args.oscal_dir)
+        artifact["oscal_package"] = {"oscal_version": oscal_export.OSCAL_VERSION,
+                                     "directory": args.oscal_dir, "documents": names,
+                                     "structural_problems": problems}
+        with open(args.out, "w", encoding="utf-8") as fh:
+            json.dump(artifact, fh, indent=2); fh.write("\n")
+        with open(args.report, "w", encoding="utf-8") as fh:
+            fh.write(render_report(artifact))
+        for prob in problems:
+            print(f"  OSCAL structural problem: {prob}", file=sys.stderr)
+        print(f"OSCAL written to {args.oscal_dir}/: " + ", ".join(names)
+              + (f"  ({len(problems)} structural problem(s))" if problems else "  (structural check clean)"),
+              file=sys.stderr)
+
+    failed_n = sum(1 for c in controls_out if c["status"] in ("fail", "partial"))
+    unclear = sum(1 for c in controls_out if c["status_detail"] in
+                  ("undetermined", "awaiting-attestation", "no-check-defined"))
+    print(f"\n{len(controls_out)} controls: {failed_n} exception(s), {unclear} not tested, "
+          f"{len(findings)} finding(s). Artifact: {args.out}  Report: {args.report}", file=sys.stderr)
+
+    if args.fail_on == "never":
+        return 0
+    if args.fail_on == "any":
+        return 1 if (failed_n or unclear) else 0
+    return 1 if failed_n else 0
+
+
+def git_remote(target):
+    try:
+        out = subprocess.run(["git", "-C", target, "remote", "get-url", "origin"],
+                             capture_output=True, text=True, timeout=10)
+        return out.stdout.strip() if out.returncode == 0 else ""
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+def git_commit(target):
+    try:
+        out = subprocess.run(["git", "-C", target, "rev-parse", "HEAD"],
+                             capture_output=True, text=True, timeout=10)
+        return out.stdout.strip() if out.returncode == 0 else ""
+    except (OSError, subprocess.SubprocessError):
+        return ""
+
+
+# ------------------------------------------------------------------- rendering
+
+def render_report(a):
+    L = []
+    s, run, base = a["subject"], a["run"], a["baseline"]
+    L.append(f"# Assessment report — {s['name']}\n")
+    L.append(f"Baseline Protocol {base['protocol_version']} · crosswalk {base['crosswalk_version']} "
+             f"({base['crosswalk_status']}) · validator {run['validator_version']}\n")
+
+    # 1. scope
+    L.append("## 1. Scope and basis of assessment\n")
+    L.append("| | |")
+    L.append("|---|---|")
+    L.append(f"| Subject | {s['name']} |")
+    L.append(f"| Boundary | {s['boundary'] or '**not stated** — this record cannot be compared to another'} |")
+    L.append(f"| Repository | {s['repository'] or '—'} |")
+    L.append(f"| Commit assessed | `{s['commit'] or 'unknown'}` |")
+    L.append(f"| Coverage | {run['coverage']}"
+             + (f", {run['period_start']} → {run['finished'][:10]}" if run.get("period_start") else
+                f" as at {run['finished'][:10]}") + " |")
+    L.append(f"| Executed by | {run['executor']['type']}"
+             + (f" ({run['executor']['identifier']})" if run['executor']['identifier'] else "") + " |")
+    L.append(f"| Verification tier | {base['tier']} |")
+    L.append(f"| Run | {run['started']} → {run['finished']} |")
+    L.append("")
+    L.append(f"**Independence.** {a['assessor']['independence']}\n")
+
+    if s.get("components"):
+        L.append("### 1.1 Components in scope\n")
+        L.append("| Component | Type | Description |")
+        L.append("|---|---|---|")
+        for c in s["components"]:
+            L.append(f"| {c.get('name','—')} | {c.get('type','—')} | {c.get('description','')} |")
+        L.append("")
+    else:
+        L.append("_No component inventory supplied. Add `baseline-scope.json` to the assessed "
+                 "repository to record what the boundary contains._\n")
+
+    # 2. summary
+    L.append("## 2. Summary of results\n")
+    counts = {}
+    for c in a["controls"]:
+        counts[c["status_detail"]] = counts.get(c["status_detail"], 0) + 1
+    L.append("| Result | Controls |")
+    L.append("|---|---|")
+    for code in DETAIL_SEVERITY:
+        if counts.get(code):
+            L.append(f"| {DETAIL_LABEL[code]} | {counts[code]} |")
+    L.append(f"| **Total** | **{len(a['controls'])}** |")
+    L.append("")
+    if a["findings"]:
+        L.append(f"**{len(a['findings'])} exception(s)** are listed in §5 with remediation dates.\n")
+    else:
+        L.append("No exceptions were identified in the controls that were tested.\n")
+
+    L.append("### 2.1 Coverage by framework\n")
+    L.append("| Framework | References touched | Satisfied | Exceptions | Not tested |")
+    L.append("|---|---|---|---|---|")
+    for std in sorted(a["standards"]):
+        refs = a["standards"][std]["references"]
+        sat = sum(1 for r in refs.values() if r["status_detail"] == "satisfied")
+        exc = sum(1 for r in refs.values() if r["status_detail"] in ("exception", "partial"))
+        nt = len(refs) - sat - exc
+        name = STANDARD_META.get(std, (std, "Control"))[0]
+        L.append(f"| {name} | {len(refs)} | {sat} | {exc} | {nt} |")
+    L.append("")
+    L.append("> Coverage is not compliance. These counts describe the control references this "
+             "assessment reached, not an opinion on the framework as a whole.\n")
+
+    # 3. control by control
+    L.append("## 3. Control-by-control results\n")
+    L.append("Baseline control identifiers. Each framework's own numbering follows in §4.\n")
+    L.append("| Control | Implementation | Result | Method | Evidence |")
+    L.append("|---|---|---|---|---|")
+    for c in a["controls"]:
+        ev = ", ".join(c["evidence_ids"]) or "—"
+        method = " / ".join(c["methods"]) or "—"
+        impl = c.get("implementation") or {}
+        istat = impl.get("status", "") or ("not applicable" if c["status_detail"] == "not-applicable" else "")
+        L.append(f"| **{c['id']}** — {c['title']} | {istat or '— not stated'} "
+                 f"| {DETAIL_LABEL[c['status_detail']]} | {method} | {ev} |")
+    L.append("")
+    for c in a["controls"]:
+        if c["status_detail"] == "not-applicable" and c["justification"]:
+            L.append(f"- `{c['id']}` excluded: {c['justification']}")
+    L.append("")
+
+    # 3.1 implementation statements
+    roles = {r["id"]: r for r in a["subject"].get("roles", [])}
+    stated = [c for c in a["controls"] if (c.get("implementation") or {}).get("statement")]
+    L.append("### 3.1 Implementation statements\n")
+    if not stated:
+        L.append("_None recorded. Add an `implementation` block to `baseline-scope.json`: an assessor "
+                 "needs to know how a control is implemented and who owns it, not only that a test "
+                 "passed._\n")
+    else:
+        L.append("How the system owner says each control is implemented, and who is accountable for it. "
+                 "These are assertions by the organization; §3 records what was independently tested.\n")
+        for c in stated:
+            impl = c["implementation"]
+            role = roles.get(impl.get("responsible_role", ""), {})
+            who = role.get("title", impl.get("responsible_role", "—"))
+            if role.get("party"):
+                who += f" ({role['party']})"
+            L.append(f"**{c['id']} — {c['title']}**  ")
+            L.append(f"Status: {impl.get('status', 'not stated')} · Responsible role: {who}"
+                     + (f" · Components: {', '.join(impl['components'])}" if impl.get("components") else "")
+                     + "  ")
+            L.append(f"{impl['statement']}\n")
+
+    # 3.2 statement vs test coverage — the two halves an assessor reconciles
+    L.append("### 3.2 Statement and evidence coverage\n")
+    tested = {c["id"] for c in a["controls"] if c["status_detail"] in ("satisfied", "exception", "partial")}
+    with_stmt = {c["id"] for c in stated}
+    na = {c["id"] for c in a["controls"] if c["status_detail"] == "not-applicable"}
+    all_ids = {c["id"] for c in a["controls"]}
+    L.append("| | Controls |")
+    L.append("|---|---|")
+    L.append(f"| Stated **and** evidenced | {', '.join(sorted(tested & with_stmt)) or '—'} |")
+    L.append(f"| Stated, not yet evidenced | {', '.join(sorted(with_stmt - tested - na)) or '—'} |")
+    L.append(f"| Evidenced, no statement | {', '.join(sorted(tested - with_stmt)) or '—'} |")
+    L.append(f"| Neither | {', '.join(sorted(all_ids - tested - with_stmt - na)) or '—'} |")
+    L.append(f"| Not applicable | {', '.join(sorted(na)) or '—'} |")
+    L.append("")
+    L.append("An assertion with no evidence and evidence with no assertion are both incomplete, and "
+             "they fail differently: the first is unverified, the second is unexplained.\n")
+
+    # 4. framework views
+    L.append("## 4. Results in each framework's own numbering\n")
+    L.append("The same evidence, pivoted onto the reference numbers an assessor works from.\n")
+    for std in sorted(a["standards"]):
+        name, label = STANDARD_META.get(std, (std, "Control"))
+        refs = a["standards"][std]["references"]
+        L.append(f"### 4.{sorted(a['standards']).index(std) + 1} {name}\n")
+        L.append(f"| {label} | Result | Baseline control | Evidence |")
+        L.append("|---|---|---|---|")
+        for ref in sorted(refs, key=natural_key):
+            e = refs[ref]
+            L.append(f"| `{ref}` | {e['status']} | {', '.join(sorted(set(e['baseline_controls'])))} "
+                     f"| {', '.join(e['evidence_ids']) or '—'} |")
+        L.append("")
+
+    # 5. exceptions
+    L.append("## 5. Exceptions and corrective actions\n")
+    if not a["findings"]:
+        L.append("None identified in the controls tested.\n")
+    else:
+        L.append("| Finding | Control | Severity | Condition | Evidence | Owner | Opened | Due |")
+        L.append("|---|---|---|---|---|---|---|---|")
+        for f in a["findings"]:
+            L.append(f"| **{f['id']}** | {f['control']} | {f['severity']} | {f['condition']} "
+                     f"| {', '.join(f['evidence_ids']) or '—'} | {f['owner']} | {f['opened']} | {f['due']} |")
+        L.append("")
+        for f in a["findings"]:
+            affected = "; ".join(f"{STANDARD_META.get(k,(k,''))[0]}: {', '.join(v)}"
+                                 for k, v in sorted(f["affects"].items()))
+            L.append(f"**{f['id']} — {f['control_title']}**  ")
+            L.append(f"Affects {affected}.  ")
+            L.append(f"Remediation due {f['due']} ({REMEDIATION_DAYS[f['severity']]} days, "
+                     f"{f['severity']} severity). Owner: {f['owner']}.\n")
+
+    # 6. evidence index
+    L.append("## 6. Evidence index\n")
+    L.append("Every status above resolves to a row here. Hashes are of the captured content at "
+             "collection time, so an assessor can confirm nothing was edited afterwards.\n")
+    L.append("| ID | Type | Source | Collected | SHA-256 | Supports |")
+    L.append("|---|---|---|---|---|---|")
+    for e in a["evidence_index"]:
+        src = e["source"].replace('"$BASELINE_HOME/', "").rstrip('"')
+        src = src if len(src) <= 48 else src[:45] + "…"
+        L.append(f"| {e['id']} | {e['type']} | `{src}` | {e['collected'][:19]} | "
+                 f"`{e['sha256'][:16]}…` | {e['supports_check']} |")
+    L.append("")
+
+    L.append("### 6.1 Test detail\n")
+    for r in a["checks"]:
+        L.append(f"**{r['id']}** — {r['title']}  ")
+        L.append(f"Method: {r['method']} · Controls: {', '.join(r['controls'])} · "
+                 f"Result: {r['status']} · Evidence: {', '.join(r['evidence_ids'])}  ")
+        if r.get("objective"):
+            L.append(f"Objective: {r['objective']}  ")
+        if r.get("attested_by"):
+            L.append(f"Attested by {r['attested_by']} on {r['attested_on']}  ")
+        for e in r["evidence"]:
+            if e.get("type") == "command-output":
+                head = (e.get("stdout") or "").splitlines()[:6]
+                L.append("\n```\n$ " + e["command"] + f"  (exit {e['exit_code']})\n" + "\n".join(head) + "\n```")
+            elif e.get("type") == "attestation":
+                L.append(f"\nCited: {', '.join(map(str, e['cites']))}")
+            else:
+                L.append(f"\n> {e.get('detail','')}")
+        L.append("")
+
+    # 7. sign-off
+    L.append("## 7. Review and sign-off\n")
+    L.append("| | |")
+    L.append("|---|---|")
+    L.append(f"| Reviewed by | {a['assessor']['reviewed_by'] or '_________________________'} |")
+    L.append(f"| Role | {a['assessor']['role'] or '_________________________'} |")
+    L.append(f"| Credential / licence | {a['assessor']['credential'] or '_________________________'} |")
+    L.append(f"| Date | {a['assessor']['reviewed_on'] or '_____________'} |")
+    L.append("")
+    L.append("Signing confirms the reviewer examined the evidence index in §6 and agrees the "
+             "results in §3 follow from it. It is not an opinion on compliance with any framework.\n")
+
+    # appendices
+    L.append("## Appendix A. Result vocabulary\n")
+    L.append("| This report | OSCAL / SAR | SOC 2 | ISO 27001 |")
+    L.append("|---|---|---|---|")
+    for code, oscal, soc2, iso in VOCABULARY:
+        L.append(f"| {DETAIL_LABEL[code]} | {oscal} | {soc2} | {iso} |")
+    L.append("")
+    L.append("*Not applicable* requires a written justification, recorded in §3. *No check defined* "
+             "means the Baseline registry has no test for that control yet — a gap in the tooling, "
+             "not a finding against the system. The two are never merged.\n")
+
+    if a.get("oscal_package"):
+        L.append("## Appendix B. Machine-readable package\n")
+        L.append("The same run is published as OSCAL " + a["oscal_package"]["oscal_version"] + ":\n")
+        for n in a["oscal_package"]["documents"]:
+            L.append(f"- `{n}`")
+        L.append("")
+        L.append("Frameworks with no published OSCAL catalog — ISO/IEC 27001, SOC 2, the HIPAA "
+                 "Security Rule — are carried as properties on each finding rather than invented "
+                 "into control identifiers they do not have. The Baseline artifact remains the "
+                 "complete record.\n")
+        L.append("## Appendix C. Limitations\n")
+    else:
+        L.append("## Appendix B. Limitations\n")
+    L.append(f"- {a['caveat']}")
+    L.append(f"- Coverage is **{a['run']['coverage']}**. A point-in-time record says nothing about "
+             "the period before or after it; period-of-coverage reporting requires a run history.")
+    L.append("- Automated tests establish the state of code and configuration at the commit named in "
+             "§1. They do not establish operating effectiveness over time, which requires sampling "
+             "across a period.")
+    L.append("- Judgment items were decided by the named attester, not by this program. Their "
+             "sufficiency is a matter for the reviewer in §7.")
+    if a["baseline"]["tier"] == "attested":
+        L.append("- This is an **Attested** record. Execution and reporting were controlled by the "
+                 "assessed organization and carry no independence claim.")
+    L.append("")
+    return "\n".join(L)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

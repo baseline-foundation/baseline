@@ -1,0 +1,14 @@
+{
+  "id": "chk-ai-acceptable-use",
+  "title": "AI acceptable use is published, approved and acknowledged",
+  "kind": "judgment",
+  "controls": [
+    "BL-AI-09"
+  ],
+  "question": "Is there a current, approved AI acceptable-use policy, and have the people in scope acknowledged it within the review period?",
+  "evidence": {
+    "expect": "Versioned policy with approver and date, plus an acknowledgment log covering personnel in scope.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-ai-acceptable-use.json"
+}

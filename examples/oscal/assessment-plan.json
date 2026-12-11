@@ -1,0 +1,1282 @@
+{
+  "assessment-plan": {
+    "uuid": "18b6b61d-f90d-5b62-87c9-0b4dfe6018f7",
+    "metadata": {
+      "title": "acme-api \u2014 assessment plan (Baseline check registry)",
+      "last-modified": "2026-12-11T15:14:01+00:00",
+      "version": "0.2.0",
+      "oscal-version": "1.2.3"
+    },
+    "import-ssp": {
+      "href": "./system-security-plan.json"
+    },
+    "local-definitions": {
+      "activities": [
+        {
+          "uuid": "8a91d0a0-6653-5c77-8ca2-d447bc544836",
+          "title": "Access was reviewed within the defined period and the outcome recorded",
+          "description": "Within the last review period, did an accountable owner review every account with access to the system boundary, and is the outcome \u2014 including revocations \u2014 recorded?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-access-review-recorded"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "b353d13f-354f-5da7-a4bc-e23da23f550f",
+              "title": "Obtain attestation",
+              "description": "Within the last review period, did an accountable owner review every account with access to the system boundary, and is the outcome \u2014 including revocations \u2014 recorded?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "c8c1728e-8401-546a-94ac-343dfcbaf585",
+          "title": "AI acceptable use is published, approved and acknowledged",
+          "description": "Is there a current, approved AI acceptable-use policy, and have the people in scope acknowledged it within the review period?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-acceptable-use"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "ac36a0bc-bc1d-5fdd-97e7-6e0b0b641d5c",
+              "title": "Obtain attestation",
+              "description": "Is there a current, approved AI acceptable-use policy, and have the people in scope acknowledged it within the review period?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "pl-4"
+                  },
+                  {
+                    "control-id": "at-2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "3fccbf75-35ff-5d78-828b-5512402c6da6",
+          "title": "Adversarial testing has been performed and the findings actioned",
+          "description": "Within the last twelve months, was this system tested adversarially \u2014 prompt injection, jailbreak, training-data extraction, tool misuse \u2014 and were the findings either fixed or accepted with a recorded reason?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-adversarial-testing"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "2412e8dc-8601-50bf-bef9-8af75fd9426d",
+              "title": "Obtain attestation",
+              "description": "Within the last twelve months, was this system tested adversarially \u2014 prompt injection, jailbreak, training-data extraction, tool misuse \u2014 and were the findings either fixed or accepted with a recorded reason?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ca-8"
+                  },
+                  {
+                    "control-id": "ra-5"
+                  },
+                  {
+                    "control-id": "sa-11"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "56cc5d34-d330-565f-8a8e-0e3f8e62a49f",
+          "title": "An AI-specific incident scenario has been exercised",
+          "description": "Within the last twelve months, was the incident process exercised against an AI failure \u2014 harmful output, model compromise, agent taking an unintended action, provider outage \u2014 with lessons assigned?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-incident-exercise"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "de448994-3ed6-539f-b084-ec3e9874ca06",
+              "title": "Obtain attestation",
+              "description": "Within the last twelve months, was the incident process exercised against an AI failure \u2014 harmful output, model compromise, agent taking an unintended action, provider outage \u2014 with lessons assigned?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ir-4"
+                  },
+                  {
+                    "control-id": "ir-8"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "8c87cb20-ca96-519b-a357-e22b4825867e",
+          "title": "An AI system and agent inventory is maintained in source",
+          "description": "A tracked inventory (ai-inventory.json/yaml, or ai/inventory.*) listing each model, agent or AI service with a named owner and purpose.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-inventory-present"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "84e48b1a-1106-5411-8b9b-23f146a2ec81",
+              "title": "Execute",
+              "description": "\"$BASELINE_HOME/tools/checks/ai_inventory_present.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cm-8"
+                  },
+                  {
+                    "control-id": "pm-5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "738b330a-4d73-5c8c-a224-86f4f3120635",
+          "title": "AI provider credentials are not committed to the repository",
+          "description": "No tracked file contains a provider key literal (sk-, anthropic, Bearer token assigned to an AI client) outside placeholders.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-keys-not-in-source"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "cf03cd1b-8e8b-511c-8e4d-97b6d021ea49",
+              "title": "Execute",
+              "description": "\"$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-2"
+                  },
+                  {
+                    "control-id": "ac-6"
+                  },
+                  {
+                    "control-id": "ia-5"
+                  },
+                  {
+                    "control-id": "ia-5"
+                  },
+                  {
+                    "control-id": "sa-15"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "16d33919-e9e7-5a24-8a16-f4526e53ccdf",
+          "title": "AI suppliers are classified and their terms recorded",
+          "description": "For every third-party model or AI service in the inventory, has it been classified as a subservice organization (carved out or included), and do the signed terms state retention and whether your data trains their models?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-supplier-terms"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "5795577a-8e06-5f79-91d0-6a0ac2b95bf5",
+              "title": "Obtain attestation",
+              "description": "For every third-party model or AI service in the inventory, has it been classified as a subservice organization (carved out or included), and do the signed terms state retention and whether your data trains their models?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "sr-3"
+                  },
+                  {
+                    "control-id": "sa-9"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "e9617e8d-00e3-54fb-90a8-1eaed5cc035b",
+          "title": "Security-relevant events are logged with actor, action, object and time",
+          "description": "A tracked logging configuration emits structured events carrying actor, action, object and timestamp fields.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-audit-logging-configured"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "f6a87d42-092f-5672-8b99-dfee57dcba61",
+              "title": "Execute",
+              "description": "\"$BASELINE_HOME/tools/checks/audit_logging_configured.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "au-2"
+                  },
+                  {
+                    "control-id": "au-3"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "d7028534-f744-55eb-985a-157a9c089aed",
+          "title": "Authorization is enforced in code, not left to convention",
+          "description": "Tracked source contains an authorization layer (policy, middleware, decorator or guard) and at least one test exercising a denial path.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-authorization-enforced"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "507901bb-066c-5e7e-80b8-2c10d5224933",
+              "title": "Execute",
+              "description": "\"$BASELINE_HOME/tools/checks/authorization_enforced.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-3"
+                  },
+                  {
+                    "control-id": "ac-6"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "6fa068bd-818f-569a-9b32-334466884efb",
+          "title": "The default branch requires review before merge",
+          "description": "Default branch requires at least one approving review and blocks direct pushes. Reports inconclusive when the host API is unreachable.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-branch-protection"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "843b0133-cba7-5932-b47c-48d4ed38e71a",
+              "title": "Execute",
+              "description": "\"$BASELINE_HOME/tools/checks/branch_protection.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cm-3"
+                  },
+                  {
+                    "control-id": "sa-11"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "9c626d4d-ef8b-544c-b5b3-0ba460121ca9",
+          "title": "Training and fine-tuning data provenance is recorded",
+          "description": "A tracked provenance record naming each dataset's source, licence or rights basis, and whether it contains personal data.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-data-provenance-recorded"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "83ad2282-bfd6-55c3-ada4-9e0499d09044",
+              "title": "Execute",
+              "description": "\"$BASELINE_HOME/tools/checks/data_provenance_recorded.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "si-12"
+                  },
+                  {
+                    "control-id": "pm-5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "51a2fa11-8914-524c-9d14-903b90f3b26a",
+          "title": "Dependencies are inventoried and scanned for known vulnerabilities",
+          "description": "A lockfile is tracked and a scan report dated within 30 days exists at evidence/dependency-scan.json.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-dependency-scan"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "6ec2951e-d6f3-5073-adfb-b4312bd1dd95",
+              "title": "Execute",
+              "description": "\"$BASELINE_HOME/tools/checks/dependency_scan.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ra-5"
+                  },
+                  {
+                    "control-id": "sr-3"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "9029b186-5f72-5d9e-89d1-54fa0499763d",
+          "title": "Stored data is declared encrypted",
+          "description": "Every tracked datastore or bucket declaration enables encryption, and none disables it explicitly.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-encryption-at-rest"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "796eaec2-0bc7-51dd-84e7-ab116020f88c",
+              "title": "Execute",
+              "description": "\"$BASELINE_HOME/tools/checks/encryption_at_rest.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "sc-28"
+                  },
+                  {
+                    "control-id": "sc-28.1"
+                  },
+                  {
+                    "control-id": "sc-12"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "a086d69e-e93a-572e-99b5-e31ece8330d8",
+          "title": "Guardrail and moderation decisions are logged",
+          "description": "A tracked guardrail, filter or moderation path that records its verdict, the input reference and the decision reason.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-guardrail-logging-configured"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "c5fbf0ab-2fea-59a1-ad0e-4c2b4485d875",
+              "title": "Execute",
+              "description": "\"$BASELINE_HOME/tools/checks/guardrail_logging_configured.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "au-2"
+                  },
+                  {
+                    "control-id": "au-3"
+                  },
+                  {
+                    "control-id": "si-4"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "09ced913-e340-5c31-b9e8-eaa0067a319e",
+          "title": "Infrastructure and application configuration is declared in source",
+          "description": "At least one tracked declarative configuration file (Terraform, Kubernetes manifest, Compose, Ansible, CloudFormation, Helm).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-iac-present"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "bc808f09-fa0d-59ba-975e-8639cf0bf770",
+              "title": "Execute",
+              "description": "\"$BASELINE_HOME/tools/checks/iac_present.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cm-2"
+                  },
+                  {
+                    "control-id": "cm-6"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "2501ebfc-fe8c-544f-9977-f734c82f3d77",
+          "title": "The incident response process has been exercised",
+          "description": "Within the last twelve months, was the incident response process exercised or invoked, and were lessons recorded and assigned?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ir-exercise-evidence"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "93b3551e-2d30-5ed2-b036-2ef6bd3554c4",
+              "title": "Obtain attestation",
+              "description": "Within the last twelve months, was the incident response process exercised or invoked, and were lessons recorded and assigned?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ir-4"
+                  },
+                  {
+                    "control-id": "ir-8"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "6ed53164-97be-5b53-9a4b-bdb6339ae98e",
+          "title": "No service is exposed to the world by default",
+          "description": "No tracked infrastructure declares 0.0.0.0/0 or ::/0 ingress, and no container image exposes a management port.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-least-functionality"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "13f5bb90-12d7-5d38-a76c-0c566e1662ba",
+              "title": "Execute",
+              "description": "\"$BASELINE_HOME/tools/checks/least_functionality.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cm-7"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "119c1372-112b-54a8-a8bd-e0d69864d2ab",
+          "title": "Security events are reviewed on the stated cadence",
+          "description": "Over the last three cadence periods, was the security event review performed on time, and were anomalies either actioned or explicitly dismissed with a reason?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-log-review-cadence"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "637bf14c-4a43-5979-8795-0b48ce55d268",
+              "title": "Obtain attestation",
+              "description": "Over the last three cadence periods, was the security event review performed on time, and were anomalies either actioned or explicitly dismissed with a reason?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "au-6"
+                  },
+                  {
+                    "control-id": "si-4"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "2f77dffe-82b0-5697-b6fb-5444a2758eab",
+          "title": "Multi-factor authentication is enforced for privileged access",
+          "description": "The identity provider or code-hosting organization reports MFA required for all members. Inconclusive when the provider cannot be queried.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-mfa-enforced"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "9bf79dcd-94e7-580d-8c13-bfac4ee071d9",
+              "title": "Execute",
+              "description": "\"$BASELINE_HOME/tools/checks/mfa_enforced.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ia-2.1"
+                  },
+                  {
+                    "control-id": "ia-2.2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "18694bba-c058-57c9-97a7-3885633199ee",
+          "title": "Models are registered with version, data reference and approval",
+          "description": "A tracked model registry where each entry carries a version or pinned model id, a training or evaluation data reference, and an approver.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-model-registry-versioned"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "7aeb431d-f696-5057-b4ec-09377c85af37",
+              "title": "Execute",
+              "description": "\"$BASELINE_HOME/tools/checks/model_registry_versioned.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cm-3"
+                  },
+                  {
+                    "control-id": "cm-4"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "c8f92f35-28d3-522c-9a68-c1081edeca24",
+          "title": "No credentials, keys or tokens committed to the repository",
+          "description": "No match for private-key headers, AWS-style key ids, or high-entropy assignments to secret-named variables in tracked files.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-no-secrets-in-repo"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "74e9d95e-bd7c-5164-9c3c-04f93634abc4",
+              "title": "Execute",
+              "description": "\"$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ia-5"
+                  },
+                  {
+                    "control-id": "sa-15"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "cbab69da-b9c3-526f-9931-89c45dbc3683",
+          "title": "Policy is current and approved by the accountable role",
+          "description": "Is each policy in scope within its review period and approved by the named accountable role \u2014 and for generated policy, did that role review the generated text rather than only the request to generate it?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-policy-approved"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "1afa44b7-9e69-53c7-b89e-5cd090c97f3f",
+              "title": "Obtain attestation",
+              "description": "Is each policy in scope within its review period and approved by the named accountable role \u2014 and for generated policy, did that role review the generated text rather than only the request to generate it?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "pl-1"
+                  },
+                  {
+                    "control-id": "pm-1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "31a09dc1-31f1-5789-82db-aea83402b8fa",
+          "title": "System prompts and AI configuration are version controlled",
+          "description": "Prompts and model parameters live in tracked files rather than being assembled from untracked configuration at runtime.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-prompts-version-controlled"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "be275430-6f06-54d0-8817-033c72613151",
+              "title": "Execute",
+              "description": "\"$BASELINE_HOME/tools/checks/prompts_version_controlled.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cm-3"
+                  },
+                  {
+                    "control-id": "cm-4"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "24fc5545-fb17-5620-ada7-f888f7b77ce8",
+          "title": "Findings are remediated within the defined window",
+          "description": "For findings opened in the last period, were severities assigned and deadlines met \u2014 and where missed, is there a recorded, time-bounded exception approved by an accountable role?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-remediation-sla"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "6065fae7-a56e-5434-931a-d566e4e36e48",
+              "title": "Obtain attestation",
+              "description": "For findings opened in the last period, were severities assigned and deadlines met \u2014 and where missed, is there a recorded, time-bounded exception approved by an accountable role?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "si-2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "23d97ba1-a691-5175-b82c-2e937bb6f486",
+          "title": "A restoration from backup has been tested and evidenced",
+          "description": "Within the last twelve months, was data restored from backup into a usable state, and does the record show what was restored, by whom, and how success was confirmed?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-restore-test-evidence"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "ded00953-5106-5c72-93bd-f8d993eae36a",
+              "title": "Obtain attestation",
+              "description": "Within the last twelve months, was data restored from backup into a usable state, and does the record show what was restored, by whom, and how success was confirmed?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cp-9"
+                  },
+                  {
+                    "control-id": "cp-10"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "de6e8efb-e5fd-5f34-a791-2f56b67ec94a",
+          "title": "Unsanctioned AI use is actively looked for",
+          "description": "In the last period, did someone actively look for AI tools in use outside the inventory \u2014 egress, SSO, expense or endpoint signals \u2014 and was anything found reconciled?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-shadow-ai-detection"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "a0dc8390-5c7d-55d7-8994-941e1e25ce3d",
+              "title": "Obtain attestation",
+              "description": "In the last period, did someone actively look for AI tools in use outside the inventory \u2014 egress, SSO, expense or endpoint signals \u2014 and was anything found reconciled?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cm-7"
+                  },
+                  {
+                    "control-id": "cm-8"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "896857e7-ea6f-5fdf-b279-93853a52d0c6",
+          "title": "External interfaces negotiate TLS 1.2 or higher",
+          "description": "Every host in evidence/endpoints.txt refuses TLS 1.0/1.1 and completes a TLS 1.2+ handshake.",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-tls-minimum-version"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "0dcbde85-8250-5b6c-bd58-b30ad3082977",
+              "title": "Execute",
+              "description": "\"$BASELINE_HOME/tools/checks/tls_minimum_version.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "sc-8"
+                  },
+                  {
+                    "control-id": "sc-8.1"
+                  },
+                  {
+                    "control-id": "sc-13"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "terms-and-conditions": {
+      "parts": [
+        {
+          "uuid": "038cbaa1-3512-500f-b1fb-9dde57e7de93",
+          "name": "method",
+          "title": "Method and limitations",
+          "prose": "Automated checks are executed against the finished repository from outside the build, as a separate process. Judgment items are decided by a named human with cited evidence, never by the validator. A check that cannot run is recorded as not satisfied with reason 'undetermined' \u2014 never as a pass. This plan tests the state of code and configuration at one commit; it does not establish operating effectiveness over a period."
+        }
+      ]
+    },
+    "reviewed-controls": {
+      "control-selections": [
+        {
+          "description": "Controls reachable through the Baseline crosswalk at the version named in metadata. Excluded as not applicable \u2014 BL-SC-02 (sc-12, sc-28, sc-28.1): no justification recorded; BL-CP-01 (cp-10, cp-9): No persistent state is held in this boundary; the datastore is assessed under a separate boundary with its own artifact.",
+          "include-controls": [
+            {
+              "control-id": "ac-2"
+            },
+            {
+              "control-id": "ac-3"
+            },
+            {
+              "control-id": "ac-6"
+            },
+            {
+              "control-id": "at-2"
+            },
+            {
+              "control-id": "au-2"
+            },
+            {
+              "control-id": "au-3"
+            },
+            {
+              "control-id": "au-6"
+            },
+            {
+              "control-id": "ca-8"
+            },
+            {
+              "control-id": "cm-2"
+            },
+            {
+              "control-id": "cm-3"
+            },
+            {
+              "control-id": "cm-4"
+            },
+            {
+              "control-id": "cm-6"
+            },
+            {
+              "control-id": "cm-7"
+            },
+            {
+              "control-id": "cm-8"
+            },
+            {
+              "control-id": "ia-2.1"
+            },
+            {
+              "control-id": "ia-2.2"
+            },
+            {
+              "control-id": "ia-5"
+            },
+            {
+              "control-id": "ir-4"
+            },
+            {
+              "control-id": "ir-8"
+            },
+            {
+              "control-id": "pl-1"
+            },
+            {
+              "control-id": "pl-4"
+            },
+            {
+              "control-id": "pm-1"
+            },
+            {
+              "control-id": "pm-5"
+            },
+            {
+              "control-id": "ra-5"
+            },
+            {
+              "control-id": "sa-11"
+            },
+            {
+              "control-id": "sa-15"
+            },
+            {
+              "control-id": "sa-9"
+            },
+            {
+              "control-id": "sc-13"
+            },
+            {
+              "control-id": "sc-8"
+            },
+            {
+              "control-id": "sc-8.1"
+            },
+            {
+              "control-id": "si-12"
+            },
+            {
+              "control-id": "si-2"
+            },
+            {
+              "control-id": "si-4"
+            },
+            {
+              "control-id": "sr-3"
+            }
+          ],
+          "exclude-controls": [
+            {
+              "control-id": "cp-10"
+            },
+            {
+              "control-id": "cp-9"
+            },
+            {
+              "control-id": "sc-12"
+            },
+            {
+              "control-id": "sc-28"
+            },
+            {
+              "control-id": "sc-28.1"
+            }
+          ]
+        }
+      ]
+    },
+    "assessment-subjects": [
+      {
+        "type": "component",
+        "description": "The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics.",
+        "include-all": {}
+      }
+    ]
+  }
+}

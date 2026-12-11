@@ -1,0 +1,8 @@
+{
+  "datasets": [
+    {"name": "support-triage-evals", "source": "internal support tickets, 2026-Q2",
+     "license": "internal use only; customer contract permits service improvement",
+     "personal_data": "yes — names and email addresses, pseudonymised before use",
+     "retention_days": 400}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "chk-ai-inventory-present",
+  "title": "An AI system and agent inventory is maintained in source",
+  "kind": "deterministic",
+  "controls": [
+    "BL-AI-01"
+  ],
+  "severity": "high",
+  "run": {
+    "command": "\"$BASELINE_HOME/tools/checks/ai_inventory_present.sh\"",
+    "requires": [
+      "git"
+    ],
+    "timeout_seconds": 60
+  },
+  "evidence": {
+    "expect": "A tracked inventory (ai-inventory.json/yaml, or ai/inventory.*) listing each model, agent or AI service with a named owner and purpose.",
+    "cite": "file-and-line"
+  },
+  "references": [
+    "https://www.iso.org/standard/42001"
+  ]
+}

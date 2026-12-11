@@ -1,0 +1,207 @@
+# Adopting Baseline
+
+For an organization that wants to evidence its own system. No account, no license, no
+contact with the Foundation required.
+
+---
+
+## 1. Take the files
+
+```bash
+git clone https://github.com/aorly22/baseline.git baseline
+```
+
+Or fetch just what you need — every file is served over HTTPS at
+`https://thebaselinefoundation.org/<path>`, and
+`https://thebaselinefoundation.org/.well-known/baseline.json` lists all of them with
+the current versions.
+
+## 2. Declare your boundary
+
+Write one sentence saying what is in scope. The validator records it in the artifact,
+and an artifact without a boundary cannot be compared with any other artifact.
+
+> "The production API, its PostgreSQL datastore, and the CI pipeline that deploys them.
+> Excludes the marketing site and internal analytics."
+
+## 2b. Record the scope file
+
+Copy [`examples/baseline-scope.example.json`](examples/baseline-scope.example.json) to
+`baseline-scope.json` in your repository. The validator reads it automatically. It carries
+four things an assessor asks for before looking at a single test result:
+
+- **the boundary** and a **component inventory** — what is actually in scope;
+- **system characteristics** — status, sensitivity, impact level, information types;
+- **roles** — who is accountable, by name;
+- **implementation statements** — how each control is implemented, in your words.
+
+Plus any control you are scoping out, each with a written justification, because "not
+applicable" is a claim you are making and "we have no check for it" is not.
+
+The implementation statements matter as much as the tests. A report that says a control
+passed, with no statement of how it is implemented or who owns it, is not reviewable —
+§3.2 of the report reconciles the two halves and names every control that has one
+without the other.
+
+## 3. Run the validator from outside the build
+
+```bash
+python3 baseline/tools/baseline-validate.py \
+  --target . \
+  --subject "acme-api" \
+  --boundary "Production API, datastore and deploy pipeline" \
+  --out artifact.json --report report.md
+```
+
+A separate invocation or CI job — never a follow-up question inside the session that
+wrote the code. That separation is what makes the artifact mean anything.
+
+Exit codes: `0` all evidenced controls pass · `1` at least one control fails ·
+`--fail-on any` also fails on inconclusive or unevidenced controls.
+
+Add `--oscal-dir oscal/` to also emit the OSCAL 1.2.x package:
+
+```
+oscal/system-security-plan.json    your implementation statements and boundary
+oscal/assessment-plan.json         the check registry, as the plan that was executed
+oscal/assessment-results.json      observations, findings and risks from this run
+```
+
+Controls you scoped out appear in `exclude-controls` with their justification — never as
+a finding marked satisfied. Frameworks with no OSCAL catalog (ISO 27001, SOC 2, HIPAA)
+travel as properties on each finding; the Baseline artifact stays the complete record.
+
+Check it before you hand it to anyone:
+
+```bash
+pip install compliance-trestle
+python3 baseline/tools/validate_oscal.py oscal/
+```
+
+That reads all three documents through the NIST models and then imports them into a
+scratch trestle workspace for the full validator set — duplicate UUIDs, link and role
+references, and profile resolution. A missing trestle is reported as a skip, never a pass.
+
+One default worth knowing: `import-profile` points at NIST's **resolved** moderate
+baseline catalog rather than the published profile. NIST's profile imports its catalog
+with `../..` relative hrefs, which consuming tools refuse to resolve, so an SSP that
+references the profile fails to import in trestle while the resolved catalog is fine. Set
+`system.profile_href` in `baseline-scope.json` to point at your own profile — and validate
+afterwards, because whatever you point at has to resolve in your assessor's tooling too.
+
+## 4. Answer the judgment checks
+
+Judgment checks wait for a human. Create `attestations/<check-id>.json` (template: [`examples/attestation.example.json`](examples/attestation.example.json)):
+
+```json
+{
+  "check": "chk-restore-test-evidence",
+  "answer": "yes",
+  "attested_by": "Dana Reyes, Head of Infrastructure",
+  "attested_on": "2026-11-14",
+  "evidence": [
+    "Restore drill record 2026-11-14, ticket OPS-4471",
+    "Checksum comparison output attached to that ticket"
+  ]
+}
+```
+
+An attestation with no named human, no date, or no cited evidence is `inconclusive`,
+not a pass. That is deliberate.
+
+## 5. Close gaps, then re-run — don't re-audit
+
+Each `fail` is tied to one control and one piece of evidence. Fix it, re-run, and the
+same trail updates in minutes. There is no assessment cycle to restart.
+
+## 6. Wire it into CI
+
+```yaml
+# .github/workflows/baseline.yml
+name: baseline
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone --depth 1 https://github.com/aorly22/baseline.git /tmp/baseline
+      - run: python3 /tmp/baseline/tools/baseline-validate.py --target . --out artifact.json --report report.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baseline-artifact
+          path: |
+            artifact.json
+            report.md
+```
+
+## 7. Extend the registry
+
+Add a check: write `checks/chk-<name>.json` against `schema/check.schema.json`, tag it
+with the Baseline control ids it evidences, and add the id to those controls in
+`catalog/crosswalk.json`. Deterministic checks exit `0` pass, `1` fail, `2`
+inconclusive, `3` not applicable. If your check cannot run, it must say `inconclusive`
+— never pass.
+
+Checks worth contributing back are the ones that are true for everyone, not the ones
+specific to your stack.
+
+Your check runs with the assessed repository as its working directory. `$BASELINE_HOME`
+points at the Baseline checkout and `$BASELINE_TARGET` at the repository under
+assessment, so a script shipped with Baseline is referenced as
+`"$BASELINE_HOME/tools/checks/<name>.sh"`. A command that cannot be found exits 127 and
+is reported inconclusive — never a pass.
+
+## 7b. What the report gives an assessor
+
+`report.md` is laid out the way a third-party assessor reads one:
+
+1. scope, boundary, component inventory, and who controlled execution
+2. summary of results and coverage per framework
+3. control-by-control under Baseline identifiers
+4. **the same results pivoted onto each framework's own numbering** — AC-2, CC6.1,
+   A.8.24, 164.312(e)(1) — so nobody has to learn our identifiers to find theirs
+5. exceptions register with severity, affected references, owner and remediation date
+6. evidence index, every item hashed at collection time, plus the test detail
+7. a review and sign-off block
+8. appendices: the machine-readable OSCAL package, how our statuses map to OSCAL,
+   SOC 2 and ISO vocabulary, and the limitations of a point-in-time automated run
+
+An example for a fictional system is published at
+[`examples/example-report.md`](examples/example-report.md).
+
+## 8. Claiming a tier
+
+Running this yourself supports **Baseline Verified — Attested**, and you may use the
+single-check mark. Publishing the artifact alongside it is what makes the claim
+checkable.
+
+**Certified** requires execution and reporting controlled by someone other than you,
+plus assessor sign-off where a standard legally requires it. You cannot self-issue it.
+See [`brand/BRAND.md`](brand/BRAND.md).
+
+## 9. See what changed, then re-run only what moved
+
+```bash
+python3 baseline/tools/baseline-diff.py last-run/artifact.json artifact.json --out impact.md
+```
+
+The impact report names regressions first, then mapping changes (your evidence did not
+change — what it answers to did), then checks whose question changed, then the specific
+check ids to re-run. Everything else carries forward with its original citation and date.
+
+## 10. Publish an entry, if you want to be checkable
+
+```bash
+python3 baseline/tools/registry_entry.py artifact.json \
+    --id blr-your-system --artifact-url https://you.example/baseline/artifact.json
+```
+
+Host the artifact yourself; the entry carries its digest so a reader can confirm the two
+agree. An entry is a pointer to evidence, not a certification.
+
+## 11. Keep your copy current
+
+Watch [`CHANGELOG.md`](CHANGELOG.md) or diff `catalog/upstream.json` against your pinned
+copy. When an upstream standard moves, the crosswalk's `basis` changes and the controls
+you evidenced may map differently — re-run rather than assume.

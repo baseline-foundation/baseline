@@ -1,0 +1,20 @@
+{
+  "id": "chk-data-provenance-recorded",
+  "title": "Training and fine-tuning data provenance is recorded",
+  "kind": "deterministic",
+  "controls": [
+    "BL-AI-10"
+  ],
+  "severity": "high",
+  "run": {
+    "command": "\"$BASELINE_HOME/tools/checks/data_provenance_recorded.sh\"",
+    "requires": [
+      "git"
+    ],
+    "timeout_seconds": 60
+  },
+  "evidence": {
+    "expect": "A tracked provenance record naming each dataset's source, licence or rights basis, and whether it contains personal data.",
+    "cite": "file-and-line"
+  }
+}

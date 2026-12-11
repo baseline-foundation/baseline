@@ -1,0 +1,20 @@
+{
+  "id": "chk-tls-minimum-version",
+  "title": "External interfaces negotiate TLS 1.2 or higher",
+  "kind": "deterministic",
+  "controls": [
+    "BL-SC-01"
+  ],
+  "severity": "high",
+  "run": {
+    "command": "\"$BASELINE_HOME/tools/checks/tls_minimum_version.sh\"",
+    "requires": [
+      "openssl"
+    ],
+    "timeout_seconds": 90
+  },
+  "evidence": {
+    "expect": "Every host in evidence/endpoints.txt refuses TLS 1.0/1.1 and completes a TLS 1.2+ handshake.",
+    "cite": "command-output"
+  }
+}

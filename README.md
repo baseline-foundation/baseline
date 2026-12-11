@@ -1,0 +1,106 @@
+# Baseline
+
+**Compliance by construction.** An open methodology and reference tooling for building
+software that is compliant with security standards from the moment it is architected —
+not assessed after the fact.
+
+One control, mapped once against every applicable standard, generates its own
+audit-ready artifact as a byproduct of the build itself.
+
+This repository is both the published site at <https://thebaselinefoundation.org> and
+the adoption kit. Everything here is free to use, fork and run. Nothing in it requires
+a relationship with the Baseline Foundation.
+
+---
+
+## Start here
+
+| You want to | Read / fetch |
+|---|---|
+| Understand the method | [`spec/baseline-protocol-v0.1.md`](spec/baseline-protocol-v0.1.md) |
+| Get the control mappings | [`catalog/crosswalk.json`](catalog/crosswalk.json) — 26 controls across 8 frameworks, including AI |
+| Know what it is pinned to | [`catalog/upstream.json`](catalog/upstream.json) |
+| Write your own checks | [`schema/check.schema.json`](schema/check.schema.json) · [`checks/`](checks/) |
+| Consume artifacts in a tool | [`schema/artifact.schema.json`](schema/artifact.schema.json) |
+| Run it today | [`ADOPTING.md`](ADOPTING.md) |
+| See the output an assessor gets | [`examples/example-report.md`](examples/example-report.md) · [`examples/oscal/`](examples/oscal/) |
+| See who has published results | [`registry/`](registry/) |
+| Know what changed since last time | [`tools/baseline-diff.py`](tools/baseline-diff.py) |
+| Check the OSCAL output yourself | [`tools/validate_oscal.py`](tools/validate_oscal.py) |
+| Run everything at once | `bash tools/selftest.sh` |
+| Discover everything programmatically | [`/.well-known/baseline.json`](.well-known/baseline.json) |
+| Use the marks | [`brand/BRAND.md`](brand/BRAND.md) |
+
+## Run it in two minutes
+
+```bash
+git clone https://github.com/aorly22/baseline.git
+cd /path/to/your/project
+python3 /path/to/baseline/tools/baseline-validate.py \
+  --target . \
+  --subject "my-service" \
+  --boundary "Production API and its datastore" \
+  --out artifact.json --report report.md
+```
+
+No dependencies beyond Python 3.9. The validator runs the check registry against your
+repository, rolls results up to controls and then to every standard those controls map
+to, and writes a structured artifact plus a readable report.
+
+It exits non-zero when a control fails, so it works as a CI gate. Add `--oscal-dir oscal/`
+to also emit a NIST OSCAL 1.2.x package — system-security-plan, assessment-plan and
+assessment-results — so the run drops straight into an assessor's toolchain.
+
+## AI governance is in the same crosswalk
+
+Ten controls (`BL-AI-01` … `BL-AI-10`) cover AI system inventory, model and prompt change
+control, provider credentials, adversarial testing, guardrail logging, supplier
+classification, shadow-AI discovery, AI incident exercises, acceptable use, and training
+data provenance — mapped to ISO/IEC 42001 Annex A, the NIST AI RMF, and the existing SOC 2
+common criteria that an examination applies to AI.
+
+There are no AI-specific Trust Services Criteria: AICPA TQA 9561 (September 2026) addressed
+AI in SOC examinations without changing the criteria, so the SOC 2 references here are the
+ordinary CC references an examiner now applies to AI systems. ISO/IEC 42001 certification
+is issued only by bodies accredited under ISO/IEC 42006 — Baseline evidences the controls,
+it does not certify them.
+
+## What this is not
+
+- **Not a certification.** Baseline is not an accreditation body. Coverage counts are
+  not a compliance verdict, and no output here says "compliant with X".
+- **Not an independence claim.** Running open-source software yourself does not make
+  the result independent. Independence is a property of who controls execution and
+  reporting — see §4 of the Protocol.
+- **Not assessment-grade yet.** The crosswalk ships as `seed`: a runnable starting
+  point that needs review against the authoritative sources before anyone relies on it.
+
+## What is free, and what is not
+
+Free, forever, no account required: the Protocol, the crosswalk, the schemas, the check
+registry, the reference validator, and the **Attested** mark for systems that run it.
+
+Commercial, and what funds the Foundation: **Baseline Cloud** (execution and reporting
+from infrastructure the assessed organization does not control — the structural basis
+for an independence claim), **Partner Network** assessor sign-off where a standard
+legally requires a human opinion, and enterprise Registry services. Those buy
+independence and human judgment. They do not buy access to the method.
+
+## Keeping current
+
+`catalog/upstream.json` pins every upstream standard version this rests on, with the
+date each was last verified. A scheduled job re-checks those sources monthly and opens
+an issue when any of them moves; drift is recorded in [`CHANGELOG.md`](CHANGELOG.md).
+
+## Contributing
+
+The crosswalk needs review more than it needs expansion. If you are an assessor, a
+3PAO, or someone who has evidenced these controls for real, corrections to
+`catalog/crosswalk.json` are the most useful thing you can send. Open questions are
+listed in §11 of the Protocol.
+
+## Licensing
+
+- Code (`tools/`, `checks/`, `schema/`) — Apache-2.0, see [`LICENSE`](LICENSE)
+- Specification and crosswalk (`spec/`, `catalog/`, docs) — CC BY 4.0, see [`LICENSE-SPEC`](LICENSE-SPEC)
+- Name and marks — not licensed by either; see [`brand/BRAND.md`](brand/BRAND.md)

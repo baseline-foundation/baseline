@@ -1,0 +1,276 @@
+# The Baseline Protocol
+
+**Version 0.1.0 · 2026-12-07 · Status: draft for public comment**
+Published by the Baseline Foundation · <https://thebaselinefoundation.org>
+Licensed CC BY 4.0. Implementations are not required to be licensed to anyone.
+
+---
+
+## 0. What this document is
+
+The Protocol is the part of Baseline that other people have to agree with. It defines
+how a system's applicable controls are resolved, what counts as a valid piece of
+evidence, what a Baseline artifact contains, and what each verification tier is
+allowed to claim.
+
+It deliberately does **not** define a product. Baseline Core is one implementation;
+any implementation that produces conforming artifacts is a Baseline implementation.
+
+Key words **MUST**, **MUST NOT**, **SHOULD** and **MAY** are used in the RFC 2119 sense.
+
+---
+
+## 1. Principles
+
+1. **Compliance is a build property, not an audit output.** Controls are resolved at
+   design time and evidenced continuously, not reconstructed at assessment time.
+2. **Map once, satisfy many.** A control is evidenced once and reported against every
+   standard it maps to. The mapping lives in a crosswalk, never in the evidence.
+3. **Independence is a property of who controls execution and reporting** — not of a
+   tool's license. An implementation MUST NOT claim independence on the basis of being
+   open source.
+4. **The system grading the build MUST NOT be the system that built it.** Validation
+   runs as its own process against finished artifacts.
+5. **Judgment is narrowed, never abolished.** Where a standard requires a human
+   opinion, the Protocol requires one too, scoped as tightly as possible.
+6. **Inability to decide is not a pass.** A check that cannot run is `inconclusive`.
+
+---
+
+## 2. Control resolution
+
+2.1 An implementation MUST derive the applicable control set from declared system
+characteristics — data classification, deployment model, user population, regulatory
+regime, and connected parties — rather than from a standard chosen by the operator.
+
+2.2 Resolution MUST be expressed against an existing published catalog. This version
+uses NIST OSCAL catalogs as the control source and the Secure Controls Framework as
+the cross-standard ontology. Implementations MUST NOT introduce a private control
+taxonomy as the primary identifier space.
+
+2.3 Baseline control identifiers (`BL-XX-NN`) are an indexing convenience over those
+catalogs. They carry no authority of their own. Where the Baseline crosswalk and the
+SCF disagree, **the SCF mapping governs**.
+
+2.4 The crosswalk MUST state the exact upstream versions it was built against, and
+MUST carry a status of `seed`, `reviewed` or `ratified`. A crosswalk marked `seed`
+MUST NOT be presented as an assessment-grade mapping.
+
+---
+
+## 3. Checks
+
+3.1 A **check** is one atomically verifiable statement about a system, tagged with the
+control identifiers it evidences. Checks conform to `schema/check.schema.json`.
+
+3.2 Every check MUST declare a `kind`:
+
+- **deterministic** — decided by executing code against the system or its artifacts,
+  with no human opinion. Exit 0 = pass, 1 = fail, 2 = inconclusive, 3 = not applicable.
+- **judgment** — decided by a named human answering one narrowly scoped question,
+  supported by cited evidence.
+
+3.3 The two kinds MUST remain visibly distinct in the registry, in the artifact, and in
+any published report. An implementation MUST NOT present an attested judgment result as
+a deterministic one.
+
+3.4 A deterministic check whose required tooling is unavailable MUST report
+`inconclusive`. Treating an unavailable check as a pass is a conformance failure.
+
+3.5 A judgment check with no attestation MUST report `requires-attestation`. An
+attestation MUST name the human, carry a date, and cite at least one piece of evidence,
+or it is `inconclusive`.
+
+---
+
+## 4. Execution
+
+4.1 Validation MUST execute as a separate process against the finished system or
+repository — a distinct invocation, job or service.
+
+4.2 An implementation MUST NOT satisfy a check by asking the same agent or session that
+produced the code whether the code is compliant.
+
+4.3 The artifact MUST record the executor as either `self-hosted` or `independent`.
+`independent` is permitted only when execution **and** reporting are controlled by a
+party other than the assessed organization.
+
+---
+
+## 5. Aggregation
+
+5.1 A control's status derives from its checks: `pass` when all pass; `fail` when all
+fail; `partial` when some pass and some fail; `inconclusive` when any check is
+inconclusive and none fail; `not-evidenced` when no check covers it or a judgment
+check is unanswered.
+
+5.2 Standard-level results are **coverage counts**, never a compliance verdict. An
+implementation MUST NOT emit "compliant with X" from an aggregation. Reports MUST
+carry the caveat that coverage is not compliance.
+
+5.3 Controls not covered by any check MUST appear in the artifact as `not-evidenced`.
+Silently omitting them is a conformance failure.
+
+---
+
+## 6. The artifact
+
+6.1 Each run produces one artifact conforming to `schema/artifact.schema.json`, plus a
+human-readable rendering of the same data.
+
+6.2 The artifact MUST cite, for every control status, the specific evidence behind it —
+file and line, command output, or an attestation reference.
+
+6.3 The artifact MUST state the system boundary. A record without a boundary MUST NOT
+be compared to another record.
+
+6.4 The artifact is shaped for transformation into an OSCAL assessment-results document
+without re-gathering evidence. This version targets OSCAL 1.2.x.
+
+6.5 Fixing a finding and re-running updates the same trail. An implementation SHOULD
+treat each failure as a scoped fix tied to one control and one piece of evidence,
+rather than restarting an assessment cycle.
+
+6.6 **Reporting in the assessor's own numbering.** The human-readable rendering MUST
+present results both under Baseline control identifiers and, separately, under each
+mapped standard's own reference numbers — AC-2, CC6.1, A.8.24, 164.312(e)(1) — with the
+result and the evidence reference for each. A report that forces an assessor to traverse
+a private identifier space to find their own control is not conformant.
+
+6.7 **Distinguishing absence of evidence.** The artifact MUST distinguish, for every
+control it reports:
+
+- `satisfied` — every check covering it passed;
+- `exception` / `partial` — at least one check failed;
+- `undetermined` — a check could not be executed;
+- `awaiting-attestation` — a judgment check has no valid attestation;
+- `no-check-defined` — no check covers the control, a gap in the registry;
+- `not-applicable` — the control is scoped out, which MUST carry a written
+  justification recorded in the artifact.
+
+`no-check-defined` and `not-applicable` MUST NOT be merged. The first is a statement
+about the tooling; the second is a statement about the system, and only the second is a
+claim the assessed organization is making.
+
+6.8 **Evidence index.** The artifact MUST carry an index of every piece of evidence
+captured, each with an identifier, its collection timestamp, and a cryptographic digest
+of the captured content, so a reviewer can confirm the evidence was not altered after
+collection. Every control result MUST reference the evidence entries that support it.
+
+6.9 **Exceptions register.** Each control reporting an exception MUST appear in a
+register carrying a severity, the framework references affected, an owner field, the
+date opened, and a remediation date. Rendering a failure only as a row in a results
+table is not sufficient for the corrective-action tracking every framework expects.
+
+6.10 **Vocabulary.** An implementation MUST NOT adopt the terms of art of a particular
+assurance regime — "no exceptions noted", "satisfied", "nonconformity" — as its own
+status values, since each carries a meaning conferred by that regime's process rather
+than by this one. A report MAY publish a mapping between its statuses and those terms,
+and SHOULD do so where it helps a reader, provided the mapping is presented as a
+convenience and not as a result issued under that regime.
+
+6.11 **Period of coverage.** A single run is point-in-time and MUST be reported as such.
+An implementation MUST NOT describe a point-in-time record as evidence of operating
+effectiveness over a period; that requires a run history across a stated period, and the
+artifact MUST state which of the two it is.
+
+6.12 **Implementation statements.** A record of what was tested is not reviewable on its
+own. An implementation MUST carry, for each control in scope, the system owner's
+statement of how that control is implemented and the role accountable for it, or MUST
+record explicitly that no statement exists. The statement is an assertion by the
+assessed organization and MUST be presented separately from the test result, never
+merged into it.
+
+6.13 **Machine-readable export.** An implementation SHOULD be able to express a run in
+NIST OSCAL. Where it does, it MUST emit the implementation statements as an OSCAL
+system-security-plan, the check registry as an assessment-plan, and the run as
+assessment-results, so that a finding cites both the plan that produced it and the
+implementation it tests. Where exceptions exist, it SHOULD also emit a
+plan-of-action-and-milestones derived from the same findings, so corrective actions are
+never maintained separately from the assessment that produced them.
+
+A control scoped out as not applicable MUST be carried in `exclude-controls` with its
+justification, and MUST NOT be emitted as a finding with status `satisfied`. OSCAL
+offers only `satisfied` and `not-satisfied`; reporting an untested control as satisfied
+misstates the assessment, and the Protocol forbids it.
+
+Frameworks with no published OSCAL catalog MUST be carried as properties rather than
+mapped onto control identifiers they do not have.
+
+---
+
+## 7. Policy
+
+7.1 Where a control requires a written policy, an implementation MAY generate the text,
+but the generated policy MUST route to the accountable human role for approval before
+it is cited as evidence.
+
+7.2 The approval record MUST name the approving role and the version approved.
+Approving a request to generate policy is not approval of the policy.
+
+---
+
+## 8. Verification tiers
+
+| | **Baseline Verified — Attested** | **Baseline Verified — Certified** |
+|---|---|---|
+| Execution | Self-run with any conforming implementation | Executed and reported by an independent operator |
+| Human sign-off | Self-attested judgment checks | Licensed assessor sign-off where a standard legally requires it |
+| Cost barrier | None | Commercial |
+| May claim | "Evidenced against the Baseline crosswalk" | "Independently executed and signed off" |
+
+8.1 A self-run result MUST NOT be published as Certified.
+
+8.2 Neither tier may be described as certification against NIST, ISO, AICPA, HHS or any
+other body. Baseline is not an accreditation body and MUST NOT present itself as one.
+
+8.3 Use of the Baseline marks is governed by `brand/BRAND.md`. The single-check mark
+denotes Attested; the two-check mark denotes Certified.
+
+---
+
+## 9. Conformance
+
+An implementation conforms to Protocol 0.1.0 when it:
+
+1. resolves controls from a published catalog and states the crosswalk version used;
+2. distinguishes deterministic from judgment checks, and never converts one to the other;
+3. reports unavailable checks as inconclusive;
+4. executes validation outside the build;
+5. records the executor type and the system boundary;
+6. emits an artifact conforming to the artifact schema, with evidence citations; and
+7. makes no compliance claim from a coverage count, and no independence claim from a
+   software license;
+8. reports results in each mapped standard's own numbering, not only its own;
+9. distinguishes "no check defined" from "not applicable", and carries a justification
+   for the second; and
+10. carries, or explicitly records the absence of, an implementation statement and an
+    accountable role for every control in scope.
+
+---
+
+## 10. Versioning and currency
+
+10.1 The Protocol uses semantic versioning. Changes that alter what conforming
+implementations must do increment the minor version while below 1.0.0.
+
+10.2 `catalog/upstream.json` pins every upstream standard version the crosswalk rests
+on, with the date each was last verified. The Foundation re-verifies on a monthly
+cadence and records drift in `CHANGELOG.md`.
+
+10.3 An artifact MUST reference the protocol and crosswalk versions used, so a record
+can be re-interpreted after an upstream revision without re-running it.
+
+---
+
+## 11. Open questions for comment (v0.1.0)
+
+- Whether `BL-XX-NN` identifiers should exist at all, or whether the SCF control ID
+  should be the only primary key.
+- Minimum evidence retention: the schema defaults to 400 days; assessors may need more.
+- How a Registry entry should expire — by time since last run, or by drift from the
+  commit it was issued against.
+- Whether attestations should require cryptographic signing at Tier One, or only at
+  Tier Two.
+
+Comments: open an issue in the repository.

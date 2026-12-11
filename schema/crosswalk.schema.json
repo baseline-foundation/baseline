@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thebaselinefoundation.org/schema/crosswalk.schema.json",
+  "title": "Baseline control crosswalk",
+  "type": "object",
+  "required": ["crosswalk_version", "basis", "controls"],
+  "properties": {
+    "crosswalk_version": {"type": "string"},
+    "protocol_version": {"type": "string"},
+    "status": {"enum": ["seed", "reviewed", "ratified"]},
+    "review_required": {"type": "boolean"},
+    "basis": {"type": "object", "description": "Pinned upstream versions; see catalog/upstream.json."},
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "verifiability", "maps"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^BL-[A-Z]{2}-[0-9]{2}$"},
+          "title": {"type": "string"},
+          "intent": {"type": "string"},
+          "verifiability": {"enum": ["deterministic", "judgment", "mixed"]},
+          "maps": {
+            "type": "object",
+            "additionalProperties": {"type": "array", "items": {"type": "string"}}
+          },
+          "checks": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

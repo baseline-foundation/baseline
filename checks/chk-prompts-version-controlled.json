@@ -1,0 +1,20 @@
+{
+  "id": "chk-prompts-version-controlled",
+  "title": "System prompts and AI configuration are version controlled",
+  "kind": "deterministic",
+  "controls": [
+    "BL-AI-02"
+  ],
+  "run": {
+    "command": "\"$BASELINE_HOME/tools/checks/prompts_version_controlled.sh\"",
+    "requires": [
+      "git",
+      "grep"
+    ],
+    "timeout_seconds": 90
+  },
+  "evidence": {
+    "expect": "Prompts and model parameters live in tracked files rather than being assembled from untracked configuration at runtime.",
+    "cite": "file-and-line"
+  }
+}

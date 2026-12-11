@@ -1,0 +1,15 @@
+{
+  "id": "chk-restore-test-evidence",
+  "title": "A restoration from backup has been tested and evidenced",
+  "kind": "judgment",
+  "controls": [
+    "BL-CP-01"
+  ],
+  "severity": "high",
+  "question": "Within the last twelve months, was data restored from backup into a usable state, and does the record show what was restored, by whom, and how success was confirmed?",
+  "evidence": {
+    "expect": "A dated restoration test record with scope, operator and verification result.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-restore-test-evidence.json"
+}

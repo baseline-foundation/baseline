@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baseline check registry</title>
+<link rel="icon" href="/brand/baseline-verified-attested.svg" type="image/svg+xml">
+<style>
+:root{--paper:#F7F4ED;--paper2:#FCFAF5;--ink:#161D2B;--soft:#4C5566;--mute:#7A8496;--rule:#DCD5C6;--accent:#B5763A;--verify:#1E6B4B;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
+header{border-bottom:1px solid var(--rule);padding:22px 0}
+.mark{text-decoration:none;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:16px}
+.mark .d{color:var(--accent)}
+h1{font-size:clamp(28px,4vw,40px);margin:48px 0 0;letter-spacing:-.02em}
+.lede{margin:18px 0 0;max-width:68ch;color:#2B3444}
+table{width:100%;border-collapse:collapse;margin:40px 0 20px;background:var(--paper2);border:1px solid var(--rule)}
+th{text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);
+padding:14px 16px;border-bottom:2px solid var(--ink);font-weight:500}
+td{padding:14px 16px;border-top:1px solid var(--rule);font-size:15.5px;vertical-align:top;color:var(--soft)}
+td:nth-child(2){color:var(--ink)}
+code{font-family:var(--mono);font-size:12.5px}
+a{color:var(--accent)}
+.k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--rule);padding:3px 7px;white-space:nowrap}
+.k-deterministic{color:var(--verify);border-color:rgba(30,107,75,.4)}
+.k-judgment{color:var(--accent);border-color:rgba(181,118,58,.4)}
+footer{border-top:1px solid var(--rule);margin-top:48px;padding:22px 0 60px;font-family:var(--mono);
+font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:700px){td,th{padding:12px 10px;font-size:14px}}
+</style></head><body>
+<header><div class="wrap"><a class="mark" href="/"><span class="d">—</span> Baseline</a></div></header>
+<div class="wrap">
+<h1>Check registry</h1>
+<p class="lede">Each check is one atomically verifiable statement, tagged with the Baseline controls it
+evidences. <strong>Deterministic</strong> checks are decided by running code; <strong>judgment</strong>
+checks wait for a named human answering one scoped question with cited evidence. A check that cannot
+run reports <code>inconclusive</code> — never a pass.</p>
+<table><thead><tr><th>Check</th><th>Statement</th><th>Kind</th><th>Controls</th></tr></thead>
+<tbody>
+<tr><td><a href="/checks/chk-access-review-recorded.json"><code>chk-access-review-recorded</code></a></td>
+<td>Access was reviewed within the defined period and the outcome recorded</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AC-01</code></td></tr>
+<tr><td><a href="/checks/chk-ai-acceptable-use.json"><code>chk-ai-acceptable-use</code></a></td>
+<td>AI acceptable use is published, approved and acknowledged</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AI-09</code></td></tr>
+<tr><td><a href="/checks/chk-ai-adversarial-testing.json"><code>chk-ai-adversarial-testing</code></a></td>
+<td>Adversarial testing has been performed and the findings actioned</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AI-04</code></td></tr>
+<tr><td><a href="/checks/chk-ai-incident-exercise.json"><code>chk-ai-incident-exercise</code></a></td>
+<td>An AI-specific incident scenario has been exercised</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AI-08</code></td></tr>
+<tr><td><a href="/checks/chk-ai-inventory-present.json"><code>chk-ai-inventory-present</code></a></td>
+<td>An AI system and agent inventory is maintained in source</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AI-01</code></td></tr>
+<tr><td><a href="/checks/chk-ai-keys-not-in-source.json"><code>chk-ai-keys-not-in-source</code></a></td>
+<td>AI provider credentials are not committed to the repository</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AI-03, BL-IA-02</code></td></tr>
+<tr><td><a href="/checks/chk-ai-supplier-terms.json"><code>chk-ai-supplier-terms</code></a></td>
+<td>AI suppliers are classified and their terms recorded</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AI-06</code></td></tr>
+<tr><td><a href="/checks/chk-audit-logging-configured.json"><code>chk-audit-logging-configured</code></a></td>
+<td>Security-relevant events are logged with actor, action, object and time</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AU-01</code></td></tr>
+<tr><td><a href="/checks/chk-authorization-enforced.json"><code>chk-authorization-enforced</code></a></td>
+<td>Authorization is enforced in code, not left to convention</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AC-02</code></td></tr>
+<tr><td><a href="/checks/chk-branch-protection.json"><code>chk-branch-protection</code></a></td>
+<td>The default branch requires review before merge</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-CM-02</code></td></tr>
+<tr><td><a href="/checks/chk-data-provenance-recorded.json"><code>chk-data-provenance-recorded</code></a></td>
+<td>Training and fine-tuning data provenance is recorded</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AI-10</code></td></tr>
+<tr><td><a href="/checks/chk-dependency-scan.json"><code>chk-dependency-scan</code></a></td>
+<td>Dependencies are inventoried and scanned for known vulnerabilities</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-RA-01</code></td></tr>
+<tr><td><a href="/checks/chk-encryption-at-rest.json"><code>chk-encryption-at-rest</code></a></td>
+<td>Stored data is declared encrypted</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-SC-02</code></td></tr>
+<tr><td><a href="/checks/chk-guardrail-logging-configured.json"><code>chk-guardrail-logging-configured</code></a></td>
+<td>Guardrail and moderation decisions are logged</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AI-05</code></td></tr>
+<tr><td><a href="/checks/chk-iac-present.json"><code>chk-iac-present</code></a></td>
+<td>Infrastructure and application configuration is declared in source</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-CM-01</code></td></tr>
+<tr><td><a href="/checks/chk-ir-exercise-evidence.json"><code>chk-ir-exercise-evidence</code></a></td>
+<td>The incident response process has been exercised</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-IR-01</code></td></tr>
+<tr><td><a href="/checks/chk-least-functionality.json"><code>chk-least-functionality</code></a></td>
+<td>No service is exposed to the world by default</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-CM-03</code></td></tr>
+<tr><td><a href="/checks/chk-log-review-cadence.json"><code>chk-log-review-cadence</code></a></td>
+<td>Security events are reviewed on the stated cadence</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AU-02</code></td></tr>
+<tr><td><a href="/checks/chk-mfa-enforced.json"><code>chk-mfa-enforced</code></a></td>
+<td>Multi-factor authentication is enforced for privileged access</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-IA-01</code></td></tr>
+<tr><td><a href="/checks/chk-model-registry-versioned.json"><code>chk-model-registry-versioned</code></a></td>
+<td>Models are registered with version, data reference and approval</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AI-02</code></td></tr>
+<tr><td><a href="/checks/chk-no-secrets-in-repo.json"><code>chk-no-secrets-in-repo</code></a></td>
+<td>No credentials, keys or tokens committed to the repository</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-IA-02</code></td></tr>
+<tr><td><a href="/checks/chk-policy-approved.json"><code>chk-policy-approved</code></a></td>
+<td>Policy is current and approved by the accountable role</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-PL-01</code></td></tr>
+<tr><td><a href="/checks/chk-prompts-version-controlled.json"><code>chk-prompts-version-controlled</code></a></td>
+<td>System prompts and AI configuration are version controlled</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AI-02</code></td></tr>
+<tr><td><a href="/checks/chk-remediation-sla.json"><code>chk-remediation-sla</code></a></td>
+<td>Findings are remediated within the defined window</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-SI-01</code></td></tr>
+<tr><td><a href="/checks/chk-restore-test-evidence.json"><code>chk-restore-test-evidence</code></a></td>
+<td>A restoration from backup has been tested and evidenced</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-CP-01</code></td></tr>
+<tr><td><a href="/checks/chk-shadow-ai-detection.json"><code>chk-shadow-ai-detection</code></a></td>
+<td>Unsanctioned AI use is actively looked for</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AI-07</code></td></tr>
+<tr><td><a href="/checks/chk-tls-minimum-version.json"><code>chk-tls-minimum-version</code></a></td>
+<td>External interfaces negotiate TLS 1.2 or higher</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-SC-01</code></td></tr>
+</tbody></table>
+<p class="lede">Write your own against <a href="/schema/check.schema.json">check.schema.json</a>, then add the
+id to the controls it evidences in <a href="/catalog/crosswalk.json">crosswalk.json</a>. See
+<a href="/ADOPTING.md">ADOPTING.md</a>.</p>
+</div>
+<footer><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;width:100%">
+<span>27 checks · Protocol 0.1.0</span><span>Apache-2.0</span>
+<span><a href="/.well-known/baseline.json">/.well-known/baseline.json</a></span></div></footer>
+</body></html>
