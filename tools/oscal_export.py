@@ -35,6 +35,10 @@ import re
 import uuid
 
 OSCAL_VERSION = "1.2.3"
+
+# Namespace for properties OSCAL has no field for. Anything carried here is Baseline's
+# own, and a consuming tool is free to ignore it — which is the point of a namespace.
+BL_NS = "https://thebaselinefoundation.org/ns/oscal"
 NS = uuid.UUID("5b1e9f3a-2c47-5d8a-9f6b-7a1c4e2d8b30")  # Baseline export namespace
 
 # OSCAL assessment methods
@@ -538,18 +542,20 @@ def build_poam(artifact):
                              ) if dev else
                             (f"{f['condition']} Remediate and re-run the validator. "
                              f"Severity {f['severity']}; due {f['due']}.")),
-            "props": [{"name": "severity", "value": f["severity"]},
-                      {"name": "owner", "ns": "https://thebaselinefoundation.org/ns/oscal", "value": f["owner"]},
-                      {"name": "opened", "value": f["opened"]},
-                      {"name": "scheduled-completion-date", "value": f["due"]},
-                      {"name": "baseline-control", "ns": "https://thebaselinefoundation.org/ns/oscal", "value": f["control"]}],
-            # The role the organization named for this control in baseline-scope.json. A
-            # corrective action with no owner is a note; this is where a consuming tool
-            # reads who it belongs to.
-            "responsible-parties": ([{
-                "role-id": f["owner_role"],
-                "party-uuids": [u5("party", f["owner_role"])],
-            }] if f.get("owner_role") and f.get("owner_party") else []),
+            # OSCAL's poam-item carries no responsible-party field — ownership belongs to a
+            # remediation task on the associated risk, which this export does not yet emit.
+            # Rather than invent a field the models reject, the owner travels as namespaced
+            # properties, the same way frameworks with no OSCAL catalog do. The role id and
+            # party uuid resolve against metadata, so a consuming tool can still follow them.
+            "props": ([{"name": "severity", "value": f["severity"]},
+                       {"name": "owner", "ns": BL_NS, "value": f["owner"]},
+                       {"name": "opened", "value": f["opened"]},
+                       {"name": "scheduled-completion-date", "value": f["due"]},
+                       {"name": "baseline-control", "ns": BL_NS, "value": f["control"]}]
+                      + ([{"name": "responsible-role-id", "ns": BL_NS, "value": f["owner_role"]},
+                          {"name": "responsible-party-uuid", "ns": BL_NS,
+                           "value": u5("party", f["owner_role"])}]
+                         if f.get("owner_role") and f.get("owner_party") else [])),
             "related-observations": [{"observation-uuid": o} for o in obs_uuids],
             "related-risks": [{"risk-uuid": risk_uuid}],
         })
