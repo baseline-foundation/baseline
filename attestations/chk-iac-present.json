@@ -1,0 +1,20 @@
+{
+  "check": "chk-iac-present",
+  "answer": "no",
+  "attested_by": "Ari Orlinsky, Maintainer",
+  "attested_on": "2026-12-11",
+  "evidence": [
+    {
+      "description": "The published site is deployed by hand: the repository tree is zipped, uploaded through the hosting control panel's file manager and extracted over the document root. No file in version control declares that procedure or the hosting account's configuration.",
+      "location": "DEPLOY.md",
+      "collected_on": "2026-12-11"
+    },
+    {
+      "description": "The two CI workflows run the self-test, the validator and OSCAL validation. Neither deploys anything, so neither declares the running system.",
+      "location": ".github/workflows/",
+      "collected_on": "2026-12-11"
+    }
+  ],
+  "scope_note": "Answered no rather than scoped out. The hosting ACCOUNT's provisioning is outside the boundary and is the provider's control, but how this system is built and put onto it is ours, and it exists only as a procedure someone follows. A second person could not reproduce the deployment from the repository alone. Closing this means declaring the build and deploy \u2014 the same work that would end the manual cPanel step.",
+  "expires": "2027-06-30"
+}
