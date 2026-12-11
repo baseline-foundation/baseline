@@ -4,13 +4,12 @@
      The OSCAL package in oscal/ validates against compliance-trestle 5.2.2. -->
 
 > **Example.** `acme-api` is not a real system. This shows the shape of a Baseline
-> assessment report. The OSCAL rendering of the same run is in [`oscal/`](oscal/), and
-> [`example-impact-report.md`](example-impact-report.md) shows what a crosswalk change
-> looks like for an adopter.
+> assessment report, including an accepted deviation in §5.1. The OSCAL rendering of
+> the same run is in [`oscal/`](oscal/).
 
 # Assessment report — acme-api
 
-Baseline Protocol 0.1.0 · crosswalk 0.2.0 (seed) · validator 0.4.0
+Baseline Protocol 0.1.0 · crosswalk 0.2.0 (seed) · validator 0.5.0
 
 ## 1. Scope and basis of assessment
 
@@ -19,11 +18,11 @@ Baseline Protocol 0.1.0 · crosswalk 0.2.0 (seed) · validator 0.4.0
 | Subject | acme-api |
 | Boundary | The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics. |
 | Repository | — |
-| Commit assessed | `248ea696d62a6a208761217283c619cdf07baec8` |
+| Commit assessed | `d0a8e4ec6338bec8763c06367d52bec1fc85f2d2` |
 | Coverage | point-in-time as at 2026-12-11 |
 | Executed by | self-hosted |
 | Verification tier | attested |
-| Run | 2026-12-11T15:14:01+00:00 → 2026-12-11T15:14:01+00:00 |
+| Run | 2026-12-11T17:51:43+00:00 → 2026-12-11T17:51:43+00:00 |
 
 **Independence.** Execution and reporting were controlled by the assessed organization. This record supports the Attested tier only and carries no independence claim.
 
@@ -40,24 +39,25 @@ Baseline Protocol 0.1.0 · crosswalk 0.2.0 (seed) · validator 0.4.0
 | Result | Controls |
 |---|---|
 | Exception | 2 |
+| Exception — deviation accepted | 1 |
 | Undetermined (not tested) | 3 |
 | Awaiting attestation | 9 |
 | Not applicable | 2 |
-| Satisfied | 10 |
+| Satisfied | 9 |
 | **Total** | **26** |
 
-**2 exception(s)** are listed in §5 with remediation dates.
+**3 exception(s)** are listed in §5 with remediation dates.
 
 ### 2.1 Coverage by framework
 
 | Framework | References touched | Satisfied | Exceptions | Not tested |
 |---|---|---|---|---|
 | HIPAA Security Rule, 45 CFR Part 164 Subpart C | 18 | 4 | 2 | 12 |
-| ISO/IEC 27001:2022 Annex A | 27 | 6 | 4 | 17 |
-| ISO/IEC 42001:2023 Annex A (AI management) | 20 | 9 | 0 | 11 |
+| ISO/IEC 27001:2022 Annex A | 27 | 5 | 4 | 18 |
+| ISO/IEC 42001:2023 Annex A (AI management) | 20 | 8 | 0 | 12 |
 | NIST SP 800-171 Rev. 3 | 24 | 8 | 3 | 13 |
-| NIST SP 800-53 Rev. 5 | 39 | 11 | 4 | 24 |
-| NIST AI Risk Management Framework 1.0 | 22 | 10 | 0 | 12 |
+| NIST SP 800-53 Rev. 5 | 39 | 10 | 4 | 25 |
+| NIST AI Risk Management Framework 1.0 | 22 | 9 | 0 | 13 |
 | AICPA Trust Services Criteria (SOC 2) | 22 | 3 | 3 | 16 |
 
 > Coverage is not compliance. These counts describe the control references this assessment reached, not an opinion on the framework as a whole.
@@ -86,7 +86,7 @@ Baseline control identifiers. Each framework's own numbering follows in §4.
 | **BL-PL-01** — Policy exists, is current, and is approved by an accountable role | implemented | Satisfied | Examine / Interview | E-022 |
 | **BL-AI-01** — AI systems and agents are inventoried | — not stated | Satisfied | Test | E-005 |
 | **BL-AI-02** — Model, prompt and configuration changes are version controlled | — not stated | Satisfied | Test | E-020, E-023 |
-| **BL-AI-03** — AI credentials and service accounts are scoped and owned | — not stated | Satisfied | Test | E-006 |
+| **BL-AI-03** — AI credentials and service accounts are scoped and owned | — not stated | Exception — deviation accepted | Test | E-006 |
 | **BL-AI-04** — Adversarial and red-team testing is performed and recorded | — not stated | Awaiting attestation | Examine / Interview | E-003 |
 | **BL-AI-05** — Guardrail decisions are logged and reviewable | — not stated | Satisfied | Test | E-014 |
 | **BL-AI-06** — AI suppliers are classified and contracted | — not stated | Awaiting attestation | Examine / Interview | E-007 |
@@ -139,8 +139,8 @@ Policies are held in the policy register, reviewed annually, and approved by the
 |---|---|
 | Stated **and** evidenced | BL-AU-01, BL-CM-01, BL-IA-02, BL-PL-01, BL-RA-01 |
 | Stated, not yet evidenced | BL-CM-02, BL-IA-01 |
-| Evidenced, no statement | BL-AC-02, BL-AI-01, BL-AI-02, BL-AI-03, BL-AI-05, BL-AI-10, BL-CM-03 |
-| Neither | BL-AC-01, BL-AI-04, BL-AI-06, BL-AI-07, BL-AI-08, BL-AI-09, BL-AU-02, BL-IR-01, BL-SC-01, BL-SI-01 |
+| Evidenced, no statement | BL-AC-02, BL-AI-01, BL-AI-02, BL-AI-05, BL-AI-10, BL-CM-03 |
+| Neither | BL-AC-01, BL-AI-03, BL-AI-04, BL-AI-06, BL-AI-07, BL-AI-08, BL-AI-09, BL-AU-02, BL-IR-01, BL-SC-01, BL-SI-01 |
 | Not applicable | BL-CP-01, BL-SC-02 |
 
 An assertion with no evidence and evidence with no assertion are both incomplete, and they fail differently: the first is unverified, the second is unexplained.
@@ -180,7 +180,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `A.5.9` | Satisfied | BL-AI-01 | E-005 |
 | `A.5.15` | Exception | BL-AC-02 | E-009 |
 | `A.5.16` | Awaiting attestation | BL-AC-01 | E-001 |
-| `A.5.17` | Satisfied | BL-AI-03, BL-IA-02 | E-006, E-021 |
+| `A.5.17` | Exception — deviation accepted | BL-AI-03, BL-IA-02 | E-006, E-021 |
 | `A.5.18` | Awaiting attestation | BL-AC-01 | E-001 |
 | `A.5.19` | Awaiting attestation | BL-AI-06 | E-007 |
 | `A.5.21` | Awaiting attestation | BL-AI-06 | E-007 |
@@ -212,7 +212,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `A.2.3` | Awaiting attestation | BL-AI-09 | E-002 |
 | `A.3.2` | Awaiting attestation | BL-AI-09 | E-002 |
 | `A.4.2` | Satisfied | BL-AI-01 | E-005 |
-| `A.4.5` | Satisfied | BL-AI-03 | E-006 |
+| `A.4.5` | Exception — deviation accepted | BL-AI-03 | E-006 |
 | `A.4.6` | Awaiting attestation | BL-AI-09 | E-002 |
 | `A.6.2.3` | Satisfied | BL-AI-02 | E-020, E-023 |
 | `A.6.2.4` | Awaiting attestation | BL-AI-04 | E-003 |
@@ -227,7 +227,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `A.9.2` | Awaiting attestation | BL-AI-07 | E-026 |
 | `A.9.4` | Awaiting attestation | BL-AI-07 | E-026 |
 | `A.10.2` | Awaiting attestation | BL-AI-06 | E-007 |
-| `A.10.3` | Awaiting attestation | BL-AI-03, BL-AI-06 | E-006, E-007 |
+| `A.10.3` | Exception — deviation accepted | BL-AI-03, BL-AI-06 | E-006, E-007 |
 
 ### 4.4 NIST SP 800-171 Rev. 3
 
@@ -262,7 +262,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 
 | Control | Result | Baseline control | Evidence |
 |---|---|---|---|
-| `AC-2` | Awaiting attestation | BL-AC-01, BL-AI-03 | E-001, E-006 |
+| `AC-2` | Exception — deviation accepted | BL-AC-01, BL-AI-03 | E-001, E-006 |
 | `AC-3` | Exception | BL-AC-02 | E-009 |
 | `AC-6` | Exception | BL-AC-02, BL-AI-03 | E-006, E-009 |
 | `AT-2` | Awaiting attestation | BL-AI-09 | E-002 |
@@ -280,7 +280,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `CP-10` | Not applicable | BL-CP-01 | E-025 |
 | `IA-2(1)` | Undetermined (not tested) | BL-IA-01 | E-019 |
 | `IA-2(2)` | Undetermined (not tested) | BL-IA-01 | E-019 |
-| `IA-5` | Satisfied | BL-AI-03, BL-IA-02 | E-006, E-021 |
+| `IA-5` | Exception — deviation accepted | BL-AI-03, BL-IA-02 | E-006, E-021 |
 | `IR-4` | Awaiting attestation | BL-AI-08, BL-IR-01 | E-004, E-016 |
 | `IR-8` | Awaiting attestation | BL-AI-08, BL-IR-01 | E-004, E-016 |
 | `PL-1` | Satisfied | BL-PL-01 | E-022 |
@@ -312,10 +312,10 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `GOVERN 1.6` | Satisfied | BL-AI-01 | E-005 |
 | `GOVERN 2.1` | Awaiting attestation | BL-AI-09 | E-002 |
 | `GOVERN 2.2` | Awaiting attestation | BL-AI-09 | E-002 |
-| `GOVERN 6.1` | Awaiting attestation | BL-AI-03, BL-AI-06 | E-006, E-007 |
+| `GOVERN 6.1` | Exception — deviation accepted | BL-AI-03, BL-AI-06 | E-006, E-007 |
 | `GOVERN 6.2` | Awaiting attestation | BL-AI-06 | E-007 |
 | `MANAGE 2.2` | Awaiting attestation | BL-AI-04 | E-003 |
-| `MANAGE 3.1` | Satisfied | BL-AI-03 | E-006 |
+| `MANAGE 3.1` | Exception — deviation accepted | BL-AI-03 | E-006 |
 | `MANAGE 4.1` | Satisfied | BL-AI-02, BL-AI-05 | E-014, E-020, E-023 |
 | `MANAGE 4.3` | Awaiting attestation | BL-AI-08 | E-004 |
 | `MAP 1.1` | Satisfied | BL-AI-01 | E-005 |
@@ -362,6 +362,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 |---|---|---|---|---|---|---|---|
 | **F-001** | BL-AC-02 | high | Authorization is enforced in code, not left to convention | E-009 | unassigned | 2026-12-11 | 2027-01-10 |
 | **F-002** | BL-RA-01 | high | Dependencies are inventoried and scanned for known vulnerabilities | E-012 | unassigned | 2026-12-11 | 2027-01-10 |
+| **F-003** | BL-AI-03 · **deviation accepted** | high | AI provider credentials are not committed to the repository | E-006 | unassigned | 2026-12-11 | 2027-01-10 |
 
 **F-001 — Access is enforced by policy, not convention**  
 Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.312(a)(1); ISO/IEC 27001:2022 Annex A: A.5.15, A.8.2, A.8.3; NIST SP 800-171 Rev. 3: 03.01.02, 03.01.05; NIST SP 800-53 Rev. 5: AC-3, AC-6; AICPA Trust Services Criteria (SOC 2): CC6.1, CC6.3.  
@@ -371,39 +372,51 @@ Remediation due 2027-01-10 (30 days, high severity). Owner: unassigned.
 Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(1)(ii)(A); ISO/IEC 27001:2022 Annex A: A.8.8; NIST SP 800-171 Rev. 3: 03.11.02; NIST SP 800-53 Rev. 5: RA-5, SR-3; AICPA Trust Services Criteria (SOC 2): CC7.1.  
 Remediation due 2027-01-10 (30 days, high severity). Owner: unassigned.
 
+**F-003 — AI credentials and service accounts are scoped and owned**  
+Affects ISO/IEC 27001:2022 Annex A: A.5.17; ISO/IEC 42001:2023 Annex A (AI management): A.4.5, A.10.3; NIST SP 800-53 Rev. 5: AC-2, AC-6, IA-5; NIST AI Risk Management Framework 1.0: GOVERN 6.1, MANAGE 3.1; AICPA Trust Services Criteria (SOC 2): CC6.1, CC6.3.  
+Remediation due 2027-01-10 (30 days, high severity). Owner: unassigned.
+
+### 5.1 Accepted deviations
+
+A deviation records that a named person accepted a failing result. It does not change what the check found, and it never makes a control satisfied — the raw output is in §6.1, beside each deviation, so you can judge whether the justification covers everything the check reported.
+
+| Check | Type | Covers | Declared by | On | Expires | Justification |
+|---|---|---|---|---|---|---|
+| `chk-ai-keys-not-in-source` | false-positive | export-to-git.php | Dana Reyes, Head of Security | 2026-12-11 | 2027-06-11 (182 days) | The matched strings are fixtures in the exporter's redaction self-test. They are syntactically valid provider keys but were never issued; the test asserts the exporter strips them before anything reaches the repository. Editing the fixtures to satisfy the check would delete the test's subject. |
+
 ## 6. Evidence index
 
 Every status above resolves to a row here. Hashes are of the captured content at collection time, so an assessor can confirm nothing was edited afterwards.
 
 | ID | Type | Source | Collected | SHA-256 | Supports |
 |---|---|---|---|---|---|
-| E-001 | note | `validator` | 2026-12-11T15:14:01 | `61f0d0fb2b2be807…` | chk-access-review-recorded |
-| E-002 | note | `validator` | 2026-12-11T15:14:01 | `cbd888fe4060e4a5…` | chk-ai-acceptable-use |
-| E-003 | note | `validator` | 2026-12-11T15:14:01 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
-| E-004 | note | `validator` | 2026-12-11T15:14:01 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
-| E-005 | command-output | `tools/checks/ai_inventory_present.sh` | 2026-12-11T15:14:01 | `4d4b2cffa7337e23…` | chk-ai-inventory-present |
-| E-006 | command-output | `tools/checks/ai_keys_not_in_source.sh` | 2026-12-11T15:14:01 | `13b93c06bcedf77a…` | chk-ai-keys-not-in-source |
-| E-007 | note | `validator` | 2026-12-11T15:14:01 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
-| E-008 | command-output | `tools/checks/audit_logging_configured.sh` | 2026-12-11T15:14:01 | `93caa052df502ac8…` | chk-audit-logging-configured |
-| E-009 | command-output | `tools/checks/authorization_enforced.sh` | 2026-12-11T15:14:01 | `4c0b59e7f0a8d837…` | chk-authorization-enforced |
-| E-010 | command-output | `tools/checks/branch_protection.sh` | 2026-12-11T15:14:01 | `8ef28b0ff3d6c1d5…` | chk-branch-protection |
-| E-011 | command-output | `tools/checks/data_provenance_recorded.sh` | 2026-12-11T15:14:01 | `62fab01cf5f76723…` | chk-data-provenance-recorded |
-| E-012 | command-output | `tools/checks/dependency_scan.sh` | 2026-12-11T15:14:01 | `d1b1cc7880c3804d…` | chk-dependency-scan |
-| E-013 | command-output | `tools/checks/encryption_at_rest.sh` | 2026-12-11T15:14:01 | `dd3eb1342b793c64…` | chk-encryption-at-rest |
-| E-014 | command-output | `tools/checks/guardrail_logging_configured.sh` | 2026-12-11T15:14:01 | `1888193b916c7d09…` | chk-guardrail-logging-configured |
-| E-015 | command-output | `tools/checks/iac_present.sh` | 2026-12-11T15:14:01 | `ff6f3ee6a180a396…` | chk-iac-present |
-| E-016 | note | `validator` | 2026-12-11T15:14:01 | `3cfbab18e950baef…` | chk-ir-exercise-evidence |
-| E-017 | command-output | `tools/checks/least_functionality.sh` | 2026-12-11T15:14:01 | `bd50fa314b6598e8…` | chk-least-functionality |
-| E-018 | note | `validator` | 2026-12-11T15:14:01 | `16d35cd6729e2c9c…` | chk-log-review-cadence |
-| E-019 | command-output | `tools/checks/mfa_enforced.sh` | 2026-12-11T15:14:01 | `24e7385f582007da…` | chk-mfa-enforced |
-| E-020 | command-output | `tools/checks/model_registry_versioned.sh` | 2026-12-11T15:14:01 | `001506f994e10626…` | chk-model-registry-versioned |
-| E-021 | command-output | `tools/checks/no_secrets_in_repo.sh` | 2026-12-11T15:14:01 | `c61ec84809480b62…` | chk-no-secrets-in-repo |
-| E-022 | attestation | `attestations/chk-policy-approved.json` | 2026-12-11T15:14:01 | `b0e280de9d9db4f4…` | chk-policy-approved |
-| E-023 | command-output | `tools/checks/prompts_version_controlled.sh` | 2026-12-11T15:14:01 | `7c70e2068eeaeeeb…` | chk-prompts-version-controlled |
-| E-024 | note | `validator` | 2026-12-11T15:14:01 | `b22d05a14108852f…` | chk-remediation-sla |
-| E-025 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-11T15:14:01 | `fc334c2e6e34279f…` | chk-restore-test-evidence |
-| E-026 | note | `validator` | 2026-12-11T15:14:01 | `30e1f46f8f689a65…` | chk-shadow-ai-detection |
-| E-027 | command-output | `tools/checks/tls_minimum_version.sh` | 2026-12-11T15:14:01 | `ca93824bcea7fd08…` | chk-tls-minimum-version |
+| E-001 | note | `validator` | 2026-12-11T17:51:43 | `61f0d0fb2b2be807…` | chk-access-review-recorded |
+| E-002 | note | `validator` | 2026-12-11T17:51:43 | `cbd888fe4060e4a5…` | chk-ai-acceptable-use |
+| E-003 | note | `validator` | 2026-12-11T17:51:43 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
+| E-004 | note | `validator` | 2026-12-11T17:51:43 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
+| E-005 | command-output | `tools/checks/ai_inventory_present.sh` | 2026-12-11T17:51:43 | `4d4b2cffa7337e23…` | chk-ai-inventory-present |
+| E-006 | command-output | `tools/checks/ai_keys_not_in_source.sh` | 2026-12-11T17:51:43 | `7984c32f3e8a130a…` | chk-ai-keys-not-in-source |
+| E-007 | note | `validator` | 2026-12-11T17:51:43 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
+| E-008 | command-output | `tools/checks/audit_logging_configured.sh` | 2026-12-11T17:51:43 | `93caa052df502ac8…` | chk-audit-logging-configured |
+| E-009 | command-output | `tools/checks/authorization_enforced.sh` | 2026-12-11T17:51:43 | `4c0b59e7f0a8d837…` | chk-authorization-enforced |
+| E-010 | command-output | `tools/checks/branch_protection.sh` | 2026-12-11T17:51:43 | `8ef28b0ff3d6c1d5…` | chk-branch-protection |
+| E-011 | command-output | `tools/checks/data_provenance_recorded.sh` | 2026-12-11T17:51:43 | `62fab01cf5f76723…` | chk-data-provenance-recorded |
+| E-012 | command-output | `tools/checks/dependency_scan.sh` | 2026-12-11T17:51:43 | `d1b1cc7880c3804d…` | chk-dependency-scan |
+| E-013 | command-output | `tools/checks/encryption_at_rest.sh` | 2026-12-11T17:51:43 | `dd3eb1342b793c64…` | chk-encryption-at-rest |
+| E-014 | command-output | `tools/checks/guardrail_logging_configured.sh` | 2026-12-11T17:51:43 | `d5e9bb890179879c…` | chk-guardrail-logging-configured |
+| E-015 | command-output | `tools/checks/iac_present.sh` | 2026-12-11T17:51:43 | `ff6f3ee6a180a396…` | chk-iac-present |
+| E-016 | note | `validator` | 2026-12-11T17:51:43 | `3cfbab18e950baef…` | chk-ir-exercise-evidence |
+| E-017 | command-output | `tools/checks/least_functionality.sh` | 2026-12-11T17:51:43 | `bd50fa314b6598e8…` | chk-least-functionality |
+| E-018 | note | `validator` | 2026-12-11T17:51:43 | `16d35cd6729e2c9c…` | chk-log-review-cadence |
+| E-019 | command-output | `tools/checks/mfa_enforced.sh` | 2026-12-11T17:51:43 | `24e7385f582007da…` | chk-mfa-enforced |
+| E-020 | command-output | `tools/checks/model_registry_versioned.sh` | 2026-12-11T17:51:43 | `001506f994e10626…` | chk-model-registry-versioned |
+| E-021 | command-output | `tools/checks/no_secrets_in_repo.sh` | 2026-12-11T17:51:43 | `6b34b0462e725931…` | chk-no-secrets-in-repo |
+| E-022 | attestation | `attestations/chk-policy-approved.json` | 2026-12-11T17:51:43 | `b0e280de9d9db4f4…` | chk-policy-approved |
+| E-023 | command-output | `tools/checks/prompts_version_controlled.sh` | 2026-12-11T17:51:43 | `7c70e2068eeaeeeb…` | chk-prompts-version-controlled |
+| E-024 | note | `validator` | 2026-12-11T17:51:43 | `b22d05a14108852f…` | chk-remediation-sla |
+| E-025 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-11T17:51:43 | `fc334c2e6e34279f…` | chk-restore-test-evidence |
+| E-026 | note | `validator` | 2026-12-11T17:51:43 | `30e1f46f8f689a65…` | chk-shadow-ai-detection |
+| E-027 | command-output | `tools/checks/tls_minimum_version.sh` | 2026-12-11T17:51:43 | `ca93824bcea7fd08…` | chk-tls-minimum-version |
 
 ### 6.1 Test detail
 
@@ -442,12 +455,16 @@ ai-inventory.json
 ```
 
 **chk-ai-keys-not-in-source** — AI provider credentials are not committed to the repository  
-Method: Test · Controls: BL-AI-03, BL-IA-02 · Result: pass · Evidence: E-006  
+Method: Test · Controls: BL-AI-03, BL-IA-02 · Result: fail · Evidence: E-006  
 Objective: No tracked file contains a provider key literal (sk-, anthropic, Bearer token assigned to an AI client) outside placeholders.  
+Deviation (false-positive, accepted): The matched strings are fixtures in the exporter's redaction self-test. They are syntactically valid provider keys but were never issued; the test asserts the exporter strips them before anything reaches the repository. Editing the fixtures to satisfy the check would delete the test's subject.  
+Covers export-to-git.php. Declared by Dana Reyes, Head of Security on 2026-12-11, expires 2027-06-11.  
 
 ```
-$ "$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh"  (exit 0)
-PASS: no AI provider credentials in 17 tracked files
+$ "$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh"  (exit 1)
+12:        'sk-abcdefghijklmnopqrstuvwxyz012345',
+13:        'OPENAI_API_KEY = "sk-zyxwvutsrqponmlkjihgfedcba543210"',
+FAIL: 1 file(s) contain an AI provider credential
 ```
 
 **chk-ai-supplier-terms** — AI suppliers are classified and their terms recorded  
@@ -521,6 +538,8 @@ $ "$BASELINE_HOME/tools/checks/guardrail_logging_configured.sh"  (exit 0)
 PASS: guardrail decisions are logged:
 ai/guardrails.py
 artifact.json
+impact.json
+impact.md
 report.md
 ```
 
@@ -580,7 +599,7 @@ Objective: No match for private-key headers, AWS-style key ids, or high-entropy 
 
 ```
 $ "$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh"  (exit 0)
-PASS: no candidate secrets in 17 tracked files
+PASS: no candidate secrets in 20 tracked files
 ```
 
 **chk-policy-approved** — Policy is current and approved by the accountable role  
@@ -649,6 +668,7 @@ Signing confirms the reviewer examined the evidence index in §6 and agrees the 
 |---|---|---|---|
 | Satisfied | satisfied | No exceptions noted | Conforming |
 | Exception | other than satisfied | Exception noted | Nonconformity |
+| Exception — deviation accepted | other than satisfied (deviation approved) | Exception noted, accepted by management | Nonconformity with accepted justification |
 | Partially satisfied | other than satisfied | Exception noted | Minor nonconformity |
 | Undetermined (not tested) | not assessed | Test not performed | Not assessed |
 | Awaiting attestation | not assessed | Management assertion outstanding | Evidence outstanding |
@@ -674,4 +694,5 @@ Frameworks with no published OSCAL catalog — ISO/IEC 27001, SOC 2, the HIPAA S
 - Coverage is **point-in-time**. A point-in-time record says nothing about the period before or after it; period-of-coverage reporting requires a run history.
 - Automated tests establish the state of code and configuration at the commit named in §1. They do not establish operating effectiveness over time, which requires sampling across a period.
 - Judgment items were decided by the named attester, not by this program. Their sufficiency is a matter for the reviewer in §7.
+- A check reports an exit code, not a list of findings, so this record cannot verify that a deviation covers exactly what the check reported and nothing more. §5.1 and §6.1 give both halves; the comparison is the reviewer's.
 - This is an **Attested** record. Execution and reporting were controlled by the assessed organization and carry no independence claim.

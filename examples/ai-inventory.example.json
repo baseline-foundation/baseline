@@ -1,11 +1,44 @@
 {
-  "$comment": "Example AI inventory for the fixture system.",
+  "$comment": "Example AI inventory for the fixture system. Three checks read this file rather than guessing from source: chk-ai-inventory-present, chk-prompts-version-controlled and chk-guardrail-logging-configured. Declaring a thing here is what makes it testable — a check that infers a guardrail from the word 'blocked' passes on a weather forecast.",
   "systems": [
-    {"name": "support-triage-agent", "provider": "anthropic", "model": "claude-sonnet-4-5",
-     "purpose": "Classifies inbound support email and drafts a reply for human approval.",
-     "owner": "Dana Reyes", "data": "customer support correspondence", "autonomy": "suggests only"},
-    {"name": "doc-search", "provider": "self-hosted", "model": "bge-small-en-v1.5",
-     "purpose": "Embeds internal documentation for retrieval.", "owner": "Jo Park",
-     "data": "internal documentation", "autonomy": "retrieval only"}
+    {
+      "name": "support-triage-agent",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5",
+      "purpose": "Classifies inbound support email and drafts a reply for human approval.",
+      "owner": "Dana Reyes",
+      "data": "customer support correspondence",
+      "autonomy": "suggests only",
+      "prompt_sources": ["prompts/support-triage.system.md"]
+    },
+    {
+      "name": "doc-search",
+      "provider": "self-hosted",
+      "model": "bge-small-en-v1.5",
+      "purpose": "Embeds internal documentation for retrieval.",
+      "owner": "Jo Park",
+      "data": "internal documentation",
+      "autonomy": "retrieval only"
+    }
+  ],
+  "prompt_sources": [
+    "prompts/support-triage.system.md"
+  ],
+  "guardrails": [
+    {
+      "$comment": "control_point names the file that enforces the rule; log_sink must be a string that file actually references, or the declaration is not borne out by the code.",
+      "name": "pii-redaction-before-model-call",
+      "control_point": "src/ai/redact.py",
+      "applies_to": ["support-triage-agent"],
+      "action_on_violation": "redact and continue",
+      "log_sink": "audit.ai_guardrail"
+    },
+    {
+      "name": "reply-requires-human-approval",
+      "control_point": "src/ai/approval.py",
+      "applies_to": ["support-triage-agent"],
+      "action_on_violation": "block send and raise for review",
+      "log_sink": "audit.ai_guardrail"
+    }
   ]
 }

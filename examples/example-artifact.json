@@ -9,7 +9,7 @@
   "subject": {
     "name": "acme-api",
     "repository": "",
-    "commit": "248ea696d62a6a208761217283c619cdf07baec8",
+    "commit": "d0a8e4ec6338bec8763c06367d52bec1fc85f2d2",
     "boundary": "The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics.",
     "components": [
       {
@@ -69,15 +69,15 @@
     }
   },
   "run": {
-    "started": "2026-12-11T15:14:01+00:00",
-    "finished": "2026-12-11T15:14:01+00:00",
+    "started": "2026-12-11T17:51:43+00:00",
+    "finished": "2026-12-11T17:51:43+00:00",
     "period_start": "",
     "coverage": "point-in-time",
     "executor": {
       "type": "self-hosted",
       "identifier": ""
     },
-    "validator_version": "0.4.0"
+    "validator_version": "0.5.0"
   },
   "assessor": {
     "reviewed_by": "",
@@ -91,6 +91,7 @@
       "id": "chk-access-review-recorded",
       "kind": "judgment",
       "status": "requires-attestation",
+      "deviations": [],
       "title": "Access was reviewed within the defined period and the outcome recorded",
       "controls": [
         "BL-AC-01"
@@ -113,6 +114,7 @@
       "id": "chk-ai-acceptable-use",
       "kind": "judgment",
       "status": "requires-attestation",
+      "deviations": [],
       "title": "AI acceptable use is published, approved and acknowledged",
       "controls": [
         "BL-AI-09"
@@ -135,6 +137,7 @@
       "id": "chk-ai-adversarial-testing",
       "kind": "judgment",
       "status": "requires-attestation",
+      "deviations": [],
       "title": "Adversarial testing has been performed and the findings actioned",
       "controls": [
         "BL-AI-04"
@@ -157,6 +160,7 @@
       "id": "chk-ai-incident-exercise",
       "kind": "judgment",
       "status": "requires-attestation",
+      "deviations": [],
       "title": "An AI-specific incident scenario has been exercised",
       "controls": [
         "BL-AI-08"
@@ -179,6 +183,7 @@
       "id": "chk-ai-inventory-present",
       "kind": "deterministic",
       "status": "pass",
+      "deviations": [],
       "title": "An AI system and agent inventory is maintained in source",
       "controls": [
         "BL-AI-01"
@@ -193,7 +198,7 @@
           "exit_code": 0,
           "stdout": "PASS: AI inventory tracked with owner and purpose:\nai-inventory.json",
           "stderr": "",
-          "collected": "2026-12-11T15:14:01+00:00",
+          "collected": "2026-12-11T17:51:43+00:00",
           "id": "E-005"
         }
       ],
@@ -204,7 +209,24 @@
     {
       "id": "chk-ai-keys-not-in-source",
       "kind": "deterministic",
-      "status": "pass",
+      "status": "fail",
+      "deviations": [
+        {
+          "type": "false-positive",
+          "paths": [
+            "export-to-git.php"
+          ],
+          "justification": "The matched strings are fixtures in the exporter's redaction self-test. They are syntactically valid provider keys but were never issued; the test asserts the exporter strips them before anything reaches the repository. Editing the fixtures to satisfy the check would delete the test's subject.",
+          "declared_by": "Dana Reyes, Head of Security",
+          "declared_on": "2026-12-11",
+          "expires": "2027-06-11",
+          "$comment": "A deviation never changes what the check found and never makes the control satisfied. The expiry is required: an unexpiring deviation becomes invisible. On expiry the finding returns as an ordinary exception and someone has to look again.",
+          "problems": [],
+          "lapsed": false,
+          "days_remaining": 182,
+          "active": true
+        }
+      ],
       "title": "AI provider credentials are not committed to the repository",
       "controls": [
         "BL-AI-03",
@@ -217,10 +239,10 @@
         {
           "type": "command-output",
           "command": "\"$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh\"",
-          "exit_code": 0,
-          "stdout": "PASS: no AI provider credentials in 17 tracked files",
+          "exit_code": 1,
+          "stdout": "12:        'sk-abcdefghijklmnopqrstuvwxyz012345',\n13:        'OPENAI_API_KEY = \"sk-zyxwvutsrqponmlkjihgfedcba543210\"',\nFAIL: 1 file(s) contain an AI provider credential",
           "stderr": "",
-          "collected": "2026-12-11T15:14:01+00:00",
+          "collected": "2026-12-11T17:51:43+00:00",
           "id": "E-006"
         }
       ],
@@ -232,6 +254,7 @@
       "id": "chk-ai-supplier-terms",
       "kind": "judgment",
       "status": "requires-attestation",
+      "deviations": [],
       "title": "AI suppliers are classified and their terms recorded",
       "controls": [
         "BL-AI-06"
@@ -254,6 +277,7 @@
       "id": "chk-audit-logging-configured",
       "kind": "deterministic",
       "status": "pass",
+      "deviations": [],
       "title": "Security-relevant events are logged with actor, action, object and time",
       "controls": [
         "BL-AU-01"
@@ -268,7 +292,7 @@
           "exit_code": 0,
           "stdout": "PASS: structured event fields present (actor/action/time) in:\nlogging.yaml",
           "stderr": "",
-          "collected": "2026-12-11T15:14:01+00:00",
+          "collected": "2026-12-11T17:51:43+00:00",
           "id": "E-008"
         }
       ],
@@ -280,6 +304,7 @@
       "id": "chk-authorization-enforced",
       "kind": "deterministic",
       "status": "fail",
+      "deviations": [],
       "title": "Authorization is enforced in code, not left to convention",
       "controls": [
         "BL-AC-02"
@@ -294,7 +319,7 @@
           "exit_code": 1,
           "stdout": "FAIL: no authorization layer found in tracked source \u2014 access appears to rely on convention",
           "stderr": "",
-          "collected": "2026-12-11T15:14:01+00:00",
+          "collected": "2026-12-11T17:51:43+00:00",
           "id": "E-009"
         }
       ],
@@ -306,6 +331,7 @@
       "id": "chk-branch-protection",
       "kind": "deterministic",
       "status": "inconclusive",
+      "deviations": [],
       "title": "The default branch requires review before merge",
       "controls": [
         "BL-CM-02"
@@ -320,7 +346,7 @@
           "exit_code": 2,
           "stdout": "INCONCLUSIVE: host API unreachable",
           "stderr": "",
-          "collected": "2026-12-11T15:14:01+00:00",
+          "collected": "2026-12-11T17:51:43+00:00",
           "id": "E-010"
         }
       ],
@@ -332,6 +358,7 @@
       "id": "chk-data-provenance-recorded",
       "kind": "deterministic",
       "status": "pass",
+      "deviations": [],
       "title": "Training and fine-tuning data provenance is recorded",
       "controls": [
         "BL-AI-10"
@@ -346,7 +373,7 @@
           "exit_code": 0,
           "stdout": "PASS: data provenance recorded with source, rights basis and personal-data status:\ndata-provenance.json",
           "stderr": "",
-          "collected": "2026-12-11T15:14:01+00:00",
+          "collected": "2026-12-11T17:51:43+00:00",
           "id": "E-011"
         }
       ],
@@ -358,6 +385,7 @@
       "id": "chk-dependency-scan",
       "kind": "deterministic",
       "status": "fail",
+      "deviations": [],
       "title": "Dependencies are inventoried and scanned for known vulnerabilities",
       "controls": [
         "BL-RA-01"
@@ -372,7 +400,7 @@
           "exit_code": 1,
           "stdout": "FAIL: lockfile present but no scan report at evidence/dependency-scan.json",
           "stderr": "",
-          "collected": "2026-12-11T15:14:01+00:00",
+          "collected": "2026-12-11T17:51:43+00:00",
           "id": "E-012"
         }
       ],
@@ -384,6 +412,7 @@
       "id": "chk-encryption-at-rest",
       "kind": "deterministic",
       "status": "not-applicable",
+      "deviations": [],
       "title": "Stored data is declared encrypted",
       "controls": [
         "BL-SC-02"
@@ -398,7 +427,7 @@
           "exit_code": 3,
           "stdout": "NOT APPLICABLE: no datastore or bucket declared in tracked infrastructure",
           "stderr": "",
-          "collected": "2026-12-11T15:14:01+00:00",
+          "collected": "2026-12-11T17:51:43+00:00",
           "id": "E-013"
         }
       ],
@@ -410,6 +439,7 @@
       "id": "chk-guardrail-logging-configured",
       "kind": "deterministic",
       "status": "pass",
+      "deviations": [],
       "title": "Guardrail and moderation decisions are logged",
       "controls": [
         "BL-AI-05"
@@ -422,9 +452,9 @@
           "type": "command-output",
           "command": "\"$BASELINE_HOME/tools/checks/guardrail_logging_configured.sh\"",
           "exit_code": 0,
-          "stdout": "PASS: guardrail decisions are logged:\nai/guardrails.py\nartifact.json\nreport.md",
+          "stdout": "PASS: guardrail decisions are logged:\nai/guardrails.py\nartifact.json\nimpact.json\nimpact.md\nreport.md",
           "stderr": "",
-          "collected": "2026-12-11T15:14:01+00:00",
+          "collected": "2026-12-11T17:51:43+00:00",
           "id": "E-014"
         }
       ],
@@ -436,6 +466,7 @@
       "id": "chk-iac-present",
       "kind": "deterministic",
       "status": "pass",
+      "deviations": [],
       "title": "Infrastructure and application configuration is declared in source",
       "controls": [
         "BL-CM-01"
@@ -450,7 +481,7 @@
           "exit_code": 0,
           "stdout": "PASS: declarative configuration tracked in source:\nk8s/deployment.yaml",
           "stderr": "",
-          "collected": "2026-12-11T15:14:01+00:00",
+          "collected": "2026-12-11T17:51:43+00:00",
           "id": "E-015"
         }
       ],
@@ -462,6 +493,7 @@
       "id": "chk-ir-exercise-evidence",
       "kind": "judgment",
       "status": "requires-attestation",
+      "deviations": [],
       "title": "The incident response process has been exercised",
       "controls": [
         "BL-IR-01"
@@ -484,6 +516,7 @@
       "id": "chk-least-functionality",
       "kind": "deterministic",
       "status": "pass",
+      "deviations": [],
       "title": "No service is exposed to the world by default",
       "controls": [
         "BL-CM-03"
@@ -498,7 +531,7 @@
           "exit_code": 0,
           "stdout": "PASS: no world-open ingress and no management port exposed across 2 tracked declaration(s)",
           "stderr": "",
-          "collected": "2026-12-11T15:14:01+00:00",
+          "collected": "2026-12-11T17:51:43+00:00",
           "id": "E-017"
         }
       ],
@@ -510,6 +543,7 @@
       "id": "chk-log-review-cadence",
       "kind": "judgment",
       "status": "requires-attestation",
+      "deviations": [],
       "title": "Security events are reviewed on the stated cadence",
       "controls": [
         "BL-AU-02"
@@ -532,6 +566,7 @@
       "id": "chk-mfa-enforced",
       "kind": "deterministic",
       "status": "inconclusive",
+      "deviations": [],
       "title": "Multi-factor authentication is enforced for privileged access",
       "controls": [
         "BL-IA-01"
@@ -546,7 +581,7 @@
           "exit_code": 2,
           "stdout": "INCONCLUSIVE",
           "stderr": "",
-          "collected": "2026-12-11T15:14:01+00:00",
+          "collected": "2026-12-11T17:51:43+00:00",
           "id": "E-019"
         }
       ],
@@ -558,6 +593,7 @@
       "id": "chk-model-registry-versioned",
       "kind": "deterministic",
       "status": "pass",
+      "deviations": [],
       "title": "Models are registered with version, data reference and approval",
       "controls": [
         "BL-AI-02"
@@ -572,7 +608,7 @@
           "exit_code": 0,
           "stdout": "PASS: model registry pins version, data reference and approver:\nmodel-registry.json",
           "stderr": "",
-          "collected": "2026-12-11T15:14:01+00:00",
+          "collected": "2026-12-11T17:51:43+00:00",
           "id": "E-020"
         }
       ],
@@ -584,6 +620,7 @@
       "id": "chk-no-secrets-in-repo",
       "kind": "deterministic",
       "status": "pass",
+      "deviations": [],
       "title": "No credentials, keys or tokens committed to the repository",
       "controls": [
         "BL-IA-02"
@@ -596,9 +633,9 @@
           "type": "command-output",
           "command": "\"$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh\"",
           "exit_code": 0,
-          "stdout": "PASS: no candidate secrets in 17 tracked files",
+          "stdout": "PASS: no candidate secrets in 20 tracked files",
           "stderr": "",
-          "collected": "2026-12-11T15:14:01+00:00",
+          "collected": "2026-12-11T17:51:43+00:00",
           "id": "E-021"
         }
       ],
@@ -610,6 +647,7 @@
       "id": "chk-policy-approved",
       "kind": "judgment",
       "status": "pass",
+      "deviations": [],
       "title": "Policy is current and approved by the accountable role",
       "controls": [
         "BL-PL-01"
@@ -625,7 +663,7 @@
             "Policy register v4, row 12",
             "Approval ticket SEC-991"
           ],
-          "collected": "2026-12-11T15:14:01+00:00",
+          "collected": "2026-12-11T17:51:43+00:00",
           "id": "E-022"
         }
       ],
@@ -639,6 +677,7 @@
       "id": "chk-prompts-version-controlled",
       "kind": "deterministic",
       "status": "pass",
+      "deviations": [],
       "title": "System prompts and AI configuration are version controlled",
       "controls": [
         "BL-AI-02"
@@ -653,7 +692,7 @@
           "exit_code": 0,
           "stdout": "PASS: prompts and model configuration are version controlled\nprompt files:\nprompts/support-triage.md\nin-source prompt definitions:\nartifact.json\nbaseline-scope.json",
           "stderr": "",
-          "collected": "2026-12-11T15:14:01+00:00",
+          "collected": "2026-12-11T17:51:43+00:00",
           "id": "E-023"
         }
       ],
@@ -665,6 +704,7 @@
       "id": "chk-remediation-sla",
       "kind": "judgment",
       "status": "requires-attestation",
+      "deviations": [],
       "title": "Findings are remediated within the defined window",
       "controls": [
         "BL-SI-01"
@@ -687,6 +727,7 @@
       "id": "chk-restore-test-evidence",
       "kind": "judgment",
       "status": "fail",
+      "deviations": [],
       "title": "A restoration from backup has been tested and evidenced",
       "controls": [
         "BL-CP-01"
@@ -701,7 +742,7 @@
           "cites": [
             "No restore drill recorded since 2025-08"
           ],
-          "collected": "2026-12-11T15:14:01+00:00",
+          "collected": "2026-12-11T17:51:43+00:00",
           "id": "E-025"
         }
       ],
@@ -715,6 +756,7 @@
       "id": "chk-shadow-ai-detection",
       "kind": "judgment",
       "status": "requires-attestation",
+      "deviations": [],
       "title": "Unsanctioned AI use is actively looked for",
       "controls": [
         "BL-AI-07"
@@ -737,6 +779,7 @@
       "id": "chk-tls-minimum-version",
       "kind": "deterministic",
       "status": "inconclusive",
+      "deviations": [],
       "title": "External interfaces negotiate TLS 1.2 or higher",
       "controls": [
         "BL-SC-01"
@@ -751,7 +794,7 @@
           "exit_code": 2,
           "stdout": "INCONCLUSIVE: no evidence/endpoints.txt \u2014 nothing declared in scope",
           "stderr": "",
-          "collected": "2026-12-11T15:14:01+00:00",
+          "collected": "2026-12-11T17:51:43+00:00",
           "id": "E-027"
         }
       ],
@@ -1524,8 +1567,8 @@
       "id": "BL-AI-03",
       "title": "AI credentials and service accounts are scoped and owned",
       "intent": "Provider keys and agent identities are inventoried, least-privilege, and never in source.",
-      "status": "pass",
-      "status_detail": "satisfied",
+      "status": "fail",
+      "status_detail": "deviation-accepted",
       "verifiability": "deterministic",
       "checks": [
         "chk-ai-keys-not-in-source"
@@ -1855,11 +1898,30 @@
       }
     }
   ],
+  "deviations": {
+    "chk-ai-keys-not-in-source": [
+      {
+        "type": "false-positive",
+        "paths": [
+          "export-to-git.php"
+        ],
+        "justification": "The matched strings are fixtures in the exporter's redaction self-test. They are syntactically valid provider keys but were never issued; the test asserts the exporter strips them before anything reaches the repository. Editing the fixtures to satisfy the check would delete the test's subject.",
+        "declared_by": "Dana Reyes, Head of Security",
+        "declared_on": "2026-12-11",
+        "expires": "2027-06-11",
+        "$comment": "A deviation never changes what the check found and never makes the control satisfied. The expiry is required: an unexpiring deviation becomes invisible. On expiry the finding returns as an ordinary exception and someone has to look again.",
+        "problems": [],
+        "lapsed": false,
+        "days_remaining": 182,
+        "active": true
+      }
+    ]
+  },
   "standards": {
     "nist_800_53_r5": {
       "controls_touched": 26,
-      "pass": 10,
-      "fail": 2,
+      "pass": 9,
+      "fail": 3,
       "partial": 0,
       "inconclusive": 3,
       "not_evidenced": 11,
@@ -1873,8 +1935,8 @@
             "E-001",
             "E-006"
           ],
-          "status_detail": "awaiting-attestation",
-          "status": "Awaiting attestation"
+          "status_detail": "deviation-accepted",
+          "status": "Exception \u2014 deviation accepted"
         },
         "AC-3": {
           "baseline_controls": [
@@ -1927,8 +1989,8 @@
             "E-006",
             "E-021"
           ],
-          "status_detail": "satisfied",
-          "status": "Satisfied"
+          "status_detail": "deviation-accepted",
+          "status": "Exception \u2014 deviation accepted"
         },
         "SA-15": {
           "baseline_controls": [
@@ -2540,8 +2602,8 @@
     },
     "iso_27001_2022": {
       "controls_touched": 26,
-      "pass": 10,
-      "fail": 2,
+      "pass": 9,
+      "fail": 3,
       "partial": 0,
       "inconclusive": 3,
       "not_evidenced": 11,
@@ -2615,8 +2677,8 @@
             "E-006",
             "E-021"
           ],
-          "status_detail": "satisfied",
-          "status": "Satisfied"
+          "status_detail": "deviation-accepted",
+          "status": "Exception \u2014 deviation accepted"
         },
         "A.8.24": {
           "baseline_controls": [
@@ -2849,8 +2911,8 @@
     },
     "soc2_tsc": {
       "controls_touched": 26,
-      "pass": 10,
-      "fail": 2,
+      "pass": 9,
+      "fail": 3,
       "partial": 0,
       "inconclusive": 3,
       "not_evidenced": 11,
@@ -3314,8 +3376,8 @@
     },
     "iso_42001": {
       "controls_touched": 10,
-      "pass": 5,
-      "fail": 0,
+      "pass": 4,
+      "fail": 1,
       "partial": 0,
       "inconclusive": 0,
       "not_evidenced": 5,
@@ -3384,8 +3446,8 @@
           "evidence_ids": [
             "E-006"
           ],
-          "status_detail": "satisfied",
-          "status": "Satisfied"
+          "status_detail": "deviation-accepted",
+          "status": "Exception \u2014 deviation accepted"
         },
         "A.10.3": {
           "baseline_controls": [
@@ -3396,8 +3458,8 @@
             "E-006",
             "E-007"
           ],
-          "status_detail": "awaiting-attestation",
-          "status": "Awaiting attestation"
+          "status_detail": "deviation-accepted",
+          "status": "Exception \u2014 deviation accepted"
         },
         "A.6.2.4": {
           "baseline_controls": [
@@ -3535,8 +3597,8 @@
     },
     "nist_ai_rmf": {
       "controls_touched": 10,
-      "pass": 5,
-      "fail": 0,
+      "pass": 4,
+      "fail": 1,
       "partial": 0,
       "inconclusive": 0,
       "not_evidenced": 5,
@@ -3604,8 +3666,8 @@
             "E-006",
             "E-007"
           ],
-          "status_detail": "awaiting-attestation",
-          "status": "Awaiting attestation"
+          "status_detail": "deviation-accepted",
+          "status": "Exception \u2014 deviation accepted"
         },
         "MANAGE 3.1": {
           "baseline_controls": [
@@ -3614,8 +3676,8 @@
           "evidence_ids": [
             "E-006"
           ],
-          "status_detail": "satisfied",
-          "status": "Satisfied"
+          "status_detail": "deviation-accepted",
+          "status": "Exception \u2014 deviation accepted"
         },
         "MEASURE 2.7": {
           "baseline_controls": [
@@ -3808,7 +3870,8 @@
       "owner": "unassigned",
       "opened": "2026-12-11",
       "due": "2027-01-10",
-      "state": "open"
+      "state": "open",
+      "deviation": []
     },
     {
       "id": "F-002",
@@ -3843,7 +3906,64 @@
       "owner": "unassigned",
       "opened": "2026-12-11",
       "due": "2027-01-10",
-      "state": "open"
+      "state": "open",
+      "deviation": []
+    },
+    {
+      "id": "F-003",
+      "control": "BL-AI-03",
+      "control_title": "AI credentials and service accounts are scoped and owned",
+      "severity": "high",
+      "condition": "AI provider credentials are not committed to the repository",
+      "failed_checks": [
+        "chk-ai-keys-not-in-source"
+      ],
+      "evidence_ids": [
+        "E-006"
+      ],
+      "affects": {
+        "iso_42001": [
+          "A.4.5",
+          "A.10.3"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN 6.1",
+          "MANAGE 3.1"
+        ],
+        "soc2_tsc": [
+          "CC6.1",
+          "CC6.3"
+        ],
+        "nist_800_53_r5": [
+          "AC-2",
+          "AC-6",
+          "IA-5"
+        ],
+        "iso_27001_2022": [
+          "A.5.17"
+        ]
+      },
+      "owner": "unassigned",
+      "opened": "2026-12-11",
+      "due": "2027-01-10",
+      "state": "open",
+      "deviation": [
+        {
+          "type": "false-positive",
+          "paths": [
+            "export-to-git.php"
+          ],
+          "justification": "The matched strings are fixtures in the exporter's redaction self-test. They are syntactically valid provider keys but were never issued; the test asserts the exporter strips them before anything reaches the repository. Editing the fixtures to satisfy the check would delete the test's subject.",
+          "declared_by": "Dana Reyes, Head of Security",
+          "declared_on": "2026-12-11",
+          "expires": "2027-06-11",
+          "$comment": "A deviation never changes what the check found and never makes the control satisfied. The expiry is required: an unexpiring deviation becomes invisible. On expiry the finding returns as an ordinary exception and someone has to look again.",
+          "problems": [],
+          "lapsed": false,
+          "days_remaining": 182,
+          "active": true
+        }
+      ]
     }
   ],
   "evidence_index": [
@@ -3851,7 +3971,7 @@
       "id": "E-001",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "61f0d0fb2b2be80737856ff5c7349caa1803c84cc8edf945a4783d93590d9573",
       "bytes": 62,
       "supports_check": "chk-access-review-recorded",
@@ -3864,7 +3984,7 @@
       "id": "E-002",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "cbd888fe4060e4a5d8bae19051a100647628bd205987c12f282826cf77fc0c1d",
       "bytes": 57,
       "supports_check": "chk-ai-acceptable-use",
@@ -3877,7 +3997,7 @@
       "id": "E-003",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "96dbb841d0c007000cbbd77fcf3ddbe200cbe571cdadca2ba9b9c277ab608c5c",
       "bytes": 62,
       "supports_check": "chk-ai-adversarial-testing",
@@ -3890,7 +4010,7 @@
       "id": "E-004",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "4aa985915b4d37eabab15e52511ee3fa3fcc72d2b6707f97697d03f530be4587",
       "bytes": 60,
       "supports_check": "chk-ai-incident-exercise",
@@ -3903,7 +4023,7 @@
       "id": "E-005",
       "type": "command-output",
       "source": "\"$BASELINE_HOME/tools/checks/ai_inventory_present.sh\"",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "4d4b2cffa7337e230f81b2964ba055ae9724083dadfa1d6566da3467f342e21e",
       "bytes": 132,
       "supports_check": "chk-ai-inventory-present",
@@ -3916,9 +4036,9 @@
       "id": "E-006",
       "type": "command-output",
       "source": "\"$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh\"",
-      "collected": "2026-12-11T15:14:01+00:00",
-      "sha256": "13b93c06bcedf77a3a1663feef588e495d5aa28864c4d3b8ab9669ce73f8af82",
-      "bytes": 117,
+      "collected": "2026-12-11T17:51:43+00:00",
+      "sha256": "7984c32f3e8a130a5f054c5502a39d266963e8703a676b128c479e30ea15753d",
+      "bytes": 233,
       "supports_check": "chk-ai-keys-not-in-source",
       "supports_controls": [
         "BL-AI-03",
@@ -3930,7 +4050,7 @@
       "id": "E-007",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "c8d52fdd20dbb7529ff1cceca2472d62e823620b380b18702e374f33e6362ab1",
       "bytes": 57,
       "supports_check": "chk-ai-supplier-terms",
@@ -3943,7 +4063,7 @@
       "id": "E-008",
       "type": "command-output",
       "source": "\"$BASELINE_HOME/tools/checks/audit_logging_configured.sh\"",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "93caa052df502ac8e845bb1aa2b486b26f73e8d71fc6913f66c7abbaab78260e",
       "bytes": 142,
       "supports_check": "chk-audit-logging-configured",
@@ -3956,7 +4076,7 @@
       "id": "E-009",
       "type": "command-output",
       "source": "\"$BASELINE_HOME/tools/checks/authorization_enforced.sh\"",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "4c0b59e7f0a8d8372c4e72fa6914858296da2bfb0256c8ba9341b3c6ffb86a93",
       "bytes": 159,
       "supports_check": "chk-authorization-enforced",
@@ -3969,7 +4089,7 @@
       "id": "E-010",
       "type": "command-output",
       "source": "\"$BASELINE_HOME/tools/checks/branch_protection.sh\"",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "8ef28b0ff3d6c1d518f83fcc2fc403878e2b84b772bc134717167cfaf5e39c8b",
       "bytes": 95,
       "supports_check": "chk-branch-protection",
@@ -3982,7 +4102,7 @@
       "id": "E-011",
       "type": "command-output",
       "source": "\"$BASELINE_HOME/tools/checks/data_provenance_recorded.sh\"",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "62fab01cf5f76723a3d521254e2dc948794149f31687de84b0cb82b3f23294a0",
       "bytes": 171,
       "supports_check": "chk-data-provenance-recorded",
@@ -3995,7 +4115,7 @@
       "id": "E-012",
       "type": "command-output",
       "source": "\"$BASELINE_HOME/tools/checks/dependency_scan.sh\"",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "d1b1cc7880c3804d5a073e38811b1addc6afc42f1df26b576f26b866858040ad",
       "bytes": 133,
       "supports_check": "chk-dependency-scan",
@@ -4008,7 +4128,7 @@
       "id": "E-013",
       "type": "command-output",
       "source": "\"$BASELINE_HOME/tools/checks/encryption_at_rest.sh\"",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "dd3eb1342b793c642d3ee497408f1dfd2217b2e29e955923904c561afd7422c0",
       "bytes": 135,
       "supports_check": "chk-encryption-at-rest",
@@ -4021,9 +4141,9 @@
       "id": "E-014",
       "type": "command-output",
       "source": "\"$BASELINE_HOME/tools/checks/guardrail_logging_configured.sh\"",
-      "collected": "2026-12-11T15:14:01+00:00",
-      "sha256": "1888193b916c7d094170b272827ddcb77d79c789e520da453767ac2d2e67e24c",
-      "bytes": 150,
+      "collected": "2026-12-11T17:51:43+00:00",
+      "sha256": "d5e9bb890179879c2104268d699ae61683ada5eec157dd074737a49754cef3e4",
+      "bytes": 172,
       "supports_check": "chk-guardrail-logging-configured",
       "supports_controls": [
         "BL-AI-05"
@@ -4034,7 +4154,7 @@
       "id": "E-015",
       "type": "command-output",
       "source": "\"$BASELINE_HOME/tools/checks/iac_present.sh\"",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "ff6f3ee6a180a396573ec41901b0213eda89fd502be8f5c5a46a0e56d3a4d4c1",
       "bytes": 125,
       "supports_check": "chk-iac-present",
@@ -4047,7 +4167,7 @@
       "id": "E-016",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "3cfbab18e950baefc86f18369dbcab5dbb0e5e5ef6b898e240fa84d8e1fec633",
       "bytes": 60,
       "supports_check": "chk-ir-exercise-evidence",
@@ -4060,7 +4180,7 @@
       "id": "E-017",
       "type": "command-output",
       "source": "\"$BASELINE_HOME/tools/checks/least_functionality.sh\"",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "bd50fa314b6598e8979b4889169bc5087b61b6bef9c28b40c1b1cd6b70e19883",
       "bytes": 153,
       "supports_check": "chk-least-functionality",
@@ -4073,7 +4193,7 @@
       "id": "E-018",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "16d35cd6729e2c9cbaffcd9709fe1ec49f59db227e81942723e1af2b551ddd40",
       "bytes": 58,
       "supports_check": "chk-log-review-cadence",
@@ -4086,7 +4206,7 @@
       "id": "E-019",
       "type": "command-output",
       "source": "\"$BASELINE_HOME/tools/checks/mfa_enforced.sh\"",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "24e7385f582007da1cd130b81332feaf2349ab152d4785922631e66b9c3f3438",
       "bytes": 68,
       "supports_check": "chk-mfa-enforced",
@@ -4099,7 +4219,7 @@
       "id": "E-020",
       "type": "command-output",
       "source": "\"$BASELINE_HOME/tools/checks/model_registry_versioned.sh\"",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "001506f994e106260d9fe64926d591082c048d7916def1e258677afa559a1a0d",
       "bytes": 151,
       "supports_check": "chk-model-registry-versioned",
@@ -4112,8 +4232,8 @@
       "id": "E-021",
       "type": "command-output",
       "source": "\"$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh\"",
-      "collected": "2026-12-11T15:14:01+00:00",
-      "sha256": "c61ec84809480b62d3ca8e724791d306aef590459b5b8d0e42c40f75cb010164",
+      "collected": "2026-12-11T17:51:43+00:00",
+      "sha256": "6b34b0462e725931edb35bf0c4f65d1355854acd5054c3765d5e2e523fd5f6bf",
       "bytes": 108,
       "supports_check": "chk-no-secrets-in-repo",
       "supports_controls": [
@@ -4125,7 +4245,7 @@
       "id": "E-022",
       "type": "attestation",
       "source": "attestations/chk-policy-approved.json",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "b0e280de9d9db4f4f9bf43cd5e2c3a994d36596a33a4681e930ed4685877bdd8",
       "bytes": 57,
       "supports_check": "chk-policy-approved",
@@ -4138,7 +4258,7 @@
       "id": "E-023",
       "type": "command-output",
       "source": "\"$BASELINE_HOME/tools/checks/prompts_version_controlled.sh\"",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "7c70e2068eeaeeebd00018ffb88b48b83086b2dc94499879b12cf7312fca8fef",
       "bytes": 234,
       "supports_check": "chk-prompts-version-controlled",
@@ -4151,7 +4271,7 @@
       "id": "E-024",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "b22d05a14108852f566f868bb06c062b72a3806704e8f149ec755a477670f94e",
       "bytes": 55,
       "supports_check": "chk-remediation-sla",
@@ -4164,7 +4284,7 @@
       "id": "E-025",
       "type": "attestation",
       "source": "attestations/chk-restore-test-evidence.json",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "fc334c2e6e34279f8a43f7d2df841df9b36bd3a087080ebaf89ad75f1aca38aa",
       "bytes": 43,
       "supports_check": "chk-restore-test-evidence",
@@ -4177,7 +4297,7 @@
       "id": "E-026",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "30e1f46f8f689a652be4643bcc94a140decb2013078ec96d1f3b0f1d17c912ad",
       "bytes": 59,
       "supports_check": "chk-shadow-ai-detection",
@@ -4190,7 +4310,7 @@
       "id": "E-027",
       "type": "command-output",
       "source": "\"$BASELINE_HOME/tools/checks/tls_minimum_version.sh\"",
-      "collected": "2026-12-11T15:14:01+00:00",
+      "collected": "2026-12-11T17:51:43+00:00",
       "sha256": "ca93824bcea7fd084e7cfd45065797b25649681b1a33d6a41f6e74f1e313311a",
       "bytes": 132,
       "supports_check": "chk-tls-minimum-version",

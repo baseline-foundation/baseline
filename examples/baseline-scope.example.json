@@ -2,6 +2,10 @@
   "$comment": "Copy to baseline-scope.json in the repository being assessed. The validator reads it automatically. Everything here is what an assessor asks for before looking at a single test result: what is in scope, who owns each control, and how each one is implemented.",
   "subject": "acme-api",
   "boundary": "The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics.",
+  "output_paths": [
+    "compliance/baseline/"
+  ],
+  "$output_paths_comment": "Where this repository keeps Baseline's own committed output. Source-scanning checks skip these paths: report.md quotes the strings a secret scanner matched, so without this the record of a finding becomes the next finding. Every path listed here is printed in section 1 of the report. Scope it to the output folder and nothing else \u2014 this is not a way to exclude source.",
   "system": {
     "status": "operational",
     "sensitivity": "moderate",
@@ -124,5 +128,20 @@
   },
   "not_applicable": {
     "BL-CP-01": "No persistent state is held in this boundary; the datastore is assessed under a separate boundary with its own artifact."
+  },
+  "deviations": {
+    "chk-ai-keys-not-in-source": [
+      {
+        "type": "false-positive",
+        "paths": [
+          "src/export-to-git.php"
+        ],
+        "justification": "The matched strings are fixtures in the exporter's redaction self-test. They are syntactically valid provider keys but were never issued; the test asserts the exporter strips them before anything reaches the repository. Editing the fixtures to satisfy the check would delete the test's subject.",
+        "declared_by": "Dana Reyes, Head of Security",
+        "declared_on": "2026-12-11",
+        "expires": "2027-06-11",
+        "$comment": "A deviation never changes what the check found and never makes the control satisfied. The expiry is required: an unexpiring deviation becomes invisible. On expiry the finding returns as an ordinary exception and someone has to look again."
+      }
+    ]
   }
 }
