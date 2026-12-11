@@ -1,7 +1,7 @@
 {
   "$comment": "The Baseline Registry. Entries are self-published pointers to evidence; an entry is not a certification, and the Foundation does not vouch for anyone's system. Every claim resolves to an artifact you can fetch and hash yourself.",
   "schema": "https://thebaselinefoundation.org/registry/schema.json",
-  "registry_version": "0.1.0",
+  "registry_version": "0.2.0",
   "status": "open for Attested entries. Certified entries additionally require an independent assessor's sign-off, and the Partner Network that would supply one does not exist yet \u2014 so none can be issued, and saying so is cheaper than explaining it later",
   "updated": "2026-12-11",
   "entries": [
@@ -10,9 +10,9 @@
       "subject": "thebaselinefoundation.org",
       "boundary": "The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from.",
       "tier": "attested",
-      "run_finished": "2026-12-11T20:43:49+00:00",
+      "run_finished": "2026-12-11T23:19:52+00:00",
       "artifact": "https://thebaselinefoundation.org/registry/blr-baseline-foundation/artifact.json",
-      "artifact_sha256": "18fbe424562a463a49ddf81631adf9929994aa38235801e1a109d09474d51cb1",
+      "artifact_sha256": "b09465a017e61ee0e47e395eb13c8505cb3314b3ea2669a3ec4575c444b315f4",
       "protocol_version": "0.1.1",
       "crosswalk_version": "0.2.0",
       "crosswalk_status": "seed",

@@ -173,5 +173,6 @@
       "type": "string",
       "description": "Registry id of the entry that replaces this one."
     }
-  }
+  },
+  "$comment": "Registry entry, schema 0.2.0. BREAKING from 0.1.0: summary.not_tested used to fold together undetermined, awaiting-attestation and no-check-defined, and accepted deviations were not counted at all, so the numbers did not reconcile to the control total. There are now seven separate counts and they must add up. A consumer written against 0.1.0 will under-report what was left untested."
 }
