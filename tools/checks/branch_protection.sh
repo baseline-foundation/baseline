@@ -4,9 +4,28 @@ command -v gh >/dev/null 2>&1 || { echo "INCONCLUSIVE: gh not on PATH"; exit 2; 
 repo=$(gh repo view --json nameWithOwner -q .nameWithOwner 2>/dev/null) || { echo "INCONCLUSIVE: host API unreachable"; exit 2; }
 branch=$(gh repo view --json defaultBranchRef -q .defaultBranchRef.name 2>/dev/null) || { echo "INCONCLUSIVE"; exit 2; }
 prot=$(gh api "repos/$repo/branches/$branch/protection" 2>/dev/null) || {
+  # Reading the protection detail needs admin scope. The branch object itself does not,
+  # and it says whether the branch is protected at all — enough to tell "no protection"
+  # apart from "protection this token cannot read", which are different findings with
+  # different remediations. Reporting them identically was the previous behaviour.
+  protected=$(gh api "repos/$repo/branches/$branch" -q .protected 2>/dev/null || echo "")
+  if [ "$protected" = "true" ]; then
+    echo "INCONCLUSIVE: $repo@$branch is protected, but the details are not readable with"
+    echo "this token — the protection endpoint needs admin scope, and the default CI token"
+    echo "does not have it. So this cannot tell you whether an approving review is required."
+    echo
+    echo "Closing this on the record means either an admin-scoped token in the assessment"
+    echo "environment, which is a long-lived credential with rights over the repository and"
+    echo "a real trade, or an attestation citing the settings page. Prefer the attestation."
+    exit 2
+  fi
+  if [ -z "$protected" ]; then
+    echo "INCONCLUSIVE: neither the protection settings nor the branch object could be read."
+    echo "That is an access problem, not a finding about the branch."
+    exit 2
+  fi
   echo "FAIL: no branch protection on $repo@$branch, so anything that can push can change"
-  echo "production without review. (If protection exists but this token cannot read it, that"
-  echo "is also a finding: a control nobody can verify is not evidence.)"
+  echo "what is published without review, and history can be rewritten or the branch deleted."
   exit 1
 }
 
