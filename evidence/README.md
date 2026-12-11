@@ -1,8 +1,11 @@
 # evidence/
 
-Inputs some deterministic checks read from the repository under assessment. Nothing
-here is published by the Foundation — these are the files **you** provide in your own
-repo so a check can decide.
+Inputs some deterministic checks read from the repository under assessment — the files
+**you** provide in your own repo so a check can decide.
+
+This repository is also a subject: it is assessed by CI on every push, so the
+Foundation's own `endpoints.txt` is committed here rather than ignored. An input that
+exists only on a maintainer's machine produces a record nobody else can reproduce.
 
 | File | Read by | Contents |
 |---|---|---|

@@ -1,0 +1,12 @@
+# Endpoints in scope for transport-security testing (BL-SC-01).
+# One hostname per line. Lines beginning with # are ignored.
+#
+# chk-tls-minimum-version connects to each on 443, confirms a TLS 1.1 handshake is
+# refused, and confirms TLS 1.2 or higher completes. An endpoint it cannot reach is
+# reported inconclusive, never as a failed handshake — a workspace without egress has
+# learned nothing about the endpoint's configuration.
+#
+# This file is the organization's declaration of what is in scope. A check cannot
+# discover the boundary for itself.
+
+thebaselinefoundation.org
