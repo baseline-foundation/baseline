@@ -4,44 +4,174 @@
   "title": "Baseline Registry entry",
   "description": "A public, checkable record that a system was evidenced against the Baseline crosswalk at a stated tier. An entry is a pointer to evidence, not a certification: every claim in it resolves to an artifact a reader can fetch and verify.",
   "type": "object",
-  "required": ["id", "subject", "boundary", "tier", "run_finished", "artifact", "artifact_sha256",
-               "protocol_version", "crosswalk_version", "executor", "summary", "stale_after"],
+  "required": [
+    "id",
+    "subject",
+    "boundary",
+    "tier",
+    "run_finished",
+    "artifact",
+    "artifact_sha256",
+    "protocol_version",
+    "crosswalk_version",
+    "executor",
+    "summary",
+    "stale_after"
+  ],
   "additionalProperties": false,
   "properties": {
-    "id": {"type": "string", "pattern": "^blr-[a-z0-9-]+$", "description": "Registry id, assigned by the publisher."},
-    "subject": {"type": "string"},
-    "organization": {"type": "string"},
-    "boundary": {"type": "string", "description": "What was in scope. An entry with no boundary is not comparable to any other."},
-    "tier": {"enum": ["attested", "certified"]},
-    "run_finished": {"type": "string", "format": "date-time"},
-    "artifact": {"type": "string", "format": "uri", "description": "Where the artifact this entry describes can be fetched."},
-    "artifact_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Digest of that artifact, so a reader can confirm the entry describes the file they fetched."},
-    "report": {"type": "string", "format": "uri"},
-    "oscal": {"type": "string", "format": "uri"},
-    "protocol_version": {"type": "string"},
-    "crosswalk_version": {"type": "string"},
-    "crosswalk_status": {"enum": ["seed", "reviewed", "ratified"]},
+    "id": {
+      "type": "string",
+      "pattern": "^blr-[a-z0-9-]+$",
+      "description": "Registry id, assigned by the publisher."
+    },
+    "subject": {
+      "type": "string"
+    },
+    "organization": {
+      "type": "string"
+    },
+    "boundary": {
+      "type": "string",
+      "description": "What was in scope. An entry with no boundary is not comparable to any other."
+    },
+    "tier": {
+      "enum": [
+        "attested",
+        "certified"
+      ]
+    },
+    "run_finished": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "artifact": {
+      "type": "string",
+      "format": "uri",
+      "description": "Where the artifact this entry describes can be fetched."
+    },
+    "artifact_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Digest of that artifact, so a reader can confirm the entry describes the file they fetched."
+    },
+    "report": {
+      "type": "string",
+      "format": "uri"
+    },
+    "oscal": {
+      "type": "string",
+      "format": "uri"
+    },
+    "protocol_version": {
+      "type": "string"
+    },
+    "crosswalk_version": {
+      "type": "string"
+    },
+    "crosswalk_status": {
+      "enum": [
+        "seed",
+        "reviewed",
+        "ratified"
+      ]
+    },
     "executor": {
-      "type": "object", "required": ["type"],
-      "properties": {"type": {"enum": ["self-hosted", "independent"]}, "identifier": {"type": "string"}}
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "self-hosted",
+            "independent"
+          ]
+        },
+        "identifier": {
+          "type": "string"
+        }
+      }
     },
     "assessor": {
       "type": "object",
       "description": "Required for the certified tier: the human who signed, and under what licence.",
-      "properties": {"name": {"type": "string"}, "organization": {"type": "string"},
-                     "credential": {"type": "string"}, "signed_on": {"type": "string"}}
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "organization": {
+          "type": "string"
+        },
+        "credential": {
+          "type": "string"
+        },
+        "signed_on": {
+          "type": "string"
+        }
+      }
     },
     "summary": {
-      "type": "object", "required": ["controls", "satisfied", "exceptions", "not_tested"],
-      "properties": {"controls": {"type": "integer"}, "satisfied": {"type": "integer"},
-                     "exceptions": {"type": "integer"}, "not_tested": {"type": "integer"},
-                     "not_applicable": {"type": "integer"},
-                     "frameworks": {"type": "array", "items": {"type": "string"}}}
+      "type": "object",
+      "required": [
+        "controls",
+        "satisfied",
+        "exceptions",
+        "deviations_accepted",
+        "not_applicable",
+        "awaiting_attestation",
+        "not_tested",
+        "no_check_defined"
+      ],
+      "properties": {
+        "controls": {
+          "type": "integer",
+          "description": "Total controls in the crosswalk this run used."
+        },
+        "satisfied": {
+          "type": "integer"
+        },
+        "exceptions": {
+          "type": "integer",
+          "description": "Exceptions and partially satisfied controls."
+        },
+        "deviations_accepted": {
+          "type": "integer",
+          "description": "Failing controls a named person accepted, with an expiry. Never counted as satisfied."
+        },
+        "not_applicable": {
+          "type": "integer",
+          "description": "Scoped out by the organization with a written justification. Not the same as untested."
+        },
+        "awaiting_attestation": {
+          "type": "integer",
+          "description": "Judgment controls waiting on a named human, not on a test."
+        },
+        "not_tested": {
+          "type": "integer",
+          "description": "A check could not reach what it needed, so the result is undetermined."
+        },
+        "no_check_defined": {
+          "type": "integer",
+          "description": "Baseline has no check for this control yet. A gap in the tooling, not a finding against the system."
+        },
+        "frameworks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "One count per outcome the Protocol distinguishes, never merged. The seven result counts must add up to 'controls': an entry whose arithmetic cannot be checked is decoration."
     },
     "stale_after": {
-      "type": "string", "format": "date",
+      "type": "string",
+      "format": "date",
       "description": "The date this entry stops describing the current state. An entry expires on drift as well as on time: a new crosswalk version or a new commit supersedes it."
     },
-    "superseded_by": {"type": "string", "description": "Registry id of the entry that replaces this one."}
+    "superseded_by": {
+      "type": "string",
+      "description": "Registry id of the entry that replaces this one."
+    }
   }
 }

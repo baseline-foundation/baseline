@@ -92,6 +92,24 @@
       Entries expire on drift as well as on time. A new crosswalk version or a new commit
       supersedes an entry, which is why <code>stale_after</code> is short.
     </p>
+    <h2>Reading the numbers</h2>
+    <p>
+      The counts are deliberately not collapsed into a score, and the seven outcomes are
+      never merged. <b>Not applicable</b> is a control the organization scoped out with a
+      written justification, which an assessor can read and disagree with. <b>Awaiting
+      attestation</b> is a judgment control waiting on a named human, not on a test.
+      <b>Not tested</b> is a check that could not reach what it needed. <b>No check
+      defined</b> is a gap in Baseline's tooling, not a finding against the system. A
+      <b>deviation accepted</b> is a failure a named person signed for, with an expiry —
+      never a pass. They add up to the control count, so you can check the arithmetic.
+    </p>
+    <p>
+      A record showing what was not covered is more credible, not less. Every assurance
+      document works this way: a SOC&nbsp;2 report carries a scope section and an
+      exceptions list, and an ISO&nbsp;27001 certificate carries a Statement of
+      Applicability naming each exclusion and why. An auditor's first question is what you
+      did not look at. An entry with no visible gaps is one nobody experienced believes.
+    </p>
     <h2>Publishing an entry</h2>
     <pre>python3 tools/registry_entry.py artifact.json \
     --id blr-your-system --artifact-url https://you.example/baseline/artifact.json</pre>
@@ -125,10 +143,22 @@
         '<td class="s">' + esc(e.subject) + (e.organization ? '<br><span style="font-weight:400;color:#7A8496;font-size:13px">' + esc(e.organization) + '</span>' : '') + '</td>' +
         '<td><span class="tier ' + esc(e.tier) + '">' + esc(e.tier) + '</span></td>' +
         '<td>' + esc(e.boundary) + '</td>' +
-        '<td class="nums"><span class="ok">' + esc(s.satisfied) + ' satisfied</span><br>' +
-          '<span class="ex">' + esc(s.exceptions) + ' exception(s)</span><br>' +
-          '<span class="nt">' + esc(s.not_tested) + ' not tested</span><br>' +
-          '<span class="nt">of ' + esc(s.controls) + ' controls</span></td>' +
+        // One line per outcome the Protocol distinguishes. A justified exclusion the
+        // organization signed is not the same as a control nobody tested, and merging
+        // them — as this table used to — makes a record look worse than it is in one
+        // direction and better in the other.
+        '<td class="nums">' + [
+            ['ok', s.satisfied, 'satisfied'],
+            ['ex', s.exceptions, 'exception(s)'],
+            ['ex', s.deviations_accepted, 'deviation(s) accepted'],
+            ['nt', s.not_applicable, 'not applicable (justified)'],
+            ['nt', s.awaiting_attestation, 'awaiting attestation'],
+            ['nt', s.not_tested, 'not tested'],
+            ['nt', s.no_check_defined, 'no check defined']
+          ].filter(function(r){ return r[1]; })
+           .map(function(r){ return '<span class="' + r[0] + '">' + esc(r[1]) + ' ' + r[2] + '</span>'; })
+           .join('<br>') +
+          '<br><span class="nt">of ' + esc(s.controls) + ' controls</span></td>' +
         '<td class="nums">' + esc((e.run_finished || '').slice(0,10)) +
           '<br><span class="nt">crosswalk ' + esc(e.crosswalk_version) + ' (' + esc(e.crosswalk_status) + ')</span>' +
           '<br><span class="nt">stale after ' + esc(e.stale_after) + '</span></td>' +
