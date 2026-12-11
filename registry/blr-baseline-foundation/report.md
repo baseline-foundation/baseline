@@ -9,11 +9,11 @@ Baseline Protocol 0.1.1 · crosswalk 0.2.0 (seed) · validator 0.6.0
 | Subject | thebaselinefoundation.org |
 | Boundary | The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from. |
 | Repository | — |
-| Commit assessed | `cd830d65d9dc9a5fa2f3ab6047c200b575037552` |
+| Commit assessed | `458ca27a935965aa916282b5bd3da00b55d5bad5` |
 | Coverage | point-in-time as at 2026-12-11 |
 | Executed by | self-hosted |
 | Verification tier | attested |
-| Run | 2026-12-11T20:43:48+00:00 → 2026-12-11T20:43:49+00:00 |
+| Run | 2026-12-11T23:19:51+00:00 → 2026-12-11T23:19:52+00:00 |
 
 **Independence.** Execution and reporting were controlled by the assessed organization. This record supports the Attested tier only and carries no independence claim.
 
@@ -448,36 +448,36 @@ Every status above resolves to a row here. Hashes are of the captured content at
 
 | ID | Type | Source | Collected | SHA-256 | Supports |
 |---|---|---|---|---|---|
-| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-11T20:43:48 | `c0b81dd7dfa875bb…` | chk-access-review-recorded |
-| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-11T20:43:48 | `d6c4d6b965c84b7d…` | chk-ai-acceptable-use |
-| E-003 | note | `validator` | 2026-12-11T20:43:48 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
-| E-004 | note | `validator` | 2026-12-11T20:43:48 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
-| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-11T20:43:48 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
-| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-11T20:43:48 | `44f1623148c12796…` | chk-ai-keys-not-in-source |
-| E-007 | note | `validator` | 2026-12-11T20:43:48 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
-| E-008 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-11T20:43:48 | `ddf8c681cb96d942…` | chk-audit-logging-configured |
-| E-009 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-11T20:43:48 | `9c2e159275ea6692…` | chk-authorization-enforced |
-| E-010 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-11T20:43:48 | `f988987932445fbb…` | chk-authorization-enforced |
-| E-011 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-11T20:43:48 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
-| E-012 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-11T20:43:48 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
-| E-013 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-11T20:43:49 | `a2c2cbe27228a723…` | chk-dependency-scan |
-| E-014 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-11T20:43:49 | `a92368777bb27542…` | chk-encryption-at-rest |
-| E-015 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-11T20:43:49 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
-| E-016 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-11T20:43:49 | `62ead25ceaab1627…` | chk-iac-present |
-| E-017 | attestation | `attestations/chk-iac-present.json` | 2026-12-11T20:43:49 | `232c3ecad245fd9e…` | chk-iac-present |
-| E-018 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-11T20:43:49 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
-| E-019 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-11T20:43:49 | `bd39132f3df26dce…` | chk-least-functionality |
-| E-020 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-11T20:43:49 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
-| E-021 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-11T20:43:49 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
-| E-022 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-11T20:43:49 | `4e644d32626fdcfe…` | chk-mfa-enforced |
-| E-023 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-11T20:43:49 | `6a75291060913038…` | chk-model-registry-versioned |
-| E-024 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-11T20:43:49 | `7b0d62f5b7286830…` | chk-no-secrets-in-repo |
-| E-025 | attestation | `attestations/chk-policy-approved.json` | 2026-12-11T20:43:49 | `d4b9b68e7f58ca0f…` | chk-policy-approved |
-| E-026 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-11T20:43:49 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
-| E-027 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-11T20:43:49 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
-| E-028 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-11T20:43:49 | `a7cd861af07d1daa…` | chk-restore-test-evidence |
-| E-029 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-11T20:43:49 | `2180cb8f52e7875f…` | chk-shadow-ai-detection |
-| E-030 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-11T20:43:49 | `0dcede5f624fb269…` | chk-tls-minimum-version |
+| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-11T23:19:51 | `c0b81dd7dfa875bb…` | chk-access-review-recorded |
+| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-11T23:19:51 | `d6c4d6b965c84b7d…` | chk-ai-acceptable-use |
+| E-003 | note | `validator` | 2026-12-11T23:19:51 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
+| E-004 | note | `validator` | 2026-12-11T23:19:51 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
+| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-11T23:19:51 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
+| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-11T23:19:52 | `44f1623148c12796…` | chk-ai-keys-not-in-source |
+| E-007 | note | `validator` | 2026-12-11T23:19:52 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
+| E-008 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-11T23:19:52 | `ddf8c681cb96d942…` | chk-audit-logging-configured |
+| E-009 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-11T23:19:52 | `8b32ad6d6ae0085b…` | chk-authorization-enforced |
+| E-010 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-11T23:19:52 | `f988987932445fbb…` | chk-authorization-enforced |
+| E-011 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-11T23:19:52 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
+| E-012 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-11T23:19:52 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
+| E-013 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-11T23:19:52 | `a2c2cbe27228a723…` | chk-dependency-scan |
+| E-014 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-11T23:19:52 | `a92368777bb27542…` | chk-encryption-at-rest |
+| E-015 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-11T23:19:52 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
+| E-016 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-11T23:19:52 | `62ead25ceaab1627…` | chk-iac-present |
+| E-017 | attestation | `attestations/chk-iac-present.json` | 2026-12-11T23:19:52 | `232c3ecad245fd9e…` | chk-iac-present |
+| E-018 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-11T23:19:52 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
+| E-019 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-11T23:19:52 | `bd39132f3df26dce…` | chk-least-functionality |
+| E-020 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-11T23:19:52 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
+| E-021 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-11T23:19:52 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
+| E-022 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-11T23:19:52 | `4e644d32626fdcfe…` | chk-mfa-enforced |
+| E-023 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-11T23:19:52 | `6a75291060913038…` | chk-model-registry-versioned |
+| E-024 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-11T23:19:52 | `7b0d62f5b7286830…` | chk-no-secrets-in-repo |
+| E-025 | attestation | `attestations/chk-policy-approved.json` | 2026-12-11T23:19:52 | `d4b9b68e7f58ca0f…` | chk-policy-approved |
+| E-026 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-11T23:19:52 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
+| E-027 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-11T23:19:52 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
+| E-028 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-11T23:19:52 | `a7cd861af07d1daa…` | chk-restore-test-evidence |
+| E-029 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-11T23:19:52 | `2180cb8f52e7875f…` | chk-shadow-ai-detection |
+| E-030 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-11T23:19:52 | `0dcede5f624fb269…` | chk-tls-minimum-version |
 
 ### 6.1 Test detail
 
@@ -564,7 +564,7 @@ authorization is enforced rather than merely mentioned.
 
 Authorization calls appear here — a reviewer can confirm in a minute whether these
 sit on the request path or are incidental:
-  registry/blr-baseline-foundation/artifact.json:335:          "stdout": "INCONCLUSIVE: no policy artifact found, so this check cannot establish that\nauthorizati
+  registry/blr-baseline-foundation/artifact.json:345:          "stdout": "INCONCLUSIVE: no policy artifact found, so this check cannot establish that\nauthorizati
 ```
 
 Cited: {'description': 'GitHub organization and repository permission model. The baseline-foundation organization has one owner and no other members or outside collaborators; push to the default branch requires org membership with write access, which is granted by role rather than by convention.', 'location': 'github.com/orgs/baseline-foundation/people', 'collected_on': '2026-12-11'}
