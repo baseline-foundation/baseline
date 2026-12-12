@@ -49,8 +49,17 @@ ALLOWED_LITERALS = {
 MUST_EXIST = [".htaccess", "index.html", ".well-known/baseline.json", "VERSION"]
 MUST_NOT_EXIST_PREFIXES = ["tools/", ".git/", ".github/"]
 
-TEXT_SUFFIXES = {".html", ".md", ".json", ".txt", ".svg", ".css", ".js", ".yml",
-                 ".yaml", ".sh", ".py", ".example", ""}
+# Files whose name alone says they hold a key or a credential. Refused outright,
+# whatever they contain — an empty .pem in a web root is still a mistake worth stopping.
+CREDENTIAL_FILE_SUFFIXES = (".pem", ".key", ".p12", ".pfx", ".jks", ".keystore",
+                            ".env", ".netrc", ".pgpass", ".htpasswd")
+CREDENTIAL_FILE_NAMES = {"id_rsa", "id_ed25519", "id_ecdsa", "id_dsa", ".env",
+                         "credentials", "credentials.json", ".npmrc", ".pypirc"}
+
+# Every file is scanned. This used to be an allowlist of text extensions, which failed
+# open: a .php, .xml, .ini or .toml file — or anything else nobody thought to list —
+# shipped unread. The patterns are specific enough that random bytes in an image do not
+# match them, so there is nothing to gain by skipping any file.
 
 
 def walk(root):
@@ -81,6 +90,10 @@ def main() -> int:
         for prefix in MUST_NOT_EXIST_PREFIXES:
             if rel.startswith(prefix):
                 problems.append(f"must not be published: {rel}")
+        name = os.path.basename(rel).lower()
+        if name in CREDENTIAL_FILE_NAMES or name.endswith(CREDENTIAL_FILE_SUFFIXES):
+            problems.append(f"must not be published: {rel} — the file name says it holds "
+                            f"a key or credential")
 
     if not 50 <= len(files) <= 2000:
         problems.append(f"bundle has {len(files)} files, which is outside the expected "
@@ -89,8 +102,6 @@ def main() -> int:
     # 2. Nothing credential-shaped goes to a public web root. This is the check that
     #    cannot be undone if it is wrong, so it is the strictest.
     for full, rel in files:
-        if os.path.splitext(rel)[1].lower() not in TEXT_SUFFIXES:
-            continue
         try:
             with open(full, "r", encoding="utf-8", errors="replace") as fh:
                 text = fh.read()

@@ -141,8 +141,11 @@ def main() -> int:
                 continue
             problems.append(f"{rel}: unexpected HTTP {exc.code} while confirming absence")
             continue
-        except OSError:
-            checked += 1
+        except OSError as exc:
+            # A timeout or a dropped connection is not evidence the file is gone. This
+            # used to count as "confirmed absent", which is a check that cannot run
+            # reported as a pass — the one thing this project's checks must never do.
+            problems.append(f"{rel}: could not confirm it is absent ({exc})")
             continue
         if status == 200:
             problems.append(f"{rel}: is being served and should not be — the toolkit is "
