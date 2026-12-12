@@ -78,16 +78,17 @@
       "status": "planned"
     },
     "BL-CM-01": {
-      "statement": "Every change lands through a pull request. The self-validate workflow runs the full self-test, the reference validator and OSCAL validation on every push, and a failure blocks the merge. Dependabot opens update pull requests weekly.",
+      "statement": "The site's build and deployment are declared here: tools/build-site-bundle.sh defines what ships; .github/workflows/deploy.yml publishes it on every merge to main, gated on the self-test, a preflight and a byte-for-byte check of the live site. Nothing is copied to the host by hand. Configured by hand, not declared here: the FTP sub-account (the deploy confirms each run that it reaches this site's document root before writing); the production environment's branch rule (the workflow enforces the same rule itself); the deploy secrets, which by design never enter source. The hosting account is outside the boundary.",
       "responsible_role": "maintainer",
       "status": "implemented",
       "components": [
         "reference-tooling",
-        "specification"
+        "specification",
+        "site"
       ]
     },
     "BL-CM-02": {
-      "statement": "The default branch carries protection: the self-validation workflow must pass before a change can land, force pushes and branch deletion are blocked, and the rules are enforced for administrators. It does NOT require an approving review, because the project currently has one maintainer and nobody else can supply one. This control is reported as an exception rather than scoped out, because the gap is real: a single person can land a change to a published specification unreviewed. Closing it means recruiting a second maintainer with merge rights, not changing a setting.",
+      "statement": "The default branch requires a pull request and a passing self-validation check before anything merges, blocks force pushes and deletion, and applies these rules to administrators. It does NOT require an approving review, because the project has one maintainer and nobody else can supply one. Reported as an exception rather than scoped out: one person can still land a change to a published specification unreviewed. Closing it means recruiting a second maintainer with merge rights.",
       "responsible_role": "maintainer",
       "status": "partial",
       "components": [
@@ -115,7 +116,7 @@
       "status": "planned"
     },
     "BL-IA-02": {
-      "statement": "No credential of any kind is required to run Baseline, so the system holds none. Two secret-detection checks run against every commit. Both match the fixture strings in the deviation self-test, which are recorded as an accepted deviation rather than hidden, because a real key in a test file is still a real leaked key and teaching the check to skip test paths would conceal one.",
+      "statement": "Running Baseline requires no credential. The system holds one: the FTP password the deploy uses, a secret in the production environment that only main can use, scoped by cPanel to this site's document root. No AI tool handles it. Two secret-detection checks run on every commit and both pass; the deviation once declared for test fixtures is no longer needed.",
       "responsible_role": "maintainer",
       "status": "implemented",
       "components": [
