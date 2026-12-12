@@ -102,15 +102,6 @@ else:
     else:
         notes.append("deploy.yml does not run on pull_request")
 
-    # 5. Pinned actions. A tag can be moved to a different commit by whoever owns it.
-    unpinned = [u for u in re.findall(r"uses:\s*(\S+)", text)
-                if "@" not in u or not re.fullmatch(r"[0-9a-f]{40}", u.split("@")[1])]
-    if unpinned:
-        problems.append("deploy.yml uses actions not pinned to a commit SHA: "
-                        + ", ".join(unpinned))
-    else:
-        notes.append("every action in deploy.yml is pinned to a commit SHA")
-
     # 6. Environment, and least privilege.
     if "environment:" not in text:
         problems.append("deploy.yml does not use a GitHub Environment, so the credential "
@@ -145,6 +136,31 @@ if os.path.exists(BUILDER):
                             f"by preflight={in_preflight} — the two have drifted")
     if not problems:
         notes.append("builder and preflight agree on what must not be published")
+
+# 9. Pinned actions, in every workflow — not only the deploy one.
+#
+# A movable tag like @v7 resolves to whatever commit its owner last pointed it at. That
+# is a supply-chain hole wherever it appears: self-validation decides whether this
+# repository's own record is honest, so an action that silently changes under it matters
+# as much as one in the deploy. Pinning also freezes the version, which is why this gate
+# exists alongside Dependabot rather than instead of it — Dependabot proposes the bump,
+# a person reads it, and the pin moves in a reviewable commit.
+WORKFLOW_DIR = os.path.join(ROOT, ".github", "workflows")
+if os.path.isdir(WORKFLOW_DIR):
+    unpinned = []
+    for name in sorted(os.listdir(WORKFLOW_DIR)):
+        if not name.endswith((".yml", ".yaml")):
+            continue
+        wf = open(os.path.join(WORKFLOW_DIR, name), encoding="utf-8").read()
+        for u in re.findall(r"uses:\s*(\S+)", wf):
+            ref = u.split("@")[1] if "@" in u else ""
+            if not re.fullmatch(r"[0-9a-f]{40}", ref):
+                unpinned.append(f"{name}: {u}")
+    if unpinned:
+        problems.append("workflows use actions not pinned to a commit SHA: "
+                        + ", ".join(unpinned))
+    else:
+        notes.append("every action in every workflow is pinned to a commit SHA")
 
 if problems:
     print(f"  FAIL deploy pipeline: {len(problems)} problem(s)")
