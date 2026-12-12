@@ -42,6 +42,14 @@ jobs:
     environment:
       name: production
       url: https://thebaselinefoundation.org
+    # GitHub's implicit shell on Linux is `bash -e`, which does NOT set pipefail: in
+    # `gate | tee`, the step's exit status is tee's, so a gate that failed is reported as
+    # having passed. Naming the shell explicitly gets `bash -eo pipefail`. A deploy whose
+    # gates can silently report success is worse than one with no gates, because it is
+    # trusted. tools/selftest_deploy.py gate 10 fails the build if this is ever dropped.
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
 
@@ -66,9 +74,23 @@ jobs:
       - name: Build the site bundle
         run: bash tools/build-site-bundle.sh "$RUNNER_TEMP/site"
 
+      # preflight prints a human line and a BUNDLE_DIGEST=... line. Only the second is a
+      # step output; appending the whole stream to $GITHUB_OUTPUT makes GitHub reject the
+      # file as malformed. Read the one value out deliberately, and fail if it is absent
+      # rather than publishing with an empty digest in the record.
       - name: Preflight
         id: preflight
-        run: python3 tools/preflight-deploy.py "$RUNNER_TEMP/site" | tee -a "$GITHUB_OUTPUT"
+        run: |
+          set -euo pipefail
+          python3 tools/preflight-deploy.py "$RUNNER_TEMP/site" \
+            | tee "$RUNNER_TEMP/preflight.log"
+          digest="$(sed -n 's/^BUNDLE_DIGEST=//p' "$RUNNER_TEMP/preflight.log")"
+          if [ -z "$digest" ]; then
+            echo "::error::preflight passed but emitted no BUNDLE_DIGEST — the published"\
+                 "bundle could not be identified, so nothing was published"
+            exit 1
+          fi
+          echo "BUNDLE_DIGEST=$digest" >> "$GITHUB_OUTPUT"
 
       # Gate 3 — upload. lftp verifies the server certificate and refuses plaintext.
       - name: Install lftp
