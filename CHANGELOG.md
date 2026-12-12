@@ -26,6 +26,19 @@ The security design matters more than the automation:
   through `LFTP_PASSWORD` and never appears in a command line or the process table.
   Actions that do run are pinned to commit SHAs, because a tag can be moved.
 
+**Every workflow's actions are pinned, not just the deploy's.** `actions/checkout`,
+`actions/setup-python` and `actions/upload-artifact` now carry full commit SHAs in all
+three workflows. Self-validation decides whether this repository's own record is honest,
+so an action that changes silently underneath it matters as much as one in the deploy.
+`tools/selftest_deploy.py` gate 9 fails the build if any workflow goes back to a movable
+tag; Dependabot still proposes the bumps, so the pin moves in a commit someone read.
+
+**`self-validate` no longer runs on a push to every branch.** Work reaches `main`
+through a pull request, and the `pull_request` trigger already validates it there, once,
+against the finished branch. Running on every push meant a branch assembled over several
+commits reported a failure for each half-finished state — which teaches the maintainer to
+ignore the mail. A failure should be rare enough to be worth reading.
+
 **Preflight refuses to publish a bundle that is wrong** — anything credential-shaped,
 a missing `.htaccess` or entry point, an included `tools/` or `.github/`, disagreeing
 version strings. No warning level: a gate that can be ignored is not a gate. A credential
