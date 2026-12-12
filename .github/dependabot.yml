@@ -1,8 +1,7 @@
-# Keeps the actions used by the workflows current. The Node 20 deprecation warning on
-# the first self-validation run is exactly the class of drift this catches: an action
-# goes stale quietly, and one day the workflow stops running at all.
-#
-# Written in flow style so every line starts at column zero — the GitHub web editor
-# auto-indents, and block YAML typed through it is easy to corrupt.
 version: 2
-updates: [{package-ecosystem: "github-actions", directory: "/", schedule: {interval: "monthly"}, commit-message: {prefix: "ci"}}]
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule: {interval: "weekly"}
+    open-pull-requests-limit: 5
+    commit-message: {prefix: "ci"}

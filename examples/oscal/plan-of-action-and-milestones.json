@@ -1,11 +1,42 @@
 {
   "plan-of-action-and-milestones": {
-    "uuid": "415f8a45-84cb-59fa-83db-a16cc38d6bd1",
+    "uuid": "ccdf6219-9496-5886-bfa9-ff4ab2ccb79b",
     "metadata": {
       "title": "acme-api \u2014 plan of action and milestones (Baseline)",
-      "last-modified": "2026-12-11T17:51:43+00:00",
+      "last-modified": "2026-12-12T01:52:35+00:00",
       "version": "0.2.0",
-      "oscal-version": "1.2.3"
+      "oscal-version": "1.2.3",
+      "roles": [
+        {
+          "id": "security-lead",
+          "title": "Head of Security"
+        },
+        {
+          "id": "sre-lead",
+          "title": "SRE Lead"
+        },
+        {
+          "id": "eng-manager",
+          "title": "Engineering Manager"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "0c785c6d-0705-56d1-9a76-c66bf36703e2",
+          "type": "person",
+          "name": "Dana Reyes"
+        },
+        {
+          "uuid": "61cd6368-1f82-5571-b361-abb4cbddceca",
+          "type": "person",
+          "name": "Sam Idris"
+        },
+        {
+          "uuid": "8d84702a-4ed5-5ccc-86e0-e27c8a463721",
+          "type": "person",
+          "name": "Jo Park"
+        }
+      ]
     },
     "import-ssp": {
       "href": "./system-security-plan.json"
@@ -16,9 +47,9 @@
     },
     "poam-items": [
       {
-        "uuid": "fdc8ace9-4cc8-5e55-971b-a7b920621cd1",
-        "title": "F-001 \u2014 BL-AC-02",
-        "description": "Authorization is enforced in code, not left to convention Remediate and re-run the validator. Severity high; due 2027-01-10.",
+        "uuid": "9701ea67-27c6-517c-95a4-6ec6442bdf2b",
+        "title": "F-001 \u2014 BL-IA-01",
+        "description": "Multi-factor authentication is enforced for privileged access Remediate and re-run the validator. Severity high; due 2027-01-11.",
         "props": [
           {
             "name": "severity",
@@ -27,41 +58,51 @@
           {
             "name": "owner",
             "ns": "https://thebaselinefoundation.org/ns/oscal",
-            "value": "unassigned"
+            "value": "Head of Security (Dana Reyes)"
           },
           {
             "name": "opened",
-            "value": "2026-12-11"
+            "value": "2026-12-12"
           },
           {
             "name": "scheduled-completion-date",
-            "value": "2027-01-10"
+            "value": "2027-01-11"
           },
           {
             "name": "baseline-control",
             "ns": "https://thebaselinefoundation.org/ns/oscal",
-            "value": "BL-AC-02"
+            "value": "BL-IA-01"
+          },
+          {
+            "name": "responsible-role-id",
+            "ns": "https://thebaselinefoundation.org/ns/oscal",
+            "value": "security-lead"
+          },
+          {
+            "name": "responsible-party-uuid",
+            "ns": "https://thebaselinefoundation.org/ns/oscal",
+            "value": "0c785c6d-0705-56d1-9a76-c66bf36703e2"
           }
         ],
         "related-observations": [
           {
-            "observation-uuid": "94d4950f-be63-5b41-8ee8-35e7a60ebc93"
+            "observation-uuid": "b120cb38-39cd-540e-b56c-92888cd3dfe5"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "d6584bd0-b0f7-5aac-8c02-9877eb365fc6"
+            "risk-uuid": "8d9ef557-2052-54a0-ab55-acdad26a972d"
           }
         ]
       },
       {
-        "uuid": "e09647bb-bdcb-561e-af7d-2ac2d9444158",
-        "title": "F-002 \u2014 BL-RA-01",
-        "description": "Dependencies are inventoried and scanned for known vulnerabilities Remediate and re-run the validator. Severity high; due 2027-01-10.",
+        "uuid": "3ac126f6-8d34-572a-9407-2ddf2dcc8ca4",
+        "title": "F-002 \u2014 BL-AU-02",
+        "description": "Security events are reviewed on the stated cadence Remediate and re-run the validator. Severity moderate; due 2027-03-12.",
         "props": [
           {
             "name": "severity",
-            "value": "high"
+            "value": "moderate"
           },
           {
             "name": "owner",
@@ -70,32 +111,159 @@
           },
           {
             "name": "opened",
-            "value": "2026-12-11"
+            "value": "2026-12-12"
           },
           {
             "name": "scheduled-completion-date",
-            "value": "2027-01-10"
+            "value": "2027-03-12"
           },
           {
             "name": "baseline-control",
             "ns": "https://thebaselinefoundation.org/ns/oscal",
-            "value": "BL-RA-01"
+            "value": "BL-AU-02"
           }
         ],
         "related-observations": [
           {
-            "observation-uuid": "23732cf2-5916-5ed5-a26e-af5d276d0133"
+            "observation-uuid": "41259aca-bf75-5691-8a53-806659f0f66c"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "d1313036-287d-59fd-af8c-930d93ecc758"
+            "risk-uuid": "e2b9dc38-0425-5808-baf8-c101802e0db1"
           }
         ]
       },
       {
-        "uuid": "f384cf16-6cf1-5810-b30d-d7d03a9cb536",
-        "title": "F-003 \u2014 BL-AI-03",
+        "uuid": "7b450dc8-2a75-52b4-b1cf-50ab472c1f07",
+        "title": "F-003 \u2014 BL-CM-01",
+        "description": "Infrastructure and application configuration is declared in source Remediate and re-run the validator. Severity moderate; due 2027-03-12.",
+        "props": [
+          {
+            "name": "severity",
+            "value": "moderate"
+          },
+          {
+            "name": "owner",
+            "ns": "https://thebaselinefoundation.org/ns/oscal",
+            "value": "SRE Lead (Sam Idris)"
+          },
+          {
+            "name": "opened",
+            "value": "2026-12-12"
+          },
+          {
+            "name": "scheduled-completion-date",
+            "value": "2027-03-12"
+          },
+          {
+            "name": "baseline-control",
+            "ns": "https://thebaselinefoundation.org/ns/oscal",
+            "value": "BL-CM-01"
+          },
+          {
+            "name": "responsible-role-id",
+            "ns": "https://thebaselinefoundation.org/ns/oscal",
+            "value": "sre-lead"
+          },
+          {
+            "name": "responsible-party-uuid",
+            "ns": "https://thebaselinefoundation.org/ns/oscal",
+            "value": "61cd6368-1f82-5571-b361-abb4cbddceca"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "7fae0acc-8e7d-55f2-9189-3ee9988d24b4"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "7874a68a-ad35-52b0-9b2c-b7e2e3d68f2a"
+          }
+        ]
+      },
+      {
+        "uuid": "5b9921b3-085e-5f72-a015-6775ad2f0fea",
+        "title": "F-004 \u2014 BL-SI-01",
+        "description": "Findings are remediated within the defined window Remediate and re-run the validator. Severity moderate; due 2027-03-12.",
+        "props": [
+          {
+            "name": "severity",
+            "value": "moderate"
+          },
+          {
+            "name": "owner",
+            "ns": "https://thebaselinefoundation.org/ns/oscal",
+            "value": "unassigned"
+          },
+          {
+            "name": "opened",
+            "value": "2026-12-12"
+          },
+          {
+            "name": "scheduled-completion-date",
+            "value": "2027-03-12"
+          },
+          {
+            "name": "baseline-control",
+            "ns": "https://thebaselinefoundation.org/ns/oscal",
+            "value": "BL-SI-01"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "8a701938-da4b-5f86-9d87-9ef0b0488c91"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "0295e39d-6b80-5bee-a1d4-af177fd68b18"
+          }
+        ]
+      },
+      {
+        "uuid": "f629514c-d06b-5e70-a9f8-1d2e26dea946",
+        "title": "F-005 \u2014 BL-IR-01",
+        "description": "The incident response process has been exercised Remediate and re-run the validator. Severity moderate; due 2027-03-12.",
+        "props": [
+          {
+            "name": "severity",
+            "value": "moderate"
+          },
+          {
+            "name": "owner",
+            "ns": "https://thebaselinefoundation.org/ns/oscal",
+            "value": "unassigned"
+          },
+          {
+            "name": "opened",
+            "value": "2026-12-12"
+          },
+          {
+            "name": "scheduled-completion-date",
+            "value": "2027-03-12"
+          },
+          {
+            "name": "baseline-control",
+            "ns": "https://thebaselinefoundation.org/ns/oscal",
+            "value": "BL-IR-01"
+          }
+        ],
+        "related-observations": [
+          {
+            "observation-uuid": "903bb287-0990-5a86-a485-4b46c495f3a0"
+          }
+        ],
+        "related-risks": [
+          {
+            "risk-uuid": "2a9732f1-4449-500d-899f-68e34f1b5676"
+          }
+        ]
+      },
+      {
+        "uuid": "156cfc4a-a787-567f-b4a2-7813292202d9",
+        "title": "F-006 \u2014 BL-AI-03",
         "description": "AI provider credentials are not committed to the repository Accepted as a false-positive deviation by Dana Reyes, Head of Security until 2027-06-11; re-assess on expiry.",
         "props": [
           {
@@ -109,11 +277,11 @@
           },
           {
             "name": "opened",
-            "value": "2026-12-11"
+            "value": "2026-12-12"
           },
           {
             "name": "scheduled-completion-date",
-            "value": "2027-01-10"
+            "value": "2027-01-11"
           },
           {
             "name": "baseline-control",
@@ -123,78 +291,181 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "f4506c6d-d5bf-54c4-8f20-b0532ef93463"
+            "observation-uuid": "07169730-7c12-5026-b6a5-38669f28c0f0"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "bba4fca6-8f17-566d-9b65-9110723cd3ee"
+            "risk-uuid": "6c258683-e012-50ad-96dc-a743da1f85f5"
           }
         ]
       }
     ],
     "observations": [
       {
-        "uuid": "94d4950f-be63-5b41-8ee8-35e7a60ebc93",
-        "title": "chk-authorization-enforced",
-        "description": "Check chk-authorization-enforced reported a failure for BL-AC-02.",
+        "uuid": "b120cb38-39cd-540e-b56c-92888cd3dfe5",
+        "title": "chk-mfa-enforced",
+        "description": "Check chk-mfa-enforced reported a failure for BL-IA-01.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-11T17:51:43+00:00",
+        "collected": "2026-12-12T01:52:35+00:00",
         "relevant-evidence": [
           {
-            "description": "command-output from \"$BASELINE_HOME/tools/checks/authorization_enforced.sh\"",
+            "description": "command-output from bash \"$BASELINE_HOME/tools/checks/mfa_enforced.sh\"",
             "props": [
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-009"
+                "value": "E-021"
               },
               {
                 "name": "sha-256",
-                "value": "4c0b59e7f0a8d8372c4e72fa6914858296da2bfb0256c8ba9341b3c6ffb86a93"
+                "value": "8bd3ccf6727ed3926c32f7507d3841c2f3dee7d5ee820a7ae38d58860c8353f9"
+              }
+            ]
+          },
+          {
+            "description": "attestation from attestations/chk-mfa-enforced.json",
+            "props": [
+              {
+                "name": "evidence-id",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "E-022"
+              },
+              {
+                "name": "sha-256",
+                "value": "4e644d32626fdcfe0ddc5de6bf2d4b5bbc15a1d3553ad4c17d7a9a83c8dd9cc5"
               }
             ]
           }
         ]
       },
       {
-        "uuid": "23732cf2-5916-5ed5-a26e-af5d276d0133",
-        "title": "chk-dependency-scan",
-        "description": "Check chk-dependency-scan reported a failure for BL-RA-01.",
+        "uuid": "41259aca-bf75-5691-8a53-806659f0f66c",
+        "title": "chk-log-review-cadence",
+        "description": "Check chk-log-review-cadence reported a failure for BL-AU-02.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-11T17:51:43+00:00",
+        "collected": "2026-12-12T01:52:35+00:00",
         "relevant-evidence": [
           {
-            "description": "command-output from \"$BASELINE_HOME/tools/checks/dependency_scan.sh\"",
+            "description": "attestation from attestations/chk-log-review-cadence.json",
             "props": [
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-012"
+                "value": "E-020"
               },
               {
                 "name": "sha-256",
-                "value": "d1b1cc7880c3804d5a073e38811b1addc6afc42f1df26b576f26b866858040ad"
+                "value": "d5fe4336a70d57d9f96334efe4e2e6894608d17bfef03aaec40d5f6e2926645c"
               }
             ]
           }
         ]
       },
       {
-        "uuid": "f4506c6d-d5bf-54c4-8f20-b0532ef93463",
+        "uuid": "7fae0acc-8e7d-55f2-9189-3ee9988d24b4",
+        "title": "chk-iac-present",
+        "description": "Check chk-iac-present reported a failure for BL-CM-01.",
+        "methods": [
+          "TEST"
+        ],
+        "collected": "2026-12-12T01:52:35+00:00",
+        "relevant-evidence": [
+          {
+            "description": "command-output from bash \"$BASELINE_HOME/tools/checks/iac_present.sh\"",
+            "props": [
+              {
+                "name": "evidence-id",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "E-016"
+              },
+              {
+                "name": "sha-256",
+                "value": "62ead25ceaab162713454156c385a08b6950f24e1ae054a43c5cf51a29ccde0f"
+              }
+            ]
+          },
+          {
+            "description": "attestation from attestations/chk-iac-present.json",
+            "props": [
+              {
+                "name": "evidence-id",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "E-017"
+              },
+              {
+                "name": "sha-256",
+                "value": "232c3ecad245fd9ec90c9ed76e3b716cd918333bbadfe033fe0ee3bc7e8ef9cc"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "8a701938-da4b-5f86-9d87-9ef0b0488c91",
+        "title": "chk-remediation-sla",
+        "description": "Check chk-remediation-sla reported a failure for BL-SI-01.",
+        "methods": [
+          "TEST"
+        ],
+        "collected": "2026-12-12T01:52:35+00:00",
+        "relevant-evidence": [
+          {
+            "description": "attestation from attestations/chk-remediation-sla.json",
+            "props": [
+              {
+                "name": "evidence-id",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "E-027"
+              },
+              {
+                "name": "sha-256",
+                "value": "bdb336ea53dc9b6c07d8e231898dcfa613b78ff86708b2d88ddff077a48a4e1d"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "903bb287-0990-5a86-a485-4b46c495f3a0",
+        "title": "chk-ir-exercise-evidence",
+        "description": "Check chk-ir-exercise-evidence reported a failure for BL-IR-01.",
+        "methods": [
+          "TEST"
+        ],
+        "collected": "2026-12-12T01:52:35+00:00",
+        "relevant-evidence": [
+          {
+            "description": "attestation from attestations/chk-ir-exercise-evidence.json",
+            "props": [
+              {
+                "name": "evidence-id",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "E-018"
+              },
+              {
+                "name": "sha-256",
+                "value": "f2e1b3e749076b1adcfb9ee8d28937877dfe26e8cf4a6126d438fe72cc1dbc5e"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "uuid": "07169730-7c12-5026-b6a5-38669f28c0f0",
         "title": "chk-ai-keys-not-in-source",
         "description": "Check chk-ai-keys-not-in-source reported a failure for BL-AI-03.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-11T17:51:43+00:00",
+        "collected": "2026-12-12T01:52:35+00:00",
         "relevant-evidence": [
           {
-            "description": "command-output from \"$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh\"",
+            "description": "command-output from bash \"$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh\"",
             "props": [
               {
                 "name": "evidence-id",
@@ -203,7 +474,7 @@
               },
               {
                 "name": "sha-256",
-                "value": "7984c32f3e8a130a5f054c5502a39d266963e8703a676b128c479e30ea15753d"
+                "value": "44f1623148c12796087b50fb6fa2abc54e9334f6965a4085a0a45daf3a534085"
               }
             ]
           }
@@ -212,10 +483,10 @@
     ],
     "risks": [
       {
-        "uuid": "d6584bd0-b0f7-5aac-8c02-9877eb365fc6",
-        "title": "BL-AC-02 \u2014 Access is enforced by policy, not convention",
-        "description": "Authorization is enforced in code, not left to convention",
-        "statement": "Affected references: hipaa_security_rule: 164.312(a)(1); iso_27001_2022: A.5.15, A.8.2, A.8.3; nist_800_171_r3: 03.01.02, 03.01.05; nist_800_53_r5: AC-3, AC-6; soc2_tsc: CC6.1, CC6.3.",
+        "uuid": "8d9ef557-2052-54a0-ab55-acdad26a972d",
+        "title": "BL-IA-01 \u2014 Multi-factor authentication for privileged and remote access",
+        "description": "Multi-factor authentication is enforced for privileged access",
+        "statement": "Affected references: hipaa_security_rule: 164.312(d); iso_27001_2022: A.8.5; nist_800_171_r3: 03.05.03; nist_800_53_r5: IA-2(1), IA-2(2); soc2_tsc: CC6.1.",
         "props": [
           {
             "name": "severity",
@@ -223,24 +494,66 @@
           }
         ],
         "status": "open",
-        "deadline": "2027-01-10T00:00:00Z"
+        "deadline": "2027-01-11T00:00:00Z"
       },
       {
-        "uuid": "d1313036-287d-59fd-af8c-930d93ecc758",
-        "title": "BL-RA-01 \u2014 Dependencies are scanned and known vulnerabilities are tracked",
-        "description": "Dependencies are inventoried and scanned for known vulnerabilities",
-        "statement": "Affected references: hipaa_security_rule: 164.308(a)(1)(ii)(A); iso_27001_2022: A.8.8; nist_800_171_r3: 03.11.02; nist_800_53_r5: RA-5, SR-3; soc2_tsc: CC7.1.",
+        "uuid": "e2b9dc38-0425-5808-baf8-c101802e0db1",
+        "title": "BL-AU-02 \u2014 Logs are reviewed and anomalies are actioned",
+        "description": "Security events are reviewed on the stated cadence",
+        "statement": "Affected references: hipaa_security_rule: 164.308(a)(1)(ii)(D); iso_27001_2022: A.8.15, A.8.16; nist_800_171_r3: 03.03.05, 03.14.06; nist_800_53_r5: AU-6, SI-4; soc2_tsc: CC7.2, CC7.3.",
         "props": [
           {
             "name": "severity",
-            "value": "high"
+            "value": "moderate"
           }
         ],
         "status": "open",
-        "deadline": "2027-01-10T00:00:00Z"
+        "deadline": "2027-03-12T00:00:00Z"
       },
       {
-        "uuid": "bba4fca6-8f17-566d-9b65-9110723cd3ee",
+        "uuid": "7874a68a-ad35-52b0-9b2c-b7e2e3d68f2a",
+        "title": "BL-CM-01 \u2014 A baseline configuration exists and is version controlled",
+        "description": "Infrastructure and application configuration is declared in source",
+        "statement": "Affected references: hipaa_security_rule: 164.308(a)(8); iso_27001_2022: A.8.9; nist_800_171_r3: 03.04.01, 03.04.02; nist_800_53_r5: CM-2, CM-6; soc2_tsc: CC8.1.",
+        "props": [
+          {
+            "name": "severity",
+            "value": "moderate"
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-03-12T00:00:00Z"
+      },
+      {
+        "uuid": "0295e39d-6b80-5bee-a1d4-af177fd68b18",
+        "title": "BL-SI-01 \u2014 Flaws are remediated within a defined window",
+        "description": "Findings are remediated within the defined window",
+        "statement": "Affected references: hipaa_security_rule: 164.308(a)(5)(ii)(B); iso_27001_2022: A.8.8; nist_800_171_r3: 03.14.01; nist_800_53_r5: SI-2; soc2_tsc: CC7.1.",
+        "props": [
+          {
+            "name": "severity",
+            "value": "moderate"
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-03-12T00:00:00Z"
+      },
+      {
+        "uuid": "2a9732f1-4449-500d-899f-68e34f1b5676",
+        "title": "BL-IR-01 \u2014 An incident response process exists and has been exercised",
+        "description": "The incident response process has been exercised",
+        "statement": "Affected references: hipaa_security_rule: 164.308(a)(6)(ii); iso_27001_2022: A.5.24, A.5.26; nist_800_171_r3: 03.06.01, 03.06.03; nist_800_53_r5: IR-4, IR-8; soc2_tsc: CC7.4, CC7.5.",
+        "props": [
+          {
+            "name": "severity",
+            "value": "moderate"
+          }
+        ],
+        "status": "open",
+        "deadline": "2027-03-12T00:00:00Z"
+      },
+      {
+        "uuid": "6c258683-e012-50ad-96dc-a743da1f85f5",
         "title": "BL-AI-03 \u2014 AI credentials and service accounts are scoped and owned",
         "description": "AI provider credentials are not committed to the repository",
         "statement": "Affected references: iso_27001_2022: A.5.17; iso_42001: A.4.5, A.10.3; nist_800_53_r5: AC-2, AC-6, IA-5; nist_ai_rmf: GOVERN 6.1, MANAGE 3.1; soc2_tsc: CC6.1, CC6.3.",
@@ -265,7 +578,7 @@
           }
         ],
         "status": "deviation-approved",
-        "deadline": "2027-01-10T00:00:00Z",
+        "deadline": "2027-01-11T00:00:00Z",
         "risk-log": {
           "entries": [
             {
