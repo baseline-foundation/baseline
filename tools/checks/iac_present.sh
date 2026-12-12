@@ -27,6 +27,16 @@ deploying=""
 if [ -n "$pipelines" ]; then
   deploying=$(grep -rIlE '(terraform[[:space:]]+apply|kubectl[[:space:]]+apply|helm[[:space:]]+(upgrade|install)|aws[[:space:]]+(s3[[:space:]]+sync|cloudformation|ecs|lambda[[:space:]]+update)|gcloud[[:space:]]+(app|run|functions)[[:space:]]+deploy|az[[:space:]]+webapp|docker[[:space:]]+push|rsync[[:space:]].*(-e[[:space:]]*ssh|::)|scp[[:space:]]|ftp-deploy|deploy-pages|actions/deploy|serverless[[:space:]]+deploy|flyctl[[:space:]]+deploy|netlify[[:space:]]+deploy|vercel[[:space:]]+(deploy|--prod))' \
     -- $pipelines 2>/dev/null || true)
+  # lftp's reverse mirror is an upload to a remote host — the deploy used by this project
+  # and by much of shared hosting. lftp scripts span lines, so the pattern above cannot see
+  # it: require both the tool and a reverse mirror outside a comment in the same file.
+  # Installing lftp, or mentioning a mirror in a comment, is not a deploy.
+  for wf in $pipelines; do
+    if grep -qE '^[^#]*\blftp\b' -- "$wf" 2>/dev/null \
+       && grep -qE '^[^#]*\bmirror[[:space:]]+(-R|--reverse)\b' -- "$wf" 2>/dev/null; then
+      deploying=$(printf '%s\n%s' "$deploying" "$wf")
+    fi
+  done
 fi
 
 found=$(printf '%s\n%s\n' "$infra" "$deploying" | grep -v '^$' | sort -u || true)
