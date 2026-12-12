@@ -1,9 +1,9 @@
 {
   "assessment-plan": {
-    "uuid": "5d7c003d-a936-5b71-aa60-3e0ca0cc0819",
+    "uuid": "5c030d8d-c1e8-55ee-ad92-d21263f0d742",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-11T17:51:43+00:00",
+      "last-modified": "2026-12-12T01:52:35+00:00",
       "version": "0.2.0",
       "oscal-version": "1.2.3"
     },
@@ -199,7 +199,7 @@
             {
               "uuid": "84e48b1a-1106-5411-8b9b-23f146a2ec81",
               "title": "Execute",
-              "description": "\"$BASELINE_HOME/tools/checks/ai_inventory_present.sh\""
+              "description": "bash \"$BASELINE_HOME/tools/checks/ai_inventory_present.sh\""
             }
           ],
           "related-controls": {
@@ -240,7 +240,7 @@
             {
               "uuid": "cf03cd1b-8e8b-511c-8e4d-97b6d021ea49",
               "title": "Execute",
-              "description": "\"$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh\""
+              "description": "bash \"$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh\""
             }
           ],
           "related-controls": {
@@ -331,7 +331,7 @@
             {
               "uuid": "f6a87d42-092f-5672-8b99-dfee57dcba61",
               "title": "Execute",
-              "description": "\"$BASELINE_HOME/tools/checks/audit_logging_configured.sh\""
+              "description": "bash \"$BASELINE_HOME/tools/checks/audit_logging_configured.sh\""
             }
           ],
           "related-controls": {
@@ -372,7 +372,7 @@
             {
               "uuid": "507901bb-066c-5e7e-80b8-2c10d5224933",
               "title": "Execute",
-              "description": "\"$BASELINE_HOME/tools/checks/authorization_enforced.sh\""
+              "description": "bash \"$BASELINE_HOME/tools/checks/authorization_enforced.sh\""
             }
           ],
           "related-controls": {
@@ -413,7 +413,7 @@
             {
               "uuid": "843b0133-cba7-5932-b47c-48d4ed38e71a",
               "title": "Execute",
-              "description": "\"$BASELINE_HOME/tools/checks/branch_protection.sh\""
+              "description": "bash \"$BASELINE_HOME/tools/checks/branch_protection.sh\""
             }
           ],
           "related-controls": {
@@ -454,7 +454,7 @@
             {
               "uuid": "83ad2282-bfd6-55c3-ada4-9e0499d09044",
               "title": "Execute",
-              "description": "\"$BASELINE_HOME/tools/checks/data_provenance_recorded.sh\""
+              "description": "bash \"$BASELINE_HOME/tools/checks/data_provenance_recorded.sh\""
             }
           ],
           "related-controls": {
@@ -495,7 +495,7 @@
             {
               "uuid": "6ec2951e-d6f3-5073-adfb-b4312bd1dd95",
               "title": "Execute",
-              "description": "\"$BASELINE_HOME/tools/checks/dependency_scan.sh\""
+              "description": "bash \"$BASELINE_HOME/tools/checks/dependency_scan.sh\""
             }
           ],
           "related-controls": {
@@ -536,7 +536,7 @@
             {
               "uuid": "796eaec2-0bc7-51dd-84e7-ab116020f88c",
               "title": "Execute",
-              "description": "\"$BASELINE_HOME/tools/checks/encryption_at_rest.sh\""
+              "description": "bash \"$BASELINE_HOME/tools/checks/encryption_at_rest.sh\""
             }
           ],
           "related-controls": {
@@ -580,7 +580,7 @@
             {
               "uuid": "c5fbf0ab-2fea-59a1-ad0e-4c2b4485d875",
               "title": "Execute",
-              "description": "\"$BASELINE_HOME/tools/checks/guardrail_logging_configured.sh\""
+              "description": "bash \"$BASELINE_HOME/tools/checks/guardrail_logging_configured.sh\""
             }
           ],
           "related-controls": {
@@ -624,7 +624,7 @@
             {
               "uuid": "bc808f09-fa0d-59ba-975e-8639cf0bf770",
               "title": "Execute",
-              "description": "\"$BASELINE_HOME/tools/checks/iac_present.sh\""
+              "description": "bash \"$BASELINE_HOME/tools/checks/iac_present.sh\""
             }
           ],
           "related-controls": {
@@ -706,7 +706,7 @@
             {
               "uuid": "13f5bb90-12d7-5d38-a76c-0c566e1662ba",
               "title": "Execute",
-              "description": "\"$BASELINE_HOME/tools/checks/least_functionality.sh\""
+              "description": "bash \"$BASELINE_HOME/tools/checks/least_functionality.sh\""
             }
           ],
           "related-controls": {
@@ -785,7 +785,7 @@
             {
               "uuid": "9bf79dcd-94e7-580d-8c13-bfac4ee071d9",
               "title": "Execute",
-              "description": "\"$BASELINE_HOME/tools/checks/mfa_enforced.sh\""
+              "description": "bash \"$BASELINE_HOME/tools/checks/mfa_enforced.sh\""
             }
           ],
           "related-controls": {
@@ -826,7 +826,7 @@
             {
               "uuid": "7aeb431d-f696-5057-b4ec-09377c85af37",
               "title": "Execute",
-              "description": "\"$BASELINE_HOME/tools/checks/model_registry_versioned.sh\""
+              "description": "bash \"$BASELINE_HOME/tools/checks/model_registry_versioned.sh\""
             }
           ],
           "related-controls": {
@@ -867,7 +867,7 @@
             {
               "uuid": "74e9d95e-bd7c-5164-9c3c-04f93634abc4",
               "title": "Execute",
-              "description": "\"$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh\""
+              "description": "bash \"$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh\""
             }
           ],
           "related-controls": {
@@ -949,7 +949,7 @@
             {
               "uuid": "be275430-6f06-54d0-8817-033c72613151",
               "title": "Execute",
-              "description": "\"$BASELINE_HOME/tools/checks/prompts_version_controlled.sh\""
+              "description": "bash \"$BASELINE_HOME/tools/checks/prompts_version_controlled.sh\""
             }
           ],
           "related-controls": {
@@ -1110,7 +1110,7 @@
             {
               "uuid": "0dcbde85-8250-5b6c-bd58-b30ad3082977",
               "title": "Execute",
-              "description": "\"$BASELINE_HOME/tools/checks/tls_minimum_version.sh\""
+              "description": "bash \"$BASELINE_HOME/tools/checks/tls_minimum_version.sh\""
             }
           ],
           "related-controls": {
@@ -1146,7 +1146,7 @@
     "reviewed-controls": {
       "control-selections": [
         {
-          "description": "Controls reachable through the Baseline crosswalk at the version named in metadata. Excluded as not applicable \u2014 BL-SC-02 (sc-12, sc-28, sc-28.1): no justification recorded; BL-CP-01 (cp-10, cp-9): No persistent state is held in this boundary; the datastore is assessed under a separate boundary with its own artifact.",
+          "description": "Controls reachable through the Baseline crosswalk at the version named in metadata. Excluded as not applicable \u2014 BL-CP-01 (cp-10, cp-9): No persistent state is held in this boundary; the datastore is assessed under a separate boundary with its own artifact.",
           "include-controls": [
             {
               "control-id": "ac-2"
@@ -1230,7 +1230,16 @@
               "control-id": "sa-9"
             },
             {
+              "control-id": "sc-12"
+            },
+            {
               "control-id": "sc-13"
+            },
+            {
+              "control-id": "sc-28"
+            },
+            {
+              "control-id": "sc-28.1"
             },
             {
               "control-id": "sc-8"
@@ -1257,15 +1266,6 @@
             },
             {
               "control-id": "cp-9"
-            },
-            {
-              "control-id": "sc-12"
-            },
-            {
-              "control-id": "sc-28"
-            },
-            {
-              "control-id": "sc-28.1"
             }
           ]
         }
