@@ -3,6 +3,54 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.7.3] — 2026-12-12
+
+**Three implementation statements in the Foundation's own record said things that were not
+true, and one of them had been untrue since it was written.** Found while bringing BL-CM-01
+up to date after the first automated deploy.
+
+- **BL-CM-02** said the self-validation check must pass before a change can land and that
+  the rules were enforced for administrators. Branch protection on `main` enforced neither:
+  it blocked force pushes and deletion, and nothing else. **BL-CM-01** said every change
+  lands through a pull request and that a failure blocks the merge — also unenforced.
+  The maintainer chose to make the claims true rather than reword them: `main` now requires
+  a pull request (no approvals, since there is one maintainer), requires the `validate`
+  check to pass, and applies both to administrators.
+- **BL-IA-02** said the system holds no credential. Since 0.7.0 it holds one — the deploy's
+  FTP password — and the statement now says so, with how it is scoped.
+- **BL-CM-01** now describes what it is actually about: the build and deploy are declared in
+  source, and the three things still configured by hand (the FTP sub-account, the
+  environment's branch rule, the secrets) are named rather than left out.
+
+**BL-CM-02 was reported as "not tested", not as the exception its statement described.**
+The branch-protection check needs GitHub's admin API, which the record is not generated
+with, so it was inconclusive and nothing stood in for it. The maintainer now attests the
+answer — *no*: `main` blocks direct pushes but requires no approving review, because there
+is one maintainer — so the record shows BL-CM-02 as the exception the statement says it is.
+
+Foundation record at 0.7.3: 26 controls — 10 satisfied, 6 exceptions, 0 accepted
+deviations, 9 not applicable, 1 not tested. BL-CM-01 moved from exception to satisfied (by
+the deterministic check, not by attestation); BL-CM-02 moved from not tested to exception.
+
+The maintainer's attestation for `chk-iac-present` changes from *no* to *yes*: its own
+closing condition was "declaring the build and deploy", and run #3 of the deploy workflow
+did that end to end on 2026-12-12.
+
+**`chk-iac-present` now recognises an lftp reverse mirror as a deploy.** Its rule has always
+been that a CI job which demonstrably deploys counts, verified by content; its list of
+deploy commands simply did not include lftp, so it reported this repository's deploy as
+"none of them deploys anything", which was false. This check was once widened to improve
+this project's own score and passed on web server rules (introduced in 0.5.0, reverted in 0.6.0), so the change is held
+by a new self-test gate: five fixture repositories — one real deploy and four near-misses
+(lftp installed but unused, a mirror in a comment, tests only, `mirror` without lftp). Both
+directions were mutation-tested: reverting the detector fails the real deploy; widening it
+to "lftp alone" fails two near-misses. The change makes BL-CM-01 satisfied by a
+deterministic check rather than by attestation — which is why it is called out here.
+
+Also: the deploy's credential check names the secret to create (`CPANEL_FTP_HOST`), not the
+variable it is read into (`FTP_HOST`); and `/VERSION` is served as `text/plain` instead of
+downloading, via a `<Files>` rule in `.htaccess`.
+
 ## [0.7.2] — 2026-12-12
 
 **An independent review of the deploy before its first real run found two blockers, two

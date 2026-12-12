@@ -1,0 +1,15 @@
+{
+  "check": "chk-branch-protection",
+  "answer": "no",
+  "attested_by": "Ari Orlinsky, Maintainer",
+  "attested_on": "2026-12-12",
+  "evidence": [
+    {
+      "description": "Branch protection on main, as configured 2026-12-12: a pull request is required, the `validate` status check must pass, force pushes and deletion are blocked, and these apply to administrators. Required approving reviews: 0.",
+      "location": "https://github.com/baseline-foundation/baseline/settings/branches",
+      "collected_on": "2026-12-12"
+    }
+  ],
+  "scope_note": "Answered no because the check asks for at least one approving review, and none is required: the project has one maintainer, who cannot review their own changes. Direct pushes ARE blocked. Closing this means a second maintainer with merge rights.",
+  "expires": "2027-06-30"
+}

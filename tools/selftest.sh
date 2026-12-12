@@ -196,6 +196,39 @@ print("\n".join("  FAIL " + p for p in problems) if problems else "  ok   regist
 sys.exit(1 if problems else 0)
 PY
 
+step "11. chk-iac-present passes on a real deploy and on nothing less"
+# The check was once widened to improve this project's own score and passed on web
+# server rules. It now recognises an lftp reverse mirror as a deploy, because that is a
+# deploy. This gate holds the line: five fixture repositories, one that deploys and four
+# that only look as if they might. If a future change makes any of the four pass, it fails.
+python3 - <<'PY' || fail=1
+import os, subprocess, sys, tempfile
+home = os.getcwd()
+cases = [
+    ("an lftp reverse mirror", 0,
+     'jobs:\n  d:\n    steps:\n      - run: |\n          lftp -c "\n            open ftp://h;\n            mirror --reverse ./site ./ ;\n          "\n'),
+    ("lftp installed but never used", 2, "jobs:\n  d:\n    steps:\n      - run: sudo apt-get install -y lftp\n"),
+    ("a mirror only in a comment", 2, "jobs:\n  d:\n    steps:\n      - run: lftp --version\n      # later: mirror --reverse ./site ./\n"),
+    ("a workflow that only runs tests", 2, "jobs:\n  t:\n    steps:\n      - run: pytest\n"),
+    ("the word mirror without lftp", 2, "jobs:\n  d:\n    steps:\n      - run: echo mirror --reverse\n"),
+]
+problems = []
+for label, expect, body in cases:
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(os.path.join(d, ".github", "workflows"))
+        open(os.path.join(d, ".github", "workflows", "w.yml"), "w").write(body)
+        for cmd in (["git", "init", "-q"], ["git", "add", "-A"],
+                    ["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "x"]):
+            subprocess.run(cmd, cwd=d, check=True, capture_output=True)
+        r = subprocess.run(["bash", os.path.join(home, "tools/checks/iac_present.sh")], cwd=d,
+                           capture_output=True, text=True, env={**os.environ, "BASELINE_HOME": home})
+        if r.returncode != expect:
+            problems.append(f"{label}: exit {r.returncode}, expected {expect}")
+print("\n".join("  FAIL " + p for p in problems) if problems
+      else "  ok   passes on a real deploy; inconclusive on four near-misses")
+sys.exit(1 if problems else 0)
+PY
+
 rm -rf "$tmp"
 printf "\n%s\n" "$([ "$fail" -eq 0 ] && echo 'SELF-TEST PASSED' || echo 'SELF-TEST FAILED')"
 exit "$fail"

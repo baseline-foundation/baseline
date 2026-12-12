@@ -162,10 +162,12 @@ jobs:
           LFTP_PASSWORD: ${{ secrets.CPANEL_FTP_PASSWORD }}
         run: |
           set -euo pipefail
-          for v in FTP_HOST FTP_USER LFTP_PASSWORD; do
+          # Name the secret the maintainer creates, not the variable it is read into.
+          for pair in FTP_HOST:CPANEL_FTP_HOST FTP_USER:CPANEL_FTP_USER \
+                      LFTP_PASSWORD:CPANEL_FTP_PASSWORD; do
+            v="${pair%%:*}"; secret="${pair#*:}"
             if [ -z "${!v:-}" ]; then
-              echo "::error::secret ${v/LFTP_PASSWORD/CPANEL_FTP_PASSWORD} is not set in" \
-                   "the production environment"
+              echo "::error::secret $secret is not set in the production environment"
               exit 1
             fi
           done

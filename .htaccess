@@ -17,3 +17,9 @@ AddType text/yaml .yml
 AddType text/yaml .yaml
 AddType application/json .json
 AddType image/svg+xml .svg
+
+# VERSION has no extension, so no AddType above reaches it and Apache serves it as a
+# download. It is a one-line plain-text version marker; serve it as text.
+<Files "VERSION">
+  ForceType text/plain
+</Files>
