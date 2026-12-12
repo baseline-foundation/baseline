@@ -31,25 +31,53 @@ repository in one command.
 This is the same reasoning the Protocol applies to everything else — scope the claim to
 what you can actually defend — applied to our own credential.
 
-### The four gates
+### Two jobs, and only one holds the credential
+
+Validation installs compliance-trestle and its dependency tree from PyPI, unpinned. Any
+of those packages runs code on the machine that installs it — and could, for instance,
+put a fake `lftp` earlier on the `PATH` to catch the password on its way past. So the
+workflow has two jobs on two separate machines:
+
+- **validate** has no environment and no secrets. It runs the self-test, the reference
+  validator and OSCAL validation, builds the bundle, runs preflight, and hands on the
+  bundle's digest.
+- **publish** holds the credential and runs only this repository's own scripts, the
+  standard library, `lftp` from Ubuntu's signed archive and a pinned first-party
+  checkout. It rebuilds the bundle itself and refuses to publish unless the digest
+  matches the one the validate job approved.
+
+### The gates
 
 1. **The repository validates itself.** `tools/selftest.sh`, the reference validator and
    OSCAL validation through compliance-trestle. A site that fails the tooling it
    publishes has no business being published by it.
 2. **Preflight** (`tools/preflight-deploy.py`) refuses to publish a bundle that contains
-   anything credential-shaped, that is missing `.htaccess` or the entry point, that
-   includes `tools/` or `.github/`, or whose version strings disagree. There is no
+   anything credential-shaped *in a file of any type*, any file named like a key
+   (`.pem`, `.key`, `.env`, `id_rsa`…), that is missing `.htaccess` or the entry point,
+   that includes `tools/` or `.github/`, or whose version strings disagree. There is no
    warning level: a gate that can be ignored is not a gate. A credential published to a
    public web root cannot be unpublished, because it has already been fetched.
-3. **FTPS with no downgrade.** `ftp:ssl-force` refuses plaintext, `ssl-protect-data`
-   encrypts the data channel too, `ssl:verify-certificate` refuses an unverified peer.
-   The password reaches lftp through `LFTP_PASSWORD`, so it never appears in a command
-   line or the process table.
-4. **The live site is verified** (`tools/verify-deployment.py`): the published files are
+3. **Same bundle.** The publish job's digest must equal the validate job's.
+4. **Right directory.** Before writing anything, the publish job reads
+   `.well-known/baseline.json` through the FTP account and checks it names Baseline
+   Foundation and this site. cPanel defaults a new FTP account to a folder under
+   `public_html`, which on this hosting account is **orlinsky.com**; one wrong field would
+   otherwise mirror Baseline over another live site. If the account reaches anything
+   else, the run stops having written nothing.
+5. **Explicit FTPS with no downgrade.** `ftp://` with `ftp:ssl-force` (AUTH TLS on port
+   21; cPanel does not support implicit FTPS on 990), `ssl-protect-data` encrypts the
+   data channel too, `ssl:verify-certificate` refuses an unverified peer. The password
+   reaches lftp through `LFTP_PASSWORD`, so it never appears in a command line or the
+   process table.
+6. **The live site is verified** (`tools/verify-deployment.py`): the published files are
    fetched back and compared byte-for-byte with what was sent, media types are checked so
-   a missing `.htaccess` is caught, and `tools/` is confirmed *absent*. A deploy that
-   reports success because the upload did not error has checked the transport, not the
-   result.
+   a missing `.htaccess` is caught, and `tools/` is confirmed *absent* — where "could not
+   reach it" counts as a failure, not as absent. A deploy that reports success because
+   the upload did not error has checked the transport, not the result.
+
+Every one of these is held by `tools/selftest_deploy.py`, which runs on every push and
+fails if any is removed. Each of its checks was mutation-tested: break the line, watch
+the self-test fail.
 
 ### What is excluded, and why
 
@@ -64,17 +92,28 @@ it quarantined an upload once already. The toolkit is served from GitHub instead
 Done once, by a person, because it creates a credential:
 
 1. **cPanel → FTP Accounts.** Create an account with directory
-   `/home/orlictyo/thebaselinefoundation.org` and a generated password. Note the full
-   username — cPanel qualifies it, e.g. `deploy@thebaselinefoundation.org`.
-2. **GitHub → Settings → Environments → New environment → `production`.** Under
-   *Deployment branches*, restrict it to `main`. This is what stops a pull request,
-   including one from a fork, from reaching the credential.
-3. Add three **environment** secrets (not repository secrets):
-   `CPANEL_FTP_HOST` (`premium71.web-hosting.com`), `CPANEL_FTP_USER`,
+   `/home/orlictyo/thebaselinefoundation.org` and a generated password. cPanel pre-fills
+   the directory with a folder under `public_html` — **replace it**; `public_html` is
+   orlinsky.com. Note the full username — cPanel qualifies it, e.g.
+   `deploy@thebaselinefoundation.org`.
+2. **GitHub → Settings → Environments → `production`.** The environment already exists:
+   GitHub creates it automatically the first time a workflow names it, with **no branch
+   restriction**. Open it, and under *Deployment branches and tags* choose *Selected
+   branches and tags* and add `main`. The workflow also refuses other refs itself, but
+   this is what stops the credential being handed to anything else.
+3. Under that environment, add three **environment** secrets (not repository secrets):
+   `CPANEL_FTP_HOST` (`premium71.web-hosting.com` — the server's own name, which its TLS
+   certificate matches), `CPANEL_FTP_USER` (the full qualified username),
    `CPANEL_FTP_PASSWORD`.
+4. **Actions → deploy the site → Run workflow**, and watch it go green end to end before
+   trusting it.
 
 Rotate by changing the sub-account password in cPanel and updating the one secret.
 Nothing else depends on it.
+
+The directory check means the deploy can only *update* a site that is already there: it
+will not write into an empty document root. If the site ever has to be rebuilt from
+nothing, upload once by hand (below), then let the workflow take over.
 
 ### If it fails
 
@@ -95,6 +134,15 @@ python3 tools/verify-deployment.py /tmp/site     # same check CI uses
 
 The previous `index.html` from before automation is kept at
 `/home/orlictyo/_site-backups/`.
+
+### What the deploy does not do
+
+It does not delete. `mirror --reverse` uploads and overwrites, but a file removed from
+this repository stays on the server until someone removes it by hand. That is deliberate:
+cPanel keeps its own files in a document root — AutoSSL's `.well-known/acme-challenge/`,
+`cgi-bin/`, `error_log` — and a mirror that deleted whatever it did not send would break
+certificate renewal. The verifier checks named files, so a stale file elsewhere is not
+caught. When a page is retired from the repo, retire it from the server too.
 
 ## Repository
 

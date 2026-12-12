@@ -3,6 +3,56 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.7.2] — 2026-12-12
+
+**An independent review of the deploy before its first real run found two blockers, two
+security gaps and two more fail-open paths.** None had published anything — no run has
+reached the upload yet — but every one would have, or would have failed only by luck.
+
+Blockers — the deploy could not have worked:
+
+- **`ftps://` is implicit FTPS on port 990, which cPanel does not support.** It is now
+  `ftp://` with `ftp:ssl-force true`: explicit AUTH TLS on port 21, still refusing
+  plaintext, still encrypting the data channel, still verifying the certificate.
+- **The `production` environment already existed, with no branch restriction.** GitHub
+  creates an environment automatically the first time a workflow names it, so the 0.7.0
+  run made one. The setup instructions said to create it. Both jobs now also refuse any
+  ref but `main` themselves, so a manual dispatch from a branch cannot publish that
+  branch, whatever the settings page says.
+
+Security:
+
+- **Unpinned PyPI packages ran in the job that held the password.** Validation installs
+  compliance-trestle and its dependency tree; any of those runs code on its machine, and
+  the FTP password arrived in a later step on the same machine. The workflow is now two
+  jobs on two machines. Only the second holds the credential, and it runs nothing from a
+  package registry. It rebuilds the bundle and refuses to publish unless the digest
+  matches the one the first job approved — confirmed deterministic across builds.
+- **Nothing checked the FTP account was pointed at the right directory**, and cPanel's
+  default for a new FTP account is a folder under `public_html` — on this hosting account,
+  a different live site. The publish job now reads `.well-known/baseline.json` through the
+  account and refuses to write unless it names Baseline Foundation and this site.
+- No checkout leaves the job token in `.git/config`; `self-validate` declares read-only
+  permissions instead of inheriting the repository default.
+
+Fail-open paths, the class this project treats as most serious:
+
+- **Preflight scanned only an allowlist of text extensions.** A credential in a `.php`,
+  `.xml` or `.ini` file — anything nobody listed — shipped unread. Demonstrated: the old
+  preflight passed a `.php` containing an AWS-key-shaped string. It now scans every file,
+  and refuses any file named like a key (`.pem`, `.key`, `.env`, `id_rsa`…) outright.
+- **The verifier counted "could not reach it" as "confirmed absent"** for the paths that
+  must not be served. A timeout is not evidence a file is gone; it is now a failure.
+
+`tools/selftest_deploy.py` grows from 10 checks to 20, including a fake-site test of the
+verifier with a positive control. Gate 10 now checks the shell per job rather than per
+file, since one defaults block would otherwise vouch for a second job without one. Every
+new check was mutation-tested — eleven deliberate breakages, eleven caught.
+
+Not tested here: the two lftp commands. Installing lftp in the review sandbox was blocked,
+so their syntax is checked but not exercised. If either is wrong, the step fails before
+anything is written.
+
 ## [0.7.1] — 2026-12-12
 
 **0.7.0 said the site deploys itself. On its first run it did not, and the way it failed
