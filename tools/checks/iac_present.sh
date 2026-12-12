@@ -22,21 +22,17 @@ files=$(git ls-files || true)
 infra=$(baseline_infra_files "$files")
 
 # A pipeline counts only where it actually deploys. Verified by what the file does.
-pipelines=$(printf '%s\n' "$files" | grep -E '^(\.github/workflows/.*\.ya?ml|\.gitlab-ci\.ya?ml|\.circleci/config\.ya?ml|azure-pipelines\.ya?ml|Jenkinsfile|bitbucket-pipelines\.ya?ml)$' || true)
+pipelines=$(printf '%s\n' "$files" | grep -E '^(\.github/workflows/[^/]+\.ya?ml|\.gitlab-ci\.ya?ml|\.circleci/config\.ya?ml|azure-pipelines\.ya?ml|Jenkinsfile|bitbucket-pipelines\.ya?ml)$' || true)
 deploying=""
 if [ -n "$pipelines" ]; then
-  deploying=$(grep -rIlE '(terraform[[:space:]]+apply|kubectl[[:space:]]+apply|helm[[:space:]]+(upgrade|install)|aws[[:space:]]+(s3[[:space:]]+sync|cloudformation|ecs|lambda[[:space:]]+update)|gcloud[[:space:]]+(app|run|functions)[[:space:]]+deploy|az[[:space:]]+webapp|docker[[:space:]]+push|rsync[[:space:]].*(-e[[:space:]]*ssh|::)|scp[[:space:]]|ftp-deploy|deploy-pages|actions/deploy|serverless[[:space:]]+deploy|flyctl[[:space:]]+deploy|netlify[[:space:]]+deploy|vercel[[:space:]]+(deploy|--prod))' \
-    -- $pipelines 2>/dev/null || true)
-  # lftp's reverse mirror is an upload to a remote host — the deploy used by this project
-  # and by much of shared hosting. lftp scripts span lines, so the pattern above cannot see
-  # it: require both the tool and a reverse mirror outside a comment in the same file.
-  # Installing lftp, or mentioning a mirror in a comment, is not a deploy.
-  for wf in $pipelines; do
-    if grep -qE '^[^#]*\blftp\b' -- "$wf" 2>/dev/null \
-       && grep -qE '^[^#]*\bmirror[[:space:]]+(-R|--reverse)\b' -- "$wf" 2>/dev/null; then
-      deploying=$(printf '%s\n%s' "$deploying" "$wf")
-    fi
-  done
+  # Judged by _deploy_detect.py, which reads a GitHub workflow's structure and each
+  # command as shell. What it counts is deliberately narrow; its docstring lists how.
+  # Whole-file grepping counted all of those (see CHANGELOG 0.7.4).
+  command -v python3 >/dev/null 2>&1 || { echo "INCONCLUSIVE: python3 not on PATH, so CI definitions cannot be read"; exit 2; }
+  # One file per line, passed intact so a filename with spaces is not split. A crash in
+  # the detector counts nothing; the result is then inconclusive, never a pass.
+  deploying=$(printf '%s\n' "$pipelines" | tr '\n' '\0' \
+              | xargs -0 python3 "$BASELINE_HOME/tools/checks/_deploy_detect.py" || true)
 fi
 
 found=$(printf '%s\n%s\n' "$infra" "$deploying" | grep -v '^$' | sort -u || true)
@@ -50,8 +46,11 @@ fi
 echo "INCONCLUSIVE: no declaration of how this system is built or provisioned is tracked here."
 if [ -n "$pipelines" ]; then
   echo
-  echo "CI definitions exist but none of them deploys anything — they build or test only,"
-  echo "so they describe the pipeline rather than the running system:"
+  echo "CI definitions exist, but none was found to deploy: either they build or test only,"
+  echo "or the deploy is in a form this check does not read. Only GitHub Actions workflows"
+  echo "are read; other CI systems' files are listed here but never counted, because their"
+  echo "conditions are not parsed and a guess would be a false pass. An attestation is the"
+  echo "way to record a deploy this check cannot see:"
   printf '%s\n' "$pipelines" | head -6 | sed 's/^/  /'
 fi
 webconf=$(printf '%s\n' "$files" | grep -E '(^|/)(\.htaccess|nginx\.conf|Caddyfile|web\.config)$' || true)

@@ -10,12 +10,15 @@ bad()  { echo "  FAIL $1"; fail=1; }
 
 step "1. every JSON file parses"
 python3 - <<'PY' || fail=1
-import json, glob, sys
+import json, os, sys
+# os.walk, not glob: glob skips hidden folders, so .well-known/ was never parsed here.
+files = [os.path.join(d, n) for d, dirs, names in os.walk(".")
+         for n in names if n.endswith(".json") and "/.git/" not in d + "/"]
 bad=[]
-for f in glob.glob("**/*.json", recursive=True):
+for f in files:
     try: json.load(open(f))
     except Exception as e: bad.append(f"{f}: {e}")
-print("  ok   " + str(len(glob.glob('**/*.json', recursive=True))) + " JSON files parse" if not bad else "\n".join("  FAIL "+b for b in bad))
+print("  ok   " + str(len(files)) + " JSON files parse, hidden folders included" if not bad else "\n".join("  FAIL "+b for b in bad))
 sys.exit(1 if bad else 0)
 PY
 
@@ -171,7 +174,12 @@ sys.exit(1 if problems else 0)
 PY
 
 step "9. the deploy gates actually work"
-python3 tools/selftest_deploy.py || fail=1
+# env -u: the workflow-only switch exists for the mutation runner; it must never shorten
+# this gate, whatever the caller's environment says.
+env -u SELFTEST_DEPLOY_ONLY python3 tools/selftest_deploy.py || fail=1
+# The gate above is itself tested: each mutation breaks one protection in a scratch copy,
+# and the gate must fail on every one. A gate nobody has tried to fool is a claim.
+env -u SELFTEST_DEPLOY_ONLY python3 tools/selftest_mutations.py || fail=1
 
 step "10. registry entries match their artifacts"
 python3 - <<'PY' || fail=1
@@ -199,24 +207,99 @@ PY
 step "11. chk-iac-present passes on a real deploy and on nothing less"
 # The check was once widened to improve this project's own score and passed on web
 # server rules. It now recognises an lftp reverse mirror as a deploy, because that is a
-# deploy. This gate holds the line: five fixture repositories, one that deploys and four
-# that only look as if they might. If a future change makes any of the four pass, it fails.
+# deploy. This gate holds the line: fixture repositories that really deploy, and many more
+# that only look as if they might. If a future change makes any near-miss pass, it fails.
 python3 - <<'PY' || fail=1
 import os, subprocess, sys, tempfile
 home = os.getcwd()
+REAL = open(os.path.join(home, ".github/workflows/deploy.yml"), encoding="utf-8").read()
 cases = [
-    ("an lftp reverse mirror", 0,
+    # Positive controls — a gate that rejects everything proves nothing.
+    ("this repository's real deploy.yml", 0, REAL),
+    ("an lftp reverse mirror to ftp://", 0,
      'jobs:\n  d:\n    steps:\n      - run: |\n          lftp -c "\n            open ftp://h;\n            mirror --reverse ./site ./ ;\n          "\n'),
+    ("an scp deploy", 0, "jobs:\n  d:\n    steps:\n      - run: scp -r site/ deploy@host:/var/www\n"),
+    ("an lftp heredoc deploy", 0,
+     "jobs:\n  d:\n    steps:\n      - run: |\n          lftp <<EOF\n          open ftp://h\n          mirror -R site ./\n          EOF\n"),
+    ("a kubectl deploy whose condition follows run:", 0,
+     "jobs:\n  d:\n    steps:\n      - run: kubectl apply -f k8s/\n        if: github.ref == 'refs/heads/main'\n"),
+    # Near-misses. Each one passed in 0.7.3 or before (the first four are from 0.7.3's own
+    # gate; the rest were found by the 0.7.4 independent review).
     ("lftp installed but never used", 2, "jobs:\n  d:\n    steps:\n      - run: sudo apt-get install -y lftp\n"),
     ("a mirror only in a comment", 2, "jobs:\n  d:\n    steps:\n      - run: lftp --version\n      # later: mirror --reverse ./site ./\n"),
     ("a workflow that only runs tests", 2, "jobs:\n  t:\n    steps:\n      - run: pytest\n"),
     ("the word mirror without lftp", 2, "jobs:\n  d:\n    steps:\n      - run: echo mirror --reverse\n"),
+    ("a test workflow whose name mentions lftp mirror", 2,
+     'name: "lftp mirror -R docs"\njobs:\n  t:\n    steps:\n      - run: pytest\n'),
+    ("lftp and an echoed mirror in separate steps", 2,
+     'jobs:\n  d:\n    steps:\n      - run: lftp --version\n      - run: echo "mirror --reverse ./site ftp://h/"\n'),
+    ("a real lftp deploy in a job switched off", 2,
+     'jobs:\n  d:\n    if: false\n    steps:\n      - run: |\n          lftp -c "open ftp://h; mirror --reverse ./site ./"\n'),
+    ("an lftp dry run", 2,
+     'jobs:\n  d:\n    steps:\n      - run: lftp -c "open ftp://h; mirror -R --dry-run ./site ./"\n'),
+    ("an lftp mirror to a local file:// target", 2,
+     'jobs:\n  d:\n    steps:\n      - run: lftp -c "open file:///tmp/x; mirror -R ./site ./"\n'),
+    ("an scp deploy that is only a comment", 2,
+     "jobs:\n  t:\n    steps:\n      - run: pytest\n      # TODO: scp the build somewhere\n"),
+    # Found by the second 0.7.4 review: the first rewrite of the detector still passed these.
+    ("an echoed kubectl apply", 2, 'jobs:\n  d:\n    steps:\n      - run: echo "TODO: kubectl apply -f k8s/"\n'),
+    ("a step switched off by an if: written after run:", 2,
+     'jobs:\n  d:\n    steps:\n      - run: lftp -c "open ftp://h; mirror -R ./site ./"\n        if: false\n'),
+    ("a job switched off by an if: written after steps:", 2,
+     "jobs:\n  d:\n    steps:\n      - run: kubectl apply -f k\n    if: false\n"),
+    ("a quoted false condition", 2, 'jobs:\n  d:\n    steps:\n      - if: "false"\n        run: kubectl apply -f k\n'),
+    ("an expression that is always false", 2,
+     "jobs:\n  d:\n    steps:\n      - if: ${{ false && true }}\n        run: kubectl apply -f k\n"),
+    ("kubectl apply --dry-run", 2, "jobs:\n  d:\n    steps:\n      - run: kubectl apply --dry-run=client -f k\n"),
+    ("a deploy command inside a heredoc that is only data", 2,
+     "jobs:\n  d:\n    steps:\n      - run: |\n          cat <<EOF > notes.txt\n          kubectl apply -f k\n          EOF\n"),
+    ("a mirror in an inline comment", 2,
+     "jobs:\n  d:\n    steps:\n      - run: lftp --version  # mirror -R ./site ftp://h/\n"),
+    ("scp to this machine", 2, "jobs:\n  d:\n    steps:\n      - run: scp a localhost:/tmp\n"),
+    ("an rsync dry run", 2, "jobs:\n  d:\n    steps:\n      - run: rsync -azn site/ deploy@h:/srv/\n"),
+    # Found by the third review (the second of the fixes).
+    ("a step switched off with a quoted key", 2,
+     'jobs:\n  d:\n    steps:\n      - "if": false\n        run: rsync -az site/ deploy@h:/srv/\n'),
+    ("a condition that is never true", 2, "jobs:\n  d:\n    steps:\n      - if: ${{ !true }}\n        run: kubectl apply -f k\n"),
+    ("a deploy inside a shell if false", 2,
+     "jobs:\n  d:\n    steps:\n      - run: |\n          if false; then\n            rsync -az site/ deploy@h:/srv/\n          fi\n"),
+    ("a deploy after exit 0", 2,
+     "jobs:\n  d:\n    steps:\n      - run: |\n          exit 0\n          rsync -az site/ deploy@h:/srv/\n"),
+    ("a deploy in a function never called", 2,
+     "jobs:\n  d:\n    steps:\n      - run: |\n          deploy() {\n            rsync -az site/ deploy@h:/srv/\n          }\n"),
+    ("a deploy in a <<\\EOF heredoc", 2,
+     "jobs:\n  d:\n    steps:\n      - run: |\n          cat <<\\EOF\n          kubectl apply -f k\n          EOF\n"),
+    ("scp to 127.0.0.2", 2, "jobs:\n  d:\n    steps:\n      - run: scp a 127.0.0.2:/tmp\n"),
+    # Found by the fourth review.
+    ("a condition that compares constants", 2, "jobs:\n  d:\n    steps:\n      - if: 1 == 2\n        run: kubectl apply -f k\n"),
+    ("a condition given by a YAML alias", 2, "jobs:\n  d:\n    steps:\n      - if: *off\n        run: kubectl apply -f k\n"),
+    ("a deploy behind true ||", 2, "jobs:\n  d:\n    steps:\n      - run: true || rsync -az site/ deploy@h:/srv/\n"),
+    ("a deploy behind false && and a line break", 2,
+     "jobs:\n  d:\n    steps:\n      - run: |\n          false &&\n            rsync -az site/ deploy@h:/srv/\n"),
+    ('a deploy in a <<"END-X" heredoc', 2,
+     'jobs:\n  d:\n    steps:\n      - run: |\n          cat <<"END-X"\n          kubectl apply -f k\n          END-X\n'),
+    ("a job that needs a switched-off job", 2,
+     "jobs:\n  a:\n    if: false\n    steps:\n      - run: make\n  d:\n    needs: a\n    steps:\n      - run: kubectl apply -f k\n"),
+    ("a workflow only pull requests can start", 2,
+     "on: [pull_request]\njobs:\n  d:\n    steps:\n      - run: kubectl apply -f k\n"),
+    ("rsync to [::1]", 2, "jobs:\n  d:\n    steps:\n      - run: rsync -az site/ 'd@[::1]:/srv/'\n"),
+    ("a step run by python, not a shell", 2,
+     "jobs:\n  d:\n    steps:\n      - shell: python\n        run: kubectl apply -f k\n"),
+    ("a step whose workflow-wide shell is python", 2,
+     "defaults:\n  run:\n    shell: python\njobs:\n  d:\n    steps:\n      - run: rsync -az site/ d@h:/srv/\n"),
+    ("a workflow in a subfolder GitHub never runs", 2,
+     "jobs:\n  d:\n    steps:\n      - run: kubectl apply -f k\n", "old/w.yml"),
 ]
 problems = []
-for label, expect, body in cases:
+for label, expect, body, *where in cases:
+    # Every fixture can be started by a push unless it says otherwise, so a near-miss is
+    # inconclusive for the reason it names, not because nothing could start it.
+    if not body.startswith("on:") and "\non:" not in body:
+        body = "on: push\n" + body
     with tempfile.TemporaryDirectory() as d:
-        os.makedirs(os.path.join(d, ".github", "workflows"))
-        open(os.path.join(d, ".github", "workflows", "w.yml"), "w").write(body)
+        path = os.path.join(d, ".github", "workflows", *(where[0] if where else "w.yml").split("/"))
+        os.makedirs(os.path.dirname(path))
+        open(path, "w").write(body)
         for cmd in (["git", "init", "-q"], ["git", "add", "-A"],
                     ["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "x"]):
             subprocess.run(cmd, cwd=d, check=True, capture_output=True)
@@ -225,7 +308,7 @@ for label, expect, body in cases:
         if r.returncode != expect:
             problems.append(f"{label}: exit {r.returncode}, expected {expect}")
 print("\n".join("  FAIL " + p for p in problems) if problems
-      else "  ok   passes on a real deploy; inconclusive on four near-misses")
+      else f"  ok   passes on {sum(1 for c in cases if c[1]==0)} real deploys; inconclusive on {sum(1 for c in cases if c[1]==2)} near-misses")
 sys.exit(1 if problems else 0)
 PY
 

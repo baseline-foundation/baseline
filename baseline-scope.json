@@ -167,20 +167,6 @@
     "BL-CM-03": "The boundary excludes the hosting account the site is served from, and that account is where this control's subject lives: the services running on the server and the ports it listens on are administered by the hosting provider, not by this project. What is inside the boundary \u2014 static files with no server-side execution and tooling with no third-party runtime dependency \u2014 has no service surface to reduce. Note what this exclusion does not claim: that the server is minimally configured. Nobody here can see that, and saying so would be asserting something we cannot check.",
     "BL-SC-02": "Everything the system holds at rest is published deliberately: the specification, the crosswalk, the check registry, the tooling and the site. There is no non-public data store in the boundary, so there is nothing whose confidentiality encryption at rest would protect. Note what this exclusion does NOT cover \u2014 the hosting account's own credentials sit outside this boundary and are the hosting provider's control, not ours."
   },
-  "deviations": {
-    "chk-ai-keys-not-in-source": [
-      {
-        "type": "false-positive",
-        "paths": [
-          "tools/selftest_deviations.py",
-          "examples/example-artifact.json"
-        ],
-        "justification": "The deviation self-test asserts that an accepted deviation never turns a failing check into a satisfied control. To do that it needs a check that genuinely fails, so it contains credential-shaped strings that are not credentials and never were \u2014 no provider ever issued them and no account exists to use them. The example artifact embeds the output of that self-test. The fixtures are not edited or moved to make the check pass, because a real key in a test file is still a real leaked key and teaching the check to skip test paths would hide it.",
-        "declared_by": "Ari Orlinsky, Maintainer",
-        "declared_on": "2026-12-11",
-        "expires": "2027-06-30"
-      }
-    ]
-  },
-  "$deviations_comment": "One deviation, for one check, covering two named files. The general secret check does not match these fixtures, so no deviation is declared for it \u2014 a deviation standing against a check that passes is clutter at best and a quiet licence at worst, and the report now flags any that are declared but unused."
+  "deviations": {},
+  "$deviations_comment": "None declared. The one declared on 2026-12-11 against chk-ai-keys-not-in-source (test fixtures) was withdrawn by the maintainer in 0.7.4: the check passes, because the deviation self-test builds its fixture at run time and the source holds no credential-shaped literal. A deviation standing against a check that passes is clutter at best and a quiet licence at worst, and the report flags any that are declared but unused."
 }

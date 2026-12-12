@@ -3,6 +3,162 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.7.4] — 2026-12-12
+
+**An independent review of 0.7.2 and 0.7.3 found that several of their claims were wrong,
+and that the self-test they relied on was weaker than it said.** The reviewer was a
+separate AI agent with no access to how the work was done, asked to find what was false
+rather than confirm what was true. The fixes were then reviewed the same way, three
+times, by fresh reviewers. Each blocked the draft in front of it. The second found that four of the
+draft's claims were overstated in the very way the first review had objected to, and that
+the self-test missed 18 of 20 real breakages it tried. The third found 17 of 18 more, mostly
+through gaps in how the self-test ran the gates. The fourth found no way for a bad bundle
+to reach the site, but found five more untested breakages, more detector cases and five
+false claims, and its check of the fixes found two more of each. All four rounds are folded in here. The
+maintainer has asked for a review like this before any change is proposed for merge. That
+is a practice he follows, not something the repository enforces.
+
+The lesson is the one this project asks of others: a claim of completeness about a check
+was wrong each time it was made. What follows names what is tested, and the self-test's
+coverage is stated as a list of breakages it catches, not as an assurance that none
+remain.
+
+What was claimed, and was not so:
+
+- **"Both jobs refuse any ref but `main` themselves, whatever the settings page says"**
+  (0.7.2). A branch runs its own copy of the workflow, so a check written in the workflow
+  can be edited away by whoever writes the branch. The control is the environment's branch
+  rule in GitHub settings. The workflow's conditions stop accidents only. The workflow,
+  DEPLOY.md and the self-test now say so.
+- **"Every new check was mutation-tested — eleven deliberate breakages, eleven caught"**
+  (0.7.2). This was true of those eleven, and it was read as more. Most of the self-test's
+  checks confirmed that some text was present, not that the gate did anything. The first three
+  reviews found 44 ways to break a gate and keep the self-test green (9, then 18, then 17),
+  and the fourth found more.
+- **"Byte-for-byte"** (0.7.2, 0.7.3). The verifier compared 6 of the site's 114 files.
+- **Preflight could be walked past.**
+  - It judged only the first credential-shaped string on a line, so a redacted example
+    hid a real credential after it. Minified files are one line long.
+  - It ignored symbolic links.
+  - It did not know Stripe or Google API keys, `.git-credentials`, a credential written
+    as JSON (`"password": "…"`) or as an env file line (`PASSWORD=…`), or UTF-16 text.
+  - It excused any match that contained `<redacted>` anywhere.
+  - Its version check passed when a version was missing.
+- **The self-test missed two ways to trigger the deploy:** `pull_request_target`, and the
+  flow-style `on: [push, pull_request_target]`.
+- **`chk-iac-present` passed on a deploy tool that was only mentioned.** That covered a
+  step name, an `echo`, a comment, a heredoc that is only data, a job or step switched off
+  by an `if:` (written in any order, with a quoted key, or as an expression that is never
+  true), shell logic that never reaches the command, a `--dry-run`, and a target that is
+  this machine. Two rewrites of its detector in this release still passed some of these;
+  the reviews found them. The check's definition did not mention the deploy-pipeline
+  rule it had applied since 0.7.3.
+
+Changed:
+
+- **`tools/preflight-deploy.py`:**
+  - judges every match on a line;
+  - refuses symbolic links, files named `.env*` or `wp-config.php`, and files that begin
+    with a compressed-archive signature — compressed data that does not begin a file
+    (a zip appended to an image, a raw zlib stream, WOFF2) is not detected;
+  - reads UTF-16 of either byte order by its byte-order mark;
+  - adds the missing credential shapes and file names, and matches a credential key with
+    a prefix or suffix (`DB_PASSWORD=`, `client_secret:`, `AWS_SECRET_ACCESS_KEY=`) —
+    values shorter than 12 characters or containing spaces are still not caught;
+  - lets a published example or redaction marker excuse a match only if, with it
+    removed, what remains no longer looks like a credential;
+  - fails when any version string is missing.
+
+  It states what it still cannot see: text compressed inside another format (a PNG text
+  chunk, a PDF stream), and other encodings.
+- **`tools/verify-deployment.py`:**
+  - compares **every file in the bundle** byte for byte with the live site. The one
+    exception is `.htaccess`, which Apache never serves.
+  - probes every file git tracks under `tools/` and `.github/`, counts only HTTP 403,
+    404 or 410 as absent, and fails if it cannot list them. `CNAME`, `.nojekyll` and
+    `.gitignore` are probed too.
+
+  It does not list the server. A file left there by an older release, and no longer in
+  the bundle, is still not seen.
+- **`.github/workflows/deploy.yml`:**
+  - refuses to publish unless the commit is still the head of `main`, so re-running an old
+    deploy cannot put old code back over new;
+  - searches the bundle for the deploy password itself before sending anything, and
+    treats a search that could not run as a failure;
+  - rejects a credential containing a line break;
+  - keeps every `${{ }}` expression out of its scripts, so what runs on GitHub is what
+    the self-test runs.
+- **`tools/build-site-bundle.sh`:**
+  - ships the files git tracks, read from the working tree (in CI, a clean checkout of the
+    commit);
+  - refuses to build when a tracked file is missing, when the folder is not a git
+    checkout, or when the repository contains a submodule;
+  - excludes `tools/` only at the top level;
+  - resolves its output path before changing directory, and refuses one inside the
+    repository or containing it. A relative path used to resolve against the repository, so
+    `build-site-bundle.sh catalog` deleted `catalog/`.
+- **`tools/checks/_deploy_detect.py`** (new) is deliberately narrow, and each narrowing
+  errs toward "does not count", which the check reports as inconclusive:
+  - Only GitHub Actions workflows are read, only those with a push trigger, and only those
+    directly in `.github/workflows/` (GitHub ignores subfolders). Branch filters are not
+    evaluated, so a push trigger that matches no branch still counts — a stated gap. A
+    job that needs a switched-off job is switched off; a step whose shell, or whose job's
+    or workflow's default shell, is not bash or sh does not count. A job's matrix is not expanded, so a job with an empty matrix still counts — a
+    stated gap. Other CI systems' pipelines are listed but no longer counted, because
+    their conditions are not parsed. This is a change: before
+    0.7.4 a GitLab or Jenkins file passed if a deploy command appeared anywhere in it.
+  - A job or step with an `if:` counts only when the condition is a recognised branch or
+    event test, `success()` or `always()`.
+  - Only commands at the top level of a step's script count: not inside an `if`, loop,
+    `case` or function, not after `exit`, not behind `true ||` or `false &&`, including
+    across a line break.
+  - Deploy tools are recognised in their plain forms. Global options before the
+    subcommand, wrappers such as `npx`, and `lftp -e`/`-f` are not, and are listed in its
+    docstring.
+
+  `iac_present.sh` uses it, passes filenames intact, and is inconclusive — never a pass —
+  without Python. The check's definition and its output now state the rule and point to
+  attestation for a deploy it cannot see.
+- **`tools/selftest_deploy.py`** now runs the gates instead of reading them:
+  - It extracts each gate step's own shell from the workflow and runs it with GitHub's
+    shell flags and standard environment variables, under both events that can start the
+    workflow. Stand-ins for `git`, `grep` and preflight refuse any call but the reviewed
+    one; the `lftp` stand-in accepts only a single `-c` script, whose commands are checked
+    one by one. Each gate is run against inputs it must accept and inputs it must
+    refuse. What it cannot reproduce is GitHub itself: the runner image, and the
+    environment's branch rule.
+  - It requires each lftp session to run exactly the reviewed commands.
+  - It requires the publish and validating jobs' steps in an exact order, with no step
+    switched off.
+  - It requires each gate to receive exactly the secret or output it was reviewed with.
+  - It requires the lftp settings to be exactly the reviewed set.
+  - It plants every credential shape, file name, encoding and version fault preflight
+    claims to catch.
+  - It drives the verifier against a fake site that serves the toolkit, drops files and
+    alters files of each type, and once over real HTTP against a local server.
+  - It confirms the bundle digest changes when one byte or one file name does.
+  - It builds from scratch copies to prove the builder's rules.
+- **`tools/selftest_mutations.py`** (new) breaks one protection at a time in a scratch
+  copy — 91 of them, every one the reviews found included, except one that turned out not
+  to break anything (giving the target check's `site` lookup a default still stops the
+  step one line later, where the field is read directly). The self-test must report a
+  failure on each; a crash does not count as noticing. It runs as part of
+  `tools/selftest.sh`. Passing shows the self-test catches these breakages, not that no
+  other breakage exists.
+- **Self-test gate 11** now holds five real deploys and thirty-eight near-misses, every
+  one from the reviews included.
+- **Self-test step 1** now parses JSON in hidden folders too; `.well-known/` had been
+  skipped.
+- **DEPLOY.md:**
+  - stale lines corrected: the toolkit is not served from the site, and validation runs
+    on pull requests and pushes to `main`, not on every push;
+  - three limits recorded: the required check — the workflow, `tools/selftest.sh` and the
+    self-tests — is defined by the pull request it judges; the validator runs over this
+    repository with `--fail-on never`; and the head-of-`main` check reads the repository
+    without a token, so it works only while the repository is public.
+- **README** links to `tools/` now point to GitHub, since the site does not serve that
+  folder.
+
 ## [0.7.3] — 2026-12-12
 
 **Three implementation statements in the Foundation's own record said things that were not

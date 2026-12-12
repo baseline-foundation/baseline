@@ -10,8 +10,10 @@ name: deploy the site
 #     not orlinsky.com, not datumweather.com, not mail, not databases. The main cPanel
 #     password is never used here and must never be put in a secret.
 #  2. It lives in the `production` GitHub Environment, not in repository secrets, and
-#     that environment is restricted to the `main` branch. Both jobs also refuse to run
-#     on any other ref, so the restriction does not rest on a settings page alone.
+#     that environment is restricted to the `main` branch. THAT SETTING IS THE CONTROL.
+#     The `if: github.ref == 'refs/heads/main'` lines below only stop an accidental run:
+#     a run on another branch uses that branch's copy of this file, which can delete
+#     them. (0.7.2 claimed otherwise; the 0.7.4 independent review caught it.)
 #  3. This workflow runs on `push` to main and on manual dispatch. It deliberately does
 #     NOT run on `pull_request`, which is the usual way a secret leaves a repository.
 #  4. TWO JOBS, and only the second holds the credential. Validation installs
@@ -32,8 +34,10 @@ name: deploy the site
 #  8. Every job can read the repository and nothing else, and no checkout leaves the
 #     job's token on disk.
 #
-# A green run means the live site was compared with what was sent and matched, not
-# merely that an upload returned no error.
+# A green run means every file in the bundle was fetched back from the live site and
+# matched what was sent, byte for byte (.htaccess, which Apache never serves, excepted),
+# and every tracked file under tools/ and .github/ was confirmed not served — not merely
+# that an upload returned no error.
 
 on:
   push:
@@ -152,6 +156,19 @@ jobs:
           fi
           echo "bundle matches the approved digest ${BUILT:0:16}…"
 
+      # A re-run of an old run would otherwise republish an old commit and verify green
+      # against its own old bundle — a silent rollback. Only the head of main is published.
+      - name: Confirm this commit is still the head of main
+        run: |
+          set -euo pipefail
+          head="$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | cut -f1)"
+          if [ -z "$head" ] || [ "$head" != "$GITHUB_SHA" ]; then
+            echo "::error::this run is for ${GITHUB_SHA:0:12}, but main is at ${head:0:12} —"\
+                 "refusing to publish anything but the head of main"
+            exit 1
+          fi
+          echo "publishing the head of main, ${GITHUB_SHA:0:12}"
+
       - name: Install lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
@@ -172,9 +189,30 @@ jobs:
             fi
           done
           case "$FTP_HOST$FTP_USER" in
-            *[\'\"\;\&\|\$\`\ ]*)
+            *[\'\"\;\&\|\$\`\ ]*|*$'\n'*|*$'\r'*)
               echo "::error::host or user contains a character that is not valid here"
               exit 1 ;;
+          esac
+
+      # Pattern scans catch things shaped like credentials. This catches the one credential
+      # that matters most, verbatim, whatever its shape. The password reaches grep through a
+      # file descriptor, never as an argument, so it is not visible in the process table.
+      - name: Refuse a bundle that contains the deploy password
+        env:
+          LFTP_PASSWORD: ${{ secrets.CPANEL_FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          # grep exits 0 on a match, 1 on none, and 2 when it could not search. Only 1 is
+          # a pass: a search that could not run is not evidence of a clean bundle.
+          [ -d "$RUNNER_TEMP/site" ] || { echo "::error::no bundle to search."; exit 1; }
+          rc=0
+          grep -rqF -f <(printf '%s\n' "$LFTP_PASSWORD") -- "$RUNNER_TEMP/site" || rc=$?
+          case "$rc" in
+            0) echo "::error::the bundle contains the deploy password verbatim. Nothing was written."
+               exit 1 ;;
+            1) echo "the deploy password appears nowhere in the bundle" ;;
+            *) echo "::error::could not search the bundle for the deploy password (grep exit $rc). Nothing was written."
+               exit 1 ;;
           esac
 
       # Read before write. If the FTP account's directory is wrong — cPanel's default puts

@@ -25,8 +25,8 @@ a relationship with the Baseline Foundation.
 | Run it today | [`ADOPTING.md`](ADOPTING.md) |
 | See the output an assessor gets | [`examples/example-report.md`](examples/example-report.md) · [`examples/oscal/`](examples/oscal/) |
 | See who has published results | [`registry/`](registry/) |
-| Know what changed since last time | [`tools/baseline-diff.py`](tools/baseline-diff.py) |
-| Check the OSCAL output yourself | [`tools/validate_oscal.py`](tools/validate_oscal.py) |
+| Know what changed since last time | [`tools/baseline-diff.py`](https://github.com/baseline-foundation/baseline/blob/main/tools/baseline-diff.py) |
+| Check the OSCAL output yourself | [`tools/validate_oscal.py`](https://github.com/baseline-foundation/baseline/blob/main/tools/validate_oscal.py) |
 | Run everything at once | `bash tools/selftest.sh` |
 | Discover everything programmatically | [`/.well-known/baseline.json`](.well-known/baseline.json) |
 | Use the marks | [`brand/BRAND.md`](brand/BRAND.md) |
