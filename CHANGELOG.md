@@ -3,6 +3,40 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.7.1] — 2026-12-12
+
+**0.7.0 said the site deploys itself. On its first run it did not, and the way it failed
+was worse than the failure.** The preflight step was written as
+
+```
+python3 tools/preflight-deploy.py "$RUNNER_TEMP/site" | tee -a "$GITHUB_OUTPUT"
+```
+
+GitHub's implicit shell on Linux is `bash -e`, which does **not** set `pipefail`. In a
+pipeline, the step's exit status is the last command's — `tee`'s — which is always 0. So a
+preflight that *failed* would have been reported as passed and the upload would have gone
+ahead. That is a false pass in the one gate whose entire purpose is to stop a bad bundle
+reaching the web root, and a gate that can silently report success is worse than no gate,
+because it is trusted.
+
+The run that exposed it failed for an unrelated reason: `tee -a "$GITHUB_OUTPUT"` appended
+every line of preflight's output, including the human-readable `preflight ok: 113 files,
+tree digest d50ae4fb…`, which is not `KEY=value`, so GitHub rejected the output file. The
+preflight itself had passed. Had its output happened to be key-value only, the defect would
+have stayed hidden until the first genuinely bad bundle — and then published it.
+
+- **Every job that runs a shell command now names its shell** (`shell: bash` at the job's
+  defaults), which gets `bash -eo pipefail`. All three workflows.
+- **The preflight step reads its one output deliberately** rather than piping the whole
+  stream into `$GITHUB_OUTPUT`, and fails if `BUNDLE_DIGEST` is absent rather than
+  publishing with an empty digest in the record.
+- **`tools/selftest_deploy.py` gate 10** fails the build if any workflow runs commands
+  without naming bash. Checking for the declaration is exact; hunting for unguarded pipes
+  by pattern is not.
+
+Nothing was published during the failed run, which is what the design intended: a preflight
+failure means nothing was uploaded and the live site is untouched.
+
 ## [0.7.0] — 2026-12-12
 
 **The site deploys itself.** A push to `main` publishes thebaselinefoundation.org, with
