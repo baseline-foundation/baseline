@@ -162,6 +162,44 @@ if os.path.isdir(WORKFLOW_DIR):
     else:
         notes.append("every action in every workflow is pinned to a commit SHA")
 
+# 10. Every job that runs a shell command names its shell.
+#
+# This gate exists because of a real failure, not a hypothetical one. GitHub's implicit
+# shell on Linux is `bash -e`, which does not set pipefail. The deploy's preflight step
+# was written as
+#
+#     python3 tools/preflight-deploy.py "$dir" | tee -a "$GITHUB_OUTPUT"
+#
+# so the step's exit status was tee's, always 0. A preflight that FAILED would have been
+# reported as passed and the upload would have gone ahead — a false pass in the one gate
+# whose whole purpose is to stop a bad bundle. The run that exposed it only failed by
+# luck, on an unrelated output-format error.
+#
+# Naming the shell (`shell: bash`, at the job's defaults or on the step) gets
+# `bash -eo pipefail`, where a failure anywhere in a pipeline fails the step. Checking
+# for the declaration is exact; trying to find unguarded pipes by pattern is not.
+if os.path.isdir(WORKFLOW_DIR):
+    unguarded = []
+    for name in sorted(os.listdir(WORKFLOW_DIR)):
+        if not name.endswith((".yml", ".yaml")):
+            continue
+        wf = open(os.path.join(WORKFLOW_DIR, name), encoding="utf-8").read()
+        if not re.search(r"^\s*(-\s+)?run:", wf, re.M):
+            continue                       # nothing runs a shell here
+        declares_default = re.search(
+            r"^\s*defaults:\s*\n\s*run:\s*\n\s*shell:\s*bash\s*$", wf, re.M)
+        runs = len(re.findall(r"^\s*(?:-\s+)?run:", wf, re.M))
+        per_step = len(re.findall(r"^\s*shell:\s*bash\s*$", wf, re.M))
+        if not declares_default and per_step < runs:
+            unguarded.append(name)
+    if unguarded:
+        problems.append(
+            "workflows run shell commands without naming the shell, so they get "
+            "`bash -e` with no pipefail and a failing command in a pipeline is "
+            "reported as success: " + ", ".join(unguarded))
+    else:
+        notes.append("every workflow that runs commands names bash, so pipefail is on")
+
 if problems:
     print(f"  FAIL deploy pipeline: {len(problems)} problem(s)")
     for p in problems:
