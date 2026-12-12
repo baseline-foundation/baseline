@@ -1,9 +1,9 @@
 {
   "assessment-results": {
-    "uuid": "5c39b8ad-18bf-5ee4-be5d-3914fa30dd2d",
+    "uuid": "0839741e-174b-563b-9292-d455b900d6a8",
     "metadata": {
       "title": "acme-api \u2014 assessment results (Baseline)",
-      "last-modified": "2026-12-11T17:51:43+00:00",
+      "last-modified": "2026-12-12T01:52:35+00:00",
       "version": "0.2.0",
       "oscal-version": "1.2.3"
     },
@@ -12,11 +12,11 @@
     },
     "results": [
       {
-        "uuid": "b9fed226-a179-5cc4-be60-a9eeb4e8c9b2",
+        "uuid": "6588838a-b5bb-55d7-a718-f58a6f51fedd",
         "title": "Baseline validator run",
-        "description": "Automated and attested assessment of acme-api at commit d0a8e4ec6338bec8763c06367d52bec1fc85f2d2, executed self-hosted. Coverage: point-in-time.",
-        "start": "2026-12-11T17:51:43+00:00",
-        "end": "2026-12-11T17:51:43+00:00",
+        "description": "Automated and attested assessment of acme-api at commit c438f5a0e74e909da8748c25de300eb475f9f36d, executed self-hosted. Coverage: point-in-time.",
+        "start": "2026-12-12T01:52:33+00:00",
+        "end": "2026-12-12T01:52:35+00:00",
         "props": [
           {
             "name": "baseline-tier",
@@ -40,7 +40,7 @@
         "reviewed-controls": {
           "control-selections": [
             {
-              "description": "Controls reachable through the Baseline crosswalk. Excluded as not applicable \u2014 BL-SC-02 (sc-12, sc-28, sc-28.1): no justification recorded; BL-CP-01 (cp-10, cp-9): No persistent state is held in this boundary; the datastore is assessed under a separate boundary with its own artifact.",
+              "description": "Controls reachable through the Baseline crosswalk. Excluded as not applicable \u2014 BL-CP-01 (cp-10, cp-9): No persistent state is held in this boundary; the datastore is assessed under a separate boundary with its own artifact.",
               "include-controls": [
                 {
                   "control-id": "ac-2"
@@ -124,7 +124,16 @@
                   "control-id": "sa-9"
                 },
                 {
+                  "control-id": "sc-12"
+                },
+                {
                   "control-id": "sc-13"
+                },
+                {
+                  "control-id": "sc-28"
+                },
+                {
+                  "control-id": "sc-28.1"
                 },
                 {
                   "control-id": "sc-8"
@@ -151,15 +160,6 @@
                 },
                 {
                   "control-id": "cp-9"
-                },
-                {
-                  "control-id": "sc-12"
-                },
-                {
-                  "control-id": "sc-28"
-                },
-                {
-                  "control-id": "sc-28.1"
                 }
               ]
             }
@@ -167,7 +167,7 @@
         },
         "observations": [
           {
-            "uuid": "8feec134-8651-5f7e-9e83-98c5b0db02c3",
+            "uuid": "00756646-7eaf-5636-9053-1f6498eb29f4",
             "title": "Access was reviewed within the defined period and the outcome recorded",
             "description": "Within the last review period, did an accountable owner review every account with access to the system boundary, and is the outcome \u2014 including revocations \u2014 recorded?",
             "methods": [
@@ -185,13 +185,22 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "requires-attestation"
+                "value": "pass"
+              },
+              {
+                "name": "attested-by",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "Ari Orlinsky, Maintainer"
+              },
+              {
+                "name": "attested-on",
+                "value": "2026-12-11"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "note from validator",
+                "description": "attestation from attestations/chk-access-review-recorded.json",
                 "props": [
                   {
                     "name": "evidence-id",
@@ -200,11 +209,11 @@
                   },
                   {
                     "name": "sha-256",
-                    "value": "61f0d0fb2b2be80737856ff5c7349caa1803c84cc8edf945a4783d93590d9573"
+                    "value": "c0b81dd7dfa875bb70cd1fbe96a96959774c845a613295d334aadf6957ab9299"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:33+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -215,7 +224,7 @@
             ]
           },
           {
-            "uuid": "c29f6405-a808-5dfe-9e21-7e15ba4a0f40",
+            "uuid": "c2754adf-49aa-50d1-9b72-10b7515869d9",
             "title": "AI acceptable use is published, approved and acknowledged",
             "description": "Is there a current, approved AI acceptable-use policy, and have the people in scope acknowledged it within the review period?",
             "methods": [
@@ -233,13 +242,22 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "requires-attestation"
+                "value": "pass"
+              },
+              {
+                "name": "attested-by",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "Ari Orlinsky, Maintainer"
+              },
+              {
+                "name": "attested-on",
+                "value": "2026-12-11"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "note from validator",
+                "description": "attestation from attestations/chk-ai-acceptable-use.json",
                 "props": [
                   {
                     "name": "evidence-id",
@@ -248,11 +266,11 @@
                   },
                   {
                     "name": "sha-256",
-                    "value": "cbd888fe4060e4a5d8bae19051a100647628bd205987c12f282826cf77fc0c1d"
+                    "value": "d6c4d6b965c84b7d3eeb12367d6a01d60206a59d17159609f84a43edca454b81"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:33+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -263,7 +281,7 @@
             ]
           },
           {
-            "uuid": "a536abff-9da2-5742-99aa-1c40d30b0b8d",
+            "uuid": "6688338d-85ed-5f33-8fbb-d5a5409e8f7b",
             "title": "Adversarial testing has been performed and the findings actioned",
             "description": "Within the last twelve months, was this system tested adversarially \u2014 prompt injection, jailbreak, training-data extraction, tool misuse \u2014 and were the findings either fixed or accepted with a recorded reason?",
             "methods": [
@@ -284,7 +302,7 @@
                 "value": "requires-attestation"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
                 "description": "note from validator",
@@ -300,7 +318,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:33+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -311,7 +329,7 @@
             ]
           },
           {
-            "uuid": "fb09b800-28fd-5775-ba55-b81f5743c3a1",
+            "uuid": "9ff523f0-70ce-57e6-9c7e-186237f29e76",
             "title": "An AI-specific incident scenario has been exercised",
             "description": "Within the last twelve months, was the incident process exercised against an AI failure \u2014 harmful output, model compromise, agent taking an unintended action, provider outage \u2014 with lessons assigned?",
             "methods": [
@@ -332,7 +350,7 @@
                 "value": "requires-attestation"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
                 "description": "note from validator",
@@ -348,7 +366,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:33+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -359,7 +377,7 @@
             ]
           },
           {
-            "uuid": "672bdb97-babc-53c7-9096-09632ac370f9",
+            "uuid": "18c47b2a-e246-5201-ab13-c18b6669904c",
             "title": "An AI system and agent inventory is maintained in source",
             "description": "A tracked inventory (ai-inventory.json/yaml, or ai/inventory.*) listing each model, agent or AI service with a named owner and purpose.",
             "methods": [
@@ -377,13 +395,13 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "pass"
+                "value": "inconclusive"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "command-output from \"$BASELINE_HOME/tools/checks/ai_inventory_present.sh\"",
+                "description": "command-output from bash \"$BASELINE_HOME/tools/checks/ai_inventory_present.sh\"",
                 "props": [
                   {
                     "name": "evidence-id",
@@ -392,11 +410,11 @@
                   },
                   {
                     "name": "sha-256",
-                    "value": "4d4b2cffa7337e230f81b2964ba055ae9724083dadfa1d6566da3467f342e21e"
+                    "value": "ed3ed9962702f3c2e67f3f54795a146012ae2143141ebb35916c251f10721252"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:33+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -407,7 +425,7 @@
             ]
           },
           {
-            "uuid": "f4506c6d-d5bf-54c4-8f20-b0532ef93463",
+            "uuid": "07169730-7c12-5026-b6a5-38669f28c0f0",
             "title": "AI provider credentials are not committed to the repository",
             "description": "No tracked file contains a provider key literal (sk-, anthropic, Bearer token assigned to an AI client) outside placeholders.",
             "methods": [
@@ -428,10 +446,10 @@
                 "value": "fail"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "command-output from \"$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh\"",
+                "description": "command-output from bash \"$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh\"",
                 "props": [
                   {
                     "name": "evidence-id",
@@ -440,11 +458,11 @@
                   },
                   {
                     "name": "sha-256",
-                    "value": "7984c32f3e8a130a5f054c5502a39d266963e8703a676b128c479e30ea15753d"
+                    "value": "44f1623148c12796087b50fb6fa2abc54e9334f6965a4085a0a45daf3a534085"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:33+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -455,7 +473,7 @@
             ]
           },
           {
-            "uuid": "c3f2b195-9304-55e1-9c1b-5f06af2801eb",
+            "uuid": "47ac96eb-70c8-55bf-928b-8c7eaa4436ea",
             "title": "AI suppliers are classified and their terms recorded",
             "description": "For every third-party model or AI service in the inventory, has it been classified as a subservice organization (carved out or included), and do the signed terms state retention and whether your data trains their models?",
             "methods": [
@@ -476,7 +494,7 @@
                 "value": "requires-attestation"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
                 "description": "note from validator",
@@ -492,7 +510,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:33+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -503,7 +521,7 @@
             ]
           },
           {
-            "uuid": "42cf1ef4-1449-5327-9646-11be73b16bd3",
+            "uuid": "e995c36e-d33b-5720-86fe-e48bd5d21833",
             "title": "Security-relevant events are logged with actor, action, object and time",
             "description": "A tracked logging configuration emits structured events carrying actor, action, object and timestamp fields.",
             "methods": [
@@ -524,10 +542,10 @@
                 "value": "pass"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "command-output from \"$BASELINE_HOME/tools/checks/audit_logging_configured.sh\"",
+                "description": "command-output from bash \"$BASELINE_HOME/tools/checks/audit_logging_configured.sh\"",
                 "props": [
                   {
                     "name": "evidence-id",
@@ -536,11 +554,11 @@
                   },
                   {
                     "name": "sha-256",
-                    "value": "93caa052df502ac8e845bb1aa2b486b26f73e8d71fc6913f66c7abbaab78260e"
+                    "value": "ddf8c681cb96d942c8a2bee3d640bd87085ec505172cb39c8954467aef9200b7"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:33+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -551,7 +569,7 @@
             ]
           },
           {
-            "uuid": "94d4950f-be63-5b41-8ee8-35e7a60ebc93",
+            "uuid": "2c0bcead-b6a0-5baa-bdf8-21ea408e3de3",
             "title": "Authorization is enforced in code, not left to convention",
             "description": "Tracked source contains an authorization layer (policy, middleware, decorator or guard) and at least one test exercising a denial path.",
             "methods": [
@@ -569,13 +587,22 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "fail"
+                "value": "pass"
+              },
+              {
+                "name": "attested-by",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "Ari Orlinsky, Maintainer"
+              },
+              {
+                "name": "attested-on",
+                "value": "2026-12-11"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "command-output from \"$BASELINE_HOME/tools/checks/authorization_enforced.sh\"",
+                "description": "command-output from bash \"$BASELINE_HOME/tools/checks/authorization_enforced.sh\"",
                 "props": [
                   {
                     "name": "evidence-id",
@@ -584,11 +611,33 @@
                   },
                   {
                     "name": "sha-256",
-                    "value": "4c0b59e7f0a8d8372c4e72fa6914858296da2bfb0256c8ba9341b3c6ffb86a93"
+                    "value": "4c911f5c0a881b0d1ad4f603afe02ba40ed96c480612f9856455fc6b792b70af"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:33+00:00"
+                  },
+                  {
+                    "name": "retention-days",
+                    "value": "400"
+                  }
+                ]
+              },
+              {
+                "description": "attestation from attestations/chk-authorization-enforced.json",
+                "props": [
+                  {
+                    "name": "evidence-id",
+                    "ns": "https://thebaselinefoundation.org/ns/oscal",
+                    "value": "E-010"
+                  },
+                  {
+                    "name": "sha-256",
+                    "value": "f988987932445fbb309079c7c062b5f5ecb774f7b508b4abef4c33c21911591b"
+                  },
+                  {
+                    "name": "collected",
+                    "value": "2026-12-12T01:52:33+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -599,7 +648,7 @@
             ]
           },
           {
-            "uuid": "96d299c5-c054-5909-b5ba-2f929ededce6",
+            "uuid": "66612655-9271-53b8-a2c3-19fa37f97e9d",
             "title": "The default branch requires review before merge",
             "description": "Default branch requires at least one approving review and blocks direct pushes. Reports inconclusive when the host API is unreachable.",
             "methods": [
@@ -620,23 +669,23 @@
                 "value": "inconclusive"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "command-output from \"$BASELINE_HOME/tools/checks/branch_protection.sh\"",
+                "description": "command-output from bash \"$BASELINE_HOME/tools/checks/branch_protection.sh\"",
                 "props": [
                   {
                     "name": "evidence-id",
                     "ns": "https://thebaselinefoundation.org/ns/oscal",
-                    "value": "E-010"
+                    "value": "E-011"
                   },
                   {
                     "name": "sha-256",
-                    "value": "8ef28b0ff3d6c1d518f83fcc2fc403878e2b84b772bc134717167cfaf5e39c8b"
+                    "value": "b1f0ffa0aa5cb696cf5efecab514091b5545734a106f203848406cbf1141ad06"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:34+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -647,7 +696,7 @@
             ]
           },
           {
-            "uuid": "82bf3b2a-792f-5a36-89fd-830a7d1bd002",
+            "uuid": "ea2298d7-b9f5-533d-bb26-e8656218cbb3",
             "title": "Training and fine-tuning data provenance is recorded",
             "description": "A tracked provenance record naming each dataset's source, licence or rights basis, and whether it contains personal data.",
             "methods": [
@@ -665,26 +714,26 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "pass"
+                "value": "inconclusive"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "command-output from \"$BASELINE_HOME/tools/checks/data_provenance_recorded.sh\"",
+                "description": "command-output from bash \"$BASELINE_HOME/tools/checks/data_provenance_recorded.sh\"",
                 "props": [
                   {
                     "name": "evidence-id",
                     "ns": "https://thebaselinefoundation.org/ns/oscal",
-                    "value": "E-011"
+                    "value": "E-012"
                   },
                   {
                     "name": "sha-256",
-                    "value": "62fab01cf5f76723a3d521254e2dc948794149f31687de84b0cb82b3f23294a0"
+                    "value": "9f21797d6dac57d571f3ad0684c151f0ea024375de2499373f1a5a8a5736a2c8"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:34+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -695,7 +744,7 @@
             ]
           },
           {
-            "uuid": "23732cf2-5916-5ed5-a26e-af5d276d0133",
+            "uuid": "905567a8-a555-57b3-b8d9-68cda82dc06f",
             "title": "Dependencies are inventoried and scanned for known vulnerabilities",
             "description": "A lockfile is tracked and a scan report dated within 30 days exists at evidence/dependency-scan.json.",
             "methods": [
@@ -713,26 +762,26 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "fail"
+                "value": "pass"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "command-output from \"$BASELINE_HOME/tools/checks/dependency_scan.sh\"",
+                "description": "command-output from bash \"$BASELINE_HOME/tools/checks/dependency_scan.sh\"",
                 "props": [
                   {
                     "name": "evidence-id",
                     "ns": "https://thebaselinefoundation.org/ns/oscal",
-                    "value": "E-012"
+                    "value": "E-013"
                   },
                   {
                     "name": "sha-256",
-                    "value": "d1b1cc7880c3804d5a073e38811b1addc6afc42f1df26b576f26b866858040ad"
+                    "value": "a2c2cbe27228a7238bc9347095658be72e4c32772abe8b8ce7f5168dafe09101"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:34+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -743,7 +792,7 @@
             ]
           },
           {
-            "uuid": "d84d9229-5d9a-5ae2-a9a1-0fc1c840f516",
+            "uuid": "bcba4312-ebb1-5397-9537-0378e7fa4d1c",
             "title": "Stored data is declared encrypted",
             "description": "Every tracked datastore or bucket declaration enables encryption, and none disables it explicitly.",
             "methods": [
@@ -761,26 +810,26 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "not-applicable"
+                "value": "inconclusive"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "command-output from \"$BASELINE_HOME/tools/checks/encryption_at_rest.sh\"",
+                "description": "command-output from bash \"$BASELINE_HOME/tools/checks/encryption_at_rest.sh\"",
                 "props": [
                   {
                     "name": "evidence-id",
                     "ns": "https://thebaselinefoundation.org/ns/oscal",
-                    "value": "E-013"
+                    "value": "E-014"
                   },
                   {
                     "name": "sha-256",
-                    "value": "dd3eb1342b793c642d3ee497408f1dfd2217b2e29e955923904c561afd7422c0"
+                    "value": "a92368777bb275425a8cc5c636b09a298ab6e663be059eb4d2acf0e6ed5e7e2a"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:34+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -791,7 +840,7 @@
             ]
           },
           {
-            "uuid": "6a061d23-4f30-5c42-8794-09e9b518ee4d",
+            "uuid": "7f3a1376-b922-5122-bc08-3984617fbccd",
             "title": "Guardrail and moderation decisions are logged",
             "description": "A tracked guardrail, filter or moderation path that records its verdict, the input reference and the decision reason.",
             "methods": [
@@ -809,26 +858,26 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "pass"
+                "value": "inconclusive"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "command-output from \"$BASELINE_HOME/tools/checks/guardrail_logging_configured.sh\"",
+                "description": "command-output from bash \"$BASELINE_HOME/tools/checks/guardrail_logging_configured.sh\"",
                 "props": [
                   {
                     "name": "evidence-id",
                     "ns": "https://thebaselinefoundation.org/ns/oscal",
-                    "value": "E-014"
+                    "value": "E-015"
                   },
                   {
                     "name": "sha-256",
-                    "value": "d5e9bb890179879c2104268d699ae61683ada5eec157dd074737a49754cef3e4"
+                    "value": "39dbc28a2edcc47d8d3cb5985839325c37271eeaa1d90dda8d505dc3abf7f716"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:34+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -839,7 +888,7 @@
             ]
           },
           {
-            "uuid": "a5523c9b-b23f-5cda-b1e9-c0da8fbeb164",
+            "uuid": "7fae0acc-8e7d-55f2-9189-3ee9988d24b4",
             "title": "Infrastructure and application configuration is declared in source",
             "description": "At least one tracked declarative configuration file (Terraform, Kubernetes manifest, Compose, Ansible, CloudFormation, Helm).",
             "methods": [
@@ -857,26 +906,57 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "pass"
+                "value": "fail"
+              },
+              {
+                "name": "attested-by",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "Ari Orlinsky, Maintainer"
+              },
+              {
+                "name": "attested-on",
+                "value": "2026-12-11"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "command-output from \"$BASELINE_HOME/tools/checks/iac_present.sh\"",
+                "description": "command-output from bash \"$BASELINE_HOME/tools/checks/iac_present.sh\"",
                 "props": [
                   {
                     "name": "evidence-id",
                     "ns": "https://thebaselinefoundation.org/ns/oscal",
-                    "value": "E-015"
+                    "value": "E-016"
                   },
                   {
                     "name": "sha-256",
-                    "value": "ff6f3ee6a180a396573ec41901b0213eda89fd502be8f5c5a46a0e56d3a4d4c1"
+                    "value": "62ead25ceaab162713454156c385a08b6950f24e1ae054a43c5cf51a29ccde0f"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:34+00:00"
+                  },
+                  {
+                    "name": "retention-days",
+                    "value": "400"
+                  }
+                ]
+              },
+              {
+                "description": "attestation from attestations/chk-iac-present.json",
+                "props": [
+                  {
+                    "name": "evidence-id",
+                    "ns": "https://thebaselinefoundation.org/ns/oscal",
+                    "value": "E-017"
+                  },
+                  {
+                    "name": "sha-256",
+                    "value": "232c3ecad245fd9ec90c9ed76e3b716cd918333bbadfe033fe0ee3bc7e8ef9cc"
+                  },
+                  {
+                    "name": "collected",
+                    "value": "2026-12-12T01:52:34+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -887,7 +967,7 @@
             ]
           },
           {
-            "uuid": "63a6a65d-979b-5b59-8f25-a937325b3148",
+            "uuid": "903bb287-0990-5a86-a485-4b46c495f3a0",
             "title": "The incident response process has been exercised",
             "description": "Within the last twelve months, was the incident response process exercised or invoked, and were lessons recorded and assigned?",
             "methods": [
@@ -905,26 +985,35 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "requires-attestation"
+                "value": "fail"
+              },
+              {
+                "name": "attested-by",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "Ari Orlinsky, Maintainer"
+              },
+              {
+                "name": "attested-on",
+                "value": "2026-12-11"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "note from validator",
+                "description": "attestation from attestations/chk-ir-exercise-evidence.json",
                 "props": [
                   {
                     "name": "evidence-id",
                     "ns": "https://thebaselinefoundation.org/ns/oscal",
-                    "value": "E-016"
+                    "value": "E-018"
                   },
                   {
                     "name": "sha-256",
-                    "value": "3cfbab18e950baefc86f18369dbcab5dbb0e5e5ef6b898e240fa84d8e1fec633"
+                    "value": "f2e1b3e749076b1adcfb9ee8d28937877dfe26e8cf4a6126d438fe72cc1dbc5e"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:34+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -935,7 +1024,7 @@
             ]
           },
           {
-            "uuid": "566de8b9-ffbf-5fcc-82b1-6aab06d0486f",
+            "uuid": "780817a7-35e8-55b6-921c-67cb8ad2a547",
             "title": "No service is exposed to the world by default",
             "description": "No tracked infrastructure declares 0.0.0.0/0 or ::/0 ingress, and no container image exposes a management port.",
             "methods": [
@@ -953,26 +1042,26 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "pass"
+                "value": "inconclusive"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "command-output from \"$BASELINE_HOME/tools/checks/least_functionality.sh\"",
+                "description": "command-output from bash \"$BASELINE_HOME/tools/checks/least_functionality.sh\"",
                 "props": [
                   {
                     "name": "evidence-id",
                     "ns": "https://thebaselinefoundation.org/ns/oscal",
-                    "value": "E-017"
+                    "value": "E-019"
                   },
                   {
                     "name": "sha-256",
-                    "value": "bd50fa314b6598e8979b4889169bc5087b61b6bef9c28b40c1b1cd6b70e19883"
+                    "value": "bd39132f3df26dce7c71450b3bf86d5a68bc194c6eada8b9853c7f529fea3f72"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:34+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -983,7 +1072,7 @@
             ]
           },
           {
-            "uuid": "da3e2905-7983-5dd1-a1fb-f2d4ef929ac3",
+            "uuid": "41259aca-bf75-5691-8a53-806659f0f66c",
             "title": "Security events are reviewed on the stated cadence",
             "description": "Over the last three cadence periods, was the security event review performed on time, and were anomalies either actioned or explicitly dismissed with a reason?",
             "methods": [
@@ -1001,26 +1090,35 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "requires-attestation"
+                "value": "fail"
+              },
+              {
+                "name": "attested-by",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "Ari Orlinsky, Maintainer"
+              },
+              {
+                "name": "attested-on",
+                "value": "2026-12-11"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "note from validator",
+                "description": "attestation from attestations/chk-log-review-cadence.json",
                 "props": [
                   {
                     "name": "evidence-id",
                     "ns": "https://thebaselinefoundation.org/ns/oscal",
-                    "value": "E-018"
+                    "value": "E-020"
                   },
                   {
                     "name": "sha-256",
-                    "value": "16d35cd6729e2c9cbaffcd9709fe1ec49f59db227e81942723e1af2b551ddd40"
+                    "value": "d5fe4336a70d57d9f96334efe4e2e6894608d17bfef03aaec40d5f6e2926645c"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:34+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1031,7 +1129,7 @@
             ]
           },
           {
-            "uuid": "9f1a8751-0188-50b7-9f76-2eebfaddda07",
+            "uuid": "b120cb38-39cd-540e-b56c-92888cd3dfe5",
             "title": "Multi-factor authentication is enforced for privileged access",
             "description": "The identity provider or code-hosting organization reports MFA required for all members. Inconclusive when the provider cannot be queried.",
             "methods": [
@@ -1049,26 +1147,57 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "inconclusive"
+                "value": "fail"
+              },
+              {
+                "name": "attested-by",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "Ari Orlinsky, Maintainer"
+              },
+              {
+                "name": "attested-on",
+                "value": "2026-12-11"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "command-output from \"$BASELINE_HOME/tools/checks/mfa_enforced.sh\"",
+                "description": "command-output from bash \"$BASELINE_HOME/tools/checks/mfa_enforced.sh\"",
                 "props": [
                   {
                     "name": "evidence-id",
                     "ns": "https://thebaselinefoundation.org/ns/oscal",
-                    "value": "E-019"
+                    "value": "E-021"
                   },
                   {
                     "name": "sha-256",
-                    "value": "24e7385f582007da1cd130b81332feaf2349ab152d4785922631e66b9c3f3438"
+                    "value": "8bd3ccf6727ed3926c32f7507d3841c2f3dee7d5ee820a7ae38d58860c8353f9"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:34+00:00"
+                  },
+                  {
+                    "name": "retention-days",
+                    "value": "400"
+                  }
+                ]
+              },
+              {
+                "description": "attestation from attestations/chk-mfa-enforced.json",
+                "props": [
+                  {
+                    "name": "evidence-id",
+                    "ns": "https://thebaselinefoundation.org/ns/oscal",
+                    "value": "E-022"
+                  },
+                  {
+                    "name": "sha-256",
+                    "value": "4e644d32626fdcfe0ddc5de6bf2d4b5bbc15a1d3553ad4c17d7a9a83c8dd9cc5"
+                  },
+                  {
+                    "name": "collected",
+                    "value": "2026-12-12T01:52:34+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1079,7 +1208,7 @@
             ]
           },
           {
-            "uuid": "422925da-2225-5e90-82cc-53d9de7eed18",
+            "uuid": "bbdfc117-7180-5c0f-8877-e580b7137b3f",
             "title": "Models are registered with version, data reference and approval",
             "description": "A tracked model registry where each entry carries a version or pinned model id, a training or evaluation data reference, and an approver.",
             "methods": [
@@ -1097,26 +1226,26 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "pass"
+                "value": "inconclusive"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "command-output from \"$BASELINE_HOME/tools/checks/model_registry_versioned.sh\"",
+                "description": "command-output from bash \"$BASELINE_HOME/tools/checks/model_registry_versioned.sh\"",
                 "props": [
                   {
                     "name": "evidence-id",
                     "ns": "https://thebaselinefoundation.org/ns/oscal",
-                    "value": "E-020"
+                    "value": "E-023"
                   },
                   {
                     "name": "sha-256",
-                    "value": "001506f994e106260d9fe64926d591082c048d7916def1e258677afa559a1a0d"
+                    "value": "6a7529106091303819547d5e0df9ebb39549711fb125975bcafe8ff7b116ea77"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:34+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1127,7 +1256,7 @@
             ]
           },
           {
-            "uuid": "3cd0fe23-699b-51d9-bb6b-e235482f4f5b",
+            "uuid": "388db5fb-3c28-569f-bd10-0f1798b5bd8b",
             "title": "No credentials, keys or tokens committed to the repository",
             "description": "No match for private-key headers, AWS-style key ids, or high-entropy assignments to secret-named variables in tracked files.",
             "methods": [
@@ -1148,23 +1277,23 @@
                 "value": "pass"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "command-output from \"$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh\"",
+                "description": "command-output from bash \"$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh\"",
                 "props": [
                   {
                     "name": "evidence-id",
                     "ns": "https://thebaselinefoundation.org/ns/oscal",
-                    "value": "E-021"
+                    "value": "E-024"
                   },
                   {
                     "name": "sha-256",
-                    "value": "6b34b0462e725931edb35bf0c4f65d1355854acd5054c3765d5e2e523fd5f6bf"
+                    "value": "ba2ba7fba7093ce6d0ac63e7e30235bf0388a736105477f49a31f312bec19a0b"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:35+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1175,7 +1304,7 @@
             ]
           },
           {
-            "uuid": "940d5a1b-01a7-50b6-b31d-945eeb3e1272",
+            "uuid": "95d0509e-28db-51bf-8677-90730296fd2a",
             "title": "Policy is current and approved by the accountable role",
             "description": "Is each policy in scope within its review period and approved by the named accountable role \u2014 and for generated policy, did that role review the generated text rather than only the request to generate it?",
             "methods": [
@@ -1198,14 +1327,14 @@
               {
                 "name": "attested-by",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "Dana Reyes, Head of Security"
+                "value": "Ari Orlinsky, Maintainer"
               },
               {
                 "name": "attested-on",
-                "value": "2026-11-30"
+                "value": "2026-12-11"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
                 "description": "attestation from attestations/chk-policy-approved.json",
@@ -1213,15 +1342,15 @@
                   {
                     "name": "evidence-id",
                     "ns": "https://thebaselinefoundation.org/ns/oscal",
-                    "value": "E-022"
+                    "value": "E-025"
                   },
                   {
                     "name": "sha-256",
-                    "value": "b0e280de9d9db4f4f9bf43cd5e2c3a994d36596a33a4681e930ed4685877bdd8"
+                    "value": "d4b9b68e7f58ca0fb4aba37f20948c1764849d427bf638c890285c5e69174b85"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:35+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1232,7 +1361,7 @@
             ]
           },
           {
-            "uuid": "b590ceeb-5908-5911-899b-fa9bf6895676",
+            "uuid": "765554a7-0da3-51ff-8cda-9aa7aa364de4",
             "title": "System prompts and AI configuration are version controlled",
             "description": "Prompts and model parameters live in tracked files rather than being assembled from untracked configuration at runtime.",
             "methods": [
@@ -1250,26 +1379,26 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "pass"
+                "value": "inconclusive"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "command-output from \"$BASELINE_HOME/tools/checks/prompts_version_controlled.sh\"",
+                "description": "command-output from bash \"$BASELINE_HOME/tools/checks/prompts_version_controlled.sh\"",
                 "props": [
                   {
                     "name": "evidence-id",
                     "ns": "https://thebaselinefoundation.org/ns/oscal",
-                    "value": "E-023"
+                    "value": "E-026"
                   },
                   {
                     "name": "sha-256",
-                    "value": "7c70e2068eeaeeebd00018ffb88b48b83086b2dc94499879b12cf7312fca8fef"
+                    "value": "bb2eea120a72445c63955404d92edece0e9b0713c7ca3a3d6abce615fd67fdfa"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:35+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1280,7 +1409,7 @@
             ]
           },
           {
-            "uuid": "f491cd2e-70d1-5956-b3f3-ee2b70fb1a84",
+            "uuid": "8a701938-da4b-5f86-9d87-9ef0b0488c91",
             "title": "Findings are remediated within the defined window",
             "description": "For findings opened in the last period, were severities assigned and deadlines met \u2014 and where missed, is there a recorded, time-bounded exception approved by an accountable role?",
             "methods": [
@@ -1298,26 +1427,35 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "requires-attestation"
+                "value": "fail"
+              },
+              {
+                "name": "attested-by",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "Ari Orlinsky, Maintainer"
+              },
+              {
+                "name": "attested-on",
+                "value": "2026-12-11"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "note from validator",
+                "description": "attestation from attestations/chk-remediation-sla.json",
                 "props": [
                   {
                     "name": "evidence-id",
                     "ns": "https://thebaselinefoundation.org/ns/oscal",
-                    "value": "E-024"
+                    "value": "E-027"
                   },
                   {
                     "name": "sha-256",
-                    "value": "b22d05a14108852f566f868bb06c062b72a3806704e8f149ec755a477670f94e"
+                    "value": "bdb336ea53dc9b6c07d8e231898dcfa613b78ff86708b2d88ddff077a48a4e1d"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:35+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1328,7 +1466,7 @@
             ]
           },
           {
-            "uuid": "629467c3-2237-507e-9d08-4ca3b6aa21c7",
+            "uuid": "58678e31-657b-5dd1-8db8-79d34e6d70cb",
             "title": "A restoration from backup has been tested and evidenced",
             "description": "Within the last twelve months, was data restored from backup into a usable state, and does the record show what was restored, by whom, and how success was confirmed?",
             "methods": [
@@ -1351,14 +1489,14 @@
               {
                 "name": "attested-by",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "Sam Idris, SRE lead"
+                "value": "Ari Orlinsky, Maintainer"
               },
               {
                 "name": "attested-on",
-                "value": "2026-12-02"
+                "value": "2026-12-11"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
                 "description": "attestation from attestations/chk-restore-test-evidence.json",
@@ -1366,15 +1504,15 @@
                   {
                     "name": "evidence-id",
                     "ns": "https://thebaselinefoundation.org/ns/oscal",
-                    "value": "E-025"
+                    "value": "E-028"
                   },
                   {
                     "name": "sha-256",
-                    "value": "fc334c2e6e34279f8a43f7d2df841df9b36bd3a087080ebaf89ad75f1aca38aa"
+                    "value": "a7cd861af07d1daa923149eafb6bd9fc80cc5b10819898315ad59224be054380"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:35+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1385,7 +1523,7 @@
             ]
           },
           {
-            "uuid": "97034dea-5720-5989-8f4b-a221b35daec7",
+            "uuid": "bf49b3f2-836e-5114-9a24-6802b6086a9f",
             "title": "Unsanctioned AI use is actively looked for",
             "description": "In the last period, did someone actively look for AI tools in use outside the inventory \u2014 egress, SSO, expense or endpoint signals \u2014 and was anything found reconciled?",
             "methods": [
@@ -1403,26 +1541,35 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "requires-attestation"
+                "value": "pass"
+              },
+              {
+                "name": "attested-by",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "Ari Orlinsky, Maintainer"
+              },
+              {
+                "name": "attested-on",
+                "value": "2026-12-11"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "note from validator",
+                "description": "attestation from attestations/chk-shadow-ai-detection.json",
                 "props": [
                   {
                     "name": "evidence-id",
                     "ns": "https://thebaselinefoundation.org/ns/oscal",
-                    "value": "E-026"
+                    "value": "E-029"
                   },
                   {
                     "name": "sha-256",
-                    "value": "30e1f46f8f689a652be4643bcc94a140decb2013078ec96d1f3b0f1d17c912ad"
+                    "value": "2180cb8f52e7875f406339340f806bf40b09b3d3c5cf990733646c2b97a1b59d"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:35+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1433,7 +1580,7 @@
             ]
           },
           {
-            "uuid": "b456516c-3c4e-5778-8407-f9ed8a3ecc7b",
+            "uuid": "1825e23e-87e5-5cf0-bc3d-71b33da5e3dc",
             "title": "External interfaces negotiate TLS 1.2 or higher",
             "description": "Every host in evidence/endpoints.txt refuses TLS 1.0/1.1 and completes a TLS 1.2+ handshake.",
             "methods": [
@@ -1454,23 +1601,23 @@
                 "value": "inconclusive"
               }
             ],
-            "collected": "2026-12-11T17:51:43+00:00",
+            "collected": "2026-12-12T01:52:35+00:00",
             "relevant-evidence": [
               {
-                "description": "command-output from \"$BASELINE_HOME/tools/checks/tls_minimum_version.sh\"",
+                "description": "command-output from bash \"$BASELINE_HOME/tools/checks/tls_minimum_version.sh\"",
                 "props": [
                   {
                     "name": "evidence-id",
                     "ns": "https://thebaselinefoundation.org/ns/oscal",
-                    "value": "E-027"
+                    "value": "E-030"
                   },
                   {
                     "name": "sha-256",
-                    "value": "ca93824bcea7fd084e7cfd45065797b25649681b1a33d6a41f6e74f1e313311a"
+                    "value": "0dcede5f624fb26932f7e3f25948f49c6593beaa2b0e7c3e1d56996708db2061"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-11T17:51:43+00:00"
+                    "value": "2026-12-12T01:52:35+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1483,7 +1630,7 @@
         ],
         "findings": [
           {
-            "uuid": "69bc3500-a5ec-5e4e-9a6a-842c56a8e8ca",
+            "uuid": "0c56f333-862e-561d-a0e7-fe47d2030a01",
             "title": "ac-2 \u2014 Account lifecycle is managed and evidenced",
             "description": "Accounts are provisioned, reviewed and revoked through a recorded process.",
             "props": [
@@ -1495,7 +1642,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "awaiting-attestation"
+                "value": "satisfied"
               },
               {
                 "name": "framework-reference",
@@ -1557,19 +1704,17 @@
               "target-id": "ac-2_obj",
               "title": "Account lifecycle is managed and evidenced",
               "status": {
-                "state": "not-satisfied",
-                "reason": "other",
-                "remarks": "Judgment item with no valid attestation at the time of the run."
+                "state": "satisfied"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "8feec134-8651-5f7e-9e83-98c5b0db02c3"
+                "observation-uuid": "00756646-7eaf-5636-9053-1f6498eb29f4"
               }
             ]
           },
           {
-            "uuid": "0a761967-ea03-5cb2-9dd8-dd183d51ad7c",
+            "uuid": "8cb92cf0-e6f7-55b1-8c2c-3fdfbb4fea9b",
             "title": "ac-3 \u2014 Access is enforced by policy, not convention",
             "description": "Authorization decisions are enforced by the system against defined roles or attributes.",
             "props": [
@@ -1581,7 +1726,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "exception"
+                "value": "satisfied"
               },
               {
                 "name": "framework-reference",
@@ -1649,23 +1794,17 @@
               "target-id": "ac-3_obj",
               "title": "Access is enforced by policy, not convention",
               "status": {
-                "state": "not-satisfied",
-                "reason": "fail"
+                "state": "satisfied"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "94d4950f-be63-5b41-8ee8-35e7a60ebc93"
-              }
-            ],
-            "related-risks": [
-              {
-                "risk-uuid": "d6584bd0-b0f7-5aac-8c02-9877eb365fc6"
+                "observation-uuid": "2c0bcead-b6a0-5baa-bdf8-21ea408e3de3"
               }
             ]
           },
           {
-            "uuid": "fbda1a70-1f09-5f0f-8c17-482f38fbb22b",
+            "uuid": "55ab9dde-2c21-596d-acee-f8c45ca48578",
             "title": "ac-6 \u2014 Access is enforced by policy, not convention",
             "description": "Authorization decisions are enforced by the system against defined roles or attributes.",
             "props": [
@@ -1677,7 +1816,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "exception"
+                "value": "satisfied"
               },
               {
                 "name": "framework-reference",
@@ -1745,23 +1884,17 @@
               "target-id": "ac-6_obj",
               "title": "Access is enforced by policy, not convention",
               "status": {
-                "state": "not-satisfied",
-                "reason": "fail"
+                "state": "satisfied"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "94d4950f-be63-5b41-8ee8-35e7a60ebc93"
-              }
-            ],
-            "related-risks": [
-              {
-                "risk-uuid": "d6584bd0-b0f7-5aac-8c02-9877eb365fc6"
+                "observation-uuid": "2c0bcead-b6a0-5baa-bdf8-21ea408e3de3"
               }
             ]
           },
           {
-            "uuid": "2c37d465-35e3-5b9a-affb-16cb5fc46a3b",
+            "uuid": "4feedc20-b7bd-5e2f-b414-e7cab42b8603",
             "title": "ia-2.1 \u2014 Multi-factor authentication for privileged and remote access",
             "description": "Privileged and externally reachable access paths require more than one factor.",
             "props": [
@@ -1773,7 +1906,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "undetermined"
+                "value": "exception"
               },
               {
                 "name": "framework-reference",
@@ -1818,17 +1951,22 @@
               "title": "Multi-factor authentication for privileged and remote access",
               "status": {
                 "state": "not-satisfied",
-                "reason": "other"
+                "reason": "fail"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "9f1a8751-0188-50b7-9f76-2eebfaddda07"
+                "observation-uuid": "b120cb38-39cd-540e-b56c-92888cd3dfe5"
+              }
+            ],
+            "related-risks": [
+              {
+                "risk-uuid": "8d9ef557-2052-54a0-ab55-acdad26a972d"
               }
             ]
           },
           {
-            "uuid": "5f7401f5-5ee4-54a9-b6db-f97a9d73ca66",
+            "uuid": "dad2ef4e-2fa6-56e2-a67f-d9524cfdcd9f",
             "title": "ia-2.2 \u2014 Multi-factor authentication for privileged and remote access",
             "description": "Privileged and externally reachable access paths require more than one factor.",
             "props": [
@@ -1840,7 +1978,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "undetermined"
+                "value": "exception"
               },
               {
                 "name": "framework-reference",
@@ -1885,17 +2023,22 @@
               "title": "Multi-factor authentication for privileged and remote access",
               "status": {
                 "state": "not-satisfied",
-                "reason": "other"
+                "reason": "fail"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "9f1a8751-0188-50b7-9f76-2eebfaddda07"
+                "observation-uuid": "b120cb38-39cd-540e-b56c-92888cd3dfe5"
+              }
+            ],
+            "related-risks": [
+              {
+                "risk-uuid": "8d9ef557-2052-54a0-ab55-acdad26a972d"
               }
             ]
           },
           {
-            "uuid": "423df09c-2036-5383-869e-be91cca81067",
+            "uuid": "cd057753-fee5-5853-ab3b-a2f138c81c5c",
             "title": "ia-5 \u2014 Secrets are not stored in source",
             "description": "Credentials, keys and tokens are held in a secret store, never committed to the repository.",
             "props": [
@@ -1962,12 +2105,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "3cd0fe23-699b-51d9-bb6b-e235482f4f5b"
+                "observation-uuid": "388db5fb-3c28-569f-bd10-0f1798b5bd8b"
               }
             ]
           },
           {
-            "uuid": "889c110c-7295-572e-965a-b564c1a1a30c",
+            "uuid": "a06458af-e873-5d8e-8730-8813b329a10b",
             "title": "sa-15 \u2014 Secrets are not stored in source",
             "description": "Credentials, keys and tokens are held in a secret store, never committed to the repository.",
             "props": [
@@ -2034,12 +2177,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "3cd0fe23-699b-51d9-bb6b-e235482f4f5b"
+                "observation-uuid": "388db5fb-3c28-569f-bd10-0f1798b5bd8b"
               }
             ]
           },
           {
-            "uuid": "1ae867c4-f626-55f2-80b1-898433441789",
+            "uuid": "d2898006-f6ec-58bd-8b39-ce4b6a216122",
             "title": "au-2 \u2014 Security-relevant events are logged with sufficient content",
             "description": "The system records who did what, to what, and when, for security-relevant events.",
             "props": [
@@ -2106,12 +2249,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "42cf1ef4-1449-5327-9646-11be73b16bd3"
+                "observation-uuid": "e995c36e-d33b-5720-86fe-e48bd5d21833"
               }
             ]
           },
           {
-            "uuid": "5fbe3e16-8162-595b-a993-7fd757611add",
+            "uuid": "a2da0359-baed-53e4-900a-9c8783dfd5ba",
             "title": "au-3 \u2014 Security-relevant events are logged with sufficient content",
             "description": "The system records who did what, to what, and when, for security-relevant events.",
             "props": [
@@ -2178,12 +2321,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "42cf1ef4-1449-5327-9646-11be73b16bd3"
+                "observation-uuid": "e995c36e-d33b-5720-86fe-e48bd5d21833"
               }
             ]
           },
           {
-            "uuid": "a1e71b44-f244-5a9a-abc1-aeb2b951448d",
+            "uuid": "b1d27dd9-618c-54cf-bf69-f4a32049e72a",
             "title": "au-6 \u2014 Logs are reviewed and anomalies are actioned",
             "description": "Someone accountable reviews security events on a defined cadence and records the outcome.",
             "props": [
@@ -2195,7 +2338,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "awaiting-attestation"
+                "value": "exception"
               },
               {
                 "name": "framework-reference",
@@ -2258,18 +2401,22 @@
               "title": "Logs are reviewed and anomalies are actioned",
               "status": {
                 "state": "not-satisfied",
-                "reason": "other",
-                "remarks": "Judgment item with no valid attestation at the time of the run."
+                "reason": "fail"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "da3e2905-7983-5dd1-a1fb-f2d4ef929ac3"
+                "observation-uuid": "41259aca-bf75-5691-8a53-806659f0f66c"
+              }
+            ],
+            "related-risks": [
+              {
+                "risk-uuid": "e2b9dc38-0425-5808-baf8-c101802e0db1"
               }
             ]
           },
           {
-            "uuid": "805e26b6-1cc3-5a74-a4af-4b7494167980",
+            "uuid": "113c2b72-3e5d-5b81-8f83-af41feb539c1",
             "title": "si-4 \u2014 Logs are reviewed and anomalies are actioned",
             "description": "Someone accountable reviews security events on a defined cadence and records the outcome.",
             "props": [
@@ -2281,7 +2428,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "awaiting-attestation"
+                "value": "exception"
               },
               {
                 "name": "framework-reference",
@@ -2344,18 +2491,22 @@
               "title": "Logs are reviewed and anomalies are actioned",
               "status": {
                 "state": "not-satisfied",
-                "reason": "other",
-                "remarks": "Judgment item with no valid attestation at the time of the run."
+                "reason": "fail"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "da3e2905-7983-5dd1-a1fb-f2d4ef929ac3"
+                "observation-uuid": "41259aca-bf75-5691-8a53-806659f0f66c"
+              }
+            ],
+            "related-risks": [
+              {
+                "risk-uuid": "e2b9dc38-0425-5808-baf8-c101802e0db1"
               }
             ]
           },
           {
-            "uuid": "4e9a77fd-53d4-5ce4-8f68-4aa06cf438b6",
+            "uuid": "4a661b99-ef6b-531c-82a1-e72b1dd72ad1",
             "title": "cm-2 \u2014 A baseline configuration exists and is version controlled",
             "description": "Infrastructure and application configuration is declared in source, not applied by hand.",
             "props": [
@@ -2367,7 +2518,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "satisfied"
+                "value": "exception"
               },
               {
                 "name": "framework-reference",
@@ -2417,17 +2568,23 @@
               "target-id": "cm-2_obj",
               "title": "A baseline configuration exists and is version controlled",
               "status": {
-                "state": "satisfied"
+                "state": "not-satisfied",
+                "reason": "fail"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "a5523c9b-b23f-5cda-b1e9-c0da8fbeb164"
+                "observation-uuid": "7fae0acc-8e7d-55f2-9189-3ee9988d24b4"
+              }
+            ],
+            "related-risks": [
+              {
+                "risk-uuid": "7874a68a-ad35-52b0-9b2c-b7e2e3d68f2a"
               }
             ]
           },
           {
-            "uuid": "d8b64be8-914d-5681-bc64-a629599059d4",
+            "uuid": "ce18136c-d0cc-547a-b77e-8502f7cde536",
             "title": "cm-6 \u2014 A baseline configuration exists and is version controlled",
             "description": "Infrastructure and application configuration is declared in source, not applied by hand.",
             "props": [
@@ -2439,7 +2596,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "satisfied"
+                "value": "exception"
               },
               {
                 "name": "framework-reference",
@@ -2489,17 +2646,23 @@
               "target-id": "cm-6_obj",
               "title": "A baseline configuration exists and is version controlled",
               "status": {
-                "state": "satisfied"
+                "state": "not-satisfied",
+                "reason": "fail"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "a5523c9b-b23f-5cda-b1e9-c0da8fbeb164"
+                "observation-uuid": "7fae0acc-8e7d-55f2-9189-3ee9988d24b4"
+              }
+            ],
+            "related-risks": [
+              {
+                "risk-uuid": "7874a68a-ad35-52b0-9b2c-b7e2e3d68f2a"
               }
             ]
           },
           {
-            "uuid": "8f895401-192b-53fa-badc-cd28c2449a7c",
+            "uuid": "4d79d1c4-c216-533f-aaed-8a3129bc2d77",
             "title": "cm-3 \u2014 Changes are reviewed before they reach production",
             "description": "A second pair of eyes is required on changes to the protected branch.",
             "props": [
@@ -2567,12 +2730,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "96d299c5-c054-5909-b5ba-2f929ededce6"
+                "observation-uuid": "66612655-9271-53b8-a2c3-19fa37f97e9d"
               }
             ]
           },
           {
-            "uuid": "6a36bae6-122f-51d7-bad5-5bbfa274d305",
+            "uuid": "c3e24823-5083-5619-89af-495b1307472e",
             "title": "sa-11 \u2014 Changes are reviewed before they reach production",
             "description": "A second pair of eyes is required on changes to the protected branch.",
             "props": [
@@ -2640,12 +2803,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "96d299c5-c054-5909-b5ba-2f929ededce6"
+                "observation-uuid": "66612655-9271-53b8-a2c3-19fa37f97e9d"
               }
             ]
           },
           {
-            "uuid": "664ec64d-e4c5-57bf-8b6e-699af8f1bb61",
+            "uuid": "7b5cd66f-214f-56df-a36e-a0ca469e23eb",
             "title": "cm-7 \u2014 Least functionality \u2014 unused services and ports are off",
             "description": "Only the services the system needs are exposed.",
             "props": [
@@ -2657,7 +2820,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "satisfied"
+                "value": "undetermined"
               },
               {
                 "name": "framework-reference",
@@ -2701,17 +2864,18 @@
               "target-id": "cm-7_obj",
               "title": "Least functionality \u2014 unused services and ports are off",
               "status": {
-                "state": "satisfied"
+                "state": "not-satisfied",
+                "reason": "other"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "566de8b9-ffbf-5fcc-82b1-6aab06d0486f"
+                "observation-uuid": "780817a7-35e8-55b6-921c-67cb8ad2a547"
               }
             ]
           },
           {
-            "uuid": "daaaf282-52ca-596c-b983-3bf0f9d6decf",
+            "uuid": "f9a3f605-2e3f-533b-bb6c-dfef230033c5",
             "title": "sc-8 \u2014 Data in transit is encrypted with current protocols",
             "description": "External interfaces negotiate TLS 1.2 or higher with approved cipher suites.",
             "props": [
@@ -2791,12 +2955,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "b456516c-3c4e-5778-8407-f9ed8a3ecc7b"
+                "observation-uuid": "1825e23e-87e5-5cf0-bc3d-71b33da5e3dc"
               }
             ]
           },
           {
-            "uuid": "5f988172-49c9-5e8e-864c-4127a14ddefc",
+            "uuid": "e204923a-ae94-5f16-8a6a-5609fa9b0c0e",
             "title": "sc-8.1 \u2014 Data in transit is encrypted with current protocols",
             "description": "External interfaces negotiate TLS 1.2 or higher with approved cipher suites.",
             "props": [
@@ -2876,12 +3040,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "b456516c-3c4e-5778-8407-f9ed8a3ecc7b"
+                "observation-uuid": "1825e23e-87e5-5cf0-bc3d-71b33da5e3dc"
               }
             ]
           },
           {
-            "uuid": "2c9923de-3f60-5059-9737-6e7a4965d741",
+            "uuid": "258198eb-3ca9-5e05-927a-5155fdbc5b3a",
             "title": "sc-13 \u2014 Data in transit is encrypted with current protocols",
             "description": "External interfaces negotiate TLS 1.2 or higher with approved cipher suites.",
             "props": [
@@ -2961,12 +3125,249 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "b456516c-3c4e-5778-8407-f9ed8a3ecc7b"
+                "observation-uuid": "1825e23e-87e5-5cf0-bc3d-71b33da5e3dc"
               }
             ]
           },
           {
-            "uuid": "d8679d17-71d6-5e29-af15-46042c795533",
+            "uuid": "d9073755-8d66-52be-9d92-6a6de473366c",
+            "title": "sc-28 \u2014 Data at rest is encrypted",
+            "description": "Stored data and backups are encrypted with managed keys.",
+            "props": [
+              {
+                "name": "baseline-control",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "BL-SC-02"
+              },
+              {
+                "name": "baseline-result",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "undetermined"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "164.312(a)(2)(iv)",
+                "class": "hipaa_security_rule"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "A.8.24",
+                "class": "iso_27001_2022"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "03.13.16",
+                "class": "nist_800_171_r3"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "03.13.10",
+                "class": "nist_800_171_r3"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "SC-28",
+                "class": "nist_800_53_r5"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "SC-28(1)",
+                "class": "nist_800_53_r5"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "SC-12",
+                "class": "nist_800_53_r5"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "CC6.7",
+                "class": "soc2_tsc"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "sc-28_obj",
+              "title": "Data at rest is encrypted",
+              "status": {
+                "state": "not-satisfied",
+                "reason": "other"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "bcba4312-ebb1-5397-9537-0378e7fa4d1c"
+              }
+            ]
+          },
+          {
+            "uuid": "e844fd54-14a4-5ac6-bb1a-c24b324ce803",
+            "title": "sc-28.1 \u2014 Data at rest is encrypted",
+            "description": "Stored data and backups are encrypted with managed keys.",
+            "props": [
+              {
+                "name": "baseline-control",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "BL-SC-02"
+              },
+              {
+                "name": "baseline-result",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "undetermined"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "164.312(a)(2)(iv)",
+                "class": "hipaa_security_rule"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "A.8.24",
+                "class": "iso_27001_2022"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "03.13.16",
+                "class": "nist_800_171_r3"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "03.13.10",
+                "class": "nist_800_171_r3"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "SC-28",
+                "class": "nist_800_53_r5"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "SC-28(1)",
+                "class": "nist_800_53_r5"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "SC-12",
+                "class": "nist_800_53_r5"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "CC6.7",
+                "class": "soc2_tsc"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "sc-28.1_obj",
+              "title": "Data at rest is encrypted",
+              "status": {
+                "state": "not-satisfied",
+                "reason": "other"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "bcba4312-ebb1-5397-9537-0378e7fa4d1c"
+              }
+            ]
+          },
+          {
+            "uuid": "df93f356-db5e-5f23-9165-4f4648ee9796",
+            "title": "sc-12 \u2014 Data at rest is encrypted",
+            "description": "Stored data and backups are encrypted with managed keys.",
+            "props": [
+              {
+                "name": "baseline-control",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "BL-SC-02"
+              },
+              {
+                "name": "baseline-result",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "undetermined"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "164.312(a)(2)(iv)",
+                "class": "hipaa_security_rule"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "A.8.24",
+                "class": "iso_27001_2022"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "03.13.16",
+                "class": "nist_800_171_r3"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "03.13.10",
+                "class": "nist_800_171_r3"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "SC-28",
+                "class": "nist_800_53_r5"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "SC-28(1)",
+                "class": "nist_800_53_r5"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "SC-12",
+                "class": "nist_800_53_r5"
+              },
+              {
+                "name": "framework-reference",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "CC6.7",
+                "class": "soc2_tsc"
+              }
+            ],
+            "target": {
+              "type": "objective-id",
+              "target-id": "sc-12_obj",
+              "title": "Data at rest is encrypted",
+              "status": {
+                "state": "not-satisfied",
+                "reason": "other"
+              }
+            },
+            "related-observations": [
+              {
+                "observation-uuid": "bcba4312-ebb1-5397-9537-0378e7fa4d1c"
+              }
+            ]
+          },
+          {
+            "uuid": "f4416dde-77f9-5929-b0b8-8f77bac03347",
             "title": "ra-5 \u2014 Dependencies are scanned and known vulnerabilities are tracked",
             "description": "Third-party components are inventoried and checked against vulnerability data.",
             "props": [
@@ -2978,7 +3379,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "exception"
+                "value": "satisfied"
               },
               {
                 "name": "framework-reference",
@@ -3022,23 +3423,17 @@
               "target-id": "ra-5_obj",
               "title": "Dependencies are scanned and known vulnerabilities are tracked",
               "status": {
-                "state": "not-satisfied",
-                "reason": "fail"
+                "state": "satisfied"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "23732cf2-5916-5ed5-a26e-af5d276d0133"
-              }
-            ],
-            "related-risks": [
-              {
-                "risk-uuid": "d1313036-287d-59fd-af8c-930d93ecc758"
+                "observation-uuid": "905567a8-a555-57b3-b8d9-68cda82dc06f"
               }
             ]
           },
           {
-            "uuid": "eb77be8d-2255-503e-aa6e-0f3c8d77d099",
+            "uuid": "76ab4d05-43aa-5831-9e35-6157cd06eeb5",
             "title": "sr-3 \u2014 Dependencies are scanned and known vulnerabilities are tracked",
             "description": "Third-party components are inventoried and checked against vulnerability data.",
             "props": [
@@ -3050,7 +3445,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "exception"
+                "value": "satisfied"
               },
               {
                 "name": "framework-reference",
@@ -3094,23 +3489,17 @@
               "target-id": "sr-3_obj",
               "title": "Dependencies are scanned and known vulnerabilities are tracked",
               "status": {
-                "state": "not-satisfied",
-                "reason": "fail"
+                "state": "satisfied"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "23732cf2-5916-5ed5-a26e-af5d276d0133"
-              }
-            ],
-            "related-risks": [
-              {
-                "risk-uuid": "d1313036-287d-59fd-af8c-930d93ecc758"
+                "observation-uuid": "905567a8-a555-57b3-b8d9-68cda82dc06f"
               }
             ]
           },
           {
-            "uuid": "da593f60-c2b1-54ea-a73a-dd8ef386d7ff",
+            "uuid": "852944f8-7e43-5781-8d92-431168f4c7ac",
             "title": "si-2 \u2014 Flaws are remediated within a defined window",
             "description": "Findings carry a severity and a deadline, and the deadline is met or exceptions are recorded.",
             "props": [
@@ -3122,7 +3511,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "awaiting-attestation"
+                "value": "exception"
               },
               {
                 "name": "framework-reference",
@@ -3161,18 +3550,22 @@
               "title": "Flaws are remediated within a defined window",
               "status": {
                 "state": "not-satisfied",
-                "reason": "other",
-                "remarks": "Judgment item with no valid attestation at the time of the run."
+                "reason": "fail"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "f491cd2e-70d1-5956-b3f3-ee2b70fb1a84"
+                "observation-uuid": "8a701938-da4b-5f86-9d87-9ef0b0488c91"
+              }
+            ],
+            "related-risks": [
+              {
+                "risk-uuid": "0295e39d-6b80-5bee-a1d4-af177fd68b18"
               }
             ]
           },
           {
-            "uuid": "3f978ae9-2101-55eb-967f-beb8d3db9811",
+            "uuid": "623bacf5-821a-568b-8564-1ab19c3411de",
             "title": "ir-4 \u2014 An incident response process exists and has been exercised",
             "description": "Roles, thresholds and notification paths are defined and have been run at least once.",
             "props": [
@@ -3184,7 +3577,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "awaiting-attestation"
+                "value": "exception"
               },
               {
                 "name": "framework-reference",
@@ -3247,18 +3640,22 @@
               "title": "An incident response process exists and has been exercised",
               "status": {
                 "state": "not-satisfied",
-                "reason": "other",
-                "remarks": "Judgment item with no valid attestation at the time of the run."
+                "reason": "fail"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "63a6a65d-979b-5b59-8f25-a937325b3148"
+                "observation-uuid": "903bb287-0990-5a86-a485-4b46c495f3a0"
+              }
+            ],
+            "related-risks": [
+              {
+                "risk-uuid": "2a9732f1-4449-500d-899f-68e34f1b5676"
               }
             ]
           },
           {
-            "uuid": "05d9e963-fb8d-5794-9c9c-b664fe4a6c54",
+            "uuid": "ab6c5fcf-4ddc-5825-8fc0-e91570a549aa",
             "title": "ir-8 \u2014 An incident response process exists and has been exercised",
             "description": "Roles, thresholds and notification paths are defined and have been run at least once.",
             "props": [
@@ -3270,7 +3667,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "awaiting-attestation"
+                "value": "exception"
               },
               {
                 "name": "framework-reference",
@@ -3333,18 +3730,22 @@
               "title": "An incident response process exists and has been exercised",
               "status": {
                 "state": "not-satisfied",
-                "reason": "other",
-                "remarks": "Judgment item with no valid attestation at the time of the run."
+                "reason": "fail"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "63a6a65d-979b-5b59-8f25-a937325b3148"
+                "observation-uuid": "903bb287-0990-5a86-a485-4b46c495f3a0"
+              }
+            ],
+            "related-risks": [
+              {
+                "risk-uuid": "2a9732f1-4449-500d-899f-68e34f1b5676"
               }
             ]
           },
           {
-            "uuid": "d07bbb8d-32d7-5672-9a7d-9bdaab18b9af",
+            "uuid": "00d79981-90c7-57dc-9aed-576ce8a623b3",
             "title": "pl-1 \u2014 Policy exists, is current, and is approved by an accountable role",
             "description": "Generated or written policy is reviewed and approved by a named human owner.",
             "props": [
@@ -3429,12 +3830,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "940d5a1b-01a7-50b6-b31d-945eeb3e1272"
+                "observation-uuid": "95d0509e-28db-51bf-8677-90730296fd2a"
               }
             ]
           },
           {
-            "uuid": "3e5b1b4f-cf4c-5a85-9a6a-b03ca49102c8",
+            "uuid": "381f2047-898e-51f0-8d4d-1d1ed98f13fa",
             "title": "pm-1 \u2014 Policy exists, is current, and is approved by an accountable role",
             "description": "Generated or written policy is reviewed and approved by a named human owner.",
             "props": [
@@ -3519,12 +3920,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "940d5a1b-01a7-50b6-b31d-945eeb3e1272"
+                "observation-uuid": "95d0509e-28db-51bf-8677-90730296fd2a"
               }
             ]
           },
           {
-            "uuid": "cf67898a-1d1b-5062-bacd-fce4b329737b",
+            "uuid": "417de714-d6e6-57a7-83f8-50bfe7855de5",
             "title": "cm-8 \u2014 AI systems and agents are inventoried",
             "description": "Every model, agent and AI service the system depends on is listed, with an owner.",
             "props": [
@@ -3536,7 +3937,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "satisfied"
+                "value": "undetermined"
               },
               {
                 "name": "framework-reference",
@@ -3604,17 +4005,18 @@
               "target-id": "cm-8_obj",
               "title": "AI systems and agents are inventoried",
               "status": {
-                "state": "satisfied"
+                "state": "not-satisfied",
+                "reason": "other"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "672bdb97-babc-53c7-9096-09632ac370f9"
+                "observation-uuid": "18c47b2a-e246-5201-ab13-c18b6669904c"
               }
             ]
           },
           {
-            "uuid": "e2e942b0-5973-53c0-9f0c-a120088c4bb1",
+            "uuid": "649664ed-f268-5608-8963-8fe742aafca6",
             "title": "pm-5 \u2014 AI systems and agents are inventoried",
             "description": "Every model, agent and AI service the system depends on is listed, with an owner.",
             "props": [
@@ -3626,7 +4028,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "satisfied"
+                "value": "undetermined"
               },
               {
                 "name": "framework-reference",
@@ -3694,17 +4096,18 @@
               "target-id": "pm-5_obj",
               "title": "AI systems and agents are inventoried",
               "status": {
-                "state": "satisfied"
+                "state": "not-satisfied",
+                "reason": "other"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "672bdb97-babc-53c7-9096-09632ac370f9"
+                "observation-uuid": "18c47b2a-e246-5201-ab13-c18b6669904c"
               }
             ]
           },
           {
-            "uuid": "9a9244dd-d521-56ad-812f-ae791d3cf67f",
+            "uuid": "bc0b8fc4-c46c-5279-b3be-d8bf32c0e2f0",
             "title": "cm-3 \u2014 Model, prompt and configuration changes are version controlled",
             "description": "What the model was, what it was told, and what changed are reconstructable from source.",
             "props": [
@@ -3716,7 +4119,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "satisfied"
+                "value": "undetermined"
               },
               {
                 "name": "framework-reference",
@@ -3778,20 +4181,21 @@
               "target-id": "cm-3_obj",
               "title": "Model, prompt and configuration changes are version controlled",
               "status": {
-                "state": "satisfied"
+                "state": "not-satisfied",
+                "reason": "other"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "422925da-2225-5e90-82cc-53d9de7eed18"
+                "observation-uuid": "bbdfc117-7180-5c0f-8877-e580b7137b3f"
               },
               {
-                "observation-uuid": "b590ceeb-5908-5911-899b-fa9bf6895676"
+                "observation-uuid": "765554a7-0da3-51ff-8cda-9aa7aa364de4"
               }
             ]
           },
           {
-            "uuid": "f1deaa11-d744-5a7b-bfb5-df98d6956e67",
+            "uuid": "7f1ee067-57aa-5e8c-b07f-3a11ea9c49c4",
             "title": "cm-4 \u2014 Model, prompt and configuration changes are version controlled",
             "description": "What the model was, what it was told, and what changed are reconstructable from source.",
             "props": [
@@ -3803,7 +4207,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "satisfied"
+                "value": "undetermined"
               },
               {
                 "name": "framework-reference",
@@ -3865,20 +4269,21 @@
               "target-id": "cm-4_obj",
               "title": "Model, prompt and configuration changes are version controlled",
               "status": {
-                "state": "satisfied"
+                "state": "not-satisfied",
+                "reason": "other"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "422925da-2225-5e90-82cc-53d9de7eed18"
+                "observation-uuid": "bbdfc117-7180-5c0f-8877-e580b7137b3f"
               },
               {
-                "observation-uuid": "b590ceeb-5908-5911-899b-fa9bf6895676"
+                "observation-uuid": "765554a7-0da3-51ff-8cda-9aa7aa364de4"
               }
             ]
           },
           {
-            "uuid": "000dd65d-3852-5c9a-a9de-d791914da592",
+            "uuid": "16b8352c-da52-5431-a103-d719816242e8",
             "title": "ac-2 \u2014 AI credentials and service accounts are scoped and owned",
             "description": "Provider keys and agent identities are inventoried, least-privilege, and never in source.",
             "props": [
@@ -3965,17 +4370,17 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "f4506c6d-d5bf-54c4-8f20-b0532ef93463"
+                "observation-uuid": "07169730-7c12-5026-b6a5-38669f28c0f0"
               }
             ],
             "related-risks": [
               {
-                "risk-uuid": "bba4fca6-8f17-566d-9b65-9110723cd3ee"
+                "risk-uuid": "6c258683-e012-50ad-96dc-a743da1f85f5"
               }
             ]
           },
           {
-            "uuid": "b2ed2154-0e89-57d0-84ee-b0264d91132a",
+            "uuid": "6a3065c2-0f60-5ea9-9261-efb6ecb1b157",
             "title": "ac-6 \u2014 AI credentials and service accounts are scoped and owned",
             "description": "Provider keys and agent identities are inventoried, least-privilege, and never in source.",
             "props": [
@@ -4062,17 +4467,17 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "f4506c6d-d5bf-54c4-8f20-b0532ef93463"
+                "observation-uuid": "07169730-7c12-5026-b6a5-38669f28c0f0"
               }
             ],
             "related-risks": [
               {
-                "risk-uuid": "bba4fca6-8f17-566d-9b65-9110723cd3ee"
+                "risk-uuid": "6c258683-e012-50ad-96dc-a743da1f85f5"
               }
             ]
           },
           {
-            "uuid": "994a82dd-ba8a-5f23-9a85-140a27d69e17",
+            "uuid": "7b3af3f6-970b-5fc8-9d62-18fe1380b2fd",
             "title": "ia-5 \u2014 AI credentials and service accounts are scoped and owned",
             "description": "Provider keys and agent identities are inventoried, least-privilege, and never in source.",
             "props": [
@@ -4159,17 +4564,17 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "f4506c6d-d5bf-54c4-8f20-b0532ef93463"
+                "observation-uuid": "07169730-7c12-5026-b6a5-38669f28c0f0"
               }
             ],
             "related-risks": [
               {
-                "risk-uuid": "bba4fca6-8f17-566d-9b65-9110723cd3ee"
+                "risk-uuid": "6c258683-e012-50ad-96dc-a743da1f85f5"
               }
             ]
           },
           {
-            "uuid": "08fc47bd-ebeb-54ca-8726-8cf62b1cee2e",
+            "uuid": "00b106ef-5dca-57a8-bc1b-87d1da924cbe",
             "title": "ca-8 \u2014 Adversarial and red-team testing is performed and recorded",
             "description": "The system has been attacked deliberately \u2014 prompt injection, jailbreak, data extraction \u2014 and the results acted on.",
             "props": [
@@ -4256,12 +4661,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "a536abff-9da2-5742-99aa-1c40d30b0b8d"
+                "observation-uuid": "6688338d-85ed-5f33-8fbb-d5a5409e8f7b"
               }
             ]
           },
           {
-            "uuid": "d14478d5-9de9-5511-b369-dba4b87b07b9",
+            "uuid": "026c21c4-31e1-5584-958e-f26ebba56a0a",
             "title": "ra-5 \u2014 Adversarial and red-team testing is performed and recorded",
             "description": "The system has been attacked deliberately \u2014 prompt injection, jailbreak, data extraction \u2014 and the results acted on.",
             "props": [
@@ -4348,12 +4753,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "a536abff-9da2-5742-99aa-1c40d30b0b8d"
+                "observation-uuid": "6688338d-85ed-5f33-8fbb-d5a5409e8f7b"
               }
             ]
           },
           {
-            "uuid": "d150092b-ed8a-5335-921c-552cc93149ed",
+            "uuid": "aa1b58f7-33ec-5d08-823c-18f86449c925",
             "title": "sa-11 \u2014 Adversarial and red-team testing is performed and recorded",
             "description": "The system has been attacked deliberately \u2014 prompt injection, jailbreak, data extraction \u2014 and the results acted on.",
             "props": [
@@ -4440,12 +4845,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "a536abff-9da2-5742-99aa-1c40d30b0b8d"
+                "observation-uuid": "6688338d-85ed-5f33-8fbb-d5a5409e8f7b"
               }
             ]
           },
           {
-            "uuid": "09d8f749-4788-5c7c-b925-fe419d74ffa2",
+            "uuid": "2658e476-349b-527c-8dae-b2d42cfb3fe1",
             "title": "au-2 \u2014 Guardrail decisions are logged and reviewable",
             "description": "When a filter or policy blocks or allows a model action, the decision is recorded with enough context to review it.",
             "props": [
@@ -4457,7 +4862,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "satisfied"
+                "value": "undetermined"
               },
               {
                 "name": "framework-reference",
@@ -4525,17 +4930,18 @@
               "target-id": "au-2_obj",
               "title": "Guardrail decisions are logged and reviewable",
               "status": {
-                "state": "satisfied"
+                "state": "not-satisfied",
+                "reason": "other"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "6a061d23-4f30-5c42-8794-09e9b518ee4d"
+                "observation-uuid": "7f3a1376-b922-5122-bc08-3984617fbccd"
               }
             ]
           },
           {
-            "uuid": "7fa089f9-6c03-596b-a8e2-d367a783f53d",
+            "uuid": "39162442-9a5f-59ff-9abc-540e4189a40e",
             "title": "au-3 \u2014 Guardrail decisions are logged and reviewable",
             "description": "When a filter or policy blocks or allows a model action, the decision is recorded with enough context to review it.",
             "props": [
@@ -4547,7 +4953,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "satisfied"
+                "value": "undetermined"
               },
               {
                 "name": "framework-reference",
@@ -4615,17 +5021,18 @@
               "target-id": "au-3_obj",
               "title": "Guardrail decisions are logged and reviewable",
               "status": {
-                "state": "satisfied"
+                "state": "not-satisfied",
+                "reason": "other"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "6a061d23-4f30-5c42-8794-09e9b518ee4d"
+                "observation-uuid": "7f3a1376-b922-5122-bc08-3984617fbccd"
               }
             ]
           },
           {
-            "uuid": "6d452c8c-0565-52c2-9816-22d929f3717a",
+            "uuid": "1d794f1b-562b-54a4-a011-bd85bd29fedf",
             "title": "si-4 \u2014 Guardrail decisions are logged and reviewable",
             "description": "When a filter or policy blocks or allows a model action, the decision is recorded with enough context to review it.",
             "props": [
@@ -4637,7 +5044,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "satisfied"
+                "value": "undetermined"
               },
               {
                 "name": "framework-reference",
@@ -4705,17 +5112,18 @@
               "target-id": "si-4_obj",
               "title": "Guardrail decisions are logged and reviewable",
               "status": {
-                "state": "satisfied"
+                "state": "not-satisfied",
+                "reason": "other"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "6a061d23-4f30-5c42-8794-09e9b518ee4d"
+                "observation-uuid": "7f3a1376-b922-5122-bc08-3984617fbccd"
               }
             ]
           },
           {
-            "uuid": "39a1ec06-580d-5dca-9cb5-0d0a28c3da2b",
+            "uuid": "ed48e35b-7834-5b66-9911-26111dbb9186",
             "title": "sr-3 \u2014 AI suppliers are classified and contracted",
             "description": "Third-party model providers are treated as subservice organizations, with terms covering retention and training on your data.",
             "props": [
@@ -4802,12 +5210,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "c3f2b195-9304-55e1-9c1b-5f06af2801eb"
+                "observation-uuid": "47ac96eb-70c8-55bf-928b-8c7eaa4436ea"
               }
             ]
           },
           {
-            "uuid": "d03dad78-3a4f-5187-84ec-2bcb44ac4ce3",
+            "uuid": "4af56972-e59b-564f-b4a0-8c8b7141d9cb",
             "title": "sa-9 \u2014 AI suppliers are classified and contracted",
             "description": "Third-party model providers are treated as subservice organizations, with terms covering retention and training on your data.",
             "props": [
@@ -4894,12 +5302,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "c3f2b195-9304-55e1-9c1b-5f06af2801eb"
+                "observation-uuid": "47ac96eb-70c8-55bf-928b-8c7eaa4436ea"
               }
             ]
           },
           {
-            "uuid": "89662190-738a-503d-9c69-03f98f7f46f1",
+            "uuid": "edcb4439-b790-527d-b343-b2d2d75c6b6d",
             "title": "cm-7 \u2014 Unsanctioned AI use is detected",
             "description": "AI tools in use outside the inventory are found, not assumed absent.",
             "props": [
@@ -4911,7 +5319,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "awaiting-attestation"
+                "value": "satisfied"
               },
               {
                 "name": "framework-reference",
@@ -4973,19 +5381,17 @@
               "target-id": "cm-7_obj",
               "title": "Unsanctioned AI use is detected",
               "status": {
-                "state": "not-satisfied",
-                "reason": "other",
-                "remarks": "Judgment item with no valid attestation at the time of the run."
+                "state": "satisfied"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "97034dea-5720-5989-8f4b-a221b35daec7"
+                "observation-uuid": "bf49b3f2-836e-5114-9a24-6802b6086a9f"
               }
             ]
           },
           {
-            "uuid": "3e350ac4-cc8e-5780-b427-f1fb10bf8d0b",
+            "uuid": "545b244a-38e1-5b57-85cd-53b82df3a806",
             "title": "cm-8 \u2014 Unsanctioned AI use is detected",
             "description": "AI tools in use outside the inventory are found, not assumed absent.",
             "props": [
@@ -4997,7 +5403,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "awaiting-attestation"
+                "value": "satisfied"
               },
               {
                 "name": "framework-reference",
@@ -5059,19 +5465,17 @@
               "target-id": "cm-8_obj",
               "title": "Unsanctioned AI use is detected",
               "status": {
-                "state": "not-satisfied",
-                "reason": "other",
-                "remarks": "Judgment item with no valid attestation at the time of the run."
+                "state": "satisfied"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "97034dea-5720-5989-8f4b-a221b35daec7"
+                "observation-uuid": "bf49b3f2-836e-5114-9a24-6802b6086a9f"
               }
             ]
           },
           {
-            "uuid": "10cc73e8-c855-5239-bcdd-89c7bdb28016",
+            "uuid": "482d741a-5788-5b95-b34a-dcc5deae07c4",
             "title": "ir-4 \u2014 AI incident scenarios have been exercised",
             "description": "The incident process has been run against an AI-specific failure, not only a conventional breach.",
             "props": [
@@ -5158,12 +5562,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "fb09b800-28fd-5775-ba55-b81f5743c3a1"
+                "observation-uuid": "9ff523f0-70ce-57e6-9c7e-186237f29e76"
               }
             ]
           },
           {
-            "uuid": "f0657c65-0e92-5069-97a5-169abb48510b",
+            "uuid": "4ecd69fa-5ab8-561e-892a-4be39fe262bd",
             "title": "ir-8 \u2014 AI incident scenarios have been exercised",
             "description": "The incident process has been run against an AI-specific failure, not only a conventional breach.",
             "props": [
@@ -5250,12 +5654,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "fb09b800-28fd-5775-ba55-b81f5743c3a1"
+                "observation-uuid": "9ff523f0-70ce-57e6-9c7e-186237f29e76"
               }
             ]
           },
           {
-            "uuid": "d2b40746-f267-5d4b-9fbc-f664866fd7ff",
+            "uuid": "2c168205-0f79-5523-92b6-1201075db5a5",
             "title": "pl-4 \u2014 AI acceptable use is governed and understood",
             "description": "There is a versioned acceptable-use policy, approved, and the people in scope have acknowledged it.",
             "props": [
@@ -5267,7 +5671,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "awaiting-attestation"
+                "value": "satisfied"
               },
               {
                 "name": "framework-reference",
@@ -5359,19 +5763,17 @@
               "target-id": "pl-4_obj",
               "title": "AI acceptable use is governed and understood",
               "status": {
-                "state": "not-satisfied",
-                "reason": "other",
-                "remarks": "Judgment item with no valid attestation at the time of the run."
+                "state": "satisfied"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "c29f6405-a808-5dfe-9e21-7e15ba4a0f40"
+                "observation-uuid": "c2754adf-49aa-50d1-9b72-10b7515869d9"
               }
             ]
           },
           {
-            "uuid": "c4cb6dab-6a2a-5a0d-9505-3593f73f2c3f",
+            "uuid": "adacc6a9-34f6-5d6c-8c1d-5933c72b2eed",
             "title": "at-2 \u2014 AI acceptable use is governed and understood",
             "description": "There is a versioned acceptable-use policy, approved, and the people in scope have acknowledged it.",
             "props": [
@@ -5383,7 +5785,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "awaiting-attestation"
+                "value": "satisfied"
               },
               {
                 "name": "framework-reference",
@@ -5475,19 +5877,17 @@
               "target-id": "at-2_obj",
               "title": "AI acceptable use is governed and understood",
               "status": {
-                "state": "not-satisfied",
-                "reason": "other",
-                "remarks": "Judgment item with no valid attestation at the time of the run."
+                "state": "satisfied"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "c29f6405-a808-5dfe-9e21-7e15ba4a0f40"
+                "observation-uuid": "c2754adf-49aa-50d1-9b72-10b7515869d9"
               }
             ]
           },
           {
-            "uuid": "0c0883e5-2d2e-5cc4-b920-03f6da4d10c1",
+            "uuid": "248cf07f-f042-5e8f-ae5d-1b000e15bc67",
             "title": "si-12 \u2014 Training and fine-tuning data provenance is recorded",
             "description": "Where the data came from, what rights apply to it, and what it contains are documented before it trains anything.",
             "props": [
@@ -5499,7 +5899,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "satisfied"
+                "value": "undetermined"
               },
               {
                 "name": "framework-reference",
@@ -5585,17 +5985,18 @@
               "target-id": "si-12_obj",
               "title": "Training and fine-tuning data provenance is recorded",
               "status": {
-                "state": "satisfied"
+                "state": "not-satisfied",
+                "reason": "other"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "82bf3b2a-792f-5a36-89fd-830a7d1bd002"
+                "observation-uuid": "ea2298d7-b9f5-533d-bb26-e8656218cbb3"
               }
             ]
           },
           {
-            "uuid": "5e66b108-0b23-5639-a4e8-1d8707a83dd8",
+            "uuid": "f1c48003-8c85-5f96-b062-50752571042e",
             "title": "pm-5 \u2014 Training and fine-tuning data provenance is recorded",
             "description": "Where the data came from, what rights apply to it, and what it contains are documented before it trains anything.",
             "props": [
@@ -5607,7 +6008,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "satisfied"
+                "value": "undetermined"
               },
               {
                 "name": "framework-reference",
@@ -5693,22 +6094,23 @@
               "target-id": "pm-5_obj",
               "title": "Training and fine-tuning data provenance is recorded",
               "status": {
-                "state": "satisfied"
+                "state": "not-satisfied",
+                "reason": "other"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "82bf3b2a-792f-5a36-89fd-830a7d1bd002"
+                "observation-uuid": "ea2298d7-b9f5-533d-bb26-e8656218cbb3"
               }
             ]
           }
         ],
         "risks": [
           {
-            "uuid": "d6584bd0-b0f7-5aac-8c02-9877eb365fc6",
-            "title": "BL-AC-02 \u2014 Access is enforced by policy, not convention",
-            "description": "Authorization is enforced in code, not left to convention",
-            "statement": "Control BL-AC-02 reported an exception. Affected references: hipaa_security_rule: 164.312(a)(1); iso_27001_2022: A.5.15, A.8.2, A.8.3; nist_800_171_r3: 03.01.02, 03.01.05; nist_800_53_r5: AC-3, AC-6; soc2_tsc: CC6.1, CC6.3.",
+            "uuid": "8d9ef557-2052-54a0-ab55-acdad26a972d",
+            "title": "BL-IA-01 \u2014 Multi-factor authentication for privileged and remote access",
+            "description": "Multi-factor authentication is enforced for privileged access",
+            "statement": "Control BL-IA-01 reported an exception. Affected references: hipaa_security_rule: 164.312(d); iso_27001_2022: A.8.5; nist_800_171_r3: 03.05.03; nist_800_53_r5: IA-2(1), IA-2(2); soc2_tsc: CC6.1.",
             "props": [
               {
                 "name": "severity",
@@ -5721,30 +6123,30 @@
               }
             ],
             "status": "open",
-            "deadline": "2027-01-10T00:00:00Z",
+            "deadline": "2027-01-11T00:00:00Z",
             "related-observations": [
               {
-                "observation-uuid": "94d4950f-be63-5b41-8ee8-35e7a60ebc93"
+                "observation-uuid": "b120cb38-39cd-540e-b56c-92888cd3dfe5"
               }
             ],
             "remediations": [
               {
                 "uuid": "374baba4-af23-5c33-bac7-08ed654a9408",
                 "lifecycle": "recommendation",
-                "title": "Remediate BL-AC-02",
-                "description": "Close the condition evidenced by chk-authorization-enforced and re-run the validator. Owner: unassigned. Due 2027-01-10."
+                "title": "Remediate BL-IA-01",
+                "description": "Close the condition evidenced by chk-mfa-enforced and re-run the validator. Owner: Head of Security (Dana Reyes). Due 2027-01-11."
               }
             ]
           },
           {
-            "uuid": "d1313036-287d-59fd-af8c-930d93ecc758",
-            "title": "BL-RA-01 \u2014 Dependencies are scanned and known vulnerabilities are tracked",
-            "description": "Dependencies are inventoried and scanned for known vulnerabilities",
-            "statement": "Control BL-RA-01 reported an exception. Affected references: hipaa_security_rule: 164.308(a)(1)(ii)(A); iso_27001_2022: A.8.8; nist_800_171_r3: 03.11.02; nist_800_53_r5: RA-5, SR-3; soc2_tsc: CC7.1.",
+            "uuid": "e2b9dc38-0425-5808-baf8-c101802e0db1",
+            "title": "BL-AU-02 \u2014 Logs are reviewed and anomalies are actioned",
+            "description": "Security events are reviewed on the stated cadence",
+            "statement": "Control BL-AU-02 reported an exception. Affected references: hipaa_security_rule: 164.308(a)(1)(ii)(D); iso_27001_2022: A.8.15, A.8.16; nist_800_171_r3: 03.03.05, 03.14.06; nist_800_53_r5: AU-6, SI-4; soc2_tsc: CC7.2, CC7.3.",
             "props": [
               {
                 "name": "severity",
-                "value": "high"
+                "value": "moderate"
               },
               {
                 "name": "baseline-finding",
@@ -5753,23 +6155,119 @@
               }
             ],
             "status": "open",
-            "deadline": "2027-01-10T00:00:00Z",
+            "deadline": "2027-03-12T00:00:00Z",
             "related-observations": [
               {
-                "observation-uuid": "23732cf2-5916-5ed5-a26e-af5d276d0133"
+                "observation-uuid": "41259aca-bf75-5691-8a53-806659f0f66c"
               }
             ],
             "remediations": [
               {
                 "uuid": "bda7a41f-b480-580c-a7fa-edd8a0919ac4",
                 "lifecycle": "recommendation",
-                "title": "Remediate BL-RA-01",
-                "description": "Close the condition evidenced by chk-dependency-scan and re-run the validator. Owner: unassigned. Due 2027-01-10."
+                "title": "Remediate BL-AU-02",
+                "description": "Close the condition evidenced by chk-log-review-cadence and re-run the validator. Owner: unassigned. Due 2027-03-12."
               }
             ]
           },
           {
-            "uuid": "bba4fca6-8f17-566d-9b65-9110723cd3ee",
+            "uuid": "7874a68a-ad35-52b0-9b2c-b7e2e3d68f2a",
+            "title": "BL-CM-01 \u2014 A baseline configuration exists and is version controlled",
+            "description": "Infrastructure and application configuration is declared in source",
+            "statement": "Control BL-CM-01 reported an exception. Affected references: hipaa_security_rule: 164.308(a)(8); iso_27001_2022: A.8.9; nist_800_171_r3: 03.04.01, 03.04.02; nist_800_53_r5: CM-2, CM-6; soc2_tsc: CC8.1.",
+            "props": [
+              {
+                "name": "severity",
+                "value": "moderate"
+              },
+              {
+                "name": "baseline-finding",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "F-003"
+              }
+            ],
+            "status": "open",
+            "deadline": "2027-03-12T00:00:00Z",
+            "related-observations": [
+              {
+                "observation-uuid": "7fae0acc-8e7d-55f2-9189-3ee9988d24b4"
+              }
+            ],
+            "remediations": [
+              {
+                "uuid": "7c7b05be-3949-5985-ae10-19c2664120ba",
+                "lifecycle": "recommendation",
+                "title": "Remediate BL-CM-01",
+                "description": "Close the condition evidenced by chk-iac-present and re-run the validator. Owner: SRE Lead (Sam Idris). Due 2027-03-12."
+              }
+            ]
+          },
+          {
+            "uuid": "0295e39d-6b80-5bee-a1d4-af177fd68b18",
+            "title": "BL-SI-01 \u2014 Flaws are remediated within a defined window",
+            "description": "Findings are remediated within the defined window",
+            "statement": "Control BL-SI-01 reported an exception. Affected references: hipaa_security_rule: 164.308(a)(5)(ii)(B); iso_27001_2022: A.8.8; nist_800_171_r3: 03.14.01; nist_800_53_r5: SI-2; soc2_tsc: CC7.1.",
+            "props": [
+              {
+                "name": "severity",
+                "value": "moderate"
+              },
+              {
+                "name": "baseline-finding",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "F-004"
+              }
+            ],
+            "status": "open",
+            "deadline": "2027-03-12T00:00:00Z",
+            "related-observations": [
+              {
+                "observation-uuid": "8a701938-da4b-5f86-9d87-9ef0b0488c91"
+              }
+            ],
+            "remediations": [
+              {
+                "uuid": "44f8e401-84d2-536c-9364-f7a838d17579",
+                "lifecycle": "recommendation",
+                "title": "Remediate BL-SI-01",
+                "description": "Close the condition evidenced by chk-remediation-sla and re-run the validator. Owner: unassigned. Due 2027-03-12."
+              }
+            ]
+          },
+          {
+            "uuid": "2a9732f1-4449-500d-899f-68e34f1b5676",
+            "title": "BL-IR-01 \u2014 An incident response process exists and has been exercised",
+            "description": "The incident response process has been exercised",
+            "statement": "Control BL-IR-01 reported an exception. Affected references: hipaa_security_rule: 164.308(a)(6)(ii); iso_27001_2022: A.5.24, A.5.26; nist_800_171_r3: 03.06.01, 03.06.03; nist_800_53_r5: IR-4, IR-8; soc2_tsc: CC7.4, CC7.5.",
+            "props": [
+              {
+                "name": "severity",
+                "value": "moderate"
+              },
+              {
+                "name": "baseline-finding",
+                "ns": "https://thebaselinefoundation.org/ns/oscal",
+                "value": "F-005"
+              }
+            ],
+            "status": "open",
+            "deadline": "2027-03-12T00:00:00Z",
+            "related-observations": [
+              {
+                "observation-uuid": "903bb287-0990-5a86-a485-4b46c495f3a0"
+              }
+            ],
+            "remediations": [
+              {
+                "uuid": "01e9e178-cf5d-5f21-b7d0-330395e6dfca",
+                "lifecycle": "recommendation",
+                "title": "Remediate BL-IR-01",
+                "description": "Close the condition evidenced by chk-ir-exercise-evidence and re-run the validator. Owner: unassigned. Due 2027-03-12."
+              }
+            ]
+          },
+          {
+            "uuid": "6c258683-e012-50ad-96dc-a743da1f85f5",
             "title": "BL-AI-03 \u2014 AI credentials and service accounts are scoped and owned",
             "description": "AI provider credentials are not committed to the repository",
             "statement": "Control BL-AI-03 reported an exception. Affected references: iso_27001_2022: A.5.17; iso_42001: A.4.5, A.10.3; nist_800_53_r5: AC-2, AC-6, IA-5; nist_ai_rmf: GOVERN 6.1, MANAGE 3.1; soc2_tsc: CC6.1, CC6.3.",
@@ -5781,7 +6279,7 @@
               {
                 "name": "baseline-finding",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "F-003"
+                "value": "F-006"
               },
               {
                 "name": "deviation-type",
@@ -5799,18 +6297,18 @@
               }
             ],
             "status": "deviation-approved",
-            "deadline": "2027-01-10T00:00:00Z",
+            "deadline": "2027-01-11T00:00:00Z",
             "related-observations": [
               {
-                "observation-uuid": "f4506c6d-d5bf-54c4-8f20-b0532ef93463"
+                "observation-uuid": "07169730-7c12-5026-b6a5-38669f28c0f0"
               }
             ],
             "remediations": [
               {
-                "uuid": "7c7b05be-3949-5985-ae10-19c2664120ba",
+                "uuid": "6a8f9dbd-cc8e-5690-b23e-b31bb5f8619c",
                 "lifecycle": "recommendation",
                 "title": "Remediate BL-AI-03",
-                "description": "Close the condition evidenced by chk-ai-keys-not-in-source and re-run the validator. Owner: unassigned. Due 2027-01-10."
+                "description": "Close the condition evidenced by chk-ai-keys-not-in-source and re-run the validator. Owner: unassigned. Due 2027-01-11."
               }
             ],
             "risk-log": {

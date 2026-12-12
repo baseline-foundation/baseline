@@ -170,7 +170,10 @@ print("\n".join("  FAIL " + p for p in problems) if problems
 sys.exit(1 if problems else 0)
 PY
 
-step "9. registry entries match their artifacts"
+step "9. the deploy gates actually work"
+python3 tools/selftest_deploy.py || fail=1
+
+step "10. registry entries match their artifacts"
 python3 - <<'PY' || fail=1
 import json, hashlib, pathlib, sys
 idx = pathlib.Path("registry/index.json")

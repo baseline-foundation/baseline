@@ -3,6 +3,66 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.7.0] — 2026-12-12
+
+**The site deploys itself.** A push to `main` publishes thebaselinefoundation.org, with
+nobody in the loop — so the gates are the loop. `.github/workflows/deploy.yml` plus
+`tools/build-site-bundle.sh`, `tools/preflight-deploy.py` and
+`tools/verify-deployment.py`.
+
+The security design matters more than the automation:
+
+- **The credential is a cPanel FTP sub-account scoped to the one document root**, not the
+  cPanel account password. That password controls ten domains, their mail and their
+  databases; putting it in CI would mean a single leaked secret costs all of that, to
+  publish a static site. Scope the claim to what you can defend, applied to our own
+  credential.
+- **It lives in a GitHub Environment restricted to `main`**, not in repository secrets,
+  and the workflow never runs on `pull_request` — the usual way a secret leaves a
+  repository.
+- **No third-party action touches it.** The upload is lftp over FTPS with
+  `ssl-force`, `ssl-protect-data` and `verify-certificate` all on, so a silent downgrade
+  to plaintext is a hard failure rather than a quiet one. The password reaches lftp
+  through `LFTP_PASSWORD` and never appears in a command line or the process table.
+  Actions that do run are pinned to commit SHAs, because a tag can be moved.
+
+**Every workflow's actions are pinned, not just the deploy's.** `actions/checkout`,
+`actions/setup-python` and `actions/upload-artifact` now carry full commit SHAs in all
+three workflows. Self-validation decides whether this repository's own record is honest,
+so an action that changes silently underneath it matters as much as one in the deploy.
+`tools/selftest_deploy.py` gate 9 fails the build if any workflow goes back to a movable
+tag; Dependabot still proposes the bumps, so the pin moves in a commit someone read.
+
+**`self-validate` no longer runs on a push to every branch.** Work reaches `main`
+through a pull request, and the `pull_request` trigger already validates it there, once,
+against the finished branch. Running on every push meant a branch assembled over several
+commits reported a failure for each half-finished state — which teaches the maintainer to
+ignore the mail. A failure should be rare enough to be worth reading.
+
+**Preflight refuses to publish a bundle that is wrong** — anything credential-shaped,
+a missing `.htaccess` or entry point, an included `tools/` or `.github/`, disagreeing
+version strings. No warning level: a gate that can be ignored is not a gate. A credential
+published to a public web root cannot be unpublished, because it has already been fetched.
+
+**The live site is verified after publishing.** Files are fetched back and compared
+byte-for-byte with what was sent, media types are checked so a missing `.htaccess` is
+caught, and `tools/` is confirmed absent. A deploy that reports success because the upload
+did not error has checked the transport, not the result.
+
+**Added — self-test gate 9 proves the gates work.** It plants a credential-shaped string
+in a bundle and fails if preflight accepts it; plants `tools/` and fails if preflight
+accepts that; and fails if the workflow ever gains a `pull_request` trigger, loses its
+SHA pins, asks for write permission or stops verifying. A gate nobody tests is a gate
+nobody knows the state of.
+
+**Fixed — the published examples carried unredacted fixture strings.** `examples/example-artifact.json`
+and `examples/example-report.md` were generated before redaction existed in 0.4.0 and were
+never regenerated, so the live site was serving the raw credential-shaped test fixtures.
+Harmless in themselves — invented, never issued — but it is the exact class of thing the
+record should not contain, and **the new preflight gate caught it on its first run**,
+before it had ever guarded a deploy. Regenerated at validator 0.6.0, with the OSCAL
+examples alongside them.
+
 ## [0.6.1] — 2026-12-11
 
 **`chk-branch-protection` could not tell "unprotected" from "unreadable".** Reading the

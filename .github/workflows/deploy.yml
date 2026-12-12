@@ -1,0 +1,128 @@
+name: deploy the site
+
+# Publishes thebaselinefoundation.org from main. Nobody is in the loop, so the gates
+# below are the loop.
+#
+# SECURITY NOTES, because an automated deploy is a credential sitting in CI:
+#
+#  1. The credential is a cPanel FTP SUB-ACCOUNT whose home directory is the site's
+#     document root. It cannot read or write anything else in the hosting account —
+#     not orlinsky.com, not datumweather.com, not mail, not databases. The main cPanel
+#     password is never used here and must never be put in a secret.
+#  2. It lives in the `production` GitHub Environment, not in repository secrets, and
+#     that environment is restricted to the `main` branch. A pull request — including
+#     one from a fork — cannot reach it.
+#  3. This workflow runs on `push` to main and on manual dispatch. It deliberately does
+#     NOT run on `pull_request`, which is the usual way a secret leaves a repository.
+#  4. No third-party action touches the credential. The upload is lftp over FTPS with
+#     certificate verification on. Actions that do run are pinned to a commit SHA,
+#     because a tag can be moved under you.
+#  5. The job can read the repository and nothing else.
+#
+# The deploy is gated on the repository validating itself, on a preflight that refuses
+# to publish anything credential-shaped, and on a post-deploy check that compares the
+# live site byte-for-byte with what was sent. A green run means the site is correct,
+# not merely that an upload returned no error.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://thebaselinefoundation.org
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+
+      # Gate 1 — the repository passes its own checks. A site that fails the tooling it
+      # publishes has no business being published by it.
+      - name: Self-test
+        run: bash tools/selftest.sh
+
+      - name: Validate this repository and its OSCAL package
+        run: |
+          python3 tools/baseline-validate.py --target . --fail-on never \
+            --oscal-dir /tmp/oscal --out /tmp/artifact.json --report /tmp/report.md
+          python -m pip install --quiet --upgrade pip
+          python -m pip install --quiet compliance-trestle
+          python3 tools/validate_oscal.py /tmp/oscal
+
+      # Gate 2 — build exactly what ships, then refuse to ship it if it is wrong.
+      - name: Build the site bundle
+        run: bash tools/build-site-bundle.sh "$RUNNER_TEMP/site"
+
+      - name: Preflight
+        id: preflight
+        run: python3 tools/preflight-deploy.py "$RUNNER_TEMP/site" | tee -a "$GITHUB_OUTPUT"
+
+      # Gate 3 — upload. lftp verifies the server certificate and refuses plaintext.
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Publish over FTPS
+        env:
+          FTP_HOST: ${{ secrets.CPANEL_FTP_HOST }}
+          FTP_USER: ${{ secrets.CPANEL_FTP_USER }}
+          # lftp reads the password from this variable with --env-password, so it never
+          # appears in a command line and never reaches the process table.
+          LFTP_PASSWORD: ${{ secrets.CPANEL_FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for v in FTP_HOST FTP_USER LFTP_PASSWORD; do
+            if [ -z "${!v:-}" ]; then
+              echo "::error::secret $v is not set in the production environment"; exit 1
+            fi
+          done
+          case "$FTP_HOST$FTP_USER" in
+            *[\'\"\;\&\|\$\`]*)
+              echo "::error::host or user contains a character that is not valid here"
+              exit 1 ;;
+          esac
+
+          # ssl-force refuses to fall back to plaintext and ssl-protect-data encrypts the
+          # data channel, not just the control channel. verify-certificate refuses an
+          # unverified peer. Each of these failing is a hard stop, never a downgrade —
+          # a deploy that silently drops to plaintext FTP would put the credential on
+          # the wire in clear.
+          lftp -c "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate true;
+            set net:max-retries 3;
+            set net:timeout 20;
+            set cmd:fail-exit true;
+            open -u '$FTP_USER' --env-password 'ftps://$FTP_HOST';
+            mirror --reverse --no-perms --parallel=4 \
+                   --exclude-glob .well-known/acme-challenge/ \
+                   '$RUNNER_TEMP/site/' ./ ;
+            bye
+          "
+
+      # Gate 4 — the live site is what was sent. This is the check that distinguishes
+      # "the upload did not error" from "the site is correct".
+      - name: Verify the deployment
+        run: python3 tools/verify-deployment.py "$RUNNER_TEMP/site"
+
+      - name: Record what was published
+        if: always()
+        run: |
+          echo "### Deployment" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo "- commit: \`${GITHUB_SHA}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- bundle digest: \`${{ steps.preflight.outputs.BUNDLE_DIGEST }}\`" >> "$GITHUB_STEP_SUMMARY"
+          echo "- site: https://thebaselinefoundation.org" >> "$GITHUB_STEP_SUMMARY"
