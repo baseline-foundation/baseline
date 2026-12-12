@@ -1,1 +1,10 @@
-* @aorly22
+# Every change to the Protocol, the crosswalk, the check registry and the reference
+# tooling is owned by the maintainers team, not by an individual's handle. A
+# specification published from one person's account asks a reader to trust a person; one
+# published from a body asks them to trust something that can take maintainers, outlive
+# its founder and be audited.
+#
+# The team has write access, without which GitHub silently ignores this file — which
+# would be a control that looks present and does nothing.
+
+* @baseline-foundation/maintainers
