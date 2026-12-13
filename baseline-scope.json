@@ -3,7 +3,7 @@
   "subject": "baseline",
   "boundary": "The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from.",
   "output_paths": [],
-  "$output_paths_comment": "Empty on purpose. This repository does not commit its own assessment output \u2014 registry/blr-baseline-foundation/ holds a published record, not a working artifact, and the fixture credentials below are handled by a recorded deviation rather than by excluding the path. Excluding a path hides a real key committed there; a deviation leaves the finding visible and names who accepted it.",
+  "$output_paths_comment": "Empty on purpose. This repository does not commit its own assessment output \u2014 registry/blr-baseline-foundation/ holds a published record, not a working artifact. Test fixtures are built at run time, so no tracked file holds a credential-shaped value and no path needs excluding. Excluding a path hides a real key committed there. The secret checks do skip attestations/ and evidence/ by rule; each check's definition says so.",
   "system": {
     "status": "under-development",
     "sensitivity": "low",
@@ -40,7 +40,7 @@
   ],
   "implementation": {
     "BL-AC-01": {
-      "statement": "The complete access list is one organization owner, reviewed at the creation of the baseline-foundation organization on 2026-12-11. No recurring review cadence is defined yet; the attestation expires 2027-06-30 to force the next one.",
+      "statement": "The access list was one organization owner, reviewed at the creation of the baseline-foundation organization on 2026-12-11. Since 12 December Claude has also pushed working branches through a GitHub connection the maintainer set up (AI-USE.md section 1). That access was not part of the 11 December review, so the next review must cover it. No recurring review cadence is defined yet; the attestation expires 2027-06-30 to force the next one.",
       "responsible_role": "maintainer",
       "status": "partial"
     },
@@ -50,12 +50,12 @@
       "status": "implemented"
     },
     "BL-AI-03": {
-      "statement": "No AI credential exists in the system, because nothing in the boundary calls a model: no file imports a model SDK or calls a model provider's API. chk-ai-keys-not-in-source passes. The tests that plant fake keys build them at run time, so no tracked file contains an AI provider key, and the published examples show only redacted copies. The check has no exception for test files; it skips attestations/ and evidence/, and lines marked as examples or placeholders. The deviation recorded on 11 December 2026 is withdrawn in 0.7.4.",
+      "statement": "No AI credential exists in the system, because nothing in the boundary calls a model: no file imports a model SDK or calls a model provider's API. chk-ai-keys-not-in-source passes. The tests that plant fake keys build them at run time, so no tracked file contains an AI provider key, and the published examples show only redacted copies. The check has no exception for test files. It does not search binary or UTF-16 files, unquoted values, lock, sum, minified or map files, or attestations/ and evidence/, and it excuses a match only when the matched text is itself a placeholder. The deviation recorded on 11 December 2026 is withdrawn in 0.7.4.",
       "responsible_role": "maintainer",
       "status": "implemented"
     },
     "BL-AI-07": {
-      "statement": "AI assistance used to build this project is declared in AI-USE.md section 1 and is therefore known, sanctioned and disclosed rather than shadow. With commit rights held by one person this is self-knowledge, not a detection capability, and the attestation expires accordingly.",
+      "statement": "AI assistance used to build this project is declared in AI-USE.md section 1 and is therefore known, sanctioned and disclosed rather than shadow. With one person holding commit rights, and the only other access being the AI agent that section declares, this is self-knowledge, not a detection capability, and the attestation expires accordingly.",
       "responsible_role": "maintainer",
       "status": "partial"
     },
@@ -116,7 +116,7 @@
       "status": "planned"
     },
     "BL-IA-02": {
-      "statement": "Running Baseline needs no credential. The system uses one: the FTP password the deploy uses. It is stored as a secret in GitHub's production environment, which only main can use, and cPanel limits the account to this site's folder. The deploy passes it to the upload tool through an environment variable, never on the command line. The maintainer entered it in cPanel and GitHub himself; no AI tool has handled it. chk-no-secrets-in-repo tests this control: it scans every tracked file for private keys, AWS keys and assigned passwords or tokens. Until 0.7.4 a bug meant it could not fail; it is fixed, tested against planted secrets, and passes. chk-ai-keys-not-in-source also scans for AI provider keys and passes. Both run on every pull request and every push to main; a failure is reported but does not block a merge by itself. Both skip attestations/ and evidence/, and lines marked as examples or placeholders. Separately, every deploy refuses to send a bundle that matches its credential patterns or contains the FTP password; DEPLOY.md lists what those patterns cannot see.",
+      "statement": "Running Baseline needs no credential. Three are involved in operating it: the maintainer's GitHub account (BL-IA-01); the GitHub connection the maintainer set up, through which Claude pushes working branches; and the FTP password the deploy uses. Only the FTP password is held for the system itself. It is stored as a secret in GitHub's production environment, which only main can use, and cPanel limits the account to this site's folder. The deploy passes it to the upload tool through an environment variable, never on the command line. The maintainer entered it in cPanel and GitHub himself; no AI tool has handled it. chk-no-secrets-in-repo tests this control. It searches tracked text files for private key headers, AWS access key ids, and quoted values assigned to names such as password, secret, api_key or token. It does not search binary or UTF-16 files, unquoted values, lock, sum, minified or map files, or attestations/ and evidence/. Until 0.7.4 a bug meant it could not fail; it is fixed, tested against planted secrets, and passes. chk-ai-keys-not-in-source also searches for AI provider keys and passes. Both run on every pull request and every push to main; a failure is reported but does not block a merge by itself. Separately, every deploy refuses to send a bundle that matches its broader credential patterns or contains the FTP password; tools/preflight-deploy.py states what those patterns cannot see.",
       "responsible_role": "maintainer",
       "status": "implemented",
       "components": [
@@ -165,7 +165,7 @@
     "BL-AI-08": "An AI incident scenario presumes an AI system that could have one. BL-IR-01 covers incident response for the system that does exist.",
     "BL-AI-10": "No training or fine-tuning data exists. Nothing in the boundary trains, tunes or embeds anything.",
     "BL-CM-03": "The boundary excludes the hosting account the site is served from, and that account is where this control's subject lives: the services running on the server and the ports it listens on are administered by the hosting provider, not by this project. What is inside the boundary \u2014 static files with no server-side execution and tooling with no third-party runtime dependency \u2014 has no service surface to reduce. Note what this exclusion does not claim: that the server is minimally configured. Nobody here can see that, and saying so would be asserting something we cannot check.",
-    "BL-SC-02": "Everything the system holds at rest is published on purpose: the specification, the crosswalk, the check registry, the tooling and the site. There is no private data store in the boundary, so encryption at rest would protect nothing there. The system uses one non-public value, the FTP deploy password, and does not store it inside the boundary: it is not in the repository, and every deploy refuses to send a bundle that contains it. The copy the deploy uses is kept in GitHub's environment secret store, which GitHub encrypts and administers. The FTP account itself is held by cPanel, inside the hosting account, which is outside the boundary."
+    "BL-SC-02": "Everything the system holds at rest is published on purpose: the specification, the crosswalk, the check registry, the tooling and the site. None of it needs protecting from disclosure, so encryption at rest would protect nothing there. The one non-public value the system uses, the FTP deploy password, is kept as a GitHub Actions environment secret. Its protection at rest is GitHub's, which encrypts secrets; it is inherited, not provided by this repository. Every deploy refuses to send a bundle that contains it. The FTP account itself is held by cPanel, inside the hosting account, which is outside the boundary."
   },
   "deviations": {},
   "$deviations_comment": "None declared. The one declared on 2026-12-11 against chk-ai-keys-not-in-source (test fixtures) was withdrawn by the maintainer in 0.7.4: the check passes, because the tests build their fake keys at run time, so no tracked file contains an AI provider key. A deviation standing against a check that passes is clutter at best and a quiet licence at worst, and the report flags any that are declared but unused."

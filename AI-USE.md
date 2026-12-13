@@ -20,9 +20,9 @@ in three ways:
   `main`; only the maintainer does. That is a practice, not something GitHub enforces: with
   one maintainer, `main` requires a pull request and a passing check but no approving review
   (BL-CM-02).
-- **As an independent reviewer.** Before a change is proposed for merge, a separate Claude
-  agent that did not write it is asked to find what is false in it. Its findings go to the
-  maintainer.
+- **As an independent reviewer.** Before the maintainer proposes a change for merge, his
+  practice is to have a separate Claude agent that did not write it look for what is false
+  in it. Its findings go to him. The repository does not enforce this.
 
 This is disclosed rather than inventoried under BL-AI-01, because the assistance is used
 *to build* the system and is not a component *of* it. Nothing in the boundary calls a
@@ -44,8 +44,10 @@ produces their evidence.
 - **Deciding a result.** No model answers a judgment check or decides whether a control is
   met. Every attestation in `attestations/` names the person who examined the evidence and
   gave the answer.
-- **Handling credentials.** No model sees, types or stores a password, key or token. The
-  maintainer enters them himself.
+- **Handling credentials.** No model is given, types or stores a password, key or token
+  for the system's accounts: GitHub, cPanel, the FTP account or the registrar. The
+  maintainer enters them himself. The agent's access to the repository comes from the
+  GitHub connection the maintainer set up, which the tool environment holds.
 - **Merging to `main`.** Only the maintainer merges.
 - **Acting on the hosting account or registrar** without the maintainer approving the
   specific action.

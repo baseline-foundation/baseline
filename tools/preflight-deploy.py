@@ -34,7 +34,7 @@ SECRET_SHAPES = [
     (re.compile(r"\b(sk|rk)_(live|test)_[A-Za-z0-9]{16,}"), "Stripe key"),
     (re.compile(r"\bAIza[0-9A-Za-z_\-]{35}"), "Google API key"),
     (re.compile(r"\bgithub_pat_[A-Za-z0-9_]{40,}"), "GitHub fine-grained token"),
-    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"), "private key"),
+    (re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----"), "private key"),
     # key = "value", key: 'value', "key": "value" (JSON), KEY=value (env files, shell).
     # The key may carry a prefix or suffix (DB_PASSWORD, client_secret, access_token,
     # AWS_SECRET_ACCESS_KEY). Values shorter than 12 characters or containing spaces are
@@ -50,7 +50,7 @@ ALLOWED_LITERALS = {
     "ghp_<redacted>",
     "AKIA<redacted>",
     "xox<redacted>",
-    "-----BEGIN PRIVATE KEY----- <redacted>",
+    # A redacted private key is "<redacted private key>", which matches no pattern here.
 }
 
 MUST_EXIST = [".htaccess", "index.html", ".well-known/baseline.json", "VERSION"]

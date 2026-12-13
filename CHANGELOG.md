@@ -163,38 +163,65 @@ Changed:
 which grep read as an option: grep exited with an error on every file, the check discarded
 the error, and it reported a pass whatever the repository held. It has very likely done so
 since it was written, for this project and for every adopter. BL-IA-02 was reported as
-satisfied on that basis. Found by the independent review of this release. Now:
+satisfied on that basis. Found by the independent review of this release; a second review
+of the fix found more ways both secret checks could pass without looking. Both now:
 
-- the pattern is passed with `-e`, and in `chk-ai-keys-not-in-source` too;
-- in both checks a search that cannot run is **inconclusive**, never a pass;
-- **self-test gate 12** plants an AWS key, a private key header, an assigned password and
-  four AI provider key shapes in scratch repositories and requires a failure on each, a pass
-  on a clean repository, and an inconclusive result when grep itself cannot search. Run
-  against the old check, it fails four times;
-- every other check was run with a grep that logs any search error, on this repository
-  and on a sample one: none occurred.
+- pass the pattern with `-e`;
+- report **inconclusive**, never a pass, when grep cannot search a file, when git cannot
+  list the tracked files, or when there are no tracked files;
+- read the file list null-separated, so unusual file names are searched, and skip only
+  deleted files, links and submodules, which hold nothing to search;
+- name the file in every finding;
+- excuse a match only when the matched text is itself a placeholder. A whole line used to
+  be excused if `EXAMPLE` (or, in the AI check, `xxx`) appeared anywhere on it, so a real
+  key beside such a comment passed;
+- count only the files actually searched, and say how many were skipped and why.
 
-Adopters should re-run the validator. A secret this check should have found may be in your
-repository.
+`chk-no-secrets-in-repo` also matches private key headers of every type. It knew RSA,
+OPENSSH, DSA, EC and PGP, and missed `BEGIN PRIVATE KEY` (PKCS#8, OpenSSL's default) and
+`BEGIN ENCRYPTED PRIVATE KEY`. Preflight's pattern now accepts digits in the key type too.
+
+**Self-test gate 12** plants 13 secrets in scratch repositories and requires each check to
+fail and name the file; requires a pass on a clean repository and on published
+placeholders; and requires an inconclusive result when grep cannot search, when git cannot
+list the files, and when there are none. Run against the original checks, and against the
+first fix, it reports nineteen failures each. Every other check was run with a grep that logs
+search errors, on this repository and on a sample one: none occurred.
+
+**What the repository checks still do not see,** now stated in each check's definition and
+in BL-IA-02: binary and UTF-16 files, unquoted values (`GH_TOKEN=ghp_…`, `client_secret:
+x9F…`), values containing other symbols, tokens of other providers, and lock, sum, minified
+and map files, `attestations/` and `evidence/`. Preflight, which guards the site, matches far
+more. Moving the repository checks to preflight's patterns is the first item for 0.7.5.
+
+Adopters should re-run the validator. A secret these checks should have found may be in
+your repository.
+
+**Changed — the validator redacts a private key as `<redacted private key>`.** It used to
+write a key header followed by `<redacted>`, which the secret checks and preflight then
+matched in any report that quoted it. Preflight's allowance for that string never worked,
+because the matched header does not include the marker, so a report quoting a redacted key
+could not have been published.
 
 **Changed — the deploy self-test builds its fake credentials at run time.** Once fixed, the
 secret check failed on this repository's own test fixtures: a fake AWS key, a private key
 header and fake passwords written out in `tools/selftest_deploy.py`. They are now assembled
-when the test runs, as `tools/selftest_deviations.py` already did, so no tracked file holds
-one. Nothing was excluded from either check to make it pass. Both checks do skip
-`attestations/` and `evidence/`, and lines marked as examples or placeholders, as they did
-before.
+when the test runs, as `tools/selftest_deviations.py` already did, and produce exactly the
+same values, so the deploy tests test the same things. No path was excluded from either
+check to make it pass. **ADOPTING §8b** now offers this as one of two honest ways out of a
+test fixture failing a check; it used to say only "record a deviation".
 
 **Changed — `AI-USE.md` 1.1.** Version 1.0 barred a model from writing implementation
 statements or exclusion reasons. 1.1 allows them to be drafted with AI assistance; the
 maintainer checks each against the evidence and adopts the final wording, and answers for
-it. A model still never decides a result, handles a credential or merges to `main`. The
+it. A model still never decides a result, is given a credential or merges to `main`. The
 reason: a baseline that needs a security specialist to write every sentence cannot be
 followed by most of the organizations it is for. 1.1 also declares what 1.0 left out: Claude
-works as an agent that commits and pushes to working branches, and separate Claude agents
-review changes before merge. "Reviewed before it is committed" is now "approved before it is
-merged to `main`", which is what happens. The attestations and statements that cited
-version 1.0 are renewed.
+works as an agent that commits and pushes to working branches, through a GitHub connection
+the maintainer set up, and separate Claude agents review changes before merge, which is the
+maintainer's practice rather than something the repository enforces. "Reviewed before it is
+committed" is now "approved before it is merged to `main`", which is what happens. The
+attestations and statements that cited version 1.0 are renewed.
 
 **Withdrawn — the `chk-ai-keys-not-in-source` deviation** declared on 2026-12-11. The check
 passes: the tests build their fake keys at run time, and the published examples carry only
@@ -202,10 +229,13 @@ redacted copies.
 
 **Statements corrected.** BL-CM-01, BL-IA-02, BL-AI-03 and the `chk-iac-present`
 attestation no longer claim that the workflow enforces the main-only rule itself, that a
-deviation stands, or that the validator's findings gate a deploy; they name the by-hand
-fallback and what the credential scans cannot see. BL-SC-02's exclusion now names the one
-non-public value the system uses, the FTP deploy password, and where it is kept. BL-CP-01
-and the restore-test attestation no longer say the site is deployed by hand.
+deviation stands, or that the validator's findings gate a deploy. They name the by-hand
+fallback and what the credential scans cannot see. BL-IA-02 names all three credentials
+involved in operating the system. BL-SC-02's exclusion names the one non-public value the
+system uses, the FTP deploy password, and says its protection at rest is GitHub's. BL-CP-01
+and the restore-test attestation no longer say the site is deployed by hand. BL-AC-01 says
+the agent's access was not part of the last access review. DEPLOY.md no longer says
+preflight catches anything credential-shaped.
 
 ## [0.7.3] — 2026-12-12
 

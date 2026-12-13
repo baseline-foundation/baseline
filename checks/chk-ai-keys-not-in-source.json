@@ -16,7 +16,7 @@
     "timeout_seconds": 90
   },
   "evidence": {
-    "expect": "No tracked file contains a provider key literal (sk-, anthropic, Bearer token assigned to an AI client) outside placeholders.",
+    "expect": "No tracked text file contains an OpenAI-style (sk-), Anthropic (sk-ant-) or Google (AIza) key, or a quoted value assigned to a provider's *_API_KEY variable, other than a placeholder. Not searched: binary or UTF-16 files, unquoted values, lock, sum, minified or map files, or attestations/ and evidence/. A search that cannot run, or a repository with no tracked files, is inconclusive.",
     "cite": "file-and-line"
   }
 }

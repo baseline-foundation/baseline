@@ -55,7 +55,10 @@ SECRET_SHAPES = [
     (re.compile(r"(?i)\bgh[pousr]_[A-Za-z0-9]{20,}"), "ghp_<redacted>"),
     (re.compile(r"(?i)\bxox[baprs]-[A-Za-z0-9\-]{10,}"), "xox<redacted>"),
     (re.compile(r"(?i)\b(AIza[0-9A-Za-z_\-]{30,})"), "AIza<redacted>"),
-    (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----"), "-----BEGIN PRIVATE KEY----- <redacted>"),
+    # The replacement must not itself look like a key header: until 0.7.4 it was
+    # a key header followed by "<redacted>", which the secret checks and preflight then
+    # matched in any report that quoted it.
+    (re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----"), "<redacted private key>"),
     (re.compile(r"(?i)\b(api[_-]?key|secret|token|password|passwd)\b(\s*[:=]\s*)"
                 r"[\"']?([^\s\"',;]{8,})[\"']?"), r"\1\2<redacted>"),
 ]

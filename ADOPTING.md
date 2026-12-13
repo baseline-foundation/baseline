@@ -252,11 +252,18 @@ See [`brand/BRAND.md`](brand/BRAND.md).
 ## 8b. When a check fails for the wrong reason
 
 A credential pattern matching a fixture in a redaction test, a port opened only in a test
-harness — a real failure of the check, not a defect in the system. Do not edit the fixture
-and do not teach the check to skip test paths: a real key in a test file is still a real
-leaked key, and that is a common way credentials escape.
+harness — a real failure of the check, not a defect in the system. Do not teach the check
+to skip test paths: a real key in a test file is still a real leaked key, and that is a
+common way credentials escape.
 
-Record a deviation in `baseline-scope.json` instead:
+There are two honest ways out.
+
+**Build the test value at run time,** for example `"AKIA" + "ABCDEFGHIJKLMNOP"`, so no file
+holds a credential-shaped string. Baseline does this in its own tests. It is not a way to
+hide a key: a real one is never stored split in two, and splitting one would not make it
+any less leaked.
+
+**Record a deviation** in `baseline-scope.json`, when the value cannot be built at run time:
 
 ```json
 "deviations": {

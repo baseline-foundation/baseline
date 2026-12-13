@@ -15,6 +15,6 @@
       "collected_on": "2026-12-13"
     }
   ],
-  "scope_note": "With one person holding all commit rights, looking for AI use outside the declared set is self-knowledge rather than a detection capability, and this attestation would not survive the project growing. It expires accordingly. Recorded here because a project publishing ten AI governance controls should state plainly that it is itself built with AI assistance.",
+  "scope_note": "With one person holding all commit rights, and the only other access being the AI agent AI-USE.md declares, looking for AI use outside the declared set is self-knowledge rather than a detection capability, and this attestation would not survive the project growing. It expires accordingly. Recorded here because a project publishing ten AI governance controls should state plainly that it is itself built with AI assistance.",
   "expires": "2027-06-30"
 }

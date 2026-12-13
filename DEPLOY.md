@@ -53,7 +53,8 @@ workflow has two jobs on two separate machines:
    OSCAL validation through compliance-trestle. A site that fails the tooling it
    publishes has no business being published by it.
 2. **Preflight** (`tools/preflight-deploy.py`) refuses to publish a bundle that contains
-   anything credential-shaped *in a file of any type*, any file named like a key
+   anything matching its credential patterns *in a file of any type* (the file states what
+   they cannot see), any file named like a key
    (`.pem`, `.key`, `.env`, `id_rsa`…), that is missing `.htaccess` or the entry point,
    that includes `tools/` or `.github/`, or whose version strings disagree. There is no
    warning level: a gate that can be ignored is not a gate. A credential published to a
