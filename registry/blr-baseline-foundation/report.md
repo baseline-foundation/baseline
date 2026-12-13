@@ -9,11 +9,11 @@ Baseline Protocol 0.1.1 · crosswalk 0.2.0 (seed) · validator 0.6.0
 | Subject | baseline |
 | Boundary | The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from. |
 | Repository | https://github.com/baseline-foundation/baseline.git |
-| Commit assessed | `6a317f730b325a2b3cb3b412955fabe5c7ccd57b` |
-| Coverage | point-in-time as at 2026-12-12 |
+| Commit assessed | `5496804fa61f2ca502dcea045ef934c776c5b3d1` |
+| Coverage | point-in-time as at 2026-12-13 |
 | Executed by | self-hosted |
 | Verification tier | attested |
-| Run | 2026-12-12T17:16:39+00:00 → 2026-12-12T17:16:40+00:00 |
+| Run | 2026-12-13T14:03:09+00:00 → 2026-12-13T14:03:10+00:00 |
 
 **Independence.** Execution and reporting were controlled by the assessed organization. This record supports the Attested tier only and carries no independence claim.
 
@@ -85,7 +85,7 @@ Baseline control identifiers. Each framework's own numbering follows in §4.
 | **BL-AI-10** — Training and fine-tuning data provenance is recorded | not applicable | Not applicable | Test | E-013 |
 
 - `BL-CM-03` excluded: The boundary excludes the hosting account the site is served from, and that account is where this control's subject lives: the services running on the server and the ports it listens on are administered by the hosting provider, not by this project. What is inside the boundary — static files with no server-side execution and tooling with no third-party runtime dependency — has no service surface to reduce. Note what this exclusion does not claim: that the server is minimally configured. Nobody here can see that, and saying so would be asserting something we cannot check.
-- `BL-SC-02` excluded: Everything the system holds at rest is published deliberately: the specification, the crosswalk, the check registry, the tooling and the site. There is no non-public data store in the boundary, so there is nothing whose confidentiality encryption at rest would protect. Note what this exclusion does NOT cover — the hosting account's own credentials sit outside this boundary and are the hosting provider's control, not ours.
+- `BL-SC-02` excluded: Everything the system holds at rest is published on purpose: the specification, the crosswalk, the check registry, the tooling and the site. There is no private data store in the boundary, so encryption at rest would protect nothing there. The system uses one non-public value, the FTP deploy password, and does not store it inside the boundary: it is not in the repository, and every deploy refuses to send a bundle that contains it. The copy the deploy uses is kept in GitHub's environment secret store, which GitHub encrypts and administers. The FTP account itself is held by cPanel, inside the hosting account, which is outside the boundary.
 - `BL-AI-01` excluded: No AI system, model or agent is in scope. The repository publishes a crosswalk covering AI governance controls and a check registry that tests for them; it operates none itself. An inventory of nothing is not evidence of anything.
 - `BL-AI-02` excluded: No model, prompt or inference configuration exists in the boundary. The reference tooling is deterministic Python and shell with no model call anywhere in it — deliberately, so that an adopter can read every line that produces their evidence.
 - `BL-AI-04` excluded: Adversarial testing presumes a model to test. The tooling has no inference path and no prompt surface; the thing worth attacking here is the crosswalk's correctness, which is handled by review and by the check-defect issue template, not by red-teaming.
@@ -112,7 +112,7 @@ Not implemented. Two-factor authentication is not enabled on the sole account ho
 
 **BL-IA-02 — Secrets are not stored in source**  
 Status: implemented · Responsible role: Maintainer (Ari Orlinsky) · Components: reference-tooling  
-Running Baseline requires no credential. The system holds one: the FTP password the deploy uses, a secret in the production environment that only main can use, scoped by cPanel to this site's document root. No AI tool handles it. Two secret-detection checks run on every commit and both pass; the deviation once declared for test fixtures is no longer needed.
+Running Baseline needs no credential. The system uses one: the FTP password the deploy uses. It is stored as a secret in GitHub's production environment, which only main can use, and cPanel limits the account to this site's folder. The deploy passes it to the upload tool through an environment variable, never on the command line. The maintainer entered it in cPanel and GitHub himself; no AI tool has handled it. chk-no-secrets-in-repo tests this control: it scans every tracked file for private keys, AWS keys and assigned passwords or tokens. Until 0.7.4 a bug meant it could not fail; it is fixed, tested against planted secrets, and passes. chk-ai-keys-not-in-source also scans for AI provider keys and passes. Both run on every pull request and every push to main; a failure is reported but does not block a merge by itself. Both skip attestations/ and evidence/, and lines marked as examples or placeholders. Separately, every deploy refuses to send a bundle that matches its credential patterns or contains the FTP password; DEPLOY.md lists what those patterns cannot see.
 
 **BL-AU-01 — Security-relevant events are logged with sufficient content**  
 Status: implemented · Responsible role: Maintainer (Ari Orlinsky) · Components: specification  
@@ -124,7 +124,7 @@ Not implemented. GitHub retains an organization audit log and the full Actions h
 
 **BL-CM-01 — A baseline configuration exists and is version controlled**  
 Status: implemented · Responsible role: Maintainer (Ari Orlinsky) · Components: reference-tooling, specification, site  
-The site's build and deployment are declared here: tools/build-site-bundle.sh defines what ships; .github/workflows/deploy.yml publishes it on every merge to main, gated on the self-test, a preflight and a byte-for-byte check of the live site. Nothing is copied to the host by hand. Configured by hand, not declared here: the FTP sub-account (the deploy confirms each run that it reaches this site's document root before writing); the production environment's branch rule (the workflow enforces the same rule itself); the deploy secrets, which by design never enter source. The hosting account is outside the boundary.
+The site's build and deployment are declared in this repository. tools/build-site-bundle.sh defines what ships. .github/workflows/deploy.yml publishes it on every push to main, or when started by hand in GitHub. Before writing anything, the self-test, the OSCAL check and a preflight scan must pass; the validator also runs, but its findings are reported, not used to stop the deploy. After writing, it compares every published file byte for byte with the live site, except .htaccess, which is never served. Every deploy since run #3 (12 December 2026) has gone through this workflow; DEPLOY.md keeps a by-hand deploy as a fallback. Set by hand, not declared here: the FTP account and the folder it is limited to (the deploy checks that folder before writing); the production environment's rule that only main may deploy; the deploy secrets, which by design never enter source; and main's branch protection. The environment rule is the real control: the workflow's own main-only conditions only prevent accidents, because a branch runs its own copy of the workflow. The hosting account is outside the boundary.
 
 **BL-CM-02 — Changes are reviewed before they reach production**  
 Status: partial · Responsible role: Maintainer (Ari Orlinsky) · Components: specification, reference-tooling  
@@ -148,7 +148,7 @@ Partially implemented. Findings have in practice been remediated the same day �
 
 **BL-CP-01 — Backups exist and restoration has been tested**  
 Status: planned · Responsible role: Maintainer (Ari Orlinsky)  
-Not implemented. The repository exists on GitHub and in local clones, and the site is deployed by hand from an archive, so recovery depends on a manual procedure nobody has rehearsed. Redundancy is not a tested restore.
+Not implemented. The repository exists on GitHub and in local clones, and the workflow can republish the site from it at any time. But rebuilding on an empty or new host needs a one-time upload by hand and a new FTP account (DEPLOY.md), and that procedure has never been rehearsed. Redundancy is not a tested restore.
 
 **BL-IR-01 — An incident response process exists and has been exercised**  
 Status: partial · Responsible role: Maintainer (Ari Orlinsky)  
@@ -160,7 +160,7 @@ Three policies are published, version controlled and approved by the maintainer 
 
 **BL-AI-03 — AI credentials and service accounts are scoped and owned**  
 Status: implemented · Responsible role: Maintainer (Ari Orlinsky)  
-No AI credential exists anywhere in the system, because nothing in the boundary calls a model. The credential-detection checks match fixture strings inside the deviation self-test — invented for the purpose, issued by nobody. Those fixtures are left in place and the finding is left standing under a recorded deviation, because a real key in a test file is still a real leaked key and teaching the check to skip test paths would conceal one.
+No AI credential exists in the system, because nothing in the boundary calls a model: no file imports a model SDK or calls a model provider's API. chk-ai-keys-not-in-source passes. The tests that plant fake keys build them at run time, so no tracked file contains an AI provider key, and the published examples show only redacted copies. The check has no exception for test files; it skips attestations/ and evidence/, and lines marked as examples or placeholders. The deviation recorded on 11 December 2026 is withdrawn in 0.7.4.
 
 **BL-AI-07 — Unsanctioned AI use is detected**  
 Status: partial · Responsible role: Maintainer (Ari Orlinsky)  
@@ -168,7 +168,7 @@ AI assistance used to build this project is declared in AI-USE.md section 1 and 
 
 **BL-AI-09 — AI acceptable use is governed and understood**  
 Status: implemented · Responsible role: Maintainer (Ari Orlinsky)  
-AI-USE.md version 1.0, approved 2026-12-11, states what assistance is used, what it may not be used for — deciding a control result, writing an implementation statement, justifying an exclusion — and that authorship by a model transfers no responsibility. Everyone in scope has seen it; there is one of them.
+AI-USE.md version 1.1, approved 2026-12-13, states how AI assistance is used: interactively, as a working agent that commits to branches, and as an independent reviewer. It bars a model from deciding a control result, handling credentials, merging to main, and acting on the hosting account or registrar without the maintainer approving the specific action. It allows statements, attestation wording and exclusion, deviation and boundary text to be drafted with AI assistance, provided the maintainer checks each against the evidence and adopts the final wording, and it states that authorship by a model transfers no responsibility. Everyone in scope has seen it: one person holds commit rights, and the AI agent working through access he grants is bound by it.
 
 ### 3.2 Statement and evidence coverage
 
@@ -397,48 +397,36 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 
 | Finding | Control | Severity | Condition | Evidence | Owner | Opened | Due |
 |---|---|---|---|---|---|---|---|
-| **F-001** | BL-IA-01 | high | Multi-factor authentication is enforced for privileged access | E-021, E-022 | Maintainer (Ari Orlinsky) | 2026-12-12 | 2027-01-11 |
-| **F-002** | BL-AU-02 | moderate | Security events are reviewed on the stated cadence | E-020 | Maintainer (Ari Orlinsky) | 2026-12-12 | 2027-03-12 |
-| **F-003** | BL-CM-02 | high | The default branch requires review before merge | E-011, E-012 | Maintainer (Ari Orlinsky) | 2026-12-12 | 2027-01-11 |
-| **F-004** | BL-SI-01 | moderate | Findings are remediated within the defined window | E-027 | Maintainer (Ari Orlinsky) | 2026-12-12 | 2027-03-12 |
-| **F-005** | BL-CP-01 | high | A restoration from backup has been tested and evidenced | E-028 | Maintainer (Ari Orlinsky) | 2026-12-12 | 2027-01-11 |
-| **F-006** | BL-IR-01 | moderate | The incident response process has been exercised | E-018 | Maintainer (Ari Orlinsky) | 2026-12-12 | 2027-03-12 |
+| **F-001** | BL-IA-01 | high | Multi-factor authentication is enforced for privileged access | E-021, E-022 | Maintainer (Ari Orlinsky) | 2026-12-13 | 2027-01-12 |
+| **F-002** | BL-AU-02 | moderate | Security events are reviewed on the stated cadence | E-020 | Maintainer (Ari Orlinsky) | 2026-12-13 | 2027-03-13 |
+| **F-003** | BL-CM-02 | high | The default branch requires review before merge | E-011, E-012 | Maintainer (Ari Orlinsky) | 2026-12-13 | 2027-01-12 |
+| **F-004** | BL-SI-01 | moderate | Findings are remediated within the defined window | E-027 | Maintainer (Ari Orlinsky) | 2026-12-13 | 2027-03-13 |
+| **F-005** | BL-CP-01 | high | A restoration from backup has been tested and evidenced | E-028 | Maintainer (Ari Orlinsky) | 2026-12-13 | 2027-01-12 |
+| **F-006** | BL-IR-01 | moderate | The incident response process has been exercised | E-018 | Maintainer (Ari Orlinsky) | 2026-12-13 | 2027-03-13 |
 
 **F-001 — Multi-factor authentication for privileged and remote access**  
 Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.312(d); ISO/IEC 27001:2022 Annex A: A.8.5; NIST SP 800-171 Rev. 3: 03.05.03; NIST SP 800-53 Rev. 5: IA-2(1), IA-2(2); AICPA Trust Services Criteria (SOC 2): CC6.1.  
-Remediation due 2027-01-11 (30 days, high severity). Owner: Maintainer (Ari Orlinsky).
+Remediation due 2027-01-12 (30 days, high severity). Owner: Maintainer (Ari Orlinsky).
 
 **F-002 — Logs are reviewed and anomalies are actioned**  
 Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(1)(ii)(D); ISO/IEC 27001:2022 Annex A: A.8.15, A.8.16; NIST SP 800-171 Rev. 3: 03.03.05, 03.14.06; NIST SP 800-53 Rev. 5: AU-6, SI-4; AICPA Trust Services Criteria (SOC 2): CC7.2, CC7.3.  
-Remediation due 2027-03-12 (90 days, moderate severity). Owner: Maintainer (Ari Orlinsky).
+Remediation due 2027-03-13 (90 days, moderate severity). Owner: Maintainer (Ari Orlinsky).
 
 **F-003 — Changes are reviewed before they reach production**  
 Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(8); ISO/IEC 27001:2022 Annex A: A.8.32, A.8.29; NIST SP 800-171 Rev. 3: 03.04.03; NIST SP 800-53 Rev. 5: CM-3, SA-11; AICPA Trust Services Criteria (SOC 2): CC8.1.  
-Remediation due 2027-01-11 (30 days, high severity). Owner: Maintainer (Ari Orlinsky).
+Remediation due 2027-01-12 (30 days, high severity). Owner: Maintainer (Ari Orlinsky).
 
 **F-004 — Flaws are remediated within a defined window**  
 Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(5)(ii)(B); ISO/IEC 27001:2022 Annex A: A.8.8; NIST SP 800-171 Rev. 3: 03.14.01; NIST SP 800-53 Rev. 5: SI-2; AICPA Trust Services Criteria (SOC 2): CC7.1.  
-Remediation due 2027-03-12 (90 days, moderate severity). Owner: Maintainer (Ari Orlinsky).
+Remediation due 2027-03-13 (90 days, moderate severity). Owner: Maintainer (Ari Orlinsky).
 
 **F-005 — Backups exist and restoration has been tested**  
 Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(7)(ii)(A), 164.308(a)(7)(ii)(D); ISO/IEC 27001:2022 Annex A: A.8.13, A.5.29; NIST SP 800-171 Rev. 3: 03.08.09; NIST SP 800-53 Rev. 5: CP-9, CP-10; AICPA Trust Services Criteria (SOC 2): A1.2, A1.3.  
-Remediation due 2027-01-11 (30 days, high severity). Owner: Maintainer (Ari Orlinsky).
+Remediation due 2027-01-12 (30 days, high severity). Owner: Maintainer (Ari Orlinsky).
 
 **F-006 — An incident response process exists and has been exercised**  
 Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(6)(ii); ISO/IEC 27001:2022 Annex A: A.5.24, A.5.26; NIST SP 800-171 Rev. 3: 03.06.01, 03.06.03; NIST SP 800-53 Rev. 5: IR-4, IR-8; AICPA Trust Services Criteria (SOC 2): CC7.4, CC7.5.  
-Remediation due 2027-03-12 (90 days, moderate severity). Owner: Maintainer (Ari Orlinsky).
-
-### 5.1 Accepted deviations
-
-A deviation records that a named person accepted a failing result. It does not change what the check found, and it never makes a control satisfied — the raw output is in §6.1, beside each deviation, so you can judge whether the justification covers everything the check reported.
-
-| Check | Type | Covers | Declared by | On | Expires | Justification |
-|---|---|---|---|---|---|---|
-| `chk-ai-keys-not-in-source` | false-positive | tools/selftest_deviations.py, examples/example-artifact.json | Ari Orlinsky, Maintainer | 2026-12-11 | 2027-06-30 (200 days) | The deviation self-test asserts that an accepted deviation never turns a failing check into a satisfied control. To do that it needs a check that genuinely fails, so it contains credential-shaped strings that are not credentials and never were — no provider ever issued them and no account exists to use them. The example artifact embeds the output of that self-test. The fixtures are not edited or moved to make the check pass, because a real key in a test file is still a real leaked key and teaching the check to skip test paths would hide it. |
-
-**Declared but not needed this run.** These deviations stand against checks that did not fail. Nothing was suppressed, but a deviation outliving the finding it was written for is how a standing exemption forms unnoticed — withdraw them or let them expire.
-
-- `chk-ai-keys-not-in-source` — currently **pass**, declared by Ari Orlinsky, Maintainer, expires 2027-06-30
+Remediation due 2027-03-13 (90 days, moderate severity). Owner: Maintainer (Ari Orlinsky).
 
 ## 6. Evidence index
 
@@ -446,36 +434,36 @@ Every status above resolves to a row here. Hashes are of the captured content at
 
 | ID | Type | Source | Collected | SHA-256 | Supports |
 |---|---|---|---|---|---|
-| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-12T17:16:39 | `c0b81dd7dfa875bb…` | chk-access-review-recorded |
-| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-12T17:16:39 | `d6c4d6b965c84b7d…` | chk-ai-acceptable-use |
-| E-003 | note | `validator` | 2026-12-12T17:16:39 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
-| E-004 | note | `validator` | 2026-12-12T17:16:39 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
-| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-12T17:16:39 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
-| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-12T17:16:39 | `c463680af025a1fb…` | chk-ai-keys-not-in-source |
-| E-007 | note | `validator` | 2026-12-12T17:16:39 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
-| E-008 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-12T17:16:39 | `ddf8c681cb96d942…` | chk-audit-logging-configured |
-| E-009 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-12T17:16:39 | `939508831de1a367…` | chk-authorization-enforced |
-| E-010 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-12T17:16:39 | `f988987932445fbb…` | chk-authorization-enforced |
-| E-011 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-12T17:16:39 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
-| E-012 | attestation | `attestations/chk-branch-protection.json` | 2026-12-12T17:16:39 | `36ad8d8e207ff923…` | chk-branch-protection |
-| E-013 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-12T17:16:39 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
-| E-014 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-12T17:16:39 | `a2c2cbe27228a723…` | chk-dependency-scan |
-| E-015 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-12T17:16:39 | `a92368777bb27542…` | chk-encryption-at-rest |
-| E-016 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-12T17:16:39 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
-| E-017 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-12T17:16:39 | `ada0aa0c9ea01e86…` | chk-iac-present |
-| E-018 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-12T17:16:39 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
-| E-019 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-12T17:16:39 | `bd39132f3df26dce…` | chk-least-functionality |
-| E-020 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-12T17:16:39 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
-| E-021 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-12T17:16:40 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
-| E-022 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-12T17:16:40 | `4e644d32626fdcfe…` | chk-mfa-enforced |
-| E-023 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-12T17:16:40 | `6a75291060913038…` | chk-model-registry-versioned |
-| E-024 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-12T17:16:40 | `2c2aca7abaa0b5b9…` | chk-no-secrets-in-repo |
-| E-025 | attestation | `attestations/chk-policy-approved.json` | 2026-12-12T17:16:40 | `d4b9b68e7f58ca0f…` | chk-policy-approved |
-| E-026 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-12T17:16:40 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
-| E-027 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-12T17:16:40 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
-| E-028 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-12T17:16:40 | `a7cd861af07d1daa…` | chk-restore-test-evidence |
-| E-029 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-12T17:16:40 | `2180cb8f52e7875f…` | chk-shadow-ai-detection |
-| E-030 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-12T17:16:40 | `0dcede5f624fb269…` | chk-tls-minimum-version |
+| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-13T14:03:09 | `c0b81dd7dfa875bb…` | chk-access-review-recorded |
+| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-13T14:03:09 | `c42b93c358221c12…` | chk-ai-acceptable-use |
+| E-003 | note | `validator` | 2026-12-13T14:03:09 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
+| E-004 | note | `validator` | 2026-12-13T14:03:09 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
+| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-13T14:03:09 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
+| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-13T14:03:09 | `392f4b64925718ee…` | chk-ai-keys-not-in-source |
+| E-007 | note | `validator` | 2026-12-13T14:03:09 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
+| E-008 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-13T14:03:09 | `ddf8c681cb96d942…` | chk-audit-logging-configured |
+| E-009 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-13T14:03:09 | `91e1fffeaa8d489d…` | chk-authorization-enforced |
+| E-010 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-13T14:03:09 | `f988987932445fbb…` | chk-authorization-enforced |
+| E-011 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-13T14:03:10 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
+| E-012 | attestation | `attestations/chk-branch-protection.json` | 2026-12-13T14:03:10 | `36ad8d8e207ff923…` | chk-branch-protection |
+| E-013 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-13T14:03:10 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
+| E-014 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-13T14:03:10 | `a2c2cbe27228a723…` | chk-dependency-scan |
+| E-015 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-13T14:03:10 | `a92368777bb27542…` | chk-encryption-at-rest |
+| E-016 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-13T14:03:10 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
+| E-017 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-13T14:03:10 | `ada0aa0c9ea01e86…` | chk-iac-present |
+| E-018 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-13T14:03:10 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
+| E-019 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-13T14:03:10 | `bd39132f3df26dce…` | chk-least-functionality |
+| E-020 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-13T14:03:10 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
+| E-021 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-13T14:03:10 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
+| E-022 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-13T14:03:10 | `4e644d32626fdcfe…` | chk-mfa-enforced |
+| E-023 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-13T14:03:10 | `6a75291060913038…` | chk-model-registry-versioned |
+| E-024 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-13T14:03:10 | `bf3f19f1d6cdea09…` | chk-no-secrets-in-repo |
+| E-025 | attestation | `attestations/chk-policy-approved.json` | 2026-12-13T14:03:10 | `bcf62993524b5bff…` | chk-policy-approved |
+| E-026 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-13T14:03:10 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
+| E-027 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-13T14:03:10 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
+| E-028 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-13T14:03:10 | `a7cd861af07d1daa…` | chk-restore-test-evidence |
+| E-029 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-13T14:03:10 | `15313be48acc11bc…` | chk-shadow-ai-detection |
+| E-030 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-13T14:03:10 | `0dcede5f624fb269…` | chk-tls-minimum-version |
 
 ### 6.1 Test detail
 
@@ -489,9 +477,9 @@ Cited: {'description': 'Review of the complete access list at the creation of th
 **chk-ai-acceptable-use** — AI acceptable use is published, approved and acknowledged  
 Method: Examine / Interview · Controls: BL-AI-09 · Result: pass · Evidence: E-002  
 Objective: Is there a current, approved AI acceptable-use policy, and have the people in scope acknowledged it within the review period?  
-Attested by Ari Orlinsky, Maintainer on 2026-12-11  
+Attested by Ari Orlinsky, Maintainer on 2026-12-13  
 
-Cited: {'description': 'AI-USE.md version 1.0, approved 2026-12-11 by the maintainer, review period 12 months. States what assistance is used, what it may and may not be used for — explicitly not deciding a control result, writing an implementation statement, or justifying an exclusion — and that authorship by a model transfers no responsibility.', 'location': 'AI-USE.md', 'collected_on': '2026-12-11'}, {'description': 'Everyone in scope has seen it: commit rights are held by one person, the author and approver of the document.', 'collected_on': '2026-12-11'}
+Cited: {'description': 'AI-USE.md version 1.1, approved 2026-12-13 by the maintainer, review period 12 months. States how AI assistance is used (interactively, as a working agent on branches, and as an independent reviewer) and what it may not be used for: deciding a control result, handling credentials, merging to main, or acting on the hosting account or registrar without the maintainer approving the specific action. Statements, attestation wording and exclusion, deviation and boundary text may be drafted with AI assistance, but the maintainer checks and adopts the final wording, and authorship by a model transfers no responsibility.', 'location': 'AI-USE.md', 'collected_on': '2026-12-13'}, {'description': 'Everyone in scope has seen it: commit rights are held by one person, the author and approver of the document, and the AI agent working through access he grants is bound by it.', 'collected_on': '2026-12-13'}
 
 **chk-ai-adversarial-testing** — Adversarial testing has been performed and the findings actioned  
 Method: Examine / Interview · Controls: BL-AI-04 · Result: requires-attestation · Evidence: E-003  
@@ -521,12 +509,10 @@ is the judgment check that asks a human the same question.
 **chk-ai-keys-not-in-source** — AI provider credentials are not committed to the repository  
 Method: Test · Controls: BL-AI-03, BL-IA-02 · Result: pass · Evidence: E-006  
 Objective: No tracked file contains a provider key literal (sk-, anthropic, Bearer token assigned to an AI client) outside placeholders.  
-Deviation (false-positive, accepted): The deviation self-test asserts that an accepted deviation never turns a failing check into a satisfied control. To do that it needs a check that genuinely fails, so it contains credential-shaped strings that are not credentials and never were — no provider ever issued them and no account exists to use them. The example artifact embeds the output of that self-test. The fixtures are not edited or moved to make the check pass, because a real key in a test file is still a real leaked key and teaching the check to skip test paths would hide it.  
-Covers tools/selftest_deviations.py, examples/example-artifact.json. Declared by Ari Orlinsky, Maintainer on 2026-12-11, expires 2027-06-30.  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh"  (exit 0)
-PASS: no AI provider credentials in 154 tracked files
+PASS: no AI provider credentials in 156 tracked files
 ```
 
 **chk-ai-supplier-terms** — AI suppliers are classified and their terms recorded  
@@ -629,7 +615,7 @@ check cannot make that call for you.
 
 **chk-iac-present** — Infrastructure and application configuration is declared in source  
 Method: Test · Controls: BL-CM-01 · Result: pass · Evidence: E-017  
-Objective: At least one tracked declarative configuration file (Terraform, Kubernetes manifest, Compose, Ansible, CloudFormation, Helm).  
+Objective: At least one tracked declarative configuration file (Terraform, Kubernetes manifest, Compose, Ansible, CloudFormation, Helm), or a tracked GitHub Actions workflow with a push trigger (branch filters are not evaluated) in which an enabled step publishes to a remote target, in a form the check recognises. A deploy tool that is only named, echoed, conditional on anything but a recognised branch or event test, nested in shell logic, or run as a dry run does not count; neither does another CI system's pipeline, nor a file that cannot be read. A deploy the check cannot see is recorded by attestation.  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/iac_present.sh"  (exit 0)
@@ -699,15 +685,15 @@ Objective: No match for private-key headers, AWS-style key ids, or high-entropy 
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh"  (exit 0)
-PASS: no candidate secrets in 154 tracked files
+PASS: no candidate secrets in 156 tracked files
 ```
 
 **chk-policy-approved** — Policy is current and approved by the accountable role  
 Method: Examine / Interview · Controls: BL-PL-01 · Result: pass · Evidence: E-025  
 Objective: Is each policy in scope within its review period and approved by the named accountable role — and for generated policy, did that role review the generated text rather than only the request to generate it?  
-Attested by Ari Orlinsky, Maintainer on 2026-12-11  
+Attested by Ari Orlinsky, Maintainer on 2026-12-13  
 
-Cited: {'description': "SECURITY.md — vulnerability reporting and the project's position that a false pass is its most serious defect class. Current, in version control, approved by the maintainer.", 'location': 'SECURITY.md', 'collected_on': '2026-12-11'}, {'description': 'CONTRIBUTING.md — how changes are proposed and what a crosswalk correction must carry.', 'location': 'CONTRIBUTING.md', 'collected_on': '2026-12-11'}, {'description': 'AI-USE.md version 1.0 — AI acceptable use, approved 2026-12-11, review period 12 months.', 'location': 'AI-USE.md', 'collected_on': '2026-12-11'}
+Cited: {'description': "SECURITY.md — vulnerability reporting and the project's position that a false pass is its most serious defect class. Current, in version control, approved by the maintainer.", 'location': 'SECURITY.md', 'collected_on': '2026-12-11'}, {'description': 'CONTRIBUTING.md — how changes are proposed and what a crosswalk correction must carry.', 'location': 'CONTRIBUTING.md', 'collected_on': '2026-12-11'}, {'description': 'AI-USE.md version 1.1 — AI acceptable use, approved 2026-12-13, review period 12 months. Drafted with AI assistance; the maintainer read and approved the final text of version 1.1, not only the request to draft it.', 'location': 'AI-USE.md', 'collected_on': '2026-12-13'}
 
 **chk-prompts-version-controlled** — System prompts and AI configuration are version controlled  
 Method: Test · Controls: BL-AI-02 · Result: inconclusive · Evidence: E-026  
@@ -729,16 +715,16 @@ Cited: {'description': 'Three Dependabot pull requests opened and merged the sam
 **chk-restore-test-evidence** — A restoration from backup has been tested and evidenced  
 Method: Examine / Interview · Controls: BL-CP-01 · Result: fail · Evidence: E-028  
 Objective: Within the last twelve months, was data restored from backup into a usable state, and does the record show what was restored, by whom, and how success was confirmed?  
-Attested by Ari Orlinsky, Maintainer on 2026-12-11  
+Attested by Ari Orlinsky, Maintainer on 2026-12-13  
 
 Cited: {'description': 'No restore has been performed or verified. The repository exists on GitHub and in local clones, which is redundancy, not a tested recovery: nobody has rebuilt the published site or the repository from a backup and confirmed the result works.', 'collected_on': '2026-12-11'}
 
 **chk-shadow-ai-detection** — Unsanctioned AI use is actively looked for  
 Method: Examine / Interview · Controls: BL-AI-07 · Result: pass · Evidence: E-029  
 Objective: In the last period, did someone actively look for AI tools in use outside the inventory — egress, SSO, expense or endpoint signals — and was anything found reconciled?  
-Attested by Ari Orlinsky, Maintainer on 2026-12-11  
+Attested by Ari Orlinsky, Maintainer on 2026-12-13  
 
-Cited: {'description': "AI-USE.md version 1.0 section 1 declares the AI assistance used to build this project — Anthropic's Claude, used interactively by the maintainer. The use is known, disclosed and sanctioned, which is the opposite of shadow.", 'location': 'AI-USE.md', 'collected_on': '2026-12-11'}, {'description': 'Complete list of people with commit rights: one, the maintainer, who is the person making this attestation.', 'location': 'github.com/orgs/baseline-foundation/people', 'collected_on': '2026-12-11'}
+Cited: {'description': "AI-USE.md version 1.1 section 1 declares the AI assistance used to build this project — Anthropic's Claude, used interactively by the maintainer, as a working agent on branches, and as an independent reviewer. The use is known, disclosed and sanctioned, which is the opposite of shadow.", 'location': 'AI-USE.md', 'collected_on': '2026-12-13'}, {'description': 'Complete list of people with commit rights: one, the maintainer, who is the person making this attestation.', 'location': 'github.com/orgs/baseline-foundation/people', 'collected_on': '2026-12-13'}
 
 **chk-tls-minimum-version** — External interfaces negotiate TLS 1.2 or higher  
 Method: Test · Controls: BL-SC-01 · Result: inconclusive · Evidence: E-030  
@@ -778,22 +764,10 @@ Signing confirms the reviewer examined the evidence index in §6 and agrees the 
 
 *Not applicable* requires a written justification in `baseline-scope.json`, recorded in §3. **A check cannot make a control not applicable.** A check that finds nothing to inspect cannot tell the difference between a control that does not apply and a system it could not read, so it reports *undetermined*. *No check defined* means the Baseline registry has no test for that control yet — a gap in the tooling, not a finding against the system. The three are never merged.
 
-## Appendix B. Machine-readable package
-
-The same run is published as OSCAL 1.2.3:
-
-- `system-security-plan.json`
-- `assessment-plan.json`
-- `assessment-results.json`
-- `plan-of-action-and-milestones.json`
-
-Frameworks with no published OSCAL catalog — ISO/IEC 27001, SOC 2, the HIPAA Security Rule — are carried as properties on each finding rather than invented into control identifiers they do not have. The Baseline artifact remains the complete record.
-
-## Appendix C. Limitations
+## Appendix B. Limitations
 
 - Per-standard results describe control coverage evidenced by this run. They are not a statement of compliance with any standard, and the crosswalk they rest on is marked 'seed'.
 - Coverage is **point-in-time**. A point-in-time record says nothing about the period before or after it; period-of-coverage reporting requires a run history.
 - Automated tests establish the state of code and configuration at the commit named in §1. They do not establish operating effectiveness over time, which requires sampling across a period.
 - Judgment items were decided by the named attester, not by this program. Their sufficiency is a matter for the reviewer in §7.
-- A check reports an exit code, not a list of findings, so this record cannot verify that a deviation covers exactly what the check reported and nothing more. §5.1 and §6.1 give both halves; the comparison is the reviewer's.
 - This is an **Attested** record. Execution and reporting were controlled by the assessed organization and carry no independence claim.
