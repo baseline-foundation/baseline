@@ -9,11 +9,11 @@ Baseline Protocol 0.1.1 · crosswalk 0.2.0 (seed) · validator 0.6.1
 | Subject | baseline |
 | Boundary | The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from. |
 | Repository | https://github.com/baseline-foundation/baseline |
-| Commit assessed | `733be7f34bc3fd2a31615efab3e218fad98bf094` |
+| Commit assessed | `9453ef19f82c47aa8275c9d880109c90af65f154` |
 | Coverage | point-in-time as at 2026-12-13 |
 | Executed by | self-hosted |
 | Verification tier | attested |
-| Run | 2026-12-13T17:49:49+00:00 → 2026-12-13T17:49:50+00:00 |
+| Run | 2026-12-13T18:14:32+00:00 → 2026-12-13T18:14:34+00:00 |
 
 **Independence.** Execution and reporting were controlled by the assessed organization. This record supports the Attested tier only and carries no independence claim.
 
@@ -30,8 +30,8 @@ Baseline Protocol 0.1.1 · crosswalk 0.2.0 (seed) · validator 0.6.1
 | Result | Controls |
 |---|---|
 | Exception | 6 |
-| Undetermined (not tested) | 1 |
-| Not applicable | 9 |
+| Undetermined (not tested) | 2 |
+| Not applicable | 8 |
 | Satisfied | 10 |
 | **Total** | **26** |
 
@@ -67,7 +67,7 @@ Baseline control identifiers. Each framework's own numbering follows in §4.
 | **BL-CM-02** — Changes are reviewed before they reach production | partial | Exception | Examine / Interview (test not executable) | E-011, E-012 |
 | **BL-CM-03** — Least functionality — unused services and ports are off | not-applicable | Not applicable | Test | E-019 |
 | **BL-SC-01** — Data in transit is encrypted with current protocols | implemented | Undetermined (not tested) | Test | E-030 |
-| **BL-SC-02** — Data at rest is encrypted | not applicable | Not applicable | Test | E-015 |
+| **BL-SC-02** — Data at rest is encrypted | implemented | Undetermined (not tested) | Test | E-015 |
 | **BL-RA-01** — Dependencies are scanned and known vulnerabilities are tracked | implemented | Satisfied | Test | E-014 |
 | **BL-SI-01** — Flaws are remediated within a defined window | partial | Exception | Examine / Interview | E-027 |
 | **BL-CP-01** — Backups exist and restoration has been tested | planned | Exception | Examine / Interview | E-028 |
@@ -85,7 +85,6 @@ Baseline control identifiers. Each framework's own numbering follows in §4.
 | **BL-AI-10** — Training and fine-tuning data provenance is recorded | not applicable | Not applicable | Test | E-013 |
 
 - `BL-CM-03` excluded: The boundary excludes the hosting account the site is served from, and that account is where this control's subject lives: the services running on the server and the ports it listens on are administered by the hosting provider, not by this project. What is inside the boundary — static files with no server-side execution and tooling with no third-party runtime dependency — has no service surface to reduce. Note what this exclusion does not claim: that the server is minimally configured. Nobody here can see that, and saying so would be asserting something we cannot check.
-- `BL-SC-02` excluded: Everything the system holds at rest is published on purpose: the specification, the crosswalk, the check registry, the tooling and the site. None of it needs protecting from disclosure, so encryption at rest would protect nothing there. The one non-public value the system uses, the FTP deploy password, is kept as a GitHub Actions environment secret. Its protection at rest is GitHub's, which encrypts secrets; it is inherited, not provided by this repository. Every deploy refuses to send a bundle that contains it. The FTP account itself is held by cPanel, inside the hosting account, which is outside the boundary.
 - `BL-AI-01` excluded: No AI system, model or agent is in scope. The repository publishes a crosswalk covering AI governance controls and a check registry that tests for them; it operates none itself. An inventory of nothing is not evidence of anything.
 - `BL-AI-02` excluded: No model, prompt or inference configuration exists in the boundary. The reference tooling is deterministic Python and shell with no model call anywhere in it — deliberately, so that an adopter can read every line that produces their evidence.
 - `BL-AI-04` excluded: Adversarial testing presumes a model to test. The tooling has no inference path and no prompt surface; the thing worth attacking here is the crosswalk's correctness, which is handled by review and by the check-defect issue template, not by red-teaming.
@@ -138,6 +137,10 @@ Inside the boundary there is no service surface: the published site is static fi
 Status: implemented · Responsible role: Maintainer (Ari Orlinsky) · Components: site  
 thebaselinefoundation.org is served over TLS by the hosting provider, with HTTP redirected to HTTPS. The endpoint is declared in evidence/endpoints.txt and tested on every CI run, which refuses the result if TLS 1.1 completes or if TLS 1.2 does not.
 
+**BL-SC-02 — Data at rest is encrypted**  
+Status: implemented · Responsible role: Maintainer (Ari Orlinsky) · Components: site  
+In scope, and met by inheritance. Everything the system holds at rest is published on purpose: the specification, the crosswalk, the check registry, the tooling and the site. Encryption at rest would protect nothing there. The one non-public value the system holds, the FTP deploy password, is kept for the deploy as a GitHub Actions environment secret. Its protection at rest is GitHub's, not this repository's: GitHub encrypts secrets before they reach it and controls how they are stored afterwards. Every deploy refuses to send a bundle that contains it. The FTP account itself is held by cPanel, inside the hosting account, which is outside the boundary. chk-encryption-at-rest finds no datastore declared in this repository and reports inconclusive, so the control is recorded as not tested: nothing here can verify GitHub's encryption. It is kept in scope rather than excluded because a reasonable assessor could hold that a secret in this repository's own environment is data at rest within the boundary.
+
 **BL-RA-01 — Dependencies are scanned and known vulnerabilities are tracked**  
 Status: implemented · Responsible role: Maintainer (Ari Orlinsky) · Components: reference-tooling  
 Dependabot scans the GitHub Actions workflows weekly; the reference tooling has no third-party runtime dependencies at all, by design, so that an adopter can read every line that produces their evidence.
@@ -175,10 +178,10 @@ AI-USE.md version 1.1, approved 2026-12-13, states how AI assistance is used: in
 | | Controls |
 |---|---|
 | Stated **and** evidenced | BL-AC-01, BL-AC-02, BL-AI-03, BL-AI-07, BL-AI-09, BL-AU-01, BL-AU-02, BL-CM-01, BL-CM-02, BL-CP-01, BL-IA-01, BL-IA-02, BL-IR-01, BL-PL-01, BL-RA-01, BL-SI-01 |
-| Stated, not yet evidenced | BL-SC-01 |
+| Stated, not yet evidenced | BL-SC-01, BL-SC-02 |
 | Evidenced, no statement | — |
 | Neither | — |
-| Not applicable | BL-AI-01, BL-AI-02, BL-AI-04, BL-AI-05, BL-AI-06, BL-AI-08, BL-AI-10, BL-CM-03, BL-SC-02 |
+| Not applicable | BL-AI-01, BL-AI-02, BL-AI-04, BL-AI-05, BL-AI-06, BL-AI-08, BL-AI-10, BL-CM-03 |
 
 An assertion with no evidence and evidence with no assertion are both incomplete, and they fail differently: the first is unverified, the second is unexplained.
 
@@ -201,7 +204,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `164.308(a)(7)(ii)(D)` | Exception | BL-CP-01 | E-028 |
 | `164.308(a)(8)` | Exception | BL-CM-01, BL-CM-02 | E-011, E-012, E-017 |
 | `164.312(a)(1)` | Satisfied | BL-AC-02 | E-009, E-010 |
-| `164.312(a)(2)(iv)` | Not applicable | BL-SC-02 | E-015 |
+| `164.312(a)(2)(iv)` | Undetermined (not tested) | BL-SC-02 | E-015 |
 | `164.312(b)` | Satisfied | BL-AU-01 | E-008 |
 | `164.312(d)` | Exception | BL-IA-01 | E-021, E-022 |
 | `164.312(e)(1)` | Undetermined (not tested) | BL-SC-01 | E-030 |
@@ -287,9 +290,9 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `03.08.09` | Exception | BL-CP-01 | E-028 |
 | `03.11.02` | Satisfied | BL-RA-01 | E-014 |
 | `03.13.08` | Undetermined (not tested) | BL-SC-01 | E-030 |
-| `03.13.10` | Not applicable | BL-SC-02 | E-015 |
+| `03.13.10` | Undetermined (not tested) | BL-SC-02 | E-015 |
 | `03.13.11` | Undetermined (not tested) | BL-SC-01 | E-030 |
-| `03.13.16` | Not applicable | BL-SC-02 | E-015 |
+| `03.13.16` | Undetermined (not tested) | BL-SC-02 | E-015 |
 | `03.14.01` | Exception | BL-SI-01 | E-027 |
 | `03.14.06` | Exception | BL-AU-02 | E-020 |
 | `03.15.01` | Satisfied | BL-PL-01 | E-025 |
@@ -330,10 +333,10 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `SA-15` | Satisfied | BL-IA-02 | E-024 |
 | `SC-8` | Undetermined (not tested) | BL-SC-01 | E-030 |
 | `SC-8(1)` | Undetermined (not tested) | BL-SC-01 | E-030 |
-| `SC-12` | Not applicable | BL-SC-02 | E-015 |
+| `SC-12` | Undetermined (not tested) | BL-SC-02 | E-015 |
 | `SC-13` | Undetermined (not tested) | BL-SC-01 | E-030 |
-| `SC-28` | Not applicable | BL-SC-02 | E-015 |
-| `SC-28(1)` | Not applicable | BL-SC-02 | E-015 |
+| `SC-28` | Undetermined (not tested) | BL-SC-02 | E-015 |
+| `SC-28(1)` | Undetermined (not tested) | BL-SC-02 | E-015 |
 | `SI-2` | Exception | BL-SI-01 | E-027 |
 | `SI-4` | Exception | BL-AI-05, BL-AU-02 | E-016, E-020 |
 | `SI-12` | Not applicable | BL-AI-10 | E-013 |
@@ -434,36 +437,36 @@ Every status above resolves to a row here. Hashes are of the captured content at
 
 | ID | Type | Source | Collected | SHA-256 | Supports |
 |---|---|---|---|---|---|
-| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-13T17:49:49 | `c0b81dd7dfa875bb…` | chk-access-review-recorded |
-| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-13T17:49:49 | `c42b93c358221c12…` | chk-ai-acceptable-use |
-| E-003 | note | `validator` | 2026-12-13T17:49:49 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
-| E-004 | note | `validator` | 2026-12-13T17:49:49 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
-| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-13T17:49:49 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
-| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-13T17:49:49 | `5d0323caadef64ab…` | chk-ai-keys-not-in-source |
-| E-007 | note | `validator` | 2026-12-13T17:49:49 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
-| E-008 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-13T17:49:49 | `ddf8c681cb96d942…` | chk-audit-logging-configured |
-| E-009 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-13T17:49:49 | `df7f059f088e42e1…` | chk-authorization-enforced |
-| E-010 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-13T17:49:49 | `f988987932445fbb…` | chk-authorization-enforced |
-| E-011 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-13T17:49:49 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
-| E-012 | attestation | `attestations/chk-branch-protection.json` | 2026-12-13T17:49:49 | `36ad8d8e207ff923…` | chk-branch-protection |
-| E-013 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-13T17:49:49 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
-| E-014 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-13T17:49:49 | `a2c2cbe27228a723…` | chk-dependency-scan |
-| E-015 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-13T17:49:49 | `a92368777bb27542…` | chk-encryption-at-rest |
-| E-016 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-13T17:49:49 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
-| E-017 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-13T17:49:49 | `ada0aa0c9ea01e86…` | chk-iac-present |
-| E-018 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-13T17:49:49 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
-| E-019 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-13T17:49:49 | `bd39132f3df26dce…` | chk-least-functionality |
-| E-020 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-13T17:49:49 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
-| E-021 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-13T17:49:50 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
-| E-022 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-13T17:49:50 | `4e644d32626fdcfe…` | chk-mfa-enforced |
-| E-023 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-13T17:49:50 | `6a75291060913038…` | chk-model-registry-versioned |
-| E-024 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-13T17:49:50 | `a86fde4fde955b35…` | chk-no-secrets-in-repo |
-| E-025 | attestation | `attestations/chk-policy-approved.json` | 2026-12-13T17:49:50 | `bcf62993524b5bff…` | chk-policy-approved |
-| E-026 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-13T17:49:50 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
-| E-027 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-13T17:49:50 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
-| E-028 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-13T17:49:50 | `a7cd861af07d1daa…` | chk-restore-test-evidence |
-| E-029 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-13T17:49:50 | `15313be48acc11bc…` | chk-shadow-ai-detection |
-| E-030 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-13T17:49:50 | `0dcede5f624fb269…` | chk-tls-minimum-version |
+| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-13T18:14:32 | `c0b81dd7dfa875bb…` | chk-access-review-recorded |
+| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-13T18:14:32 | `c42b93c358221c12…` | chk-ai-acceptable-use |
+| E-003 | note | `validator` | 2026-12-13T18:14:32 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
+| E-004 | note | `validator` | 2026-12-13T18:14:32 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
+| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-13T18:14:32 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
+| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-13T18:14:33 | `5d0323caadef64ab…` | chk-ai-keys-not-in-source |
+| E-007 | note | `validator` | 2026-12-13T18:14:33 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
+| E-008 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-13T18:14:33 | `ddf8c681cb96d942…` | chk-audit-logging-configured |
+| E-009 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-13T18:14:33 | `df7f059f088e42e1…` | chk-authorization-enforced |
+| E-010 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-13T18:14:33 | `f988987932445fbb…` | chk-authorization-enforced |
+| E-011 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-13T18:14:33 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
+| E-012 | attestation | `attestations/chk-branch-protection.json` | 2026-12-13T18:14:33 | `36ad8d8e207ff923…` | chk-branch-protection |
+| E-013 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-13T18:14:33 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
+| E-014 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-13T18:14:33 | `a2c2cbe27228a723…` | chk-dependency-scan |
+| E-015 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-13T18:14:33 | `a92368777bb27542…` | chk-encryption-at-rest |
+| E-016 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-13T18:14:33 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
+| E-017 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-13T18:14:33 | `ada0aa0c9ea01e86…` | chk-iac-present |
+| E-018 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-13T18:14:33 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
+| E-019 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-13T18:14:33 | `bd39132f3df26dce…` | chk-least-functionality |
+| E-020 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-13T18:14:33 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
+| E-021 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-13T18:14:33 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
+| E-022 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-13T18:14:33 | `4e644d32626fdcfe…` | chk-mfa-enforced |
+| E-023 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-13T18:14:33 | `6a75291060913038…` | chk-model-registry-versioned |
+| E-024 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-13T18:14:33 | `a86fde4fde955b35…` | chk-no-secrets-in-repo |
+| E-025 | attestation | `attestations/chk-policy-approved.json` | 2026-12-13T18:14:33 | `bcf62993524b5bff…` | chk-policy-approved |
+| E-026 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-13T18:14:33 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
+| E-027 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-13T18:14:33 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
+| E-028 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-13T18:14:33 | `a7cd861af07d1daa…` | chk-restore-test-evidence |
+| E-029 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-13T18:14:33 | `15313be48acc11bc…` | chk-shadow-ai-detection |
+| E-030 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-13T18:14:34 | `0dcede5f624fb269…` | chk-tls-minimum-version |
 
 ### 6.1 Test detail
 
