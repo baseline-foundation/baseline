@@ -50,7 +50,7 @@
       "status": "implemented"
     },
     "BL-AI-03": {
-      "statement": "No AI credential exists anywhere in the system, because nothing in the boundary calls a model. The credential-detection checks match fixture strings inside the deviation self-test \u2014 invented for the purpose, issued by nobody. Those fixtures are left in place and the finding is left standing under a recorded deviation, because a real key in a test file is still a real leaked key and teaching the check to skip test paths would conceal one.",
+      "statement": "No AI credential exists in the system, because nothing in the boundary calls a model: no file imports a model SDK or calls a model provider's API. chk-ai-keys-not-in-source passes. The tests that plant fake keys build them at run time, so no tracked file contains an AI provider key, and the published examples show only redacted copies. The check has no exception for test files; it skips attestations/ and evidence/, and lines marked as examples or placeholders. The deviation recorded on 11 December 2026 is withdrawn in 0.7.4.",
       "responsible_role": "maintainer",
       "status": "implemented"
     },
@@ -60,7 +60,7 @@
       "status": "partial"
     },
     "BL-AI-09": {
-      "statement": "AI-USE.md version 1.0, approved 2026-12-11, states what assistance is used, what it may not be used for \u2014 deciding a control result, writing an implementation statement, justifying an exclusion \u2014 and that authorship by a model transfers no responsibility. Everyone in scope has seen it; there is one of them.",
+      "statement": "AI-USE.md version 1.1, approved 2026-12-13, states how AI assistance is used: interactively, as a working agent that commits to branches, and as an independent reviewer. It bars a model from deciding a control result, handling credentials, merging to main, and acting on the hosting account or registrar without the maintainer approving the specific action. It allows statements, attestation wording and exclusion, deviation and boundary text to be drafted with AI assistance, provided the maintainer checks each against the evidence and adopts the final wording, and it states that authorship by a model transfers no responsibility. Everyone in scope has seen it: one person holds commit rights, and the AI agent working through access he grants is bound by it.",
       "responsible_role": "maintainer",
       "status": "implemented"
     },
@@ -78,7 +78,7 @@
       "status": "planned"
     },
     "BL-CM-01": {
-      "statement": "The site's build and deployment are declared here: tools/build-site-bundle.sh defines what ships; .github/workflows/deploy.yml publishes it on every merge to main, gated on the self-test, a preflight and a byte-for-byte check of the live site. Nothing is copied to the host by hand. Configured by hand, not declared here: the FTP sub-account (the deploy confirms each run that it reaches this site's document root before writing); the production environment's branch rule (the workflow enforces the same rule itself); the deploy secrets, which by design never enter source. The hosting account is outside the boundary.",
+      "statement": "The site's build and deployment are declared in this repository. tools/build-site-bundle.sh defines what ships. .github/workflows/deploy.yml publishes it on every push to main, or when started by hand in GitHub. Before writing anything, the self-test, the OSCAL check and a preflight scan must pass; the validator also runs, but its findings are reported, not used to stop the deploy. After writing, it compares every published file byte for byte with the live site, except .htaccess, which is never served. Every deploy since run #3 (12 December 2026) has gone through this workflow; DEPLOY.md keeps a by-hand deploy as a fallback. Set by hand, not declared here: the FTP account and the folder it is limited to (the deploy checks that folder before writing); the production environment's rule that only main may deploy; the deploy secrets, which by design never enter source; and main's branch protection. The environment rule is the real control: the workflow's own main-only conditions only prevent accidents, because a branch runs its own copy of the workflow. The hosting account is outside the boundary.",
       "responsible_role": "maintainer",
       "status": "implemented",
       "components": [
@@ -106,7 +106,7 @@
       ]
     },
     "BL-CP-01": {
-      "statement": "Not implemented. The repository exists on GitHub and in local clones, and the site is deployed by hand from an archive, so recovery depends on a manual procedure nobody has rehearsed. Redundancy is not a tested restore.",
+      "statement": "Not implemented. The repository exists on GitHub and in local clones, and the workflow can republish the site from it at any time. But rebuilding on an empty or new host needs a one-time upload by hand and a new FTP account (DEPLOY.md), and that procedure has never been rehearsed. Redundancy is not a tested restore.",
       "responsible_role": "maintainer",
       "status": "planned"
     },
@@ -116,7 +116,7 @@
       "status": "planned"
     },
     "BL-IA-02": {
-      "statement": "Running Baseline requires no credential. The system holds one: the FTP password the deploy uses, a secret in the production environment that only main can use, scoped by cPanel to this site's document root. No AI tool handles it. Two secret-detection checks run on every commit and both pass; the deviation once declared for test fixtures is no longer needed.",
+      "statement": "Running Baseline needs no credential. The system uses one: the FTP password the deploy uses. It is stored as a secret in GitHub's production environment, which only main can use, and cPanel limits the account to this site's folder. The deploy passes it to the upload tool through an environment variable, never on the command line. The maintainer entered it in cPanel and GitHub himself; no AI tool has handled it. chk-no-secrets-in-repo tests this control: it scans every tracked file for private keys, AWS keys and assigned passwords or tokens. Until 0.7.4 a bug meant it could not fail; it is fixed, tested against planted secrets, and passes. chk-ai-keys-not-in-source also scans for AI provider keys and passes. Both run on every pull request and every push to main; a failure is reported but does not block a merge by itself. Both skip attestations/ and evidence/, and lines marked as examples or placeholders. Separately, every deploy refuses to send a bundle that matches its credential patterns or contains the FTP password; DEPLOY.md lists what those patterns cannot see.",
       "responsible_role": "maintainer",
       "status": "implemented",
       "components": [
@@ -165,8 +165,8 @@
     "BL-AI-08": "An AI incident scenario presumes an AI system that could have one. BL-IR-01 covers incident response for the system that does exist.",
     "BL-AI-10": "No training or fine-tuning data exists. Nothing in the boundary trains, tunes or embeds anything.",
     "BL-CM-03": "The boundary excludes the hosting account the site is served from, and that account is where this control's subject lives: the services running on the server and the ports it listens on are administered by the hosting provider, not by this project. What is inside the boundary \u2014 static files with no server-side execution and tooling with no third-party runtime dependency \u2014 has no service surface to reduce. Note what this exclusion does not claim: that the server is minimally configured. Nobody here can see that, and saying so would be asserting something we cannot check.",
-    "BL-SC-02": "Everything the system holds at rest is published deliberately: the specification, the crosswalk, the check registry, the tooling and the site. There is no non-public data store in the boundary, so there is nothing whose confidentiality encryption at rest would protect. Note what this exclusion does NOT cover \u2014 the hosting account's own credentials sit outside this boundary and are the hosting provider's control, not ours."
+    "BL-SC-02": "Everything the system holds at rest is published on purpose: the specification, the crosswalk, the check registry, the tooling and the site. There is no private data store in the boundary, so encryption at rest would protect nothing there. The system uses one non-public value, the FTP deploy password, and does not store it inside the boundary: it is not in the repository, and every deploy refuses to send a bundle that contains it. The copy the deploy uses is kept in GitHub's environment secret store, which GitHub encrypts and administers. The FTP account itself is held by cPanel, inside the hosting account, which is outside the boundary."
   },
   "deviations": {},
-  "$deviations_comment": "None declared. The one declared on 2026-12-11 against chk-ai-keys-not-in-source (test fixtures) was withdrawn by the maintainer in 0.7.4: the check passes, because the deviation self-test builds its fixture at run time and the source holds no credential-shaped literal. A deviation standing against a check that passes is clutter at best and a quiet licence at worst, and the report flags any that are declared but unused."
+  "$deviations_comment": "None declared. The one declared on 2026-12-11 against chk-ai-keys-not-in-source (test fixtures) was withdrawn by the maintainer in 0.7.4: the check passes, because the tests build their fake keys at run time, so no tracked file contains an AI provider key. A deviation standing against a check that passes is clutter at best and a quiet licence at worst, and the report flags any that are declared but unused."
 }

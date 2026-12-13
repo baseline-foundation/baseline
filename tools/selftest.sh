@@ -312,6 +312,63 @@ print("\n".join("  FAIL " + p for p in problems) if problems
 sys.exit(1 if problems else 0)
 PY
 
+step "12. the secret checks catch planted secrets, and a broken search is never a pass"
+# Until 0.7.4 chk-no-secrets-in-repo passed whatever a repository held: its pattern begins
+# with "-----", grep read it as an option and exited 2 on every file, and the error was
+# discarded. Nothing tested it. This gate plants each shape in a scratch repository and
+# requires a FAIL, requires a PASS on a clean one, and replaces grep with one that cannot
+# search to require INCONCLUSIVE. Fake credentials are assembled here at run time.
+python3 - <<'PY' || fail=1
+import os, subprocess, sys, tempfile
+home = os.getcwd()
+AWS = "AKIA" + "ABCDEFGHIJKLMNOP"
+PEM = "-----BEGIN RSA " + "PRIVATE KEY-----"
+PW = 'password = "' + "Hunter2" + "Hunter2Hunter2" + '"'
+SK = "sk-" + "a1B2c3D4" * 4
+ANT = "sk-ant-" + "a1B2c3D4" * 4
+GOOG = "AIza" + "SyA1234567890abcdefghijklmnopqrstuv"
+ENVKEY = 'ANTHROPIC_API_KEY = "' + "a1B2c3D4" * 3 + '"'
+cases = [
+    ("no_secrets_in_repo", "an AWS access key id", "k = " + AWS + "\n", 1),
+    ("no_secrets_in_repo", "a private key header", PEM + "\n", 1),
+    ("no_secrets_in_repo", "a quoted assigned password", PW + "\n", 1),
+    ("no_secrets_in_repo", "a clean repository", "nothing to see\n", 0),
+    ("ai_keys_not_in_source", "an OpenAI-style key", "k = " + SK + "\n", 1),
+    ("ai_keys_not_in_source", "an Anthropic key", "k = " + ANT + "\n", 1),
+    ("ai_keys_not_in_source", "a Google API key", "k = " + GOOG + "\n", 1),
+    ("ai_keys_not_in_source", "an assigned provider key", ENVKEY + "\n", 1),
+    ("ai_keys_not_in_source", "a clean repository", "nothing to see\n", 0),
+]
+shim = tempfile.mkdtemp()
+real = subprocess.run(["bash", "-c", "command -v grep"], capture_output=True, text=True).stdout.strip()
+with open(os.path.join(shim, "grep"), "w") as fh:
+    # Fails only the search for secrets (-InE); the filter and the helpers still work.
+    fh.write('#!/usr/bin/env bash\nfor a in "$@"; do [ "$a" = "-InE" ] && { echo "grep: simulated failure" >&2; exit 2; }; done\nexec ' + real + ' "$@"\n')
+os.chmod(os.path.join(shim, "grep"), 0o755)
+problems = []
+def run(check, body, path=None):
+    with tempfile.TemporaryDirectory() as d:
+        open(os.path.join(d, "f.txt"), "w").write(body)
+        for cmd in (["git", "init", "-q"], ["git", "add", "-A"],
+                    ["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "x"]):
+            subprocess.run(cmd, cwd=d, check=True, capture_output=True)
+        env = {**os.environ, "BASELINE_HOME": home}
+        if path: env["PATH"] = path + os.pathsep + env["PATH"]
+        return subprocess.run(["bash", os.path.join(home, "tools/checks", check + ".sh")], cwd=d,
+                              capture_output=True, text=True, env=env).returncode
+for check, label, body, expect in cases:
+    rc = run(check, body)
+    if rc != expect:
+        problems.append(f"{check}: {label}: exit {rc}, expected {expect}")
+for check in ("no_secrets_in_repo", "ai_keys_not_in_source"):
+    rc = run(check, "k = " + AWS + "\n" + SK + "\n", path=shim)
+    if rc != 2:
+        problems.append(f"{check}: a search that cannot run gave exit {rc}, expected 2 (inconclusive)")
+print("\n".join("  FAIL " + p for p in problems) if problems
+      else f"  ok   {sum(1 for c in cases if c[3]==1)} planted secrets caught; clean repositories pass; a failed search is inconclusive")
+sys.exit(1 if problems else 0)
+PY
+
 rm -rf "$tmp"
 printf "\n%s\n" "$([ "$fail" -eq 0 ] && echo 'SELF-TEST PASSED' || echo 'SELF-TEST FAILED')"
 exit "$fail"

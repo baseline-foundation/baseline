@@ -37,6 +37,17 @@ WORKFLOW = os.path.join(ROOT, ".github", "workflows", "deploy.yml")
 PREFLIGHT = os.path.join(ROOT, "tools", "preflight-deploy.py")
 BUILDER = os.path.join(ROOT, "tools", "build-site-bundle.sh")
 
+# Fake credentials for planting. None was issued by anyone, but each is shaped like a real
+# one, which is what the gates claim to detect. They are assembled at run time so that no
+# line of this file is itself credential-shaped: the repository's own secret scan
+# (chk-no-secrets-in-repo) has no exception for test files, and a real key in a test file
+# would still be a real leaked key.
+FAKE_AWS_KEY = "AKIA" + "IOSFODNN7EXAMPLE"
+FAKE_PASSWORD = "Hunter2" + "Hunter2Real"
+FAKE_PEM_HEADER = "-----BEGIN RSA " + "PRIVATE KEY-----"
+FAKE_TOKEN = "Zq9xReal" + "SecretValue77"
+FAKE_FTP_PASSWORD = "Corr3ct-" + "Horse-Battery"
+
 problems: list[str] = []
 notes: list[str] = []
 
@@ -108,7 +119,7 @@ with tempfile.TemporaryDirectory() as tmp:
         #    exactly what the gate claims to detect.
         planted = os.path.join(bundle, "planted-for-selftest.md")
         with open(planted, "w", encoding="utf-8") as fh:
-            fh.write("api_key = \"AKIAIOSFODNN7EXAMPLE\"\n")
+            fh.write(f'api_key = "{FAKE_AWS_KEY}"\n')
         r = run([sys.executable, PREFLIGHT, bundle])
         if r.returncode == 0:
             problems.append("preflight PASSED a bundle containing a credential-shaped "
@@ -136,7 +147,7 @@ with tempfile.TemporaryDirectory() as tmp:
         #     in an extension nobody listed.
         planted = os.path.join(bundle, "contact.php")
         with open(planted, "w", encoding="utf-8") as fh:
-            fh.write('<?php $k = "AKIAIOSFODNN7EXAMPLE";\n')
+            fh.write(f'<?php $k = "{FAKE_AWS_KEY}";\n')
         r = run([sys.executable, PREFLIGHT, bundle])
         if r.returncode == 0:
             problems.append("preflight PASSED a credential in a .php file — the scan only "
@@ -150,7 +161,7 @@ with tempfile.TemporaryDirectory() as tmp:
         #        Two matches of the SAME pattern, the first redacted: the exact bypass.
         planted = os.path.join(bundle, "minified.js")
         with open(planted, "w", encoding="utf-8") as fh:
-            fh.write('var a={token: "ab<redacted>cdefghij"},b={token: "Zq9xRealSecretValue77"};\n')
+            fh.write('var a={token: "ab<redacted>cdefghij"},b={token: "' + FAKE_TOKEN + '"};\n')
         r = run([sys.executable, PREFLIGHT, bundle])
         if r.returncode == 0:
             problems.append("preflight PASSED a credential that followed a redacted example on "
@@ -162,7 +173,7 @@ with tempfile.TemporaryDirectory() as tmp:
         # 2a-iii. A symbolic link is refused: its target is never walked or scanned.
         outside = tempfile.mkdtemp()
         with open(os.path.join(outside, "a.md"), "w") as fh:
-            fh.write('k = "AKIAIOSFODNN7EXAMPLE"\n')
+            fh.write(f'k = "{FAKE_AWS_KEY}"\n')
         os.symlink(outside, os.path.join(bundle, "linked"))
         r = run([sys.executable, PREFLIGHT, bundle])
         if r.returncode == 0:
@@ -209,22 +220,22 @@ with tempfile.TemporaryDirectory() as tmp:
         before = len(problems)
         shapes = [
             ("an OpenAI-style key", "k = sk-" + "a1B2" * 6),
-            ("an AWS access key id", "AKIAIOSFODNN7EXAMPLE"),
+            ("an AWS access key id", FAKE_AWS_KEY),
             ("a GitHub token", "ghp_" + "a1B2c3D4" * 5),
             ("a fine-grained GitHub token", "github_pat_" + "a1B2c3D4_" * 6),
             ("a Slack token", "xoxb-" + "1234567890-" * 3),
             ("a Stripe key", "sk_live_" + "a1B2c3D4" * 3),
             ("a Google API key", "AIza" + "SyA1234567890abcdefghijklmnopqrstuv"),
-            ("a private key header", "-----BEGIN RSA PRIVATE KEY-----"),
-            ("a quoted assigned credential", 'password = "Hunter2Hunter2Real"'),
-            ("a JSON credential", '{"password": "Hunter2Hunter2Real"}'),
-            ("an env-file credential", "API_KEY=Hunter2Hunter2Real"),
-            ("a credential behind a redaction marker", 'token = "<redacted>RealSecretValue77"'),
+            ("a private key header", FAKE_PEM_HEADER),
+            ("a quoted assigned credential", f'password = "{FAKE_PASSWORD}"'),
+            ("a JSON credential", '{"password": "' + FAKE_PASSWORD + '"}'),
+            ("an env-file credential", "API_KEY=" + FAKE_PASSWORD),
+            ("a credential behind a redaction marker", 'token = "<redacted>' + "RealSecret" + 'Value77"'),
         ]
         for label, body in shapes:
             refused(label, text_plant("plant.txt", body + "\n"))
         refused("a UTF-16 file holding a credential",
-                text_plant("plant.txt", 'password = "Hunter2Hunter2Real"\n', "utf-16"))
+                text_plant("plant.txt", f'password = "{FAKE_PASSWORD}"\n', "utf-16"))
         def gz(root):
             with open(os.path.join(root, "notes.txt.gz"), "wb") as fh:
                 fh.write(_gzip.compress(b"nothing to see"))
@@ -236,14 +247,14 @@ with tempfile.TemporaryDirectory() as tmp:
             refused(f"a file beginning {magic!r}", lambda root, m=magic: open(
                 os.path.join(root, "blob.bin"), "wb").write(m + b"\x00" * 32))
         refused("a credential on line 5000 of a long file",
-                text_plant("long.txt", "ordinary text\n" * 4999 + "AKIAIOSFODNN7EXAMPLE\n"))
+                text_plant("long.txt", "ordinary text\n" * 4999 + FAKE_AWS_KEY + "\n"))
         for name in (".git-credentials", ".dockercfg", ".env", ".env.production", "id_rsa",
                      "credentials.json", ".npmrc", ".pypirc", ".netrc", "wp-config.php",
                      "server.key", "site.p12", ".htpasswd"):
             refused(f"a file named {name}", text_plant(name, "x\n"))
         def utf16be(root):
             with open(os.path.join(root, "plant.txt"), "wb") as fh:
-                fh.write(b"\xfe\xff" + 'password = "Hunter2Hunter2Real"\n'.encode("utf-16-be"))
+                fh.write(b"\xfe\xff" + f'password = "{FAKE_PASSWORD}"\n'.encode("utf-16-be"))
         refused("a big-endian UTF-16 file holding a credential", utf16be)
         def zipped(root):
             with open(os.path.join(root, "bundle.zip"), "wb") as fh:
@@ -254,10 +265,10 @@ with tempfile.TemporaryDirectory() as tmp:
                 os.makedirs(os.path.join(root, prefix), exist_ok=True)
                 open(os.path.join(root, prefix, "config"), "w").write("x\n")
             refused(f"a bundle containing {prefix}/", under)
-        for label, body in (("a prefixed env-style key", "DB_PASSWORD=Hunter2Hunter2Real"),
-                            ("a secret with a suffix", "AWS_SECRET_ACCESS_KEY=abcdEFGHijklMNOP1234"),
+        for label, body in (("a prefixed env-style key", "DB_PASSWORD=" + FAKE_PASSWORD),
+                            ("a secret with a suffix", "AWS_SECRET_ACCESS_KEY=" + "abcdEFGH" + "ijklMNOP1234"),
                             ("a credential behind an allowed example",
-                             'password = "ghp_<redacted>Hunter2Hunter2Real"')):
+                             'password = "ghp_<redacted>' + FAKE_PASSWORD + '"')):
             refused(label, text_plant("plant.txt", body + "\n"))
         # The digest is of contents and names, so one changed byte or one renamed file is a
         # different bundle -- otherwise the publish job's digest check proves nothing.
@@ -893,7 +904,7 @@ else:
     PWSCAN = "Refuse a bundle that contains the deploy password"
     TARGET = "Confirm the FTP account points at Baseline's document root"
     good = {"FTP_HOST": "ftp.example.org", "FTP_USER": "deploy@example.org",
-            "LFTP_PASSWORD": "Corr3ct-Horse-Battery"}
+            "LFTP_PASSWORD": FAKE_FTP_PASSWORD}
 
     before = len(problems)
     gate_case(DIGEST, {"APPROVED": "abc", "BUILT": "abc"}, True, "matching digests")
@@ -931,18 +942,18 @@ else:
     before = len(problems)
     gate_case(PWSCAN, good, True, "a clean bundle", site_with("<p>hello</p>"))
     gate_case(PWSCAN, good, False, "a bundle containing the password",
-              site_with("<p>Corr3ct-Horse-Battery</p>"))
+              site_with(f"<p>{FAKE_FTP_PASSWORD}</p>"))
     gate_case(PWSCAN, good, False, "the password inside a word",
-              site_with("xCorr3ct-Horse-Batteryx"))
+              site_with(f"x{FAKE_FTP_PASSWORD}x"))
     def json_leak(rt, box, env):
         os.makedirs(os.path.join(rt, "site", "data"))
         with open(os.path.join(rt, "site", "data", "x.json"), "w") as fh:
-            fh.write('{"p": "Corr3ct-Horse-Battery"}')
+            fh.write('{"p": "' + FAKE_FTP_PASSWORD + '"}')
     gate_case(PWSCAN, good, False, "the password in a .json file deep in the bundle", json_leak)
     def binary_leak(rt, box, env):
         os.makedirs(os.path.join(rt, "site"))
         with open(os.path.join(rt, "site", "logo.png"), "wb") as fh:
-            fh.write(b"\x89PNG\r\n\x1a\n\x00\x00" + b"Corr3ct-Horse-Battery" + b"\x00\xff")
+            fh.write(b"\x89PNG\r\n\x1a\n\x00\x00" + FAKE_FTP_PASSWORD.encode() + b"\x00\xff")
     gate_case(PWSCAN, good, False, "the password inside a binary file", binary_leak)
     gate_case(PWSCAN, good, False, "a bundle it could not search (no bundle)")
     gate_case(PWSCAN, {**good, "LFTP_PASSWORD": ""}, False, "an empty password",

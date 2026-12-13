@@ -3,7 +3,7 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
-## [0.7.4] — 2026-12-12
+## [0.7.4] — 2026-12-13
 
 **An independent review of 0.7.2 and 0.7.3 found that several of their claims were wrong,
 and that the self-test they relied on was weaker than it said.** The reviewer was a
@@ -158,6 +158,54 @@ Changed:
     without a token, so it works only while the repository is public.
 - **README** links to `tools/` now point to GitHub, since the site does not serve that
   folder.
+
+**Fixed — `chk-no-secrets-in-repo` could not fail.** Its pattern begins with `-----BEGIN`,
+which grep read as an option: grep exited with an error on every file, the check discarded
+the error, and it reported a pass whatever the repository held. It has very likely done so
+since it was written, for this project and for every adopter. BL-IA-02 was reported as
+satisfied on that basis. Found by the independent review of this release. Now:
+
+- the pattern is passed with `-e`, and in `chk-ai-keys-not-in-source` too;
+- in both checks a search that cannot run is **inconclusive**, never a pass;
+- **self-test gate 12** plants an AWS key, a private key header, an assigned password and
+  four AI provider key shapes in scratch repositories and requires a failure on each, a pass
+  on a clean repository, and an inconclusive result when grep itself cannot search. Run
+  against the old check, it fails four times;
+- every other check was run with a grep that logs any search error, on this repository
+  and on a sample one: none occurred.
+
+Adopters should re-run the validator. A secret this check should have found may be in your
+repository.
+
+**Changed — the deploy self-test builds its fake credentials at run time.** Once fixed, the
+secret check failed on this repository's own test fixtures: a fake AWS key, a private key
+header and fake passwords written out in `tools/selftest_deploy.py`. They are now assembled
+when the test runs, as `tools/selftest_deviations.py` already did, so no tracked file holds
+one. Nothing was excluded from either check to make it pass. Both checks do skip
+`attestations/` and `evidence/`, and lines marked as examples or placeholders, as they did
+before.
+
+**Changed — `AI-USE.md` 1.1.** Version 1.0 barred a model from writing implementation
+statements or exclusion reasons. 1.1 allows them to be drafted with AI assistance; the
+maintainer checks each against the evidence and adopts the final wording, and answers for
+it. A model still never decides a result, handles a credential or merges to `main`. The
+reason: a baseline that needs a security specialist to write every sentence cannot be
+followed by most of the organizations it is for. 1.1 also declares what 1.0 left out: Claude
+works as an agent that commits and pushes to working branches, and separate Claude agents
+review changes before merge. "Reviewed before it is committed" is now "approved before it is
+merged to `main`", which is what happens. The attestations and statements that cited
+version 1.0 are renewed.
+
+**Withdrawn — the `chk-ai-keys-not-in-source` deviation** declared on 2026-12-11. The check
+passes: the tests build their fake keys at run time, and the published examples carry only
+redacted copies.
+
+**Statements corrected.** BL-CM-01, BL-IA-02, BL-AI-03 and the `chk-iac-present`
+attestation no longer claim that the workflow enforces the main-only rule itself, that a
+deviation stands, or that the validator's findings gate a deploy; they name the by-hand
+fallback and what the credential scans cannot see. BL-SC-02's exclusion now names the one
+non-public value the system uses, the FTP deploy password, and where it is kept. BL-CP-01
+and the restore-test attestation no longer say the site is deployed by hand.
 
 ## [0.7.3] — 2026-12-12
 
