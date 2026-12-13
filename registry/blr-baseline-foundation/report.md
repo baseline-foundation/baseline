@@ -9,11 +9,11 @@ Baseline Protocol 0.1.1 · crosswalk 0.2.0 (seed) · validator 0.6.0
 | Subject | baseline |
 | Boundary | The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from. |
 | Repository | https://github.com/baseline-foundation/baseline.git |
-| Commit assessed | `5496804fa61f2ca502dcea045ef934c776c5b3d1` |
+| Commit assessed | `cc94fe93cb3bbe413f8ae311ca5a7160e78bd602` |
 | Coverage | point-in-time as at 2026-12-13 |
 | Executed by | self-hosted |
 | Verification tier | attested |
-| Run | 2026-12-13T14:03:09+00:00 → 2026-12-13T14:03:10+00:00 |
+| Run | 2026-12-13T14:23:01+00:00 → 2026-12-13T14:23:02+00:00 |
 
 **Independence.** Execution and reporting were controlled by the assessed organization. This record supports the Attested tier only and carries no independence claim.
 
@@ -85,7 +85,7 @@ Baseline control identifiers. Each framework's own numbering follows in §4.
 | **BL-AI-10** — Training and fine-tuning data provenance is recorded | not applicable | Not applicable | Test | E-013 |
 
 - `BL-CM-03` excluded: The boundary excludes the hosting account the site is served from, and that account is where this control's subject lives: the services running on the server and the ports it listens on are administered by the hosting provider, not by this project. What is inside the boundary — static files with no server-side execution and tooling with no third-party runtime dependency — has no service surface to reduce. Note what this exclusion does not claim: that the server is minimally configured. Nobody here can see that, and saying so would be asserting something we cannot check.
-- `BL-SC-02` excluded: Everything the system holds at rest is published on purpose: the specification, the crosswalk, the check registry, the tooling and the site. There is no private data store in the boundary, so encryption at rest would protect nothing there. The system uses one non-public value, the FTP deploy password, and does not store it inside the boundary: it is not in the repository, and every deploy refuses to send a bundle that contains it. The copy the deploy uses is kept in GitHub's environment secret store, which GitHub encrypts and administers. The FTP account itself is held by cPanel, inside the hosting account, which is outside the boundary.
+- `BL-SC-02` excluded: Everything the system holds at rest is published on purpose: the specification, the crosswalk, the check registry, the tooling and the site. None of it needs protecting from disclosure, so encryption at rest would protect nothing there. The one non-public value the system uses, the FTP deploy password, is kept as a GitHub Actions environment secret. Its protection at rest is GitHub's, which encrypts secrets; it is inherited, not provided by this repository. Every deploy refuses to send a bundle that contains it. The FTP account itself is held by cPanel, inside the hosting account, which is outside the boundary.
 - `BL-AI-01` excluded: No AI system, model or agent is in scope. The repository publishes a crosswalk covering AI governance controls and a check registry that tests for them; it operates none itself. An inventory of nothing is not evidence of anything.
 - `BL-AI-02` excluded: No model, prompt or inference configuration exists in the boundary. The reference tooling is deterministic Python and shell with no model call anywhere in it — deliberately, so that an adopter can read every line that produces their evidence.
 - `BL-AI-04` excluded: Adversarial testing presumes a model to test. The tooling has no inference path and no prompt surface; the thing worth attacking here is the crosswalk's correctness, which is handled by review and by the check-defect issue template, not by red-teaming.
@@ -100,7 +100,7 @@ How the system owner says each control is implemented, and who is accountable fo
 
 **BL-AC-01 — Account lifecycle is managed and evidenced**  
 Status: partial · Responsible role: Maintainer (Ari Orlinsky)  
-The complete access list is one organization owner, reviewed at the creation of the baseline-foundation organization on 2026-12-11. No recurring review cadence is defined yet; the attestation expires 2027-06-30 to force the next one.
+The access list was one organization owner, reviewed at the creation of the baseline-foundation organization on 2026-12-11. Since 12 December Claude has also pushed working branches through a GitHub connection the maintainer set up (AI-USE.md section 1). That access was not part of the 11 December review, so the next review must cover it. No recurring review cadence is defined yet; the attestation expires 2027-06-30 to force the next one.
 
 **BL-AC-02 — Access is enforced by policy, not convention**  
 Status: implemented · Responsible role: Maintainer (Ari Orlinsky)  
@@ -112,7 +112,7 @@ Not implemented. Two-factor authentication is not enabled on the sole account ho
 
 **BL-IA-02 — Secrets are not stored in source**  
 Status: implemented · Responsible role: Maintainer (Ari Orlinsky) · Components: reference-tooling  
-Running Baseline needs no credential. The system uses one: the FTP password the deploy uses. It is stored as a secret in GitHub's production environment, which only main can use, and cPanel limits the account to this site's folder. The deploy passes it to the upload tool through an environment variable, never on the command line. The maintainer entered it in cPanel and GitHub himself; no AI tool has handled it. chk-no-secrets-in-repo tests this control: it scans every tracked file for private keys, AWS keys and assigned passwords or tokens. Until 0.7.4 a bug meant it could not fail; it is fixed, tested against planted secrets, and passes. chk-ai-keys-not-in-source also scans for AI provider keys and passes. Both run on every pull request and every push to main; a failure is reported but does not block a merge by itself. Both skip attestations/ and evidence/, and lines marked as examples or placeholders. Separately, every deploy refuses to send a bundle that matches its credential patterns or contains the FTP password; DEPLOY.md lists what those patterns cannot see.
+Running Baseline needs no credential. Three are involved in operating it: the maintainer's GitHub account (BL-IA-01); the GitHub connection the maintainer set up, through which Claude pushes working branches; and the FTP password the deploy uses. Only the FTP password is held for the system itself. It is stored as a secret in GitHub's production environment, which only main can use, and cPanel limits the account to this site's folder. The deploy passes it to the upload tool through an environment variable, never on the command line. The maintainer entered it in cPanel and GitHub himself; no AI tool has handled it. chk-no-secrets-in-repo tests this control. It searches tracked text files for private key headers, AWS access key ids, and quoted values assigned to names such as password, secret, api_key or token. It does not search binary or UTF-16 files, unquoted values, lock, sum, minified or map files, or attestations/ and evidence/. Until 0.7.4 a bug meant it could not fail; it is fixed, tested against planted secrets, and passes. chk-ai-keys-not-in-source also searches for AI provider keys and passes. Both run on every pull request and every push to main; a failure is reported but does not block a merge by itself. Separately, every deploy refuses to send a bundle that matches its broader credential patterns or contains the FTP password; tools/preflight-deploy.py states what those patterns cannot see.
 
 **BL-AU-01 — Security-relevant events are logged with sufficient content**  
 Status: implemented · Responsible role: Maintainer (Ari Orlinsky) · Components: specification  
@@ -160,11 +160,11 @@ Three policies are published, version controlled and approved by the maintainer 
 
 **BL-AI-03 — AI credentials and service accounts are scoped and owned**  
 Status: implemented · Responsible role: Maintainer (Ari Orlinsky)  
-No AI credential exists in the system, because nothing in the boundary calls a model: no file imports a model SDK or calls a model provider's API. chk-ai-keys-not-in-source passes. The tests that plant fake keys build them at run time, so no tracked file contains an AI provider key, and the published examples show only redacted copies. The check has no exception for test files; it skips attestations/ and evidence/, and lines marked as examples or placeholders. The deviation recorded on 11 December 2026 is withdrawn in 0.7.4.
+No AI credential exists in the system, because nothing in the boundary calls a model: no file imports a model SDK or calls a model provider's API. chk-ai-keys-not-in-source passes. The tests that plant fake keys build them at run time, so no tracked file contains an AI provider key, and the published examples show only redacted copies. The check has no exception for test files. It does not search binary or UTF-16 files, unquoted values, lock, sum, minified or map files, or attestations/ and evidence/, and it excuses a match only when the matched text is itself a placeholder. The deviation recorded on 11 December 2026 is withdrawn in 0.7.4.
 
 **BL-AI-07 — Unsanctioned AI use is detected**  
 Status: partial · Responsible role: Maintainer (Ari Orlinsky)  
-AI assistance used to build this project is declared in AI-USE.md section 1 and is therefore known, sanctioned and disclosed rather than shadow. With commit rights held by one person this is self-knowledge, not a detection capability, and the attestation expires accordingly.
+AI assistance used to build this project is declared in AI-USE.md section 1 and is therefore known, sanctioned and disclosed rather than shadow. With one person holding commit rights, and the only other access being the AI agent that section declares, this is self-knowledge, not a detection capability, and the attestation expires accordingly.
 
 **BL-AI-09 — AI acceptable use is governed and understood**  
 Status: implemented · Responsible role: Maintainer (Ari Orlinsky)  
@@ -434,36 +434,36 @@ Every status above resolves to a row here. Hashes are of the captured content at
 
 | ID | Type | Source | Collected | SHA-256 | Supports |
 |---|---|---|---|---|---|
-| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-13T14:03:09 | `c0b81dd7dfa875bb…` | chk-access-review-recorded |
-| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-13T14:03:09 | `c42b93c358221c12…` | chk-ai-acceptable-use |
-| E-003 | note | `validator` | 2026-12-13T14:03:09 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
-| E-004 | note | `validator` | 2026-12-13T14:03:09 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
-| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-13T14:03:09 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
-| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-13T14:03:09 | `392f4b64925718ee…` | chk-ai-keys-not-in-source |
-| E-007 | note | `validator` | 2026-12-13T14:03:09 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
-| E-008 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-13T14:03:09 | `ddf8c681cb96d942…` | chk-audit-logging-configured |
-| E-009 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-13T14:03:09 | `91e1fffeaa8d489d…` | chk-authorization-enforced |
-| E-010 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-13T14:03:09 | `f988987932445fbb…` | chk-authorization-enforced |
-| E-011 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-13T14:03:10 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
-| E-012 | attestation | `attestations/chk-branch-protection.json` | 2026-12-13T14:03:10 | `36ad8d8e207ff923…` | chk-branch-protection |
-| E-013 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-13T14:03:10 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
-| E-014 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-13T14:03:10 | `a2c2cbe27228a723…` | chk-dependency-scan |
-| E-015 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-13T14:03:10 | `a92368777bb27542…` | chk-encryption-at-rest |
-| E-016 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-13T14:03:10 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
-| E-017 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-13T14:03:10 | `ada0aa0c9ea01e86…` | chk-iac-present |
-| E-018 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-13T14:03:10 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
-| E-019 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-13T14:03:10 | `bd39132f3df26dce…` | chk-least-functionality |
-| E-020 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-13T14:03:10 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
-| E-021 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-13T14:03:10 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
-| E-022 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-13T14:03:10 | `4e644d32626fdcfe…` | chk-mfa-enforced |
-| E-023 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-13T14:03:10 | `6a75291060913038…` | chk-model-registry-versioned |
-| E-024 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-13T14:03:10 | `bf3f19f1d6cdea09…` | chk-no-secrets-in-repo |
-| E-025 | attestation | `attestations/chk-policy-approved.json` | 2026-12-13T14:03:10 | `bcf62993524b5bff…` | chk-policy-approved |
-| E-026 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-13T14:03:10 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
-| E-027 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-13T14:03:10 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
-| E-028 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-13T14:03:10 | `a7cd861af07d1daa…` | chk-restore-test-evidence |
-| E-029 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-13T14:03:10 | `15313be48acc11bc…` | chk-shadow-ai-detection |
-| E-030 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-13T14:03:10 | `0dcede5f624fb269…` | chk-tls-minimum-version |
+| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-13T14:23:01 | `c0b81dd7dfa875bb…` | chk-access-review-recorded |
+| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-13T14:23:01 | `c42b93c358221c12…` | chk-ai-acceptable-use |
+| E-003 | note | `validator` | 2026-12-13T14:23:01 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
+| E-004 | note | `validator` | 2026-12-13T14:23:01 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
+| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-13T14:23:01 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
+| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-13T14:23:01 | `5bd6d7917019966d…` | chk-ai-keys-not-in-source |
+| E-007 | note | `validator` | 2026-12-13T14:23:01 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
+| E-008 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-13T14:23:01 | `ddf8c681cb96d942…` | chk-audit-logging-configured |
+| E-009 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-13T14:23:01 | `1b60a8339d3e02f5…` | chk-authorization-enforced |
+| E-010 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-13T14:23:01 | `f988987932445fbb…` | chk-authorization-enforced |
+| E-011 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-13T14:23:01 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
+| E-012 | attestation | `attestations/chk-branch-protection.json` | 2026-12-13T14:23:01 | `36ad8d8e207ff923…` | chk-branch-protection |
+| E-013 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-13T14:23:01 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
+| E-014 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-13T14:23:01 | `a2c2cbe27228a723…` | chk-dependency-scan |
+| E-015 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-13T14:23:01 | `a92368777bb27542…` | chk-encryption-at-rest |
+| E-016 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-13T14:23:01 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
+| E-017 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-13T14:23:01 | `ada0aa0c9ea01e86…` | chk-iac-present |
+| E-018 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-13T14:23:01 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
+| E-019 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-13T14:23:01 | `bd39132f3df26dce…` | chk-least-functionality |
+| E-020 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-13T14:23:01 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
+| E-021 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-13T14:23:02 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
+| E-022 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-13T14:23:02 | `4e644d32626fdcfe…` | chk-mfa-enforced |
+| E-023 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-13T14:23:02 | `6a75291060913038…` | chk-model-registry-versioned |
+| E-024 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-13T14:23:02 | `95b4f7da5e81ce83…` | chk-no-secrets-in-repo |
+| E-025 | attestation | `attestations/chk-policy-approved.json` | 2026-12-13T14:23:02 | `bcf62993524b5bff…` | chk-policy-approved |
+| E-026 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-13T14:23:02 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
+| E-027 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-13T14:23:02 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
+| E-028 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-13T14:23:02 | `a7cd861af07d1daa…` | chk-restore-test-evidence |
+| E-029 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-13T14:23:02 | `15313be48acc11bc…` | chk-shadow-ai-detection |
+| E-030 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-13T14:23:02 | `0dcede5f624fb269…` | chk-tls-minimum-version |
 
 ### 6.1 Test detail
 
@@ -508,11 +508,11 @@ is the judgment check that asks a human the same question.
 
 **chk-ai-keys-not-in-source** — AI provider credentials are not committed to the repository  
 Method: Test · Controls: BL-AI-03, BL-IA-02 · Result: pass · Evidence: E-006  
-Objective: No tracked file contains a provider key literal (sk-, anthropic, Bearer token assigned to an AI client) outside placeholders.  
+Objective: No tracked text file contains an OpenAI-style (sk-), Anthropic (sk-ant-) or Google (AIza) key, or a quoted value assigned to a provider's *_API_KEY variable, other than a placeholder. Not searched: binary or UTF-16 files, unquoted values, lock, sum, minified or map files, or attestations/ and evidence/. A search that cannot run, or a repository with no tracked files, is inconclusive.  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh"  (exit 0)
-PASS: no AI provider credentials in 156 tracked files
+PASS: no AI provider credentials in 141 searched file(s); 15 skipped by rule (lock, sum, minified and map files, attestations/, evidence/, output paths, links, deleted files)
 ```
 
 **chk-ai-supplier-terms** — AI suppliers are classified and their terms recorded  
@@ -681,11 +681,11 @@ calls a model, scope the control out in baseline-scope.json with a justification
 
 **chk-no-secrets-in-repo** — No credentials, keys or tokens committed to the repository  
 Method: Test · Controls: BL-IA-02 · Result: pass · Evidence: E-024  
-Objective: No match for private-key headers, AWS-style key ids, or high-entropy assignments to secret-named variables in tracked files.  
+Objective: No match, in tracked text files, for a private key header of any type, an AWS access key id, or a quoted value of 16 or more letters, digits or / + = _ - assigned to a name such as password, secret, api_key or token, other than a placeholder. Not searched: binary or UTF-16 files, unquoted values, lock, sum, minified or map files, or attestations/ and evidence/. A search that cannot run, or a repository with no tracked files, is inconclusive.  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh"  (exit 0)
-PASS: no candidate secrets in 156 tracked files
+PASS: no candidate secrets in 141 searched file(s); 15 skipped by rule (lock, sum, minified and map files, attestations/, evidence/, output paths, links, deleted files)
 ```
 
 **chk-policy-approved** — Policy is current and approved by the accountable role  
