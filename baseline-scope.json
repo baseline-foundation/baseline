@@ -149,6 +149,14 @@
         "site"
       ]
     },
+    "BL-SC-02": {
+      "statement": "In scope, and met by inheritance. Everything the system holds at rest is published on purpose: the specification, the crosswalk, the check registry, the tooling and the site. Encryption at rest would protect nothing there. The one non-public value the system holds, the FTP deploy password, is kept for the deploy as a GitHub Actions environment secret. Its protection at rest is GitHub's, not this repository's: GitHub encrypts secrets before they reach it and controls how they are stored afterwards. Every deploy refuses to send a bundle that contains it. The FTP account itself is held by cPanel, inside the hosting account, which is outside the boundary. chk-encryption-at-rest finds no datastore declared in this repository and reports inconclusive, so the control is recorded as not tested: nothing here can verify GitHub's encryption. It is kept in scope rather than excluded because a reasonable assessor could hold that a secret in this repository's own environment is data at rest within the boundary.",
+      "responsible_role": "maintainer",
+      "status": "implemented",
+      "components": [
+        "site"
+      ]
+    },
     "BL-SI-01": {
       "statement": "Partially implemented. Findings have in practice been remediated the same day \u2014 three dependency pull requests and nine reported defects on 2026-12-11 \u2014 but no severity scheme or remediation window is written down. Prompt because the maintainer is attentive, which is a habit rather than a control.",
       "responsible_role": "maintainer",
@@ -164,8 +172,7 @@
     "BL-AI-06": "No third-party model or AI service is a supplier to this system. GitHub and the hosting provider are suppliers, and they are covered by the supply-chain and availability controls rather than this one.",
     "BL-AI-08": "An AI incident scenario presumes an AI system that could have one. BL-IR-01 covers incident response for the system that does exist.",
     "BL-AI-10": "No training or fine-tuning data exists. Nothing in the boundary trains, tunes or embeds anything.",
-    "BL-CM-03": "The boundary excludes the hosting account the site is served from, and that account is where this control's subject lives: the services running on the server and the ports it listens on are administered by the hosting provider, not by this project. What is inside the boundary \u2014 static files with no server-side execution and tooling with no third-party runtime dependency \u2014 has no service surface to reduce. Note what this exclusion does not claim: that the server is minimally configured. Nobody here can see that, and saying so would be asserting something we cannot check.",
-    "BL-SC-02": "Everything the system holds at rest is published on purpose: the specification, the crosswalk, the check registry, the tooling and the site. None of it needs protecting from disclosure, so encryption at rest would protect nothing there. The one non-public value the system uses, the FTP deploy password, is kept as a GitHub Actions environment secret. Its protection at rest is GitHub's, which encrypts secrets; it is inherited, not provided by this repository. Every deploy refuses to send a bundle that contains it. The FTP account itself is held by cPanel, inside the hosting account, which is outside the boundary."
+    "BL-CM-03": "The boundary excludes the hosting account the site is served from, and that account is where this control's subject lives: the services running on the server and the ports it listens on are administered by the hosting provider, not by this project. What is inside the boundary \u2014 static files with no server-side execution and tooling with no third-party runtime dependency \u2014 has no service surface to reduce. Note what this exclusion does not claim: that the server is minimally configured. Nobody here can see that, and saying so would be asserting something we cannot check."
   },
   "deviations": {},
   "$deviations_comment": "None declared. The one declared on 2026-12-11 against chk-ai-keys-not-in-source (test fixtures) was withdrawn by the maintainer in 0.7.4: the check passes, because the tests build their fake keys at run time, so no tracked file contains an AI provider key. A deviation standing against a check that passes is clutter at best and a quiet licence at worst, and the report flags any that are declared but unused."

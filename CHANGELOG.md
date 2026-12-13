@@ -259,8 +259,11 @@ redacted copies.
 attestation no longer claim that the workflow enforces the main-only rule itself, that a
 deviation stands, or that the validator's findings gate a deploy. They name the by-hand
 fallback and point to where the credential scans' limits are stated. BL-IA-02 names the
-one credential the system holds and the others involved in operating it. BL-SC-02's exclusion names the one non-public value the
-system uses, the FTP deploy password, and says its protection at rest is GitHub's. BL-CP-01
+one credential the system holds and the others involved in operating it. BL-SC-02 is no longer excluded: the system holds
+one non-public value, the FTP deploy password, so an assessor could fairly dispute the
+exclusion, and by the project's own rule a contestable exclusion stays in scope. It is now
+implemented by inheritance from GitHub, which encrypts the secret, and recorded as not
+tested, because nothing in the repository can verify that. BL-CP-01
 and the restore-test attestation no longer say the site is deployed by hand. BL-AC-01 says
 the agent's access was not part of the last access review. DEPLOY.md no longer says
 preflight catches anything credential-shaped.
