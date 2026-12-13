@@ -40,7 +40,7 @@ import shutil
 import subprocess
 import sys
 
-VALIDATOR_VERSION = "0.6.0"
+VALIDATOR_VERSION = "0.6.1"
 OSCAL_TARGET = "1.2.3"
 
 # worst-wins ordering for check results
@@ -49,28 +49,48 @@ STATUS_RANK = ["pass", "requires-attestation", "inconclusive", "fail"]
 # Values shaped like credentials are masked everywhere this program writes check output.
 # A report that quotes the string a secret scanner matched becomes the next run's finding,
 # and an assessment record should not be a place secrets go to live.
+#
+# The masking uses the same rules as the secret checks (tools/checks/_secret_scan.py), so
+# what a check can find is what a report masks. Until 0.7.4 the two had separate patterns:
+# ANTHROPIC_API_KEY = "..." passed into reports unmasked, and ordinary prose such as
+# "password: not-configured-yet" was masked.
 SECRET_SHAPES = [
-    (re.compile(r"(?i)\b(sk|rk|pk)-[A-Za-z0-9_\-]{16,}"), "sk-<redacted>"),
-    (re.compile(r"(?i)\bAKIA[0-9A-Z]{16}\b"), "AKIA<redacted>"),
-    (re.compile(r"(?i)\bgh[pousr]_[A-Za-z0-9]{20,}"), "ghp_<redacted>"),
-    (re.compile(r"(?i)\bxox[baprs]-[A-Za-z0-9\-]{10,}"), "xox<redacted>"),
-    (re.compile(r"(?i)\b(AIza[0-9A-Za-z_\-]{30,})"), "AIza<redacted>"),
-    # The replacement must not itself look like a key header: until 0.7.4 it was
-    # a key header followed by "<redacted>", which the secret checks and preflight then
-    # matched in any report that quoted it.
-    (re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY( BLOCK)?-----"), "<redacted private key>"),
-    # The name may carry a prefix or suffix (ANTHROPIC_API_KEY, DB_PASSWORD, client_secret).
-    # Until 0.7.4 a leading word boundary meant ANTHROPIC_API_KEY = "..." passed unmasked
-    # into the report.
-    (re.compile(r"(?i)([A-Za-z0-9_]*(?:api[_-]?key|secret|token|password|passwd)[A-Za-z0-9_]*)"
-                r"(\s*[:=]\s*)[\"']?([^\s\"',;]{8,})[\"']?"), r"\1\2<redacted>"),
+    # Belt and braces for provider shapes, case-insensitive, after the scanner's own pass.
+    (re.compile(r"(?i)(?<![A-Za-z0-9_-])(sk|rk|pk)-[A-Za-z0-9_\-]{16,}"), "sk-<redacted>"),
+    (re.compile(r"(?i)(?<![A-Z0-9])(AKIA|ASIA)[0-9A-Z]{16}(?![A-Z0-9])"), "AKIA<redacted>"),
+    (re.compile(r"(?i)(?<![A-Za-z0-9_])gh[pousr]_[A-Za-z0-9]{20,}"), "ghp_<redacted>"),
+    (re.compile(r"(?i)(?<![A-Za-z0-9_])xox[baprs]-[A-Za-z0-9\-]{10,}"), "xox<redacted>"),
+    (re.compile(r"(?<![A-Za-z0-9_-])AIza[0-9A-Za-z_\-]{30,}"), "AIza<redacted>"),
+    # The replacement must not itself look like a key header: until 0.7.4 it was a key
+    # header followed by "<redacted>", which the secret checks and preflight then matched
+    # in any report that quoted it.
+    (re.compile(r"(?i)-----BEGIN [A-Z0-9 ]*PRIVATE KEY( BLOCK)?-----"), "<redacted private key>"),
 ]
+
+
+def _load_scanner():
+    import importlib.util
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "checks", "_secret_scan.py")
+    spec = importlib.util.spec_from_file_location("baseline_secret_scan", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+_SCANNER = _load_scanner()
 
 
 def redact(text: str) -> str:
     """Mask credential-shaped values. File names and line numbers survive; the value does not."""
     if not text:
         return text
+    out = []
+    for line in text.split("\n"):
+        spans = sorted(_SCANNER.find(line, "general"), reverse=True)
+        for s, e, what in spans:
+            line = line[:s] + ("<redacted private key>" if what == "private key" else "<redacted>") + line[e:]
+        out.append(line)
+    text = "\n".join(out)
     for pattern, replacement in SECRET_SHAPES:
         text = pattern.sub(replacement, text)
     return text

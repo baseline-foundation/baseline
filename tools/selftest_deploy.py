@@ -227,6 +227,7 @@ with tempfile.TemporaryDirectory() as tmp:
             ("a Stripe key", "sk_live_" + "a1B2c3D4" * 3),
             ("a Google API key", "AIza" + "SyA1234567890abcdefghijklmnopqrstuv"),
             ("a private key header", FAKE_PEM_HEADER),
+            ("a PGP private key block", "-----BEGIN PGP " + "PRIVATE KEY BLOCK-----"),
             ("a quoted assigned credential", f'password = "{FAKE_PASSWORD}"'),
             ("a JSON credential", '{"password": "' + FAKE_PASSWORD + '"}'),
             ("an env-file credential", "API_KEY=" + FAKE_PASSWORD),

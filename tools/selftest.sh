@@ -313,12 +313,13 @@ sys.exit(1 if problems else 0)
 PY
 
 step "12. the secret checks catch planted secrets, and a search that cannot run is never a pass"
-# Until 0.7.4 chk-no-secrets-in-repo passed whatever a repository held: its pattern begins
-# with "-----", grep read it as an option and exited 2 on every file, and the error was
-# discarded. Nothing tested it. This gate plants each shape in a scratch repository and
-# requires a FAIL naming the file, with the value masked once the validator redacts the
-# output; requires a PASS on clean repositories and published placeholders; and requires
-# INCONCLUSIVE when git cannot search or list the files, or nothing is in scope.
+# Until 0.7.4 chk-no-secrets-in-repo passed whatever a repository held, and four reviews
+# found more ways both secret checks could pass without looking. This gate plants each
+# shape in scratch repositories — in nested, hidden, test and config paths, in JSON, YAML
+# and .env forms, behind repository settings meant to hide it — and requires a FAIL naming
+# the file without printing the value. It requires a PASS, with exact counts, on clean
+# repositories, published placeholders and a corpus of ordinary code that looks a little
+# like credentials; and INCONCLUSIVE whenever the check could not read what it claims to.
 # Fake credentials are assembled here at run time.
 python3 - <<'PY' || fail=1
 import importlib.util, os, shutil, subprocess, sys, tempfile
@@ -326,104 +327,183 @@ home = os.getcwd()
 spec = importlib.util.spec_from_file_location("bv", os.path.join(home, "tools/baseline-validate.py"))
 bv = importlib.util.module_from_spec(spec); spec.loader.exec_module(bv)
 AWS = "AKIA" + "ABCDEFGHIJKLMNOP"
-HUNTER = "Hunter2" + "Hunter2Hunter2"
+PW = "Hunter2" + "Hunter2Hunter2"
+HEX = "a8f5f167" + "f44f4964e6c998dee827110c"
+TOK = "x9FqL2mN" + "8pR4tV6wQ1"
+GH = "ghp_" + "a1B2c3D4" * 5
+SLACK = "xoxb-" + "1234567890-" * 3
+STRIPE = "sk_live_" + "a1B2c3D4" * 3
 SK = "sk-" + "a1B2c3D4" * 4
 PROJ = "sk-proj-" + "a1B2c3D4" * 4
 SVC = "sk-svcacct-" + "a1B2c3D4" * 4
 ANT = "sk-ant-" + "a1B2c3D4" * 4
 GOOG = "AIza" + "SyA1234567890abcdefghijklmnopqrstuv"
-PROVIDER = "a1B2c3D4" * 3
+PROV = "a1B2c3D4" * 3
 def pem(kind, block=""):
     return "-----BEGIN " + kind + "PRIVATE KEY" + block + "-----"
 NS, AI = "no_secrets_in_repo", "ai_keys_not_in_source"
-CLEAN = {"f.txt": "nothing to see\n"}
-def deleted_from_work_tree(d):
-    os.remove(os.path.join(d, "f.txt"))
+CLEAN = {"README.md": "nothing to see\n"}
+FALSE_ALARMS = "\n".join([
+    "token_type = 'invalid-obs-local-part'",
+    'tokenizer_name = "bert-base-uncased-v2"',
+    'secret_name: "prod-db-credentials"',
+    'password_reset_path = "/account/password-reset"',
+    'TOKEN_ENDPOINT = "oauth2-token-endpoint"',
+    "password: not-configured-yet",
+    "GITHUB_TOKEN=unavailable",
+    "token = request.headers.get('x-token')",
+    "private_key: Ed25519PrivateKey | Ed448PrivateKey",
+    "'encryption_file_password': 'encryptionFilePassword',",
+    "token: ${{ secrets.GITHUB_TOKEN }}",
+    'password = os.environ["DB_PASSWORD"]',
+    "see /sk-learn-compatible-estimators and risk-assessment-template-version-two",
+    "<redacted private key> and sk-<redacted>",
+    "k = AKIA" + "IOSFODNN7EXAMPLE",
+]) + "\n"
+
+def git(d, *args):
+    subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *args], cwd=d,
+                   check=True, capture_output=True)
+def deleted(d): os.remove(os.path.join(d, "f.txt"))
 def staged_only(d):
-    open(os.path.join(d, "f.txt"), "w").write("k = " + AWS + "\n")
-    subprocess.run(["git", "add", "f.txt"], cwd=d, check=True, capture_output=True)
-    open(os.path.join(d, "f.txt"), "w").write("nothing to see\n")
-# (check, label, files, setup, expected exit, secret that must not survive redaction)
+    p = os.path.join(d, "README.md")
+    open(p, "w").write("k = " + AWS + "\n"); git(d, "add", "README.md")
+    open(p, "w").write("nothing to see\n")
+def attributes(d):
+    open(os.path.join(d, ".gitattributes"), "w").write("* binary\n*.txt -diff -text\n")
+    git(d, "add", "-A"); git(d, "commit", "-qm", "attrs")
+def colour(d):
+    git(d, "config", "color.ui", "always"); git(d, "config", "color.grep", "always")
+def conflict(d):
+    p = os.path.join(d, "f.txt")
+    git(d, "checkout", "-qb", "other"); open(p, "w").write("k = " + AWS + "\n" + SK + "\n")
+    git(d, "commit", "-qam", "b"); git(d, "checkout", "-q", "-")
+    open(p, "w").write("something else\n"); git(d, "commit", "-qam", "c")
+    subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "merge", "-q", "other"],
+                   cwd=d, capture_output=True)
+def utf16(d):
+    open(os.path.join(d, "u.txt"), "wb").write(("k = " + AWS + "\n" + SK + "\n").encode("utf-16"))
+    git(d, "add", "-A"); git(d, "commit", "-qm", "u")
+
+# (check, label, files, setup, expected exit, secret that must never be printed, cwd subdir)
 cases = [
-    (NS, "an AWS access key id", {"f.txt": "k = " + AWS + "\n"}, None, 1, AWS),
-    (NS, "an RSA private key header", {"f.txt": pem("RSA ") + "\n"}, None, 1, pem("RSA ")),
-    (NS, "a PKCS#8 private key header", {"f.txt": pem("") + "\n"}, None, 1, pem("")),
-    (NS, "an encrypted private key header", {"f.txt": pem("ENCRYPTED ") + "\n"}, None, 1, pem("ENCRYPTED ")),
-    (NS, "a PGP private key block", {"f.txt": pem("PGP ", " BLOCK") + "\n"}, None, 1, pem("PGP ", " BLOCK")),
-    (NS, "a quoted password", {"f.txt": 'password = "' + HUNTER + '"\n'}, None, 1, HUNTER),
-    (NS, "an upper-case prefixed name", {"f.txt": 'DB_PASSWORD="' + HUNTER + '"\n'}, None, 1, HUNTER),
-    (NS, "a suffixed name with a colon", {"f.txt": 'secret_key: "' + HUNTER + '"\n'}, None, 1, HUNTER),
-    (NS, "a real key on a line that also says EXAMPLE", {"f.txt": "k = " + AWS + "  # EXAMPLE\n"}, None, 1, AWS),
-    (NS, "a real key in a file named EXAMPLE", {"EXAMPLE.txt": "k = " + AWS + "\n"}, None, 1, AWS),
-    (NS, "a file name with a space", {"my notes.txt": "k = " + AWS + "\n"}, None, 1, AWS),
-    (NS, "a non-ASCII file name", {"café.txt": "k = " + AWS + "\n"}, None, 1, AWS),
-    (NS, "a key in a file deleted from the work tree", {"f.txt": "k = " + AWS + "\n"}, deleted_from_work_tree, 1, AWS),
-    (NS, "a key staged while the work tree is clean", CLEAN, staged_only, 1, AWS),
-    (NS, "AWS's published example key", {"f.txt": "k = AKIA" + "IOSFODNN7EXAMPLE\n"}, None, 0, None),
-    (NS, "the validator's redaction of a key", {"f.txt": "<redacted private key>\n"}, None, 0, None),
-    (NS, "a clean repository", CLEAN, None, 0, None),
-    (AI, "an sk- key", {"f.txt": "k = " + SK + "\n"}, None, 1, SK),
-    (AI, "an sk-proj- key", {"f.txt": "k = " + PROJ + "\n"}, None, 1, PROJ),
-    (AI, "an sk-svcacct- key", {"f.txt": "k = " + SVC + "\n"}, None, 1, SVC),
-    (AI, "an Anthropic key", {"f.txt": "k = " + ANT + "\n"}, None, 1, ANT),
-    (AI, "a Google API key", {"f.txt": "k = " + GOOG + "\n"}, None, 1, GOOG),
-    (AI, "a quoted provider key", {"f.txt": 'ANTHROPIC_API_KEY = "' + PROVIDER + '"\n'}, None, 1, PROVIDER),
-    (AI, "a real key on a line that also says xxx", {"f.txt": "k = " + SK + "  # not xxx\n"}, None, 1, SK),
-    (AI, "a key in a file deleted from the work tree", {"f.txt": SK + "\n"}, deleted_from_work_tree, 1, SK),
-    (AI, "a redacted key", {"f.txt": "k = sk-<redacted>\n"}, None, 0, None),
-    (AI, "words that contain sk-", {"f.txt": "risk-assessment-template-version-two\ntask-management-dashboard-v2\n"}, None, 0, None),
-    (AI, "a clean repository", CLEAN, None, 0, None),
+    (NS, "an AWS key in src/app.py", {"src/app.py": "k = '" + AWS + "'\n"}, None, 1, AWS, None),
+    (NS, "an RSA private key header", {"keys/id.txt": pem("RSA ") + "\n"}, None, 1, None, None),
+    (NS, "a PKCS#8 private key header", {"f.txt": pem("") + "\n"}, None, 1, None, None),
+    (NS, "an encrypted private key header", {"f.txt": pem("ENCRYPTED ") + "\n"}, None, 1, None, None),
+    (NS, "a PGP private key block", {"f.txt": pem("PGP ", " BLOCK") + "\n"}, None, 1, None, None),
+    (NS, "a lower-case private key header", {"f.txt": pem("rsa ").lower() + "\n"}, None, 1, None, None),
+    (NS, "a quoted password in config/settings.py", {"config/settings.py": 'password = "' + PW + '"\n'}, None, 1, PW, None),
+    (NS, "an upper-case name in config/.env", {"config/.env": 'DB_PASSWORD="' + PW + '"\n'}, None, 1, PW, None),
+    (NS, "an unquoted .env value", {"config/.env": "API_KEY=" + HEX + "\n"}, None, 1, HEX, None),
+    (NS, "a YAML secret in a/b/c.yml", {"a/b/c.yml": "client_secret: " + TOK + "\n"}, None, 1, TOK, None),
+    (NS, "a JSON password in a/b/c.json", {"a/b/c.json": '{"password": "' + PW + '"}\n'}, None, 1, PW, None),
+    (NS, "a GitHub token in a dotfile", {".hidden/rc": "GH_TOKEN=" + GH + "\n"}, None, 1, GH, None),
+    (NS, "a Slack token in tests/", {"tests/test_x.py": "t = '" + SLACK + "'\n"}, None, 1, SLACK, None),
+    (NS, "a Stripe key", {"f.txt": "k = " + STRIPE + "\n"}, None, 1, STRIPE, None),
+    (NS, "an AI key (the general check finds these too)", {"f.txt": "k = " + PROJ + "\n"}, None, 1, PROJ, None),
+    (NS, "a real key on a line that also says EXAMPLE", {"f.txt": "k = " + AWS + "  # EXAMPLE\n"}, None, 1, AWS, None),
+    (NS, "a real value under a name that says EXAMPLE", {"f.txt": 'EXAMPLE_TOKEN = "' + TOK + '"\n'}, None, 1, TOK, None),
+    (NS, "a real key in a file named EXAMPLE", {"EXAMPLE.txt": "k = " + AWS + "\n"}, None, 1, AWS, None),
+    (NS, "a file name with a space", {"my notes.txt": "k = " + AWS + "\n"}, None, 1, AWS, None),
+    (NS, "a non-ASCII file name", {"café.txt": "k = " + AWS + "\n"}, None, 1, AWS, None),
+    (NS, "a UTF-16 file", CLEAN, utf16, 1, AWS, None),
+    (NS, "a key in a file deleted from the work tree", {"f.txt": "k = " + AWS + "\n"}, deleted, 1, AWS, None),
+    (NS, "a key staged while the work tree is clean", CLEAN, staged_only, 1, AWS, None),
+    (NS, "a key behind .gitattributes marking everything binary", {"f.txt": "k = " + AWS + "\n"}, attributes, 1, AWS, None),
+    (NS, "a key with git colour forced on", {"f.txt": "k = " + AWS + "\n"}, colour, 1, AWS, None),
+    (NS, "a key at the top, run from a subdirectory", {"f.txt": "k = " + AWS + "\n", "sub/x.md": "x\n"}, None, 1, AWS, "sub"),
+    (NS, "ordinary code that looks a little like credentials", {"src/code.py": FALSE_ALARMS}, None, 0, None, None),
+    (NS, "a clean repository", CLEAN, None, 0, None, None),
+    (AI, "an sk- key", {"f.txt": "k = " + SK + "\n"}, None, 1, SK, None),
+    (AI, "an sk-proj- key in src/", {"src/ai.py": "k = '" + PROJ + "'\n"}, None, 1, PROJ, None),
+    (AI, "an sk-svcacct- key", {"f.txt": "k = " + SVC + "\n"}, None, 1, SVC, None),
+    (AI, "an Anthropic key in config/.env", {"config/.env": "K=" + ANT + "\n"}, None, 1, ANT, None),
+    (AI, "a Google API key", {"f.txt": "k = " + GOOG + "\n"}, None, 1, GOOG, None),
+    (AI, "a quoted GROQ_API_KEY", {"f.txt": 'GROQ_API_KEY = "' + PROV + '"\n'}, None, 1, PROV, None),
+    (AI, "a lower-case openai_api_key in JSON", {"a/b.json": '{"openai_api_key": "' + PROV + '"}\n'}, None, 1, PROV, None),
+    (AI, "a real key on a line that also says xxx", {"f.txt": "k = " + SK + "  # not xxx\n"}, None, 1, SK, None),
+    (AI, "a key in a file deleted from the work tree", {"f.txt": SK + "\n"}, deleted, 1, SK, None),
+    (AI, "an AWS key is not an AI key", {"f.txt": "k = " + AWS + "\n"}, None, 0, None, None),
+    (AI, "ordinary code that looks a little like credentials", {"src/code.py": FALSE_ALARMS}, None, 0, None, None),
+    (AI, "a clean repository", CLEAN, None, 0, None, None),
 ]
 real_git = shutil.which("git")
-shim = tempfile.mkdtemp()
-with open(os.path.join(shim, "git"), "w") as fh:
-    # Fails only "git grep"; every other git call still works.
-    fh.write('#!/usr/bin/env bash\n[ "${1:-}" = grep ] && { echo "fatal: simulated failure" >&2; exit 128; }\nexec ' + real_git + ' "$@"\n')
-os.chmod(os.path.join(shim, "git"), 0o755)
+def shim_failing(sub):
+    d = tempfile.mkdtemp()
+    with open(os.path.join(d, "git"), "w") as fh:
+        fh.write('#!/usr/bin/env bash\nfor a in "$@"; do [ "$a" = "' + sub + '" ] && { echo "fatal: simulated failure" >&2; exit 128; }; done\nexec ' + real_git + ' "$@"\n')
+    os.chmod(os.path.join(d, "git"), 0o755)
+    return d
 problems = []
-def run(check, files, setup=None, path=None, commit=True):
+def run(check, files, setup=None, path=None, commit=True, sub=None):
     with tempfile.TemporaryDirectory() as d:
         for name, body in files.items():
-            os.makedirs(os.path.dirname(os.path.join(d, name)) or d, exist_ok=True)
+            os.makedirs(os.path.dirname(os.path.join(d, name)), exist_ok=True)
             open(os.path.join(d, name), "w").write(body)
-        subprocess.run(["git", "init", "-q"], cwd=d, check=True, capture_output=True)
-        if commit:
-            for cmd in (["git", "add", "-A"],
-                        ["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "x"]):
-                subprocess.run(cmd, cwd=d, check=True, capture_output=True)
+        git(d, "init", "-q")
+        if commit and files:
+            git(d, "add", "-A"); git(d, "commit", "-qm", "x")
         if setup: setup(d)
         env = {**os.environ, "BASELINE_HOME": home}
         if path: env["PATH"] = path + os.pathsep + env["PATH"]
-        return subprocess.run(["bash", os.path.join(home, "tools/checks", check + ".sh")], cwd=d,
+        return subprocess.run(["bash", os.path.join(home, "tools/checks", check + ".sh")],
+                              cwd=os.path.join(d, sub) if sub else d,
                               capture_output=True, text=True, env=env)
-for check, label, files, setup, expect, secret in cases:
-    r = run(check, files, setup)
+for check, label, files, setup, expect, secret, sub in cases:
+    r = run(check, files, setup, sub=sub)
     if r.returncode != expect:
-        problems.append(f"{check}: {label}: exit {r.returncode}, expected {expect}")
+        problems.append(f"{check}: {label}: exit {r.returncode}, expected {expect}: {r.stdout.strip()[-160:]}")
         continue
     if expect == 1:
-        if not any(name in r.stdout for name in files):
+        named = [n for n in files if n in r.stdout] or (["u.txt"] if "u.txt" in r.stdout else [])
+        if not named and "README.md" not in r.stdout:
             problems.append(f"{check}: {label}: the finding does not name the file")
-        if secret in bv.redact(r.stdout):
-            problems.append(f"{check}: {label}: the value survives the validator's redaction")
+        if secret and (secret in r.stdout or secret in bv.redact(r.stdout)):
+            problems.append(f"{check}: {label}: the value is printed")
+# Exact counts: three text files, one binary, one skipped by rule.
+counted = {"a.md": "x\n", "b/c.py": "y = 1\n", ".d": "z\n", "attestations/e.json": "{}\n"}
+def add_binary(d):
+    open(os.path.join(d, "img.bin"), "wb").write(b"\x89PNG\x00\x00" + b"\x01" * 64)
+    git(d, "add", "-A"); git(d, "commit", "-qm", "bin")
+r = run(NS, counted, add_binary)
+if "in 3 tracked file(s) searched; 1 binary, 1 skipped by rule" not in r.stdout:
+    problems.append(f"{NS}: counts: {r.stdout.strip()}")
 def corrupt_index(d):
     open(os.path.join(d, ".git", "index"), "wb").write(b"not an index")
+def only_binary(d):
+    for n in os.listdir(d):
+        if n != ".git": os.remove(os.path.join(d, n))
+    open(os.path.join(d, "img.bin"), "wb").write(b"\x00" * 64 + ("k = " + AWS).encode())
+    git(d, "add", "-A"); git(d, "commit", "-qm", "b")
+def lose_object(d):
+    sha = subprocess.run(["git", "rev-parse", ":f.txt"], cwd=d, capture_output=True, text=True).stdout.strip()
+    os.remove(os.path.join(d, ".git", "objects", sha[:2], sha[2:]))
 leak = {"f.txt": "k = " + AWS + "\n" + SK + "\n"}
 for check in (NS, AI):
     for label, files, kw in (
-            ("git cannot search", leak, {"path": shim}),
-            ("git cannot list the files", leak, {"setup": corrupt_index}),
+            ("git cannot read the file contents", leak, {"path": shim_failing("cat-file")}),
+            ("git cannot list the files", leak, {"path": shim_failing("ls-files")}),
+            ("the index is corrupt", leak, {"setup": corrupt_index}),
             ("there are no tracked files", {}, {"commit": False}),
-            ("every tracked file is skipped by rule", {"attestations/a.json": "k = " + AWS + "\n" + SK + "\n"}, {})):
+            ("every tracked file is skipped by rule", {"attestations/a.json": "k = " + AWS + "\n" + SK + "\n"}, {}),
+            ("every tracked file is binary", leak, {"setup": only_binary}),
+            ("a merge conflict beside a clean file", {"f.txt": "base\n", "ok.md": "fine\n"}, {"setup": conflict}),
+            ("one stored file cannot be read", {"f.txt": "k = " + AWS + "\n", "ok.md": "fine\n"}, {"setup": lose_object})):
         r = run(check, files, **kw)
         if r.returncode != 2:
-            problems.append(f"{check}: {label}: exit {r.returncode}, expected 2 (inconclusive)")
+            problems.append(f"{check}: {label}: exit {r.returncode}, expected 2 (inconclusive): {r.stdout.strip()[-120:]}")
 caught = sum(1 for c in cases if c[4] == 1)
 print("\n".join("  FAIL " + p for p in problems) if problems
-      else f"  ok   {caught} planted secrets caught, named and masked; placeholders and clean "
-           f"repositories pass; inconclusive when git cannot search or list, or nothing is in scope")
+      else f"  ok   {caught} planted secrets caught, named, never printed; ordinary code, placeholders "
+           f"and clean repositories pass with exact counts; inconclusive whenever git cannot be read, "
+           f"nothing is in scope, or a merge is unresolved")
 sys.exit(1 if problems else 0)
 PY
+
+# Gate 12 is itself tested: each mutation breaks one protection in the secret scanner, in a
+# scratch copy, and the gate must fail on every one.
+python3 tools/selftest_secret_mutations.py || fail=1
 
 rm -rf "$tmp"
 printf "\n%s\n" "$([ "$fail" -eq 0 ] && echo 'SELF-TEST PASSED' || echo 'SELF-TEST FAILED')"

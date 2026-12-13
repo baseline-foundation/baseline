@@ -24,8 +24,9 @@ import os
 import re
 import sys
 
-# Same patterns the credential checks use. A bundle is the last place to catch one,
-# and the only place where catching it still matters.
+# Broader than the repository's secret checks (tools/checks/_secret_scan.py): a bundle is
+# the last place to catch a credential, and the only place where catching it still matters,
+# so here a false alarm is the cheaper mistake.
 SECRET_SHAPES = [
     (re.compile(r"(?i)\b(sk|rk)-[A-Za-z0-9_\-]{20,}"), "provider API key"),
     (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "AWS access key id"),

@@ -163,67 +163,73 @@ Changed:
 which grep read as an option: grep exited with an error on every file, the check discarded
 the error, and it reported a pass whatever the repository held. It has very likely done so
 since it was written, for this project and for every adopter. BL-IA-02 was reported as
-satisfied on that basis. Found by the independent review of this release. Two further
-reviews of the fix found more ways both secret checks could pass without looking, or miss
-what they claimed to find. Both checks now share one routine, `baseline_secret_scan` in
-`tools/checks/_lib.sh`, which:
+satisfied on that basis. Found by the independent review of this release.
 
-- searches the committed and staged content of tracked files with `git grep --cached`, so a
-  file deleted or cleaned in the work tree is still searched, and reads file names
-  null-separated, so unusual names are searched too;
-- reports **inconclusive**, never a pass, when git cannot list or search the files, or when
-  no tracked file is in scope — including a repository whose every file is skipped by rule;
-- ignores case, names the file in every finding, and excuses a match only when the matched
-  text is itself a placeholder. A whole line used to be excused if `EXAMPLE` (or, in the AI
-  check, `xxx`) appeared anywhere on it, so a real key beside such a comment passed;
-- counts the files actually in scope, and says how many were skipped and why.
+**Rebuilt — both secret checks are now one scanner, `tools/checks/_secret_scan.py`.** Three
+further reviews of grep-based fixes kept finding ways the checks passed without looking: an
+unreadable or empty file list; a placeholder word anywhere on a line excusing a real key; a
+merge conflict hiding a file; one line in `.gitattributes` (`* binary`) making git skip every
+file; a colour setting breaking the output. Patching pattern by pattern was not converging,
+so the maintainer chose to rebuild. The scanner:
 
-What each check matches is wider. `chk-no-secrets-in-repo` finds private key headers of any
-type, including PKCS#8 (`BEGIN PRIVATE KEY`, OpenSSL's default), encrypted and PGP
-(`PRIVATE KEY BLOCK`) headers, which it missed; and secret-named variables with a prefix or
-suffix, in any case (`DB_PASSWORD`, `secret_key`), which it also missed.
-`chk-ai-keys-not-in-source` finds OpenAI's current `sk-proj-` and `sk-svcacct-` keys, which it
-missed, without reading words such as `risk-assessment-…` as keys. Preflight's and the
-validator's private-key patterns now include PGP headers too.
+- reads the staged content of every tracked file itself (`git cat-file`), so a file deleted
+  or cleaned in the work tree is still searched, unusual file names are handled, and no
+  repository setting can make it skip a file. It decides what is binary itself, and reads
+  BOM-marked UTF-16;
+- searches the whole repository from its top level, wherever it is started;
+- reports **inconclusive**, never a pass, when git cannot list or read the files, when a merge
+  is unresolved, or when nothing in scope could be searched;
+- judges each value, not each line: a placeholder excuses only itself, and a credential-named
+  variable counts only when its value looks like a credential rather than a word, path,
+  constant, type or code reference;
+- never prints a credential it finds, only file, line, kind and the first four characters;
+- finds more: private key headers of every type and case, including PKCS#8, encrypted and
+  PGP (`PRIVATE KEY BLOCK`); AWS, GitHub, Slack and Stripe tokens; OpenAI's current
+  `sk-proj-` and `sk-svcacct-` keys; and credentials in JSON, YAML and `.env` form, with
+  prefixed and suffixed names (`DB_PASSWORD`, `"client_secret":`). Run over Python's standard
+  library and installed packages (11,338 text files) it reports two matches, both literal
+  credential-shaped strings.
 
 Exactly what each check matches, and what it does not search, is stated once, in its
-definition under `checks/`; the statements point there. Not searched, in short: binary and
-non-UTF-8 files, submodules, untracked files, history, unquoted values, other providers'
-token shapes, and lock, sum, minified and map files, `attestations/`, `evidence/` and
-declared output paths. Preflight, which guards the site, matches far more. Moving the
-repository checks to preflight's patterns is the first item for 0.7.5.
+definition under `checks/`; the statements point there. Not searched, in short: binary files,
+submodules, untracked files, history, values containing whitespace, other providers' token
+shapes, and lock, sum, minified and map files, `attestations/`, `evidence/` and declared
+output paths. Preflight, which guards the site, deliberately matches more broadly, because
+there a false alarm is the cheaper mistake.
 
-**Self-test gate 12** plants 22 secrets in scratch repositories, including in a file deleted
-from the work tree, a staged-only change and a non-ASCII file name. It requires each check
-to fail, name the file, and have the value masked once the validator redacts the output. It
-requires a pass on clean repositories, on published placeholders and on ordinary words that
-contain `sk-`; and an inconclusive result when git cannot search or list the files, when
-there are none, and when every file is skipped by rule. Against the original checks it
-reports 30 failures; against the first fix, 30; against the second, 12. Every other check
-was run with a grep that logs search errors, on this repository and on a sample one: none
-occurred.
+**Self-test gate 12** plants 35 secrets in scratch repositories: in nested, hidden, test and
+config paths; in JSON, YAML, `.env` and UTF-16 files; in a file deleted from the work tree, a
+staged-only change, and behind `.gitattributes` and colour settings; and when the check is
+started from a subdirectory. It requires each to fail, name the file and never print the
+value. It requires a pass with exact counts on clean repositories, placeholders and a corpus
+of ordinary code that looks a little like credentials, and an inconclusive result whenever
+git cannot list or read the files, nothing is in scope, or a merge is unresolved.
+**`tools/selftest_secret_mutations.py`** (new) then breaks the scanner sixteen ways, in a
+scratch copy, and requires gate 12 to notice each. Every other check was run with a grep that
+logs search errors, on this repository and on a sample one: none occurred.
 
 Adopters should re-run the validator. A secret these checks should have found may be in
 your repository.
 
-**Fixed — the validator wrote some found credentials into the report unmasked.** A value
-assigned to a prefixed name such as `ANTHROPIC_API_KEY` or `DB_PASSWORD` passed through
-redaction unchanged, because the pattern required a word boundary before the name. It now
-allows a prefix or suffix. A redacted private key is now written as `<redacted private
-key>`; it used to be a key header followed by `<redacted>`, which the secret checks and
-preflight then matched in any report that quoted it. Preflight's allowance for that string
-never worked, because the matched header does not include the marker, so a report quoting
-a redacted key could not have been published.
+**Fixed — reports could carry a found credential unmasked, and masked ordinary prose.** The
+validator (now **0.6.1**) masks with the scanner's own rules, so what a check can find is
+what a report masks. A value assigned to `ANTHROPIC_API_KEY` or `DB_PASSWORD` used to pass
+into reports unmasked, while ordinary prose that set a password or token name to a plain
+phrase, and file paths with such a name before a colon, were mangled. A redacted private key is now written as
+`<redacted private key>`: it used to be a key header followed by `<redacted>`, which the
+secret checks and preflight then matched in any report that quoted it. Preflight's allowance
+for that string never worked, because the matched header does not include the marker. The
+published examples are 0.6.0 output and are left as they were.
 
 **Changed — the deploy self-test builds its fake credentials at run time.** Once fixed, the
 secret check failed on this repository's own test fixtures: a private key header, a token
 and fake passwords written out in `tools/selftest_deploy.py`. They, and the fake AWS key and
 FTP password beside them, are now assembled when the test runs, as
 `tools/selftest_deviations.py` already did, and produce exactly the same values, so the
-deploy tests test the same things. No path was excluded from either check to make it pass.
-**ADOPTING §8b** now offers this as one of two honest ways out of a test fixture failing a
-check; it used to say only "record a deviation". The published examples now quote the
-checks' current definitions.
+deploy tests test the same things. The deploy self-test also plants a PGP key block now. No
+path was excluded from either check to make it pass. **ADOPTING §8b** now offers this as one
+of two honest ways out of a test fixture failing a check; it used to say only "record a
+deviation".
 
 **Changed — `AI-USE.md` 1.1.** Version 1.0 barred a model from writing implementation
 statements or exclusion reasons. 1.1 allows them to be drafted with AI assistance; the
