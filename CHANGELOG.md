@@ -264,8 +264,8 @@ one non-public value, the FTP deploy password, so an assessor could fairly dispu
 exclusion, and by the project's own rule a contestable exclusion stays in scope. It is now
 implemented by inheritance from GitHub, which encrypts the secret, and recorded as not
 tested, because nothing in the repository can verify that. BL-CP-01
-and the restore-test attestation no longer say the site is deployed by hand. BL-AC-01 says
-the agent's access was not part of the last access review. DEPLOY.md no longer says
+and the restore-test attestation no longer say the site is deployed by hand. BL-AC-01 and the access-review
+attestation record a new review that covers Claude's GitHub App. DEPLOY.md no longer says
 preflight catches anything credential-shaped.
 
 ## [0.7.3] — 2026-12-12

@@ -40,7 +40,7 @@
   ],
   "implementation": {
     "BL-AC-01": {
-      "statement": "The access list was one organization owner, reviewed at the creation of the baseline-foundation organization on 2026-12-11. Since 12 December Claude has also pushed working branches through a GitHub connection the maintainer set up (AI-USE.md section 1). That access was not part of the 11 December review, so the next review must cover it. No recurring review cadence is defined yet; the attestation expires 2027-06-30 to force the next one.",
+      "statement": "The access list is one organization owner, the maintainer, and one installed GitHub App, Claude, through which Claude pushes working branches (AI-USE.md section 1). Reviewed on 2026-12-13, after the app was added; the review at the organization's creation on 2026-12-11 found the owner alone, with no outside collaborators or deploy keys. No recurring review cadence is defined yet; the attestation expires 2027-06-30 to force the next one.",
       "responsible_role": "maintainer",
       "status": "partial"
     },

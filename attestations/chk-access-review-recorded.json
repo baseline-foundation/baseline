@@ -2,14 +2,19 @@
   "check": "chk-access-review-recorded",
   "answer": "yes",
   "attested_by": "Ari Orlinsky, Maintainer",
-  "attested_on": "2026-12-11",
+  "attested_on": "2026-12-13",
   "evidence": [
+    {
+      "description": "Review of the organization's access on 2026-12-13, after Claude's GitHub connection was added: one member, the maintainer, who is the owner; one installed GitHub App, Claude, through which Claude pushes working branches (AI-USE.md section 1).",
+      "location": "github.com/orgs/baseline-foundation/people; the organization's installed GitHub Apps",
+      "collected_on": "2026-12-13"
+    },
     {
       "description": "Review of the complete access list at the creation of the baseline-foundation organization: one owner, no other members, no outside collaborators, no deploy keys on the repository, no stale access to remove.",
       "location": "github.com/orgs/baseline-foundation/people",
       "collected_on": "2026-12-11"
     }
   ],
-  "scope_note": "The review was genuine but trivial, because the list has one entry. No recurring review cadence is yet defined; that is a weaker position than this 'yes' suggests on its own, and it is why the next review date is recorded as an expiry on this attestation rather than left open.",
+  "scope_note": "The review is genuine but small: one person and one app. It did not itemise the Claude app's permissions, and outside collaborators and deploy keys were last checked on 2026-12-11. No recurring review cadence is yet defined; that is a weaker position than this 'yes' suggests on its own, and it is why the next review date is recorded as an expiry on this attestation rather than left open.",
   "expires": "2027-06-30"
 }
