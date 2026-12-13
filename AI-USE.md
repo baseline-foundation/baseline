@@ -44,10 +44,11 @@ produces their evidence.
 - **Deciding a result.** No model answers a judgment check or decides whether a control is
   met. Every attestation in `attestations/` names the person who examined the evidence and
   gave the answer.
-- **Handling credentials.** No model is given, types or stores a password, key or token
-  for the system's accounts: GitHub, cPanel, the FTP account or the registrar. The
-  maintainer enters them himself. The agent's access to the repository comes from the
-  GitHub connection the maintainer set up, which the tool environment holds.
+- **Handling credentials.** No model is told, types or stores a password for the
+  system's accounts: GitHub, cPanel, the FTP account or the registrar. The maintainer
+  enters them himself. The agent reaches the repository only through the GitHub connection
+  the maintainer set up; the tool environment holds that connection's token, and the agent
+  never types or stores it.
 - **Merging to `main`.** Only the maintainer merges.
 - **Acting on the hosting account or registrar** without the maintainer approving the
   specific action.

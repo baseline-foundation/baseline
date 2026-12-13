@@ -220,7 +220,7 @@
         {
           "uuid": "738b330a-4d73-5c8c-a224-86f4f3120635",
           "title": "AI provider credentials are not committed to the repository",
-          "description": "No tracked file contains a provider key literal (sk-, anthropic, Bearer token assigned to an AI client) outside placeholders.",
+          "description": "No match, ignoring case, in the committed and staged content of tracked files, for: an sk- key (including sk-proj-, sk-svcacct- and sk-ant-); a Google AIza key; or a quoted value of 12 or more characters assigned to OPENAI_, ANTHROPIC_, COHERE_, MISTRAL_, HUGGINGFACE_, GEMINI_ or GROQ_API_KEY. A match is excused only when the matched text is itself a placeholder (EXAMPLE, PLACEHOLDER, CHANGEME, REDACTED, xxx). Not matched: unquoted values assigned to those names, and other providers' key shapes. Not searched: binary files, UTF-16 and other non-UTF-8 encodings, submodules, untracked files, history before the current index, lock, sum, minified and map files, attestations/, evidence/ and declared output paths. Inconclusive when git cannot list or search the files, or when no tracked file is in scope.",
           "props": [
             {
               "name": "method",
@@ -847,7 +847,7 @@
         {
           "uuid": "c8f92f35-28d3-522c-9a68-c1081edeca24",
           "title": "No credentials, keys or tokens committed to the repository",
-          "description": "No match for private-key headers, AWS-style key ids, or high-entropy assignments to secret-named variables in tracked files.",
+          "description": "No match, ignoring case, in the committed and staged content of tracked files, for: a private key header of any type (including PKCS#8, encrypted and PGP); an AWS access key id; or a quoted value of 16 or more letters, digits or / + = _ - assigned with = or : to a name containing password, passwd, secret, api_key, apikey or token. A match is excused only when the matched text is itself a placeholder (EXAMPLE, PLACEHOLDER, CHANGEME). Not matched: unquoted values, values containing other symbols, and other providers' token shapes. Not searched: binary files, UTF-16 and other non-UTF-8 encodings, submodules, untracked files, history before the current index, lock, sum, minified and map files, attestations/, evidence/ and declared output paths. Inconclusive when git cannot list or search the files, or when no tracked file is in scope.",
           "props": [
             {
               "name": "method",

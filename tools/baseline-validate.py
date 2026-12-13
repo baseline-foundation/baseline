@@ -58,9 +58,12 @@ SECRET_SHAPES = [
     # The replacement must not itself look like a key header: until 0.7.4 it was
     # a key header followed by "<redacted>", which the secret checks and preflight then
     # matched in any report that quoted it.
-    (re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----"), "<redacted private key>"),
-    (re.compile(r"(?i)\b(api[_-]?key|secret|token|password|passwd)\b(\s*[:=]\s*)"
-                r"[\"']?([^\s\"',;]{8,})[\"']?"), r"\1\2<redacted>"),
+    (re.compile(r"-----BEGIN [A-Z0-9 ]*PRIVATE KEY( BLOCK)?-----"), "<redacted private key>"),
+    # The name may carry a prefix or suffix (ANTHROPIC_API_KEY, DB_PASSWORD, client_secret).
+    # Until 0.7.4 a leading word boundary meant ANTHROPIC_API_KEY = "..." passed unmasked
+    # into the report.
+    (re.compile(r"(?i)([A-Za-z0-9_]*(?:api[_-]?key|secret|token|password|passwd)[A-Za-z0-9_]*)"
+                r"(\s*[:=]\s*)[\"']?([^\s\"',;]{8,})[\"']?"), r"\1\2<redacted>"),
 ]
 
 

@@ -16,7 +16,7 @@
     "timeout_seconds": 90
   },
   "evidence": {
-    "expect": "No tracked text file contains an OpenAI-style (sk-), Anthropic (sk-ant-) or Google (AIza) key, or a quoted value assigned to a provider's *_API_KEY variable, other than a placeholder. Not searched: binary or UTF-16 files, unquoted values, lock, sum, minified or map files, or attestations/ and evidence/. A search that cannot run, or a repository with no tracked files, is inconclusive.",
+    "expect": "No match, ignoring case, in the committed and staged content of tracked files, for: an sk- key (including sk-proj-, sk-svcacct- and sk-ant-); a Google AIza key; or a quoted value of 12 or more characters assigned to OPENAI_, ANTHROPIC_, COHERE_, MISTRAL_, HUGGINGFACE_, GEMINI_ or GROQ_API_KEY. A match is excused only when the matched text is itself a placeholder (EXAMPLE, PLACEHOLDER, CHANGEME, REDACTED, xxx). Not matched: unquoted values assigned to those names, and other providers' key shapes. Not searched: binary files, UTF-16 and other non-UTF-8 encodings, submodules, untracked files, history before the current index, lock, sum, minified and map files, attestations/, evidence/ and declared output paths. Inconclusive when git cannot list or search the files, or when no tracked file is in scope.",
     "cite": "file-and-line"
   }
 }

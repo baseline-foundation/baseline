@@ -476,7 +476,7 @@ is the judgment check that asks a human the same question.
 
 **chk-ai-keys-not-in-source** — AI provider credentials are not committed to the repository  
 Method: Test · Controls: BL-AI-03, BL-IA-02 · Result: fail · Evidence: E-006  
-Objective: No tracked file contains a provider key literal (sk-, anthropic, Bearer token assigned to an AI client) outside placeholders.  
+Objective: No match, ignoring case, in the committed and staged content of tracked files, for: an sk- key (including sk-proj-, sk-svcacct- and sk-ant-); a Google AIza key; or a quoted value of 12 or more characters assigned to OPENAI_, ANTHROPIC_, COHERE_, MISTRAL_, HUGGINGFACE_, GEMINI_ or GROQ_API_KEY. A match is excused only when the matched text is itself a placeholder (EXAMPLE, PLACEHOLDER, CHANGEME, REDACTED, xxx). Not matched: unquoted values assigned to those names, and other providers' key shapes. Not searched: binary files, UTF-16 and other non-UTF-8 encodings, submodules, untracked files, history before the current index, lock, sum, minified and map files, attestations/, evidence/ and declared output paths. Inconclusive when git cannot list or search the files, or when no tracked file is in scope.  
 Deviation (false-positive, accepted): The matched strings are fixtures in the exporter's redaction self-test. They are syntactically valid provider keys but were never issued; the test asserts the exporter strips them before anything reaches the repository. Editing the fixtures to satisfy the check would delete the test's subject.  
 Covers src/export-to-git.php. Declared by Dana Reyes, Head of Security on 2026-12-11, expires 2027-06-11.  
 
@@ -658,7 +658,7 @@ calls a model, scope the control out in baseline-scope.json with a justification
 
 **chk-no-secrets-in-repo** — No credentials, keys or tokens committed to the repository  
 Method: Test · Controls: BL-IA-02 · Result: pass · Evidence: E-024  
-Objective: No match for private-key headers, AWS-style key ids, or high-entropy assignments to secret-named variables in tracked files.  
+Objective: No match, ignoring case, in the committed and staged content of tracked files, for: a private key header of any type (including PKCS#8, encrypted and PGP); an AWS access key id; or a quoted value of 16 or more letters, digits or / + = _ - assigned with = or : to a name containing password, passwd, secret, api_key, apikey or token. A match is excused only when the matched text is itself a placeholder (EXAMPLE, PLACEHOLDER, CHANGEME). Not matched: unquoted values, values containing other symbols, and other providers' token shapes. Not searched: binary files, UTF-16 and other non-UTF-8 encodings, submodules, untracked files, history before the current index, lock, sum, minified and map files, attestations/, evidence/ and declared output paths. Inconclusive when git cannot list or search the files, or when no tracked file is in scope.  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh"  (exit 0)

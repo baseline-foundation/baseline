@@ -163,58 +163,72 @@ Changed:
 which grep read as an option: grep exited with an error on every file, the check discarded
 the error, and it reported a pass whatever the repository held. It has very likely done so
 since it was written, for this project and for every adopter. BL-IA-02 was reported as
-satisfied on that basis. Found by the independent review of this release; a second review
-of the fix found more ways both secret checks could pass without looking. Both now:
+satisfied on that basis. Found by the independent review of this release. Two further
+reviews of the fix found more ways both secret checks could pass without looking, or miss
+what they claimed to find. Both checks now share one routine, `baseline_secret_scan` in
+`tools/checks/_lib.sh`, which:
 
-- pass the pattern with `-e`;
-- report **inconclusive**, never a pass, when grep cannot search a file, when git cannot
-  list the tracked files, or when there are no tracked files;
-- read the file list null-separated, so unusual file names are searched, and skip only
-  deleted files, links and submodules, which hold nothing to search;
-- name the file in every finding;
-- excuse a match only when the matched text is itself a placeholder. A whole line used to
-  be excused if `EXAMPLE` (or, in the AI check, `xxx`) appeared anywhere on it, so a real
-  key beside such a comment passed;
-- count only the files actually searched, and say how many were skipped and why.
+- searches the committed and staged content of tracked files with `git grep --cached`, so a
+  file deleted or cleaned in the work tree is still searched, and reads file names
+  null-separated, so unusual names are searched too;
+- reports **inconclusive**, never a pass, when git cannot list or search the files, or when
+  no tracked file is in scope — including a repository whose every file is skipped by rule;
+- ignores case, names the file in every finding, and excuses a match only when the matched
+  text is itself a placeholder. A whole line used to be excused if `EXAMPLE` (or, in the AI
+  check, `xxx`) appeared anywhere on it, so a real key beside such a comment passed;
+- counts the files actually in scope, and says how many were skipped and why.
 
-`chk-no-secrets-in-repo` also matches private key headers of every type. It knew RSA,
-OPENSSH, DSA, EC and PGP, and missed `BEGIN PRIVATE KEY` (PKCS#8, OpenSSL's default) and
-`BEGIN ENCRYPTED PRIVATE KEY`. Preflight's pattern now accepts digits in the key type too.
+What each check matches is wider. `chk-no-secrets-in-repo` finds private key headers of any
+type, including PKCS#8 (`BEGIN PRIVATE KEY`, OpenSSL's default), encrypted and PGP
+(`PRIVATE KEY BLOCK`) headers, which it missed; and secret-named variables with a prefix or
+suffix, in any case (`DB_PASSWORD`, `secret_key`), which it also missed.
+`chk-ai-keys-not-in-source` finds OpenAI's current `sk-proj-` and `sk-svcacct-` keys, which it
+missed, without reading words such as `risk-assessment-…` as keys. Preflight's and the
+validator's private-key patterns now include PGP headers too.
 
-**Self-test gate 12** plants 13 secrets in scratch repositories and requires each check to
-fail and name the file; requires a pass on a clean repository and on published
-placeholders; and requires an inconclusive result when grep cannot search, when git cannot
-list the files, and when there are none. Run against the original checks, and against the
-first fix, it reports nineteen failures each. Every other check was run with a grep that logs
-search errors, on this repository and on a sample one: none occurred.
+Exactly what each check matches, and what it does not search, is stated once, in its
+definition under `checks/`; the statements point there. Not searched, in short: binary and
+non-UTF-8 files, submodules, untracked files, history, unquoted values, other providers'
+token shapes, and lock, sum, minified and map files, `attestations/`, `evidence/` and
+declared output paths. Preflight, which guards the site, matches far more. Moving the
+repository checks to preflight's patterns is the first item for 0.7.5.
 
-**What the repository checks still do not see,** now stated in each check's definition and
-in BL-IA-02: binary and UTF-16 files, unquoted values (`GH_TOKEN=ghp_…`, `client_secret:
-x9F…`), values containing other symbols, tokens of other providers, and lock, sum, minified
-and map files, `attestations/` and `evidence/`. Preflight, which guards the site, matches far
-more. Moving the repository checks to preflight's patterns is the first item for 0.7.5.
+**Self-test gate 12** plants 22 secrets in scratch repositories, including in a file deleted
+from the work tree, a staged-only change and a non-ASCII file name. It requires each check
+to fail, name the file, and have the value masked once the validator redacts the output. It
+requires a pass on clean repositories, on published placeholders and on ordinary words that
+contain `sk-`; and an inconclusive result when git cannot search or list the files, when
+there are none, and when every file is skipped by rule. Against the original checks it
+reports 30 failures; against the first fix, 30; against the second, 12. Every other check
+was run with a grep that logs search errors, on this repository and on a sample one: none
+occurred.
 
 Adopters should re-run the validator. A secret these checks should have found may be in
 your repository.
 
-**Changed — the validator redacts a private key as `<redacted private key>`.** It used to
-write a key header followed by `<redacted>`, which the secret checks and preflight then
-matched in any report that quoted it. Preflight's allowance for that string never worked,
-because the matched header does not include the marker, so a report quoting a redacted key
-could not have been published.
+**Fixed — the validator wrote some found credentials into the report unmasked.** A value
+assigned to a prefixed name such as `ANTHROPIC_API_KEY` or `DB_PASSWORD` passed through
+redaction unchanged, because the pattern required a word boundary before the name. It now
+allows a prefix or suffix. A redacted private key is now written as `<redacted private
+key>`; it used to be a key header followed by `<redacted>`, which the secret checks and
+preflight then matched in any report that quoted it. Preflight's allowance for that string
+never worked, because the matched header does not include the marker, so a report quoting
+a redacted key could not have been published.
 
 **Changed — the deploy self-test builds its fake credentials at run time.** Once fixed, the
-secret check failed on this repository's own test fixtures: a fake AWS key, a private key
-header and fake passwords written out in `tools/selftest_deploy.py`. They are now assembled
-when the test runs, as `tools/selftest_deviations.py` already did, and produce exactly the
-same values, so the deploy tests test the same things. No path was excluded from either
-check to make it pass. **ADOPTING §8b** now offers this as one of two honest ways out of a
-test fixture failing a check; it used to say only "record a deviation".
+secret check failed on this repository's own test fixtures: a private key header, a token
+and fake passwords written out in `tools/selftest_deploy.py`. They, and the fake AWS key and
+FTP password beside them, are now assembled when the test runs, as
+`tools/selftest_deviations.py` already did, and produce exactly the same values, so the
+deploy tests test the same things. No path was excluded from either check to make it pass.
+**ADOPTING §8b** now offers this as one of two honest ways out of a test fixture failing a
+check; it used to say only "record a deviation". The published examples now quote the
+checks' current definitions.
 
 **Changed — `AI-USE.md` 1.1.** Version 1.0 barred a model from writing implementation
 statements or exclusion reasons. 1.1 allows them to be drafted with AI assistance; the
 maintainer checks each against the evidence and adopts the final wording, and answers for
-it. A model still never decides a result, is given a credential or merges to `main`. The
+it. A model still never decides a result, is told a password or merges to `main`. The
 reason: a baseline that needs a security specialist to write every sentence cannot be
 followed by most of the organizations it is for. 1.1 also declares what 1.0 left out: Claude
 works as an agent that commits and pushes to working branches, through a GitHub connection
@@ -230,8 +244,8 @@ redacted copies.
 **Statements corrected.** BL-CM-01, BL-IA-02, BL-AI-03 and the `chk-iac-present`
 attestation no longer claim that the workflow enforces the main-only rule itself, that a
 deviation stands, or that the validator's findings gate a deploy. They name the by-hand
-fallback and what the credential scans cannot see. BL-IA-02 names all three credentials
-involved in operating the system. BL-SC-02's exclusion names the one non-public value the
+fallback and point to where the credential scans' limits are stated. BL-IA-02 names the
+one credential the system holds and the others involved in operating it. BL-SC-02's exclusion names the one non-public value the
 system uses, the FTP deploy password, and says its protection at rest is GitHub's. BL-CP-01
 and the restore-test attestation no longer say the site is deployed by hand. BL-AC-01 says
 the agent's access was not part of the last access review. DEPLOY.md no longer says

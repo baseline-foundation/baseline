@@ -316,83 +316,112 @@ step "12. the secret checks catch planted secrets, and a search that cannot run 
 # Until 0.7.4 chk-no-secrets-in-repo passed whatever a repository held: its pattern begins
 # with "-----", grep read it as an option and exited 2 on every file, and the error was
 # discarded. Nothing tested it. This gate plants each shape in a scratch repository and
-# requires a FAIL naming the file; requires a PASS on a clean one and on a published
-# placeholder; and requires INCONCLUSIVE when grep cannot search, when git cannot list the
-# files, and when there are no files. Fake credentials are assembled here at run time.
+# requires a FAIL naming the file, with the value masked once the validator redacts the
+# output; requires a PASS on clean repositories and published placeholders; and requires
+# INCONCLUSIVE when git cannot search or list the files, or nothing is in scope.
+# Fake credentials are assembled here at run time.
 python3 - <<'PY' || fail=1
-import os, shutil, subprocess, sys, tempfile
+import importlib.util, os, shutil, subprocess, sys, tempfile
 home = os.getcwd()
+spec = importlib.util.spec_from_file_location("bv", os.path.join(home, "tools/baseline-validate.py"))
+bv = importlib.util.module_from_spec(spec); spec.loader.exec_module(bv)
 AWS = "AKIA" + "ABCDEFGHIJKLMNOP"
-PW = 'password = "' + "Hunter2" + "Hunter2Hunter2" + '"'
+HUNTER = "Hunter2" + "Hunter2Hunter2"
 SK = "sk-" + "a1B2c3D4" * 4
+PROJ = "sk-proj-" + "a1B2c3D4" * 4
+SVC = "sk-svcacct-" + "a1B2c3D4" * 4
 ANT = "sk-ant-" + "a1B2c3D4" * 4
 GOOG = "AIza" + "SyA1234567890abcdefghijklmnopqrstuv"
-ENVKEY = 'ANTHROPIC_API_KEY = "' + "a1B2c3D4" * 3 + '"'
-def pem(kind):
-    return "-----BEGIN " + kind + "PRIVATE KEY-----"
+PROVIDER = "a1B2c3D4" * 3
+def pem(kind, block=""):
+    return "-----BEGIN " + kind + "PRIVATE KEY" + block + "-----"
 NS, AI = "no_secrets_in_repo", "ai_keys_not_in_source"
-# (check, label, file name, body, expected exit)
+CLEAN = {"f.txt": "nothing to see\n"}
+def deleted_from_work_tree(d):
+    os.remove(os.path.join(d, "f.txt"))
+def staged_only(d):
+    open(os.path.join(d, "f.txt"), "w").write("k = " + AWS + "\n")
+    subprocess.run(["git", "add", "f.txt"], cwd=d, check=True, capture_output=True)
+    open(os.path.join(d, "f.txt"), "w").write("nothing to see\n")
+# (check, label, files, setup, expected exit, secret that must not survive redaction)
 cases = [
-    (NS, "an AWS access key id", "f.txt", "k = " + AWS + "\n", 1),
-    (NS, "an RSA private key header", "f.txt", pem("RSA ") + "\n", 1),
-    (NS, "a PKCS#8 private key header", "f.txt", pem("") + "\n", 1),
-    (NS, "an encrypted private key header", "f.txt", pem("ENCRYPTED ") + "\n", 1),
-    (NS, "a quoted assigned password", "f.txt", PW + "\n", 1),
-    (NS, "a real key on a line that also says EXAMPLE", "f.txt", "k = " + AWS + "  # EXAMPLE below\n", 1),
-    (NS, "a real key in a file named EXAMPLE", "EXAMPLE.txt", "k = " + AWS + "\n", 1),
-    (NS, "a file name with a space", "my notes.txt", "k = " + AWS + "\n", 1),
-    (NS, "AWS's published example key", "f.txt", "k = AKIA" + "IOSFODNN7EXAMPLE\n", 0),
-    (NS, "the validator's redaction of a key", "f.txt", "<redacted private key>\n", 0),
-    (NS, "a clean repository", "f.txt", "nothing to see\n", 0),
-    (AI, "an OpenAI-style key", "f.txt", "k = " + SK + "\n", 1),
-    (AI, "an Anthropic key", "f.txt", "k = " + ANT + "\n", 1),
-    (AI, "a Google API key", "f.txt", "k = " + GOOG + "\n", 1),
-    (AI, "an assigned provider key", "f.txt", ENVKEY + "\n", 1),
-    (AI, "a real key on a line that also says xxx", "f.txt", "k = " + SK + "  # not xxx\n", 1),
-    (AI, "a redacted key", "f.txt", "k = sk-<redacted>\n", 0),
-    (AI, "a clean repository", "f.txt", "nothing to see\n", 0),
+    (NS, "an AWS access key id", {"f.txt": "k = " + AWS + "\n"}, None, 1, AWS),
+    (NS, "an RSA private key header", {"f.txt": pem("RSA ") + "\n"}, None, 1, pem("RSA ")),
+    (NS, "a PKCS#8 private key header", {"f.txt": pem("") + "\n"}, None, 1, pem("")),
+    (NS, "an encrypted private key header", {"f.txt": pem("ENCRYPTED ") + "\n"}, None, 1, pem("ENCRYPTED ")),
+    (NS, "a PGP private key block", {"f.txt": pem("PGP ", " BLOCK") + "\n"}, None, 1, pem("PGP ", " BLOCK")),
+    (NS, "a quoted password", {"f.txt": 'password = "' + HUNTER + '"\n'}, None, 1, HUNTER),
+    (NS, "an upper-case prefixed name", {"f.txt": 'DB_PASSWORD="' + HUNTER + '"\n'}, None, 1, HUNTER),
+    (NS, "a suffixed name with a colon", {"f.txt": 'secret_key: "' + HUNTER + '"\n'}, None, 1, HUNTER),
+    (NS, "a real key on a line that also says EXAMPLE", {"f.txt": "k = " + AWS + "  # EXAMPLE\n"}, None, 1, AWS),
+    (NS, "a real key in a file named EXAMPLE", {"EXAMPLE.txt": "k = " + AWS + "\n"}, None, 1, AWS),
+    (NS, "a file name with a space", {"my notes.txt": "k = " + AWS + "\n"}, None, 1, AWS),
+    (NS, "a non-ASCII file name", {"café.txt": "k = " + AWS + "\n"}, None, 1, AWS),
+    (NS, "a key in a file deleted from the work tree", {"f.txt": "k = " + AWS + "\n"}, deleted_from_work_tree, 1, AWS),
+    (NS, "a key staged while the work tree is clean", CLEAN, staged_only, 1, AWS),
+    (NS, "AWS's published example key", {"f.txt": "k = AKIA" + "IOSFODNN7EXAMPLE\n"}, None, 0, None),
+    (NS, "the validator's redaction of a key", {"f.txt": "<redacted private key>\n"}, None, 0, None),
+    (NS, "a clean repository", CLEAN, None, 0, None),
+    (AI, "an sk- key", {"f.txt": "k = " + SK + "\n"}, None, 1, SK),
+    (AI, "an sk-proj- key", {"f.txt": "k = " + PROJ + "\n"}, None, 1, PROJ),
+    (AI, "an sk-svcacct- key", {"f.txt": "k = " + SVC + "\n"}, None, 1, SVC),
+    (AI, "an Anthropic key", {"f.txt": "k = " + ANT + "\n"}, None, 1, ANT),
+    (AI, "a Google API key", {"f.txt": "k = " + GOOG + "\n"}, None, 1, GOOG),
+    (AI, "a quoted provider key", {"f.txt": 'ANTHROPIC_API_KEY = "' + PROVIDER + '"\n'}, None, 1, PROVIDER),
+    (AI, "a real key on a line that also says xxx", {"f.txt": "k = " + SK + "  # not xxx\n"}, None, 1, SK),
+    (AI, "a key in a file deleted from the work tree", {"f.txt": SK + "\n"}, deleted_from_work_tree, 1, SK),
+    (AI, "a redacted key", {"f.txt": "k = sk-<redacted>\n"}, None, 0, None),
+    (AI, "words that contain sk-", {"f.txt": "risk-assessment-template-version-two\ntask-management-dashboard-v2\n"}, None, 0, None),
+    (AI, "a clean repository", CLEAN, None, 0, None),
 ]
-real = shutil.which("grep")
+real_git = shutil.which("git")
 shim = tempfile.mkdtemp()
-with open(os.path.join(shim, "grep"), "w") as fh:
-    # Fails only the search for secrets (the -InoE call); every other grep still works.
-    fh.write('#!/usr/bin/env bash\nfor a in "$@"; do [ "$a" = "-InoE" ] && { echo "grep: simulated failure" >&2; exit 2; }; done\nexec ' + real + ' "$@"\n')
-os.chmod(os.path.join(shim, "grep"), 0o755)
+with open(os.path.join(shim, "git"), "w") as fh:
+    # Fails only "git grep"; every other git call still works.
+    fh.write('#!/usr/bin/env bash\n[ "${1:-}" = grep ] && { echo "fatal: simulated failure" >&2; exit 128; }\nexec ' + real_git + ' "$@"\n')
+os.chmod(os.path.join(shim, "git"), 0o755)
 problems = []
-def run(check, files, path=None, commit=True, after=None):
+def run(check, files, setup=None, path=None, commit=True):
     with tempfile.TemporaryDirectory() as d:
         for name, body in files.items():
+            os.makedirs(os.path.dirname(os.path.join(d, name)) or d, exist_ok=True)
             open(os.path.join(d, name), "w").write(body)
         subprocess.run(["git", "init", "-q"], cwd=d, check=True, capture_output=True)
         if commit:
             for cmd in (["git", "add", "-A"],
                         ["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "x"]):
                 subprocess.run(cmd, cwd=d, check=True, capture_output=True)
-        if after: after(d)
+        if setup: setup(d)
         env = {**os.environ, "BASELINE_HOME": home}
         if path: env["PATH"] = path + os.pathsep + env["PATH"]
         return subprocess.run(["bash", os.path.join(home, "tools/checks", check + ".sh")], cwd=d,
                               capture_output=True, text=True, env=env)
-for check, label, name, body, expect in cases:
-    r = run(check, {name: body})
+for check, label, files, setup, expect, secret in cases:
+    r = run(check, files, setup)
     if r.returncode != expect:
         problems.append(f"{check}: {label}: exit {r.returncode}, expected {expect}")
-    elif expect == 1 and name not in r.stdout:
-        problems.append(f"{check}: {label}: the finding does not name the file")
+        continue
+    if expect == 1:
+        if not any(name in r.stdout for name in files):
+            problems.append(f"{check}: {label}: the finding does not name the file")
+        if secret in bv.redact(r.stdout):
+            problems.append(f"{check}: {label}: the value survives the validator's redaction")
 def corrupt_index(d):
     open(os.path.join(d, ".git", "index"), "wb").write(b"not an index")
+leak = {"f.txt": "k = " + AWS + "\n" + SK + "\n"}
 for check in (NS, AI):
-    leak = {"f.txt": "k = " + AWS + "\n" + SK + "\n"}
-    for label, kw, files in (("grep cannot search", {"path": shim}, leak),
-                             ("git cannot list the files", {"after": corrupt_index}, leak),
-                             ("there are no tracked files", {"commit": False}, {})):
+    for label, files, kw in (
+            ("git cannot search", leak, {"path": shim}),
+            ("git cannot list the files", leak, {"setup": corrupt_index}),
+            ("there are no tracked files", {}, {"commit": False}),
+            ("every tracked file is skipped by rule", {"attestations/a.json": "k = " + AWS + "\n" + SK + "\n"}, {})):
         r = run(check, files, **kw)
         if r.returncode != 2:
             problems.append(f"{check}: {label}: exit {r.returncode}, expected 2 (inconclusive)")
 caught = sum(1 for c in cases if c[4] == 1)
 print("\n".join("  FAIL " + p for p in problems) if problems
-      else f"  ok   {caught} planted secrets caught and named; placeholders and clean repositories "
-           f"pass; inconclusive when grep or git cannot run, or there is nothing to search")
+      else f"  ok   {caught} planted secrets caught, named and masked; placeholders and clean "
+           f"repositories pass; inconclusive when git cannot search or list, or nothing is in scope")
 sys.exit(1 if problems else 0)
 PY
 

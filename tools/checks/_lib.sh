@@ -83,3 +83,73 @@ aiplatform\.|azure\.ai\.(inference|openai)" \
 
   printf '%s\n%s\n' "$hits" "$code" | grep -v '^$' | sort -u | head -5
 }
+
+# baseline_secret_scan WHAT PATTERN EXCUSE
+# Shared by chk-no-secrets-in-repo and chk-ai-keys-not-in-source. Returns 0 pass, 1 fail,
+# 2 inconclusive, and prints the findings or the reason.
+#
+# It searches the committed and staged content of every tracked file (git grep --cached),
+# not the work tree, so a file deleted or cleaned in the work tree is still searched, and
+# unusual file names are read null-separated. Case is ignored.
+#
+# Not searched, stated rather than implied: binary files (any file git treats as binary),
+# UTF-16 and other non-UTF-8 encodings, submodules, untracked files, git history before the
+# current index, and files skipped by rule — lock, sum, minified and map files,
+# attestations/, evidence/ and declared output paths. A match is excused only when the
+# matched text itself is a placeholder.
+#
+# Until 0.7.4 these checks passed when they could not search: grep read a pattern beginning
+# "-----" as an option and the error was discarded, and an unreadable or empty file list
+# meant nothing was searched. Any of those now returns inconclusive, as does a run in which
+# no file was in scope.
+baseline_secret_skipped() {
+  case "$1" in
+    *.lock|*.sum|*.min.js|*.map|attestations/*|evidence/*) return 0 ;;
+  esac
+  baseline_is_output_path "$1"
+}
+
+baseline_secret_scan() {
+  local what="$1" pattern="$2" excuse="$3"
+  command -v git >/dev/null 2>&1 || { echo "INCONCLUSIVE: git not available"; return 2; }
+  git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "INCONCLUSIVE: not a git work tree"; return 2; }
+
+  local list out rc result
+  list=$(mktemp) && out=$(mktemp) || { echo "INCONCLUSIVE: no temporary file"; return 2; }
+  _baseline_secret_scan_body "$what" "$pattern" "$excuse" "$list" "$out"; result=$?
+  rm -f "$list" "$out"
+  return "$result"
+}
+
+_baseline_secret_scan_body() {
+  local what="$1" pattern="$2" excuse="$3" list="$4" out="$5" rc
+
+  git ls-files -z -s > "$list" || { echo "INCONCLUSIVE: git could not list the tracked files"; return 2; }
+  local inscope=0 skipped=0 modules=0 entry mode path
+  while IFS= read -r -d '' entry; do
+    mode=${entry%% *}; path=${entry#*$'\t'}
+    if [ "$mode" = "160000" ]; then modules=$((modules+1)); continue; fi
+    if baseline_secret_skipped "$path"; then skipped=$((skipped+1)); continue; fi
+    inscope=$((inscope+1))
+  done < "$list"
+  if [ "$inscope" -eq 0 ]; then
+    echo "INCONCLUSIVE: no tracked file was in scope to search ($skipped skipped by rule, $modules submodule(s)) — searching nothing is not an absence of $what"
+    return 2
+  fi
+
+  git grep -z -I -n -o -i -E --cached -e "$pattern" > "$out" 2>&1; rc=$?
+  if [ "$rc" -ge 2 ]; then echo "INCONCLUSIVE: git grep could not search: $(tr '\0' ' ' < "$out" | head -c 300)"; return 2; fi
+
+  local hits=0 lineno match last=""
+  if [ "$rc" -eq 0 ]; then
+    while IFS= read -r -d '' path && IFS= read -r -d '' lineno && IFS= read -r match; do
+      baseline_secret_skipped "$path" && continue
+      [[ "$match" =~ $excuse ]] && continue
+      printf '%s:%s:%s\n' "$path" "$lineno" "$match"
+      [ "$path" != "$last" ] && { hits=$((hits+1)); last="$path"; }
+    done < "$out"
+  fi
+  if [ "$hits" -gt 0 ]; then echo "FAIL: $hits file(s) contain $what (lines above)"; return 1; fi
+  echo "PASS: no $what in $inscope tracked file(s) in scope; $skipped skipped by rule, $modules submodule(s) not searched; binary files are not searched"
+  return 0
+}
