@@ -8,24 +8,24 @@ Search a git repository's committed and staged content for credentials.
 Exit 0 pass, 1 fail, 2 inconclusive. Run from anywhere inside the repository; the whole
 repository is searched, from its top level.
 
-Why this is Python and not grep. Until 0.7.4 both checks were grep pipelines, and four
+Why this is Python and not grep. Until 0.7.4 both checks were grep pipelines, and the
 independent reviews of 0.7.4 kept finding ways they passed without looking: grep read a
 pattern beginning "-----" as an option and the error was discarded; an unreadable or empty
 file list searched nothing; one line in .gitattributes ("* binary") made git skip every
 file; a merge conflict hid a file; a colour setting broke the output. This reads each
-file's staged content itself (git cat-file), decides for itself what is binary, and
-treats anything it could not read as inconclusive.
+file's staged content itself (git cat-file, with replace objects off), decides for itself
+what is binary, and treats anything it could not read as inconclusive.
 
 What it searches: the content of every tracked file as staged in the index (so a file
-deleted or cleaned in the work tree is still searched), UTF-8 text and BOM-marked UTF-16.
-Other bytes are read as UTF-8 with replacement, so Latin-1 text is searched too.
-Not searched, stated rather than implied: binary files (a NUL byte in the first 8000 bytes,
-judged here, not by .gitattributes), submodules, untracked and intent-to-add files, history
-before the current index, and files skipped by rule — lock, sum, minified and map files,
-attestations/, evidence/ and declared output paths. A repository with unmerged entries is
-inconclusive: a conflicted file has no single staged content to search.
+deleted or cleaned in the work tree is still searched) — UTF-8, and UTF-16 or UTF-32 with a
+byte-order mark. Other bytes are read as UTF-8 with replacement, so Latin-1 text is searched
+too. Not searched, stated rather than implied: binary files (a NUL byte in the first 8000
+bytes, judged here, not by .gitattributes), empty and intent-to-add files, submodules,
+untracked files, history before the current index, and files skipped by rule — lock, sum,
+minified and map files, attestations/, evidence/ and declared output paths. A repository
+with unmerged entries is inconclusive: a conflicted file has no single staged content.
 
-It never prints a credential it finds, only the file, line, kind and first four characters.
+It prints the file, line, kind and the first four characters of what it finds, never more.
 The same rules mask credentials in reports: tools/baseline-validate.py imports find().
 """
 from __future__ import annotations
@@ -43,10 +43,24 @@ PLACEHOLDER = re.compile(
     re.I,
 )
 
-# Provider shapes. Case-sensitive: real keys have a fixed case.
+
+def random_segment(v: str) -> bool:
+    """True if some part of v, split at - _ . # : /, mixes letters and digits over 5+
+    characters, as generated keys, UUIDs and hex tokens do and words and names do not."""
+    for seg in re.split(r"[-_.#:/]+", v):
+        if len(seg) >= 5 and re.search(r"[0-9]", seg) and re.search(r"[A-Za-z]", seg):
+            return True
+    return False
+
+
+def key_like(body: str) -> bool:
+    """A provider key body mixes letters and digits; "learn-compatible-estimators" does not."""
+    return random_segment(body)
+
+
+# Provider shapes. Case-sensitive except key headers: real keys have a fixed case.
 SHAPES_AI = [
-    # OpenAI sk-, sk-proj-, sk-svcacct-, sk-admin-; Anthropic sk-ant-. A real key mixes
-    # letters and digits; "sk-learn-compatible-estimators" does not, and is ignored below.
+    # OpenAI sk-, sk-proj-, sk-svcacct-, sk-admin-; Anthropic sk-ant-; OpenRouter sk-or-.
     ("AI provider key", re.compile(r"(?<![A-Za-z0-9_-])sk-[A-Za-z0-9_-]{20,}")),
     ("Google API key", re.compile(r"(?<![A-Za-z0-9_-])AIza[0-9A-Za-z_-]{35}(?![A-Za-z0-9_-])")),
 ]
@@ -59,10 +73,13 @@ SHAPES_GENERAL = SHAPES_AI + [
     ("Stripe key", re.compile(r"(?<![A-Za-z0-9_])[sr]k_(live|test)_[A-Za-z0-9]{16,}")),
 ]
 
-# name = value, name: value, "name": "value", name => value. The name may be quoted.
+# name = value, name: value, "name": "value", name => value. The name may be quoted. The
+# lookbehind makes the engine start only at the beginning of a name, which keeps a long
+# run of letters linear rather than quadratic; names and values are bounded for the same
+# reason.
 ASSIGN = re.compile(
-    r"""(?P<name>[A-Za-z_][A-Za-z0-9_.\-]*)["']?\s*(?::|=>|=)\s*"""
-    r"""(?:(?P<q>["'`])(?P<qv>[^"'`\n]*)(?P=q)|(?P<uv>[^\s"'`,;}\]\)]+))"""
+    r"""(?<![A-Za-z0-9_.\-])(?P<name>[A-Za-z_][A-Za-z0-9_.\-]{0,80})["']?[ \t]*(?::|=>|=)[ \t]*"""
+    r"""(?:(?P<q>["'`])(?P<qv>[^"'`\n]{0,500})(?P=q)|(?P<uv>[^\s"'`,;}\]\)]{1,500}))"""
 )
 
 AI_PROVIDERS = ("OPENAI", "ANTHROPIC", "CLAUDE", "COHERE", "MISTRAL", "HUGGINGFACE", "HF",
@@ -85,31 +102,44 @@ def credential_name(name: str) -> bool:
     if last in ("password", "passwd", "pwd", "passphrase", "secret", "token", "apikey",
                 "credential", "credentials"):
         return True
-    if last == "key" and len(w) >= 2 and w[-2] in (
-            "api", "secret", "private", "access", "auth", "client", "master", "signing",
-            "encryption", "app", "service", "account", "license", "secret_access"):
-        return True
-    return False
+    return last == "key" and len(w) >= 2 and w[-2] in (
+        "api", "secret", "private", "access", "auth", "client", "master", "signing",
+        "encryption", "app", "service", "account", "license")
 
 
 def ai_name(name: str) -> bool:
-    w = "_".join(_words(name)).upper()
-    return any(w.startswith(p + "_") for p in AI_PROVIDERS) and credential_name(name)
-
-
-IDENT = re.compile(r"^[a-z][a-z0-9]*([-_.#:/][a-z0-9]+)+$")         # bert-base-uncased-v2, pwd#module-pwd
-WORDY = re.compile(r"^[A-Za-z_][A-Za-z_]*$")                         # encryptionFilePassword: a name, no digits
-CONST = re.compile(r"^[A-Z][A-Z0-9]*(_[A-Z0-9]+)+$")                # SOME_CONSTANT
-NOT_A_VALUE = re.compile(r"^(/|\./|\.\./|~/|https?://|\$|%|@|#|\{|\[|\(|<|file:|env:|vault:|"
-                         r"arn:|secrets\.|process\.env|os\.environ|getenv)", re.I)
-
-
-def secret_value(v: str) -> bool:
-    """Does an assigned value look like a credential rather than a word, path or name?"""
-    if len(v) < 12 or any(c.isspace() for c in v):
+    """A credential name that begins with an AI provider, in any case or style:
+    OPENAI_API_KEY, openai_api_key, openAiApiKey, HuggingFaceToken."""
+    if not credential_name(name):
         return False
-    if NOT_A_VALUE.match(v) or IDENT.match(v) or CONST.match(v) or WORDY.match(v) \
-            or PLACEHOLDER.search(v) or re.search(r"%[sdr]|\{\}", v):
+    w = _words(name)
+    for p in AI_PROVIDERS:
+        target = p.lower().replace("_", "")
+        for k in range(1, min(4, len(w)) + 1):
+            if "".join(w[:k]) == target:
+                return True
+    return False
+
+
+CONST = re.compile(r"^[A-Z][A-Z0-9]*(_[A-Z0-9]+)+$")              # SOME_CONSTANT
+WORDY = re.compile(r"^[A-Za-z_]+$")                               # encryptionFilePassword
+LOWER_WORDS = re.compile(r"^[a-z][a-z0-9]*([-_.#:/][a-z0-9]+)+$")  # bert-base-uncased-v2
+NOT_A_VALUE = re.compile(r"^(\$\{|\$\(|%\(|\{\{|<%|https?://|file:|env:|vault:|arn:|"
+                         r"secrets\.|process\.env|os\.environ|getenv)", re.I)
+SHELL_VAR = re.compile(r"^\$([A-Z_][A-Z0-9_]*|[a-z_][a-z0-9_]*)$")  # $DB_PASSWORD, $password
+FORMAT = re.compile(r"%[sdr]|\{\}|^\{[A-Za-z_][A-Za-z0-9_]*\}$")   # "%s", "{}", "{name}"
+PATH = re.compile(r"^(\.{0,2}/|~/)[A-Za-z0-9._~\-]+(/[A-Za-z0-9._~\-]*)+$|^/[a-z0-9._\-]+$")
+
+
+def secret_value(v: str, min_len: int = 12) -> bool:
+    """Does an assigned value look like a credential rather than a word, path or name?"""
+    if len(v) < min_len or any(c.isspace() for c in v):
+        return False
+    if PLACEHOLDER.search(v) or NOT_A_VALUE.match(v) or SHELL_VAR.match(v) or FORMAT.search(v):
+        return False
+    if CONST.match(v) or WORDY.match(v) or PATH.match(v):
+        return False
+    if LOWER_WORDS.match(v) and not random_segment(v):
         return False
     if v.lower() in ("true", "false", "null", "none", "undefined"):
         return False
@@ -117,51 +147,70 @@ def secret_value(v: str) -> bool:
     return classes >= 2
 
 
-def key_like(token: str) -> bool:
-    """A provider key mixes letters and digits and is not a hyphenated word."""
-    body = token[3:] if token.startswith("sk-") else token
-    return bool(re.search(r"[0-9]", body)) and bool(re.search(r"[A-Za-z]", body)) \
-        and not IDENT.match(body)
+# In source code an unquoted value is code — a variable, a call, a type annotation — so
+# only quoted literals count there. In configuration, .env and shell files an unquoted
+# value is a literal.
+CODE_SUFFIXES = (".py", ".pyi", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".java", ".kt",
+                 ".kts", ".go", ".rs", ".rb", ".php", ".cs", ".c", ".h", ".cc", ".cpp", ".hpp",
+                 ".swift", ".scala", ".m", ".mm", ".dart", ".lua", ".r", ".pl", ".pm",
+                 ".groovy", ".vue", ".svelte", ".ex", ".exs", ".clj", ".fs", ".vb", ".jl")
 
 
-UNQUOTED = re.compile(r"[A-Za-z0-9+/=_\-]{12,}")
+def merge(spans):
+    """Merge overlapping (start, end, what) spans, keeping the first label."""
+    out = []
+    for s, e, w in sorted(spans):
+        if out and s < out[-1][1]:
+            ps, pe, pw = out[-1]
+            out[-1] = (ps, max(pe, e), pw)
+        else:
+            out.append((s, e, w))
+    return out
 
 
-def find(text: str, kind: str = "general"):
-    """Yield (start, end, what) for each credential in one line of text."""
+def find(text: str, kind: str = "general", path: str | None = None, report: bool = False):
+    """Return merged (start, end, what) spans of credentials in one line of text.
+
+    path: the file the line comes from; in a source-code file only quoted values count.
+    report: masking a report rather than scanning a file. Check output is prose, not code,
+    so an unquoted value counts even when text follows it, and from 8 characters."""
+    spans = []
     shapes = SHAPES_GENERAL if kind == "general" else SHAPES_AI
     for what, rx in shapes:
         for m in rx.finditer(text):
             tok = m.group(0)
             if PLACEHOLDER.search(tok):
                 continue
-            if what == "AI provider key" and not key_like(tok):
+            if what == "AI provider key" and not key_like(tok[3:]):
                 continue
-            yield m.start(), m.end(), what
+            spans.append((m.start(), m.end(), what))
+    code = bool(path) and path.lower().endswith(CODE_SUFFIXES)
+    min_len = 8 if report else 12
     for m in ASSIGN.finditer(text):
         name = m.group("name")
-        named = ai_name(name) if kind == "ai" else credential_name(name)
-        if not named:
+        if not (ai_name(name) if kind == "ai" else credential_name(name)):
             continue
-        value = m.group("qv") if m.group("q") else m.group("uv")
-        start = m.start("qv") if m.group("q") else m.start("uv")
-        if not value or not secret_value(value):
+        if m.group("q"):
+            value, start = m.group("qv"), m.start("qv")
+        else:
+            if code and not report:
+                continue
+            value, start = m.group("uv"), m.start("uv")
+            if not report:
+                rest = text[m.end("uv"):].strip()
+                if rest and not rest.startswith(("#", "//", ";")):
+                    continue
+        if not secret_value(value, min_len):
             continue
-        # An unquoted value is usually code (request.headers.get(...), self.token2), not a
-        # literal. Count it only when it is a bare token that mixes letters and digits.
-        if not m.group("q"):
-            rest = text[m.end("uv"):].strip()
-            if rest and not rest.startswith(("#", "//")):
-                continue        # code continues after it: a type, an expression, an argument
-            if not (UNQUOTED.fullmatch(value) and key_like(value)) or re.match(r"[A-Z][a-z]", value):
-                continue        # a class or type name (Ed25519PrivateKey), not a literal
-        yield start, start + len(value), "credential assigned to " + name
+        spans.append((start, start + len(value), "credential assigned to " + name))
+    return merge(spans)
 
 
 # ---------------------------------------------------------------------------- the scan
 
 SKIP_SUFFIXES = (".lock", ".sum", ".min.js", ".map")
 SKIP_PREFIXES = ("attestations/", "evidence/")
+EMPTY_BLOB = "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
 
 
 def skipped_by_rule(path: str, output_paths: list[str]) -> bool:
@@ -174,14 +223,21 @@ def skipped_by_rule(path: str, output_paths: list[str]) -> bool:
     return False
 
 
+# Replace objects (refs/replace) would let a repository substitute a clean blob for one
+# holding a key; they are switched off for every git call here.
+GIT_ENV = {**os.environ, "GIT_NO_REPLACE_OBJECTS": "1"}
+
+
 def git(args, cwd, **kw):
-    return subprocess.run(["git", "-c", "core.quotePath=false"] + args, cwd=cwd,
-                          capture_output=True, **kw)
+    return subprocess.run(["git", "--no-replace-objects", "-c", "core.quotePath=false"] + args,
+                          cwd=cwd, capture_output=True, env=GIT_ENV, **kw)
 
 
 def decode(blob: bytes):
-    if blob.startswith((b"\xff\xfe", b"\xfe\xff")):
-        return blob.decode("utf-16", errors="replace")
+    for bom, enc in ((b"\xff\xfe\x00\x00", "utf-32"), (b"\x00\x00\xfe\xff", "utf-32"),
+                     (b"\xff\xfe", "utf-16"), (b"\xfe\xff", "utf-16")):
+        if blob.startswith(bom):
+            return blob.decode(enc, errors="replace")
     if b"\x00" in blob[:8000]:
         return None
     return blob.decode("utf-8", errors="replace")
@@ -199,7 +255,7 @@ def main() -> int:
     r = git(["ls-files", "-z", "-s"], top)
     if r.returncode != 0:
         print("INCONCLUSIVE: git could not list the tracked files"); return 2
-    entries, unmerged, modules, by_rule = [], set(), 0, 0
+    entries, unmerged, modules, by_rule, empty = [], set(), 0, 0, 0
     for rec in r.stdout.split(b"\0"):
         if not rec:
             continue
@@ -212,6 +268,8 @@ def main() -> int:
             modules += 1; continue
         if skipped_by_rule(path, output_paths):
             by_rule += 1; continue
+        if sha == EMPTY_BLOB:
+            empty += 1; continue
         entries.append((sha, path))
     if unmerged:
         print(f"INCONCLUSIVE: {len(unmerged)} file(s) have unresolved merge conflicts, so there "
@@ -219,11 +277,12 @@ def main() -> int:
         return 2
     if not entries:
         print(f"INCONCLUSIVE: no tracked file was in scope to search ({by_rule} skipped by rule, "
-              f"{modules} submodule(s)) — searching nothing is not an absence of {what}")
+              f"{empty} empty, {modules} submodule(s)) — searching nothing is not an absence of {what}")
         return 2
 
-    proc = subprocess.Popen(["git", "cat-file", "--batch"], cwd=top, stdin=subprocess.PIPE,
-                            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+    proc = subprocess.Popen(["git", "--no-replace-objects", "cat-file", "--batch"], cwd=top,
+                            stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                            stderr=subprocess.DEVNULL, env=GIT_ENV)
     searched, binary, findings, paths_with_findings = 0, 0, [], set()
     try:
         for sha, path in entries:
@@ -237,8 +296,11 @@ def main() -> int:
             if text is None:
                 binary += 1; continue
             searched += 1
-            for n, line in enumerate(text.splitlines(), 1):
-                for s, e, found in find(line, kind):
+            # split("\n"), not splitlines(): form feeds and other separators would shift
+            # every line number after them.
+            for n, line in enumerate(text.split("\n"), 1):
+                line = line.rstrip("\r")
+                for s, e, found in find(line, kind, path):
                     findings.append(f"{path}:{n}: {found} ({line[s:e][:4]}…)")
                     paths_with_findings.add(path)
     finally:
@@ -254,10 +316,10 @@ def main() -> int:
         return 2
     if findings:
         print("\n".join(findings))
-        files = len(paths_with_findings)
-        print(f"FAIL: {files} file(s) contain {what} (lines above; values not shown)")
+        print(f"FAIL: {len(paths_with_findings)} file(s) contain {what} "
+              f"(lines above; only the first four characters of each are shown)")
         return 1
-    print(f"PASS: no {what} in {searched} tracked file(s) searched; {binary} binary, "
+    print(f"PASS: no {what} in {searched} tracked file(s) searched; {binary} binary, {empty} empty, "
           f"{by_rule} skipped by rule, {modules} submodule(s) not searched")
     return 0
 

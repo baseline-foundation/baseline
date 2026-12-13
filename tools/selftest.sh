@@ -322,7 +322,7 @@ step "12. the secret checks catch planted secrets, and a search that cannot run 
 # like credentials; and INCONCLUSIVE whenever the check could not read what it claims to.
 # Fake credentials are assembled here at run time.
 python3 - <<'PY' || fail=1
-import importlib.util, os, shutil, subprocess, sys, tempfile
+import importlib.util, os, re, shutil, subprocess, sys, tempfile
 home = os.getcwd()
 spec = importlib.util.spec_from_file_location("bv", os.path.join(home, "tools/baseline-validate.py"))
 bv = importlib.util.module_from_spec(spec); spec.loader.exec_module(bv)
@@ -359,6 +359,8 @@ FALSE_ALARMS = "\n".join([
     "see /sk-learn-compatible-estimators and risk-assessment-template-version-two",
     "<redacted private key> and sk-<redacted>",
     "k = AKIA" + "IOSFODNN7EXAMPLE",
+    'password = f"{FAKE_PASSWORD}"',
+    "pk-reference-architecture-document-v2",
 ]) + "\n"
 
 def git(d, *args):
@@ -381,6 +383,20 @@ def conflict(d):
     open(p, "w").write("something else\n"); git(d, "commit", "-qam", "c")
     subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "merge", "-q", "other"],
                    cwd=d, capture_output=True)
+def replaced(d):
+    clean = subprocess.run(["git", "hash-object", "-w", "--stdin"], cwd=d, input=b"nothing\n",
+                           capture_output=True).stdout.decode().strip()
+    bad = subprocess.run(["git", "rev-parse", ":f.txt"], cwd=d, capture_output=True, text=True).stdout.strip()
+    git(d, "replace", bad, clean)
+def big(d):
+    open(os.path.join(d, "big.txt"), "w").write(("filler line\n" * 120000) + "k = " + AWS + "\n")
+    git(d, "add", "-A"); git(d, "commit", "-qm", "big")
+def utf16be(d):
+    open(os.path.join(d, "u.txt"), "wb").write(b"\xfe\xff" + ("k = " + AWS + "\n").encode("utf-16-be"))
+    git(d, "add", "-A"); git(d, "commit", "-qm", "u")
+def utf32(d):
+    open(os.path.join(d, "u.txt"), "wb").write(("k = " + AWS + "\n").encode("utf-32"))
+    git(d, "add", "-A"); git(d, "commit", "-qm", "u")
 def utf16(d):
     open(os.path.join(d, "u.txt"), "wb").write(("k = " + AWS + "\n" + SK + "\n").encode("utf-16"))
     git(d, "add", "-A"); git(d, "commit", "-qm", "u")
@@ -413,6 +429,24 @@ cases = [
     (NS, "a key behind .gitattributes marking everything binary", {"f.txt": "k = " + AWS + "\n"}, attributes, 1, AWS, None),
     (NS, "a key with git colour forced on", {"f.txt": "k = " + AWS + "\n"}, colour, 1, AWS, None),
     (NS, "a key at the top, run from a subdirectory", {"f.txt": "k = " + AWS + "\n", "sub/x.md": "x\n"}, None, 1, AWS, "sub"),
+    (NS, "a key on line 7, after a form feed", {"f.txt": "a\n\x0cb\n\x0bc\nd\ne\nf\nk = " + AWS + "\n"}, None, 1, AWS, None),
+    (NS, "a key past 8 KB", {"f.txt": "x" * 9000 + "\nk = " + AWS + "\n"}, None, 1, AWS, None),
+    (NS, "a key at the end of a 1.4 MB file", CLEAN, big, 1, AWS, None),
+    (NS, "a key hidden by git replace", {"f.txt": "k = " + AWS + "\n"}, replaced, 1, AWS, None),
+    (NS, "a big-endian UTF-16 file", CLEAN, utf16be, 1, AWS, None),
+    (NS, "a UTF-32 file", CLEAN, utf32, 1, AWS, None),
+    (NS, "an ASIA temporary key id", {"f.txt": "k = ASIA" + "ABCDEFGHIJKLMNOP\n"}, None, 1, None, None),
+    (NS, "an OPENSSH private key header", {"f.txt": pem("OPENSSH ") + "\n"}, None, 1, None, None),
+    (NS, "an EC private key header", {"f.txt": pem("EC ") + "\n"}, None, 1, None, None),
+    (NS, "a fine-grained GitHub token", {"f.txt": "t = github_pat_" + "a1B2c3D4_" * 6 + "\n"}, None, 1, None, None),
+    (NS, "a Slack user token", {"f.txt": "t = xoxp-" + "1234567890-" * 3 + "\n"}, None, 1, None, None),
+    (NS, "a single-quoted password", {"s.py": "password = '" + PW + "'\n"}, None, 1, PW, None),
+    (NS, "a backtick-quoted password", {"s.js": "const password = `" + PW + "`\n"}, None, 1, PW, None),
+    (NS, "a capitalised bare value in .env", {".env": "DB_PASSWORD=" + "Summer2024" + "Winter\n"}, None, 1, "Summer2024Winter", None),
+    (NS, "a quoted value that starts with $", {"s.py": 'password = "$uper' + 'S3cretPa55"\n'}, None, 1, "S3cretPa55", None),
+    (NS, "a UUID secret", {"s.py": 'client_secret = "a8f5f167-f44f-' + '4964-e6c9-98dee827110c"\n'}, None, 1, "98dee827110c", None),
+    (NS, "a pwd, a passphrase and credentials", {"c.ini": "db_pwd = " + TOK + "\npassphrase = " + TOK + "\ncredentials = " + TOK + "\n"}, None, 1, TOK, None),
+    (NS, "an INI value before a comment", {"c.ini": "password = " + PW + " ; rotated\n"}, None, 1, PW, None),
     (NS, "ordinary code that looks a little like credentials", {"src/code.py": FALSE_ALARMS}, None, 0, None, None),
     (NS, "a clean repository", CLEAN, None, 0, None, None),
     (AI, "an sk- key", {"f.txt": "k = " + SK + "\n"}, None, 1, SK, None),
@@ -424,6 +458,9 @@ cases = [
     (AI, "a lower-case openai_api_key in JSON", {"a/b.json": '{"openai_api_key": "' + PROV + '"}\n'}, None, 1, PROV, None),
     (AI, "a real key on a line that also says xxx", {"f.txt": "k = " + SK + "  # not xxx\n"}, None, 1, SK, None),
     (AI, "a key in a file deleted from the work tree", {"f.txt": SK + "\n"}, deleted, 1, SK, None),
+    (AI, "an OpenRouter key with a lower-case body", {"f.txt": "k = sk-or-v1-" + HEX * 2 + "\n"}, None, 1, HEX, None),
+    (AI, "a GEMINI_API_KEY", {"c.env": "GEMINI_API_KEY=" + PROV + "\n"}, None, 1, PROV, None),
+    (AI, "a camelCase AI name", {"s.ts": 'const openAiApiKey = "' + PROV + '"\n'}, None, 1, PROV, None),
     (AI, "an AWS key is not an AI key", {"f.txt": "k = " + AWS + "\n"}, None, 0, None, None),
     (AI, "ordinary code that looks a little like credentials", {"src/code.py": FALSE_ALARMS}, None, 0, None, None),
     (AI, "a clean repository", CLEAN, None, 0, None, None),
@@ -456,18 +493,34 @@ for check, label, files, setup, expect, secret, sub in cases:
         problems.append(f"{check}: {label}: exit {r.returncode}, expected {expect}: {r.stdout.strip()[-160:]}")
         continue
     if expect == 1:
-        named = [n for n in files if n in r.stdout] or (["u.txt"] if "u.txt" in r.stdout else [])
-        if not named and "README.md" not in r.stdout:
-            problems.append(f"{check}: {label}: the finding does not name the file")
-        if secret and (secret in r.stdout or secret in bv.redact(r.stdout)):
-            problems.append(f"{check}: {label}: the value is printed")
+        if not re.search(r"^[^\n]+:[0-9]+: ", r.stdout, re.M):
+            problems.append(f"{check}: {label}: the finding does not name the file and line")
+        if secret and any(secret[i:i + 8] in r.stdout for i in range(len(secret) - 7)):
+            problems.append(f"{check}: {label}: more than four characters of the value are printed")
+    if label.startswith("a key on line 7") and ":7:" not in r.stdout:
+        problems.append(f"{check}: {label}: wrong line number: {r.stdout.strip()[:80]}")
+# Reports: the validator masks with the same rules, keeps surrounding text, leaves prose.
+for line, must_go, must_stay in (
+        ("DB_PASSWORD=" + "Hunter2Hunter2X", "Hunter2Hunter2X", "DB_PASSWORD="),
+        ("token=" + TOK + " expires=3600", TOK, "expires=3600"),
+        ('OPENAI_API_KEY = "' + PROJ + '" # tail text', PROJ[3:], '" # tail text'),
+        ("PASSWORD: " + TOK + " (rotated)", TOK, "(rotated)"),
+        ("k = " + pem("rsa ").lower(), "begin rsa", "k = "),
+        ("password: not-configured-yet", None, "password: not-configured-yet"),
+        ("docs/token:handling.md", None, "docs/token:handling.md"),
+        ("uses sk-learn-compatible-estimators", None, "sk-learn-compatible-estimators")):
+    got = bv.redact(line)
+    if must_go and must_go.lower() in got.lower():
+        problems.append(f"redaction left a value in: {got}")
+    if must_stay not in got:
+        problems.append(f"redaction damaged the text: {line!r} -> {got!r}")
 # Exact counts: three text files, one binary, one skipped by rule.
 counted = {"a.md": "x\n", "b/c.py": "y = 1\n", ".d": "z\n", "attestations/e.json": "{}\n"}
 def add_binary(d):
     open(os.path.join(d, "img.bin"), "wb").write(b"\x89PNG\x00\x00" + b"\x01" * 64)
     git(d, "add", "-A"); git(d, "commit", "-qm", "bin")
 r = run(NS, counted, add_binary)
-if "in 3 tracked file(s) searched; 1 binary, 1 skipped by rule" not in r.stdout:
+if "in 3 tracked file(s) searched; 1 binary, 0 empty, 1 skipped by rule" not in r.stdout:
     problems.append(f"{NS}: counts: {r.stdout.strip()}")
 def corrupt_index(d):
     open(os.path.join(d, ".git", "index"), "wb").write(b"not an index")

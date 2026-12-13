@@ -172,49 +172,57 @@ merge conflict hiding a file; one line in `.gitattributes` (`* binary`) making g
 file; a colour setting breaking the output. Patching pattern by pattern was not converging,
 so the maintainer chose to rebuild. The scanner:
 
-- reads the staged content of every tracked file itself (`git cat-file`), so a file deleted
-  or cleaned in the work tree is still searched, unusual file names are handled, and no
-  repository setting can make it skip a file. It decides what is binary itself, and reads
-  BOM-marked UTF-16;
+- reads the staged content of every tracked file itself (`git cat-file`, with replace objects
+  off), so a file deleted or cleaned in the work tree is still searched, unusual file names
+  are handled, and neither `.gitattributes` nor `git replace` can hide a file. It decides
+  what is binary itself, and reads UTF-16 and UTF-32 with a byte-order mark;
 - searches the whole repository from its top level, wherever it is started;
 - reports **inconclusive**, never a pass, when git cannot list or read the files, when a merge
   is unresolved, or when nothing in scope could be searched;
 - judges each value, not each line: a placeholder excuses only itself, and a credential-named
   variable counts only when its value looks like a credential rather than a word, path,
-  constant, type or code reference;
+  constant or template reference. In source code only quoted values count, because an
+  unquoted value there is code; in configuration, `.env` and shell files they count too;
 - never prints a credential it finds, only file, line, kind and the first four characters;
 - finds more: private key headers of every type and case, including PKCS#8, encrypted and
   PGP (`PRIVATE KEY BLOCK`); AWS, GitHub, Slack and Stripe tokens; OpenAI's current
   `sk-proj-` and `sk-svcacct-` keys; and credentials in JSON, YAML and `.env` form, with
-  prefixed and suffixed names (`DB_PASSWORD`, `"client_secret":`). Run over Python's standard
-  library and installed packages (11,338 text files) it reports two matches, both literal
-  credential-shaped strings.
+  prefixed names (`DB_PASSWORD`, `"client_secret":`, `openAiApiKey`). Run over 12,551 text
+  files of Python's standard library, installed packages and documentation, it reports seven
+  matches, each a literal credential-shaped string: RFC example tokens, an example password
+  and a key-header constant. Pathological lines that took the grep and regex versions tens of
+  seconds take milliseconds.
 
 Exactly what each check matches, and what it does not search, is stated once, in its
-definition under `checks/`; the statements point there. Not searched, in short: binary files,
-submodules, untracked files, history, values containing whitespace, other providers' token
-shapes, and lock, sum, minified and map files, `attestations/`, `evidence/` and declared
-output paths. Preflight, which guards the site, deliberately matches more broadly, because
-there a false alarm is the cheaper mistake.
+definition under `checks/`; the statements point there. Not searched or not matched, in
+short: binary, empty and untracked files, submodules, history, values containing whitespace,
+names with a further suffix (`DB_PASSWORD_PROD`), credentials inside URLs, other providers'
+token shapes, and lock, sum, minified and map files, `attestations/`, `evidence/` and declared
+output paths. Preflight, which guards the site, uses its own patterns, tuned so that a false
+alarm is the cheaper mistake; neither set contains the other.
 
-**Self-test gate 12** plants 35 secrets in scratch repositories: in nested, hidden, test and
-config paths; in JSON, YAML, `.env` and UTF-16 files; in a file deleted from the work tree, a
-staged-only change, and behind `.gitattributes` and colour settings; and when the check is
-started from a subdirectory. It requires each to fail, name the file and never print the
-value. It requires a pass with exact counts on clean repositories, placeholders and a corpus
-of ordinary code that looks a little like credentials, and an inconclusive result whenever
-git cannot list or read the files, nothing is in scope, or a merge is unresolved.
-**`tools/selftest_secret_mutations.py`** (new) then breaks the scanner sixteen ways, in a
-scratch copy, and requires gate 12 to notice each. Every other check was run with a grep that
+**Self-test gate 12** plants 56 secrets in scratch repositories: in nested, hidden, test and
+config paths; in JSON, YAML, INI, `.env`, UTF-16 and UTF-32 files; past the first line, past
+8 KB and at the end of a 1.4 MB file; in a file deleted from the work tree, a staged-only
+change, and behind `.gitattributes`, `git replace` and colour settings; and when the check is
+started from a subdirectory. It requires each to fail, give the right file and line, and print
+no more than four characters of the value. It requires a pass with exact counts on clean
+repositories, placeholders and a corpus of ordinary code that looks a little like credentials;
+an inconclusive result whenever git cannot list or read the files, nothing is in scope, or a
+merge is unresolved; and that reports mask values while keeping the text around them.
+**`tools/selftest_secret_mutations.py`** (new) then breaks the scanner 37 ways, each in a
+scratch copy, and requires gate 12 to notice every one. Every other check was run with a grep that
 logs search errors, on this repository and on a sample one: none occurred.
 
 Adopters should re-run the validator. A secret these checks should have found may be in
 your repository.
 
 **Fixed — reports could carry a found credential unmasked, and masked ordinary prose.** The
-validator (now **0.6.1**) masks with the scanner's own rules, so what a check can find is
-what a report masks. A value assigned to `ANTHROPIC_API_KEY` or `DB_PASSWORD` used to pass
-into reports unmasked, while ordinary prose that set a password or token name to a plain
+validator (now **0.6.1**) masks with the scanner's own rules, in a report mode that treats
+check output as prose: a value assigned to a credential name is masked even when text follows
+it, and from eight characters. Overlapping matches are merged before anything is replaced, so
+no surrounding text is lost. A value assigned to `ANTHROPIC_API_KEY` or `DB_PASSWORD` used to
+pass into reports unmasked, while ordinary prose that set a password or token name to a plain
 phrase, and file paths with such a name before a colon, were mangled. A redacted private key is now written as
 `<redacted private key>`: it used to be a key header followed by `<redacted>`, which the
 secret checks and preflight then matched in any report that quoted it. Preflight's allowance
