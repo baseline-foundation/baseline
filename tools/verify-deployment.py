@@ -6,8 +6,10 @@ Confirm the live site is the bundle that was just published.
 
 An automated deploy that reports success because the upload returned no error has
 checked the transport, not the result. This fetches the published site and compares it
-with what was sent: byte-for-byte on the files that matter, status and content type on
-the rest. A partial upload, a stale cache, a permissions problem or a file the host
+with what was sent: every file in the bundle byte-for-byte (except .htaccess, which Apache
+never serves), media types on a sample, and every tracked file under tools/ and .github/
+confirmed absent. It does not list the server, so a file left there from an older release
+and no longer in the bundle is not seen. A partial upload, a stale cache, a permissions problem or a file the host
 rejected all look like success to the uploader and like a failure here.
 
 Exit 0 when the live site matches, non-zero otherwise. Standard library only.
@@ -17,18 +19,22 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import subprocess
 import json
 import os
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 
 DEFAULT_BASE = "https://thebaselinefoundation.org"
 
-# Compared byte-for-byte. These carry the version block, the machine-readable entry
-# point and the published record, so a mismatch means the record a reader fetches is
-# not the record that was validated.
+# Every file in the bundle is compared byte-for-byte, except those the web server is
+# configured never to serve. These six are named because they matter most — the version
+# block, the machine-readable entry point and the published record — and the check fails
+# if any of them is missing from the bundle, rather than quietly comparing fewer files.
+NOT_SERVED = {".htaccess"}   # Apache refuses .ht* by default; the type checks prove it landed.
 EXACT = [
     "index.html",
     ".well-known/baseline.json",
@@ -53,7 +59,37 @@ REACHABLE = [
 
 # Must NOT be published. The check scripts contain the credential patterns they hunt
 # for, which the host's upload scanner treats as malware; they are served from GitHub.
-ABSENT = ["tools/baseline-validate.py", "tools/checks/no_secrets_in_repo.sh"]
+# These are always probed; every file git tracks under tools/ and .github/ is added
+# at run time, so "tools/ is not served" is checked file by file rather than by example.
+ABSENT = ["tools/baseline-validate.py", "tools/checks/no_secrets_in_repo.sh",
+          "tools/preflight-deploy.py", ".github/workflows/deploy.yml", "DEPLOY.md",
+          "CNAME", ".nojekyll", ".gitignore"]
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def absent_paths(problems: list[str]) -> list[str]:
+    try:
+        out = subprocess.run(["git", "-C", REPO, "ls-files", "-z", "--", "tools", ".github"],
+                             capture_output=True, check=True).stdout.decode("utf-8")
+    except (OSError, subprocess.CalledProcessError) as exc:
+        problems.append(f"could not list tools/ and .github/ to confirm they are not served "
+                        f"({exc})")
+        return list(ABSENT)
+    tracked = [p for p in out.split("\0") if p]
+    if not tracked:
+        problems.append("git lists nothing under tools/ or .github/, so their absence from "
+                        "the site cannot be confirmed")
+    return sorted(set(ABSENT) | set(tracked))
+
+
+def bundle_files(bundle: str) -> list[str]:
+    out = []
+    for dirpath, _, filenames in os.walk(bundle):
+        for name in filenames:
+            rel = os.path.relpath(os.path.join(dirpath, name), bundle).replace(os.sep, "/")
+            if rel not in NOT_SERVED:
+                out.append(rel)
+    return sorted(out)
 
 
 def fetch(url: str, timeout: int = 30):
@@ -80,14 +116,15 @@ def main() -> int:
     checked = 0
 
     for rel in EXACT:
-        local_path = os.path.join(args.bundle, rel)
-        if not os.path.exists(local_path):
+        if not os.path.exists(os.path.join(args.bundle, rel)):
             problems.append(f"{rel}: not in the bundle, so nothing to compare")
-            continue
+
+    for rel in bundle_files(args.bundle):
+        local_path = os.path.join(args.bundle, rel)
         with open(local_path, "rb") as fh:
             want = hashlib.sha256(fh.read()).hexdigest()
 
-        url = f"{base}/{rel}"
+        url = f"{base}/{urllib.parse.quote(rel)}"
         got = None
         for attempt in range(args.retries):
             try:
@@ -132,9 +169,10 @@ def main() -> int:
                             f"{expect_type} — .htaccess may not have landed, and the "
                             f"published source files will download instead of display")
 
-    for rel in ABSENT:
+    absent = absent_paths(problems)
+    for rel in absent:
         try:
-            status, _, _ = fetch(f"{base}/{rel}?v={int(time.time())}")
+            status, _, _ = fetch(f"{base}/{urllib.parse.quote(rel)}?v={int(time.time())}")
         except urllib.error.HTTPError as exc:
             if exc.code in (403, 404, 410):
                 checked += 1
@@ -147,9 +185,9 @@ def main() -> int:
             # reported as a pass — the one thing this project's checks must never do.
             problems.append(f"{rel}: could not confirm it is absent ({exc})")
             continue
-        if status == 200:
-            problems.append(f"{rel}: is being served and should not be — the toolkit is "
-                            f"published from GitHub, not from this host")
+        # Any answer but 403/404/410 is not absence — a 204 or a 206 included.
+        problems.append(f"{rel}: answered HTTP {status} and should not be served at all — "
+                        f"the toolkit is published from GitHub, not from this host")
 
     if problems:
         print(f"DEPLOYMENT VERIFICATION FAILED — {len(problems)} problem(s):\n",
@@ -160,7 +198,10 @@ def main() -> int:
               "state and should be checked by hand.", file=sys.stderr)
         return 1
 
-    print(f"deployment verified: {checked} checks against {base}")
+    compared = len(bundle_files(args.bundle))
+    print(f"deployment verified: {compared} files byte-for-byte, "
+          f"{len(REACHABLE)} media types, {len(absent)} paths confirmed absent — "
+          f"{checked} checks against {base}")
     try:
         wk = json.loads(fetch(f"{base}/.well-known/baseline.json?v={int(time.time())}")[2])
         print(f"  live: protocol {wk.get('protocol_version')} · "

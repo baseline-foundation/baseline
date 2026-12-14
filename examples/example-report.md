@@ -438,14 +438,14 @@ Every status above resolves to a row here. Hashes are of the captured content at
 **chk-access-review-recorded** — Access was reviewed within the defined period and the outcome recorded  
 Method: Examine / Interview · Controls: BL-AC-01 · Result: pass · Evidence: E-001  
 Objective: Within the last review period, did an accountable owner review every account with access to the system boundary, and is the outcome — including revocations — recorded?  
-Attested by Ari Orlinsky, Maintainer on 2026-12-11  
+Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-11  
 
 Cited: {'description': 'Review of the complete access list at the creation of the baseline-foundation organization: one owner, no other members, no outside collaborators, no deploy keys on the repository, no stale access to remove.', 'location': 'github.com/orgs/baseline-foundation/people', 'collected_on': '2026-12-11'}
 
 **chk-ai-acceptable-use** — AI acceptable use is published, approved and acknowledged  
 Method: Examine / Interview · Controls: BL-AI-09 · Result: pass · Evidence: E-002  
 Objective: Is there a current, approved AI acceptable-use policy, and have the people in scope acknowledged it within the review period?  
-Attested by Ari Orlinsky, Maintainer on 2026-12-11  
+Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-11  
 
 Cited: {'description': 'AI-USE.md version 1.0, approved 2026-12-11 by the maintainer, review period 12 months. States what assistance is used, what it may and may not be used for — explicitly not deciding a control result, writing an implementation statement, or justifying an exclusion — and that authorship by a model transfers no responsibility.', 'location': 'AI-USE.md', 'collected_on': '2026-12-11'}, {'description': 'Everyone in scope has seen it: commit rights are held by one person, the author and approver of the document.', 'collected_on': '2026-12-11'}
 
@@ -508,7 +508,7 @@ tools/checks/audit_logging_configured.sh
 **chk-authorization-enforced** — Authorization is enforced in code, not left to convention  
 Method: Examine / Interview (test not executable) · Controls: BL-AC-02 · Result: pass · Evidence: E-009, E-010  
 Objective: Tracked source contains an authorization layer (policy, middleware, decorator or guard) and at least one test exercising a denial path.  
-Attested by Ari Orlinsky, Maintainer on 2026-12-11  
+Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-11  
 _This test could not be executed here, and no out-of-band collection is recorded. The result below comes from a signed attestation, not from a test — the command output states why the test could not run._  
 
 ```
@@ -585,7 +585,7 @@ check cannot make that call for you.
 **chk-iac-present** — Infrastructure and application configuration is declared in source  
 Method: Examine / Interview (test not executable) · Controls: BL-CM-01 · Result: fail · Evidence: E-016, E-017  
 Objective: At least one tracked declarative configuration file (Terraform, Kubernetes manifest, Compose, Ansible, CloudFormation, Helm).  
-Attested by Ari Orlinsky, Maintainer on 2026-12-11  
+Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-11  
 _This test could not be executed here, and no out-of-band collection is recorded. The result below comes from a signed attestation, not from a test — the command output states why the test could not run._  
 
 ```
@@ -603,7 +603,7 @@ Cited: {'description': "The published site is deployed by hand: the repository t
 **chk-ir-exercise-evidence** — The incident response process has been exercised  
 Method: Examine / Interview · Controls: BL-IR-01 · Result: fail · Evidence: E-018  
 Objective: Within the last twelve months, was the incident response process exercised or invoked, and were lessons recorded and assigned?  
-Attested by Ari Orlinsky, Maintainer on 2026-12-11  
+Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-11  
 
 Cited: {'description': 'SECURITY.md describes how to report a vulnerability and how the project will respond. No incident has occurred and no tabletop exercise has been run against that process in the last twelve months.', 'location': 'SECURITY.md', 'collected_on': '2026-12-11'}
 
@@ -623,14 +623,14 @@ out in baseline-scope.json with a justification.
 **chk-log-review-cadence** — Security events are reviewed on the stated cadence  
 Method: Examine / Interview · Controls: BL-AU-02 · Result: fail · Evidence: E-020  
 Objective: Over the last three cadence periods, was the security event review performed on time, and were anomalies either actioned or explicitly dismissed with a reason?  
-Attested by Ari Orlinsky, Maintainer on 2026-12-11  
+Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-11  
 
 Cited: {'description': 'GitHub retains an organization audit log and the full Actions run history, so the events exist and are reviewable. No cadence for reviewing them is defined, no review has been performed, and no anomaly-handling process exists.', 'location': 'github.com/organizations/baseline-foundation/settings/audit-log', 'collected_on': '2026-12-11'}
 
 **chk-mfa-enforced** — Multi-factor authentication is enforced for privileged access  
 Method: Examine / Interview (test not executable) · Controls: BL-IA-01 · Result: fail · Evidence: E-021, E-022  
 Objective: The identity provider or code-hosting organization reports MFA required for all members. Inconclusive when the provider cannot be queried.  
-Attested by Ari Orlinsky, Maintainer on 2026-12-11  
+Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-11  
 _This test could not be executed here, and no out-of-band collection is recorded. The result below comes from a signed attestation, not from a test — the command output states why the test could not run._  
 
 ```
@@ -668,7 +668,7 @@ PASS: no candidate secrets in 152 tracked files
 **chk-policy-approved** — Policy is current and approved by the accountable role  
 Method: Examine / Interview · Controls: BL-PL-01 · Result: pass · Evidence: E-025  
 Objective: Is each policy in scope within its review period and approved by the named accountable role — and for generated policy, did that role review the generated text rather than only the request to generate it?  
-Attested by Ari Orlinsky, Maintainer on 2026-12-11  
+Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-11  
 
 Cited: {'description': "SECURITY.md — vulnerability reporting and the project's position that a false pass is its most serious defect class. Current, in version control, approved by the maintainer.", 'location': 'SECURITY.md', 'collected_on': '2026-12-11'}, {'description': 'CONTRIBUTING.md — how changes are proposed and what a crosswalk correction must carry.', 'location': 'CONTRIBUTING.md', 'collected_on': '2026-12-11'}, {'description': 'AI-USE.md version 1.0 — AI acceptable use, approved 2026-12-11, review period 12 months.', 'location': 'AI-USE.md', 'collected_on': '2026-12-11'}
 
@@ -685,21 +685,21 @@ to find. Scope the control out in baseline-scope.json if the system uses no mode
 **chk-remediation-sla** — Findings are remediated within the defined window  
 Method: Examine / Interview · Controls: BL-SI-01 · Result: fail · Evidence: E-027  
 Objective: For findings opened in the last period, were severities assigned and deadlines met — and where missed, is there a recorded, time-bounded exception approved by an accountable role?  
-Attested by Ari Orlinsky, Maintainer on 2026-12-11  
+Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-11  
 
 Cited: {'description': 'Three Dependabot pull requests opened and merged the same day, 2026-12-11, closing a Node 20 deprecation across three actions.', 'location': 'github.com/baseline-foundation/baseline/pulls?q=is:pr+is:merged', 'collected_on': '2026-12-11'}, {'description': 'Nine defects reported from the first external run were fixed and released as 0.4.0 the same day.', 'location': 'CHANGELOG.md', 'collected_on': '2026-12-11'}
 
 **chk-restore-test-evidence** — A restoration from backup has been tested and evidenced  
 Method: Examine / Interview · Controls: BL-CP-01 · Result: fail · Evidence: E-028  
 Objective: Within the last twelve months, was data restored from backup into a usable state, and does the record show what was restored, by whom, and how success was confirmed?  
-Attested by Ari Orlinsky, Maintainer on 2026-12-11  
+Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-11  
 
 Cited: {'description': 'No restore has been performed or verified. The repository exists on GitHub and in local clones, which is redundancy, not a tested recovery: nobody has rebuilt the published site or the repository from a backup and confirmed the result works.', 'collected_on': '2026-12-11'}
 
 **chk-shadow-ai-detection** — Unsanctioned AI use is actively looked for  
 Method: Examine / Interview · Controls: BL-AI-07 · Result: pass · Evidence: E-029  
 Objective: In the last period, did someone actively look for AI tools in use outside the inventory — egress, SSO, expense or endpoint signals — and was anything found reconciled?  
-Attested by Ari Orlinsky, Maintainer on 2026-12-11  
+Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-11  
 
 Cited: {'description': "AI-USE.md version 1.0 section 1 declares the AI assistance used to build this project — Anthropic's Claude, used interactively by the maintainer. The use is known, disclosed and sanctioned, which is the opposite of shadow.", 'location': 'AI-USE.md', 'collected_on': '2026-12-11'}, {'description': 'Complete list of people with commit rights: one, the maintainer, who is the person making this attestation.', 'location': 'github.com/orgs/baseline-foundation/people', 'collected_on': '2026-12-11'}
 

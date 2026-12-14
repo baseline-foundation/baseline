@@ -1,6 +1,6 @@
 {
   "baseline": {
-    "protocol_version": "0.1.1",
+    "protocol_version": "0.1.2",
     "crosswalk_version": "0.2.0",
     "crosswalk_status": "seed",
     "tier": "attested",
@@ -8,8 +8,8 @@
   },
   "subject": {
     "name": "baseline",
-    "repository": "https://github.com/baseline-foundation/baseline.git",
-    "commit": "6a317f730b325a2b3cb3b412955fabe5c7ccd57b",
+    "repository": "https://github.com/baseline-foundation/baseline",
+    "commit": "ed8874da796245bd6d35c6b1d9d53e80d98ea30b",
     "boundary": "The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from.",
     "output_paths": [],
     "components": [
@@ -32,8 +32,7 @@
     "roles": [
       {
         "id": "maintainer",
-        "title": "Maintainer",
-        "party": "Ari Orlinsky"
+        "title": "Maintainer"
       }
     ],
     "system": {
@@ -42,22 +41,21 @@
       "information_types": [
         {
           "title": "Published specification and mappings",
-          "description": "The Protocol text, the crosswalk, the check registry and the reference tooling. All of it is intended to be public.",
-          "uuid": "6a2fd319-98c5-567b-bdb5-5341b900190b"
+          "description": "The Protocol text, the crosswalk, the check registry and the reference tooling. All of it is intended to be public."
         }
       ]
     }
   },
   "run": {
-    "started": "2026-12-12T17:16:39+00:00",
-    "finished": "2026-12-12T17:16:40+00:00",
+    "started": "2026-12-14T13:41:39+00:00",
+    "finished": "2026-12-14T13:41:40+00:00",
     "period_start": "",
     "coverage": "point-in-time",
     "executor": {
       "type": "self-hosted",
       "identifier": ""
     },
-    "validator_version": "0.6.0"
+    "validator_version": "0.6.1"
   },
   "assessor": {
     "reviewed_by": "",
@@ -87,20 +85,25 @@
           "path": "attestations/chk-access-review-recorded.json",
           "cites": [
             {
+              "description": "Review of the organization's access on 2026-12-13, after Claude's GitHub connection was added: one member, the maintainer, who is the owner; one installed GitHub App, Claude, through which Claude pushes working branches (AI-USE.md section 1).",
+              "location": "github.com/orgs/baseline-foundation/people; the organization's installed GitHub Apps",
+              "collected_on": "2026-12-13"
+            },
+            {
               "description": "Review of the complete access list at the creation of the baseline-foundation organization: one owner, no other members, no outside collaborators, no deploy keys on the repository, no stale access to remove.",
               "location": "github.com/orgs/baseline-foundation/people",
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-12T17:16:39+00:00",
+          "collected": "2026-12-14T13:41:39+00:00",
           "id": "E-001"
         }
       ],
       "evidence_ids": [
         "E-001"
       ],
-      "attested_by": "Ari Orlinsky, Maintainer",
-      "attested_on": "2026-12-11"
+      "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+      "attested_on": "2026-12-13"
     },
     {
       "id": "chk-ai-acceptable-use",
@@ -122,24 +125,24 @@
           "path": "attestations/chk-ai-acceptable-use.json",
           "cites": [
             {
-              "description": "AI-USE.md version 1.0, approved 2026-12-11 by the maintainer, review period 12 months. States what assistance is used, what it may and may not be used for \u2014 explicitly not deciding a control result, writing an implementation statement, or justifying an exclusion \u2014 and that authorship by a model transfers no responsibility.",
+              "description": "AI-USE.md version 1.1, approved 2026-12-14 by the maintainer, review period 12 months. States how AI assistance is used (interactively, as a working agent on branches, and as an independent reviewer) and what it may not be used for: deciding a control result, handling credentials, merging to main, or acting on the hosting account or registrar without the maintainer approving the specific action. Statements, attestation wording and exclusion, deviation and boundary text may be drafted with AI assistance, but the maintainer checks and adopts the final wording, and authorship by a model transfers no responsibility.",
               "location": "AI-USE.md",
-              "collected_on": "2026-12-11"
+              "collected_on": "2026-12-14"
             },
             {
-              "description": "Everyone in scope has seen it: commit rights are held by one person, the author and approver of the document.",
-              "collected_on": "2026-12-11"
+              "description": "Everyone in scope has seen it: commit rights are held by one person, the author and approver of the document, and the AI agent working through access he grants is bound by it.",
+              "collected_on": "2026-12-13"
             }
           ],
-          "collected": "2026-12-12T17:16:39+00:00",
+          "collected": "2026-12-14T13:41:39+00:00",
           "id": "E-002"
         }
       ],
       "evidence_ids": [
         "E-002"
       ],
-      "attested_by": "Ari Orlinsky, Maintainer",
-      "attested_on": "2026-12-11"
+      "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+      "attested_on": "2026-12-14"
     },
     {
       "id": "chk-ai-adversarial-testing",
@@ -213,7 +216,7 @@
           "stdout": "INCONCLUSIVE: no AI inventory is tracked, and no AI client library is referenced\nin source either. Nothing here distinguishes a system that uses no AI from one\nthat reaches a model over plain HTTP. If nothing in scope uses a model, scope the\ncontrol out in baseline-scope.json with a justification; chk-shadow-ai-detection\nis the judgment check that asks a human the same question.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-12T17:16:39+00:00",
+          "collected": "2026-12-14T13:41:39+00:00",
           "id": "E-005"
         }
       ],
@@ -225,23 +228,7 @@
       "id": "chk-ai-keys-not-in-source",
       "kind": "deterministic",
       "status": "pass",
-      "deviations": [
-        {
-          "type": "false-positive",
-          "paths": [
-            "tools/selftest_deviations.py",
-            "examples/example-artifact.json"
-          ],
-          "justification": "The deviation self-test asserts that an accepted deviation never turns a failing check into a satisfied control. To do that it needs a check that genuinely fails, so it contains credential-shaped strings that are not credentials and never were \u2014 no provider ever issued them and no account exists to use them. The example artifact embeds the output of that self-test. The fixtures are not edited or moved to make the check pass, because a real key in a test file is still a real leaked key and teaching the check to skip test paths would hide it.",
-          "declared_by": "Ari Orlinsky, Maintainer",
-          "declared_on": "2026-12-11",
-          "expires": "2027-06-30",
-          "problems": [],
-          "lapsed": false,
-          "days_remaining": 200,
-          "active": true
-        }
-      ],
+      "deviations": [],
       "title": "AI provider credentials are not committed to the repository",
       "controls": [
         "BL-AI-03",
@@ -251,16 +238,16 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "No tracked file contains a provider key literal (sk-, anthropic, Bearer token assigned to an AI client) outside placeholders.",
+      "objective": "No AI provider credential in tracked files: an sk- key (OpenAI sk-, sk-proj-, sk-svcacct-; Anthropic sk-ant-; OpenRouter sk-or-) whose body has a letter-and-digit run of five or more; a Google AIza key; or a value assigned to a credential name beginning, in any case or style (OPENAI_API_KEY, openAiApiKey), with OPENAI, ANTHROPIC, CLAUDE, COHERE, MISTRAL, HUGGINGFACE, HF, GEMINI, GOOGLE_AI, GOOGLE_GENAI, GROQ, TOGETHER, REPLICATE, PERPLEXITY, DEEPSEEK, XAI, AZURE_OPENAI, FIREWORKS or VOYAGE. A quoted value assigned to a credential name counts when it is 12 or more characters with no whitespace. In configuration, .env, shell and other non-code files an unquoted value counts too, when nothing but a comment follows it; in source-code files (.py, .js, .ts, .go, .java and similar) an unquoted value is code and does not count. A value does not count when it is made only of letters, is a constant name, a path, a URL, an environment or template reference ($VAR, ${...}, $(...), {{...}}, os.environ, getenv), a format string, lower-case words joined by - _ . # : / with no letter-and-digit run of five or more, or a placeholder (EXAMPLE, PLACEHOLDER, CHANGEME, REDACTED, xxx, your_, <...>, dummy). Not matched: values containing whitespace, names with a further suffix, and other providers' key shapes. Searched: the staged content of every tracked file (so a file deleted or cleaned in the work tree is still searched), read by the check itself, with git's replace objects switched off, so neither .gitattributes nor other repository settings can hide a file. UTF-8 text, and UTF-16 or UTF-32 with a byte-order mark. Not searched: binary files (a NUL byte in the first 8000 bytes), empty and intent-to-add files, submodules, untracked files, history before the current index, and lock, sum, minified and map files, attestations/, evidence/ and declared output paths. Inconclusive when git cannot list or read the files, when a merge is unresolved, or when nothing in scope could be searched. A finding names the file, line and kind, and shows only the first four characters of the value.",
       "evidence": [
         {
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh\"",
           "exit_code": 0,
-          "stdout": "PASS: no AI provider credentials in 154 tracked files",
+          "stdout": "PASS: no AI provider credentials in 122 tracked file(s) searched; 20 binary, 1 empty, 15 skipped by rule, 0 submodule(s) not searched",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-12T17:16:39+00:00",
+          "collected": "2026-12-14T13:41:39+00:00",
           "id": "E-006"
         }
       ],
@@ -315,7 +302,7 @@
           "stdout": "PASS: structured event fields present (actor/action/time) in:\nchecks/chk-audit-logging-configured.json\ntools/checks/audit_logging_configured.sh",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-12T17:16:39+00:00",
+          "collected": "2026-12-14T13:41:39+00:00",
           "id": "E-008"
         }
       ],
@@ -342,10 +329,10 @@
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/authorization_enforced.sh\"",
           "exit_code": 2,
-          "stdout": "INCONCLUSIVE: no policy artifact found, so this check cannot establish that\nauthorization is enforced rather than merely mentioned.\n\nAuthorization calls appear here \u2014 a reviewer can confirm in a minute whether these\nsit on the request path or are incidental:\n  examples/example-artifact.json:368:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorization is enforced r\n  registry/blr-baseline-foundation/artifact.json:345:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorizati\n  tools/checks/authorization_enforced.sh:39:layer=$(grep -rInE '\\b(require_role|has_permission|can_access|pre_?authorize|authorize!?\\(|check_permission|enforce_po\n\nDenial paths referenced here:\n  brand/baseline-verified-attested-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-attested-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\"80.0\" height=\"8\n  brand/baseline-verified-attested-on-dark-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-attested-on-dark-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\n  brand/baseline-verified-certified-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-certified-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\"80.0\" height=\n  brand/baseline-verified-certified-on-dark-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-certified-on-dark-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" widt\n  examples/example-artifact.json:368:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorization is enforced r\n  registry/blr-baseline-foundation/artifact.json:345:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorizati\n  tools/checks/authorization_enforced.sh:41:denials=$(grep -rInE '\\b(403|forbidden|unauthoriz|permission_?denied|access_denied)\\b' \\\n  tools/selftest_deploy.py:219:            problems.append(f\"{name}: excluded by the builder={in_builder} but forbidden \"\n  tools/verify-deployment.py:139:            if exc.code in (403, 404, 410):\n\nTo close this on the record: express authorization as policy (OPA, Casbin, Cerbos,\nOso) so it can be tested, or attest to it at attestations/chk-authorization-enforced.json\nciting the review that confirmed it.",
+          "stdout": "INCONCLUSIVE: no policy artifact found, so this check cannot establish that\nauthorization is enforced rather than merely mentioned.\n\nAuthorization calls appear here \u2014 a reviewer can confirm in a minute whether these\nsit on the request path or are incidental:\n  examples/example-artifact.json:368:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorization is enforced r\n  registry/blr-baseline-foundation/artifact.json:333:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorizati\n  tools/checks/authorization_enforced.sh:39:layer=$(grep -rInE '\\b(require_role|has_permission|can_access|pre_?authorize|authorize!?\\(|check_permission|enforce_po\n\nDenial paths referenced here:\n  CHANGELOG.md:77:  - probes every file git tracks under `tools/` and `.github/`, counts only HTTP 403,\n  DEPLOY.md:83:   and `DEPLOY.md`, is confirmed *absent* \u2014 only 403, 404 or 410 count, and \"could not\n  brand/baseline-verified-attested-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-attested-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\"80.0\" height=\"8\n  brand/baseline-verified-attested-on-dark-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-attested-on-dark-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\n  brand/baseline-verified-certified-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-certified-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\"80.0\" height=\n  brand/baseline-verified-certified-on-dark-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-certified-on-dark-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" widt\n  examples/example-artifact.json:368:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorization is enforced r\n  registry/blr-baseline-foundation/artifact.json:333:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorizati\n  tools/checks/authorization_enforced.sh:41:denials=$(grep -rInE '\\b(403|forbidden|unauthoriz|permission_?denied|access_denied)\\b' \\\n  tools/selftest_deploy.py:402:        # 2e. Absence means 403/404/410 and nothing else, for every tracked tools/ file, and a\n  tools/selftest_deploy.py:455:            notes.append(\"verifier: anything but 403/404/410 is not absent; every tracked \"\n  tools/selftest_mutations.py:173:     \"        # Any answer but 403/404/410 is not absence\", \"        continue\\n        # Any answer but 403/404/410 is not absen\n\nTo close this on the record: express authorization as policy (OPA, Casbin, Cerbos,\nOso) so it can be tested, or attest to it at attestations/chk-authorization-enforced.json\nciting the review that confirmed it.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-12T17:16:39+00:00",
+          "collected": "2026-12-14T13:41:39+00:00",
           "id": "E-009"
         },
         {
@@ -358,7 +345,7 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-12T17:16:39+00:00",
+          "collected": "2026-12-14T13:41:39+00:00",
           "id": "E-010"
         }
       ],
@@ -366,7 +353,7 @@
         "E-009",
         "E-010"
       ],
-      "attested_by": "Ari Orlinsky, Maintainer",
+      "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
       "attested_on": "2026-12-11"
     },
     {
@@ -391,7 +378,7 @@
           "stdout": "INCONCLUSIVE: host API unreachable",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-12T17:16:39+00:00",
+          "collected": "2026-12-14T13:41:39+00:00",
           "id": "E-011"
         },
         {
@@ -404,7 +391,7 @@
               "collected_on": "2026-12-12"
             }
           ],
-          "collected": "2026-12-12T17:16:39+00:00",
+          "collected": "2026-12-14T13:41:39+00:00",
           "id": "E-012"
         }
       ],
@@ -412,7 +399,7 @@
         "E-011",
         "E-012"
       ],
-      "attested_by": "Ari Orlinsky, Maintainer",
+      "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
       "attested_on": "2026-12-12"
     },
     {
@@ -437,7 +424,7 @@
           "stdout": "INCONCLUSIVE: no training, fine-tuning or dataset artefacts are tracked here.\nA system that calls a hosted model, or loads data from outside the repository,\nlooks exactly like one that uses no data at all. If no data feeds a model in\nscope, record that in baseline-scope.json under not_applicable with a\njustification \u2014 this check cannot make that determination for you.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-12T17:16:39+00:00",
+          "collected": "2026-12-14T13:41:39+00:00",
           "id": "E-013"
         }
       ],
@@ -467,7 +454,7 @@
           "stdout": "PASS: no dependency manifest, no remotely loaded script or stylesheet, no vendored\nlibrary and no native project file. Nothing third-party enters this system, so\nthere is no component inventory to pin and no transitive surface to scan.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-12T17:16:39+00:00",
+          "collected": "2026-12-14T13:41:40+00:00",
           "id": "E-014"
         }
       ],
@@ -497,7 +484,7 @@
           "stdout": "INCONCLUSIVE: no datastore or bucket is declared in the tracked infrastructure.\nThat is not the same as the system holding no data at rest \u2014 a managed database\nprovisioned outside this repository looks identical from here. If the control\ngenuinely does not apply, say so in baseline-scope.json under not_applicable with\na justification; if it does, point this check at the infrastructure that declares\nthe store, or attest to the encryption configuration.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-12T17:16:39+00:00",
+          "collected": "2026-12-14T13:41:40+00:00",
           "id": "E-015"
         }
       ],
@@ -527,7 +514,7 @@
           "stdout": "INCONCLUSIVE: no AI client library found in tracked source, so this check has\nnothing to inspect. If the system genuinely uses no model or AI service, scope the\ncontrol out in baseline-scope.json under not_applicable, with a justification \u2014 a\ncheck cannot make that call for you.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-12T17:16:39+00:00",
+          "collected": "2026-12-14T13:41:40+00:00",
           "id": "E-016"
         }
       ],
@@ -548,7 +535,7 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "At least one tracked declarative configuration file (Terraform, Kubernetes manifest, Compose, Ansible, CloudFormation, Helm).",
+      "objective": "At least one tracked declarative configuration file (Terraform, Kubernetes manifest, Compose, Ansible, CloudFormation, Helm), or a tracked GitHub Actions workflow with a push trigger (branch filters are not evaluated) in which an enabled step publishes to a remote target, in a form the check recognises. A deploy tool that is only named, echoed, conditional on anything but a recognised branch or event test, nested in shell logic, or run as a dry run does not count; neither does another CI system's pipeline, nor a file that cannot be read. A deploy the check cannot see is recorded by attestation.",
       "evidence": [
         {
           "type": "command-output",
@@ -557,7 +544,7 @@
           "stdout": "PASS: the system's configuration is declared and version controlled:\n  .github/workflows/deploy.yml",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-12T17:16:39+00:00",
+          "collected": "2026-12-14T13:41:40+00:00",
           "id": "E-017"
         }
       ],
@@ -590,14 +577,14 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-12T17:16:39+00:00",
+          "collected": "2026-12-14T13:41:40+00:00",
           "id": "E-018"
         }
       ],
       "evidence_ids": [
         "E-018"
       ],
-      "attested_by": "Ari Orlinsky, Maintainer",
+      "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
       "attested_on": "2026-12-11"
     },
     {
@@ -622,7 +609,7 @@
           "stdout": "INCONCLUSIVE: no infrastructure declarations are tracked here, so there is no\ndeclared service or port surface to inspect. A system provisioned elsewhere and a\nsystem with nothing exposed look identical from here. Point the check at the\nrepository holding the declarations, attest to the surface, or scope the control\nout in baseline-scope.json with a justification.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-12T17:16:39+00:00",
+          "collected": "2026-12-14T13:41:40+00:00",
           "id": "E-019"
         }
       ],
@@ -655,14 +642,14 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-12T17:16:39+00:00",
+          "collected": "2026-12-14T13:41:40+00:00",
           "id": "E-020"
         }
       ],
       "evidence_ids": [
         "E-020"
       ],
-      "attested_by": "Ari Orlinsky, Maintainer",
+      "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
       "attested_on": "2026-12-11"
     },
     {
@@ -687,7 +674,7 @@
           "stdout": "INCONCLUSIVE: no GitHub organization resolved for this repository.\n\nEnforcement lives at the identity provider, not in this repository. If MFA is\nrequired for everyone who can reach the system, record it at\nattestations/chk-mfa-enforced.json citing the provider's policy page or export \u2014\nit is then reported as an assertion you signed, not as something tested here.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-12T17:16:40+00:00",
+          "collected": "2026-12-14T13:41:40+00:00",
           "id": "E-021"
         },
         {
@@ -700,7 +687,7 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-12T17:16:40+00:00",
+          "collected": "2026-12-14T13:41:40+00:00",
           "id": "E-022"
         }
       ],
@@ -708,7 +695,7 @@
         "E-021",
         "E-022"
       ],
-      "attested_by": "Ari Orlinsky, Maintainer",
+      "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
       "attested_on": "2026-12-11"
     },
     {
@@ -733,7 +720,7 @@
           "stdout": "INCONCLUSIVE: no AI client library is referenced in tracked source, so there is no\nmodel whose version this check could expect to find pinned. If nothing in scope\ncalls a model, scope the control out in baseline-scope.json with a justification.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-12T17:16:40+00:00",
+          "collected": "2026-12-14T13:41:40+00:00",
           "id": "E-023"
         }
       ],
@@ -754,16 +741,16 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "No match for private-key headers, AWS-style key ids, or high-entropy assignments to secret-named variables in tracked files.",
+      "objective": "No credential in tracked files: a private key header of any type, in any case (including PKCS#8, OPENSSH, EC, encrypted and PGP); an AWS (AKIA, ASIA), GitHub, Slack or Stripe token; an sk- key (OpenAI, Anthropic, OpenRouter) or Google AIza key; or a value assigned in code, JSON, YAML, INI or .env form to a name whose last word is password, passwd, pwd, passphrase, secret, token, apikey or credential(s), or key after api, secret, private, access, auth, client, master, signing, encryption, app, service, account or license. A quoted value assigned to a credential name counts when it is 12 or more characters with no whitespace. In configuration, .env, shell and other non-code files an unquoted value counts too, when nothing but a comment follows it; in source-code files (.py, .js, .ts, .go, .java and similar) an unquoted value is code and does not count. A value does not count when it is made only of letters, is a constant name, a path, a URL, an environment or template reference ($VAR, ${...}, $(...), {{...}}, os.environ, getenv), a format string, lower-case words joined by - _ . # : / with no letter-and-digit run of five or more, or a placeholder (EXAMPLE, PLACEHOLDER, CHANGEME, REDACTED, xxx, your_, <...>, dummy). Not matched: values containing whitespace, names with a further suffix (DB_PASSWORD_PROD), credentials inside URLs, and other providers' token shapes. Searched: the staged content of every tracked file (so a file deleted or cleaned in the work tree is still searched), read by the check itself, with git's replace objects switched off, so neither .gitattributes nor other repository settings can hide a file. UTF-8 text, and UTF-16 or UTF-32 with a byte-order mark. Not searched: binary files (a NUL byte in the first 8000 bytes), empty and intent-to-add files, submodules, untracked files, history before the current index, and lock, sum, minified and map files, attestations/, evidence/ and declared output paths. Inconclusive when git cannot list or read the files, when a merge is unresolved, or when nothing in scope could be searched. A finding names the file, line and kind, and shows only the first four characters of the value.",
       "evidence": [
         {
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh\"",
           "exit_code": 0,
-          "stdout": "PASS: no candidate secrets in 154 tracked files",
+          "stdout": "PASS: no candidate secrets in 122 tracked file(s) searched; 20 binary, 1 empty, 15 skipped by rule, 0 submodule(s) not searched",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-12T17:16:40+00:00",
+          "collected": "2026-12-14T13:41:40+00:00",
           "id": "E-024"
         }
       ],
@@ -801,20 +788,20 @@
               "collected_on": "2026-12-11"
             },
             {
-              "description": "AI-USE.md version 1.0 \u2014 AI acceptable use, approved 2026-12-11, review period 12 months.",
+              "description": "AI-USE.md version 1.1 \u2014 AI acceptable use, approved 2026-12-14, review period 12 months. Drafted with AI assistance; the maintainer read and approved the final text of version 1.1, not only the request to draft it.",
               "location": "AI-USE.md",
-              "collected_on": "2026-12-11"
+              "collected_on": "2026-12-14"
             }
           ],
-          "collected": "2026-12-12T17:16:40+00:00",
+          "collected": "2026-12-14T13:41:40+00:00",
           "id": "E-025"
         }
       ],
       "evidence_ids": [
         "E-025"
       ],
-      "attested_by": "Ari Orlinsky, Maintainer",
-      "attested_on": "2026-12-11"
+      "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+      "attested_on": "2026-12-14"
     },
     {
       "id": "chk-prompts-version-controlled",
@@ -838,7 +825,7 @@
           "stdout": "INCONCLUSIVE: no AI client library found in tracked source, so there is no prompt\nto find. Scope the control out in baseline-scope.json if the system uses no model.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-12T17:16:40+00:00",
+          "collected": "2026-12-14T13:41:40+00:00",
           "id": "E-026"
         }
       ],
@@ -876,14 +863,14 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-12T17:16:40+00:00",
+          "collected": "2026-12-14T13:41:40+00:00",
           "id": "E-027"
         }
       ],
       "evidence_ids": [
         "E-027"
       ],
-      "attested_by": "Ari Orlinsky, Maintainer",
+      "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
       "attested_on": "2026-12-11"
     },
     {
@@ -910,15 +897,15 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-12T17:16:40+00:00",
+          "collected": "2026-12-14T13:41:40+00:00",
           "id": "E-028"
         }
       ],
       "evidence_ids": [
         "E-028"
       ],
-      "attested_by": "Ari Orlinsky, Maintainer",
-      "attested_on": "2026-12-11"
+      "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+      "attested_on": "2026-12-13"
     },
     {
       "id": "chk-shadow-ai-detection",
@@ -940,25 +927,25 @@
           "path": "attestations/chk-shadow-ai-detection.json",
           "cites": [
             {
-              "description": "AI-USE.md version 1.0 section 1 declares the AI assistance used to build this project \u2014 Anthropic's Claude, used interactively by the maintainer. The use is known, disclosed and sanctioned, which is the opposite of shadow.",
+              "description": "AI-USE.md version 1.1 section 1 declares the AI assistance used to build this project \u2014 Anthropic's Claude, used interactively by the maintainer, as a working agent on branches, and as an independent reviewer. The use is known, disclosed and sanctioned, which is the opposite of shadow.",
               "location": "AI-USE.md",
-              "collected_on": "2026-12-11"
+              "collected_on": "2026-12-13"
             },
             {
               "description": "Complete list of people with commit rights: one, the maintainer, who is the person making this attestation.",
               "location": "github.com/orgs/baseline-foundation/people",
-              "collected_on": "2026-12-11"
+              "collected_on": "2026-12-13"
             }
           ],
-          "collected": "2026-12-12T17:16:40+00:00",
+          "collected": "2026-12-14T13:41:40+00:00",
           "id": "E-029"
         }
       ],
       "evidence_ids": [
         "E-029"
       ],
-      "attested_by": "Ari Orlinsky, Maintainer",
-      "attested_on": "2026-12-11"
+      "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+      "attested_on": "2026-12-13"
     },
     {
       "id": "chk-tls-minimum-version",
@@ -982,7 +969,7 @@
           "stdout": "INCONCLUSIVE: thebaselinefoundation.org could not be reached from this workspace \u2014 no TLS conclusion\n  (network egress may be restricted here; run this check from a host that can\n   reach the endpoint, or record the result by attestation)\nINCONCLUSIVE: no endpoint could be tested (1 unreachable or unprobeable)",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-12T17:16:40+00:00",
+          "collected": "2026-12-14T13:41:40+00:00",
           "id": "E-030"
         }
       ],
@@ -1010,7 +997,7 @@
       ],
       "justification": "",
       "implementation": {
-        "statement": "The complete access list is one organization owner, reviewed at the creation of the baseline-foundation organization on 2026-12-11. No recurring review cadence is defined yet; the attestation expires 2027-06-30 to force the next one.",
+        "statement": "The access list for the repository is one organization owner, the maintainer, and one installed GitHub App, Claude, through which Claude pushes working branches (AI-USE.md section 1). Reviewed on 2026-12-13, after the app was added; the review at the organization's creation on 2026-12-11 found the owner alone, with no outside collaborators or deploy keys. The published site can also be written by the FTP account the deploy uses, which is limited to the site's folder, and by the hosting account's holder, the maintainer; neither was part of this review, which covered GitHub only. No recurring review cadence is defined yet; the attestation expires 2027-06-30 to force the next one.",
         "responsible_role": "maintainer",
         "status": "partial"
       },
@@ -1142,7 +1129,7 @@
       ],
       "justification": "",
       "implementation": {
-        "statement": "Running Baseline requires no credential. The system holds one: the FTP password the deploy uses, a secret in the production environment that only main can use, scoped by cPanel to this site's document root. No AI tool handles it. Two secret-detection checks run on every commit and both pass; the deviation once declared for test fixtures is no longer needed.",
+        "statement": "Running Baseline needs no credential. The system holds one of its own: the FTP password the deploy uses. It is stored as a secret in GitHub's production environment, which only main can use, and cPanel limits the account to this site's folder. The deploy passes it to the upload tool through an environment variable, never on the command line. The maintainer entered it in cPanel and GitHub himself; no AI tool has handled it. Operating the system also involves the maintainer's own GitHub, cPanel and registrar logins (BL-IA-01), the GitHub connection he set up through which Claude pushes working branches, and the short-lived token GitHub issues to each workflow run. chk-no-secrets-in-repo tests this control by searching the staged content of every tracked file for private keys, provider tokens and literal values assigned to credential names. Until 0.7.4 it could not fail; it has been rebuilt, is tested against planted secrets and deliberate breakages, and passes. chk-ai-keys-not-in-source also searches for AI provider keys and passes. Exactly what each matches, and what it does not search, is stated in its definition under checks/. Both run on every pull request and every push to main; a failure is reported but does not block a merge by itself. Separately, every deploy refuses to send a bundle that matches its own credential patterns or contains the FTP password; tools/preflight-deploy.py states what those patterns cannot see.",
         "responsible_role": "maintainer",
         "status": "implemented",
         "components": [
@@ -1276,7 +1263,7 @@
       ],
       "justification": "",
       "implementation": {
-        "statement": "The site's build and deployment are declared here: tools/build-site-bundle.sh defines what ships; .github/workflows/deploy.yml publishes it on every merge to main, gated on the self-test, a preflight and a byte-for-byte check of the live site. Nothing is copied to the host by hand. Configured by hand, not declared here: the FTP sub-account (the deploy confirms each run that it reaches this site's document root before writing); the production environment's branch rule (the workflow enforces the same rule itself); the deploy secrets, which by design never enter source. The hosting account is outside the boundary.",
+        "statement": "The site's build and deployment are declared in this repository. tools/build-site-bundle.sh defines what ships. .github/workflows/deploy.yml publishes it on every push to main, or when started by hand in GitHub. Before writing anything, the self-test, the OSCAL check and a preflight scan must pass; the validator also runs, but its findings are reported, not used to stop the deploy. After writing, it compares every published file byte for byte with the live site, except .htaccess, which is never served. Every deploy since run #3 (12 December 2026) has gone through this workflow; DEPLOY.md keeps a by-hand deploy as a fallback. Set by hand, not declared here: the FTP account and the folder it is limited to (the deploy checks that folder before writing); the production environment's rule that only main may deploy; the deploy secrets, which by design never enter source; and main's branch protection. The environment rule is the real control: the workflow's own main-only conditions only prevent accidents, because a branch runs its own copy of the workflow. The hosting account is outside the boundary.",
         "responsible_role": "maintainer",
         "status": "implemented",
         "components": [
@@ -1448,8 +1435,8 @@
       "id": "BL-SC-02",
       "title": "Data at rest is encrypted",
       "intent": "Stored data and backups are encrypted with managed keys.",
-      "status": "not-evidenced",
-      "status_detail": "not-applicable",
+      "status": "inconclusive",
+      "status_detail": "undetermined",
       "verifiability": "deterministic",
       "checks": [
         "chk-encryption-at-rest"
@@ -1460,8 +1447,15 @@
       "evidence_ids": [
         "E-015"
       ],
-      "justification": "Everything the system holds at rest is published deliberately: the specification, the crosswalk, the check registry, the tooling and the site. There is no non-public data store in the boundary, so there is nothing whose confidentiality encryption at rest would protect. Note what this exclusion does NOT cover \u2014 the hosting account's own credentials sit outside this boundary and are the hosting provider's control, not ours.",
-      "implementation": {},
+      "justification": "",
+      "implementation": {
+        "statement": "In scope, and met by inheritance. Everything the system holds at rest is published on purpose: the specification, the crosswalk, the check registry, the tooling and the site. Encryption at rest would protect nothing there. The one non-public value the system holds, the FTP deploy password, is kept for the deploy as a GitHub Actions environment secret. Its protection at rest is GitHub's, not this repository's: GitHub encrypts secrets before they reach it and controls how they are stored afterwards. Every deploy refuses to send a bundle that contains it. The FTP account itself is held by cPanel, inside the hosting account, which is outside the boundary. chk-encryption-at-rest finds no datastore declared in this repository and reports inconclusive, so the control is recorded as not tested: nothing here can verify GitHub's encryption. It is kept in scope rather than excluded because a reasonable assessor could hold that a secret in this repository's own environment is data at rest within the boundary.",
+        "responsible_role": "maintainer",
+        "status": "implemented",
+        "components": [
+          "site"
+        ]
+      },
       "maps": {
         "nist_800_53_r5": [
           "SC-28",
@@ -1585,7 +1579,7 @@
       ],
       "justification": "",
       "implementation": {
-        "statement": "Not implemented. The repository exists on GitHub and in local clones, and the site is deployed by hand from an archive, so recovery depends on a manual procedure nobody has rehearsed. Redundancy is not a tested restore.",
+        "statement": "Not implemented. The repository exists on GitHub and in local clones, and the workflow can republish the site from it at any time. But rebuilding on an empty or new host needs a one-time upload by hand and a new FTP account (DEPLOY.md), and that procedure has never been rehearsed. Redundancy is not a tested restore.",
         "responsible_role": "maintainer",
         "status": "planned"
       },
@@ -1801,7 +1795,7 @@
       ],
       "justification": "",
       "implementation": {
-        "statement": "No AI credential exists anywhere in the system, because nothing in the boundary calls a model. The credential-detection checks match fixture strings inside the deviation self-test \u2014 invented for the purpose, issued by nobody. Those fixtures are left in place and the finding is left standing under a recorded deviation, because a real key in a test file is still a real leaked key and teaching the check to skip test paths would conceal one.",
+        "statement": "No AI credential exists in the system, because nothing in the boundary calls a model: no file imports a model SDK or calls a model provider's API. chk-ai-keys-not-in-source passes. The tests that plant fake keys build them at run time, so no tracked file holds a key the check matches, and the published examples show only redacted copies. The check has no exception for test files; exactly what it matches, and what it does not search, is stated in its definition. The deviation recorded on 11 December 2026 is withdrawn in 0.7.4.",
         "responsible_role": "maintainer",
         "status": "implemented"
       },
@@ -1969,7 +1963,7 @@
       ],
       "justification": "",
       "implementation": {
-        "statement": "AI assistance used to build this project is declared in AI-USE.md section 1 and is therefore known, sanctioned and disclosed rather than shadow. With commit rights held by one person this is self-knowledge, not a detection capability, and the attestation expires accordingly.",
+        "statement": "AI assistance used to build this project is declared in AI-USE.md section 1 and is therefore known, sanctioned and disclosed rather than shadow. With one person holding commit rights, and the only other access being the AI agent that section declares, this is self-knowledge, not a detection capability, and the attestation expires accordingly.",
         "responsible_role": "maintainer",
         "status": "partial"
       },
@@ -2054,7 +2048,7 @@
       ],
       "justification": "",
       "implementation": {
-        "statement": "AI-USE.md version 1.0, approved 2026-12-11, states what assistance is used, what it may not be used for \u2014 deciding a control result, writing an implementation statement, justifying an exclusion \u2014 and that authorship by a model transfers no responsibility. Everyone in scope has seen it; there is one of them.",
+        "statement": "AI-USE.md version 1.1, approved 2026-12-14, states how AI assistance is used: interactively, as a working agent that commits to branches, and as an independent reviewer. It bars a model from deciding a control result, handling credentials, merging to main, and acting on the hosting account or registrar without the maintainer approving the specific action. It allows statements, attestation wording and exclusion, deviation and boundary text to be drafted with AI assistance, provided the maintainer checks each against the evidence and adopts the final wording, and it states that authorship by a model transfers no responsibility. Everyone in scope has seen it: one person holds commit rights, and the AI agent working through access he grants is bound by it.",
         "responsible_role": "maintainer",
         "status": "implemented"
       },
@@ -2130,33 +2124,15 @@
       }
     }
   ],
-  "deviations": {
-    "chk-ai-keys-not-in-source": [
-      {
-        "type": "false-positive",
-        "paths": [
-          "tools/selftest_deviations.py",
-          "examples/example-artifact.json"
-        ],
-        "justification": "The deviation self-test asserts that an accepted deviation never turns a failing check into a satisfied control. To do that it needs a check that genuinely fails, so it contains credential-shaped strings that are not credentials and never were \u2014 no provider ever issued them and no account exists to use them. The example artifact embeds the output of that self-test. The fixtures are not edited or moved to make the check pass, because a real key in a test file is still a real leaked key and teaching the check to skip test paths would hide it.",
-        "declared_by": "Ari Orlinsky, Maintainer",
-        "declared_on": "2026-12-11",
-        "expires": "2027-06-30",
-        "problems": [],
-        "lapsed": false,
-        "days_remaining": 200,
-        "active": true
-      }
-    ]
-  },
+  "deviations": {},
   "standards": {
     "nist_800_53_r5": {
       "controls_touched": 26,
       "pass": 10,
       "fail": 6,
       "partial": 0,
-      "inconclusive": 1,
-      "not_evidenced": 9,
+      "inconclusive": 2,
+      "not_evidenced": 8,
       "references": {
         "AC-2": {
           "baseline_controls": [
@@ -2380,8 +2356,8 @@
           "evidence_ids": [
             "E-015"
           ],
-          "status_detail": "not-applicable",
-          "status": "Not applicable"
+          "status_detail": "undetermined",
+          "status": "Undetermined (not tested)"
         },
         "SC-28(1)": {
           "baseline_controls": [
@@ -2390,8 +2366,8 @@
           "evidence_ids": [
             "E-015"
           ],
-          "status_detail": "not-applicable",
-          "status": "Not applicable"
+          "status_detail": "undetermined",
+          "status": "Undetermined (not tested)"
         },
         "SC-12": {
           "baseline_controls": [
@@ -2400,8 +2376,8 @@
           "evidence_ids": [
             "E-015"
           ],
-          "status_detail": "not-applicable",
-          "status": "Not applicable"
+          "status_detail": "undetermined",
+          "status": "Undetermined (not tested)"
         },
         "RA-5": {
           "baseline_controls": [
@@ -2593,8 +2569,8 @@
       "pass": 7,
       "fail": 6,
       "partial": 0,
-      "inconclusive": 1,
-      "not_evidenced": 2,
+      "inconclusive": 2,
+      "not_evidenced": 1,
       "references": {
         "03.01.01": {
           "baseline_controls": [
@@ -2757,8 +2733,8 @@
           "evidence_ids": [
             "E-015"
           ],
-          "status_detail": "not-applicable",
-          "status": "Not applicable"
+          "status_detail": "undetermined",
+          "status": "Undetermined (not tested)"
         },
         "03.13.10": {
           "baseline_controls": [
@@ -2767,8 +2743,8 @@
           "evidence_ids": [
             "E-015"
           ],
-          "status_detail": "not-applicable",
-          "status": "Not applicable"
+          "status_detail": "undetermined",
+          "status": "Undetermined (not tested)"
         },
         "03.11.02": {
           "baseline_controls": [
@@ -2847,8 +2823,8 @@
       "pass": 10,
       "fail": 6,
       "partial": 0,
-      "inconclusive": 1,
-      "not_evidenced": 9,
+      "inconclusive": 2,
+      "not_evidenced": 8,
       "references": {
         "A.5.16": {
           "baseline_controls": [
@@ -3162,8 +3138,8 @@
       "pass": 10,
       "fail": 6,
       "partial": 0,
-      "inconclusive": 1,
-      "not_evidenced": 9,
+      "inconclusive": 2,
+      "not_evidenced": 8,
       "references": {
         "CC6.1": {
           "baseline_controls": [
@@ -3437,8 +3413,8 @@
       "pass": 7,
       "fail": 6,
       "partial": 0,
-      "inconclusive": 1,
-      "not_evidenced": 2,
+      "inconclusive": 2,
+      "not_evidenced": 1,
       "references": {
         "164.308(a)(3)": {
           "baseline_controls": [
@@ -3564,8 +3540,8 @@
           "evidence_ids": [
             "E-015"
           ],
-          "status_detail": "not-applicable",
-          "status": "Not applicable"
+          "status_detail": "undetermined",
+          "status": "Undetermined (not tested)"
         },
         "164.308(a)(1)(ii)(A)": {
           "baseline_controls": [
@@ -4119,11 +4095,11 @@
           "164.312(d)"
         ]
       },
-      "owner": "Maintainer (Ari Orlinsky)",
+      "owner": "Maintainer",
       "owner_role": "maintainer",
-      "owner_party": "Ari Orlinsky",
-      "opened": "2026-12-12",
-      "due": "2027-01-11",
+      "owner_party": "",
+      "opened": "2026-12-14",
+      "due": "2027-01-13",
       "state": "open",
       "deviation": []
     },
@@ -4160,11 +4136,11 @@
           "164.308(a)(1)(ii)(D)"
         ]
       },
-      "owner": "Maintainer (Ari Orlinsky)",
+      "owner": "Maintainer",
       "owner_role": "maintainer",
-      "owner_party": "Ari Orlinsky",
-      "opened": "2026-12-12",
-      "due": "2027-03-12",
+      "owner_party": "",
+      "opened": "2026-12-14",
+      "due": "2027-03-14",
       "state": "open",
       "deviation": []
     },
@@ -4200,11 +4176,11 @@
           "164.308(a)(8)"
         ]
       },
-      "owner": "Maintainer (Ari Orlinsky)",
+      "owner": "Maintainer",
       "owner_role": "maintainer",
-      "owner_party": "Ari Orlinsky",
-      "opened": "2026-12-12",
-      "due": "2027-01-11",
+      "owner_party": "",
+      "opened": "2026-12-14",
+      "due": "2027-01-13",
       "state": "open",
       "deviation": []
     },
@@ -4237,11 +4213,11 @@
           "164.308(a)(5)(ii)(B)"
         ]
       },
-      "owner": "Maintainer (Ari Orlinsky)",
+      "owner": "Maintainer",
       "owner_role": "maintainer",
-      "owner_party": "Ari Orlinsky",
-      "opened": "2026-12-12",
-      "due": "2027-03-12",
+      "owner_party": "",
+      "opened": "2026-12-14",
+      "due": "2027-03-14",
       "state": "open",
       "deviation": []
     },
@@ -4278,11 +4254,11 @@
           "164.308(a)(7)(ii)(D)"
         ]
       },
-      "owner": "Maintainer (Ari Orlinsky)",
+      "owner": "Maintainer",
       "owner_role": "maintainer",
-      "owner_party": "Ari Orlinsky",
-      "opened": "2026-12-12",
-      "due": "2027-01-11",
+      "owner_party": "",
+      "opened": "2026-12-14",
+      "due": "2027-01-13",
       "state": "open",
       "deviation": []
     },
@@ -4319,11 +4295,11 @@
           "164.308(a)(6)(ii)"
         ]
       },
-      "owner": "Maintainer (Ari Orlinsky)",
+      "owner": "Maintainer",
       "owner_role": "maintainer",
-      "owner_party": "Ari Orlinsky",
-      "opened": "2026-12-12",
-      "due": "2027-03-12",
+      "owner_party": "",
+      "opened": "2026-12-14",
+      "due": "2027-03-14",
       "state": "open",
       "deviation": []
     }
@@ -4333,9 +4309,9 @@
       "id": "E-001",
       "type": "attestation",
       "source": "attestations/chk-access-review-recorded.json",
-      "collected": "2026-12-12T17:16:39+00:00",
-      "sha256": "c0b81dd7dfa875bb70cd1fbe96a96959774c845a613295d334aadf6957ab9299",
-      "bytes": 316,
+      "collected": "2026-12-14T13:41:39+00:00",
+      "sha256": "440fe9e194460fca9cf24d1260e4fdeb62252c0c69b8c6ec85e8977df38940f8",
+      "bytes": 709,
       "supports_check": "chk-access-review-recorded",
       "supports_controls": [
         "BL-AC-01"
@@ -4346,9 +4322,9 @@
       "id": "E-002",
       "type": "attestation",
       "source": "attestations/chk-ai-acceptable-use.json",
-      "collected": "2026-12-12T17:16:39+00:00",
-      "sha256": "d6c4d6b965c84b7d3eeb12367d6a01d60206a59d17159609f84a43edca454b81",
-      "bytes": 570,
+      "collected": "2026-12-14T13:41:39+00:00",
+      "sha256": "e74c2e062e53b5da5667c7bb4508765159629f8fd64fbbb39fb37cec227d154b",
+      "bytes": 921,
       "supports_check": "chk-ai-acceptable-use",
       "supports_controls": [
         "BL-AI-09"
@@ -4359,7 +4335,7 @@
       "id": "E-003",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-12T17:16:39+00:00",
+      "collected": "2026-12-14T13:41:39+00:00",
       "sha256": "96dbb841d0c007000cbbd77fcf3ddbe200cbe571cdadca2ba9b9c277ab608c5c",
       "bytes": 62,
       "supports_check": "chk-ai-adversarial-testing",
@@ -4372,7 +4348,7 @@
       "id": "E-004",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-12T17:16:39+00:00",
+      "collected": "2026-12-14T13:41:39+00:00",
       "sha256": "4aa985915b4d37eabab15e52511ee3fa3fcc72d2b6707f97697d03f530be4587",
       "bytes": 60,
       "supports_check": "chk-ai-incident-exercise",
@@ -4385,7 +4361,7 @@
       "id": "E-005",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/ai_inventory_present.sh\"",
-      "collected": "2026-12-12T17:16:39+00:00",
+      "collected": "2026-12-14T13:41:39+00:00",
       "sha256": "ed3ed9962702f3c2e67f3f54795a146012ae2143141ebb35916c251f10721252",
       "bytes": 450,
       "supports_check": "chk-ai-inventory-present",
@@ -4398,9 +4374,9 @@
       "id": "E-006",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh\"",
-      "collected": "2026-12-12T17:16:39+00:00",
-      "sha256": "c463680af025a1fbbf6066458fa09289c62935a13f549b93ad1a11397c161cee",
-      "bytes": 123,
+      "collected": "2026-12-14T13:41:39+00:00",
+      "sha256": "5d0323caadef64aba649db8f3431f54516a812c3c445af7181a60db3fd15fe2b",
+      "bytes": 203,
       "supports_check": "chk-ai-keys-not-in-source",
       "supports_controls": [
         "BL-AI-03",
@@ -4412,7 +4388,7 @@
       "id": "E-007",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-12T17:16:39+00:00",
+      "collected": "2026-12-14T13:41:39+00:00",
       "sha256": "c8d52fdd20dbb7529ff1cceca2472d62e823620b380b18702e374f33e6362ab1",
       "bytes": 57,
       "supports_check": "chk-ai-supplier-terms",
@@ -4425,7 +4401,7 @@
       "id": "E-008",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/audit_logging_configured.sh\"",
-      "collected": "2026-12-12T17:16:39+00:00",
+      "collected": "2026-12-14T13:41:39+00:00",
       "sha256": "ddf8c681cb96d942c8a2bee3d640bd87085ec505172cb39c8954467aef9200b7",
       "bytes": 216,
       "supports_check": "chk-audit-logging-configured",
@@ -4438,9 +4414,9 @@
       "id": "E-009",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/authorization_enforced.sh\"",
-      "collected": "2026-12-12T17:16:39+00:00",
-      "sha256": "939508831de1a3670caa5ca9ad521d96d1b69e30a33c31091b8e18c067331ad6",
-      "bytes": 2372,
+      "collected": "2026-12-14T13:41:39+00:00",
+      "sha256": "f488188e467e45033c13cc0443ff630dfab81be98f3fa1918594a521083e3051",
+      "bytes": 2793,
       "supports_check": "chk-authorization-enforced",
       "supports_controls": [
         "BL-AC-02"
@@ -4451,7 +4427,7 @@
       "id": "E-010",
       "type": "attestation",
       "source": "attestations/chk-authorization-enforced.json",
-      "collected": "2026-12-12T17:16:39+00:00",
+      "collected": "2026-12-14T13:41:39+00:00",
       "sha256": "f988987932445fbb309079c7c062b5f5ecb774f7b508b4abef4c33c21911591b",
       "bytes": 381,
       "supports_check": "chk-authorization-enforced",
@@ -4464,7 +4440,7 @@
       "id": "E-011",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/branch_protection.sh\"",
-      "collected": "2026-12-12T17:16:39+00:00",
+      "collected": "2026-12-14T13:41:39+00:00",
       "sha256": "b1f0ffa0aa5cb696cf5efecab514091b5545734a106f203848406cbf1141ad06",
       "bytes": 100,
       "supports_check": "chk-branch-protection",
@@ -4477,7 +4453,7 @@
       "id": "E-012",
       "type": "attestation",
       "source": "attestations/chk-branch-protection.json",
-      "collected": "2026-12-12T17:16:39+00:00",
+      "collected": "2026-12-14T13:41:39+00:00",
       "sha256": "36ad8d8e207ff9237248d8d2a135986da265415f19b39598cb535859e95d6b4c",
       "bytes": 356,
       "supports_check": "chk-branch-protection",
@@ -4490,7 +4466,7 @@
       "id": "E-013",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/data_provenance_recorded.sh\"",
-      "collected": "2026-12-12T17:16:39+00:00",
+      "collected": "2026-12-14T13:41:39+00:00",
       "sha256": "9f21797d6dac57d571f3ad0684c151f0ea024375de2499373f1a5a8a5736a2c8",
       "bytes": 445,
       "supports_check": "chk-data-provenance-recorded",
@@ -4503,7 +4479,7 @@
       "id": "E-014",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/dependency_scan.sh\"",
-      "collected": "2026-12-12T17:16:39+00:00",
+      "collected": "2026-12-14T13:41:40+00:00",
       "sha256": "a2c2cbe27228a7238bc9347095658be72e4c32772abe8b8ce7f5168dafe09101",
       "bytes": 299,
       "supports_check": "chk-dependency-scan",
@@ -4516,7 +4492,7 @@
       "id": "E-015",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/encryption_at_rest.sh\"",
-      "collected": "2026-12-12T17:16:39+00:00",
+      "collected": "2026-12-14T13:41:40+00:00",
       "sha256": "a92368777bb275425a8cc5c636b09a298ab6e663be059eb4d2acf0e6ed5e7e2a",
       "bytes": 524,
       "supports_check": "chk-encryption-at-rest",
@@ -4529,7 +4505,7 @@
       "id": "E-016",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/guardrail_logging_configured.sh\"",
-      "collected": "2026-12-12T17:16:39+00:00",
+      "collected": "2026-12-14T13:41:40+00:00",
       "sha256": "39dbc28a2edcc47d8d3cb5985839325c37271eeaa1d90dda8d505dc3abf7f716",
       "bytes": 358,
       "supports_check": "chk-guardrail-logging-configured",
@@ -4542,7 +4518,7 @@
       "id": "E-017",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/iac_present.sh\"",
-      "collected": "2026-12-12T17:16:39+00:00",
+      "collected": "2026-12-14T13:41:40+00:00",
       "sha256": "ada0aa0c9ea01e866b9c42bd050ba17649cfed06e00723ad3b8bd32f3491152d",
       "bytes": 159,
       "supports_check": "chk-iac-present",
@@ -4555,7 +4531,7 @@
       "id": "E-018",
       "type": "attestation",
       "source": "attestations/chk-ir-exercise-evidence.json",
-      "collected": "2026-12-12T17:16:39+00:00",
+      "collected": "2026-12-14T13:41:40+00:00",
       "sha256": "f2e1b3e749076b1adcfb9ee8d28937877dfe26e8cf4a6126d438fe72cc1dbc5e",
       "bytes": 274,
       "supports_check": "chk-ir-exercise-evidence",
@@ -4568,7 +4544,7 @@
       "id": "E-019",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/least_functionality.sh\"",
-      "collected": "2026-12-12T17:16:39+00:00",
+      "collected": "2026-12-14T13:41:40+00:00",
       "sha256": "bd39132f3df26dce7c71450b3bf86d5a68bc194c6eada8b9853c7f529fea3f72",
       "bytes": 434,
       "supports_check": "chk-least-functionality",
@@ -4581,7 +4557,7 @@
       "id": "E-020",
       "type": "attestation",
       "source": "attestations/chk-log-review-cadence.json",
-      "collected": "2026-12-12T17:16:39+00:00",
+      "collected": "2026-12-14T13:41:40+00:00",
       "sha256": "d5fe4336a70d57d9f96334efe4e2e6894608d17bfef03aaec40d5f6e2926645c",
       "bytes": 356,
       "supports_check": "chk-log-review-cadence",
@@ -4594,7 +4570,7 @@
       "id": "E-021",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/mfa_enforced.sh\"",
-      "collected": "2026-12-12T17:16:40+00:00",
+      "collected": "2026-12-14T13:41:40+00:00",
       "sha256": "8bd3ccf6727ed3926c32f7507d3841c2f3dee7d5ee820a7ae38d58860c8353f9",
       "bytes": 428,
       "supports_check": "chk-mfa-enforced",
@@ -4607,7 +4583,7 @@
       "id": "E-022",
       "type": "attestation",
       "source": "attestations/chk-mfa-enforced.json",
-      "collected": "2026-12-12T17:16:40+00:00",
+      "collected": "2026-12-14T13:41:40+00:00",
       "sha256": "4e644d32626fdcfe0ddc5de6bf2d4b5bbc15a1d3553ad4c17d7a9a83c8dd9cc5",
       "bytes": 231,
       "supports_check": "chk-mfa-enforced",
@@ -4620,7 +4596,7 @@
       "id": "E-023",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/model_registry_versioned.sh\"",
-      "collected": "2026-12-12T17:16:40+00:00",
+      "collected": "2026-12-14T13:41:40+00:00",
       "sha256": "6a7529106091303819547d5e0df9ebb39549711fb125975bcafe8ff7b116ea77",
       "bytes": 317,
       "supports_check": "chk-model-registry-versioned",
@@ -4633,9 +4609,9 @@
       "id": "E-024",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh\"",
-      "collected": "2026-12-12T17:16:40+00:00",
-      "sha256": "2c2aca7abaa0b5b9600addc2c3c05b966bbb45299ee8ac8716058929f2d6b9c9",
-      "bytes": 114,
+      "collected": "2026-12-14T13:41:40+00:00",
+      "sha256": "a86fde4fde955b35c4fe02a305007a8bac37f6802c2528e4715172df485cffab",
+      "bytes": 194,
       "supports_check": "chk-no-secrets-in-repo",
       "supports_controls": [
         "BL-IA-02"
@@ -4646,9 +4622,9 @@
       "id": "E-025",
       "type": "attestation",
       "source": "attestations/chk-policy-approved.json",
-      "collected": "2026-12-12T17:16:40+00:00",
-      "sha256": "d4b9b68e7f58ca0fb4aba37f20948c1764849d427bf638c890285c5e69174b85",
-      "bytes": 598,
+      "collected": "2026-12-14T13:41:40+00:00",
+      "sha256": "732d262343e24bcd29730d5735acadbf70b1455de1199ab20246622c3d9dedca",
+      "bytes": 724,
       "supports_check": "chk-policy-approved",
       "supports_controls": [
         "BL-PL-01"
@@ -4659,7 +4635,7 @@
       "id": "E-026",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/prompts_version_controlled.sh\"",
-      "collected": "2026-12-12T17:16:40+00:00",
+      "collected": "2026-12-14T13:41:40+00:00",
       "sha256": "bb2eea120a72445c63955404d92edece0e9b0713c7ca3a3d6abce615fd67fdfa",
       "bytes": 239,
       "supports_check": "chk-prompts-version-controlled",
@@ -4672,7 +4648,7 @@
       "id": "E-027",
       "type": "attestation",
       "source": "attestations/chk-remediation-sla.json",
-      "collected": "2026-12-12T17:16:40+00:00",
+      "collected": "2026-12-14T13:41:40+00:00",
       "sha256": "bdb336ea53dc9b6c07d8e231898dcfa613b78ff86708b2d88ddff077a48a4e1d",
       "bytes": 431,
       "supports_check": "chk-remediation-sla",
@@ -4685,7 +4661,7 @@
       "id": "E-028",
       "type": "attestation",
       "source": "attestations/chk-restore-test-evidence.json",
-      "collected": "2026-12-12T17:16:40+00:00",
+      "collected": "2026-12-14T13:41:40+00:00",
       "sha256": "a7cd861af07d1daa923149eafb6bd9fc80cc5b10819898315ad59224be054380",
       "bytes": 292,
       "supports_check": "chk-restore-test-evidence",
@@ -4698,9 +4674,9 @@
       "id": "E-029",
       "type": "attestation",
       "source": "attestations/chk-shadow-ai-detection.json",
-      "collected": "2026-12-12T17:16:40+00:00",
-      "sha256": "2180cb8f52e7875f406339340f806bf40b09b3d3c5cf990733646c2b97a1b59d",
-      "bytes": 519,
+      "collected": "2026-12-14T13:41:40+00:00",
+      "sha256": "15313be48acc11bc6024c967171c75b2539d0f5f08cec3026c391a168e2284c9",
+      "bytes": 583,
       "supports_check": "chk-shadow-ai-detection",
       "supports_controls": [
         "BL-AI-07"
@@ -4711,7 +4687,7 @@
       "id": "E-030",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/tls_minimum_version.sh\"",
-      "collected": "2026-12-12T17:16:40+00:00",
+      "collected": "2026-12-14T13:41:40+00:00",
       "sha256": "0dcede5f624fb26932f7e3f25948f49c6593beaa2b0e7c3e1d56996708db2061",
       "bytes": 381,
       "supports_check": "chk-tls-minimum-version",
@@ -4721,16 +4697,5 @@
       "retention_days": 400
     }
   ],
-  "caveat": "Per-standard results describe control coverage evidenced by this run. They are not a statement of compliance with any standard, and the crosswalk they rest on is marked 'seed'.",
-  "oscal_package": {
-    "oscal_version": "1.2.3",
-    "directory": "/tmp/pub9-oscal",
-    "documents": [
-      "system-security-plan.json",
-      "assessment-plan.json",
-      "assessment-results.json",
-      "plan-of-action-and-milestones.json"
-    ],
-    "structural_problems": []
-  }
+  "caveat": "Per-standard results describe control coverage evidenced by this run. They are not a statement of compliance with any standard, and the crosswalk they rest on is marked 'seed'."
 }

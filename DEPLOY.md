@@ -1,23 +1,24 @@
 # Deploying this repository as thebaselinefoundation.org
 
 The site and the adoption kit are the same repository, so publishing the site publishes
-the files. Every path in this repo is served verbatim; nothing is transformed or hidden.
+the files. Every file git tracks is served verbatim, except the tooling and CI files listed
+under *What is excluded* below; nothing is transformed.
 
 ## Where it is hosted, and how it is published
 
 `thebaselinefoundation.org` runs on **Namecheap shared hosting (cPanel)**, not GitHub
-Pages. **Publishing is automated:** a push to `main` deploys the site, gated on four
-checks. Nobody is in the loop, so the gates are the loop.
+Pages. **Publishing is automated:** every merge to `main` deploys the site, through the
+gates listed below. Nobody is in the loop, so the gates are the loop.
 
 | | |
 |---|---|
 | cPanel | `https://thebaselinefoundation.org:2083/` (server `premium71.web-hosting.com`) |
-| Account | `orlictyo` — the same account hosts orlinsky.com and several other domains |
-| Document root | `/home/orlictyo/thebaselinefoundation.org` |
+| Account | a shared hosting account that also hosts other, unrelated sites |
+| Document root | `thebaselinefoundation.org/`, in the hosting account's home folder |
 | Deploy | `.github/workflows/deploy.yml`, on push to `main` |
 | Credential | a cPanel **FTP sub-account** scoped to the document root, in the `production` environment |
 
-`public_html` on that account is **orlinsky.com**, a different site. The sub-account
+`public_html` on that account is a different, unrelated site. The sub-account
 cannot reach it, which is most of the point.
 
 ### Why an FTP sub-account and not the cPanel password
@@ -52,16 +53,22 @@ workflow has two jobs on two separate machines:
    OSCAL validation through compliance-trestle. A site that fails the tooling it
    publishes has no business being published by it.
 2. **Preflight** (`tools/preflight-deploy.py`) refuses to publish a bundle that contains
-   anything credential-shaped *in a file of any type*, any file named like a key
+   anything matching its credential patterns *in a file of any type* (the file states what
+   they cannot see), any file named like a key
    (`.pem`, `.key`, `.env`, `id_rsa`…), that is missing `.htaccess` or the entry point,
    that includes `tools/` or `.github/`, or whose version strings disagree. There is no
    warning level: a gate that can be ignored is not a gate. A credential published to a
    public web root cannot be unpublished, because it has already been fetched.
-3. **Same bundle.** The publish job's digest must equal the validate job's.
+3. **Same bundle, still current.** The publish job's digest must equal the validate
+   job's, and the commit being published must still be the head of `main` — so a re-run
+   of an old deploy cannot put old code back over newer code. The head is read with an
+   unauthenticated `git ls-remote`, which works because the repository is public; if it
+   ever goes private, every deploy will stop at this step until it is given a token.
+   The bundle is also searched for the deploy password itself before anything is sent.
 4. **Right directory.** Before writing anything, the publish job reads
    `.well-known/baseline.json` through the FTP account and checks it names Baseline
    Foundation and this site. cPanel defaults a new FTP account to a folder under
-   `public_html`, which on this hosting account is **orlinsky.com**; one wrong field would
+   `public_html`, which on this hosting account is another live site; one wrong field would
    otherwise mirror Baseline over another live site. If the account reaches anything
    else, the run stops having written nothing.
 5. **Explicit FTPS with no downgrade.** `ftp://` with `ftp:ssl-force` (AUTH TLS on port
@@ -69,20 +76,36 @@ workflow has two jobs on two separate machines:
    data channel too, `ssl:verify-certificate` refuses an unverified peer. The password
    reaches lftp through `LFTP_PASSWORD`, so it never appears in a command line or the
    process table.
-6. **The live site is verified** (`tools/verify-deployment.py`): the published files are
-   fetched back and compared byte-for-byte with what was sent, media types are checked so
-   a missing `.htaccess` is caught, and `tools/` is confirmed *absent* — where "could not
-   reach it" counts as a failure, not as absent. A deploy that reports success because
+6. **The live site is verified** (`tools/verify-deployment.py`): every file in the
+   bundle is fetched back and compared byte-for-byte (`.htaccess`, which Apache never
+   serves, is the one file it cannot fetch), media types are checked on a sample so a
+   missing `.htaccess` is caught, and every file git tracks under `tools/` and `.github/`,
+   and `DEPLOY.md`, is confirmed *absent* — only 403, 404 or 410 count, and "could not
+   reach it" is a failure, not absence. It does not list the server, so a file an older
+   release left there is not seen. A deploy that reports success because
    the upload did not error has checked the transport, not the result.
 
-Every one of these is held by `tools/selftest_deploy.py`, which runs on every push and
-fails if any is removed. Each of its checks was mutation-tested: break the line, watch
-the self-test fail.
+Each of these is held by `tools/selftest_deploy.py`, which runs on every pull request and
+every push to `main`. Where it can, it runs the gate rather than reading it: each gate
+step's shell is extracted from the workflow and executed against inputs it must accept and
+inputs it must refuse. It is itself tested: `tools/selftest_mutations.py` breaks one
+protection at a time in a scratch copy, and the self-test must report every one. That
+shows the self-test catches those breakages, not that no other breakage exists. Three
+independent reviews in 0.7.4 found 44 it had missed, which is why the list is long.
+
+Two limits the self-test cannot remove. The required `validate` check that guards `main`
+is defined by files in the pull request it is judging — the workflow, `tools/selftest.sh`
+and the self-tests themselves — so a pull request that weakens the check is judged by the
+weakened check; the defence is that every change is read before it merges. And the reference validator runs over this repository with `--fail-on never`:
+it must *execute* cleanly, but this repository's own exceptions do not fail the build,
+because they are recorded honestly rather than hidden.
 
 ### What is excluded, and why
 
 `tools/build-site-bundle.sh` is the single definition, used by CI and by hand so the two
-cannot drift. `tools/` is excluded because the check scripts contain the literal
+cannot drift. It ships the files git tracks, read from the working tree, so an untracked
+file cannot ship by being present; it refuses to build if a tracked file is missing, if
+the folder is not a git checkout, or if the repository has a submodule. `tools/` is excluded because the check scripts contain the literal
 credential patterns they hunt for, and the host's upload scanner treats them as malware —
 it quarantined an upload once already. The toolkit is served from GitHub instead, and
 `.well-known/baseline.json` points there.
@@ -92,15 +115,16 @@ it quarantined an upload once already. The toolkit is served from GitHub instead
 Done once, by a person, because it creates a credential:
 
 1. **cPanel → FTP Accounts.** Create an account with directory
-   `/home/orlictyo/thebaselinefoundation.org` and a generated password. cPanel pre-fills
+   `thebaselinefoundation.org` in the account's home folder and a generated password. cPanel pre-fills
    the directory with a folder under `public_html` — **replace it**; `public_html` is
-   orlinsky.com. Note the full username — cPanel qualifies it, e.g.
+   another site. Note the full username — cPanel qualifies it, e.g.
    `deploy@thebaselinefoundation.org`.
 2. **GitHub → Settings → Environments → `production`.** The environment already exists:
    GitHub creates it automatically the first time a workflow names it, with **no branch
    restriction**. Open it, and under *Deployment branches and tags* choose *Selected
-   branches and tags* and add `main`. The workflow also refuses other refs itself, but
-   this is what stops the credential being handed to anything else.
+   branches and tags* and add `main`. **This rule is the control.** A branch runs its own
+   copy of the workflow, so a check written in the workflow can be edited away on that
+   branch; the workflow's own `main`-only conditions stop accidents, not a branch author.
 3. Under that environment, add three **environment** secrets (not repository secrets):
    `CPANEL_FTP_HOST` (`premium71.web-hosting.com` — the server's own name, which its TLS
    certificate matches), `CPANEL_FTP_USER` (the full qualified username),
@@ -133,7 +157,7 @@ python3 tools/verify-deployment.py /tmp/site     # same check CI uses
 ```
 
 The previous `index.html` from before automation is kept at
-`/home/orlictyo/_site-backups/`.
+`_site-backups/` in the hosting account's home folder.
 
 ### What the deploy does not do
 
@@ -141,8 +165,8 @@ It does not delete. `mirror --reverse` uploads and overwrites, but a file remove
 this repository stays on the server until someone removes it by hand. That is deliberate:
 cPanel keeps its own files in a document root — AutoSSL's `.well-known/acme-challenge/`,
 `cgi-bin/`, `error_log` — and a mirror that deleted whatever it did not send would break
-certificate renewal. The verifier checks named files, so a stale file elsewhere is not
-caught. When a page is retired from the repo, retire it from the server too.
+certificate renewal. The verifier checks every file in the bundle, so a file left on the
+server that is no longer in the bundle is not caught. When a page is retired from the repo, retire it from the server too.
 
 ## Repository
 
@@ -203,9 +227,11 @@ grep -rl 'github.com/baseline-foundation/baseline' . \
 | `/catalog/crosswalk.json`, `/catalog/upstream.json` | mappings and version pins |
 | `/schema/*.schema.json` | check, artifact and crosswalk schemas |
 | `/checks/` | rendered registry (`index.html`) plus each `chk-*.json` |
-| `/tools/baseline-validate.py` | reference validator |
 | `/brand/` | marks, contact sheet and usage rules |
 | `/CHANGELOG.md`, `/ADOPTING.md`, `/README.md` | docs |
+
+The toolkit (`tools/`) is not served from this site — see *What is excluded*. It is at
+`github.com/baseline-foundation/baseline/tree/main/tools`.
 
 Markdown files are served raw, not rendered — as `text/plain` via `.htaccess` on cPanel,
 or because `.nojekyll` is set on GitHub Pages. That is the right trade: adopters fetching
@@ -240,7 +266,8 @@ Also make sure `CONTACT_EMAIL` is a mailbox that exists before the page goes liv
   pins in `catalog/upstream.json` against upstream releases, and opens a dated review
   issue. Sources without a machine-readable release feed get a manual-verification
   prompt rather than a silent pass.
-- `.github/workflows/self-validate.yml` runs on every push: parses every JSON file,
+- `.github/workflows/self-validate.yml` runs on every pull request and every push to
+  `main`: parses every JSON file,
   checks that every crosswalk-referenced check exists, and runs the reference validator
   over this repository so the published tooling is always known to execute.
 - After a review, update `verification.last_verified` in `catalog/upstream.json`, the

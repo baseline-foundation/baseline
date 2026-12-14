@@ -1,14 +1,7 @@
 #!/usr/bin/env bash
+# Exit 0 pass, 1 fail, 2 inconclusive. The scan, what it matches and what it does not
+# search are in _secret_scan.py and in checks/chk-ai-keys-not-in-source.json.
 set -uo pipefail
-. "${BASELINE_HOME:?BASELINE_HOME not set}/tools/checks/_lib.sh"
-command -v git >/dev/null 2>&1 || { echo "INCONCLUSIVE: git not on PATH"; exit 2; }
-git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "INCONCLUSIVE: not a git work tree, so no file list can be read — an empty list is not an absence of files"; exit 2; }
-PAT='sk-[A-Za-z0-9]{20,}|sk-ant-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|(OPENAI|ANTHROPIC|COHERE|MISTRAL|HUGGINGFACE|GEMINI|GROQ)_API_KEY[[:space:]]*[:=][[:space:]]*["'"'"'][^"'"'"'${<]{12,}'
-hits=0
-while IFS= read -r f; do
-  case "$f" in *.lock|*.sum|*.min.js|*.map|attestations/*|evidence/*) continue ;; esac
-  baseline_is_output_path "$f" && continue
-  if grep -InE "$PAT" -- "$f" 2>/dev/null | grep -vE 'EXAMPLE|PLACEHOLDER|CHANGEME|REDACTED|xxx|\$\{|<[A-Z_]+>'; then hits=$((hits+1)); fi
-done < <(git ls-files)
-[ "$hits" -gt 0 ] && { echo "FAIL: $hits file(s) contain an AI provider credential"; exit 1; }
-echo "PASS: no AI provider credentials in $(git ls-files | wc -l | tr -d ' ') tracked files"
+command -v python3 >/dev/null 2>&1 || { echo "INCONCLUSIVE: python3 not available"; exit 2; }
+command -v git >/dev/null 2>&1 || { echo "INCONCLUSIVE: git not available"; exit 2; }
+exec python3 "${BASELINE_HOME:?BASELINE_HOME not set}/tools/checks/_secret_scan.py" ai

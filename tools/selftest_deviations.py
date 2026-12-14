@@ -24,7 +24,9 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FAKE_KEY = "sk-" + "a" * 32
+# Mixes letters and digits, as a real key does: the scanner ignores "sk-aaaa…", which
+# reads as a word, not a key.
+FAKE_KEY = "sk-" + "a1B2c3D4" * 4
 
 
 def main() -> int:

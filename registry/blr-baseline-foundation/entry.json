@@ -3,10 +3,10 @@
   "subject": "baseline",
   "boundary": "The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from.",
   "tier": "attested",
-  "run_finished": "2026-12-12T17:16:40+00:00",
+  "run_finished": "2026-12-14T13:41:40+00:00",
   "artifact": "https://thebaselinefoundation.org/registry/blr-baseline-foundation/artifact.json",
-  "artifact_sha256": "d08e1135a6bd50f4bfc5178e999f897ac8828289998417fcfb3c3075728cd5a9",
-  "protocol_version": "0.1.1",
+  "artifact_sha256": "e6cb4a53b9923098302a1da33a926e064aa941b7512bb99c2788cdc17222a44b",
+  "protocol_version": "0.1.2",
   "crosswalk_version": "0.2.0",
   "crosswalk_status": "seed",
   "executor": {
@@ -18,9 +18,9 @@
     "satisfied": 10,
     "exceptions": 6,
     "deviations_accepted": 0,
-    "not_applicable": 9,
+    "not_applicable": 8,
     "awaiting_attestation": 0,
-    "not_tested": 1,
+    "not_tested": 2,
     "no_check_defined": 0,
     "frameworks": [
       "hipaa_security_rule",
@@ -32,7 +32,7 @@
       "soc2_tsc"
     ]
   },
-  "stale_after": "2027-03-12",
+  "stale_after": "2027-03-14",
   "organization": "Baseline Foundation",
   "report": "https://thebaselinefoundation.org/registry/blr-baseline-foundation/report.md"
 }

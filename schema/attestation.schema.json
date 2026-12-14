@@ -19,7 +19,7 @@
     "attested_by": {
       "type": "string",
       "minLength": 3,
-      "description": "A named human and their role — 'Dana Okafor, Head of Platform'. Not a team, not a system, not an email alias. Someone has to be answerable for this."
+      "description": "A named human and their role — 'Dana Okafor, Head of Platform'. Not a team, not a system, not an email alias. Someone has to be answerable for this. A published record may show the role instead of the name (Protocol 3.6), saying so, when the organization keeps a non-public signatory record naming the human and discloses it on request."
     },
     "attested_on": {
       "type": "string",

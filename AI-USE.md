@@ -1,7 +1,7 @@
 # AI acceptable use — Baseline Foundation
 
-**Version 1.0 · 2026-12-11 · Approved by: Ari Orlinsky, Maintainer**
-Review period: 12 months. Next review due 2027-12-11.
+**Version 1.1 · 2026-12-14 · Approved by: the Maintainer**
+Review period: 12 months. Next review due 2027-12-14.
 
 Baseline publishes ten controls covering AI governance. A project that asks others to
 declare how they use AI, and does not declare its own, is asking for a courtesy it will
@@ -11,8 +11,18 @@ nobody reads governs nothing.
 ## 1. What is used
 
 The specification, the crosswalk, the check registry, the reference tooling and the
-published site are written **with AI assistance** — currently Anthropic's Claude, used
-interactively by the maintainer.
+published site are written **with AI assistance** — currently Anthropic's Claude. It is used
+in three ways:
+
+- **Interactively,** by the maintainer, in conversation.
+- **As a working agent.** Claude edits files, runs the self-test, and commits and pushes to
+  working branches, through GitHub access the maintainer grants. It does not merge to
+  `main`; only the maintainer does. That is a practice, not something GitHub enforces: with
+  one maintainer, `main` requires a pull request and a passing check but no approving review
+  (BL-CM-02).
+- **As an independent reviewer.** Before the maintainer proposes a change for merge, his
+  practice is to have a separate Claude agent that did not write it look for what is false
+  in it. Its findings go to him. The repository does not enforce this.
 
 This is disclosed rather than inventoried under BL-AI-01, because the assistance is used
 *to build* the system and is not a component *of* it. Nothing in the boundary calls a
@@ -26,35 +36,54 @@ produces their evidence.
 - Writing and refactoring tooling code, check scripts and schemas.
 - Proposing crosswalk mappings **as candidates for review** — never as settled.
 - Research into upstream standards, always resolved against the primary source.
+- Drafting the Foundation's statements, under §4.
+- Reviewing changes it did not write, as an independent reviewer.
 
 ## 3. What it may not be used for
 
-- **Deciding a control's result.** No judgment check is ever answered by a model. Every
-  attestation in `attestations/` names a human who examined the evidence.
-- **Writing an implementation statement.** Those are assertions the organization makes to
-  an assessor; one invented from what the code appears to do is worse than an absent one.
-- **Justifying an exclusion.** A `not_applicable` entry is a claim with consequences and
-  requires a person to stand behind it.
-- **Handling credentials, or acting on the hosting account or registrar without the
-  maintainer approving the specific action.**
+- **Deciding a result.** No model answers a judgment check or decides whether a control is
+  met. Every attestation in `attestations/` is given by the person who examined the evidence.
+  Under Protocol §3.6 it shows that person's role, and the Foundation's non-public
+  signatory record names them.
+- **Handling credentials.** No model is told, types or stores a password for the
+  system's accounts: GitHub, cPanel, the FTP account or the registrar. The maintainer
+  enters them himself. The agent reaches the repository only through the GitHub connection
+  the maintainer set up; the tool environment holds that connection's token, and the agent
+  never types or stores it.
+- **Merging to `main`.** Only the maintainer merges.
+- **Acting on the hosting account or registrar** without the maintainer approving the
+  specific action.
 
-## 4. Review
+## 4. Statements the Foundation makes
 
-Every line in this repository is reviewed by the maintainer before it is committed,
-regardless of how it was drafted. Authorship by a model is not a defence for a mistake and
-does not transfer responsibility: the maintainer owns everything published here.
+Implementation statements, attestation wording, not-applicable and deviation reasons, and
+boundary text may be drafted with AI assistance. A model may propose the words. It may not
+decide what is true. The maintainer checks each draft against the evidence, corrects it, and
+adopts the final wording. From then on the statement is the maintainer's, and he answers
+for it.
+
+A security baseline should not need a specialist to write every sentence. It needs one
+accountable person, named in the Foundation's records if not on its site, who has read each statement, understands what it claims, and stands behind it.
+
+## 5. Review
+
+Every change reaches `main` only through a pull request, which the maintainer merges after
+the self-test passes. He approves each change before merging it, however it was drafted,
+and reads the independent reviewer's findings. Authorship by a model is not a defence for a
+mistake and does not transfer responsibility: the maintainer owns everything published here.
 
 The crosswalk is marked `status: "seed"` and `review_required: true` precisely because
 mappings drafted this way have not yet been through independent expert review. That label
 is not modesty; it is the honest state of the artifact.
 
-## 5. Who this applies to
+## 6. Who this applies to
 
-Everyone with commit rights to `baseline-foundation/baseline`. Today that is one person.
+Everyone with commit rights to `baseline-foundation/baseline`, and any AI agent working
+through access they grant. Today that is one person.
 A second maintainer accepts this document as a condition of merge rights, and BL-CM-02
 stays an open exception until there is one.
 
-## 6. Changes
+## 7. Changes
 
 This document is version controlled. Material changes increment the version and reset the
 review date. The attestation for `chk-ai-acceptable-use` cites a specific version; if this
