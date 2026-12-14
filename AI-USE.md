@@ -1,6 +1,6 @@
 # AI acceptable use — Baseline Foundation
 
-**Version 1.1 · 2026-12-13 · Approved by: Ari Orlinsky, Maintainer**
+**Version 1.1 · 2026-12-13 · Approved by: the Maintainer**
 Review period: 12 months. Next review due 2027-12-13.
 
 Baseline publishes ten controls covering AI governance. A project that asks others to

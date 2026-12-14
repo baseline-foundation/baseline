@@ -7,7 +7,7 @@ name: deploy the site
 #
 #  1. The credential is a cPanel FTP SUB-ACCOUNT whose home directory is the site's
 #     document root. It cannot read or write anything else in the hosting account —
-#     not orlinsky.com, not datumweather.com, not mail, not databases. The main cPanel
+#     not the account's other sites, not mail, not databases. The main cPanel
 #     password is never used here and must never be put in a secret.
 #  2. It lives in the `production` GitHub Environment, not in repository secrets, and
 #     that environment is restricted to the `main` branch. THAT SETTING IS THE CONTROL.
@@ -216,7 +216,7 @@ jobs:
           esac
 
       # Read before write. If the FTP account's directory is wrong — cPanel's default puts
-      # it under public_html, which is orlinsky.com — this fails having written nothing.
+      # it under public_html, which is another live site — this fails having written nothing.
       - name: Confirm the FTP account points at Baseline's document root
         env:
           FTP_HOST: ${{ secrets.CPANEL_FTP_HOST }}
@@ -238,7 +238,7 @@ jobs:
           " || {
             echo "::error::could not read .well-known/baseline.json through this FTP account."\
                  "Either the login failed, or the account's directory is not"\
-                 "/home/orlictyo/thebaselinefoundation.org. Nothing was written."
+                 "this site's folder in the hosting account. Nothing was written."
             exit 1
           }
           python3 - "$RUNNER_TEMP/target.json" <<'PY'

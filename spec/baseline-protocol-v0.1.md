@@ -1,6 +1,6 @@
 # The Baseline Protocol
 
-**Version 0.1.1 · 2026-12-11 · Status: draft for public comment**
+**Version 0.1.2 · 2026-12-14 · Status: draft for public comment**
 Published by the Baseline Foundation · <https://thebaselinefoundation.org>
 Licensed CC BY 4.0. Implementations are not required to be licensed to anyone.
 
@@ -80,6 +80,13 @@ a deterministic one.
 3.5 A judgment check with no attestation MUST report `requires-attestation`. An
 attestation MUST name the human, carry a date, and cite at least one piece of evidence,
 or it is `inconclusive`.
+
+3.6 A published record MAY show an attester by role rather than by name, where naming a
+private individual in public is not appropriate. Where it does: the attestation MUST say so;
+the organization MUST keep a non-public signatory record naming the human behind each such
+attestation, with its date; and it MUST disclose that record to an assessor or relying party
+on request. The human is still named and still answerable; the name is simply not
+published. A role with no signatory record behind it is not an attestation.
 
 ---
 
@@ -296,7 +303,7 @@ denotes Attested; the two-check mark denotes Certified.
 
 ## 9. Conformance
 
-An implementation conforms to Protocol 0.1.1 when it:
+An implementation conforms to Protocol 0.1.2 when it:
 
 1. resolves controls from a published catalog and states the crosswalk version used;
 2. distinguishes deterministic from judgment checks, and never converts one to the other;

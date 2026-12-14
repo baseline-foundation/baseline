@@ -268,6 +268,21 @@ and the restore-test attestation no longer say the site is deployed by hand. BL-
 attestation record a new review that covers Claude's GitHub App. DEPLOY.md no longer says
 preflight catches anything credential-shaped.
 
+**Changed — Protocol 0.1.2: an attester may be shown by role (§3.6).** An attestation must
+still name the human who gives the answer, but a published record may show the role
+instead, where naming a private individual in public is not appropriate. The attestation
+says so, the organization keeps a non-public signatory record naming the human behind each
+one, and it discloses that record to an assessor or relying party on request. The human is
+still named and answerable; the name is not published. A role with no signatory record
+behind it is not an attestation. Optional: adopters who name their attesters change nothing.
+
+**Changed — the maintainer is no longer named in public files.** The Foundation's
+attestations, `baseline-scope.json`, `AI-USE.md`, the registry record and the published
+examples show "Maintainer" under §3.6; the signatory record is kept privately. `DEPLOY.md`,
+the deploy workflow and a deploy test no longer name the hosting account's username, its
+home path or the other sites it hosts. Earlier releases and the repository's commit history
+still carry the name; this change does not rewrite history.
+
 ## [0.7.3] — 2026-12-12
 
 **Three implementation statements in the Foundation's own record said things that were not

@@ -976,7 +976,7 @@ else:
     before = len(problems)
     gate_case(TARGET, good, True, "Baseline's own document root", target_file(ours))
     gate_case(TARGET, good, False, "another site's directory",
-              target_file('{"organization": "Someone else", "site": "https://orlinsky.com"}'))
+              target_file('{"organization": "Someone else", "site": "https://another-site.example"}'))
     gate_case(TARGET, good, False, "an unreadable target file", target_file("{not json"))
     gate_case(TARGET, good, False, "a target file with no site field",
               target_file('{"organization": "Baseline Foundation"}'))

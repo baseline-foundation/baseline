@@ -13,12 +13,12 @@ gates listed below. Nobody is in the loop, so the gates are the loop.
 | | |
 |---|---|
 | cPanel | `https://thebaselinefoundation.org:2083/` (server `premium71.web-hosting.com`) |
-| Account | `orlictyo` — the same account hosts orlinsky.com and several other domains |
-| Document root | `/home/orlictyo/thebaselinefoundation.org` |
+| Account | a shared hosting account that also hosts other, unrelated sites |
+| Document root | `thebaselinefoundation.org/`, in the hosting account's home folder |
 | Deploy | `.github/workflows/deploy.yml`, on push to `main` |
 | Credential | a cPanel **FTP sub-account** scoped to the document root, in the `production` environment |
 
-`public_html` on that account is **orlinsky.com**, a different site. The sub-account
+`public_html` on that account is a different, unrelated site. The sub-account
 cannot reach it, which is most of the point.
 
 ### Why an FTP sub-account and not the cPanel password
@@ -68,7 +68,7 @@ workflow has two jobs on two separate machines:
 4. **Right directory.** Before writing anything, the publish job reads
    `.well-known/baseline.json` through the FTP account and checks it names Baseline
    Foundation and this site. cPanel defaults a new FTP account to a folder under
-   `public_html`, which on this hosting account is **orlinsky.com**; one wrong field would
+   `public_html`, which on this hosting account is another live site; one wrong field would
    otherwise mirror Baseline over another live site. If the account reaches anything
    else, the run stops having written nothing.
 5. **Explicit FTPS with no downgrade.** `ftp://` with `ftp:ssl-force` (AUTH TLS on port
@@ -115,9 +115,9 @@ it quarantined an upload once already. The toolkit is served from GitHub instead
 Done once, by a person, because it creates a credential:
 
 1. **cPanel → FTP Accounts.** Create an account with directory
-   `/home/orlictyo/thebaselinefoundation.org` and a generated password. cPanel pre-fills
+   `thebaselinefoundation.org` in the account's home folder and a generated password. cPanel pre-fills
    the directory with a folder under `public_html` — **replace it**; `public_html` is
-   orlinsky.com. Note the full username — cPanel qualifies it, e.g.
+   another site. Note the full username — cPanel qualifies it, e.g.
    `deploy@thebaselinefoundation.org`.
 2. **GitHub → Settings → Environments → `production`.** The environment already exists:
    GitHub creates it automatically the first time a workflow names it, with **no branch
@@ -157,7 +157,7 @@ python3 tools/verify-deployment.py /tmp/site     # same check CI uses
 ```
 
 The previous `index.html` from before automation is kept at
-`/home/orlictyo/_site-backups/`.
+`_site-backups/` in the hosting account's home folder.
 
 ### What the deploy does not do
 
