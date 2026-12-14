@@ -2,12 +2,12 @@
   "check": "chk-ai-acceptable-use",
   "answer": "yes",
   "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
-  "attested_on": "2026-12-13",
+  "attested_on": "2026-12-14",
   "evidence": [
     {
-      "description": "AI-USE.md version 1.1, approved 2026-12-13 by the maintainer, review period 12 months. States how AI assistance is used (interactively, as a working agent on branches, and as an independent reviewer) and what it may not be used for: deciding a control result, handling credentials, merging to main, or acting on the hosting account or registrar without the maintainer approving the specific action. Statements, attestation wording and exclusion, deviation and boundary text may be drafted with AI assistance, but the maintainer checks and adopts the final wording, and authorship by a model transfers no responsibility.",
+      "description": "AI-USE.md version 1.1, approved 2026-12-14 by the maintainer, review period 12 months. States how AI assistance is used (interactively, as a working agent on branches, and as an independent reviewer) and what it may not be used for: deciding a control result, handling credentials, merging to main, or acting on the hosting account or registrar without the maintainer approving the specific action. Statements, attestation wording and exclusion, deviation and boundary text may be drafted with AI assistance, but the maintainer checks and adopts the final wording, and authorship by a model transfers no responsibility.",
       "location": "AI-USE.md",
-      "collected_on": "2026-12-13"
+      "collected_on": "2026-12-14"
     },
     {
       "description": "Everyone in scope has seen it: commit rights are held by one person, the author and approver of the document, and the AI agent working through access he grants is bound by it.",

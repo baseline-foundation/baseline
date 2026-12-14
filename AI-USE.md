@@ -1,7 +1,7 @@
 # AI acceptable use — Baseline Foundation
 
-**Version 1.1 · 2026-12-13 · Approved by: the Maintainer**
-Review period: 12 months. Next review due 2027-12-13.
+**Version 1.1 · 2026-12-14 · Approved by: the Maintainer**
+Review period: 12 months. Next review due 2027-12-14.
 
 Baseline publishes ten controls covering AI governance. A project that asks others to
 declare how they use AI, and does not declare its own, is asking for a courtesy it will
@@ -42,8 +42,9 @@ produces their evidence.
 ## 3. What it may not be used for
 
 - **Deciding a result.** No model answers a judgment check or decides whether a control is
-  met. Every attestation in `attestations/` names the person who examined the evidence and
-  gave the answer.
+  met. Every attestation in `attestations/` is given by the person who examined the evidence.
+  Under Protocol §3.6 it shows that person's role, and the Foundation's non-public
+  signatory record names them.
 - **Handling credentials.** No model is told, types or stores a password for the
   system's accounts: GitHub, cPanel, the FTP account or the registrar. The maintainer
   enters them himself. The agent reaches the repository only through the GitHub connection
@@ -61,8 +62,8 @@ decide what is true. The maintainer checks each draft against the evidence, corr
 adopts the final wording. From then on the statement is the maintainer's, and he answers
 for it.
 
-A security baseline should not need a specialist to write every sentence. It needs a named
-person who has read each statement, understands what it claims, and stands behind it.
+A security baseline should not need a specialist to write every sentence. It needs one
+accountable person, named in the Foundation's records if not on its site, who has read each statement, understands what it claims, and stands behind it.
 
 ## 5. Review
 

@@ -17,8 +17,7 @@
   "roles": [
     {
       "id": "maintainer",
-      "title": "Maintainer",
-      "party": "Name held in the Foundation's signatory record, disclosed on request"
+      "title": "Maintainer"
     }
   ],
   "components": [
@@ -40,7 +39,7 @@
   ],
   "implementation": {
     "BL-AC-01": {
-      "statement": "The access list is one organization owner, the maintainer, and one installed GitHub App, Claude, through which Claude pushes working branches (AI-USE.md section 1). Reviewed on 2026-12-13, after the app was added; the review at the organization's creation on 2026-12-11 found the owner alone, with no outside collaborators or deploy keys. No recurring review cadence is defined yet; the attestation expires 2027-06-30 to force the next one.",
+      "statement": "The access list for the repository is one organization owner, the maintainer, and one installed GitHub App, Claude, through which Claude pushes working branches (AI-USE.md section 1). Reviewed on 2026-12-13, after the app was added; the review at the organization's creation on 2026-12-11 found the owner alone, with no outside collaborators or deploy keys. The published site can also be written by the FTP account the deploy uses, which is limited to the site's folder, and by the hosting account's holder, the maintainer; neither was part of this review, which covered GitHub only. No recurring review cadence is defined yet; the attestation expires 2027-06-30 to force the next one.",
       "responsible_role": "maintainer",
       "status": "partial"
     },
@@ -60,7 +59,7 @@
       "status": "partial"
     },
     "BL-AI-09": {
-      "statement": "AI-USE.md version 1.1, approved 2026-12-13, states how AI assistance is used: interactively, as a working agent that commits to branches, and as an independent reviewer. It bars a model from deciding a control result, handling credentials, merging to main, and acting on the hosting account or registrar without the maintainer approving the specific action. It allows statements, attestation wording and exclusion, deviation and boundary text to be drafted with AI assistance, provided the maintainer checks each against the evidence and adopts the final wording, and it states that authorship by a model transfers no responsibility. Everyone in scope has seen it: one person holds commit rights, and the AI agent working through access he grants is bound by it.",
+      "statement": "AI-USE.md version 1.1, approved 2026-12-14, states how AI assistance is used: interactively, as a working agent that commits to branches, and as an independent reviewer. It bars a model from deciding a control result, handling credentials, merging to main, and acting on the hosting account or registrar without the maintainer approving the specific action. It allows statements, attestation wording and exclusion, deviation and boundary text to be drafted with AI assistance, provided the maintainer checks each against the evidence and adopts the final wording, and it states that authorship by a model transfers no responsibility. Everyone in scope has seen it: one person holds commit rights, and the AI agent working through access he grants is bound by it.",
       "responsible_role": "maintainer",
       "status": "implemented"
     },

@@ -79,7 +79,7 @@ a deterministic one.
 
 3.5 A judgment check with no attestation MUST report `requires-attestation`. An
 attestation MUST name the human, carry a date, and cite at least one piece of evidence,
-or it is `inconclusive`.
+or it is `inconclusive`. A published record may show the human by role (§3.6).
 
 3.6 A published record MAY show an attester by role rather than by name, where naming a
 private individual in public is not appropriate. Where it does: the attestation MUST say so;

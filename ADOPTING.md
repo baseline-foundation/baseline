@@ -146,13 +146,17 @@ Judgment checks wait for a human. Create `attestations/<check-id>.json` (templat
 ```
 
 An attestation with no named human, no date, or no cited evidence is `inconclusive`,
-not a pass. That is deliberate. The only two answers are `yes` and `no` — scoping a
+not a pass. The validator checks that someone is named; it cannot check that the name
+belongs to a real, answerable person, which is the attester's responsibility. A published
+record may show the attester's role instead of their name (Protocol §3.6), if the
+attestation says so and the organization keeps a non-public signatory record naming the
+person, disclosed to an assessor or relying party on request. That is deliberate. The only two answers are `yes` and `no` — scoping a
 control out is a separate claim, made once in `not_applicable` with a justification, so
 that the same claim cannot be made in two places for two different reasons.
 
 **Answering `no` is worth doing.** It produces an exception with an owner and a due date,
-which is a stronger record than leaving the control untested. Five of the Foundation's own
-eleven attestations say no.
+which is a stronger record than leaving the control untested. Six of the Foundation's own
+twelve attestations say no.
 
 ### When a deterministic check cannot run where you assess
 

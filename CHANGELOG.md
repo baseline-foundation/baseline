@@ -3,7 +3,7 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
-## [0.7.4] — 2026-12-13
+## [0.7.4] — 2026-12-14
 
 **An independent review of 0.7.2 and 0.7.3 found that several of their claims were wrong,
 and that the self-test they relied on was weaker than it said.** The reviewer was a
@@ -14,7 +14,7 @@ draft's claims were overstated in the very way the first review had objected to,
 the self-test missed 18 of 20 real breakages it tried. The third found 17 of 18 more, mostly
 through gaps in how the self-test ran the gates. The fourth found no way for a bad bundle
 to reach the site, but found five more untested breakages, more detector cases and five
-false claims, and its check of the fixes found two more of each. All four rounds are folded in here. The
+false claims, and its check of the fixes found two more of each. Those four rounds are folded in here; the later reviews of this release are described below. The
 maintainer has asked for a review like this before any change is proposed for merge. That
 is a practice he follows, not something the repository enforces.
 
@@ -227,7 +227,8 @@ phrase, and file paths with such a name before a colon, were mangled. A redacted
 `<redacted private key>`: it used to be a key header followed by `<redacted>`, which the
 secret checks and preflight then matched in any report that quoted it. Preflight's allowance
 for that string never worked, because the matched header does not include the marker. The
-published examples are 0.6.0 output and are left as they were.
+published examples are 0.6.0 output; only the maintainer's name in them has been replaced
+(see below).
 
 **Changed — the deploy self-test builds its fake credentials at run time.** Once fixed, the
 secret check failed on this repository's own test fixtures: a private key header, a token
@@ -278,10 +279,12 @@ behind it is not an attestation. Optional: adopters who name their attesters cha
 
 **Changed — the maintainer is no longer named in public files.** The Foundation's
 attestations, `baseline-scope.json`, `AI-USE.md`, the registry record and the published
-examples show "Maintainer" under §3.6; the signatory record is kept privately. `DEPLOY.md`,
-the deploy workflow and a deploy test no longer name the hosting account's username, its
-home path or the other sites it hosts. Earlier releases and the repository's commit history
-still carry the name; this change does not rewrite history.
+examples show the Maintainer role under §3.6, saying so; the signatory record is kept
+privately. The scope's role no longer names a person, so reports and OSCAL output show the
+role alone. `DEPLOY.md`, the deploy workflow and a deploy test no longer name the hosting
+account's username, its home path or the other sites it hosts. Earlier releases and the
+repository's commit history still identify the maintainer and the hosting account; this
+release does not rewrite history.
 
 ## [0.7.3] — 2026-12-12
 

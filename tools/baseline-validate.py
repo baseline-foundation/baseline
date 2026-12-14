@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Baseline reference validator (Protocol v0.1.0).
+Baseline reference validator (Protocol v0.1.2).
 
 Runs the check registry against a repository from OUTSIDE the build, rolls results
 up to controls and then to every standard those controls map to, and writes one

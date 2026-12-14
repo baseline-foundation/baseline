@@ -15,6 +15,6 @@
       "collected_on": "2026-12-11"
     }
   ],
-  "scope_note": "The review is genuine but small: one person and one app. It did not itemise the Claude app's permissions, and outside collaborators and deploy keys were last checked on 2026-12-11. No recurring review cadence is yet defined; that is a weaker position than this 'yes' suggests on its own, and it is why the next review date is recorded as an expiry on this attestation rather than left open.",
+  "scope_note": "The review covered GitHub: one person and one app. It did not itemise the Claude app's permissions, and outside collaborators and deploy keys were last checked on 2026-12-11. The published site can also be written by the deploy's FTP account and by the hosting account's holder; those were not reviewed here. No recurring review cadence is yet defined; that is a weaker position than this 'yes' suggests on its own, and it is why the next review date is recorded as an expiry on this attestation rather than left open.",
   "expires": "2027-06-30"
 }
