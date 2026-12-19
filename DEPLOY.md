@@ -270,6 +270,10 @@ Also make sure `CONTACT_EMAIL` is a mailbox that exists before the page goes liv
   `main`: parses every JSON file,
   checks that every crosswalk-referenced check exists, and runs the reference validator
   over this repository so the published tooling is always known to execute.
+- `.github/workflows/release.yml` publishes the GitHub Release for the version in
+  `VERSION` (tag `vX.Y.Z`, notes from `.github/releases/vX.Y.Z.md`) once the deploy of
+  that version has succeeded. Releases are published by this workflow, not by hand, so
+  the release page shows GitHub's bot rather than a person's account.
 - After a review, update `verification.last_verified` in `catalog/upstream.json`, the
   version block in `index.html`, and `CHANGELOG.md`.
 
@@ -281,3 +285,5 @@ Also make sure `CONTACT_EMAIL` is a mailbox that exists before the page goes liv
 - [ ] version strings agree: `VERSION`, `index.html` footer, `.well-known/baseline.json`,
       `crosswalk.json`, `CHANGELOG.md`
 - [ ] no `github.com/baseline-foundation/baseline` placeholders remain
+- [ ] release notes written at `.github/releases/vX.Y.Z.md` (no personal names); the
+      release workflow publishes them after the deploy succeeds
