@@ -1,0 +1,77 @@
+name: publish the GitHub Release
+
+# After the site has deployed successfully from main, publishes a GitHub Release for the
+# version in VERSION, tagged vX.Y.Z, with the notes in .github/releases/vX.Y.Z.md.
+#
+# Why a workflow and not a person: a release published by hand shows the maintainer's
+# account on the public release page. One published here shows GitHub's own bot.
+# Adopters "Watch -> Releases" to hear about new versions, and adopter tooling (for
+# example a daily briefing that reads /VERSION from the site) links to the tag.
+#
+#  - It runs only after "deploy the site" succeeded for a push to main, so a release is
+#    never announced for a version the live site does not have. It can also be started
+#    by hand from main (workflow_dispatch).
+#  - It does nothing if the release already exists. A version with no notes file fails
+#    loudly, so a release cannot go out with empty notes.
+#  - It holds no secrets. Its token may write releases and tags in this repository only
+#    (contents: write); every other permission is none.
+
+on:
+  workflow_run:
+    workflows: ["deploy the site"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: github-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: publish the release for VERSION
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+
+      - name: Publish the release if it does not exist yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TARGET_SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+        run: |
+          version="$(tr -d '[:space:]' < VERSION)"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "VERSION is '$version', not a release number X.Y.Z"
+            exit 1
+          fi
+          tag="v$version"
+          notes=".github/releases/$tag.md"
+          if gh release view "$tag" --repo "$REPO" >/dev/null 2>&1; then
+            echo "$tag already has a release; nothing to do."
+            exit 0
+          fi
+          if [ ! -s "$notes" ]; then
+            echo "No release notes at $notes. Add them in the release's pull request."
+            exit 1
+          fi
+          # If the tag already exists, gh uses it as it is and ignores --target.
+          gh release create "$tag" --repo "$REPO" --target "$TARGET_SHA" \
+            --title "Baseline $version" --notes-file "$notes"
+          echo "Published $tag."
