@@ -9,10 +9,11 @@
 #
 # So: before concluding there is nothing to scan, look for components by other means.
 set -uo pipefail
-command -v git >/dev/null 2>&1 || exit 2
+. "${BASELINE_HOME:?BASELINE_HOME not set}/tools/checks/_lib.sh"
+command -v git >/dev/null 2>&1 || { echo "INCONCLUSIVE: git not on PATH"; exit 2; }
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "INCONCLUSIVE: not a git work tree, so no file list can be read"; exit 2; }
 
-files=$(git ls-files || true)
+files=$(git -c core.quotePath=false ls-files || true)
 lock=$(printf '%s\n' "$files" | grep -E '(package-lock\.json|yarn\.lock|pnpm-lock\.yaml|poetry\.lock|requirements\.txt|Pipfile\.lock|go\.sum|Cargo\.lock|composer\.lock|Gemfile\.lock|Package\.resolved|Podfile\.lock|gradle\.lockfile)$' || true)
 manifest=$(printf '%s\n' "$files" | grep -E '(^|/)(package\.json|pyproject\.toml|Pipfile|go\.mod|Cargo\.toml|composer\.json|Gemfile|pom\.xml|build\.gradle(\.kts)?|Podfile|Package\.swift)$' || true)
 
@@ -48,9 +49,10 @@ code=$(printf '%s\n' "$files" | grep -vE '(^|/)(vendor|node_modules|third_party)
 # canonical URL as an unpinned dependency.
 remote=""
 if [ -n "$code" ]; then
-  remote=$(grep -rInE \
-    '<script[^>]+src=["'"'"']https?://|<link[^>]*rel=["'"'"'](stylesheet|preload|modulepreload)["'"'"'][^>]*href=["'"'"']https?://|<link[^>]*href=["'"'"']https?://[^>]*rel=["'"'"'](stylesheet|preload|modulepreload)["'"'"']|@import[[:space:]]+(url\()?["'"'"']?https?://' \
-    -- $code 2>/dev/null | head -20 || true)
+  remote=$(baseline_search "$code" -rInE \
+    '<script[^>]+src=["'"'"']https?://|<link[^>]*rel=["'"'"'](stylesheet|preload|modulepreload)["'"'"'][^>]*href=["'"'"']https?://|<link[^>]*href=["'"'"']https?://[^>]*rel=["'"'"'](stylesheet|preload|modulepreload)["'"'"']|@import[[:space:]]+(url\()?["'"'"']?https?://') \
+    || baseline_search_failed
+  remote=$(printf '%s\n' "$remote" | awk 'NF' | sed -n '1,20p')
 fi
 vendored=$(printf '%s\n' "$files" | grep -E '\.min\.(js|css)$|(^|/)(vendor|third_party|libs?)/' || true)
 native=$(printf '%s\n' "$files" | grep -E '\.xcodeproj/|\.xcworkspace/|(^|/)Package\.swift$|(^|/)Podfile$|(^|/)\.gitmodules$|(^|/)Cartfile$' || true)

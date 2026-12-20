@@ -2,8 +2,8 @@
 set -uo pipefail
 command -v git >/dev/null 2>&1 || { echo "INCONCLUSIVE: git not on PATH"; exit 2; }
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "INCONCLUSIVE: not a git work tree, so no file list can be read — an empty list is not an absence of files"; exit 2; }
-train=$(git ls-files | grep -iE '(train|fine[-_]?tun|dataset|corpus)' | head -5 || true)
-prov=$(git ls-files | grep -iE '((data[-_]provenance|datasets?|data[-_]cards?)\.(json|ya?ml)|DATASETS?\.md|data[-_]card.*\.md)$' || true)
+train=$(git -c core.quotePath=false ls-files | grep -iE '(train|fine[-_]?tun|dataset|corpus)' | head -5 || true)
+prov=$(git -c core.quotePath=false ls-files | grep -iE '((data[-_]provenance|datasets?|data[-_]cards?)\.(json|ya?ml)|DATASETS?\.md|data[-_]card.*\.md)$' || true)
 if [ -z "$train" ] && [ -z "$prov" ]; then
   echo "INCONCLUSIVE: no training, fine-tuning or dataset artefacts are tracked here."
   echo "A system that calls a hosted model, or loads data from outside the repository,"

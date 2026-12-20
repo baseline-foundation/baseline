@@ -3,6 +3,108 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.7.5] — 2026-12-20
+
+**A patch from the first production adopter's feedback.** An adopter ran 0.7.4 against its
+production application and reported two false alarms from the secret check, and asked for
+a note for teams whose servers are built by scripts. This release fixes both, and four
+tooling items the 0.7.4 reviews had deferred. No change to the Protocol, the crosswalk or
+what any control requires. Two independent reviews of the drafts found ten things wrong,
+including three new false findings in the Foundation's own record and real credentials the
+first draft of the web-page fix stopped finding; they are fixed here and described below.
+
+Fixed:
+
+- **The secret checks flagged a detection pattern as a credential.** A scanner's own rule,
+  such as `'github token' => '/gh[pousr]_[A-Za-z0-9]{30,}/'`, was read as a token. A value
+  is now excused as a pattern only when both hold: it contains pattern syntax (two
+  different constructs such as a character class, `\d`, a count like `{30,}`, `(?:` or
+  `.*`, or one of them in a value wrapped in `/…/`, `#…#` or `~…~`), and what is left once
+  that syntax is removed does not itself look like a credential (its letters and digits
+  run together are fewer than eight, or do not mix the two). The first draft had only the
+  first test, and excused passwords that merely contain pattern syntax, such as
+  `C0rrect.Horse.+B4ttery[xyz]`. Patterns with long literal parts can still be flagged; a
+  deviation covers those.
+- **The secret checks flagged JavaScript inside a web page.** `const token = ++counter;`
+  in an `.html` file was read as a token. In `.html`, `.htm` and `.xhtml` files each line is
+  now split into markup and script, and only JavaScript inside an open `<script>` element
+  is code (where only quoted values count). Everything else is markup, where unquoted values
+  still count: comments, `<style>` and `<textarea>` content, a self-closing `<script/>`, a
+  script whose `type` is not JavaScript (JSON, templates, plain text), an open tag not
+  complete on one line, `<script` inside an attribute value or after other text, and
+  everything after a script on the same line. Errors go towards markup: a multi-line
+  `<script` open tag is read as markup, so its JavaScript can still raise the old false
+  alarm. Drafts of this fix read several of those cases as code and missed real values
+  there that 0.7.4 found; each is now a self-test case.
+- **The report said nothing else was excluded from source scanning, and something was.**
+  The secret checks also skip the top-level `attestations/` and `evidence/` folders and
+  files ending `.lock`, `.sum`, `.min.js` and `.map`. §1 of every report now lists those
+  rule-based skips beside the declared output paths, read from the scanner itself so the
+  two cannot drift (Protocol §6.17).
+- **A search that failed read as "nothing found" in nine other checks.** They ran
+  `grep … 2>/dev/null || true`, so a file grep could not read was silently skipped, and an
+  unquoted file list split `my app.py` into `my` and `app.py`. They now search through one
+  helper, `baseline_search` in `tools/checks/_lib.sh`, which passes each file name whole,
+  searches in batches so a large repository does not exceed the command-line limit, and
+  makes the check **inconclusive** when grep fails. A tracked file missing from the work
+  tree (deleted but not committed, or a broken symlink) is searched as staged in git's
+  index, as the secret checks do; 0.7.4 skipped it silently. File lists are read with
+  non-ASCII names unescaped: git's default turned `café.yaml` into a name that matched no
+  file, so it was skipped too (in every check that reads a file list, also in 0.7.4). Where a search only lists
+  things for the reader (`chk-authorization-enforced`'s denial rules), the result stands and
+  the output says the list could not be made. `chk-ai-inventory-present` and
+  `chk-model-registry-versioned` also read their inventory and registry whole, and are
+  inconclusive, not failed, when one cannot be read (the latter no longer needs bash 4,
+  which macOS does not ship). `chk-prompts-version-controlled` is
+  inconclusive when `ai-inventory.json` cannot be read.
+
+Added:
+
+- **ADOPTING.md: when your infrastructure is built by scripts.** The three infrastructure
+  checks read only declarative files. With none, they are inconclusive; with some (a
+  Dockerfile, a deploying workflow) they can pass on those alone while the scripts go
+  unread. The note says what evidence to give in either case: an implementation statement
+  with an attestation, or a dated export of the deployed state under `evidence/`.
+- **`release` in `.well-known/baseline.json`**, so tooling can see the published release
+  without reading `/VERSION`. The self-test now checks that it, the validator version and
+  `last_verified` agree with `VERSION`, the validator and `catalog/upstream.json`.
+  (`last_verified` is the date the upstream standards were last checked, monthly. It was
+  not stale, as an earlier note supposed: the next check is due by 2027-01-11.)
+- **Self-test gate 13** runs eleven cases across eight of those checks, with spaces (and
+  in one case non-ASCII letters) in every file name: once normally, and once with a grep that fails whenever it reads a file. The
+  second run must be inconclusive (or, for a listing, keep its answer and say so). The
+  gate also requires that this repository's own files do not look like AI client code: the
+  first draft of the gate wrote an AI client call into the self-test, and three AI checks
+  on the Foundation's own record turned from inconclusive to failed. Its fixtures are now
+  assembled at run time. (`chk-guardrail-logging-configured` is not in the gate: it is
+  inconclusive on the gate's test repositories either way. It uses the same helper.) It
+  also checks that a file deleted from the work tree is still searched, and that this
+  repository's own files pass its own secret checks: a draft of this release put a
+  JavaScript line in the self-test that the secret check read as a token.
+- **Gate 12 gains 25 cases** (patterns, passwords that contain pattern syntax, and each web
+  page case above). The secret-scanner mutations rise from 37 to 58: all 37 kept, 21 added.
+  (A draft of this release dropped five of the existing ones by accident; the second review
+  caught it.)
+- **GitHub Releases are published by a workflow** (`.github/workflows/release.yml`) after a
+  successful deploy, with notes from `.github/releases/vX.Y.Z.md`.
+
+Results can move for adopters. Two false alarms disappear. A check whose search fails is
+now inconclusive. The four AI checks now see AI code in a file whose name has a space, and
+may report a finding they did not report before. `tools/baseline-diff.py` shows what moved.
+
+Changed: validator 0.6.2 (the report change above). `examples/` is still the 0.6.0 sample
+run and says so in its header; its §1 shows the older wording.
+
+Deferred, with reasons:
+
+- **The validator does not yet check Protocol §3.6** (a role-only attester must point to a
+  signatory record). Telling a role from a name in free text is guesswork; it needs a
+  structured field, which is a Protocol change. It goes with the next one, alongside the
+  attestation `supersedes` field.
+- **`chk-ai-keys-not-in-source` lists BL-IA-02, but the crosswalk does not map it there.**
+  Settling it changes the crosswalk, so it goes with crosswalk 0.3.0 and the two new
+  controls the adopter proposed.
+
 ## [0.7.4] — 2026-12-14
 
 **An independent review of 0.7.2 and 0.7.3 found that several of their claims were wrong,

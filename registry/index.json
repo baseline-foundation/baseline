@@ -3,16 +3,16 @@
   "schema": "https://thebaselinefoundation.org/registry/schema.json",
   "registry_version": "0.2.0",
   "status": "open for Attested entries. Certified entries additionally require an independent assessor's sign-off, and the Partner Network that would supply one does not exist yet — so none can be issued, and saying so is cheaper than explaining it later",
-  "updated": "2026-12-14",
+  "updated": "2026-12-20",
   "entries": [
     {
       "id": "blr-baseline-foundation",
       "subject": "baseline",
       "boundary": "The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from.",
       "tier": "attested",
-      "run_finished": "2026-12-14T13:41:40+00:00",
+      "run_finished": "2026-12-20T01:42:17+00:00",
       "artifact": "https://thebaselinefoundation.org/registry/blr-baseline-foundation/artifact.json",
-      "artifact_sha256": "e6cb4a53b9923098302a1da33a926e064aa941b7512bb99c2788cdc17222a44b",
+      "artifact_sha256": "ff5e1f6d4367ab0f0bff0ab5e7b71b96261c41ef64abf8c895f1338d343f6058",
       "protocol_version": "0.1.2",
       "crosswalk_version": "0.2.0",
       "crosswalk_status": "seed",
@@ -39,7 +39,7 @@
           "soc2_tsc"
         ]
       },
-      "stale_after": "2027-03-14",
+      "stale_after": "2027-03-20",
       "organization": "Baseline Foundation",
       "report": "https://thebaselinefoundation.org/registry/blr-baseline-foundation/report.md"
     }

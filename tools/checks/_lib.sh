@@ -25,6 +25,59 @@ baseline_is_output_path() {
   return 1
 }
 
+# Search the files in a newline-separated list. Prints what grep prints and returns 0
+# whether or not anything matched; returns 2 if grep failed or could not read a file.
+#
+#   hits=$(baseline_search "$files" -rIlE 'pattern') || baseline_search_failed
+#
+# Until 0.7.5 checks ran `grep ... -- $files 2>/dev/null || true`: a search that failed read
+# as "nothing found", and an unquoted list split file names at spaces, so "my app.py" was
+# searched as "my" and "app.py". Each name here is passed as one argument.
+#
+# A tracked file that is not in the work tree (deleted but not yet committed, or a symlink
+# to nothing) is searched as it is staged in git's index, under its own name, as the secret
+# checks do: the record names a commit, and what the index holds is what that commit and
+# the next one contain. Files on disk are searched in batches of 500, so a large repository
+# does not exceed the system's limit on the length of one command line.
+#
+# File lists must come from `git -c core.quotePath=false ls-files`: by default git escapes
+# non-ASCII names ("caf\303\251.yaml"), which name no file.
+#
+# Do not pipe the output into head inside the substitution: head closing early can stop
+# grep with SIGPIPE, which is an error. Trim afterwards.
+baseline_search() {
+  local list="$1" f rc worst=0 i
+  shift
+  local -a files=() gone=()
+  while IFS= read -r f; do
+    [ -z "$f" ] && continue
+    if [ -e "$f" ]; then files+=("$f"); else gone+=("$f"); fi
+  done <<< "$list"
+  for ((i = 0; i < ${#files[@]}; i += 500)); do
+    rc=0
+    grep "$@" -- "${files[@]:i:500}" || rc=$?
+    [ "$rc" -gt 1 ] && worst=2
+  done
+  # Read into a variable first, not piped: grep -l and -q stop reading at the first match,
+  # and under pipefail the writer's SIGPIPE would count as a failed search.
+  local blob
+  for f in ${gone[@]+"${gone[@]}"}; do
+    blob=$(git cat-file blob ":$f") || { worst=2; continue; }
+    rc=0
+    grep -H --label="$f" "$@" - <<< "$blob" || rc=$?
+    [ "$rc" -gt 1 ] && worst=2
+  done
+  return "$worst"
+}
+
+# What a check says when baseline_search failed. Finding nothing in files that could not
+# be read is not an absence.
+baseline_search_failed() {
+  echo "INCONCLUSIVE: a search could not read every file it was given (grep's error is"
+  echo "recorded with this output), so finding nothing there would not mean nothing is there."
+  exit 2
+}
+
 # Files that declare how a system is provisioned or configured — infrastructure as code,
 # container and orchestration definitions, platform manifests.
 #
@@ -68,18 +121,20 @@ baseline_uses_ai() {
 
   # 1. Declared as a dependency.
   local manifests
-  manifests=$(printf '%s\n' $files | grep -E '(^|/)(package\.json|requirements[^/]*\.txt|pyproject\.toml|Pipfile|go\.mod|Gemfile|pom\.xml|build\.gradle(\.kts)?|composer\.json|Cargo\.toml)$' || true)
-  [ -n "$manifests" ] && hits=$(grep -rIlEi "$names" -- $manifests 2>/dev/null || true)
+  manifests=$(printf '%s\n' "$files" | grep -E '(^|/)(package\.json|requirements[^/]*\.txt|pyproject\.toml|Pipfile|go\.mod|Gemfile|pom\.xml|build\.gradle(\.kts)?|composer\.json|Cargo\.toml)$' || true)
+  if [ -n "$manifests" ]; then
+    hits=$(baseline_search "$manifests" -rIlEi "$names") || return 2
+  fi
 
   # 2. Imported, required, or constructed in source.
   local code
-  code=$(grep -rIlEi \
+  code=$(baseline_search "$files" -rIlEi \
     "(^|[[:space:]])(import|from|require\(|use)[[:space:]].*($names)|\
 new[[:space:]]+(OpenAI|Anthropic)\(|\
 (OpenAI|Anthropic|AsyncOpenAI|AsyncAnthropic)\(|\
 boto3\.client\([\"']bedrock|\
-aiplatform\.|azure\.ai\.(inference|openai)" \
-    -- $files 2>/dev/null || true)
+aiplatform\.|azure\.ai\.(inference|openai)") || return 2
 
-  printf '%s\n%s\n' "$hits" "$code" | grep -v '^$' | sort -u | head -5
+  # awk and sed read all their input, so nothing here can be stopped by SIGPIPE.
+  printf '%s\n%s\n' "$hits" "$code" | awk 'NF' | sort -u | sed -n '1,5p'
 }
