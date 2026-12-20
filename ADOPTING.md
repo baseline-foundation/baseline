@@ -182,6 +182,45 @@ the check's own output saying why it could not run stays in the record. It is st
 assertion: it rests on the named person having run it, and on the stated conditions still
 holding. Write the real command.
 
+### When your infrastructure is built by scripts
+
+Three checks look at infrastructure: `chk-iac-present`, `chk-least-functionality` and
+`chk-encryption-at-rest`. They read only declarative files: Terraform, CloudFormation,
+Kubernetes manifests (under `k8s/` or named `*deployment.yaml`), Compose files, Dockerfiles
+and the like; `chk-encryption-at-rest` reads `.tf`, YAML and JSON files for a declared
+datastore. `chk-iac-present` also accepts a CI workflow that deploys. None of them reads a
+shell or CLI script, so servers built by reviewed scripts are invisible to them. What you
+see depends on what else the repository holds:
+
+- **No declarative files at all:** the checks come back **inconclusive**. That is correct:
+  nothing in the repository states the resulting configuration in a form a check can test.
+- **Some declarative files beside the scripts:** `chk-iac-present` can **pass** on a
+  Dockerfile or on a workflow that runs the scripts, and `chk-least-functionality` can pass
+  on a Dockerfile, on those files alone. A pass then says nothing about what the scripts
+  set — a script that opens port 22 to the world is not read. (`chk-encryption-at-rest`
+  passes only on a declared datastore, so it usually stays inconclusive.)
+
+Either way, when scripts build the servers, give evidence for those controls another way,
+whatever the checks say:
+
+- **An implementation statement plus an attestation.** Say in the control's statement that
+  the scripts in a named folder build the infrastructure, how a change to them is reviewed,
+  and what they set (open ports, encryption, logging). Answer the check with an attestation
+  that cites the scripts and the review. Where the check is inconclusive, the record then
+  reads **Examine**. Where it passed, the validator records the pass and does not read the
+  attestation, so the statement must say plainly that the pass covers only the declarative
+  files, and the export below is what an assessor should look at for the rest.
+- **The deployed state, exported.** Most platforms can export what is actually running —
+  for example AWS Config, `aws ec2 describe-security-groups`, `gcloud ... describe` or
+  `az ... show`. Commit a dated export under `evidence/` and cite it from the attestation, or
+  record it with `out_of_band` (above) if it was collected elsewhere. This is stronger than
+  the scripts alone: it shows what is there, not what was meant to be there. **Scrub it
+  first:** exports can carry environment variables, user data and keys, and the secret
+  checks do not search `evidence/`.
+
+Moving to a declarative tool later turns these back into tests, with no change on
+Baseline's side.
+
 ## 5. Close gaps, then re-run — don't re-audit
 
 Each `fail` is tied to one control and one piece of evidence. Fix it, re-run, and the

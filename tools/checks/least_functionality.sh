@@ -7,7 +7,7 @@ git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "INCONCLUSIVE: not
 # This used to match any .yaml in the repository, so it would search a test workflow for
 # world-open ingress, find none, and pass. Finding no violations in files that could not
 # contain one is not evidence of least functionality.
-iac=$(baseline_infra_files "$(git ls-files || true)")
+iac=$(baseline_infra_files "$(git -c core.quotePath=false ls-files || true)")
 if [ -z "$iac" ]; then
   echo "INCONCLUSIVE: no infrastructure declarations are tracked here, so there is no"
   echo "declared service or port surface to inspect. A system provisioned elsewhere and a"
@@ -17,8 +17,9 @@ if [ -z "$iac" ]; then
   exit 2
 fi
 
-open=$(grep -rInE '(0\.0\.0\.0/0|"::/0"|::/0)' -- $iac 2>/dev/null | grep -viE '(egress|outbound|#|//)' || true)
-mgmt=$(grep -rInE '^[[:space:]]*EXPOSE[[:space:]]+(22|23|3389|5432|3306|6379|27017|9200)\b' -- $iac 2>/dev/null || true)
+open=$(baseline_search "$iac" -rInE '(0\.0\.0\.0/0|"::/0"|::/0)') || baseline_search_failed
+open=$(printf '%s\n' "$open" | grep -viE '(egress|outbound|#|//)' | awk 'NF' || true)
+mgmt=$(baseline_search "$iac" -rInE '^[[:space:]]*EXPOSE[[:space:]]+(22|23|3389|5432|3306|6379|27017|9200)\b') || baseline_search_failed
 
 fail=0
 if [ -n "$open" ]; then echo "FAIL: world-open ingress declared:"; echo "$open" | head -10; fail=1; fi

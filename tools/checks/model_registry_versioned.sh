@@ -6,10 +6,10 @@ set -uo pipefail
 command -v git >/dev/null 2>&1 || { echo "INCONCLUSIVE: git not on PATH"; exit 2; }
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "INCONCLUSIVE: not a git work tree, so no file list can be read — an empty list is not an absence of files"; exit 2; }
 
-files=$(git ls-files | grep -vE '(^|/)(vendor|node_modules|third_party)/' || true)
+files=$(git -c core.quotePath=false ls-files | grep -vE '(^|/)(vendor|node_modules|third_party)/' || true)
 [ -z "$files" ] && { echo "INCONCLUSIVE: no tracked files"; exit 2; }
 
-uses_ai=$(baseline_uses_ai "$files")
+uses_ai=$(baseline_uses_ai "$files") || baseline_search_failed
 if [ -z "$uses_ai" ]; then
   echo "INCONCLUSIVE: no AI client library is referenced in tracked source, so there is no"
   echo "model whose version this check could expect to find pinned. If nothing in scope"
@@ -27,7 +27,10 @@ if [ -z "$reg" ]; then
   exit 1
 fi
 
-python3 -I - $reg <<'PY'
+# One argument per file, so a name with a space stays whole.
+reg_files=()
+while IFS= read -r f; do [ -n "$f" ] && reg_files+=("$f"); done <<< "$reg"
+python3 -I - "${reg_files[@]}" <<'PY'
 import json, sys, os
 
 PLACEHOLDER = {"", "none", "n/a", "na", "null", "nil", "tbd", "todo", "pending",
@@ -62,6 +65,9 @@ problems, inconclusive, entries_seen = [], [], 0
 for path in sys.argv[1:]:
     try:
         doc, note = load(path)
+    except OSError as exc:
+        inconclusive.append(f"{path}: cannot be read here ({exc.strerror})")
+        continue
     except Exception as exc:
         problems.append(f"{path}: unparseable ({exc})")
         continue
@@ -126,7 +132,7 @@ if problems:
         print(f"  {p}")
     sys.exit(1)
 if inconclusive:
-    print("INCONCLUSIVE: the registry could not be parsed")
+    print("INCONCLUSIVE: the registry could not be read or parsed")
     for p in inconclusive:
         print(f"  {p}")
     sys.exit(2)

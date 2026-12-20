@@ -7,10 +7,10 @@ set -uo pipefail
 command -v git >/dev/null 2>&1 || { echo "INCONCLUSIVE: git not on PATH"; exit 2; }
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "INCONCLUSIVE: not a git work tree, so no file list can be read — an empty list is not an absence of files"; exit 2; }
 
-files=$(git ls-files | grep -vE '(^|/)(vendor|node_modules|third_party)/' || true)
+files=$(git -c core.quotePath=false ls-files | grep -vE '(^|/)(vendor|node_modules|third_party)/' || true)
 [ -z "$files" ] && { echo "INCONCLUSIVE: no tracked files"; exit 2; }
 
-uses_ai=$(baseline_uses_ai "$files")
+uses_ai=$(baseline_uses_ai "$files") || baseline_search_failed
 if [ -z "$uses_ai" ]; then
   echo "INCONCLUSIVE: no AI client library found in tracked source, so this check has"
   echo "nothing to inspect. If the system genuinely uses no model or AI service, scope the"
@@ -19,7 +19,7 @@ if [ -z "$uses_ai" ]; then
   exit 2
 fi
 
-inv=$(git ls-files | grep -iE '(^|/)ai-inventory\.json$' | head -1 || true)
+inv=$(git -c core.quotePath=false ls-files | grep -iE '(^|/)ai-inventory\.json$' | head -1 || true)
 if [ -z "$inv" ]; then
   echo "INCONCLUSIVE: this repository uses an AI service but declares no ai-inventory.json,"
   echo "so there is nothing to verify guardrails against. Declare them there — see"

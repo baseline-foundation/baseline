@@ -7,10 +7,10 @@ set -uo pipefail
 command -v git >/dev/null 2>&1 || { echo "INCONCLUSIVE: git not on PATH"; exit 2; }
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "INCONCLUSIVE: not a git work tree, so no file list can be read — an empty list is not an absence of files"; exit 2; }
 
-files=$(git ls-files | grep -vE '(^|/)(vendor|node_modules|third_party)/' || true)
+files=$(git -c core.quotePath=false ls-files | grep -vE '(^|/)(vendor|node_modules|third_party)/' || true)
 [ -z "$files" ] && { echo "INCONCLUSIVE: no tracked files"; exit 2; }
 
-uses_ai=$(baseline_uses_ai "$files")
+uses_ai=$(baseline_uses_ai "$files") || baseline_search_failed
 if [ -z "$uses_ai" ]; then
   echo "INCONCLUSIVE: no AI client library found in tracked source, so there is no prompt"
   echo "to find. Scope the control out in baseline-scope.json if the system uses no model."
@@ -30,24 +30,33 @@ if [ -n "$inv" ]; then
 import json, sys
 try:
     doc = json.load(open(sys.argv[1], encoding="utf-8"))
-except Exception:
-    sys.exit(0)
+except Exception as e:
+    print(f"{sys.argv[1]}: {e}", file=sys.stderr)
+    sys.exit(3)
+if not isinstance(doc, dict):
+    print(f"{sys.argv[1]}: holds a JSON {type(doc).__name__}, not an object", file=sys.stderr)
+    sys.exit(3)
 for p in (doc.get("prompt_sources") or []):
     print(p)
 for m in (doc.get("models") or doc.get("systems") or []):
     if isinstance(m, dict):
         for p in (m.get("prompt_sources") or []):
             print(p)
-' "$inv" 2>/dev/null || true)
+' "$inv") || {
+    echo "INCONCLUSIVE: $inv could not be read as a JSON object, so the prompt sources it declares"
+    echo "cannot be checked (the error is recorded with this output)."
+    exit 2
+  }
 fi
 
 missing=""
-for p in $declared; do
-  [ -e "$p" ] || missing="$missing $p"
-done
+while IFS= read -r p; do
+  [ -z "$p" ] && continue
+  [ -e "$p" ] || missing="$missing  $p"$'\n'
+done <<< "${declared:-}"
 if [ -n "$missing" ]; then
   echo "FAIL: ai-inventory.json names prompt sources that are not in the repository:"
-  for p in $missing; do echo "  $p"; done
+  printf '%s' "$missing"
   exit 1
 fi
 
@@ -67,11 +76,11 @@ empty=""
 while IFS= read -r f; do
   [ -z "$f" ] && continue
   [ -f "$f" ] || continue
-  [ -s "$f" ] || empty="$empty $f"
+  [ -s "$f" ] || empty="$empty  $f"$'\n'
 done <<< "$found"
 if [ -n "$empty" ]; then
   echo "FAIL: prompt artifacts are tracked but empty:"
-  for f in $empty; do echo "  $f"; done
+  printf '%s' "$empty"
   exit 1
 fi
 

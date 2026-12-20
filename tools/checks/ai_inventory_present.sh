@@ -4,12 +4,12 @@ set -uo pipefail
 command -v git >/dev/null 2>&1 || { echo "INCONCLUSIVE: git not on PATH"; exit 2; }
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "INCONCLUSIVE: not a git work tree, so no file list can be read — an empty list is not an absence of files"; exit 2; }
 
-files=$(git ls-files | grep -vE '(^|/)(vendor|node_modules|third_party)/' || true)
+files=$(git -c core.quotePath=false ls-files | grep -vE '(^|/)(vendor|node_modules|third_party)/' || true)
 [ -z "$files" ] && { echo "INCONCLUSIVE: no tracked files"; exit 2; }
 
 inv=$(printf '%s\n' "$files" | grep -iE '(ai[-_]inventory|ai/inventory|models?[-_]inventory|agents?[-_]inventory)\.(json|ya?ml|csv|md)$' || true)
 if [ -z "$inv" ]; then
-  uses_ai=$(baseline_uses_ai "$files")
+  uses_ai=$(baseline_uses_ai "$files") || baseline_search_failed
   if [ -z "$uses_ai" ]; then
     echo "INCONCLUSIVE: no AI inventory is tracked, and no AI client library is referenced"
     echo "in source either. Nothing here distinguishes a system that uses no AI from one"
@@ -24,14 +24,18 @@ if [ -z "$inv" ]; then
   echo "$uses_ai" | head -5
   exit 1
 fi
+# Each inventory is read whole (a name with a space is one file), and a file grep cannot
+# read is inconclusive, not a missing owner.
 missing=0
-for f in $inv; do
-  if ! grep -qiE '\b(owner|accountable|responsible)\b' "$f"; then
-    echo "FAIL: $f lists AI systems but names no owner"; missing=1
-  fi
-  if ! grep -qiE '\b(purpose|use|description|intended)\b' "$f"; then
-    echo "FAIL: $f names no purpose or intended use"; missing=1
-  fi
-done
+while IFS= read -r f; do
+  [ -z "$f" ] && continue
+  [ -r "$f" ] || { echo "INCONCLUSIVE: $f is tracked but cannot be read here"; exit 2; }
+  rc=0; grep -qiE '\b(owner|accountable|responsible)\b' -- "$f" || rc=$?
+  [ "$rc" -gt 1 ] && { echo "INCONCLUSIVE: $f could not be searched"; exit 2; }
+  [ "$rc" -eq 1 ] && { echo "FAIL: $f lists AI systems but names no owner"; missing=1; }
+  rc=0; grep -qiE '\b(purpose|use|description|intended)\b' -- "$f" || rc=$?
+  [ "$rc" -gt 1 ] && { echo "INCONCLUSIVE: $f could not be searched"; exit 2; }
+  [ "$rc" -eq 1 ] && { echo "FAIL: $f names no purpose or intended use"; missing=1; }
+done <<< "$inv"
 [ "$missing" -eq 1 ] && exit 1
 echo "PASS: AI inventory tracked with owner and purpose:"; echo "$inv"

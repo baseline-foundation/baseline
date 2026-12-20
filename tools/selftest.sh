@@ -90,6 +90,16 @@ cw = json.loads(pathlib.Path("catalog/crosswalk.json").read_text())
 if wk.get("crosswalk_version") != cw.get("crosswalk_version"):
     problems.append(f".well-known says crosswalk {wk.get('crosswalk_version')}, "
                     f"crosswalk.json says {cw.get('crosswalk_version')}")
+if wk.get("release") != version:
+    problems.append(f".well-known says release {wk.get('release')}, VERSION says {version}")
+vv = re.search(r'^VALIDATOR_VERSION = "([^"]+)"', pathlib.Path("tools/baseline-validate.py").read_text(), re.M)
+if not vv or wk.get("validator_version") != vv.group(1):
+    problems.append(f".well-known says validator {wk.get('validator_version')}, "
+                    f"the validator says {vv.group(1) if vv else 'nothing'}")
+up = json.loads(pathlib.Path("catalog/upstream.json").read_text()).get("verification", {})
+if wk.get("last_verified") != up.get("last_verified"):
+    problems.append(f".well-known last_verified {wk.get('last_verified')} is not the upstream "
+                    f"verification date in catalog/upstream.json ({up.get('last_verified')})")
 index = pathlib.Path("index.html").read_text()
 for label, value in (("Protocol", wk.get("protocol_version")),
                      ("Crosswalk", cw.get("crosswalk_version"))):
@@ -97,7 +107,7 @@ for label, value in (("Protocol", wk.get("protocol_version")),
         problems.append(f"index.html does not mention {label} {value}")
 print("\n".join("  FAIL " + p for p in problems) if problems
       else f"  ok   release {version}, protocol {wk.get('protocol_version')}, "
-           f"crosswalk {cw.get('crosswalk_version')} agree everywhere")
+           f"crosswalk {cw.get('crosswalk_version')}, validator {wk.get('validator_version')} agree everywhere")
 sys.exit(1 if problems else 0)
 PY
 
@@ -361,7 +371,12 @@ FALSE_ALARMS = "\n".join([
     "k = AKIA" + "IOSFODNN7EXAMPLE",
     'password = f"{FAKE_PASSWORD}"',
     "pk-reference-architecture-document-v2",
+    "    'github token' => '/gh[pousr]_[A-Za-z0-9]{30,}/',",
+    "api_token = r'^gh[pousr]_[A-Za-z0-9]{36}$'",
 ]) + "\n"
+# A web page whose inline script assigns a counter to a variable named token: a statement,
+# not a credential. Markup outside the script still counts (see the cases below).
+PAGE = "<p>status</p>\n<script>\n  const token = ++requestCounter;\n  let secret = nextId(); var password = a || b;\n</script>\n<p>done</p>\n"
 
 def git(d, *args):
     subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *args], cwd=d,
@@ -448,6 +463,31 @@ cases = [
     (NS, "a pwd, a passphrase and credentials", {"c.ini": "db_pwd = " + TOK + "\npassphrase = " + TOK + "\ncredentials = " + TOK + "\n"}, None, 1, TOK, None),
     (NS, "an INI value before a comment", {"c.ini": "password = " + PW + " ; rotated\n"}, None, 1, PW, None),
     (NS, "ordinary code that looks a little like credentials", {"src/code.py": FALSE_ALARMS}, None, 0, None, None),
+    (NS, "detection patterns in a PHP rules file", {"rules.php": FALSE_ALARMS}, None, 0, None, None),
+    (NS, "a base64 secret that begins and ends with /", {"s.py": "password = '/Q2hhbmdlTWUx" + "+YWJjZGVm/'\n"}, None, 1, "Q2hhbmdlTWUx", None),
+    (NS, "a value wrapped in slashes, with no pattern syntax", {"s.py": "password = '/Hunter+" + "Summer+Winter/'\n"}, None, 1, "Summer+Winter", None),
+    (NS, "a word password with one pattern-like piece", {"s.py": 'password = "Summer{2024}' + 'Winter"\n'}, None, 1, "{2024}Winter", None),
+    (NS, "a password with one pattern-like piece", {"s.py": "password = 'Pa55{2024}" + "Winter9x'\n"}, None, 1, "2024}Winter9x", None),
+    (NS, "inline script in a web page", {"site/page.html": PAGE}, None, 0, None, None),
+    (NS, "a quoted token in a page's script", {"page.html": "<script>\nconst token = '" + TOK + "';\n</script>\n"}, None, 1, TOK, None),
+    (NS, "a token in a one-line script element", {"page.htm": "<script>var token = '" + TOK + "';</script>\n"}, None, 1, TOK, None),
+    (NS, "an unquoted value in a page, after a script closes", {"page.html": PAGE + "<pre>\nDB_PASSWORD=" + PW + "\n</pre>\n"}, None, 1, PW, None),
+    (NS, "upper-case script tags, a spaced close tag and XHTML", {"a.xhtml": "<SCRIPT>\n  const token = ++requestCounter;\n</script >\n", "b.htm": PAGE}, None, 0, None, None),
+    (NS, "a value after a commented-out script tag", {"page.html": "<!--\n<script src='old.js'>\n-->\n<pre>\nDB_PASSWORD=" + PW + "\n"}, None, 1, PW, None),
+    (NS, "a value after a self-closing script tag", {"page.xhtml": "<script src='app.js'/>\nDB_PASSWORD=" + PW + "\n"}, None, 1, PW, None),
+    (NS, "a value in a script that is data, not JavaScript", {"page.html": "<script type='text/plain'>\nAPI_TOKEN=" + PW + "\n</script>\n"}, None, 1, PW, None),
+    (NS, "a value after a script on the same line", {"page.html": "<script>a()</script> api_token=" + PW + "\n"}, None, 1, PW, None),
+    (NS, "a value after a close tag split across lines", {"page.html": "<script>\nx()\n</script\n>\nDB_PASSWORD=" + PW + "\n"}, None, 1, PW, None),
+    (NS, "a value after a script tag inside a textarea", {"page.html": "<textarea>\n<script>\n</textarea>\nDB_PASSWORD=" + PW + "\n"}, None, 1, PW, None),
+    (NS, "a value inside a custom element named script-", {"page.html": "<script-runner>\nDB_PASSWORD=" + PW + "\n"}, None, 1, PW, None),
+    (NS, "a JavaScript type with a charset, and indented tags", {"page.html": "  <script type='text/javascript; charset=utf-8'>\n  const token = ++request" + "Counter;\n  </script>\n"}, None, 0, None, None),
+    (NS, "a value after an open tag split across lines", {"page.html": "<script\ntype='application/json'>\nDB_PASSWORD=" + PW + "\n</script>\n"}, None, 1, PW, None),
+    (NS, "a template script with > in an earlier attribute", {"page.html": "<script data-x=\"a>b\" type=\"text/template\">\nDB_PASSWORD=" + PW + "\n</script>\n"}, None, 1, PW, None),
+    (NS, "a template script with a data-type attribute first", {"page.html": "<script data-type=\"\" type=\"text/template\">\nDB_PASSWORD=" + PW + "\n</script>\n"}, None, 1, PW, None),
+    (NS, "a value after a script tag inside an attribute", {"page.html": "<div title=\"<script>\">x</div>\n<p>\nDB_PASSWORD=" + PW + "\n"}, None, 1, PW, None),
+    (NS, "a value after a script tag inside a style block", {"page.html": "<style>/* <script> */</style>\nDB_PASSWORD=" + PW + "\n"}, None, 1, PW, None),
+    (NS, "a value after an unfinished script tag", {"page.html": "<p>Add a <script\nDB_PASSWORD=" + PW + "\n"}, None, 1, PW, None),
+    (NS, "a password that contains pattern syntax", {"app.env": 'admin_password: "C0rrect.Horse.+' + 'B4ttery[xyz]"\n'}, None, 1, "B4ttery[xyz]", None),
     (NS, "a clean repository", CLEAN, None, 0, None, None),
     (AI, "an sk- key", {"f.txt": "k = " + SK + "\n"}, None, 1, SK, None),
     (AI, "an sk-proj- key in src/", {"src/ai.py": "k = '" + PROJ + "'\n"}, None, 1, PROJ, None),
@@ -557,6 +597,100 @@ PY
 # Gate 12 is itself tested: each mutation breaks one protection in the secret scanner, in a
 # scratch copy, and the gate must fail on every one.
 python3 tools/selftest_secret_mutations.py || fail=1
+
+step "13. a search that fails is never read as nothing found, and file names keep their spaces"
+# Until 0.7.5 the other source-reading checks ran `grep ... -- $files 2>/dev/null || true`:
+# a grep that could not read a file returned nothing, which read as "nothing found", and
+# the unquoted list split "my app.py" into "my" and "app.py". Each check here is run twice
+# on a repository that should pass or fail cleanly, with spaces in the file names: once
+# normally, and once with a grep that fails whenever it is asked to read a file (filtering
+# text still works). The second run must be inconclusive, or keep its answer and say the
+# search failed where the search only lists things for the reader.
+#
+# The AI fixtures are assembled at run time. Written out here, they would make this
+# repository look like an AI system to its own checks (the 0.7.5 review found exactly that).
+python3 - <<'PY' || fail=1
+import json, os, subprocess, tempfile, shutil
+home = os.getcwd()
+real_grep = shutil.which("grep")
+shim = tempfile.mkdtemp()
+with open(os.path.join(shim, "grep"), "w") as fh:
+    fh.write('#!/usr/bin/env bash\nfor a in "$@"; do [ -f "$a" ] && { echo "grep: $a: simulated read error" >&2; exit 2; }; done\n'
+             'exec ' + real_grep + ' "$@"\n')
+os.chmod(os.path.join(shim, "grep"), 0o755)
+AI_SRC = "im" + "port open" + "ai\nclient = open" + "ai.Open" + "AI()\n"
+AI_APP = {"my app.py": AI_SRC}
+INVENTORY = {"AI docs/ai-inventory.json": json.dumps({"systems": [{"name": "triage", "owner": "Ops lead", "purpose": "route mail"}]}) + "\n"}
+REGISTRY = {"ml config/model-registry.json": json.dumps({"models": [{
+    "name": "triage", "model_id": "m-1", "version": "2026-11-02", "evaluation": "evals/t.jsonl",
+    "approved_by": "Ops lead", "approved_on": "2026-11-04"}]}) + "\n"}
+INCON = "INCONCLUSIVE"
+# (check script, files, exit when grep works, exit with failing grep, text that run must show)
+cases = [
+    ("audit_logging_configured", {"logging/audit config.yaml": "fields: [actor, action, timestamp]\n"}, 0, 2, INCON),
+    ("authorization_enforced", {"policies/auth z.rego": "package authz\ndeny[msg] { true }\n"}, 0, 0, "could not be listed"),
+    ("dependency_scan", {"site/index page.html": "<p>no third-party code</p>\n"}, 0, 2, INCON),
+    ("encryption_at_rest", {"infra/main store.tf": 'resource "aws_s3_bucket" "b" {}\nsse_algorithm = "aws:kms"\n'}, 0, 2, INCON),
+    ("least_functionality", {"infra/net work.tf": 'resource "aws_security_group" "g" {}\n'}, 0, 2, INCON),
+    ("ai_inventory_present", AI_APP, 1, 2, INCON),
+    ("ai_inventory_present", {**AI_APP, **INVENTORY}, 0, 2, INCON),
+    ("model_registry_versioned", AI_APP, 1, 2, INCON),
+    ("model_registry_versioned", {**AI_APP, **REGISTRY}, 0, 2, INCON),
+    ("prompts_version_controlled", AI_APP, 1, 2, INCON),
+    ("audit_logging_configured", {"logging/café audit.yaml": "fields: [actor, action, timestamp]\n"}, 0, 2, INCON),
+]
+problems = []
+def run(check, files, path=None, remove=()):
+    with tempfile.TemporaryDirectory() as d:
+        for name, body in files.items():
+            os.makedirs(os.path.dirname(os.path.join(d, name)), exist_ok=True)
+            open(os.path.join(d, name), "w").write(body)
+        for a in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "x"]):
+            subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a], cwd=d,
+                           check=True, capture_output=True)
+        for name in remove:
+            os.remove(os.path.join(d, name))
+        env = {**os.environ, "BASELINE_HOME": home}
+        if path:
+            env["PATH"] = path + os.pathsep + env["PATH"]
+        return subprocess.run(["bash", os.path.join(home, "tools/checks", check + ".sh")],
+                              cwd=d, capture_output=True, text=True, env=env)
+for check, files, expect, expect_shim, shows in cases:
+    label = f"{check} ({', '.join(sorted(files))})"
+    r = run(check, files)
+    if r.returncode != expect:
+        problems.append(f"{label}: exit {r.returncode}, expected {expect}: {r.stdout.strip()[-160:]}")
+    r = run(check, files, shim)
+    if r.returncode != expect_shim or shows not in r.stdout or \
+            (expect_shim == 2 and not r.stdout.lstrip().startswith(INCON)):
+        problems.append(f"{label}: with a failing grep, exit {r.returncode} (expected {expect_shim}, "
+                        f"saying {shows!r}): {r.stdout.strip()[-160:]}")
+# A tracked file deleted from the work tree is still searched, as staged in the index.
+r = run("least_functionality", {"infra/main.tf": 'cidr_blocks = ["0.0.0.0/0"]\n', "infra/b.tf": "x = 1\n"},
+        remove=["infra/main.tf"])
+if r.returncode != 1 or "infra/main.tf" not in r.stdout:
+    problems.append(f"least_functionality: a world-open rule in a file deleted from the work tree "
+                    f"was not found: exit {r.returncode}: {r.stdout.strip()[-160:]}")
+shutil.rmtree(shim)
+# This repository must not look like an AI system to its own checks.
+r = subprocess.run(["bash", "-c", '. tools/checks/_lib.sh; baseline_uses_ai "$(git ls-files)"'],
+                   capture_output=True, text=True, env={**os.environ, "BASELINE_HOME": home})
+if r.returncode != 0 or r.stdout.strip():
+    problems.append("this repository's own files look like AI client code to baseline_uses_ai: "
+                    + (r.stdout.strip() or f"exit {r.returncode}"))
+# Nor may its own test data trip its own secret checks: fixtures are assembled at run time.
+for chk in ("no_secrets_in_repo", "ai_keys_not_in_source"):
+    r = subprocess.run(["bash", os.path.join(home, "tools/checks", chk + ".sh")], capture_output=True,
+                       text=True, env={**os.environ, "BASELINE_HOME": home})
+    if r.returncode != 0:
+        problems.append(f"{chk} does not pass on this repository: {r.stdout.strip()[-200:]}")
+print("\n".join("  FAIL " + p for p in problems) if problems
+      else f"  ok   {len(cases)} source-reading cases answer correctly with spaces and non-ASCII "
+           f"letters in file names, and are inconclusive when a search fails; a file deleted from "
+           f"the work tree is still searched; this repository's own files pass the secret checks and do "
+           f"not look like an AI system")
+raise SystemExit(1 if problems else 0)
+PY
 
 rm -rf "$tmp"
 printf "\n%s\n" "$([ "$fail" -eq 0 ] && echo 'SELF-TEST PASSED' || echo 'SELF-TEST FAILED')"

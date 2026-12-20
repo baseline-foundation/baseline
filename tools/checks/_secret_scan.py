@@ -21,9 +21,13 @@ deleted or cleaned in the work tree is still searched) — UTF-8, and UTF-16 or 
 byte-order mark. Other bytes are read as UTF-8 with replacement, so Latin-1 text is searched
 too. Not searched, stated rather than implied: binary files (a NUL byte in the first 8000
 bytes, judged here, not by .gitattributes), empty and intent-to-add files, submodules,
-untracked files, history before the current index, and files skipped by rule — lock, sum,
-minified and map files, attestations/, evidence/ and declared output paths. A repository
+untracked files, history before the current index, and files skipped by rule — names ending
+.lock, .sum, .min.js or .map, the top-level attestations/ and evidence/ folders, and declared
+output paths. A repository
 with unmerged entries is inconclusive: a conflicted file has no single staged content.
+
+Not counted as a credential: a value that is a detection pattern (see regex_pattern), and in
+a web page an unquoted value in JavaScript inside a script element (see script_lines).
 
 It prints the file, line, kind and the first four characters of what it finds, never more.
 The same rules mask credentials in reports: tools/baseline-validate.py imports find().
@@ -131,9 +135,45 @@ FORMAT = re.compile(r"%[sdr]|\{\}|^\{[A-Za-z_][A-Za-z0-9_]*\}$")   # "%s", "{}",
 PATH = re.compile(r"^(\.{0,2}/|~/)[A-Za-z0-9._~\-]+(/[A-Za-z0-9._~\-]*)+$|^/[a-z0-9._\-]+$")
 
 
+# A value that is a detection pattern, not a credential: a scanner's own rule such as
+# 'github token' => '/gh[pousr]_[A-Za-z0-9]{30,}/' (reported by an adopter in 0.7.4).
+#
+# Two tests, both required. First, the value holds regular-expression syntax: two different
+# constructs below, or one inside a regex delimiter (/…/, #…#, ~…~, optional flags).
+# Delimiters alone are never enough, because base64 can begin and end with "/". Second, what
+# is left once that syntax is taken out does not itself look like a credential: its letters
+# and digits, run together, are fewer than 8 or do not mix letters and digits. Without the
+# second test a password that merely contains pattern syntax, such as
+# "C0rrect.Horse.+B4ttery[xyz]", was excused (found by the 0.7.5 review). The cost is that
+# some patterns with long literal parts, such as "sk-ant-api03-[A-Za-z0-9_-]{93}", still
+# count; a deviation covers those.
+REGEX_CONSTRUCTS = [
+    re.compile(r"\[[^\]]*[A-Za-z0-9]-[A-Za-z0-9][^\]]*\]"),   # a range class: [A-Za-z0-9]
+    re.compile(r"\[[a-z]{3,}\]"),                               # a letter class: [pousr]
+    re.compile(r"\\[dDsSwWbB]"),                               # \d \D \s \S \w \W \b \B
+    re.compile(r"\{\d+(,\d*)?\}"),                             # {30} {30,} {8,64}
+    re.compile(r"\(\?(?:[:=!]|<[=!])"),                           # (?: (?= (?! (?<= (?<!
+    re.compile(r"\.[*+]\??"),                                    # .* .+ .*? .+?
+]
+DELIMITED = re.compile(r"^([/#~])(.+)\1[gimsuxyU]*$")
+
+
+def regex_pattern(v: str) -> bool:
+    n = sum(bool(rx.search(v)) for rx in REGEX_CONSTRUCTS)
+    if not (n >= 2 or (n >= 1 and DELIMITED.match(v))):
+        return False
+    rest = v
+    for rx in REGEX_CONSTRUCTS:
+        rest = rx.sub("", rest)
+    alnum = re.sub(r"[^A-Za-z0-9]", "", rest)
+    return not (len(alnum) >= 8 and re.search(r"[A-Za-z]", alnum) and re.search(r"[0-9]", alnum))
+
+
 def secret_value(v: str, min_len: int = 12) -> bool:
     """Does an assigned value look like a credential rather than a word, path or name?"""
     if len(v) < min_len or any(c.isspace() for c in v):
+        return False
+    if regex_pattern(v):
         return False
     if PLACEHOLDER.search(v) or NOT_A_VALUE.match(v) or SHELL_VAR.match(v) or FORMAT.search(v):
         return False
@@ -168,10 +208,90 @@ def merge(spans):
     return out
 
 
-def find(text: str, kind: str = "general", path: str | None = None, report: bool = False):
+# Web pages: markup outside <script> is not code (an unquoted value there is a literal), but
+# JavaScript inside a script element is, so `const token = ++counter;` in a page is a
+# statement, not a credential (reported by an adopter in 0.7.4). The scan splits each line
+# of a page into segments and marks only the JavaScript ones as code. It errs towards
+# markup, where more values count: a comment, <style> and <textarea> content, a
+# self-closing <script/>, a script whose type is not JavaScript (data, templates), an open
+# tag not complete on one line, and "<script" inside an attribute value or after other text
+# are all read as markup. (Reviews of 0.7.5 found each of these read as code at some point.)
+HTML_SUFFIXES = (".html", ".htm", ".xhtml")
+JS_TYPES = ("", "text/javascript", "application/javascript", "module", "text/ecmascript",
+            "application/ecmascript", "application/x-javascript", "text/jsx", "text/babel")
+# Where a tag may start: at the start of a line or after whitespace or ">". A "<script"
+# inside an attribute value ('title="<script>"') or after other text is not a tag.
+_AT_TAG = r"(?<![^\s>])"
+_TAGS = re.compile(_AT_TAG + r"(?:<!--|<(script|textarea|style)(?=[\s/>]|$))", re.I)
+# A complete script open tag on one line, quote-aware, so 'data-x="a>b"' does not end it.
+_SCRIPT_OPEN = re.compile(r"""<script(?:\s+[^\s=>/"']+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>"']+))?)*\s*(/?)>""", re.I)
+_ENDS = {
+    "comment": re.compile(r"-->"),
+    "textarea": re.compile(r"</textarea(?=[\s/>]|$)[^>]*>?", re.I),
+    "style": re.compile(r"</style(?=[\s/>]|$)[^>]*>?", re.I),
+    "js": re.compile(r"</script(?=[\s/>]|$)[^>]*>?", re.I),
+    "data": re.compile(r"</script(?=[\s/>]|$)[^>]*>?", re.I),
+}
+_TYPE = re.compile(r"""(?<![\w-])type\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]*))""", re.I)
+
+
+def _script_state(tag: str) -> str:
+    t = _TYPE.search(tag)
+    kind = next((g for g in t.groups() if g is not None), "") if t else ""
+    kind = kind.split(";")[0].strip().lower()          # "text/javascript; charset=utf-8"
+    return "js" if kind in JS_TYPES else "data"
+
+
+def script_lines(lines):
+    """Yield (line, segments) for a web page: segments are (start, end, is_code) and cover
+    the line. Only JavaScript inside a script element whose open tag is complete on one
+    line, not self-closing, and of a JavaScript type, is code. Anything else stays markup."""
+    state = "markup"            # markup | comment | textarea | style | js | data
+    for line in lines:
+        segs, pos = [], 0
+        while pos < len(line) or not segs:
+            if state == "markup":
+                m = _TAGS.search(line, pos)
+                if not m:
+                    segs.append((pos, len(line), False)); break
+                name = (m.group(1) or "").lower()
+                if not name:
+                    segs.append((pos, m.end(), False)); state = "comment"; pos = m.end()
+                elif name in ("textarea", "style"):
+                    segs.append((pos, m.end(), False)); state = name; pos = m.end()
+                else:
+                    o = _SCRIPT_OPEN.match(line, m.start())
+                    if not o:                                # incomplete tag: stays markup
+                        segs.append((pos, m.end(), False)); pos = m.end()
+                    else:
+                        segs.append((pos, o.end(), False)); pos = o.end()
+                        if not o.group(1):                   # not <script .../>
+                            state = _script_state(o.group(0))
+            else:
+                m = _ENDS[state].search(line, pos)
+                if not m:
+                    segs.append((pos, len(line), state == "js")); break
+                segs.append((pos, m.start(), state == "js"))
+                segs.append((m.start(), m.end(), False))
+                state = "markup"
+                pos = m.end()
+        yield line, [(a, b, c) for a, b, c in segs if b > a] or [(0, len(line), False)]
+
+
+def find_segments(line: str, segments, kind: str, path: str):
+    """find() over each segment of a web-page line, with spans in line positions."""
+    out = []
+    for a, b, code in segments:
+        out += [(s + a, e + a, w) for s, e, w in find(line[a:b], kind, path, code=code)]
+    return out
+
+
+def find(text: str, kind: str = "general", path: str | None = None, report: bool = False,
+         code: bool | None = None):
     """Return merged (start, end, what) spans of credentials in one line of text.
 
     path: the file the line comes from; in a source-code file only quoted values count.
+    code: overrides what path says; the scan sets it for script inside a web page.
     report: masking a report rather than scanning a file. Check output is prose, not code,
     so an unquoted value counts even when text follows it, and from 8 characters."""
     spans = []
@@ -184,7 +304,8 @@ def find(text: str, kind: str = "general", path: str | None = None, report: bool
             if what == "AI provider key" and not key_like(tok[3:]):
                 continue
             spans.append((m.start(), m.end(), what))
-    code = bool(path) and path.lower().endswith(CODE_SUFFIXES)
+    if code is None:
+        code = bool(path) and path.lower().endswith(CODE_SUFFIXES)
     min_len = 8 if report else 12
     for m in ASSIGN.finditer(text):
         name = m.group("name")
@@ -298,9 +419,15 @@ def main() -> int:
             searched += 1
             # split("\n"), not splitlines(): form feeds and other separators would shift
             # every line number after them.
-            for n, line in enumerate(text.split("\n"), 1):
-                line = line.rstrip("\r")
-                for s, e, found in find(line, kind, path):
+            lines = [l.rstrip("\r") for l in text.split("\n")]
+            if path.lower().endswith(HTML_SUFFIXES):
+                tagged = script_lines(lines)
+            else:
+                tagged = ((l, None) for l in lines)
+            for n, (line, segments) in enumerate(tagged, 1):
+                hits = (find_segments(line, segments, kind, path) if segments is not None
+                        else find(line, kind, path))
+                for s, e, found in hits:
                     findings.append(f"{path}:{n}: {found} ({line[s:e][:4]}…)")
                     paths_with_findings.add(path)
     finally:
