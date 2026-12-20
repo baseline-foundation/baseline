@@ -172,10 +172,12 @@ def regex_pattern(v: str) -> bool:
 # A short hash fingerprint with a length, e.g. "805309a500/108": the first characters of a
 # SHA-256 and the length of the value it fingerprints, used to confirm a secret is set
 # without storing it. Reported by an adopter as a false alarm in 0.7.5. Kept narrow: 8 to 12
-# hex characters in one case, mixing letters and digits as a hash prefix does, then a slash
-# and a length of one to four digits. Anything longer is still treated as a credential.
+# hex characters in one case, mixing letters and digits as a hash prefix does (or 10 to 12
+# digits, as about one prefix in a hundred is), then a slash and a length of one to four
+# digits. Anything longer is still treated as a credential.
 FINGERPRINT = re.compile(r"^(?=[0-9a-f]*[a-f])(?=[0-9a-f]*[0-9])[0-9a-f]{8,12}/[0-9]{1,4}$|"
-                         r"^(?=[0-9A-F]*[A-F])(?=[0-9A-F]*[0-9])[0-9A-F]{8,12}/[0-9]{1,4}$")
+                         r"^(?=[0-9A-F]*[A-F])(?=[0-9A-F]*[0-9])[0-9A-F]{8,12}/[0-9]{1,4}$|"
+                         r"^[0-9]{10,12}/[0-9]{1,4}$")
 
 
 def secret_value(v: str, min_len: int = 12) -> bool:

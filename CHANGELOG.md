@@ -27,18 +27,21 @@ Fixed:
     folder or file name; `*` and `?` stay within one folder level, `**` spans levels;
   - a match is an exact `path:line` reference;
   - the control is an accepted deviation only when every finding is covered; otherwise it
-    is a plain exception. Report §5.1 lists each finding as covered or not covered, and
-    the artifact records both lists under the check's `deviation_coverage`.
+    is a plain exception. Report §5.1 lists up to 50 covered and 50 uncovered findings
+    per check, and the artifact records all of them under the check's
+    `deviation_coverage`. A finding whose file name cannot be read back unambiguously
+    (one holding a line break or its own `:12: `) is never covered.
   A deviation whose path names nothing in particular (`*`, `**/*`, `[a-z]*`), uses `..` or
   an absolute path, gives `paths` or `matches` as anything but a list of strings, or uses
   free-text matches on a path:line check is reported as incomplete and not applied. Paths
   that match no tracked file are listed in the report. For checks without a findings
-  format, and for attested answers, a deviation still covers the result as a whole, as
-  before. Protocol §6.14 states all this, and its "known limitation" note is narrowed to
+  format, and for attested answers (including one given where a test could not run), a
+  deviation still covers the result as a whole, as before. A folder path covers what is
+  inside it, not a file of the same name. Protocol §6.14 states all this, and its "known limitation" note is narrowed to
   those checks.
 - **A hash fingerprint was reported as a credential.** A value such as `'805309a500/108'`
-  (8 to 12 hex characters in one case, mixing letters and digits, a slash, a length of up
-  to four digits), used to confirm a secret is set without storing it, no longer fails
+  (8 to 12 hex characters in one case mixing letters and digits, or 10 to 12 digits, then
+  a slash and a length of up to four digits), used to confirm a secret is set without storing it, no longer fails
   `chk-no-secrets-in-repo` or `chk-ai-keys-not-in-source`. Longer hex values, mixed case,
   or anything after the length still fail. A password of exactly that shape would also
   pass; ADOPTING §8b says so.

@@ -259,15 +259,16 @@ one finding per line with its path and line (`evidence.findings_format: "path:li
 implementation MUST match every finding the check produced, not only the part of its output
 kept in the record, against the deviation's paths and path:line matches, and MUST NOT
 report the control as an accepted deviation while any finding falls outside them. The
-report MUST list the findings each deviation covers and those it does not. A path or match
+record MUST list the findings each deviation covers and those it does not, and the report
+MUST show them or say where in the record the rest are listed. A path or match
 that names no file or line in particular (a bare `*`, a pattern with no literal folder or
 file name, free text matched against a path:line finding) is not a valid deviation. This
 was always the meaning of naming "the specific paths or matches it covers"; 0.2.1 states
 it, after an implementation was found applying a path-scoped deviation to the whole check.
 
 **Known limitation.** Only checks that declare a findings format can be matched finding by
-finding. For any other check, and for a judgment check's answer, a deviation covers the
-result as a whole; the reviewer compares the justification with the raw output by eye, and
+finding. For any other check, and for an attested answer (a judgment check's, or one
+given where a test could not run), a deviation covers the result as a whole; the reviewer compares the justification with the raw output by eye, and
 the report MUST give them both halves to compare.
 
 6.15 **Not applicable has one source.** A control is not applicable only where the assessed

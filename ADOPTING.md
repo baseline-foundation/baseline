@@ -325,8 +325,8 @@ common way credentials escape.
 Some values are not credentials at all and the checks already let them through: a regular
 expression, a placeholder such as `<your-key>`, a reference such as `${API_KEY}`, and, from
 0.8.1, a short hash fingerprint with a length such as `'805309a500/108'` (8 to 12 hex
-characters in one case, mixing letters and digits, then a slash and a length of up to four
-digits), the form used to confirm a secret is set without storing it. The flip side: a
+characters in one case mixing letters and digits, or 10 to 12 digits, then a slash and a
+length of up to four digits), the form used to confirm a secret is set without storing it. The flip side: a
 password of exactly that shape would not be caught either, so don't use one. If a value
 that is plainly not a credential still fails, tell us: it is a defect in the check.
 

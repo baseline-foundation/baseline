@@ -182,7 +182,7 @@ def run_deterministic(check, target, baseline_home, output_paths=(), timeout_def
 
     out = redact((proc.stdout or "").strip())
     err = redact((proc.stderr or "").strip())
-    findings = (parse_findings(out) if proc.returncode == 1 and
+    findings = (finding_texts(out) if proc.returncode == 1 and
                 (check.get("evidence") or {}).get("findings_format") == "path:line" else None)
     evidence = [{
         "type": "command-output",
@@ -540,18 +540,22 @@ FINDING = re.compile(r"^(?P<path>.+?):(?P<line>[0-9]+): (?P<what>.+)$")
 GLOB_CHARS = set("*?[")
 
 
-def parse_findings(stdout):
-    """Findings from a path:line check's complete output: every line but the closing
-    headline. A line that does not parse is kept whole, and nothing can cover it."""
-    lines = [l for l in (stdout or "").splitlines() if l.strip()]
+def finding_texts(stdout):
+    """A path:line check's findings, from its complete output: every line but the closing
+    headline. Split on newlines only: a file name may hold other line-break characters."""
+    lines = [l for l in (stdout or "").split("\n") if l.strip()]
     if lines and re.match(r"^(FAIL|PASS|INCONCLUSIVE): ", lines[-1]):
         lines = lines[:-1]
-    out = []
-    for l in lines:
-        m = FINDING.match(l)
-        out.append({"text": l, "path": m.group("path") if m else None,
-                    "line": int(m.group("line")) if m else None})
-    return out
+    return lines
+
+
+def parse_finding(text, tracked):
+    """(path, line) for a finding, or (None, None). A file name may itself contain ':12: ',
+    so every split point is tried and only one naming a tracked file is accepted; none, or
+    more than one, leaves the finding unparsed, and nothing can cover it."""
+    cands = [(text[:m.start()], int(m.group(1))) for m in re.finditer(r":([0-9]+): ", text)
+             if m.start() > 0 and text[:m.start()] in tracked]
+    return cands[0] if len(cands) == 1 else (None, None)
 
 
 def _norm(p):
@@ -573,9 +577,12 @@ def path_covers(pattern, path):
     """A file, a folder ending in '/', or a pattern in which '*' and '?' stay within one
     folder level and '**' spans levels."""
     pattern = _norm(pattern)
+    parts = path.split("/")
     if pattern.endswith("/"):
-        pattern = pattern.rstrip("/") + "/**"
-    return _segments_match(pattern.split("/"), path.split("/"))
+        # A folder covers what is inside it, not a file of the same name.
+        segs = pattern.rstrip("/").split("/")
+        return _segments_match(segs + ["**"], parts) and not _segments_match(segs, parts)
+    return _segments_match(pattern.split("/"), parts)
 
 
 def path_problem(p):
@@ -593,7 +600,7 @@ def path_problem(p):
     return None
 
 
-def deviation_coverage(check, check_row, deviations):
+def deviation_coverage(check, check_row, deviations, tracked=frozenset()):
     """(covered, not_covered) for a failing check, by its active deviations."""
     active = [d for d in deviations if d.get("active")]
     if not active:
@@ -607,12 +614,13 @@ def deviation_coverage(check, check_row, deviations):
     if not findings:
         return [], ["(the check failed without listing findings)"]
     covered, uncovered = [], []
-    for f in findings:
-        ok = f["path"] is not None and any(
-            any(path_covers(p, f["path"]) for p in d.get("paths") or []) or
-            any(_norm(m) == f"{f['path']}:{f['line']}" for m in d.get("matches") or [])
+    for text in findings:
+        path, line = parse_finding(text, tracked)
+        ok = path is not None and any(
+            any(path_covers(p, path) for p in d.get("paths") or []) or
+            any(_norm(m) == f"{path}:{line}" for m in d.get("matches") or [])
             for d in active)
-        (covered if ok else uncovered).append(f["text"])
+        (covered if ok else uncovered).append(text)
     return covered, uncovered
 
 
@@ -703,8 +711,13 @@ def main():
                                                    for c in checks})
     tracked = set()
     try:
-        tracked = set(subprocess.run(["git", "-c", "core.quotePath=false", "ls-files", "-z"], cwd=target,
-                                     capture_output=True, text=True, timeout=60).stdout.split("\0")) - {""}
+        # The secret checks print paths from the top of the repository, whatever folder is
+        # the target, so the tracked list is taken from there too.
+        top = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=target,
+                             capture_output=True, text=True, timeout=60).stdout.strip()
+        if top:
+            tracked = set(subprocess.run(["git", "-c", "core.quotePath=false", "ls-files", "-z"], cwd=top,
+                                         capture_output=True, text=True, timeout=60).stdout.split("\0")) - {""}
     except (OSError, subprocess.SubprocessError):
         pass
     for rows in deviations.values():
@@ -829,7 +842,7 @@ def main():
     coverage_by_check = {}
     for r in results:
         if r["status"] == "fail" and any(d.get("active") for d in deviations.get(r["id"], [])):
-            cov, unc = deviation_coverage(by_id[r["id"]], r, deviations[r["id"]])
+            cov, unc = deviation_coverage(by_id[r["id"]], r, deviations[r["id"]], tracked)
             coverage_by_check[r["id"]] = (cov, unc)
             r["deviation_coverage"] = {"covered": cov, "not_covered": unc}
 
@@ -1284,7 +1297,8 @@ def render_report(a):
                          f"| {d['expires']} ({d['days_remaining']} days) | {d['justification']} |")
             L.append("")
         def tick(t):
-            return "`" + str(t)[:160].replace("`", "'") + "`"
+            t = "".join(c if c.isprintable() else f"\\x{ord(c):02x}" for c in str(t)[:160])
+            return "`" + t.replace("`", "'") + "`"
         cov_rows = [r for r in a["checks"] if r.get("deviation_coverage")]
         if cov_rows:
             L.append("**What each deviation covers.** For checks that list findings by file and line, "

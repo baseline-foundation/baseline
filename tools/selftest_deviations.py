@@ -196,6 +196,22 @@ def coverage_cases(tmp, today):
         problems.append("a finding beyond the kept output was not judged")
     os.remove(os.path.join(tmp, "a_real.py"))
 
+    # file names that read back two ways are never covered, and a folder path does not
+    # cover a file of the same name (0.8.1 second review)
+    for odd in ("\x0cfixtures/prod.env", "fixtures:1: x/prod.env", "fixtures"):
+        if odd == "fixtures":
+            continue
+        os.makedirs(os.path.dirname(os.path.join(tmp, odd)) or tmp, exist_ok=True)
+        pathlib.Path(tmp, odd).write_text(KEYLINE)
+        case(f"the file {odd!r}", [dict(dev, paths=ALL)], "exception")
+        os.remove(os.path.join(tmp, odd))
+    if not hasattr(sys.modules[__name__], "_bv"):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("bv", str(ROOT / "tools" / "baseline-validate.py"))
+        bv = importlib.util.module_from_spec(spec); spec.loader.exec_module(bv)
+        if bv.path_covers("fixtures/", "fixtures") or not bv.path_covers("fixtures/", "fixtures/a"):
+            problems.append("a folder path covered a file of the same name, or missed a file inside it")
+
     # two deviations, one person, one day, one check, same scope but different reasons;
     # and a check shared by two failing controls: every OSCAL document keeps unique ids
     oscal = os.path.join(tmp, "oscal")
