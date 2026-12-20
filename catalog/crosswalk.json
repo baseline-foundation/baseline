@@ -1,8 +1,8 @@
 {
   "schema": "https://thebaselinefoundation.org/schema/crosswalk.schema.json",
-  "crosswalk_version": "0.2.0",
-  "protocol_version": "0.1.2",
-  "generated": "2026-12-11",
+  "crosswalk_version": "0.3.0",
+  "protocol_version": "0.2.0",
+  "generated": "2026-12-20",
   "license": "CC-BY-4.0",
   "status": "seed",
   "review_required": true,
@@ -137,7 +137,8 @@
         ]
       },
       "checks": [
-        "chk-no-secrets-in-repo"
+        "chk-no-secrets-in-repo",
+        "chk-ai-keys-not-in-source"
       ]
     },
     {
@@ -196,6 +197,29 @@
       },
       "checks": [
         "chk-log-review-cadence"
+      ]
+    },
+    {
+      "id": "BL-CA-01",
+      "title": "Automated security controls show they are still running",
+      "intent": "Every automated control (scan, backup, alert, log shipping) records when it last succeeded and how often it should run, and one that stops is noticed within twice its interval.",
+      "verifiability": "deterministic",
+      "maps": {
+        "nist_800_53_r5": [
+          "CA-7"
+        ],
+        "nist_800_171_r3": [
+          "03.12.03"
+        ],
+        "soc2_tsc": [
+          "CC4.1"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(8)"
+        ]
+      },
+      "checks": [
+        "chk-control-heartbeats"
       ]
     },
     {
@@ -365,6 +389,31 @@
       },
       "checks": [
         "chk-dependency-scan"
+      ]
+    },
+    {
+      "id": "BL-SA-01",
+      "title": "First-party code is analysed for security flaws",
+      "intent": "Code the organization writes is analysed by a security analyser as part of how it is built, the latest results are kept, and every suppressed finding says why.",
+      "verifiability": "deterministic",
+      "maps": {
+        "nist_800_53_r5": [
+          "SA-11",
+          "SA-11(1)"
+        ],
+        "iso_27001_2022": [
+          "A.8.28",
+          "A.8.29"
+        ],
+        "soc2_tsc": [
+          "CC8.1"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(8)"
+        ]
+      },
+      "checks": [
+        "chk-code-analysis"
       ]
     },
     {

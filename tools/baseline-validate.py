@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Baseline reference validator (Protocol v0.1.2).
+Baseline reference validator (Protocol v0.2.0).
 
 Runs the check registry against a repository from OUTSIDE the build, rolls results
 up to controls and then to every standard those controls map to, and writes one
@@ -40,7 +40,7 @@ import shutil
 import subprocess
 import sys
 
-VALIDATOR_VERSION = "0.6.2"
+VALIDATOR_VERSION = "0.7.0"
 OSCAL_TARGET = "1.2.3"
 
 # worst-wins ordering for check results
@@ -217,6 +217,183 @@ def run_deterministic(check, target, baseline_home, output_paths=(), timeout_def
     return "inconclusive", evidence
 
 
+# Protocol §3.7: evidence freshness. A check that rests on an evidence file declares
+# evidence.freshness {path, max_age_days}. A pass rests on the file when the check's output
+# names its path; then the validator dates the file and a pass on stale, future-dated or
+# undatable evidence becomes inconclusive. A fail stays a fail.
+#
+# How a file is dated, never from its modification time (a clone sets that to now, which
+# made chk-dependency-scan pass on any clone until 0.8.0):
+#   - committed and unchanged: the EARLIER of the date inside it and its last commit. A date
+#     inside the file that is later than the commit that wrote it cannot be honest.
+#   - committed, but the commit is the boundary of a shallow clone (git clone --depth 1, the
+#     default for actions/checkout): that commit date is the clone's, not the file's, so only
+#     a date inside the file can date it, and the report says it was not cross-checked.
+#   - uncommitted or untracked: only a date inside the file.
+# Dates are compared in UTC; anything dated after today is future-dated.
+DATE_KEYS = ("generated_at", "generated", "created_at", "CreatedAt", "date", "timestamp",
+             "scanned_at", "descriptor/timestamp")
+SARIF_DATES = ("runs/0/invocations/0/endTimeUtc", "runs/0/invocations/0/startTimeUtc")
+
+
+def _json_pointer(doc, pointer):
+    for part in pointer.lstrip("/").split("/"):
+        part = part.replace("~1", "/").replace("~0", "~")
+        if isinstance(doc, list) and part.isdigit() and int(part) < len(doc):
+            doc = doc[int(part)]
+        elif isinstance(doc, dict) and part in doc:
+            doc = doc[part]
+        else:
+            return None
+    return doc
+
+
+def _parse_date(value):
+    """An ISO 8601 date or time as a UTC date; a time with no offset is read as UTC."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    v = value.strip().replace("Z", "+00:00")
+    try:
+        d = dt.datetime.fromisoformat(v)
+    except ValueError:
+        try:
+            return dt.date.fromisoformat(v[:10])
+        except ValueError:
+            return None
+    if d.tzinfo is not None:
+        d = d.astimezone(dt.timezone.utc)
+    return d.date()
+
+
+def _git(target, *args):
+    try:
+        r = subprocess.run(["git", "--no-replace-objects", "-C", target, *args],
+                           capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def _inside_date(path, freshness):
+    try:
+        doc = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        return None, None
+    if isinstance(doc, dict) and isinstance(doc.get("runs"), list) and doc["runs"]:
+        # SARIF: every run must be dated, and the oldest run dates the file.
+        dates = []
+        for run in doc["runs"]:
+            inv = (run.get("invocations") or [{}])[0] if isinstance(run, dict) else {}
+            d = _parse_date(inv.get("endTimeUtc")) or _parse_date(inv.get("startTimeUtc")) if isinstance(inv, dict) else None
+            if not d:
+                dates = []
+                break
+            dates.append(d)
+        if dates:
+            return min(dates), "/runs/*/invocations/0/endTimeUtc (the oldest run)"
+    pointers = [p for p in (freshness.get("date_pointers") or []) if isinstance(p, str)] \
+        + ["/" + k for k in DATE_KEYS + SARIF_DATES[:0]]
+    for ptr in pointers:
+        d = _parse_date(_json_pointer(doc, ptr))
+        if d:
+            return d, ptr
+    return None, None
+
+
+def evidence_date(target, freshness):
+    """(date, how it was dated), or (None, why it cannot be dated)."""
+    rel = freshness["path"]
+    inside, ptr = _inside_date(os.path.join(target, rel), freshness)
+    inside_txt = f"the date at {ptr} inside {rel}" if inside else None
+    # The earlier of author and committer date: a rebase or squash merge resets the committer
+    # date to the day it happened, which would make an old file look new.
+    commit_line = _git(target, "log", "-1", "--format=%H %aI %cI", "--", rel)
+    dirty = _git(target, "status", "--porcelain", "--", rel)
+    if not commit_line or dirty:
+        state = "has uncommitted changes" if commit_line else "is not committed"
+        if inside:
+            return inside, f"{inside_txt} ({rel} {state}, so only that date can date it)"
+        return None, f"{rel} {state} and holds no date, so its age cannot be established"
+    sha, _, when = commit_line.partition(" ")
+    when = min((d for d in (_parse_date(w) for w in when.split()) if d), default=None)
+    shallow_file = _git(target, "rev-parse", "--git-path", "shallow")
+    if shallow_file and not os.path.isabs(shallow_file):
+        shallow_file = os.path.join(target, shallow_file)
+    boundary = False
+    if shallow_file and os.path.isfile(shallow_file):
+        boundary = sha in open(shallow_file).read().split()
+    if boundary:
+        if inside:
+            return inside, (f"{inside_txt}; not cross-checked against history, because this is a "
+                            f"shallow clone and its oldest commit says nothing about when {rel} changed")
+        return None, (f"{rel} holds no date, and this is a shallow clone, whose oldest commit says "
+                      f"nothing about when the file changed; fetch full history (fetch-depth: 0) "
+                      f"or put a date inside the file")
+    committed = when
+    if inside and inside > today():
+        return inside, f"{inside_txt}, a date after the day of this run"
+    if inside and committed and inside > committed:
+        return committed, (f"last commit to {rel} ({committed}); the date inside it ({inside}) is "
+                           f"later than the commit that wrote it, so the earlier is used")
+    if inside:
+        return inside, inside_txt
+    return committed, f"last commit to {rel}"
+
+
+def apply_freshness(check, target, status, evidence, today_date):
+    ev = check.get("evidence")
+    fr = ev.get("freshness") if isinstance(ev, dict) else None
+    if fr is None or status != "pass":
+        return status, evidence, None
+
+    def undatable(why, path=None, limit=None):
+        return ("inconclusive",
+                evidence + [{"type": "note", "detail": f"evidence freshness (Protocol §3.7): {why}"}],
+                {"path": path, "max_age_days": limit, "age_days": None, "dated_by": why, "stale": True})
+
+    if not isinstance(fr, dict):
+        return undatable("the check's evidence.freshness is not an object")
+    rel, limit = fr.get("path"), fr.get("max_age_days")
+    if (not isinstance(rel, str) or not rel or isinstance(limit, bool) or not isinstance(limit, int)
+            or not 1 <= limit <= 3660 or not isinstance(fr.get("date_pointers", []), list)):
+        return undatable("the check's evidence.freshness needs a path, max_age_days from 1 to 3660, "
+                         "and date_pointers (if any) as a list", rel if isinstance(rel, str) else None)
+    root = os.path.realpath(target)
+    full = os.path.realpath(os.path.join(target, rel))
+    if os.path.isabs(rel) or not full.startswith(root + os.sep):
+        return undatable(f"{rel} is outside the repository under assessment", rel, limit)
+    if not os.path.isfile(full):
+        # The check passed without the file (chk-dependency-scan passes a system with no
+        # third-party components): there is nothing to date. A check that needs the file
+        # fails when it is missing.
+        return status, evidence, {"path": rel, "max_age_days": limit, "age_days": None,
+                                  "dated_by": "no such file; the pass did not rest on one"}
+    if fr.get("when_cited"):
+        stdout = " ".join(str(e.get("stdout", "")) for e in evidence if e.get("type") == "command-output")
+        if f"evidence: {rel}" not in stdout:
+            return status, evidence, {"path": rel, "max_age_days": limit, "age_days": None,
+                                      "dated_by": "present, but the check's pass did not rest on it "
+                                                  "(it printed no 'evidence: " + rel + "' line)"}
+    # A link inside the repository is dated by what it points to, not by the link's commit.
+    real_rel = os.path.relpath(full, root)
+    date, source = evidence_date(target, dict(fr, path=real_rel))
+    if real_rel != rel:
+        source = f"{source} (through the link {rel})"
+    if date is None:
+        return undatable(source + "; a pass resting on undated evidence is recorded as inconclusive", rel, limit)
+    age = (today_date - date).days
+    info = {"path": rel, "max_age_days": limit, "dated_by": source,
+            "evidence_date": date.isoformat(), "age_days": age}
+    if age > limit or age < 0:
+        why = (f"is {age} days old (limit {limit})" if age > limit
+               else f"is dated {date.isoformat()}, after today")
+        info["stale"] = True
+        detail = (f"evidence freshness (Protocol §3.7): {rel} {why}, dated by {source}; "
+                  f"a pass resting on stale or future-dated evidence is recorded as inconclusive")
+        return "inconclusive", evidence + [{"type": "note", "detail": detail}], info
+    return status, evidence, info
+
+
 ATTESTATION_YES = ("yes", "true", "pass")
 ATTESTATION_NO = ("no", "false", "fail")
 
@@ -241,15 +418,48 @@ def read_attestation(check, target, required=True):
         return "inconclusive", [{"type": "note", "detail": f"{rel} lacks attested_by/attested_on"}], attester, date
     if not cited:
         return "inconclusive", [{"type": "note", "detail": f"{rel} cites no evidence"}], attester, date
-    evidence = [{"type": "attestation", "path": rel, "cites": cited, "collected": now()}]
+    # Protocol §3.6: an attester shown by role must point to the non-public signatory record
+    # naming the human. Until 0.8.0 this was only in prose and the validator could not tell a
+    # role from a name; attester_shown_as makes it a field it can check.
+    shown = att.get("attester_shown_as", "name")
+    if shown not in ("name", "role"):
+        return "inconclusive", [{"type": "note", "detail": (
+            f"{rel}: attester_shown_as must be \"name\" or \"role\", not {shown!r}")}], attester, date
+    record = att.get("signatory_record")
+    if shown == "role" and not (isinstance(record, str) and len(record.strip()) >= 3):
+        return "inconclusive", [{"type": "note", "detail": (
+            f"{rel} shows the attester by role but gives no signatory_record (text saying where the "
+            f"record naming them is kept); under Protocol §3.6 a role with no signatory record "
+            f"behind it is not an attestation")}], attester, date
+    notes = []
+    evidence = [{"type": "attestation", "path": rel, "cites": cited, "collected": now(),
+                 "attester_shown_as": shown, "answer": answer}]
+    if shown == "role":
+        evidence[0]["signatory_record"] = record
+    # Protocol §3.8: an attestation that replaces an earlier one says what it replaced. Every
+    # declared replacement is carried into the record, a malformed one included and marked.
+    sup = att.get("supersedes")
+    if sup is not None:
+        block = {k: sup[k] for k in ("attested_on", "answer", "kept_at", "reason")
+                 if isinstance(sup, dict) and sup.get(k)}
+        if not (isinstance(sup, dict) and sup.get("attested_on") and sup.get("answer")):
+            block["malformed"] = True
+            notes.append("supersedes lacks attested_on or answer, so it does not say what was replaced")
+        if block.get("kept_at"):
+            kept = os.path.realpath(os.path.join(target, str(block["kept_at"])))
+            block["kept_at_found"] = os.path.isfile(kept) and kept.startswith(os.path.realpath(target) + os.sep)
+            if not block["kept_at_found"]:
+                notes.append(f"supersedes.kept_at {block['kept_at']} is not a file in the repository")
+        evidence[0]["supersedes"] = block
     oob = att.get("out_of_band")
     if isinstance(oob, dict):
         missing = [k for k in ("reason", "collected_at", "collected_from") if not oob.get(k)]
         if missing:
-            evidence[0]["detail"] = ("out_of_band is present but incomplete, missing "
-                                     + ", ".join(missing) + "; it is recorded but adds nothing"
-                                     " a reviewer can act on")
+            notes.append("out_of_band is present but incomplete, missing " + ", ".join(missing)
+                         + "; it is recorded but adds nothing a reviewer can act on")
         evidence[0]["out_of_band"] = oob
+    if notes:
+        evidence[0]["detail"] = "; ".join(notes)
     if answer in ATTESTATION_YES:
         return "pass", evidence, attester, date
     if answer in ATTESTATION_NO:
@@ -353,6 +563,11 @@ def main():
     ap.add_argument("--period-start", default="", help="start of the coverage period, if this run closes one")
     ap.add_argument("--oscal-dir", default="", help="also emit OSCAL 1.2.x SSP, assessment-plan and assessment-results here")
     ap.add_argument("--fail-on", choices=["fail", "any", "never"], default="fail")
+    ap.add_argument("--previous", default=None,
+                    help="the previous artifact for this subject, so a finding still open keeps the "
+                         "date it was first opened (default: --out, if it exists and names the same subject)")
+    ap.add_argument("--no-previous", action="store_true",
+                    help="open every finding today, ignoring any previous artifact")
     args = ap.parse_args()
 
     here = os.path.dirname(os.path.abspath(__file__))
@@ -385,10 +600,12 @@ def main():
     for check in checks:
         fallback = False
         out_of_band = None
+        freshness = None
         if check["kind"] == "deterministic":
             status, evidence = run_deterministic(check, target, root, output_paths)
+            status, evidence, freshness = apply_freshness(check, target, status, evidence, today())
             attester = date = None
-            if status == "inconclusive":
+            if status == "inconclusive" and not (freshness or {}).get("stale"):
                 # A test that cannot run leaves the question open, not answered. Where the
                 # organization has signed an answer anyway, record it — as Examine/Interview,
                 # plainly marked, never as a test result.
@@ -442,6 +659,28 @@ def main():
                "out_of_band": out_of_band,
                "objective": check.get("question") or (check.get("evidence") or {}).get("expect", ""),
                "evidence": evidence, "evidence_ids": ev_ids}
+        if freshness:
+            row["evidence_freshness"] = freshness
+        att_ev = next((e for e in evidence if e.get("type") == "attestation"), None)
+        if att_ev:
+            ans = att_ev.get("answer", "")
+            row["attested_answer"] = ("yes" if ans in ATTESTATION_YES else "no" if ans in ATTESTATION_NO
+                                      else ans or None)
+        if att_ev and att_ev.get("supersedes"):
+            row["supersedes"] = att_ev["supersedes"]
+        elif not att_ev and check["kind"] == "deterministic":
+            # An attestation kept as a fallback for a test that ran is not used for the result,
+            # but a replacement it declares is still listed (Protocol §3.8).
+            _, unused_ev, _, _ = read_attestation(check, target, required=False)
+            unused = next((e for e in (unused_ev or []) if e.get("type") == "attestation"), None)
+            if unused and unused.get("supersedes"):
+                row["supersedes"] = dict(unused["supersedes"], attestation_used=False,
+                                         current_answer=("yes" if unused.get("answer") in ATTESTATION_YES
+                                                         else "no" if unused.get("answer") in ATTESTATION_NO
+                                                         else unused.get("answer")))
+        if att_ev and att_ev.get("attester_shown_as") == "role":
+            row["attester_shown_as"] = "role"
+            row["signatory_record"] = att_ev.get("signatory_record")
         if attester:
             row["attested_by"] = attester
         if date:
@@ -520,6 +759,47 @@ def main():
             entry["evidence_ids"] = sorted(set(entry["evidence_ids"]))
 
     # ---- exceptions register
+    # A finding that was already open in the previous artifact for this subject keeps the date
+    # it was first opened, so its remediation clock does not restart each time the record is
+    # regenerated (until 0.8.0 every regeneration moved every due date forward).
+    first_opened = {}
+    previous_used = {"path": None, "note": "none: every finding opened today"}
+    prev_path = None if args.no_previous else (args.previous or args.out)
+    if args.no_previous:
+        previous_used["note"] = "--no-previous: every finding opened today, any earlier dates discarded"
+    if prev_path and os.path.isfile(prev_path):
+        try:
+            raw_prev = open(prev_path, encoding="utf-8").read()
+            prev = json.loads(raw_prev)
+            subject_name = args.subject or scope.get("subject") or os.path.basename(target)
+            prev_finished = _parse_date(((prev.get("run") or {}).get("finished")) or "")
+            if (prev.get("subject") or {}).get("name") != subject_name:
+                previous_used = {"path": prev_path, "note": "for another subject; not used"}
+            else:
+                previous_used = {"path": prev_path, "sha256": hashlib.sha256(raw_prev.encode("utf-8")).hexdigest(),
+                                 "run_finished": (prev.get("run") or {}).get("finished"), "note": "used"}
+                rejected = []
+                for f in prev.get("findings") or []:
+                    if not isinstance(f, dict) or f.get("state") != "open":
+                        continue
+                    if not isinstance(f.get("control"), str) or not isinstance(f.get("opened"), str):
+                        continue
+                    try:
+                        o = dt.date.fromisoformat(f["opened"])
+                    except ValueError:
+                        rejected.append(f"{f['control']} ({f['opened']!r})"); continue
+                    # A first-opened date after today, or after the previous run finished, is
+                    # impossible; it is ignored rather than allowed to postpone a deadline.
+                    if o > today() or (prev_finished and o > prev_finished):
+                        rejected.append(f"{f['control']} ({f['opened']})"); continue
+                    first_opened[f["control"]] = o
+                if rejected:
+                    previous_used["rejected_dates"] = rejected
+        except (OSError, ValueError, AttributeError, TypeError) as exc:
+            first_opened = {}
+            previous_used = {"path": prev_path, "note": f"not read ({exc}); every finding opened today"}
+    elif args.previous:
+        previous_used = {"path": args.previous, "note": "not found; every finding opened today"}
     findings, f_seq = [], 0
     for control in controls_out:
         if control["status_detail"] not in ("exception", "partial", "deviation-accepted"):
@@ -545,8 +825,8 @@ def main():
             "owner": owner,
             "owner_role": owner_role,
             "owner_party": owner_party,
-            "opened": str(today()),
-            "due": str(today() + dt.timedelta(days=REMEDIATION_DAYS[sev])),
+            "opened": str(first_opened.get(control["id"], today())),
+            "due": str(first_opened.get(control["id"], today()) + dt.timedelta(days=REMEDIATION_DAYS[sev])),
             "state": "open",
             "deviation": ([d for c in control["checks"] for d in deviations.get(c, []) if d["active"]]
                           if control["status_detail"] == "deviation-accepted" else []),
@@ -575,6 +855,7 @@ def main():
             "finished": finished,
             "period_start": args.period_start,
             "coverage": "period" if args.period_start else "point-in-time",
+            "previous_artifact": previous_used,
             "executor": {"type": args.executor, "identifier": args.executor_id},
             "validator_version": VALIDATOR_VERSION,
         },
@@ -684,6 +965,14 @@ def render_report(a):
              + (f" ({run['executor']['identifier']})" if run['executor']['identifier'] else "") + " |")
     L.append(f"| Verification tier | {base['tier']} |")
     L.append(f"| Run | {run['started']} → {run['finished']} |")
+    pv = run.get("previous_artifact") or {}
+    if pv.get("note") == "used":
+        L.append(f"| Finding dates carried from | `{os.path.basename(pv['path'])}`, run finished "
+                 f"{(pv.get('run_finished') or '?')[:19]}, sha256 `{pv['sha256'][:16]}…`"
+                 + (f"; impossible dates ignored for {', '.join(pv['rejected_dates'])}" if pv.get("rejected_dates") else "")
+                 + " |")
+    else:
+        L.append(f"| Finding dates carried from | {pv.get('note', 'none')} |")
     L.append("")
     L.append(f"**Independence.** {a['assessor']['independence']}\n")
 
@@ -889,6 +1178,43 @@ def render_report(a):
             L.append("")
 
     # 6. evidence index
+    dated = [c for c in a["checks"] if (c.get("evidence_freshness") or {}).get("age_days") is not None
+             or "evidence freshness" in " ".join(str(e.get("detail", "")) for e in c.get("evidence", []))]
+    replaced = [c for c in a["checks"] if c.get("supersedes")]
+    if dated or replaced:
+        L.append("## 5a. Dated evidence and replaced attestations\n")
+    if dated:
+        L.append("Evidence a pass rests on is dated from inside the file or its last commit "
+                 "(Protocol §3.7); stale or undatable evidence makes the check inconclusive.\n")
+        L.append("| Check | Evidence | Dated | Age | Limit | Result |")
+        L.append("|---|---|---|---|---|---|")
+        for c in dated:
+            f = c.get("evidence_freshness") or {}
+            age = f.get("age_days")
+            L.append(f"| {c['id']} | `{f.get('path', '?')}` | {f.get('dated_by', '—')} | "
+                     f"{'—' if age is None else str(age) + ' d'} | {f.get('max_age_days', '?')} d | {c['status']} |")
+        L.append("")
+    if replaced:
+        L.append("These attestations declare that they replace an earlier one (Protocol §3.8). "
+                 "A replacement that does not declare itself is visible only by comparing "
+                 "records, which `tools/baseline-diff.py` does.\n")
+        for c in replaced:
+            sp = c["supersedes"]
+            if sp.get("malformed"):
+                L.append(f"- **{c['id']}**: declares that it replaces an earlier attestation but does not "
+                         f"say its date and answer (malformed `supersedes`).")
+                continue
+            kept = ""
+            if sp.get("kept_at"):
+                kept = (f", kept at `{sp['kept_at']}`" if sp.get("kept_at_found")
+                        else f"; it names `{sp['kept_at']}` as the kept copy, **which is not in the repository**")
+            used = "" if sp.get("attestation_used", True) else (
+                " The attestation is kept as a fallback; this check's result above is from the test.")
+            L.append(f"- **{c['id']}**: answer now **{c.get('attested_answer') or sp.get('current_answer') or '?'}**; "
+                     f"replaces **{sp['answer']}** of {sp['attested_on']}{kept}"
+                     + (f" — {sp['reason'].rstrip('.')}" if sp.get("reason") else "") + "." + used)
+        L.append("")
+
     L.append("## 6. Evidence index\n")
     L.append("Every status above resolves to a row here. Hashes are of the captured content at "
              "collection time, so an assessor can confirm nothing was edited afterwards.\n")

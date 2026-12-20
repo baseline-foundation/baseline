@@ -72,6 +72,17 @@ def worsened(before: str, after: str) -> bool:
     return rank(after) < rank(before)
 
 
+def _answer(row: dict):
+    """The attested yes/no behind a check row. Records from before 0.8.0 do not carry it;
+    for those, an attested row's pass or fail is the answer, and anything else is none: a
+    status that moved to inconclusive is not an answer that changed."""
+    if row.get("attested_answer") is not None:
+        return row["attested_answer"]
+    if row.get("attested_on") and row.get("status") in ("pass", "fail"):
+        return "yes" if row["status"] == "pass" else "no"
+    return None
+
+
 def diff(before: dict, after: dict) -> dict:
     b_ctl = {c["id"]: c for c in before["controls"]}
     a_ctl = {c["id"]: c for c in after["controls"]}
@@ -129,6 +140,24 @@ def diff(before: dict, after: dict) -> dict:
     for chk_id in set(b_chk) - set(a_chk):
         objective_changes.append({"check": chk_id, "kind": "withdrawn", "title": b_chk[chk_id]["title"]})
 
+    # Protocol 3.8: an attestation whose answer changed. Named whether or not the control's
+    # status moved, because a "no" quietly becoming "yes" is exactly what a reader must see.
+    answer_changes = []
+    for chk_id, a in a_chk.items():
+        b = b_chk.get(chk_id)
+        if b is None:
+            continue
+        was, now_ = _answer(b), _answer(a)
+        if was in ("yes", "no") and now_ in ("yes", "no") and was != now_:
+            sup = a.get("supersedes") or {}
+            answer_changes.append({"check": chk_id, "title": a["title"], "was": was, "now": now_,
+                                   "attested_on": a.get("attested_on"),
+                                   # Declared only if the block names the answer that was there.
+                                   "declared": bool(not sup.get("malformed") and sup.get("attested_on")
+                                                    and str(sup.get("answer", "")).lower() == was
+                                                    and (not b.get("attested_on")
+                                                         or sup["attested_on"] == b["attested_on"]))})
+
     framework_impact = {}
     for std in set(list(after["standards"]) + list(before["standards"])):
         b_refs = before["standards"].get(std, {}).get("references", {})
@@ -151,6 +180,7 @@ def diff(before: dict, after: dict) -> dict:
         "transitions": sorted(transitions, key=lambda t: 0 if t["direction"] == "regression" else 1),
         "mapping_changes": mapping_changes,
         "objective_changes": objective_changes,
+        "answer_changes": answer_changes,
         "rerun": sorted(rerun),
         "framework_impact": framework_impact,
     }
@@ -215,6 +245,14 @@ def render(d: dict) -> str:
                 L.append(f"  now: _{c['now']}_\n")
             else:
                 L.append(f"- **{c['check']}** ({c['kind']}) — {c['title']}")
+        L.append("")
+
+    if d.get("answer_changes"):
+        L.append("## 4b. Attestations whose answer changed\n")
+        for c in d["answer_changes"]:
+            note = "" if c["declared"] else " — **the new attestation does not say what it replaced** (Protocol §3.8)"
+            L.append(f"- **{c['check']}** — {c['title']}: answer {c['was']} → {c['now']}"
+                     f" (attested {c.get('attested_on') or '?'}){note}")
         L.append("")
 
     if d["framework_impact"]:

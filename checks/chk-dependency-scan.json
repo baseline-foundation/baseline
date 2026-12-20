@@ -14,7 +14,12 @@
     "timeout_seconds": 300
   },
   "evidence": {
-    "expect": "A lockfile is tracked and a scan report dated within 30 days exists at evidence/dependency-scan.json.",
-    "cite": "command-output"
+    "expect": "A lockfile is tracked and a dependency scan report exists at evidence/dependency-scan.json. The validator requires the report to be no more than 30 days old (Protocol §3.7): for a committed, unchanged file, the earlier of a date inside it (generated_at, CreatedAt, date, timestamp or similar) and its last commit; otherwise the date inside it.",
+    "cite": "command-output",
+    "freshness": {
+      "path": "evidence/dependency-scan.json",
+      "max_age_days": 30,
+      "when_cited": true
+    }
   }
 }

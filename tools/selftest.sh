@@ -692,6 +692,9 @@ print("\n".join("  FAIL " + p for p in problems) if problems
 raise SystemExit(1 if problems else 0)
 PY
 
+step "14. evidence is dated, the 0.8.0 checks decide as defined, attestations say who and what they replace"
+python3 tools/selftest_evidence.py || fail=1
+
 rm -rf "$tmp"
 printf "\n%s\n" "$([ "$fail" -eq 0 ] && echo 'SELF-TEST PASSED' || echo 'SELF-TEST FAILED')"
 exit "$fail"

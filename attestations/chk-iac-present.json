@@ -2,6 +2,8 @@
   "check": "chk-iac-present",
   "answer": "yes",
   "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
   "attested_on": "2026-12-13",
   "evidence": [
     {
@@ -16,5 +18,11 @@
     }
   ],
   "scope_note": "Set by hand, not declared in source: the FTP account and its folder (checked on every deploy before writing); the production environment's main-only rule; and the deploy secrets, which by design never enter source. The environment rule is the real control: the workflow's own main-only conditions can be edited on a branch and only prevent accidents. The hosting account is outside the boundary. DEPLOY.md keeps a by-hand deploy as a fallback; none has been used since run #3. Since 0.7.4 the check passes on deploy.yml by itself, so this attestation is a fallback if the check is ever inconclusive.",
-  "expires": "2027-06-30"
+  "expires": "2027-06-30",
+  "supersedes": {
+    "attested_on": "2026-12-11",
+    "answer": "no",
+    "kept_at": "attestations/superseded/chk-iac-present.2026-12-11.json",
+    "reason": "The deploy was declared in .github/workflows/deploy.yml (0.7.0), so the build and deploy no longer exist only as a manual procedure."
+  }
 }

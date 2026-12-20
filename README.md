@@ -18,7 +18,7 @@ a relationship with the Baseline Foundation.
 | You want to | Read / fetch |
 |---|---|
 | Understand the method | [`spec/baseline-protocol-v0.1.md`](spec/baseline-protocol-v0.1.md) |
-| Get the control mappings | [`catalog/crosswalk.json`](catalog/crosswalk.json) — 26 controls across 8 frameworks, including AI |
+| Get the control mappings | [`catalog/crosswalk.json`](catalog/crosswalk.json) — 28 controls across 7 frameworks, including AI |
 | Know what it is pinned to | [`catalog/upstream.json`](catalog/upstream.json) |
 | Write your own checks | [`schema/check.schema.json`](schema/check.schema.json) · [`checks/`](checks/) |
 | Consume artifacts in a tool | [`schema/artifact.schema.json`](schema/artifact.schema.json) |

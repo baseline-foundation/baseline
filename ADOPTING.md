@@ -148,11 +148,20 @@ Judgment checks wait for a human. Create `attestations/<check-id>.json` (templat
 An attestation with no named human, no date, or no cited evidence is `inconclusive`,
 not a pass. The validator checks that someone is named; it cannot check that the name
 belongs to a real, answerable person, which is the attester's responsibility. A published
-record may show the attester's role instead of their name (Protocol §3.6), if the
-attestation says so and the organization keeps a non-public signatory record naming the
-person, disclosed to an assessor or relying party on request. That is deliberate. The only two answers are `yes` and `no` — scoping a
+record may show the attester's role instead of their name (Protocol §3.6) when the
+organization keeps a non-public signatory record naming the person, disclosed to an
+assessor or relying party on request. Say so in two fields: `"attester_shown_as": "role"`
+and `"signatory_record"` (where the record is kept — never the name). An attestation that
+declares `role` with no `signatory_record` is recorded as `inconclusive`; the validator
+cannot tell a role from a name in free text, so the field is how you say it. The only two answers are `yes` and `no` — scoping a
 control out is a separate claim, made once in `not_applicable` with a justification, so
 that the same claim cannot be made in two places for two different reasons.
+
+**When an answer changes, keep the old one.** Move the previous file to
+`attestations/superseded/` (for example `chk-mfa-enforced.2026-12-11.json`) and give the
+new attestation a `supersedes` block: the old `attested_on` and `answer`, `kept_at` and a
+`reason`. The report lists every replaced answer and `tools/baseline-diff.py` names the
+change, so a reader sees that "no" became "yes" and when (Protocol §3.8).
 
 **Answering `no` is worth doing.** It produces an exception with an owner and a due date,
 which is a stronger record than leaving the control untested. Six of the Foundation's own
@@ -237,8 +246,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history: evidence files are dated by their last commit
       - run: git clone --depth 1 https://github.com/baseline-foundation/baseline.git /tmp/baseline
-      - run: python3 /tmp/baseline/tools/baseline-validate.py --target . --out artifact.json --report report.md
+      # Pass the last published artifact as --previous so open findings keep their first date.
+      - run: python3 /tmp/baseline/tools/baseline-validate.py --target . --previous published/artifact.json --out artifact.json --report report.md
       - uses: actions/upload-artifact@v4
         with:
           name: baseline-artifact
@@ -247,13 +259,24 @@ jobs:
             report.md
 ```
 
+Two things the recipe gets right, and why. **Full history** (`fetch-depth: 0`): an evidence
+file with no date inside it is dated by its last commit, and a shallow clone's only commit
+says nothing about when the file changed, so in a shallow clone such a file cannot be dated
+and its check is `inconclusive`. **The previous record** (`--previous`): a finding keeps the
+date it was first opened only if the validator can see the record that opened it; a fresh
+CI checkout has no `artifact.json` of its own. Keep the last published artifact where the
+job can read it. The report says which previous record dates came from, or that none did.
+
 ## 7. Extend the registry
 
 Add a check: write `checks/chk-<name>.json` against `schema/check.schema.json`, tag it
 with the Baseline control ids it evidences, and add the id to those controls in
 `catalog/crosswalk.json`. Deterministic checks exit `0` pass, `1` fail, `2`
-inconclusive, `3` not applicable. If your check cannot run, it must say `inconclusive`
-— never pass.
+inconclusive. (Exit `3` is recorded as inconclusive too: a check cannot scope a control
+out — that is a justified entry in `baseline-scope.json`.) If your check cannot run, it
+must say `inconclusive` — never pass. If its pass rests on an evidence file, declare it in
+`evidence.freshness` (Protocol §3.7). If the check can also pass without the file, set
+`when_cited` and print `evidence: <path>` when the pass does rest on it.
 
 Checks worth contributing back are the ones that are true for everyone, not the ones
 specific to your stack.

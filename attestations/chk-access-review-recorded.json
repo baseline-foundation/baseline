@@ -2,6 +2,8 @@
   "check": "chk-access-review-recorded",
   "answer": "yes",
   "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
   "attested_on": "2026-12-13",
   "evidence": [
     {
