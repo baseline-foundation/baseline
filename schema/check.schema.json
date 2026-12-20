@@ -91,6 +91,10 @@
           ],
           "default": "command-output"
         },
+        "findings_format": {
+          "enum": ["path:line"],
+          "description": "Protocol §6.14 (0.2.1): the check prints one finding per line as '<path>:<line>: <what>', followed by its headline. A deviation for it is matched finding by finding; for any other check a deviation covers the result as a whole."
+        },
         "retention_days": {
           "type": "integer",
           "minimum": 1,

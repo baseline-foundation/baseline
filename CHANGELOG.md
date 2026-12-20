@@ -6,40 +6,57 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
 ## [0.8.1] — 2026-12-20
 
 **Protocol 0.2.1 and validator 0.7.1.** Fixes for three problems an adopter reported in
-0.7.5, and a fourth found while fixing them. No controls, checks or mappings change;
-crosswalk 0.3.0 is unchanged apart from naming Protocol 0.2.1.
+0.7.5, and a fourth found while fixing them. No controls or mappings change, and crosswalk
+0.3.0 is unchanged apart from naming Protocol 0.2.1. The two secret checks change: they
+let hash fingerprints through, and they declare a findings format. An independent review
+of the first draft found that the new deviation matching could still be bypassed (most
+seriously, findings cut from the stored output were never judged); that draft was
+reworked before release, and what follows describes the released behaviour.
 
 Fixed:
 
 - **A deviation covered more than it named.** A valid deviation for a check covered every
   finding of that check, so a new file tripping a check that already had a deviation for
   another file was reported as "exception — deviation accepted", with nothing to show the
-  new finding was outside it. Each finding is now matched against the deviation's `paths`
-  (a file, a folder ending in `/`, or a pattern) and `matches`. The control is an accepted
-  deviation only when every finding is covered; otherwise it is a plain exception, and
-  report §5.1 lists the findings that are not covered. The artifact records both lists
-  under each check's `deviation_coverage`. Protocol §6.14 now says this outright (it was
-  what "the specific paths or matches it covers" always meant) and its "known limitation"
-  note is narrowed to findings that name no path. A deviation whose path or match is only `*`, `/`, `.` or empty is
-  reported as incomplete and not applied: it names nothing.
+  new finding was outside it. Checks that list findings as `path:line: what` now declare
+  it (`evidence.findings_format: "path:line"`; today `chk-no-secrets-in-repo` and
+  `chk-ai-keys-not-in-source`). For them every finding, taken from the check's complete
+  output rather than the 4000 characters kept in the record, is matched against the
+  deviation's `paths` and `matches`:
+  - a path is a file, a folder ending in `/`, or a pattern with at least one literal
+    folder or file name; `*` and `?` stay within one folder level, `**` spans levels;
+  - a match is an exact `path:line` reference;
+  - the control is an accepted deviation only when every finding is covered; otherwise it
+    is a plain exception. Report §5.1 lists each finding as covered or not covered, and
+    the artifact records both lists under the check's `deviation_coverage`.
+  A deviation whose path names nothing in particular (`*`, `**/*`, `[a-z]*`), uses `..` or
+  an absolute path, gives `paths` or `matches` as anything but a list of strings, or uses
+  free-text matches on a path:line check is reported as incomplete and not applied. Paths
+  that match no tracked file are listed in the report. For checks without a findings
+  format, and for attested answers, a deviation still covers the result as a whole, as
+  before. Protocol §6.14 states all this, and its "known limitation" note is narrowed to
+  those checks.
 - **A hash fingerprint was reported as a credential.** A value such as `'805309a500/108'`
-  (8 to 16 hex characters, a slash, a length), used to confirm a secret is set without
-  storing it, no longer fails `chk-no-secrets-in-repo` or `chk-ai-keys-not-in-source`.
-  Longer hex values, or anything after the length, still fail. ADOPTING §8b lists it with
-  the other values the checks let through.
+  (8 to 12 hex characters in one case, mixing letters and digits, a slash, a length of up
+  to four digits), used to confirm a secret is set without storing it, no longer fails
+  `chk-no-secrets-in-repo` or `chk-ai-keys-not-in-source`. Longer hex values, mixed case,
+  or anything after the length still fail. A password of exactly that shape would also
+  pass; ADOPTING §8b says so.
 - **Two deviations declared by one person on one day broke the OSCAL package.** Their
   risk-log entries got the same UUID, so trestle's workspace validation failed for the
-  assessment results and the POA&M. The UUID is now seeded with the finding, the check,
-  the deviation's paths and matches, its type and its dates. Every deviation behind a
-  finding now gets its own risk-log entry, where only the first was recorded before.
+  assessment results and the POA&M. The UUID is now seeded with the finding, the
+  deviation's position, check, paths, matches, type, dates and justification. Every
+  deviation behind a finding gets its own risk-log entry, where only the first was
+  recorded before.
 - **A check shared by two failing controls repeated its POA&M observation.** Since 0.8.0
   `chk-ai-keys-not-in-source` serves both BL-IA-02 and BL-AI-03; when it failed, the POA&M
   listed its observation twice under one UUID. It is now listed once, and both risks point
   to it.
 
 For adopters: a control that was "deviation accepted" can become a plain exception if a
-check finds something outside the deviation's paths. That is the fix working: either the
-new finding is real, or the deviation should name it.
+secret check finds something outside the deviation's paths, or if the deviation uses a
+pattern or free-text match that is no longer accepted. That is the fix working: either the
+finding is real, or the deviation should name it.
 
 ## [0.8.0] — 2026-12-20
 

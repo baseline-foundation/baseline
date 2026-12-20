@@ -254,17 +254,21 @@ An implementation MUST NOT infer a deviation from a path. Excluding test, fixtur
 example directories from a credential check by convention would make a real leaked key in
 a test file invisible, which is a common way real credentials escape.
 
-A deviation covers only what it names. Where a check reports its findings one per line,
-an implementation MUST match each finding against the deviation's paths and matches, and
-MUST NOT report the control as an accepted deviation while any finding falls outside them.
-The report MUST say which findings a deviation covers and which it does not. This was
-always the meaning of naming "the specific paths or matches it covers"; 0.2.1 states it,
-after an implementation was found applying a path-scoped deviation to the whole check.
+A deviation covers only what it names. Where a check's definition declares that it reports
+one finding per line with its path and line (`evidence.findings_format: "path:line"`), an
+implementation MUST match every finding the check produced, not only the part of its output
+kept in the record, against the deviation's paths and path:line matches, and MUST NOT
+report the control as an accepted deviation while any finding falls outside them. The
+report MUST list the findings each deviation covers and those it does not. A path or match
+that names no file or line in particular (a bare `*`, a pattern with no literal folder or
+file name, free text matched against a path:line finding) is not a valid deviation. This
+was always the meaning of naming "the specific paths or matches it covers"; 0.2.1 states
+it, after an implementation was found applying a path-scoped deviation to the whole check.
 
-**Known limitation.** Not every check reports its findings one per line with a path, and
-a judgment check reports one answer. Where a finding names no path, only a match can cover
-it, and the reviewer still compares the justification with the raw output by eye; the
-report MUST give them both halves to compare.
+**Known limitation.** Only checks that declare a findings format can be matched finding by
+finding. For any other check, and for a judgment check's answer, a deviation covers the
+result as a whole; the reviewer compares the justification with the raw output by eye, and
+the report MUST give them both halves to compare.
 
 6.15 **Not applicable has one source.** A control is not applicable only where the assessed
 organization declares it so, with a written justification, in its scope declaration. An

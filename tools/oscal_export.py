@@ -177,11 +177,11 @@ def _deviation_bits(devs, finding_id):
               "value": dev["declared_by"]},
              {"name": "deviation-expires", "value": dev["expires"]}]
     entries = []
-    for d in devs:
+    for i, d in enumerate(devs):
         scope = "|".join(sorted(map(str, d.get("paths") or []))) + "#" + "|".join(sorted(map(str, d.get("matches") or [])))
         entries.append({
-            "uuid": u5("risklog", finding_id, d.get("check", ""), scope, d["type"],
-                       d["declared_by"], d["declared_on"], d["expires"]),
+            "uuid": u5("risklog", finding_id, i, d.get("check", ""), scope, d["type"],
+                       d["declared_by"], d["declared_on"], d["expires"], d["justification"]),
             "title": "Deviation accepted",
             "description": d["justification"],
             "start": d["declared_on"] + "T00:00:00Z",

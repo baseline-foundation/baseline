@@ -182,6 +182,8 @@ def run_deterministic(check, target, baseline_home, output_paths=(), timeout_def
 
     out = redact((proc.stdout or "").strip())
     err = redact((proc.stderr or "").strip())
+    findings = (parse_findings(out) if proc.returncode == 1 and
+                (check.get("evidence") or {}).get("findings_format") == "path:line" else None)
     evidence = [{
         "type": "command-output",
         "command": command,
@@ -191,6 +193,11 @@ def run_deterministic(check, target, baseline_home, output_paths=(), timeout_def
         "redacted": True,
         "collected": now(),
     }]
+    if findings is not None:
+        # Every finding, from the complete output: stdout above is cut to its last 4000
+        # characters, and a deviation must be judged against everything the check found.
+        evidence[0]["findings"] = findings
+        evidence[0]["stdout_truncated"] = len(out) > 4000
     if proc.returncode == 127:
         evidence[0]["detail"] = "check script not found"
         return "inconclusive", evidence
@@ -480,7 +487,7 @@ def read_attestation(check, target, required=True):
 
 # ------------------------------------------------------------------- aggregation
 
-def load_deviations(scope, today_date):
+def load_deviations(scope, today_date, formats=None):
     """Return {check_id: [deviation, ...]} with each marked active or lapsed.
 
     A deviation never changes what a check found. It records that a named human accepted
@@ -494,11 +501,18 @@ def load_deviations(scope, today_date):
                        if not d.get(k)]
             if not d.get("paths") and not d.get("matches"):
                 missing.append("paths or matches")
-            # A path or match that would cover any finding names nothing: it is the silencer
-            # §6.14 forbids, written as a pattern.
-            if any(not str(x).strip() or set(str(x).strip()) <= set("*/.?")
-                   for x in list(d.get("paths") or []) + list(d.get("matches") or [])):
-                missing.append("paths or matches that name something (not '*', '/', '.' or empty)")
+            for field in ("paths", "matches"):
+                v = d.get(field)
+                if v is not None and not (isinstance(v, list) and all(isinstance(x, str) and x.strip() for x in v)):
+                    missing.append(f"{field} as a list of non-empty strings")
+            if isinstance(d.get("paths"), list):
+                # A pattern that names no folder or file is the silencer §6.14 forbids.
+                missing += [pp for pp in (path_problem(x) for x in d["paths"]) if pp]
+            if isinstance(d.get("matches"), list) and (formats or {}).get(check_id) == "path:line":
+                bad = [m for m in d["matches"] if not re.match(r"^.+:[0-9]+$", _norm(m))]
+                if bad:
+                    missing.append("matches as path:line references for this check, not "
+                                   + ", ".join(f"'{m}'" for m in bad[:3]))
             row["problems"] = missing
             try:
                 expires = dt.date.fromisoformat(str(d.get("expires", "")))
@@ -516,48 +530,89 @@ def load_deviations(scope, today_date):
 
 # A deviation covers only what it names. Until 0.8.1 a valid deviation for a check covered
 # every finding of that check, so a new file that tripped it was reported as "deviation
-# accepted" (found by an adopter). Each finding the check printed is now matched against the
-# deviation's paths and matches; the control stays a plain exception unless every finding is
-# covered, and the report lists which are and which are not.
-HEADLINE = re.compile(r"^(FAIL|PASS|INCONCLUSIVE)\b|^\(")
+# accepted" (found by an adopter). Checks whose definition declares
+# evidence.findings_format "path:line" print one finding per line as "<path>:<line>: <what>";
+# for them each finding is matched against the deviation's paths and path:line matches, and
+# the control is an accepted deviation only when every finding is covered. Other checks
+# report one result, which a deviation covers as a whole; the reviewer compares it with the
+# raw output by eye (Protocol §6.14, known limitation).
+FINDING = re.compile(r"^(?P<path>.+?):(?P<line>[0-9]+): (?P<what>.+)$")
+GLOB_CHARS = set("*?[")
 
 
-def finding_lines(evidence):
-    """The individual findings a check printed: its output lines other than the headline and
-    notes. A check that prints only a headline has one finding, the headline itself."""
-    out = "\n".join(str(e.get("stdout", "")) for e in evidence if e.get("type") == "command-output")
-    lines = [l.strip() for l in out.splitlines() if l.strip()]
-    items = [l for l in lines if not HEADLINE.match(l)]
-    return items or [l for l in lines if l.startswith("FAIL")]
+def parse_findings(stdout):
+    """Findings from a path:line check's complete output: every line but the closing
+    headline. A line that does not parse is kept whole, and nothing can cover it."""
+    lines = [l for l in (stdout or "").splitlines() if l.strip()]
+    if lines and re.match(r"^(FAIL|PASS|INCONCLUSIVE): ", lines[-1]):
+        lines = lines[:-1]
+    out = []
+    for l in lines:
+        m = FINDING.match(l)
+        out.append({"text": l, "path": m.group("path") if m else None,
+                    "line": int(m.group("line")) if m else None})
+    return out
 
 
-def _path_of(line):
-    head = line.split(":", 1)[0].strip()
-    return head if head and " " not in head else None
+def _norm(p):
+    p = str(p).strip()
+    while p.startswith("./"):
+        p = p[2:]
+    return p
 
 
-def deviation_covers(dev, line):
-    path = None if HEADLINE.match(line) else _path_of(line)
-    for p in dev.get("paths") or []:
-        p = str(p).strip()
-        if path and p and (path == p or path.startswith(p.rstrip("/") + "/") or fnmatch.fnmatchcase(path, p)):
-            return True
-    return any(str(m) and str(m) in line for m in dev.get("matches") or [])
+def _segments_match(pat, parts):
+    if not pat:
+        return not parts
+    if pat[0] == "**":
+        return any(_segments_match(pat[1:], parts[i:]) for i in range(len(parts) + 1))
+    return bool(parts) and fnmatch.fnmatchcase(parts[0], pat[0]) and _segments_match(pat[1:], parts[1:])
 
 
-def deviation_coverage(check_row, deviations):
-    """(covered, uncovered) finding lines for a failing check, by its active deviations."""
+def path_covers(pattern, path):
+    """A file, a folder ending in '/', or a pattern in which '*' and '?' stay within one
+    folder level and '**' spans levels."""
+    pattern = _norm(pattern)
+    if pattern.endswith("/"):
+        pattern = pattern.rstrip("/") + "/**"
+    return _segments_match(pattern.split("/"), path.split("/"))
+
+
+def path_problem(p):
+    """Why a deviation path names nothing in particular, or None."""
+    if not isinstance(p, str) or not _norm(p).strip("/"):
+        return "a path that is empty or not text"
+    q = _norm(p)
+    if q.startswith("/") or re.match(r"^[A-Za-z]:[\\/]", q):
+        return f"a repository-relative path, not '{p}'"
+    segs = [x for x in q.strip("/").split("/")]
+    if any(x in ("..", ".") for x in segs):
+        return f"a path without '..' or '.' segments, not '{p}'"
+    if all(GLOB_CHARS & set(x) for x in segs):
+        return f"a path that names a folder or file by name, not only by pattern ('{p}')"
+    return None
+
+
+def deviation_coverage(check, check_row, deviations):
+    """(covered, not_covered) for a failing check, by its active deviations."""
     active = [d for d in deviations if d.get("active")]
-    has_output = any(e.get("type") == "command-output" for e in check_row["evidence"])
     if not active:
-        return [], finding_lines(check_row["evidence"])
-    if not has_output:
-        # A judgment check's failure is one answer, not a list of findings: a deviation for
-        # the check covers it.
+        return [], ["(no active deviation)"]
+    if check_row.get("evidenced_by_attestation") or check_row["kind"] != "deterministic":
         return ["(the attested answer)"], []
+    if (check.get("evidence") or {}).get("findings_format") != "path:line":
+        return ["(the check's result as a whole; compare the deviation with the raw output in §6.1)"], []
+    findings = next((e.get("findings") for e in check_row["evidence"]
+                     if e.get("type") == "command-output"), None)
+    if not findings:
+        return [], ["(the check failed without listing findings)"]
     covered, uncovered = [], []
-    for line in finding_lines(check_row["evidence"]):
-        (covered if any(deviation_covers(d, line) for d in active) else uncovered).append(line)
+    for f in findings:
+        ok = f["path"] is not None and any(
+            any(path_covers(p, f["path"]) for p in d.get("paths") or []) or
+            any(_norm(m) == f"{f['path']}:{f['line']}" for m in d.get("matches") or [])
+            for d in active)
+        (covered if ok else uncovered).append(f["text"])
     return covered, uncovered
 
 
@@ -642,9 +697,21 @@ def main():
     implementation = scope.get("implementation") or {}
     output_paths = scope.get("output_paths") or []
 
-    deviations = load_deviations(scope, today())
     checks = [load_json(p) for p in sorted(glob.glob(os.path.join(checks_dir, "chk-*.json")))]
     by_id = {c["id"]: c for c in checks}
+    deviations = load_deviations(scope, today(), {c["id"]: (c.get("evidence") or {}).get("findings_format")
+                                                   for c in checks})
+    tracked = set()
+    try:
+        tracked = set(subprocess.run(["git", "-c", "core.quotePath=false", "ls-files", "-z"], cwd=target,
+                                     capture_output=True, text=True, timeout=60).stdout.split("\0")) - {""}
+    except (OSError, subprocess.SubprocessError):
+        pass
+    for rows in deviations.values():
+        for d in rows:
+            if isinstance(d.get("paths"), list) and tracked:
+                d["unmatched_paths"] = [p for p in d["paths"] if isinstance(p, str)
+                                        and not any(path_covers(p, t) for t in tracked)]
 
     started = now()
     results, evidence_index = [], []
@@ -761,8 +828,8 @@ def main():
     # ---- what each failing check's deviations cover
     coverage_by_check = {}
     for r in results:
-        if r["status"] == "fail" and deviations.get(r["id"]):
-            cov, unc = deviation_coverage(r, deviations[r["id"]])
+        if r["status"] == "fail" and any(d.get("active") for d in deviations.get(r["id"], [])):
+            cov, unc = deviation_coverage(by_id[r["id"]], r, deviations[r["id"]])
             coverage_by_check[r["id"]] = (cov, unc)
             r["deviation_coverage"] = {"covered": cov, "not_covered": unc}
 
@@ -1216,16 +1283,31 @@ def render_report(a):
                 L.append(f"| `{cid}` | {d['type']} | {covers} | {d['declared_by']} | {d['declared_on']} "
                          f"| {d['expires']} ({d['days_remaining']} days) | {d['justification']} |")
             L.append("")
-        partly = [r for r in a["checks"] if (r.get("deviation_coverage") or {}).get("not_covered")]
-        if partly:
-            L.append("**Not covered by the deviation.** These findings fall outside every path and "
-                     "match the check's deviations name, so the control stays an exception:\n")
-            for r in partly:
+        def tick(t):
+            return "`" + str(t)[:160].replace("`", "'") + "`"
+        cov_rows = [r for r in a["checks"] if r.get("deviation_coverage")]
+        if cov_rows:
+            L.append("**What each deviation covers.** For checks that list findings by file and line, "
+                     "every finding is matched against the deviation's paths and path:line matches. "
+                     "A control is an accepted deviation only when nothing is left uncovered.\n")
+            for r in cov_rows:
                 cov = r["deviation_coverage"]
-                L.append(f"- `{r['id']}`: {len(cov['covered'])} finding(s) covered, "
-                         f"**{len(cov['not_covered'])} not covered**:")
-                for line in cov["not_covered"][:20]:
-                    L.append(f"  - `{line[:160]}`")
+                L.append(f"- `{r['id']}`: {len(cov['covered'])} covered, "
+                         + (f"**{len(cov['not_covered'])} not covered**" if cov["not_covered"] else "none uncovered"))
+                for t in cov["not_covered"][:50]:
+                    L.append(f"  - not covered: {tick(t)}")
+                for t in cov["covered"][:50]:
+                    L.append(f"  - covered: {tick(t)}")
+                more = max(0, len(cov["not_covered"]) - 50) + max(0, len(cov["covered"]) - 50)
+                if more:
+                    L.append(f"  - and {more} more, listed in the artifact under `deviation_coverage`")
+            L.append("")
+        stray = [(cid, d) for cid, rows in devs.items() for d in rows if d.get("unmatched_paths")]
+        if stray:
+            L.append("**Paths that match no tracked file.** Check the spelling: a deviation path "
+                     "is relative to the repository root.\n")
+            for cid, d in stray:
+                L.append(f"- `{cid}`: " + ", ".join(tick(p) for p in d["unmatched_paths"]))
             L.append("")
         unused = [(cid, d) for cid, d in active if status_now.get(cid) != "fail"]
         if unused:

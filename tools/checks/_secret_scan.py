@@ -169,11 +169,13 @@ def regex_pattern(v: str) -> bool:
     return not (len(alnum) >= 8 and re.search(r"[A-Za-z]", alnum) and re.search(r"[0-9]", alnum))
 
 
-# A short hash fingerprint with a length, e.g. "805309a500/108" (the first characters of a
-# SHA-256 and the length of the value it fingerprints). Used to confirm a secret is set
-# without storing it. 8 to 16 hex characters is far too short to be a key, and the "/<length>"
-# suffix is not part of any credential format. Reported by an adopter as a false alarm in 0.7.5.
-FINGERPRINT = re.compile(r"^[0-9a-fA-F]{8,16}/[0-9]{1,5}$")
+# A short hash fingerprint with a length, e.g. "805309a500/108": the first characters of a
+# SHA-256 and the length of the value it fingerprints, used to confirm a secret is set
+# without storing it. Reported by an adopter as a false alarm in 0.7.5. Kept narrow: 8 to 12
+# hex characters in one case, mixing letters and digits as a hash prefix does, then a slash
+# and a length of one to four digits. Anything longer is still treated as a credential.
+FINGERPRINT = re.compile(r"^(?=[0-9a-f]*[a-f])(?=[0-9a-f]*[0-9])[0-9a-f]{8,12}/[0-9]{1,4}$|"
+                         r"^(?=[0-9A-F]*[A-F])(?=[0-9A-F]*[0-9])[0-9A-F]{8,12}/[0-9]{1,4}$")
 
 
 def secret_value(v: str, min_len: int = 12) -> bool:

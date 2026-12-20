@@ -117,81 +117,96 @@ def detail(a, cid):
     return next(c for c in a["controls"] if c["id"] == cid)["status_detail"]
 
 
-def coverage_cases(tmp, today):
-    """Adopter feedback on 0.7.5: a deviation naming one path covered every finding of the
-    check, and two deviations one person declared on one day shared an OSCAL UUID."""
-    problems = []
-    dev = {"type": "false-positive", "justification": "Fixture for the self-test; never a real credential.",
-           "declared_by": "Baseline self-test", "declared_on": str(today),
-           "expires": str(today + dt.timedelta(days=30))}
-    os.makedirs(os.path.join(tmp, "fixtures"), exist_ok=True)
-    pathlib.Path(tmp, "fixtures", "one.txt").write_text(f'OPENAI_API_KEY = "{FAKE_KEY}"\n')
-    pathlib.Path(tmp, "new.txt").write_text(f'OPENAI_API_KEY = "{FAKE_KEY}"\n')
-    scope = json.loads(pathlib.Path(tmp, "baseline-scope.json").read_text())
-
-    # 1. a path-scoped deviation does not cover a finding in another file
-    scope["deviations"] = {"chk-ai-keys-not-in-source": [dict(dev, paths=["leak.txt", "fixtures/"])]}
-    commit(tmp, scope)
-    a, rep = run(tmp)
-    cov = next(c for c in a["checks"] if c["id"] == "chk-ai-keys-not-in-source").get("deviation_coverage") or {}
-    if detail(a, "BL-AI-03") != "exception":
-        problems.append(f"a finding outside the deviation's paths left the control '{detail(a, 'BL-AI-03')}'")
-    if [l.split(":")[0] for l in cov.get("not_covered", [])] != ["new.txt"]:
-        problems.append(f"uncovered findings misreported: {cov.get('not_covered')}")
-    if len(cov.get("covered", [])) != 2:
-        problems.append(f"a folder path did not cover the file inside it: {cov.get('covered')}")
-    if "Not covered by the deviation" not in rep or "new.txt" not in rep:
-        problems.append("the report does not list the finding the deviation does not cover")
-
-    # 2. a glob, and a match, each cover it
-    for extra in ({"paths": ["leak.txt", "fixtures/", "*.txt"]},
-                  {"paths": ["leak.txt", "fixtures/"], "matches": ["new.txt:1"]}):
-        scope["deviations"] = {"chk-ai-keys-not-in-source": [dict(dev, **extra)]}
-        commit(tmp, scope)
-        a, _ = run(tmp)
-        if detail(a, "BL-AI-03") != "deviation-accepted":
-            problems.append(f"{extra} should cover every finding, got '{detail(a, 'BL-AI-03')}'")
-
-    # 3. a path that only shares a prefix does not cover
-    scope["deviations"] = {"chk-ai-keys-not-in-source": [dict(dev, paths=["leak.txt", "fixtures/", "new"])]}
-    commit(tmp, scope)
-    a, _ = run(tmp)
-    if detail(a, "BL-AI-03") != "exception":
-        problems.append("the path 'new' covered 'new.txt'")
-
-    # 3b. a pattern that names nothing is not a deviation
-    scope["deviations"] = {"chk-ai-keys-not-in-source": [dict(dev, paths=["*"])]}
-    commit(tmp, scope)
-    a, _ = run(tmp)
-    row = a["deviations"]["chk-ai-keys-not-in-source"][0]
-    if detail(a, "BL-AI-03") != "exception" or row.get("active"):
-        problems.append("a deviation with the path '*' was applied")
-
-    # 4. two deviations, one person, one day, two checks: the OSCAL package still validates,
-    #    and a check shared by two failing controls is one observation in the POA&M
-    scope["deviations"] = {
-        "chk-ai-keys-not-in-source": [dict(dev, paths=["leak.txt", "fixtures/", "new.txt"])],
-        "chk-no-secrets-in-repo": [dict(dev, paths=["leak.txt"]), dict(dev, paths=["fixtures/", "new.txt"])],
-    }
-    commit(tmp, scope)
-    oscal = os.path.join(tmp, "oscal")
-    a, _ = run(tmp, oscal)
-    if detail(a, "BL-IA-02") != "deviation-accepted":
-        problems.append(f"two deviations together covering every finding left BL-IA-02 '{detail(a, 'BL-IA-02')}'")
-    uuids = []
+def uuids_in(path):
+    out = []
     def walk(o):
         if isinstance(o, dict):
             if "uuid" in o:
-                uuids.append(o["uuid"])
+                out.append(o["uuid"])
             for v in o.values():
                 walk(v)
         elif isinstance(o, list):
             for v in o:
                 walk(v)
-    for name in os.listdir(oscal):
-        uuids.clear()
-        walk(json.load(open(os.path.join(oscal, name), encoding="utf-8")))
-        dup = {u for u in uuids if uuids.count(u) > 1}
+    walk(json.load(open(path, encoding="utf-8")))
+    return out
+
+
+def coverage_cases(tmp, today):
+    """Adopter feedback on 0.7.5 and the 0.8.1 review: a deviation must cover only the
+    findings it names, judged on everything the check found, and its OSCAL ids must be
+    unique."""
+    problems = []
+    dev = {"type": "false-positive", "justification": "Fixture for the self-test; never a real credential.",
+           "declared_by": "Baseline self-test", "declared_on": str(today),
+           "expires": str(today + dt.timedelta(days=30))}
+    KEYLINE = f'OPENAI_API_KEY = "{FAKE_KEY}"\n'
+    for rel in ("fixtures/one.txt", "fixtures/sub/two.txt", "new.txt", "renew.txt", "(marketing)/x.env",
+                "FAIL.env"):
+        os.makedirs(os.path.dirname(os.path.join(tmp, rel)) or tmp, exist_ok=True)
+        pathlib.Path(tmp, rel).write_text(KEYLINE)
+    scope = json.loads(pathlib.Path(tmp, "baseline-scope.json").read_text())
+    ALL = ["leak.txt", "fixtures/", "new.txt", "renew.txt", "(marketing)/x.env", "FAIL.env"]
+
+    def case(label, devs, want, control="BL-AI-03", check="chk-ai-keys-not-in-source", oscal=None):
+        scope["deviations"] = devs if isinstance(devs, dict) else {check: devs}
+        commit(tmp, scope)
+        a, rep = run(tmp, oscal)
+        got = detail(a, control)
+        if got != want:
+            problems.append(f"{label}: expected '{want}', got '{got}'")
+        return a, rep
+
+    # every finding named: accepted
+    case("every file named", [dict(dev, paths=ALL)], "deviation-accepted")
+    # one file left out, including files whose names look like a headline or a note
+    for left in ("new.txt", "(marketing)/x.env", "FAIL.env"):
+        a, rep = case(f"'{left}' left out", [dict(dev, paths=[p for p in ALL if p != left])], "exception")
+        cov = next(c for c in a["checks"] if c["id"] == "chk-ai-keys-not-in-source").get("deviation_coverage") or {}
+        if [l.split(":")[0] for l in cov.get("not_covered", [])] != [left]:
+            problems.append(f"'{left}' left out: not_covered is {cov.get('not_covered')}")
+        if "not covered: `" + left not in rep:
+            problems.append(f"'{left}' left out: the report does not list it as not covered")
+    # '*' stays within one folder; '**' spans folders
+    case("'fixtures/*' does not reach fixtures/sub/",
+         [dict(dev, paths=["leak.txt", "fixtures/*", "new.txt", "renew.txt", "(marketing)/x.env", "FAIL.env"])], "exception")
+    case("'fixtures/**' reaches fixtures/sub/",
+         [dict(dev, paths=["leak.txt", "fixtures/**", "new.txt", "renew.txt", "(marketing)/x.env", "FAIL.env"])],
+         "deviation-accepted")
+    # a path sharing a prefix, or a match on another line or file, does not cover
+    case("the path 'new' and 'renew.txt'", [dict(dev, paths=["leak.txt", "fixtures/", "new", "(marketing)/x.env", "FAIL.env"],
+                                                matches=["renew.txt:1"])], "exception")
+    case("a path:line match covers its own line", [dict(dev, paths=["leak.txt", "fixtures/", "(marketing)/x.env", "FAIL.env"],
+                                                        matches=["new.txt:1", "./renew.txt:1"])], "deviation-accepted")
+    # patterns and matches that name nothing are not deviations
+    for label, extra in (("'*'", {"paths": ["*"]}), ("'[a-z]*'", {"paths": ["[a-z]*"]}),
+                         ("'**/*'", {"paths": ["**/*"]}), ("'../x'", {"paths": ["../x"]}),
+                         ("a string, not a list", {"paths": ALL, "matches": "xyz"}),
+                         ("a text match on a path:line check", {"paths": ALL, "matches": ["AI provider key"]})):
+        a, _ = case(f"deviation with {label}", [dict(dev, **extra)], "exception")
+        if a["deviations"]["chk-ai-keys-not-in-source"][0].get("active"):
+            problems.append(f"deviation with {label} was applied")
+    # findings past the 4000 characters of output kept in the record still count
+    for i in range(160):
+        pathlib.Path(tmp, "fixtures", f"k{i:03d}.txt").write_text(KEYLINE)
+    pathlib.Path(tmp, "a_real.py").write_text(KEYLINE)
+    a, _ = case("a finding cut from the kept output", [dict(dev, paths=ALL)], "exception")
+    cov = next(c for c in a["checks"] if c["id"] == "chk-ai-keys-not-in-source").get("deviation_coverage") or {}
+    if not any(l.startswith("a_real.py:") for l in cov.get("not_covered", [])):
+        problems.append("a finding beyond the kept output was not judged")
+    os.remove(os.path.join(tmp, "a_real.py"))
+
+    # two deviations, one person, one day, one check, same scope but different reasons;
+    # and a check shared by two failing controls: every OSCAL document keeps unique ids
+    oscal = os.path.join(tmp, "oscal")
+    a, _ = case("several deviations", {
+        "chk-ai-keys-not-in-source": [dict(dev, paths=ALL)],
+        "chk-no-secrets-in-repo": [dict(dev, paths=["leak.txt"]), dict(dev, paths=ALL[1:]),
+                                   dict(dev, paths=ALL[1:], justification="The same fixtures, named again for the test.")],
+    }, "deviation-accepted", control="BL-IA-02", oscal=oscal)
+    for name in sorted(os.listdir(oscal)):
+        u = uuids_in(os.path.join(oscal, name))
+        dup = {x for x in u if u.count(x) > 1}
         if dup:
             problems.append(f"{name} repeats a UUID: {sorted(dup)[:2]}")
     return problems
