@@ -161,26 +161,36 @@ def _framework_props(maps):
 
 # ------------------------------------------------------------------ SSP
 
-def _deviation_bits(dev, run_finished):
+def _deviation_bits(devs, finding_id):
     """OSCAL's risk object has no remarks field. The correct home for 'who accepted this,
     when, and why' is a risk-log entry with a status change — which is also a better
-    record than a free-text note."""
+    record than a free-text note. One entry per deviation behind the finding.
+
+    Each entry's UUID is seeded with the finding, the deviation's own scope and its
+    declaration. Until 0.8.1 it was seeded with who declared it and when only, so two
+    deviations one person declared on one day got the same UUID and the package failed
+    validation (found by an adopter, whose workaround was to misstate a date)."""
+    dev = devs[0]
     props = [{"name": "deviation-type", "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": dev["type"]},
              {"name": "deviation-declared-by", "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": dev["declared_by"]},
              {"name": "deviation-expires", "value": dev["expires"]}]
-    log = {"entries": [{
-        "uuid": u5("risklog", dev["declared_by"], dev["declared_on"], dev["expires"]),
-        "title": "Deviation accepted",
-        "description": dev["justification"],
-        "start": dev["declared_on"] + "T00:00:00Z",
-        "status-change": "deviation-approved",
-        "remarks": (f"Declared by {dev['declared_by']} on {dev['declared_on']}, expiring "
-                    f"{dev['expires']}. The underlying check result and its evidence are "
-                    f"unchanged and remain in this record; the control is not satisfied."),
-    }]}
-    return props, log
+    entries = []
+    for d in devs:
+        scope = "|".join(sorted(map(str, d.get("paths") or []))) + "#" + "|".join(sorted(map(str, d.get("matches") or [])))
+        entries.append({
+            "uuid": u5("risklog", finding_id, d.get("check", ""), scope, d["type"],
+                       d["declared_by"], d["declared_on"], d["expires"]),
+            "title": "Deviation accepted",
+            "description": d["justification"],
+            "start": d["declared_on"] + "T00:00:00Z",
+            "status-change": "deviation-approved",
+            "remarks": (f"Declared by {d['declared_by']} on {d['declared_on']}, expiring "
+                        f"{d['expires']}. The underlying check result and its evidence are "
+                        f"unchanged and remain in this record; the control is not satisfied."),
+        })
+    return props, {"entries": entries}
 
 
 def build_ssp(artifact, scope):
@@ -401,7 +411,7 @@ def build_assessment_results(artifact):
             }],
         })
         if dev:
-            extra_props, risk_log = _deviation_bits(dev, run["finished"])
+            extra_props, risk_log = _deviation_bits(f["deviation"], f["id"])
             risks[-1]["props"] = risks[-1]["props"] + extra_props
             risks[-1]["risk-log"] = risk_log
     risk_uuid_by_finding = {f["id"]: u5("risk", f["id"], run["started"]) for f in artifact["findings"]}
@@ -498,6 +508,7 @@ def build_poam(artifact):
     ev_by_id = {e["id"]: e for e in artifact["evidence_index"]}
 
     observations, risks, items = [], [], []
+    seen_obs = {}
     for f in artifact["findings"]:
         dev = (f.get("deviation") or [None])[0]
         risk_uuid = u5("risk", f["id"], run["started"])
@@ -513,12 +524,19 @@ def build_poam(artifact):
                 rel.append({"description": f"{e['type']} from {e['source']}",
                             "props": [{"name": "evidence-id", "ns": "https://thebaselinefoundation.org/ns/oscal", "value": eid},
                                       {"name": "sha-256", "value": e["sha256"]}]})
+            # One check can serve several controls. Its observation is recorded once and each
+            # control's risk points to it; until 0.8.1 a second failing control repeated it
+            # under the same UUID and the package failed validation.
+            if obs_uuid in seen_obs:
+                seen_obs[obs_uuid]["description"] += f" It also bears on {f['control']}."
+                continue
             obs = {"uuid": obs_uuid, "title": check_id,
                    "description": f"Check {check_id} reported a failure for {f['control']}.",
                    "methods": ["TEST"], "collected": run["finished"]}
             if rel:
                 obs["relevant-evidence"] = rel
             observations.append(obs)
+            seen_obs[obs_uuid] = obs
 
         risks.append({
             "uuid": risk_uuid,
@@ -531,7 +549,7 @@ def build_poam(artifact):
             "deadline": f["due"] + "T00:00:00Z",
         })
         if dev:
-            extra_props, risk_log = _deviation_bits(dev, run["finished"])
+            extra_props, risk_log = _deviation_bits(f["deviation"], f["id"])
             risks[-1]["props"] = risks[-1]["props"] + extra_props
             risks[-1]["risk-log"] = risk_log
         items.append({

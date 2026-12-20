@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Baseline reference validator (Protocol v0.2.0).
+Baseline reference validator (Protocol v0.2.1).
 
 Runs the check registry against a repository from OUTSIDE the build, rolls results
 up to controls and then to every standard those controls map to, and writes one
@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import fnmatch
 import glob
 import hashlib
 import json
@@ -40,7 +41,7 @@ import shutil
 import subprocess
 import sys
 
-VALIDATOR_VERSION = "0.7.0"
+VALIDATOR_VERSION = "0.7.1"
 OSCAL_TARGET = "1.2.3"
 
 # worst-wins ordering for check results
@@ -493,6 +494,11 @@ def load_deviations(scope, today_date):
                        if not d.get(k)]
             if not d.get("paths") and not d.get("matches"):
                 missing.append("paths or matches")
+            # A path or match that would cover any finding names nothing: it is the silencer
+            # §6.14 forbids, written as a pattern.
+            if any(not str(x).strip() or set(str(x).strip()) <= set("*/.?")
+                   for x in list(d.get("paths") or []) + list(d.get("matches") or [])):
+                missing.append("paths or matches that name something (not '*', '/', '.' or empty)")
             row["problems"] = missing
             try:
                 expires = dt.date.fromisoformat(str(d.get("expires", "")))
@@ -506,6 +512,53 @@ def load_deviations(scope, today_date):
             rows.append(row)
         out[check_id] = rows
     return out
+
+
+# A deviation covers only what it names. Until 0.8.1 a valid deviation for a check covered
+# every finding of that check, so a new file that tripped it was reported as "deviation
+# accepted" (found by an adopter). Each finding the check printed is now matched against the
+# deviation's paths and matches; the control stays a plain exception unless every finding is
+# covered, and the report lists which are and which are not.
+HEADLINE = re.compile(r"^(FAIL|PASS|INCONCLUSIVE)\b|^\(")
+
+
+def finding_lines(evidence):
+    """The individual findings a check printed: its output lines other than the headline and
+    notes. A check that prints only a headline has one finding, the headline itself."""
+    out = "\n".join(str(e.get("stdout", "")) for e in evidence if e.get("type") == "command-output")
+    lines = [l.strip() for l in out.splitlines() if l.strip()]
+    items = [l for l in lines if not HEADLINE.match(l)]
+    return items or [l for l in lines if l.startswith("FAIL")]
+
+
+def _path_of(line):
+    head = line.split(":", 1)[0].strip()
+    return head if head and " " not in head else None
+
+
+def deviation_covers(dev, line):
+    path = None if HEADLINE.match(line) else _path_of(line)
+    for p in dev.get("paths") or []:
+        p = str(p).strip()
+        if path and p and (path == p or path.startswith(p.rstrip("/") + "/") or fnmatch.fnmatchcase(path, p)):
+            return True
+    return any(str(m) and str(m) in line for m in dev.get("matches") or [])
+
+
+def deviation_coverage(check_row, deviations):
+    """(covered, uncovered) finding lines for a failing check, by its active deviations."""
+    active = [d for d in deviations if d.get("active")]
+    has_output = any(e.get("type") == "command-output" for e in check_row["evidence"])
+    if not active:
+        return [], finding_lines(check_row["evidence"])
+    if not has_output:
+        # A judgment check's failure is one answer, not a list of findings: a deviation for
+        # the check covers it.
+        return ["(the attested answer)"], []
+    covered, uncovered = [], []
+    for line in finding_lines(check_row["evidence"]):
+        (covered if any(deviation_covers(d, line) for d in active) else uncovered).append(line)
+    return covered, uncovered
 
 
 def control_status(ids, status_by_check):
@@ -705,6 +758,14 @@ def main():
         party = role.get("party") or ""
         return (f"{label} ({party})" if party else label), role_id, party
 
+    # ---- what each failing check's deviations cover
+    coverage_by_check = {}
+    for r in results:
+        if r["status"] == "fail" and deviations.get(r["id"]):
+            cov, unc = deviation_coverage(r, deviations[r["id"]])
+            coverage_by_check[r["id"]] = (cov, unc)
+            r["deviation_coverage"] = {"covered": cov, "not_covered": unc}
+
     # ---- controls
     controls_out = []
     for control in crosswalk["controls"]:
@@ -717,7 +778,8 @@ def main():
             # accepted it. The control stays an exception, flagged as deviated.
             if detail in ("exception", "partial"):
                 failing = [c for c in ids if status_by_check[c] == "fail"]
-                covered = [c for c in failing if any(d["active"] for d in deviations.get(c, []))]
+                covered = [c for c in failing if coverage_by_check.get(c) and not coverage_by_check[c][1]
+                           and coverage_by_check[c][0]]
                 if failing and len(covered) == len(failing):
                     detail = "deviation-accepted"
         controls_out.append({
@@ -828,7 +890,7 @@ def main():
             "opened": str(first_opened.get(control["id"], today())),
             "due": str(first_opened.get(control["id"], today()) + dt.timedelta(days=REMEDIATION_DAYS[sev])),
             "state": "open",
-            "deviation": ([d for c in control["checks"] for d in deviations.get(c, []) if d["active"]]
+            "deviation": ([dict(d, check=c) for c in control["checks"] for d in deviations.get(c, []) if d["active"]]
                           if control["status_detail"] == "deviation-accepted" else []),
         })
 
@@ -1153,6 +1215,17 @@ def render_report(a):
                 covers = ", ".join(d.get("paths", []) or d.get("matches", []))
                 L.append(f"| `{cid}` | {d['type']} | {covers} | {d['declared_by']} | {d['declared_on']} "
                          f"| {d['expires']} ({d['days_remaining']} days) | {d['justification']} |")
+            L.append("")
+        partly = [r for r in a["checks"] if (r.get("deviation_coverage") or {}).get("not_covered")]
+        if partly:
+            L.append("**Not covered by the deviation.** These findings fall outside every path and "
+                     "match the check's deviations name, so the control stays an exception:\n")
+            for r in partly:
+                cov = r["deviation_coverage"]
+                L.append(f"- `{r['id']}`: {len(cov['covered'])} finding(s) covered, "
+                         f"**{len(cov['not_covered'])} not covered**:")
+                for line in cov["not_covered"][:20]:
+                    L.append(f"  - `{line[:160]}`")
             L.append("")
         unused = [(cid, d) for cid, d in active if status_now.get(cid) != "fail"]
         if unused:

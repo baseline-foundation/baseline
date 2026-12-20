@@ -373,6 +373,8 @@ FALSE_ALARMS = "\n".join([
     "pk-reference-architecture-document-v2",
     "    'github token' => '/gh[pousr]_[A-Za-z0-9]{30,}/',",
     "api_token = r'^gh[pousr]_[A-Za-z0-9]{36}$'",
+    # 0.8.1: hash fingerprints with a length, used to confirm a secret is set (adopter report)
+    "$want = ['ANTHROPIC_API_KEY' => '" + "805309a500" + "/108', 'CRON_SECRET' => '" + "dcd844fd76" + "/32'];",
 ]) + "\n"
 # A web page whose inline script assigns a counter to a variable named token: a statement,
 # not a credential. Markup outside the script still counts (see the cases below).
@@ -427,6 +429,10 @@ cases = [
     (NS, "a quoted password in config/settings.py", {"config/settings.py": 'password = "' + PW + '"\n'}, None, 1, PW, None),
     (NS, "an upper-case name in config/.env", {"config/.env": 'DB_PASSWORD="' + PW + '"\n'}, None, 1, PW, None),
     (NS, "an unquoted .env value", {"config/.env": "API_KEY=" + HEX + "\n"}, None, 1, HEX, None),
+    # 0.8.1: the fingerprint excuse is narrow. Longer than 16 hex characters, or anything
+    # after the length, is still a credential.
+    (NS, "a long hex value shaped like a fingerprint", {"f.php": "$k = ['CRON_SECRET' => '" + HEX + "/32'];\n"}, None, 1, HEX, None),
+    (NS, "a fingerprint with a suffix", {"f.php": "$k = ['API_TOKEN' => '" + "805309a500" + "/108x9'];\n"}, None, 1, "805309a500", None),
     (NS, "a YAML secret in a/b/c.yml", {"a/b/c.yml": "client_secret: " + TOK + "\n"}, None, 1, TOK, None),
     (NS, "a JSON password in a/b/c.json", {"a/b/c.json": '{"password": "' + PW + '"}\n'}, None, 1, PW, None),
     (NS, "a GitHub token in a dotfile", {".hidden/rc": "GH_TOKEN=" + GH + "\n"}, None, 1, GH, None),
