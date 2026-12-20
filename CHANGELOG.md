@@ -6,7 +6,7 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
 ## [0.8.1] — 2026-12-20
 
 **Protocol 0.2.1 and validator 0.7.1.** Fixes for three problems an adopter reported in
-0.7.5, and a fourth found while fixing them. No controls or mappings change, and crosswalk
+0.7.5, and two more found while fixing them. No controls or mappings change, and crosswalk
 0.3.0 is unchanged apart from naming Protocol 0.2.1. The two secret checks change: they
 let hash fingerprints through, and they declare a findings format. An independent review
 of the first draft found that the new deviation matching could still be bypassed (most
@@ -55,6 +55,11 @@ Fixed:
   `chk-ai-keys-not-in-source` serves both BL-IA-02 and BL-AI-03; when it failed, the POA&M
   listed its observation twice under one UUID. It is now listed once, and both risks point
   to it.
+
+- **A secret check that crashed read as a fail.** If git stopped while the scan was
+  writing to it, Python's broken-pipe error ended the script with exit 1, which means FAIL.
+  Any error in the scan is now inconclusive. Found by the self-test while preparing 0.8.1;
+  it had shown up only intermittently.
 
 For adopters: a control that was "deviation accepted" can become a plain exception if a
 secret check finds something outside the deviation's paths, or if the deviation uses a

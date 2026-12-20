@@ -465,4 +465,13 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # Any crash is inconclusive, never a fail or a pass. A git that dies while the scan is
+    # writing to it raises a broken pipe; until 0.8.1 that ended the script with Python's
+    # exit 1, which reads as FAIL.
+    try:
+        code = main()
+    except Exception as exc:  # noqa: BLE001 — the point is to catch everything
+        sys.stdout.flush()
+        print(f"INCONCLUSIVE: the scan stopped with an error ({type(exc).__name__}); nothing is concluded")
+        code = 2
+    sys.exit(code)
