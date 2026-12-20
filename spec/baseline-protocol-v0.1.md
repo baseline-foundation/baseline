@@ -1,6 +1,6 @@
 # The Baseline Protocol
 
-**Version 0.2.0 · 2026-12-20 · Status: draft for public comment**
+**Version 0.2.1 · 2026-12-20 · Status: draft for public comment**
 Published by the Baseline Foundation · <https://thebaselinefoundation.org>
 Licensed CC BY 4.0. Implementations are not required to be licensed to anyone.
 
@@ -254,9 +254,21 @@ An implementation MUST NOT infer a deviation from a path. Excluding test, fixtur
 example directories from a credential check by convention would make a real leaked key in
 a test file invisible, which is a common way real credentials escape.
 
-**Known limitation.** A check reports an exit code, not a list of findings, so an
-implementation cannot verify that a deviation covers exactly what failed and nothing more.
-Until checks emit file-and-line findings, the reviewer makes that comparison by eye, and
+A deviation covers only what it names. Where a check's definition declares that it reports
+one finding per line with its path and line (`evidence.findings_format: "path:line"`), an
+implementation MUST match every finding the check produced, not only the part of its output
+kept in the record, against the deviation's paths and path:line matches, and MUST NOT
+report the control as an accepted deviation while any finding falls outside them. The
+record MUST list the findings each deviation covers and those it does not, and the report
+MUST show them or say where in the record the rest are listed. A path or match
+that names no file or line in particular (a bare `*`, a pattern with no literal folder or
+file name, free text matched against a path:line finding) is not a valid deviation. This
+was always the meaning of naming "the specific paths or matches it covers"; 0.2.1 states
+it, after an implementation was found applying a path-scoped deviation to the whole check.
+
+**Known limitation.** Only checks that declare a findings format can be matched finding by
+finding. For any other check, and for an attested answer (a judgment check's, or one
+given where a test could not run), a deviation covers the result as a whole; the reviewer compares the justification with the raw output by eye, and
 the report MUST give them both halves to compare.
 
 6.15 **Not applicable has one source.** A control is not applicable only where the assessed
@@ -336,7 +348,7 @@ denotes Attested; the two-check mark denotes Certified.
 
 ## 9. Conformance
 
-An implementation conforms to Protocol 0.2.0 when it:
+An implementation conforms to Protocol 0.2.1 when it:
 
 1. resolves controls from a published catalog and states the crosswalk version used;
 2. distinguishes deterministic from judgment checks, and never converts one to the other;

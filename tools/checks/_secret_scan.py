@@ -169,9 +169,22 @@ def regex_pattern(v: str) -> bool:
     return not (len(alnum) >= 8 and re.search(r"[A-Za-z]", alnum) and re.search(r"[0-9]", alnum))
 
 
+# A short hash fingerprint with a length, e.g. "805309a500/108": the first characters of a
+# SHA-256 and the length of the value it fingerprints, used to confirm a secret is set
+# without storing it. Reported by an adopter as a false alarm in 0.7.5. Kept narrow: 8 to 12
+# hex characters in one case, mixing letters and digits as a hash prefix does (or 10 to 12
+# digits, as about one prefix in a hundred is), then a slash and a length of one to four
+# digits. Anything longer is still treated as a credential.
+FINGERPRINT = re.compile(r"^(?=[0-9a-f]*[a-f])(?=[0-9a-f]*[0-9])[0-9a-f]{8,12}/[0-9]{1,4}$|"
+                         r"^(?=[0-9A-F]*[A-F])(?=[0-9A-F]*[0-9])[0-9A-F]{8,12}/[0-9]{1,4}$|"
+                         r"^[0-9]{10,12}/[0-9]{1,4}$")
+
+
 def secret_value(v: str, min_len: int = 12) -> bool:
     """Does an assigned value look like a credential rather than a word, path or name?"""
     if len(v) < min_len or any(c.isspace() for c in v):
+        return False
+    if FINGERPRINT.match(v):
         return False
     if regex_pattern(v):
         return False
@@ -452,4 +465,13 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # Any crash is inconclusive, never a fail or a pass. A git that dies while the scan is
+    # writing to it raises a broken pipe; until 0.8.1 that ended the script with Python's
+    # exit 1, which reads as FAIL.
+    try:
+        code = main()
+    except Exception as exc:  # noqa: BLE001 — the point is to catch everything
+        sys.stdout.flush()
+        print(f"INCONCLUSIVE: the scan stopped with an error ({type(exc).__name__}); nothing is concluded")
+        code = 2
+    sys.exit(code)

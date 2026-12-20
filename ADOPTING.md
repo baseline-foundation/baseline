@@ -322,7 +322,15 @@ harness — a real failure of the check, not a defect in the system. Do not teac
 to skip test paths: a real key in a test file is still a real leaked key, and that is a
 common way credentials escape.
 
-There are two honest ways out.
+Some values are not credentials at all and the checks already let them through: a regular
+expression, a placeholder such as `<your-key>`, a reference such as `${API_KEY}`, and, from
+0.8.1, a short hash fingerprint with a length such as `'805309a500/108'` (8 to 12 hex
+characters in one case mixing letters and digits, or 10 to 12 digits, then a slash and a
+length of up to four digits), the form used to confirm a secret is set without storing it. The flip side: a
+password of exactly that shape would not be caught either, so don't use one. If a value
+that is plainly not a credential still fails, tell us: it is a defect in the check.
+
+For anything else there are two honest ways out.
 
 **Build the test value at run time,** for example `"AKIA" + "ABCDEFGHIJKLMNOP"`, so no file
 holds a credential-shaped string. Baseline does this in its own tests. It is not a way to
@@ -347,6 +355,16 @@ any less leaked.
 What that does, and does not do:
 
 - the check still runs, still fails, and its output stays in the evidence index;
+- it covers only what it names. For the two secret checks, which list findings as
+  `path:line: what`, every finding is matched against the `paths` and `matches`. A path is
+  a file, a folder ending in `/`, or a pattern with at least one real folder or file name in
+  it: `tests/*.json` (`*` stays within one folder) or `tests/**` (all folders below). A
+  match is an exact `path:line` reference such as `src/app.py:42`. If any finding falls
+  outside them — a new file tripping the same check, say — the control stays a plain
+  exception and report §5.1 lists what is not covered. A bare `*`, a pattern with no name in
+  it, or free-text matches are not accepted for these checks. For other checks a deviation
+  covers the result as a whole, and you compare it with the raw output. Before 0.8.1 a
+  deviation for one file covered every finding of the check;
 - the control becomes **an exception with an accepted deviation** — never satisfied;
 - `--fail-on fail` stops treating it as a build break, so the check does not get deleted
   out of frustration; `--fail-on any` still reports it;

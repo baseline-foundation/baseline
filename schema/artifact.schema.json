@@ -197,6 +197,15 @@
           "attested_on": {
             "type": "string"
           },
+          "deviation_coverage": {
+            "type": "object",
+            "description": "Protocol §6.14 (0.2.1): for a failing check with deviations, the findings they cover and the findings they do not. The control is an accepted deviation only when not_covered is empty.",
+            "properties": {
+              "covered": {"type": "array", "items": {"type": "string"}},
+              "not_covered": {"type": "array", "items": {"type": "string"}}
+            },
+            "required": ["covered", "not_covered"]
+          },
           "evidence_freshness": {
             "type": "object",
             "description": "Protocol §3.7: how the evidence a pass rested on was dated, and its age.",
