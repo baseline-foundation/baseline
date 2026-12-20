@@ -3,6 +3,108 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.8.0] — 2026-12-20
+
+**Protocol 0.2.0 and crosswalk 0.3.0.** Two new controls an adopter asked for, one
+freshness rule for automated evidence, and attestation fields that let the validator check
+what the Protocol already required. Results can move: read "For adopters" below. Two
+independent reviews of the drafts found two blockers and over twenty other problems; all
+are fixed, and the ones that changed behaviour are described here.
+
+Added — controls (crosswalk 0.3.0, 28 controls):
+
+- **BL-SA-01 First-party code is analysed for security flaws**, with
+  `chk-code-analysis`. An analyser is configured: Semgrep, CodeQL, Bandit, gosec or
+  SonarQube by a config file at the repository root, or Semgrep, CodeQL, Bandit, gosec,
+  Snyk Code, SonarQube, Brakeman, njsscan, Psalm or PHPStan invoked in a CI workflow
+  (comment lines, step names and echo lines do not count; for GitHub's CodeQL "default
+  setup", which leaves no file, commit `.github/codeql/codeql-config.yml`). Its results are committed at `evidence/code-analysis.sarif.json` as
+  a SARIF 2.1.0 log no more than 30 days old, in which every run names its tool, has a
+  results array and does not record failed execution, and every suppressed finding gives a
+  justification (a rejected suppression leaves the finding open). Open findings do not
+  fail it: fixing them is BL-SI-01. Maps to SP 800-53 SA-11 and SA-11(1), ISO/IEC 27001
+  A.8.28 and A.8.29, SOC 2 CC8.1 and HIPAA 164.308(a)(8). No SP 800-171 r3 mapping: r3
+  marks SA-11 "not directly related to protecting CUI".
+- **BL-CA-01 Automated security controls show they are still running**, with
+  `chk-control-heartbeats`: `evidence/control-heartbeats.json` lists automated controls
+  with their interval and last success, and every job listed succeeded within twice its
+  interval. It can test only the jobs listed; whether the list is complete is the
+  organization's statement. Maps to SP 800-53 CA-7, SP 800-171 r3 03.12.03, SOC 2 CC4.1
+  and HIPAA 164.308(a)(8). The draft also mapped SI-6, AU-5, 03.03.04 and ISO A.8.16; the
+  review showed the check proves less than those require, and they were removed.
+- BL-IA-02 now lists `chk-ai-keys-not-in-source`, which already declared it.
+- **How each mapping was chosen**, including the candidates not used, is published in
+  `catalog/crosswalk-0.3.0-notes.md`. Both new controls map to HIPAA 164.308(a)(8) by the
+  same rule as BL-CM-01 and BL-CM-02 (technical evaluation); it is a loose fit, and other
+  controls in the crosswalk follow other HIPAA mappings. The crosswalk is still `seed` and
+  needs an assessor's review.
+
+Added — Protocol 0.2.0:
+
+- **§3.7 Evidence freshness.** A check whose pass rests on an evidence file declares its
+  path and maximum age. The validator never uses the file's modification time. A
+  committed, unchanged file is dated by the earliest of a date inside it and its last
+  commit's author and committer dates (a date later than the commit that wrote it cannot
+  be honest, and a rebase resets the committer date); a file reached through a link is
+  dated by its target; in a shallow clone, whose one commit says nothing about when the
+  file changed, and for an uncommitted file, only a date inside it counts. A SARIF log is
+  dated by its oldest run. Dates are compared in UTC, and git's replace refs are ignored. A
+  pass on stale, future-dated or undatable evidence is `inconclusive`, and an attestation
+  may not then stand in for the test (it can for a test that could not run at all). **This fixes a false pass:** `chk-dependency-scan` judged its 30-day
+  limit by modification time, which a fresh clone sets to now, so any clone passed. The
+  draft of this fix still passed in shallow clones (the CI default); the review caught it.
+  Dates are also read from Trivy's `CreatedAt`, Grype's `descriptor.timestamp` and a SARIF
+  run's end or start time.
+- **§3.6 made checkable.** An attestation shown by role says so in `attester_shown_as:
+  "role"` and gives its `signatory_record`; without one it is `inconclusive`.
+- **§3.8 Replaced attestations.** A `supersedes` block records the earlier date and answer,
+  where the old file is kept (`attestations/superseded/`) and why. The report lists every
+  declared replacement, including one in an attestation kept only as a fallback for a test
+  that passed, flags a malformed block and a kept copy that is not there;
+  `tools/baseline-diff.py` names every changed yes/no answer and flags one whose block does
+  not name the answer and date it replaced. The Foundation's own `chk-iac-present` changed
+  from no to yes on 2026-12-12 without saying so; it now does, the original is kept, and
+  the record lists it.
+- **§6.18 Findings keep their first-opened date.** Each regeneration used to restart every
+  remediation clock. The validator reads the previous artifact for the same subject
+  (`--previous`, default the `--out` file), keeps the date for a finding still open, refuses
+  a date after the run or after the previous run, and records in the artifact and report
+  which previous record it used, with its hash, or that it used none. The Foundation's
+  findings are restored to the dates they were first recorded (2026-12-11; 2026-12-12 for
+  BL-CM-02), taken by hand from the record's git history because the record's subject name
+  changed on 2026-12-12. The hand-restored previous record is published beside the record
+  as `registry/blr-baseline-foundation/finding-dates-restored-2026-12-20.json`, so the
+  dates can be checked; their due dates are back to 2027-01-10 to 2027-03-11.
+
+Changed: validator 0.7.0. `examples/` regenerated with it (the example artifact, report and
+OSCAL package; the CI check that examples match the crosswalk version caught that they had
+not been). ADOPTING's CI recipe fetches full history and passes the last
+published artifact as `--previous`, and says why. `evidence/README.md` documents the three
+evidence files, how they are dated, and to scrub exports (the secret checks do not search
+`evidence/`). Self-test gate 14: every case named in the reviews. Smaller fixes: "eight frameworks" corrected to
+seven (the eighth source is the SCF, which is a basis, not a mapped framework); ADOPTING no
+longer says exit 3 means not applicable; the site footer says the 2026-12-11 date is when the
+upstream standards were verified.
+
+For adopters:
+
+- **Two new controls apply to most systems.** Without an analyser and its SARIF results, or
+  without a heartbeat record, they fail. Scope one out in `baseline-scope.json`, with a
+  reason, only if it truly does not apply.
+- **Evidence files need a date inside them, or full history** (for SARIF, keep the
+  analyser's invocation times). `chk-dependency-scan` (and
+  the new checks) are `inconclusive` if the report is stale, or carries no date and was
+  last committed more than the limit ago, or carries no date in a shallow clone.
+- **Attestations shown by role should carry the two new fields.** One that declares `role`
+  without a `signatory_record` is inconclusive; one without the fields is read as naming
+  the attester, which the validator cannot check.
+- **Pass your last published artifact as `--previous`**, or open findings restart.
+- Re-run, then compare with `tools/baseline-diff.py`.
+
+The Foundation's own record: 28 controls, 10 satisfied, 8 exceptions (BL-SA-01 and
+BL-CA-01 are new, both not yet implemented and stated as such), 0 deviations, 8 not
+applicable, 2 not tested.
+
 ## [0.7.5] — 2026-12-20
 
 **A patch from the first production adopter's feedback.** An adopter ran 0.7.4 against its

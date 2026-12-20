@@ -95,6 +95,39 @@
           "type": "integer",
           "minimum": 1,
           "default": 400
+        },
+        "freshness": {
+          "type": "object",
+          "description": "Protocol §3.7. The evidence file a passing result rests on, and how old it may be. The validator dates it and turns a pass resting on stale or undatable evidence into inconclusive — never a pass.",
+          "required": [
+            "path",
+            "max_age_days"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Repository-relative path of the evidence file."
+            },
+            "max_age_days": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3660
+            },
+            "date_pointers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^/"
+              },
+              "description": "JSON Pointers (RFC 6901) to an ISO 8601 date or time inside the file, tried in order before the default top-level keys. Example for SARIF: /runs/0/invocations/0/endTimeUtc."
+            },
+            "when_cited": {
+              "type": "boolean",
+              "default": false,
+              "description": "For a check that can pass without the file: the file counts only when the check's output has a line 'evidence: <path>'. Otherwise the file is dated whenever it exists."
+            }
+          }
         }
       }
     },

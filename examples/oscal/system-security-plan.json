@@ -1,10 +1,10 @@
 {
   "system-security-plan": {
-    "uuid": "a75ae6a4-8795-564e-ba66-3fdcd0466b5f",
+    "uuid": "ad306f2f-9bc1-50b3-8f85-afb191f125e0",
     "metadata": {
       "title": "acme-api \u2014 system security plan (Baseline-generated)",
-      "last-modified": "2026-12-12T01:52:35+00:00",
-      "version": "0.2.0",
+      "last-modified": "2026-12-20T16:59:35+00:00",
+      "version": "0.3.0",
       "oscal-version": "1.2.3",
       "roles": [
         {
@@ -915,6 +915,42 @@
           "remarks": "No implementation statement recorded for BL-AU-02 (Logs are reviewed and anomalies are actioned). The Baseline artifact records how it was tested, not how it is implemented."
         },
         {
+          "uuid": "5ce49e07-aeff-5dce-ac86-ace5f354c1ef",
+          "control-id": "ca-7",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-CA-01"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(8)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.12.03",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CA-7",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CC4.1",
+              "class": "soc2_tsc"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-CA-01 (Automated security controls show they are still running). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
           "uuid": "4f3b6ab7-dc68-5311-a785-fb1c465c32aa",
           "control-id": "cm-2",
           "props": [
@@ -1795,6 +1831,102 @@
               "description": "Dependency scanning runs nightly and on every pull request. Results are written to evidence/dependency-scan.json. Scanning is in place but the scheduled job has not been running since the pipeline migration."
             }
           ]
+        },
+        {
+          "uuid": "0d5d9343-24f1-5d13-934f-ef0d8ab1c708",
+          "control-id": "sa-11",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-SA-01"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(8)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.28",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.29",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SA-11",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SA-11(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CC8.1",
+              "class": "soc2_tsc"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-SA-01 (First-party code is analysed for security flaws). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "86821161-2790-5ba2-8083-1991c2262781",
+          "control-id": "sa-11.1",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-SA-01"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(8)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.28",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.29",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SA-11",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SA-11(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CC8.1",
+              "class": "soc2_tsc"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-SA-01 (First-party code is analysed for security flaws). The Baseline artifact records how it was tested, not how it is implemented."
         },
         {
           "uuid": "e94d4406-845a-5aaa-a6f0-8e894290d08e",

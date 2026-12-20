@@ -1,0 +1,25 @@
+{
+  "id": "chk-control-heartbeats",
+  "title": "Automated controls show they are still running",
+  "kind": "deterministic",
+  "controls": [
+    "BL-CA-01"
+  ],
+  "severity": "moderate",
+  "description": "Each automated security control (scans, backups, alerting, log shipping, scheduled reviews) records when it last succeeded and how often it should run, so one that stops silently is caught. The check can test only the jobs listed; whether every automated control is listed is the organization's statement, for an assessor to examine.",
+  "run": {
+    "command": "bash \"$BASELINE_HOME/tools/checks/control_heartbeats.sh\"",
+    "requires": [
+      "python3"
+    ],
+    "timeout_seconds": 60
+  },
+  "evidence": {
+    "expect": "evidence/control-heartbeats.json lists the automated controls as jobs with interval_hours (or interval_days) and last_success; every job listed last succeeded within twice its interval (a positive, finite interval of at most 366 days; times with a time-zone offset), measured when the check runs. The validator requires the file itself to be no more than 7 days old: for a committed, unchanged file, the earlier of its generated_at and its last commit; otherwise its generated_at.",
+    "cite": "command-output",
+    "freshness": {
+      "path": "evidence/control-heartbeats.json",
+      "max_age_days": 7
+    }
+  }
+}

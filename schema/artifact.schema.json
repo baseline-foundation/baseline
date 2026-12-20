@@ -150,6 +150,10 @@
             "period"
           ],
           "description": "A single run is point-in-time and says nothing about operating effectiveness over time."
+        },
+        "previous_artifact": {
+          "type": "object",
+          "description": "Protocol 6.18: the previous record whose open findings' first-opened dates were carried forward, with its hash, or why none was."
         }
       }
     },
@@ -192,6 +196,49 @@
           },
           "attested_on": {
             "type": "string"
+          },
+          "evidence_freshness": {
+            "type": "object",
+            "description": "Protocol §3.7: how the evidence a pass rested on was dated, and its age.",
+            "properties": {
+              "path": {
+                "type": "string"
+              },
+              "max_age_days": {
+                "type": "integer"
+              },
+              "evidence_date": {
+                "type": "string"
+              },
+              "age_days": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "dated_by": {
+                "type": "string"
+              }
+            }
+          },
+          "supersedes": {
+            "type": "object",
+            "description": "Protocol 3.8: the earlier attestation this one replaces."
+          },
+          "attester_shown_as": {
+            "enum": [
+              "name",
+              "role"
+            ]
+          },
+          "signatory_record": {
+            "type": "string"
+          },
+          "attested_answer": {
+            "type": [
+              "string",
+              "null"
+            ]
           }
         }
       }

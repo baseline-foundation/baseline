@@ -21,6 +21,16 @@
       "minLength": 3,
       "description": "A named human and their role — 'Dana Okafor, Head of Platform'. Not a team, not a system, not an email alias. Someone has to be answerable for this. A published record may show the role instead of the name (Protocol 3.6), saying so, when the organization keeps a non-public signatory record naming the human and discloses it on request."
     },
+    "attester_shown_as": {
+      "enum": ["name", "role"],
+      "default": "name",
+      "description": "Protocol 3.6. 'role' when the published record shows the attester's role rather than their name. signatory_record is then required, and an attestation without one is recorded as inconclusive."
+    },
+    "signatory_record": {
+      "type": "string",
+      "minLength": 3,
+      "description": "Required when attester_shown_as is 'role': where the non-public record naming the human behind this attestation is kept, and that it is disclosed on request. Never the name itself."
+    },
     "attested_on": {
       "type": "string",
       "format": "date",
@@ -85,6 +95,19 @@
       "type": "string",
       "format": "date",
       "description": "Optional but worth setting. An attestation describes a state of affairs on a date; an undated belief about an unchanging system is how a control quietly stops being one."
+    },
+    "supersedes": {
+      "type": "object",
+      "required": ["attested_on", "answer"],
+      "description": "Protocol 3.8. When this attestation replaces an earlier one: the replaced attestation's date and answer, where it is kept (attestations/superseded/ by convention) and why it changed. The report lists every replaced answer, and baseline-diff.py names the change.",
+      "properties": {
+        "attested_on": {"type": "string", "format": "date"},
+        "answer": {"type": "string"},
+        "kept_at": {"type": "string"},
+        "reason": {"type": "string"}
+      }
     }
-  }
+  },
+  "if": {"properties": {"attester_shown_as": {"const": "role"}}, "required": ["attester_shown_as"]},
+  "then": {"required": ["signatory_record"]}
 }

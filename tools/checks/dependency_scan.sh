@@ -23,13 +23,12 @@ if [ -n "$lock" ]; then
     echo "FAIL: components are pinned but nothing shows they were scanned — no report at $report"
     exit 1
   fi
-  age_days=$(python3 -I - "$report" <<'PY'
-import sys, os, time
-print(int((time.time() - os.path.getmtime(sys.argv[1])) // 86400))
-PY
-)
-  if [ "$age_days" -gt 30 ]; then echo "FAIL: scan report is $age_days days old (limit 30)"; exit 1; fi
-  echo "PASS: components pinned by a lockfile and scan report $age_days day(s) old"
+  # Its age is judged by the validator (Protocol §3.7, evidence.freshness in the check),
+  # from a date inside the report or its last commit. Until 0.8.0 this script used the
+  # file's modification time, which a fresh clone sets to now, so any clone passed.
+  echo "PASS: components pinned by a lockfile and a scan report is present at $report"
+  echo "evidence: $report"
+  echo "(its age is checked by the validator against the 30-day limit in the check definition)"
   exit 0
 fi
 

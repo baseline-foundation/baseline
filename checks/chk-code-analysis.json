@@ -1,0 +1,29 @@
+{
+  "id": "chk-code-analysis",
+  "title": "First-party code is analysed for security flaws",
+  "kind": "deterministic",
+  "controls": [
+    "BL-SA-01"
+  ],
+  "severity": "high",
+  "description": "A code analyser is configured in the repository, its latest results are committed in SARIF, and every suppressed finding gives a reason. Open findings do not fail this check: remediating them is BL-SI-01.",
+  "run": {
+    "command": "bash \"$BASELINE_HOME/tools/checks/code_analysis.sh\"",
+    "requires": [
+      "git",
+      "python3"
+    ],
+    "timeout_seconds": 120
+  },
+  "evidence": {
+    "expect": "An analyser is configured: a Semgrep, CodeQL, Bandit, gosec or SonarQube config file at the repository root (CodeQL's may be under .github/codeql/), or a CI workflow line that invokes Semgrep, CodeQL, Bandit, gosec, Snyk Code, SonarQube, Brakeman, njsscan, Psalm or PHPStan (comment lines, step names and echo lines do not count). Its results are at evidence/code-analysis.sarif.json as a SARIF 2.1.0 log in which every run names its tool, has a results array, and does not record failed execution; every result with a suppression that was not rejected has a non-empty justification. The validator requires the report to be no more than 30 days old (Protocol §3.7), dated by the oldest run's invocation time where every run records one, otherwise as for any evidence file.",
+    "cite": "command-output",
+    "freshness": {
+      "path": "evidence/code-analysis.sarif.json",
+      "max_age_days": 30,
+      "date_pointers": [
+        "/runs/0/invocations/0/endTimeUtc"
+      ]
+    }
+  }
+}

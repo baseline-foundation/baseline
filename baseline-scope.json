@@ -160,6 +160,19 @@
       "statement": "Partially implemented. Findings have in practice been remediated the same day \u2014 three dependency pull requests and nine reported defects on 2026-12-11 \u2014 but no severity scheme or remediation window is written down. Prompt because the maintainer is attentive, which is a habit rather than a control.",
       "responsible_role": "maintainer",
       "status": "partial"
+    },
+    "BL-SA-01": {
+      "statement": "Not implemented. The reference tooling (the Python and shell under tools/) is tested by the self-test on every pull request, including deliberate-breakage tests of the secret scanner, and each release is reviewed by an independent review agent before merge. But no security code analyser runs on it and no analysis results are kept, so nothing shows the code has been analysed for security flaws. Planned: run an analyser on every pull request and commit its results with each release.",
+      "responsible_role": "maintainer",
+      "status": "planned",
+      "components": [
+        "reference-tooling"
+      ]
+    },
+    "BL-CA-01": {
+      "statement": "Not implemented. The automated controls are the self-test on every pull request, the deploy's byte-for-byte verification, the scheduled upstream currency check and Dependabot's weekly scan. Each reports in GitHub Actions or as a pull request, and a failure shows there. Nothing records when each last succeeded, so one that stopped running altogether (a disabled schedule, an expired token) would go unnoticed. Planned: a record of each automated control's interval and last success, kept current by the system itself.",
+      "responsible_role": "maintainer",
+      "status": "planned"
     }
   },
   "$not_applicable_comment": "Each exclusion is a claim this project makes and must defend, not a way of shortening the list. The test applied to every one of them: could a reasonable assessor read the boundary above and disagree? Where the answer was yes, the control stays in scope and is reported as untested or as an exception, however that reads. Seven AI controls are excluded because the system operates no model \u2014 the repository documents AI governance, which is not the same as doing AI. Two AI controls are deliberately NOT excluded (BL-AI-07, BL-AI-09): they ask whether the people building this use AI tools, and they do.",

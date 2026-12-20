@@ -1,6 +1,6 @@
 # The Baseline Protocol
 
-**Version 0.1.2 · 2026-12-14 · Status: draft for public comment**
+**Version 0.2.0 · 2026-12-20 · Status: draft for public comment**
 Published by the Baseline Foundation · <https://thebaselinefoundation.org>
 Licensed CC BY 4.0. Implementations are not required to be licensed to anyone.
 
@@ -86,7 +86,33 @@ private individual in public is not appropriate. Where it does: the attestation 
 the organization MUST keep a non-public signatory record naming the human behind each such
 attestation, with its date; and it MUST disclose that record to an assessor or relying party
 on request. The human is still named and still answerable; the name is simply not
-published. A role with no signatory record behind it is not an attestation.
+published. A role with no signatory record behind it is not an attestation. The
+attestation records this in fields an implementation can check: `attester_shown_as: "role"`
+and `signatory_record`, saying where the record is kept. An implementation MUST record an
+attestation shown by role with no `signatory_record` as `inconclusive`.
+
+3.7 **Evidence freshness.** A check whose passing result rests on an evidence file
+(a scan report, an export, a heartbeat record) MUST declare it in `evidence.freshness`:
+the file's path and the oldest it may be, in days. Where the file exists, the pass rests on
+it, unless the check declares `when_cited` because it can pass without the file, in which
+case the pass rests on it only when the check's output says so (`evidence: <path>`). The
+validator MUST date the file without using its modification time, which a copy or clone
+resets: for a committed, unchanged file, the earliest of a date inside it (the check may
+name where, as JSON Pointers) and its last commit's author and committer dates; where the last
+commit is the boundary of a shallow clone, or the file is uncommitted, only a date inside
+it. Dates are compared in UTC. A pass resting on evidence that is older than the limit,
+dated after the day of the run, or that cannot be dated MUST be recorded as
+`inconclusive`, never as a pass, and an attestation MUST NOT then stand in for the test
+(§6.16 applies to a test that could not run, not to one whose evidence is stale); a fail is
+not changed. The artifact records how the evidence was dated and its age.
+
+3.8 **Replaced attestations.** When an attestation's answer or evidence changes, the new
+attestation SHOULD carry `supersedes`: the replaced attestation's date and answer, where it
+is kept (by convention `attestations/superseded/`), and why it changed. The old file is kept,
+not overwritten in place without trace. An implementation MUST list every replaced answer in
+the report, so a reader sees that "no" became "yes" and when, not only the latest answer.
+A replacement that does not declare itself is visible only by comparing records; the diff
+tool names every changed answer and flags one that does not say what it replaced.
 
 ---
 
@@ -269,6 +295,13 @@ re-scanned as source, the paths excluded MUST be declared by the organization an
 the report: an exclusion the reader cannot see is indistinguishable from a blind spot. This
 does not relax 6.14 — paths are still never inferred, only declared.
 
+6.18 **A finding keeps the date it was first opened.** Regenerating the record does not
+restart a remediation clock. Where the previous record for the same subject held an open
+finding on a control that is still not satisfied, the new record MUST carry that finding's
+first-opened date, and its due date MUST count from it. The record MUST say which previous
+record it carried dates from (or that it carried none), and MUST NOT accept a first-opened
+date later than the day of the run or than the previous record's own run.
+
 ---
 
 ## 7. Policy
@@ -303,7 +336,7 @@ denotes Attested; the two-check mark denotes Certified.
 
 ## 9. Conformance
 
-An implementation conforms to Protocol 0.1.2 when it:
+An implementation conforms to Protocol 0.2.0 when it:
 
 1. resolves controls from a published catalog and states the crosswalk version used;
 2. distinguishes deterministic from judgment checks, and never converts one to the other;
@@ -327,7 +360,15 @@ An implementation conforms to Protocol 0.1.2 when it:
     established by Test, including where an attestation answered a deterministic check
     that could not be executed (§6.16); and
 14. masks credential-shaped values in any check output it reproduces, and declares in the
-    record any path excluded from scanning (§6.17).
+    record any path excluded from scanning (§6.17);
+15. dates the evidence a pass rests on from inside the file or its last commit, never from
+    its modification time, and records a pass on stale or undatable evidence as
+    inconclusive (§3.7);
+16. records an attestation shown by role with no signatory record as inconclusive (§3.6);
+    and
+17. lists every attestation that declares it replaced an earlier one (§3.8), and keeps a
+    finding's first-opened date when the record is regenerated while it is still open,
+    recording which previous record the date came from (§6.18).
 
 ---
 
