@@ -6,8 +6,8 @@ Run the Foundation's code analysers and write their results as SARIF (BL-SA-01).
     python3 tools/code_analysis.py --check    # exit 1 if the committed results are not
                                               # what the analysers find in this code now
 
-Two analysers cover the first-party code under tools/: Bandit for the Python, ShellCheck
-for the shell. Every finding is kept in the SARIF log. A finding that has been reviewed
+Two analysers cover the first-party code: Bandit for every tracked Python file, ShellCheck
+for every tracked shell script. Every finding is kept in the SARIF log. A finding that has been reviewed
 and accepted is marked suppressed there, with the reason, from
 tools/code-analysis-triage.json; nothing is hidden at the source with an inline "nosec"
 or "shellcheck disable" comment, which would drop the finding from the log so that no
@@ -16,8 +16,18 @@ one could see what was set aside or why.
 --check runs in CI on every pull request. A change that introduces a new finding, fixes
 one, or leaves a triage entry with nothing to match fails it until the results are
 regenerated and the new finding is fixed or triaged, so the committed log always
-describes the code beside it. Findings are compared by tool, rule, file and the text of
-the flagged line, not by line number, so unrelated edits do not churn the log.
+describes the code beside it. Every result is compared in full (file, line, rule, level,
+message and triage), together with a hash of .bandit, .shellcheckrc and the triage file,
+so the log cannot be edited by hand to read better than the code. Moving code moves
+line numbers, so a change to the analysed files means regenerating the log; that is the
+point. Bandit ignores inline "# nosec" here, and a "shellcheck disable" directive, a
+second .shellcheckrc, or a skip in .bandit fails the run.
+
+The dates in the log are those of the run that wrote it. The log is regenerated with each
+release; a release more than 30 days old shows BL-SA-01 as inconclusive (Protocol §3.7).
+
+Not analysed: the Python inside heredocs in the shell check scripts (Bandit reads .py
+files only) and the workflow files themselves.
 
 Standard library only; the analysers come from tools/requirements-analysis.txt.
 """
@@ -76,8 +86,12 @@ def run_bandit():
     if not exe:
         raise SystemExit("bandit is not installed: pip install -r tools/requirements-analysis.txt")
     start = now()
-    proc = subprocess.run([exe, "--ini", ".bandit", "-f", "json", "-q"], cwd=ROOT,
-                          capture_output=True, text=True, timeout=600)
+    # Every tracked Python file, not a directory walk: an untracked local file must not
+    # change the results, and a .py added outside tools/ must not be skipped silently.
+    # --ignore-nosec: an inline "# nosec" would otherwise drop a finding from the log.
+    files = tracked("*.py")
+    proc = subprocess.run([exe, "--ini", ".bandit", "--ignore-nosec", "-f", "json", "-q", *files],
+                          cwd=ROOT, capture_output=True, text=True, timeout=600)
     end = now()
     ok = proc.returncode in (0, 1)
     results = []
@@ -85,7 +99,8 @@ def run_bandit():
         doc = json.loads(proc.stdout or "{}")
     except ValueError:
         doc, ok = {}, False
-    if doc.get("errors"):
+    errors = "; ".join(f"{e.get('filename')}: {e.get('reason')}" for e in doc.get("errors") or [])
+    if errors:
         ok = False
     for r in doc.get("results", []):
         path = os.path.relpath(os.path.join(ROOT, r["filename"]), ROOT).replace(os.sep, "/")
@@ -97,7 +112,7 @@ def run_bandit():
     ver = version([exe, "--version"], lambda o: (o.split() or [""])[1] if o.startswith("bandit") else "")
     return {"name": "Bandit", "version": ver, "uri": "https://bandit.readthedocs.io/",
             "start": start, "end": end, "ok": ok, "results": results,
-            "error": (proc.stderr or "").strip()[-500:] if not ok else ""}
+            "error": (errors or (proc.stderr or "").strip()[-500:]) if not ok else ""}
 
 
 def run_shellcheck():
@@ -130,12 +145,44 @@ def run_shellcheck():
             "start": start, "end": now(), "ok": ok, "results": results, "error": "; ".join(errors)[:500]}
 
 
+def hidden_in_source() -> list[str]:
+    """Ways to drop a finding from the log without a triage entry. Bandit is run with
+    --ignore-nosec; ShellCheck has no such switch, so its directives are refused here, as
+    is any .shellcheckrc but the root one, and any skip in .bandit."""
+    found = []
+    for path in tracked("*.sh"):
+        with open(os.path.join(ROOT, path), encoding="utf-8", errors="replace") as fh:
+            for n, line in enumerate(fh, 1):
+                if "shellcheck disable" in line:
+                    found.append(f"{path}:{n}: a 'shellcheck disable' directive; triage the finding instead")
+    for path in tracked("*.shellcheckrc") + tracked("*shellcheckrc"):
+        if path != ".shellcheckrc":
+            found.append(f"{path}: a second ShellCheck config; keep settings in the root .shellcheckrc")
+    with open(os.path.join(ROOT, ".bandit"), encoding="utf-8") as fh:
+        for n, line in enumerate(fh, 1):
+            key = line.split("=", 1)[0].strip().lower()
+            if key in ("skips", "tests") and not line.lstrip().startswith("#"):
+                found.append(f".bandit:{n}: '{key}' changes which tests run; triage findings instead")
+    return sorted(set(found))
+
+
+def config_digest() -> str:
+    """One hash over everything that decides what is found and what is set aside."""
+    h = hashlib.sha256()
+    for path in (".bandit", ".shellcheckrc", TRIAGE):
+        with open(os.path.join(ROOT, path), "rb") as fh:
+            h.update(path.encode() + b"\0" + fh.read() + b"\0")
+    return h.hexdigest()
+
+
 def load_triage() -> list[dict]:
     doc = json.load(open(os.path.join(ROOT, TRIAGE), encoding="utf-8"))
     entries = doc.get("entries", [])
     for e in entries:
         if not str(e.get("justification", "")).strip() or not e.get("tool") or not e.get("rule"):
             raise SystemExit(f"{TRIAGE}: every entry needs tool, rule and a justification: {e}")
+        if not isinstance(e.get("count"), int) or e["count"] < 1:
+            raise SystemExit(f"{TRIAGE}: every entry needs the number of findings it covers (count): {e}")
     return entries
 
 
@@ -180,9 +227,15 @@ def build() -> tuple[dict, list[str]]:
                                       "startTimeUtc": tool["start"], "endTimeUtc": tool["end"]}],
                      "results": results})
     for i, e in enumerate(entries):
-        if not used[i]:
-            problems.append(f"triage entry {i} ({e['tool']} {e['rule']} {e.get('path', '')}) matches no finding: "
-                            "remove it, or the finding it was for has moved")
+        # The count makes a new finding under an existing reason visible: a reason written
+        # for 44 calls does not silently cover a 45th.
+        if used[i] != e["count"]:
+            problems.append(f"triage entry {i} ({e['tool']} {e['rule']} {e.get('path', '')}) covers "
+                            f"{used[i]} finding(s), not the {e['count']} it was reviewed for: review the "
+                            f"difference and update the entry")
+    problems += hidden_in_source()
+    for run in runs:
+        run["properties"] = {"configDigest": config_digest()}
     sarif = {"$schema": "https://json.schemastore.org/sarif-2.1.0.json", "version": "2.1.0", "runs": runs}
     return sarif, problems
 
@@ -193,9 +246,11 @@ def summary(sarif: dict) -> collections.Counter:
         d = run["tool"]["driver"]
         for r in run.get("results", []):
             sup = (r.get("suppressions") or [{}])[0].get("justification", "")
-            c[(d["name"], d.get("version", ""), r["ruleId"],
-               r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"],
-               r["partialFingerprints"]["baselineLineText/v1"], sup)] += 1
+            loc = r["locations"][0]["physicalLocation"]
+            c[(d["name"], d.get("version", ""), r["ruleId"], loc["artifactLocation"]["uri"],
+               loc["region"]["startLine"], r.get("level"), r["message"]["text"],
+               r["partialFingerprints"]["baselineLineText/v1"], sup,
+               (run.get("properties") or {}).get("configDigest"))] += 1
     return c
 
 
@@ -222,15 +277,22 @@ def main() -> int:
             return 1
         fresh, old = summary(sarif), summary(committed)
         added, gone = fresh - old, old - fresh
-        for (tool, ver, rule, path, _, sup), n in sorted(added.items()):
-            print(f"  new: {tool} {ver} {rule} in {path}" + (" (triaged)" if sup else "") + (f" ×{n}" if n > 1 else ""))
-        for (tool, ver, rule, path, _, sup), n in sorted(gone.items()):
-            print(f"  no longer found: {tool} {ver} {rule} in {path}" + (f" ×{n}" if n > 1 else ""))
+        for (tool, ver, rule, path, line, *_rest), n in sorted(added.items(), key=str):
+            print(f"  now found: {tool} {ver} {rule} at {path}:{line}" + (f" ×{n}" if n > 1 else ""))
+        for (tool, ver, rule, path, line, *_rest), n in sorted(gone.items(), key=str):
+            print(f"  committed, not found now: {tool} {ver} {rule} at {path}:{line}" + (f" ×{n}" if n > 1 else ""))
+        stamp = now()
+        for run in committed.get("runs", []):
+            for inv in run.get("invocations") or []:
+                for key in ("startTimeUtc", "endTimeUtc"):
+                    if str(inv.get(key, "")) > stamp:
+                        problems.append(f"the committed {key} {inv.get(key)} is in the future")
         for p in problems:
             print(f"  {p}")
         if added or gone or problems:
-            print(f"FAIL: {OUT} does not match what the analysers find now. Fix or triage the new "
-                  f"findings, then run python3 tools/code_analysis.py and commit the result.")
+            print(f"FAIL: {OUT} does not match what the analysers find now (every result is compared: "
+                  f"file, line, rule, level, message, triage, and the analyser settings). Fix or triage "
+                  f"new findings, then run python3 tools/code_analysis.py and commit the result.")
             return 1
         print(f"ok: {OUT} matches the code ({counts(sarif)})")
         return 0

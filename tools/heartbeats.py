@@ -11,10 +11,11 @@ to run at, and when it last succeeded. Nothing in the record is typed by hand; e
 time in it comes from GitHub's own run history.
 
 The daily heartbeat watch (.github/workflows/heartbeat-watch.yml) runs this and then
-chk-control-heartbeats on the result, so a control that has stopped running (a schedule
-GitHub disabled, a workflow that fails every time, a token that expired) fails the watch
-within a day, and GitHub reports the failed run to the maintainer. The record committed
-with each release is the same file, written the same way.
+chk-control-heartbeats on the result. A control GitHub has disabled fails the watch the
+next day; one that has stopped succeeding fails it once its last success is more than
+twice its interval old (two days for a daily control, fourteen for a weekly one). The
+watch then opens an issue in the repository, so the failure reaches whoever watches it.
+The record committed with each release is the same file, written the same way.
 
 A workflow GitHub has disabled is reported as such and given no last success, so it fails
 at once rather than when its last run grows old.
@@ -55,6 +56,9 @@ CONTROLS = [
 ]
 
 
+OWN_EVENTS = {"schedule", "push", "workflow_dispatch", "dynamic"}
+
+
 def get(path: str, params: dict | None = None) -> dict:
     url = f"{API}{path}" + (("?" + urllib.parse.urlencode(params)) if params else "")
     headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
@@ -75,8 +79,15 @@ def main() -> int:
     args = ap.parse_args()
 
     workflows = {w["path"]: w for w in get(f"/repos/{REPO}/actions/workflows", {"per_page": 100})["workflows"]}
+    # Inside the heartbeat watch, leave the watch itself out: it cannot vouch for itself,
+    # and before its first success it would fail for want of one, and so never succeed.
+    # The record committed with a release, written outside it, does include the watch.
+    me = os.environ.get("GITHUB_WORKFLOW_REF", "").split("@", 1)[0]
+    me = me[len(REPO) + 1:] if me.startswith(REPO + "/") else ""
     jobs, problems = [], []
     for c in CONTROLS:
+        if c["workflow"] == me:
+            continue
         job = {"name": c["name"], "interval_days": c["interval_days"], "source": c["workflow"]}
         w = workflows.get(c["workflow"])
         if w is None:
@@ -87,7 +98,12 @@ def main() -> int:
             job["note"] = f"GitHub reports this workflow as {w.get('state')}"
         else:
             runs = get(f"/repos/{REPO}/actions/workflows/{w['id']}/runs",
-                       {"branch": "main", "status": "success", "per_page": 1}).get("workflow_runs", [])
+                       {"branch": "main", "status": "success", "per_page": 50}).get("workflow_runs", [])
+            # Only runs of main's own code count: a schedule, a push to main, a run started
+            # by hand, or Dependabot's. A pull request from a fork whose branch happens to be
+            # called main runs the fork's code and is not a heartbeat of this repository.
+            runs = [r for r in runs if r.get("event") in OWN_EVENTS
+                    and ((r.get("head_repository") or {}).get("full_name") == REPO)]
             # updated_at is when the run finished; a successful run is complete.
             job["last_success"] = runs[0]["updated_at"] if runs else None
             if runs:

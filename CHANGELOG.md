@@ -26,24 +26,37 @@ Self-test gate 15 holds both, with stand-in `gh` and `openssl`.
 
 Also:
 
-- **Code analysis (BL-SA-01).** `tools/code_analysis.py` runs Bandit over the Python and
-  ShellCheck over the shell under `tools/`, and writes every finding to
-  `evidence/code-analysis.sarif.json`. Accepted findings stay in the log, marked suppressed
-  with their reason from `tools/code-analysis-triage.json`; none is hidden with inline
-  comments. A new workflow, `code-analysis`, runs on every pull request, every change to
-  main and weekly, and fails unless the committed results match what the analysers find.
-  The analysers are pinned by hash in `tools/requirements-analysis.txt`, and Dependabot
-  watches them. From Bandit's findings: `verify-deployment.py` now refuses any address
-  that is not https, and two error handlers that caught every exception now catch only
-  the ones they expect.
+- **Code analysis (BL-SA-01).** `tools/code_analysis.py` runs Bandit over every tracked
+  Python file and ShellCheck over every tracked shell script, and writes every finding to
+  `evidence/code-analysis.sarif.json`. Accepted findings stay in the log, marked
+  suppressed with their reason from `tools/code-analysis-triage.json`; each entry states
+  how many findings it was reviewed for, so a new finding cannot slip in under an old
+  reason. Nothing can be hidden at the source: Bandit ignores `# nosec`, and a
+  `shellcheck disable` directive, a second `.shellcheckrc` or a skip in `.bandit` fails
+  the run. A new workflow, `code analysis`, runs on every pull request, every change to
+  main and weekly, and fails unless the committed log matches a fresh run in full (every
+  result's file, line, rule, level, message and triage, plus a hash of the analyser
+  settings), with no date in the future. The log is regenerated with each release.
+  Not analysed: the Python inside heredocs in the shell check scripts, and the workflow
+  files. The analysers are pinned by hash in `tools/requirements-analysis.txt`, and
+  Dependabot watches them. From Bandit's findings: `verify-deployment.py` now fetches only
+  https addresses (plain http only to the machine it runs on, for the self-test),
+  redirects included, and two error handlers that caught every exception now catch only
+  what they expect.
 - **Heartbeats (BL-CA-01).** `tools/heartbeats.py` reads each automated control's last
-  successful run on main from GitHub's run history and writes
+  successful run of main's own code (a schedule, a push, a manual run or Dependabot's;
+  not a pull request) from GitHub's run history and writes
   `evidence/control-heartbeats.json`. A daily `heartbeat watch` workflow runs it and then
-  `chk-control-heartbeats`, so a control that stops running, or that GitHub disables,
-  fails the watch within a day. A daily `live site check` confirms the published site
-  still matches main byte for byte, and the self-test now also runs weekly, so each
-  control has a schedule to be late against. The record is committed once these
-  workflows have run on main.
+  `chk-control-heartbeats`: a control GitHub has disabled fails the watch the next day,
+  and one that has stopped succeeding fails it once its last success is more than twice
+  its interval old (two days for a daily control, fourteen for a weekly one). A failed
+  watch opens an issue. A daily `live site check` confirms the published site still
+  matches main byte for byte, retrying once after fifteen minutes in case a deploy was
+  under way, and opens an issue if it does not. The self-test now also runs weekly, so
+  each control has a schedule to be late against. GitHub disables scheduled workflows
+  after 60 days without repository activity, the watch included, and the watch cannot
+  report its own disabling; the record committed with each release lists every control.
+  That record is first committed once these workflows have run on main.
 
 ## [0.8.1] — 2026-12-20
 

@@ -92,17 +92,37 @@ def bundle_files(bundle: str) -> list[str]:
     return sorted(out)
 
 
+LOOPBACK = {"127.0.0.1", "::1", "localhost"}
+
+
+def allowed(url: str) -> bool:
+    """https anywhere; plain http only to this machine (the self-test serves a bundle on a
+    local port). urlopen would otherwise also open file:// and other schemes, so a --base
+    given by mistake could turn a site check into a local file read."""
+    parts = urllib.parse.urlsplit(url)
+    return parts.scheme == "https" or (parts.scheme == "http" and (parts.hostname or "") in LOOPBACK)
+
+
+class SameRulesRedirect(urllib.request.HTTPRedirectHandler):
+    """A redirect is held to the same rule as the first address."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not allowed(newurl):
+            raise urllib.error.HTTPError(newurl, code, f"redirect to a disallowed address: {newurl}", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+OPENER = urllib.request.build_opener(SameRulesRedirect)
+
+
 def fetch(url: str, timeout: int = 30):
-    # Only ever https: urlopen would also open file:// and other schemes, and a --base
-    # given by mistake must not turn a site check into a local file read.
-    if urllib.parse.urlsplit(url).scheme != "https":
-        raise ValueError(f"refusing to fetch a non-https address: {url}")
+    if not allowed(url):
+        raise ValueError(f"refusing to fetch {url}: only https, or http to this machine")
     req = urllib.request.Request(url, headers={
         "User-Agent": "baseline-deploy-verify/1.0",
         "Cache-Control": "no-cache",
         "Pragma": "no-cache",
     })
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
+    with OPENER.open(req, timeout=timeout) as resp:
         return resp.status, resp.headers.get("Content-Type", ""), resp.read()
 
 
@@ -115,6 +135,9 @@ def main() -> int:
     ap.add_argument("--delay", type=int, default=15)
     args = ap.parse_args()
     base = args.base.rstrip("/")
+    if not allowed(base + "/"):
+        print(f"refusing --base {base}: only https, or http to this machine")
+        return 2
 
     problems: list[str] = []
     checked = 0
@@ -211,8 +234,8 @@ def main() -> int:
         print(f"  live: protocol {wk.get('protocol_version')} · "
               f"crosswalk {wk.get('crosswalk_version')} · "
               f"validator {wk.get('validator_version')}")
-    except (OSError, ValueError, KeyError, IndexError):
-        pass    # informational only: the comparison above has already decided the result
+    except Exception as exc:  # noqa: BLE001 — informational only; the result is already decided
+        print(f"  (could not read the live version line: {type(exc).__name__})")
     return 0
 
 

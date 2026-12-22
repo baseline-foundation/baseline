@@ -2,6 +2,4 @@
 # Every test runs: findings that are accepted are triaged, with a reason, in
 # tools/code-analysis-triage.json, where they stay visible in the results.
 [bandit]
-targets = tools
-recursive = true
-exclude = tools/__pycache__
+# The files to analyse are passed by tools/code_analysis.py: every tracked .py file.
