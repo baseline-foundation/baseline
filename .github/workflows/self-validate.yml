@@ -8,10 +8,15 @@ name: baseline self-validation
 # Running on every push to every branch instead means a branch built up over several
 # commits reports a failure for each half-finished state, which trains the maintainer
 # to ignore the mail. A failure here should be rare enough to be worth reading.
+#
+# The weekly run is this control's heartbeat (BL-CA-01): it shows the self-test still runs
+# and passes against main when nothing has changed.
 on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: '29 5 * * 1'    # 05:29 UTC every Monday
   workflow_dispatch:
 
 # Read-only. Without this block the token gets the repository's default, which

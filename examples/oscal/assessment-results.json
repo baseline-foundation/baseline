@@ -1,9 +1,9 @@
 {
   "assessment-results": {
-    "uuid": "befc9bee-0e8b-5e07-abfb-fe673c0d1c73",
+    "uuid": "4bca69d8-2951-5717-bfd8-da87e1cd8aba",
     "metadata": {
       "title": "acme-api \u2014 assessment results (Baseline)",
-      "last-modified": "2026-12-20T17:58:25+00:00",
+      "last-modified": "2026-12-22T13:41:47+00:00",
       "version": "0.3.0",
       "oscal-version": "1.2.3"
     },
@@ -12,11 +12,11 @@
     },
     "results": [
       {
-        "uuid": "6cfbe926-fce5-5a83-a0c4-bd58dddea4c7",
+        "uuid": "da0f6a53-c204-5cfb-bbad-cef53b2fe12f",
         "title": "Baseline validator run",
-        "description": "Automated and attested assessment of acme-api at commit 0f196d4419b278a695749b2588acd189c97900d9, executed self-hosted. Coverage: point-in-time.",
-        "start": "2026-12-20T17:58:22+00:00",
-        "end": "2026-12-20T17:58:25+00:00",
+        "description": "Automated and attested assessment of acme-api at commit 4bdd7141363e9a9b58bd092f01680eff69841e20, executed self-hosted. Coverage: point-in-time.",
+        "start": "2026-12-22T13:41:42+00:00",
+        "end": "2026-12-22T13:41:47+00:00",
         "props": [
           {
             "name": "baseline-tier",
@@ -173,7 +173,7 @@
         },
         "observations": [
           {
-            "uuid": "bf2cab05-424b-5bac-8777-93316f5f57d0",
+            "uuid": "09c80b48-ca2c-5896-9013-5432ef4ead20",
             "title": "Access was reviewed within the defined period and the outcome recorded",
             "description": "Within the last review period, did an accountable owner review every account with access to the system boundary, and is the outcome \u2014 including revocations \u2014 recorded?",
             "methods": [
@@ -203,7 +203,7 @@
                 "value": "2026-12-13"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "attestation from attestations/chk-access-review-recorded.json",
@@ -219,7 +219,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:22+00:00"
+                    "value": "2026-12-22T13:41:42+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -230,7 +230,7 @@
             ]
           },
           {
-            "uuid": "b56611ab-d854-5482-a80a-1e9ff8cbd8d3",
+            "uuid": "143dcfca-9a84-5dea-a1c0-860cd034597c",
             "title": "AI acceptable use is published, approved and acknowledged",
             "description": "Is there a current, approved AI acceptable-use policy, and have the people in scope acknowledged it within the review period?",
             "methods": [
@@ -260,7 +260,7 @@
                 "value": "2026-12-14"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "attestation from attestations/chk-ai-acceptable-use.json",
@@ -276,7 +276,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:22+00:00"
+                    "value": "2026-12-22T13:41:42+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -287,7 +287,7 @@
             ]
           },
           {
-            "uuid": "331dde73-da1c-5057-a54b-9036ecd1b33f",
+            "uuid": "4154f5f2-9661-55f7-af6a-3ddfd8c32e70",
             "title": "Adversarial testing has been performed and the findings actioned",
             "description": "Within the last twelve months, was this system tested adversarially \u2014 prompt injection, jailbreak, training-data extraction, tool misuse \u2014 and were the findings either fixed or accepted with a recorded reason?",
             "methods": [
@@ -308,7 +308,7 @@
                 "value": "requires-attestation"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "note from validator",
@@ -324,7 +324,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:22+00:00"
+                    "value": "2026-12-22T13:41:42+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -335,7 +335,7 @@
             ]
           },
           {
-            "uuid": "23ef6bc4-8162-50f6-a013-2fe5104e4b8b",
+            "uuid": "eda57b98-8ec4-58a2-aeb2-46619f34b74e",
             "title": "An AI-specific incident scenario has been exercised",
             "description": "Within the last twelve months, was the incident process exercised against an AI failure \u2014 harmful output, model compromise, agent taking an unintended action, provider outage \u2014 with lessons assigned?",
             "methods": [
@@ -356,7 +356,7 @@
                 "value": "requires-attestation"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "note from validator",
@@ -372,7 +372,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:22+00:00"
+                    "value": "2026-12-22T13:41:42+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -383,7 +383,7 @@
             ]
           },
           {
-            "uuid": "6e290faf-2e66-5351-88ef-42840999f179",
+            "uuid": "986e4572-a61a-52bf-9a7d-c46d463d5364",
             "title": "An AI system and agent inventory is maintained in source",
             "description": "A tracked inventory (ai-inventory.json/yaml, or ai/inventory.*) listing each model, agent or AI service with a named owner and purpose.",
             "methods": [
@@ -404,7 +404,7 @@
                 "value": "inconclusive"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "command-output from bash \"$BASELINE_HOME/tools/checks/ai_inventory_present.sh\"",
@@ -420,7 +420,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:23+00:00"
+                    "value": "2026-12-22T13:41:43+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -431,7 +431,7 @@
             ]
           },
           {
-            "uuid": "33265c98-1a48-58bd-9692-ac6724e3eee2",
+            "uuid": "23ef1797-5eec-50d9-9966-8728159d222b",
             "title": "AI provider credentials are not committed to the repository",
             "description": "No AI provider credential in tracked files: an sk- key (OpenAI sk-, sk-proj-, sk-svcacct-; Anthropic sk-ant-; OpenRouter sk-or-) whose body has a letter-and-digit run of five or more; a Google AIza key; or a value assigned to a credential name beginning, in any case or style (OPENAI_API_KEY, openAiApiKey), with OPENAI, ANTHROPIC, CLAUDE, COHERE, MISTRAL, HUGGINGFACE, HF, GEMINI, GOOGLE_AI, GOOGLE_GENAI, GROQ, TOGETHER, REPLICATE, PERPLEXITY, DEEPSEEK, XAI, AZURE_OPENAI, FIREWORKS or VOYAGE. A quoted value assigned to a credential name counts when it is 12 or more characters with no whitespace. In configuration, .env, shell and other non-code files an unquoted value counts too, when nothing but a comment follows it; in source-code files (.py, .js, .ts, .go, .java and similar), and in JavaScript inside an open script element in a web page (.html, .htm, .xhtml), an unquoted value is code and does not count; comments, self-closing script tags, scripts whose type is not JavaScript, textarea content and markup around a script are not code. A value does not count when it is made only of letters, is a constant name, a path, a URL, an environment or template reference ($VAR, ${...}, $(...), {{...}}, os.environ, getenv), a format string, lower-case words joined by - _ . # : / with no letter-and-digit run of five or more, a placeholder (EXAMPLE, PLACEHOLDER, CHANGEME, REDACTED, xxx, your_, <...>, dummy), or a detection pattern: a value holding two different pieces of regular-expression syntax (a range class such as [A-Za-z0-9], a class of three or more lower-case letters such as [pousr], \\d \\D \\s \\S \\w \\W \\b \\B, a count such as {30} or {30,}, (?: (?= (?! (?<= (?<!, or .* .+ .*? .+?), or one of them in a value wrapped in /\u2026/, #\u2026# or ~\u2026~, and whose letters and digits, once that syntax is removed, are fewer than eight or do not mix letters and digits. Not matched: values containing whitespace, names with a further suffix, and other providers' key shapes. Searched: the staged content of every tracked file (so a file deleted or cleaned in the work tree is still searched), read by the check itself, with git's replace objects switched off, so neither .gitattributes nor other repository settings can hide a file. UTF-8 text, and UTF-16 or UTF-32 with a byte-order mark. Not searched: binary files (a NUL byte in the first 8000 bytes), empty and intent-to-add files, submodules, untracked files, history before the current index, and files ending .lock, .sum, .min.js or .map, the top-level attestations/ and evidence/ folders, and declared output paths. Inconclusive when git cannot list or read the files, when a merge is unresolved, or when nothing in scope could be searched. A finding names the file, line and kind, and shows only the first four characters of the value.",
             "methods": [
@@ -452,7 +452,7 @@
                 "value": "pass"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "command-output from bash \"$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh\"",
@@ -464,11 +464,11 @@
                   },
                   {
                     "name": "sha-256",
-                    "value": "74750ccf35d13de7cc0ab48990d9c7659cab38a7ecd8ea1e42e28d87203b5e83"
+                    "value": "172c1abc1adc69e8e87a84f6a98266551f517e42f72034aca9679a5126d5cf53"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:23+00:00"
+                    "value": "2026-12-22T13:41:43+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -479,7 +479,7 @@
             ]
           },
           {
-            "uuid": "652e0880-a3df-5066-8c8b-2b7833da40cd",
+            "uuid": "41911801-7c7d-5528-a74c-c396b222f486",
             "title": "AI suppliers are classified and their terms recorded",
             "description": "For every third-party model or AI service in the inventory, has it been classified as a subservice organization (carved out or included), and do the signed terms state retention and whether your data trains their models?",
             "methods": [
@@ -500,7 +500,7 @@
                 "value": "requires-attestation"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "note from validator",
@@ -516,7 +516,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:23+00:00"
+                    "value": "2026-12-22T13:41:43+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -527,7 +527,7 @@
             ]
           },
           {
-            "uuid": "6998f99f-0f0d-55f6-b2f5-c913180738ce",
+            "uuid": "239c112f-f400-5992-b868-4be81a37fe45",
             "title": "Security-relevant events are logged with actor, action, object and time",
             "description": "A tracked logging configuration emits structured events carrying actor, action, object and timestamp fields.",
             "methods": [
@@ -548,7 +548,7 @@
                 "value": "pass"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "command-output from bash \"$BASELINE_HOME/tools/checks/audit_logging_configured.sh\"",
@@ -564,7 +564,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:23+00:00"
+                    "value": "2026-12-22T13:41:43+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -575,7 +575,7 @@
             ]
           },
           {
-            "uuid": "962b6639-8e61-52f0-b81a-47a5c8b87cf5",
+            "uuid": "b23f8f51-7157-52df-94dd-24399b8bdbaf",
             "title": "Authorization is enforced in code, not left to convention",
             "description": "Tracked source contains an authorization layer (policy, middleware, decorator or guard) and at least one test exercising a denial path.",
             "methods": [
@@ -605,7 +605,7 @@
                 "value": "2026-12-11"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "command-output from bash \"$BASELINE_HOME/tools/checks/authorization_enforced.sh\"",
@@ -617,11 +617,11 @@
                   },
                   {
                     "name": "sha-256",
-                    "value": "b53057a0bddaabff703e6ca423a49a57e2c745713acab838a7a0a40e0d4a24d9"
+                    "value": "e6a7b156120221d866b110a708ed8f049aa414b9e9a9927f8c4bda0817414ad2"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:23+00:00"
+                    "value": "2026-12-22T13:41:43+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -643,7 +643,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:23+00:00"
+                    "value": "2026-12-22T13:41:43+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -654,7 +654,7 @@
             ]
           },
           {
-            "uuid": "9060d082-6959-56ff-ba1d-6cf5ee46d82a",
+            "uuid": "1b2600c0-901b-57b2-8427-dfc920c4378b",
             "title": "The default branch requires review before merge",
             "description": "Default branch requires at least one approving review and blocks direct pushes. Reports inconclusive when the host API is unreachable.",
             "methods": [
@@ -684,7 +684,7 @@
                 "value": "2026-12-12"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "command-output from bash \"$BASELINE_HOME/tools/checks/branch_protection.sh\"",
@@ -700,7 +700,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:23+00:00"
+                    "value": "2026-12-22T13:41:44+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -722,7 +722,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:23+00:00"
+                    "value": "2026-12-22T13:41:44+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -733,7 +733,7 @@
             ]
           },
           {
-            "uuid": "5ce9aa27-9894-5313-912e-5c7c1697f0d5",
+            "uuid": "5035de07-9248-5863-ab40-c30b851d9880",
             "title": "First-party code is analysed for security flaws",
             "description": "An analyser is configured: a Semgrep, CodeQL, Bandit, gosec or SonarQube config file at the repository root (CodeQL's may be under .github/codeql/), or a CI workflow line that invokes Semgrep, CodeQL, Bandit, gosec, Snyk Code, SonarQube, Brakeman, njsscan, Psalm or PHPStan (comment lines, step names and echo lines do not count). Its results are at evidence/code-analysis.sarif.json as a SARIF 2.1.0 log in which every run names its tool, has a results array, and does not record failed execution; every result with a suppression that was not rejected has a non-empty justification. The validator requires the report to be no more than 30 days old (Protocol \u00a73.7), dated by the oldest run's invocation time where every run records one, otherwise as for any evidence file.",
             "methods": [
@@ -751,10 +751,10 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "fail"
+                "value": "pass"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "command-output from bash \"$BASELINE_HOME/tools/checks/code_analysis.sh\"",
@@ -766,11 +766,11 @@
                   },
                   {
                     "name": "sha-256",
-                    "value": "a19698ab3a2e764f5e44d162506380a18e021aaae0ef89ed845cc11f19f84d64"
+                    "value": "41bfc2854c2d2e25b4cd21f1646dd38b7eb538d83846e85d673031d686fd5d6c"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:23+00:00"
+                    "value": "2026-12-22T13:41:44+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -781,7 +781,7 @@
             ]
           },
           {
-            "uuid": "90745b9d-640d-5240-942d-1cab75a7c002",
+            "uuid": "23258f87-2e79-56de-a34d-eec655ec58e0",
             "title": "Automated controls show they are still running",
             "description": "evidence/control-heartbeats.json lists the automated controls as jobs with interval_hours (or interval_days) and last_success; every job listed last succeeded within twice its interval (a positive, finite interval of at most 366 days; times with a time-zone offset), measured when the check runs. The validator requires the file itself to be no more than 7 days old: for a committed, unchanged file, the earlier of its generated_at and its last commit; otherwise its generated_at.",
             "methods": [
@@ -802,7 +802,7 @@
                 "value": "fail"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "command-output from bash \"$BASELINE_HOME/tools/checks/control_heartbeats.sh\"",
@@ -818,7 +818,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:23+00:00"
+                    "value": "2026-12-22T13:41:44+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -829,7 +829,7 @@
             ]
           },
           {
-            "uuid": "38ede591-5884-508e-a401-bf7273aa0db1",
+            "uuid": "912629cd-4247-5ceb-85dc-adcdcb832733",
             "title": "Training and fine-tuning data provenance is recorded",
             "description": "A tracked provenance record naming each dataset's source, licence or rights basis, and whether it contains personal data.",
             "methods": [
@@ -850,7 +850,7 @@
                 "value": "inconclusive"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "command-output from bash \"$BASELINE_HOME/tools/checks/data_provenance_recorded.sh\"",
@@ -866,7 +866,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:23+00:00"
+                    "value": "2026-12-22T13:41:44+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -877,7 +877,7 @@
             ]
           },
           {
-            "uuid": "2a9b765f-d7ad-5a3f-83f2-b163be74490e",
+            "uuid": "7c9626a0-7afb-582f-baaf-0b4c556b54aa",
             "title": "Dependencies are inventoried and scanned for known vulnerabilities",
             "description": "A lockfile is tracked and a dependency scan report exists at evidence/dependency-scan.json. The validator requires the report to be no more than 30 days old (Protocol \u00a73.7): for a committed, unchanged file, the earlier of a date inside it (generated_at, CreatedAt, date, timestamp or similar) and its last commit; otherwise the date inside it.",
             "methods": [
@@ -898,7 +898,7 @@
                 "value": "pass"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "command-output from bash \"$BASELINE_HOME/tools/checks/dependency_scan.sh\"",
@@ -914,7 +914,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:24+00:00"
+                    "value": "2026-12-22T13:41:45+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -925,7 +925,7 @@
             ]
           },
           {
-            "uuid": "13fc0e82-0a6b-5ae1-9c70-274370fefeb7",
+            "uuid": "8e9fc19c-2fce-5345-aa5e-18c3e7e9cbe0",
             "title": "Stored data is declared encrypted",
             "description": "Every tracked datastore or bucket declaration enables encryption, and none disables it explicitly.",
             "methods": [
@@ -946,7 +946,7 @@
                 "value": "inconclusive"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "command-output from bash \"$BASELINE_HOME/tools/checks/encryption_at_rest.sh\"",
@@ -962,7 +962,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:24+00:00"
+                    "value": "2026-12-22T13:41:45+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -973,7 +973,7 @@
             ]
           },
           {
-            "uuid": "bd04bd31-0714-5250-98b3-b841e387b815",
+            "uuid": "09d7b428-6fd3-545d-93c7-2a97cdd46b32",
             "title": "Guardrail and moderation decisions are logged",
             "description": "A tracked guardrail, filter or moderation path that records its verdict, the input reference and the decision reason.",
             "methods": [
@@ -994,7 +994,7 @@
                 "value": "inconclusive"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "command-output from bash \"$BASELINE_HOME/tools/checks/guardrail_logging_configured.sh\"",
@@ -1010,7 +1010,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:24+00:00"
+                    "value": "2026-12-22T13:41:45+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1021,7 +1021,7 @@
             ]
           },
           {
-            "uuid": "21eecc3c-e3a9-55e3-8831-be70c268de70",
+            "uuid": "a21f1976-adc7-5018-914d-dc225ec5ae97",
             "title": "Infrastructure and application configuration is declared in source",
             "description": "At least one tracked declarative configuration file (Terraform, Kubernetes manifest, Compose, Ansible, CloudFormation, Helm), or a tracked GitHub Actions workflow with a push trigger (branch filters are not evaluated) in which an enabled step publishes to a remote target, in a form the check recognises. A deploy tool that is only named, echoed, conditional on anything but a recognised branch or event test, nested in shell logic, or run as a dry run does not count; neither does another CI system's pipeline, nor a file that cannot be read. A deploy the check cannot see is recorded by attestation.",
             "methods": [
@@ -1042,7 +1042,7 @@
                 "value": "pass"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "command-output from bash \"$BASELINE_HOME/tools/checks/iac_present.sh\"",
@@ -1058,7 +1058,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:24+00:00"
+                    "value": "2026-12-22T13:41:45+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1069,7 +1069,7 @@
             ]
           },
           {
-            "uuid": "4ec3560a-22e8-5014-b8d9-83e8f7d29a58",
+            "uuid": "da45122d-fbf5-58ee-9a23-3a964771efc6",
             "title": "The incident response process has been exercised",
             "description": "Within the last twelve months, was the incident response process exercised or invoked, and were lessons recorded and assigned?",
             "methods": [
@@ -1099,7 +1099,7 @@
                 "value": "2026-12-11"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "attestation from attestations/chk-ir-exercise-evidence.json",
@@ -1115,7 +1115,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:24+00:00"
+                    "value": "2026-12-22T13:41:45+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1126,7 +1126,7 @@
             ]
           },
           {
-            "uuid": "8f60b57b-9787-5ae9-b1d1-979a460d46e9",
+            "uuid": "150cb34b-ef07-52cc-bdb8-a42aa106630b",
             "title": "No service is exposed to the world by default",
             "description": "No tracked infrastructure declares 0.0.0.0/0 or ::/0 ingress, and no container image exposes a management port.",
             "methods": [
@@ -1147,7 +1147,7 @@
                 "value": "inconclusive"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "command-output from bash \"$BASELINE_HOME/tools/checks/least_functionality.sh\"",
@@ -1163,7 +1163,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:24+00:00"
+                    "value": "2026-12-22T13:41:45+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1174,7 +1174,7 @@
             ]
           },
           {
-            "uuid": "93e9dd61-5c0a-5783-b7ff-37554d656703",
+            "uuid": "a28c4993-5abc-5096-b9c1-dbcd1d9e3223",
             "title": "Security events are reviewed on the stated cadence",
             "description": "Over the last three cadence periods, was the security event review performed on time, and were anomalies either actioned or explicitly dismissed with a reason?",
             "methods": [
@@ -1204,7 +1204,7 @@
                 "value": "2026-12-11"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "attestation from attestations/chk-log-review-cadence.json",
@@ -1220,7 +1220,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:24+00:00"
+                    "value": "2026-12-22T13:41:45+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1231,7 +1231,7 @@
             ]
           },
           {
-            "uuid": "29ad71ec-57b1-55b8-b460-5ced69ec8ba6",
+            "uuid": "68397f2e-cc0d-5493-94a5-389df64fe8ba",
             "title": "Multi-factor authentication is enforced for privileged access",
             "description": "The identity provider or code-hosting organization reports MFA required for all members. Inconclusive when the provider cannot be queried.",
             "methods": [
@@ -1261,7 +1261,7 @@
                 "value": "2026-12-11"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "command-output from bash \"$BASELINE_HOME/tools/checks/mfa_enforced.sh\"",
@@ -1277,7 +1277,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:24+00:00"
+                    "value": "2026-12-22T13:41:46+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1299,7 +1299,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:24+00:00"
+                    "value": "2026-12-22T13:41:46+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1310,7 +1310,7 @@
             ]
           },
           {
-            "uuid": "6491addd-0e3c-5a0e-a9c2-dbe62689d84e",
+            "uuid": "46a8c7e7-4ccb-5066-879a-48b467b2a22c",
             "title": "Models are registered with version, data reference and approval",
             "description": "A tracked model registry where each entry carries a version or pinned model id, a training or evaluation data reference, and an approver.",
             "methods": [
@@ -1331,7 +1331,7 @@
                 "value": "inconclusive"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "command-output from bash \"$BASELINE_HOME/tools/checks/model_registry_versioned.sh\"",
@@ -1347,7 +1347,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:24+00:00"
+                    "value": "2026-12-22T13:41:46+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1358,7 +1358,7 @@
             ]
           },
           {
-            "uuid": "511af07c-2a66-542e-9647-c893522ec90f",
+            "uuid": "fef21f45-34d0-5ea3-9bed-b5cf6cd91d9a",
             "title": "No credentials, keys or tokens committed to the repository",
             "description": "No credential in tracked files: a private key header of any type, in any case (including PKCS#8, OPENSSH, EC, encrypted and PGP); an AWS (AKIA, ASIA), GitHub, Slack or Stripe token; an sk- key (OpenAI, Anthropic, OpenRouter) or Google AIza key; or a value assigned in code, JSON, YAML, INI or .env form to a name whose last word is password, passwd, pwd, passphrase, secret, token, apikey or credential(s), or key after api, secret, private, access, auth, client, master, signing, encryption, app, service, account or license. A quoted value assigned to a credential name counts when it is 12 or more characters with no whitespace. In configuration, .env, shell and other non-code files an unquoted value counts too, when nothing but a comment follows it; in source-code files (.py, .js, .ts, .go, .java and similar), and in JavaScript inside an open script element in a web page (.html, .htm, .xhtml), an unquoted value is code and does not count; comments, self-closing script tags, scripts whose type is not JavaScript, textarea content and markup around a script are not code. A value does not count when it is made only of letters, is a constant name, a path, a URL, an environment or template reference ($VAR, ${...}, $(...), {{...}}, os.environ, getenv), a format string, lower-case words joined by - _ . # : / with no letter-and-digit run of five or more, a placeholder (EXAMPLE, PLACEHOLDER, CHANGEME, REDACTED, xxx, your_, <...>, dummy), or a detection pattern: a value holding two different pieces of regular-expression syntax (a range class such as [A-Za-z0-9], a class of three or more lower-case letters such as [pousr], \\d \\D \\s \\S \\w \\W \\b \\B, a count such as {30} or {30,}, (?: (?= (?! (?<= (?<!, or .* .+ .*? .+?), or one of them in a value wrapped in /\u2026/, #\u2026# or ~\u2026~, and whose letters and digits, once that syntax is removed, are fewer than eight or do not mix letters and digits. Not matched: values containing whitespace, names with a further suffix (DB_PASSWORD_PROD), credentials inside URLs, and other providers' token shapes. Searched: the staged content of every tracked file (so a file deleted or cleaned in the work tree is still searched), read by the check itself, with git's replace objects switched off, so neither .gitattributes nor other repository settings can hide a file. UTF-8 text, and UTF-16 or UTF-32 with a byte-order mark. Not searched: binary files (a NUL byte in the first 8000 bytes), empty and intent-to-add files, submodules, untracked files, history before the current index, and files ending .lock, .sum, .min.js or .map, the top-level attestations/ and evidence/ folders, and declared output paths. Inconclusive when git cannot list or read the files, when a merge is unresolved, or when nothing in scope could be searched. A finding names the file, line and kind, and shows only the first four characters of the value.",
             "methods": [
@@ -1379,7 +1379,7 @@
                 "value": "pass"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "command-output from bash \"$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh\"",
@@ -1391,11 +1391,11 @@
                   },
                   {
                     "name": "sha-256",
-                    "value": "092aa78491ef51b638095f93f793d279f6ce5e83afe0304141ba9c8e97449ecd"
+                    "value": "d6652e9a3b4f8e80e4cd01720e6de74248c40f19ac2385284d6fdd701600fb2b"
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:25+00:00"
+                    "value": "2026-12-22T13:41:47+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1406,7 +1406,7 @@
             ]
           },
           {
-            "uuid": "6f2371cc-7af7-5929-8d8f-d283b22ad14f",
+            "uuid": "362df10a-6fa9-5407-8135-20c472ef6e49",
             "title": "Policy is current and approved by the accountable role",
             "description": "Is each policy in scope within its review period and approved by the named accountable role \u2014 and for generated policy, did that role review the generated text rather than only the request to generate it?",
             "methods": [
@@ -1436,7 +1436,7 @@
                 "value": "2026-12-14"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "attestation from attestations/chk-policy-approved.json",
@@ -1452,7 +1452,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:25+00:00"
+                    "value": "2026-12-22T13:41:47+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1463,7 +1463,7 @@
             ]
           },
           {
-            "uuid": "f6703e29-ddd7-513e-9bec-441c73dc3492",
+            "uuid": "1aefc9ef-db1e-5c56-8df8-28ccc0da70dc",
             "title": "System prompts and AI configuration are version controlled",
             "description": "Prompts and model parameters live in tracked files rather than being assembled from untracked configuration at runtime.",
             "methods": [
@@ -1484,7 +1484,7 @@
                 "value": "inconclusive"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "command-output from bash \"$BASELINE_HOME/tools/checks/prompts_version_controlled.sh\"",
@@ -1500,7 +1500,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:25+00:00"
+                    "value": "2026-12-22T13:41:47+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1511,7 +1511,7 @@
             ]
           },
           {
-            "uuid": "585fa9b1-850a-5e16-af31-69bace6dbfe9",
+            "uuid": "d39da59a-3e7d-5152-8288-ca93a3cd29f8",
             "title": "Findings are remediated within the defined window",
             "description": "For findings opened in the last period, were severities assigned and deadlines met \u2014 and where missed, is there a recorded, time-bounded exception approved by an accountable role?",
             "methods": [
@@ -1541,7 +1541,7 @@
                 "value": "2026-12-11"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "attestation from attestations/chk-remediation-sla.json",
@@ -1557,7 +1557,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:25+00:00"
+                    "value": "2026-12-22T13:41:47+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1568,7 +1568,7 @@
             ]
           },
           {
-            "uuid": "74f40e06-40fd-5089-9f1d-90e93abb72e3",
+            "uuid": "a6a90d39-1ff7-511b-9c9b-cc1dcf4a890a",
             "title": "A restoration from backup has been tested and evidenced",
             "description": "Within the last twelve months, was data restored from backup into a usable state, and does the record show what was restored, by whom, and how success was confirmed?",
             "methods": [
@@ -1598,7 +1598,7 @@
                 "value": "2026-12-13"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "attestation from attestations/chk-restore-test-evidence.json",
@@ -1614,7 +1614,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:25+00:00"
+                    "value": "2026-12-22T13:41:47+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1625,7 +1625,7 @@
             ]
           },
           {
-            "uuid": "b2cb9348-f7f4-5dd4-ba5d-c2a3ea6d235a",
+            "uuid": "2d8ad356-2f17-587a-b260-8de43ee4a260",
             "title": "Unsanctioned AI use is actively looked for",
             "description": "In the last period, did someone actively look for AI tools in use outside the inventory \u2014 egress, SSO, expense or endpoint signals \u2014 and was anything found reconciled?",
             "methods": [
@@ -1655,7 +1655,7 @@
                 "value": "2026-12-13"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "attestation from attestations/chk-shadow-ai-detection.json",
@@ -1671,7 +1671,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:25+00:00"
+                    "value": "2026-12-22T13:41:47+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1682,7 +1682,7 @@
             ]
           },
           {
-            "uuid": "b53171c3-705d-5c27-99da-36e8d587082c",
+            "uuid": "b0f46f66-5459-5d0f-adff-4dc0783a0e37",
             "title": "External interfaces negotiate TLS 1.2 or higher",
             "description": "Every host in evidence/endpoints.txt refuses TLS 1.0/1.1 and completes a TLS 1.2+ handshake.",
             "methods": [
@@ -1703,7 +1703,7 @@
                 "value": "inconclusive"
               }
             ],
-            "collected": "2026-12-20T17:58:25+00:00",
+            "collected": "2026-12-22T13:41:47+00:00",
             "relevant-evidence": [
               {
                 "description": "command-output from bash \"$BASELINE_HOME/tools/checks/tls_minimum_version.sh\"",
@@ -1719,7 +1719,7 @@
                   },
                   {
                     "name": "collected",
-                    "value": "2026-12-20T17:58:25+00:00"
+                    "value": "2026-12-22T13:41:47+00:00"
                   },
                   {
                     "name": "retention-days",
@@ -1732,7 +1732,7 @@
         ],
         "findings": [
           {
-            "uuid": "01f2e645-29d0-5ce9-b732-f70f0847ced8",
+            "uuid": "148249ec-b204-511e-83fb-32c2bd1e3a25",
             "title": "ac-2 \u2014 Account lifecycle is managed and evidenced",
             "description": "Accounts are provisioned, reviewed and revoked through a recorded process.",
             "props": [
@@ -1811,12 +1811,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "bf2cab05-424b-5bac-8777-93316f5f57d0"
+                "observation-uuid": "09c80b48-ca2c-5896-9013-5432ef4ead20"
               }
             ]
           },
           {
-            "uuid": "a881112c-265f-5d05-9e8c-312769932b10",
+            "uuid": "a4646d44-e431-55af-9b59-fc6ea69f3c00",
             "title": "ac-3 \u2014 Access is enforced by policy, not convention",
             "description": "Authorization decisions are enforced by the system against defined roles or attributes.",
             "props": [
@@ -1901,12 +1901,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "962b6639-8e61-52f0-b81a-47a5c8b87cf5"
+                "observation-uuid": "b23f8f51-7157-52df-94dd-24399b8bdbaf"
               }
             ]
           },
           {
-            "uuid": "b7c51d76-bc41-58d1-a856-3d2f1836ea16",
+            "uuid": "62f05594-1813-53d0-8023-bad3374517c4",
             "title": "ac-6 \u2014 Access is enforced by policy, not convention",
             "description": "Authorization decisions are enforced by the system against defined roles or attributes.",
             "props": [
@@ -1991,12 +1991,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "962b6639-8e61-52f0-b81a-47a5c8b87cf5"
+                "observation-uuid": "b23f8f51-7157-52df-94dd-24399b8bdbaf"
               }
             ]
           },
           {
-            "uuid": "65c14511-b530-5168-b415-a500f2b47f1d",
+            "uuid": "7f292fd4-0b17-57d2-8251-db63eab9464a",
             "title": "ia-2.1 \u2014 Multi-factor authentication for privileged and remote access",
             "description": "Privileged and externally reachable access paths require more than one factor.",
             "props": [
@@ -2058,17 +2058,17 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "29ad71ec-57b1-55b8-b460-5ced69ec8ba6"
+                "observation-uuid": "68397f2e-cc0d-5493-94a5-389df64fe8ba"
               }
             ],
             "related-risks": [
               {
-                "risk-uuid": "6ded94b3-3b96-500c-be8e-c8786700bdc4"
+                "risk-uuid": "83be6301-db41-59c9-900a-30aa109d2fae"
               }
             ]
           },
           {
-            "uuid": "57278166-cbca-57df-a2da-cf2d97f52d0b",
+            "uuid": "4d7e27b5-d8eb-53e1-ae58-d3b5feebccd2",
             "title": "ia-2.2 \u2014 Multi-factor authentication for privileged and remote access",
             "description": "Privileged and externally reachable access paths require more than one factor.",
             "props": [
@@ -2130,17 +2130,17 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "29ad71ec-57b1-55b8-b460-5ced69ec8ba6"
+                "observation-uuid": "68397f2e-cc0d-5493-94a5-389df64fe8ba"
               }
             ],
             "related-risks": [
               {
-                "risk-uuid": "6ded94b3-3b96-500c-be8e-c8786700bdc4"
+                "risk-uuid": "83be6301-db41-59c9-900a-30aa109d2fae"
               }
             ]
           },
           {
-            "uuid": "b5958eea-d5d9-56e6-8569-e0382d766422",
+            "uuid": "9864e49b-0224-5cc9-a537-dc8c4d911156",
             "title": "ia-5 \u2014 Secrets are not stored in source",
             "description": "Credentials, keys and tokens are held in a secret store, never committed to the repository.",
             "props": [
@@ -2207,15 +2207,15 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "511af07c-2a66-542e-9647-c893522ec90f"
+                "observation-uuid": "fef21f45-34d0-5ea3-9bed-b5cf6cd91d9a"
               },
               {
-                "observation-uuid": "33265c98-1a48-58bd-9692-ac6724e3eee2"
+                "observation-uuid": "23ef1797-5eec-50d9-9966-8728159d222b"
               }
             ]
           },
           {
-            "uuid": "037c6b07-d45a-52f9-a986-9b90cc599b00",
+            "uuid": "9d11be57-3ab8-5d49-9cca-5913f56c4abc",
             "title": "sa-15 \u2014 Secrets are not stored in source",
             "description": "Credentials, keys and tokens are held in a secret store, never committed to the repository.",
             "props": [
@@ -2282,15 +2282,15 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "511af07c-2a66-542e-9647-c893522ec90f"
+                "observation-uuid": "fef21f45-34d0-5ea3-9bed-b5cf6cd91d9a"
               },
               {
-                "observation-uuid": "33265c98-1a48-58bd-9692-ac6724e3eee2"
+                "observation-uuid": "23ef1797-5eec-50d9-9966-8728159d222b"
               }
             ]
           },
           {
-            "uuid": "1aeeafe3-b307-5190-bcb9-51aa344c743e",
+            "uuid": "d19a0a1f-4b4d-53e4-a689-8ebac353be11",
             "title": "au-2 \u2014 Security-relevant events are logged with sufficient content",
             "description": "The system records who did what, to what, and when, for security-relevant events.",
             "props": [
@@ -2357,12 +2357,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "6998f99f-0f0d-55f6-b2f5-c913180738ce"
+                "observation-uuid": "239c112f-f400-5992-b868-4be81a37fe45"
               }
             ]
           },
           {
-            "uuid": "8824ed35-bf7a-5cb7-b478-e0944bf36342",
+            "uuid": "3faba66c-fb10-5222-9883-0ad6714db05f",
             "title": "au-3 \u2014 Security-relevant events are logged with sufficient content",
             "description": "The system records who did what, to what, and when, for security-relevant events.",
             "props": [
@@ -2429,12 +2429,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "6998f99f-0f0d-55f6-b2f5-c913180738ce"
+                "observation-uuid": "239c112f-f400-5992-b868-4be81a37fe45"
               }
             ]
           },
           {
-            "uuid": "32136fe5-b0ac-5769-b56e-24c20211f9c2",
+            "uuid": "285fabb2-5b4b-5eeb-9cba-8cff7c1558ae",
             "title": "au-6 \u2014 Logs are reviewed and anomalies are actioned",
             "description": "Someone accountable reviews security events on a defined cadence and records the outcome.",
             "props": [
@@ -2514,17 +2514,17 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "93e9dd61-5c0a-5783-b7ff-37554d656703"
+                "observation-uuid": "a28c4993-5abc-5096-b9c1-dbcd1d9e3223"
               }
             ],
             "related-risks": [
               {
-                "risk-uuid": "e0360fb8-0630-50a6-ae28-432db11dd7df"
+                "risk-uuid": "1c5bc887-7eae-555a-8eb3-367f605695ca"
               }
             ]
           },
           {
-            "uuid": "eab5e32a-4575-5998-a705-9d068e2fdcab",
+            "uuid": "a0018261-d5d2-518b-8b5f-46073daca19e",
             "title": "si-4 \u2014 Logs are reviewed and anomalies are actioned",
             "description": "Someone accountable reviews security events on a defined cadence and records the outcome.",
             "props": [
@@ -2604,17 +2604,17 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "93e9dd61-5c0a-5783-b7ff-37554d656703"
+                "observation-uuid": "a28c4993-5abc-5096-b9c1-dbcd1d9e3223"
               }
             ],
             "related-risks": [
               {
-                "risk-uuid": "e0360fb8-0630-50a6-ae28-432db11dd7df"
+                "risk-uuid": "1c5bc887-7eae-555a-8eb3-367f605695ca"
               }
             ]
           },
           {
-            "uuid": "7bf39f62-1fb9-5c33-b283-07f2d0e4835a",
+            "uuid": "9d175a56-19fd-5467-a80b-814a72a5b50f",
             "title": "ca-7 \u2014 Automated security controls show they are still running",
             "description": "Every automated control (scan, backup, alert, log shipping) records when it last succeeded and how often it should run, and one that stops is noticed within twice its interval.",
             "props": [
@@ -2664,17 +2664,17 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "90745b9d-640d-5240-942d-1cab75a7c002"
+                "observation-uuid": "23258f87-2e79-56de-a34d-eec655ec58e0"
               }
             ],
             "related-risks": [
               {
-                "risk-uuid": "408dfd2d-f720-5385-b0d1-2a694520da99"
+                "risk-uuid": "2cc9d942-8daa-5fea-84c2-f3ae24942f1b"
               }
             ]
           },
           {
-            "uuid": "50547673-5340-5a20-a1e0-49fb3d0c3e87",
+            "uuid": "19a74899-5d47-55f5-bcd6-957ba8158580",
             "title": "cm-2 \u2014 A baseline configuration exists and is version controlled",
             "description": "Infrastructure and application configuration is declared in source, not applied by hand.",
             "props": [
@@ -2741,12 +2741,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "21eecc3c-e3a9-55e3-8831-be70c268de70"
+                "observation-uuid": "a21f1976-adc7-5018-914d-dc225ec5ae97"
               }
             ]
           },
           {
-            "uuid": "b66bdbc8-bfbb-577b-8c94-92ae1b873b1c",
+            "uuid": "58f69635-83d7-5389-82be-655fde05ba26",
             "title": "cm-6 \u2014 A baseline configuration exists and is version controlled",
             "description": "Infrastructure and application configuration is declared in source, not applied by hand.",
             "props": [
@@ -2813,12 +2813,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "21eecc3c-e3a9-55e3-8831-be70c268de70"
+                "observation-uuid": "a21f1976-adc7-5018-914d-dc225ec5ae97"
               }
             ]
           },
           {
-            "uuid": "fb298f87-0e6e-501b-9551-f0b84bba979f",
+            "uuid": "f8d5fadd-6936-53c1-b40d-dcfeb9e4b3bb",
             "title": "cm-3 \u2014 Changes are reviewed before they reach production",
             "description": "A second pair of eyes is required on changes to the protected branch.",
             "props": [
@@ -2886,17 +2886,17 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "9060d082-6959-56ff-ba1d-6cf5ee46d82a"
+                "observation-uuid": "1b2600c0-901b-57b2-8427-dfc920c4378b"
               }
             ],
             "related-risks": [
               {
-                "risk-uuid": "637c580e-d4d4-50ea-8a34-ff4fe38281a1"
+                "risk-uuid": "a8a13ca6-099e-55f6-8a3d-46b16b115de3"
               }
             ]
           },
           {
-            "uuid": "b0c35e28-0733-5976-8a02-996bd423e724",
+            "uuid": "96fd72c8-b11b-535d-a504-7a1396a3c51b",
             "title": "sa-11 \u2014 Changes are reviewed before they reach production",
             "description": "A second pair of eyes is required on changes to the protected branch.",
             "props": [
@@ -2964,17 +2964,17 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "9060d082-6959-56ff-ba1d-6cf5ee46d82a"
+                "observation-uuid": "1b2600c0-901b-57b2-8427-dfc920c4378b"
               }
             ],
             "related-risks": [
               {
-                "risk-uuid": "637c580e-d4d4-50ea-8a34-ff4fe38281a1"
+                "risk-uuid": "a8a13ca6-099e-55f6-8a3d-46b16b115de3"
               }
             ]
           },
           {
-            "uuid": "4441c293-799a-5b9b-8185-d6a6668d295d",
+            "uuid": "bf0683e6-a122-5e0d-9f2b-57053816e97a",
             "title": "cm-7 \u2014 Least functionality \u2014 unused services and ports are off",
             "description": "Only the services the system needs are exposed.",
             "props": [
@@ -3036,12 +3036,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "8f60b57b-9787-5ae9-b1d1-979a460d46e9"
+                "observation-uuid": "150cb34b-ef07-52cc-bdb8-a42aa106630b"
               }
             ]
           },
           {
-            "uuid": "ac33fac6-e7b5-588b-95a3-65d81af43bcb",
+            "uuid": "68e9fa1b-0d47-5ecb-b97b-005906eccb54",
             "title": "sc-8 \u2014 Data in transit is encrypted with current protocols",
             "description": "External interfaces negotiate TLS 1.2 or higher with approved cipher suites.",
             "props": [
@@ -3121,12 +3121,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "b53171c3-705d-5c27-99da-36e8d587082c"
+                "observation-uuid": "b0f46f66-5459-5d0f-adff-4dc0783a0e37"
               }
             ]
           },
           {
-            "uuid": "d8ef7314-3ee4-5de8-ad8a-91138d073d13",
+            "uuid": "91ae4527-a2f4-5b27-918a-986515435879",
             "title": "sc-8.1 \u2014 Data in transit is encrypted with current protocols",
             "description": "External interfaces negotiate TLS 1.2 or higher with approved cipher suites.",
             "props": [
@@ -3206,12 +3206,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "b53171c3-705d-5c27-99da-36e8d587082c"
+                "observation-uuid": "b0f46f66-5459-5d0f-adff-4dc0783a0e37"
               }
             ]
           },
           {
-            "uuid": "fad5aff6-92a6-55aa-89d1-d7287a66fca0",
+            "uuid": "4dbcd5bf-e5c7-586d-aa0b-13034afb6953",
             "title": "sc-13 \u2014 Data in transit is encrypted with current protocols",
             "description": "External interfaces negotiate TLS 1.2 or higher with approved cipher suites.",
             "props": [
@@ -3291,12 +3291,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "b53171c3-705d-5c27-99da-36e8d587082c"
+                "observation-uuid": "b0f46f66-5459-5d0f-adff-4dc0783a0e37"
               }
             ]
           },
           {
-            "uuid": "f8f31521-9e6c-50af-aa88-6ae0d0234e5c",
+            "uuid": "8e24827f-1373-5d7a-b51e-08ce63e4a086",
             "title": "sc-28 \u2014 Data at rest is encrypted",
             "description": "Stored data and backups are encrypted with managed keys.",
             "props": [
@@ -3370,12 +3370,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "13fc0e82-0a6b-5ae1-9c70-274370fefeb7"
+                "observation-uuid": "8e9fc19c-2fce-5345-aa5e-18c3e7e9cbe0"
               }
             ]
           },
           {
-            "uuid": "51547a8b-98d9-5c15-8e5e-aa2e620ec17c",
+            "uuid": "d83388a1-20ee-5438-865a-8df34e507a28",
             "title": "sc-28.1 \u2014 Data at rest is encrypted",
             "description": "Stored data and backups are encrypted with managed keys.",
             "props": [
@@ -3449,12 +3449,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "13fc0e82-0a6b-5ae1-9c70-274370fefeb7"
+                "observation-uuid": "8e9fc19c-2fce-5345-aa5e-18c3e7e9cbe0"
               }
             ]
           },
           {
-            "uuid": "366cd272-fea1-51bd-9c2b-6b9bedd168db",
+            "uuid": "3e9c33f5-ebfa-535e-98e6-7e66755010f4",
             "title": "sc-12 \u2014 Data at rest is encrypted",
             "description": "Stored data and backups are encrypted with managed keys.",
             "props": [
@@ -3528,12 +3528,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "13fc0e82-0a6b-5ae1-9c70-274370fefeb7"
+                "observation-uuid": "8e9fc19c-2fce-5345-aa5e-18c3e7e9cbe0"
               }
             ]
           },
           {
-            "uuid": "f3e9ae98-5721-52a9-aa7c-fb51d05032ac",
+            "uuid": "efec86f4-7c22-596f-9f05-6640c26cbf71",
             "title": "ra-5 \u2014 Dependencies are scanned and known vulnerabilities are tracked",
             "description": "Third-party components are inventoried and checked against vulnerability data.",
             "props": [
@@ -3594,12 +3594,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "2a9b765f-d7ad-5a3f-83f2-b163be74490e"
+                "observation-uuid": "7c9626a0-7afb-582f-baaf-0b4c556b54aa"
               }
             ]
           },
           {
-            "uuid": "0635ead5-31f6-5cf1-ac0b-e0078687dd20",
+            "uuid": "db6ba068-35ad-5344-ae71-254134e892ad",
             "title": "sr-3 \u2014 Dependencies are scanned and known vulnerabilities are tracked",
             "description": "Third-party components are inventoried and checked against vulnerability data.",
             "props": [
@@ -3660,12 +3660,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "2a9b765f-d7ad-5a3f-83f2-b163be74490e"
+                "observation-uuid": "7c9626a0-7afb-582f-baaf-0b4c556b54aa"
               }
             ]
           },
           {
-            "uuid": "0b277668-99b8-565e-ba60-118870cdadad",
+            "uuid": "d81143d2-2930-5e23-8241-7fdb9064662f",
             "title": "sa-11 \u2014 First-party code is analysed for security flaws",
             "description": "Code the organization writes is analysed by a security analyser as part of how it is built, the latest results are kept, and every suppressed finding says why.",
             "props": [
@@ -3677,7 +3677,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "exception"
+                "value": "satisfied"
               },
               {
                 "name": "framework-reference",
@@ -3721,23 +3721,17 @@
               "target-id": "sa-11_obj",
               "title": "First-party code is analysed for security flaws",
               "status": {
-                "state": "not-satisfied",
-                "reason": "fail"
+                "state": "satisfied"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "5ce9aa27-9894-5313-912e-5c7c1697f0d5"
-              }
-            ],
-            "related-risks": [
-              {
-                "risk-uuid": "967ea7ac-527c-52a4-bf22-dbee965d96e8"
+                "observation-uuid": "5035de07-9248-5863-ab40-c30b851d9880"
               }
             ]
           },
           {
-            "uuid": "ed982fe0-e227-5461-a482-465797d8dc1e",
+            "uuid": "d329df20-7423-57fb-ab47-6a19f55ee5dc",
             "title": "sa-11.1 \u2014 First-party code is analysed for security flaws",
             "description": "Code the organization writes is analysed by a security analyser as part of how it is built, the latest results are kept, and every suppressed finding says why.",
             "props": [
@@ -3749,7 +3743,7 @@
               {
                 "name": "baseline-result",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "exception"
+                "value": "satisfied"
               },
               {
                 "name": "framework-reference",
@@ -3793,23 +3787,17 @@
               "target-id": "sa-11.1_obj",
               "title": "First-party code is analysed for security flaws",
               "status": {
-                "state": "not-satisfied",
-                "reason": "fail"
+                "state": "satisfied"
               }
             },
             "related-observations": [
               {
-                "observation-uuid": "5ce9aa27-9894-5313-912e-5c7c1697f0d5"
-              }
-            ],
-            "related-risks": [
-              {
-                "risk-uuid": "967ea7ac-527c-52a4-bf22-dbee965d96e8"
+                "observation-uuid": "5035de07-9248-5863-ab40-c30b851d9880"
               }
             ]
           },
           {
-            "uuid": "8d33b3e3-94ac-586d-bf00-78fe0dbe520d",
+            "uuid": "e89ae429-3336-5884-ac64-c052bb4e6ef5",
             "title": "si-2 \u2014 Flaws are remediated within a defined window",
             "description": "Findings carry a severity and a deadline, and the deadline is met or exceptions are recorded.",
             "props": [
@@ -3865,17 +3853,17 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "585fa9b1-850a-5e16-af31-69bace6dbfe9"
+                "observation-uuid": "d39da59a-3e7d-5152-8288-ca93a3cd29f8"
               }
             ],
             "related-risks": [
               {
-                "risk-uuid": "ce923eb9-93d7-5d83-8949-ea378d8f3b2b"
+                "risk-uuid": "b2a9d6b8-0f8e-585a-9f71-bd54f5479f93"
               }
             ]
           },
           {
-            "uuid": "9a71643c-ea81-5579-9fc3-83e4fda6ec1a",
+            "uuid": "58c6c366-86b1-55fa-8873-f2acdfceff8c",
             "title": "ir-4 \u2014 An incident response process exists and has been exercised",
             "description": "Roles, thresholds and notification paths are defined and have been run at least once.",
             "props": [
@@ -3955,17 +3943,17 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "4ec3560a-22e8-5014-b8d9-83e8f7d29a58"
+                "observation-uuid": "da45122d-fbf5-58ee-9a23-3a964771efc6"
               }
             ],
             "related-risks": [
               {
-                "risk-uuid": "be53dc63-c28e-5383-ba78-bb20fee02a3b"
+                "risk-uuid": "9430a6be-7f7b-50e4-b769-3824399900cb"
               }
             ]
           },
           {
-            "uuid": "23abef69-899d-5d95-a80b-9159468f2c0c",
+            "uuid": "c6ba5e21-1089-5767-876e-2e0141e9120c",
             "title": "ir-8 \u2014 An incident response process exists and has been exercised",
             "description": "Roles, thresholds and notification paths are defined and have been run at least once.",
             "props": [
@@ -4045,17 +4033,17 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "4ec3560a-22e8-5014-b8d9-83e8f7d29a58"
+                "observation-uuid": "da45122d-fbf5-58ee-9a23-3a964771efc6"
               }
             ],
             "related-risks": [
               {
-                "risk-uuid": "be53dc63-c28e-5383-ba78-bb20fee02a3b"
+                "risk-uuid": "9430a6be-7f7b-50e4-b769-3824399900cb"
               }
             ]
           },
           {
-            "uuid": "74b25f30-fcb3-532c-b3df-24e83ea7c05e",
+            "uuid": "d57f3780-ec31-5f01-bae6-4f4f031a86f0",
             "title": "pl-1 \u2014 Policy exists, is current, and is approved by an accountable role",
             "description": "Generated or written policy is reviewed and approved by a named human owner.",
             "props": [
@@ -4140,12 +4128,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "6f2371cc-7af7-5929-8d8f-d283b22ad14f"
+                "observation-uuid": "362df10a-6fa9-5407-8135-20c472ef6e49"
               }
             ]
           },
           {
-            "uuid": "031fbde2-974d-5b47-ac9e-40204cfced3e",
+            "uuid": "2707bd0e-7ae5-52af-9651-87558b27e14c",
             "title": "pm-1 \u2014 Policy exists, is current, and is approved by an accountable role",
             "description": "Generated or written policy is reviewed and approved by a named human owner.",
             "props": [
@@ -4230,12 +4218,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "6f2371cc-7af7-5929-8d8f-d283b22ad14f"
+                "observation-uuid": "362df10a-6fa9-5407-8135-20c472ef6e49"
               }
             ]
           },
           {
-            "uuid": "90ec8241-56e0-52c8-963a-91ad663104b7",
+            "uuid": "3d69f67d-e74d-5fdc-a2ba-3b3a84ba54ac",
             "title": "cm-8 \u2014 AI systems and agents are inventoried",
             "description": "Every model, agent and AI service the system depends on is listed, with an owner.",
             "props": [
@@ -4321,12 +4309,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "6e290faf-2e66-5351-88ef-42840999f179"
+                "observation-uuid": "986e4572-a61a-52bf-9a7d-c46d463d5364"
               }
             ]
           },
           {
-            "uuid": "6b490cbf-d541-54f2-b4f6-1f551edabe0d",
+            "uuid": "0e33319b-4ea2-55db-9e1c-36b67cb75807",
             "title": "pm-5 \u2014 AI systems and agents are inventoried",
             "description": "Every model, agent and AI service the system depends on is listed, with an owner.",
             "props": [
@@ -4412,12 +4400,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "6e290faf-2e66-5351-88ef-42840999f179"
+                "observation-uuid": "986e4572-a61a-52bf-9a7d-c46d463d5364"
               }
             ]
           },
           {
-            "uuid": "307e48e8-3240-532b-b42a-393150eefc69",
+            "uuid": "3e566cc9-f200-5e16-8bbb-e878c0131d0e",
             "title": "cm-3 \u2014 Model, prompt and configuration changes are version controlled",
             "description": "What the model was, what it was told, and what changed are reconstructable from source.",
             "props": [
@@ -4497,15 +4485,15 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "6491addd-0e3c-5a0e-a9c2-dbe62689d84e"
+                "observation-uuid": "46a8c7e7-4ccb-5066-879a-48b467b2a22c"
               },
               {
-                "observation-uuid": "f6703e29-ddd7-513e-9bec-441c73dc3492"
+                "observation-uuid": "1aefc9ef-db1e-5c56-8df8-28ccc0da70dc"
               }
             ]
           },
           {
-            "uuid": "47784aed-497a-5401-984e-10e3c53c06e5",
+            "uuid": "95078b97-4923-5349-88bf-240f76b4dbdf",
             "title": "cm-4 \u2014 Model, prompt and configuration changes are version controlled",
             "description": "What the model was, what it was told, and what changed are reconstructable from source.",
             "props": [
@@ -4585,15 +4573,15 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "6491addd-0e3c-5a0e-a9c2-dbe62689d84e"
+                "observation-uuid": "46a8c7e7-4ccb-5066-879a-48b467b2a22c"
               },
               {
-                "observation-uuid": "f6703e29-ddd7-513e-9bec-441c73dc3492"
+                "observation-uuid": "1aefc9ef-db1e-5c56-8df8-28ccc0da70dc"
               }
             ]
           },
           {
-            "uuid": "ad050530-bfd4-535e-997d-3e068132e563",
+            "uuid": "cdd08b52-bba5-53c7-a4ef-1f9bfc1103d8",
             "title": "ac-2 \u2014 AI credentials and service accounts are scoped and owned",
             "description": "Provider keys and agent identities are inventoried, least-privilege, and never in source.",
             "props": [
@@ -4678,12 +4666,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "33265c98-1a48-58bd-9692-ac6724e3eee2"
+                "observation-uuid": "23ef1797-5eec-50d9-9966-8728159d222b"
               }
             ]
           },
           {
-            "uuid": "a4c0daaa-b889-5059-b507-3f4b1074fae2",
+            "uuid": "f5a5c340-70b1-5cac-9ac1-1b9c91b264ab",
             "title": "ac-6 \u2014 AI credentials and service accounts are scoped and owned",
             "description": "Provider keys and agent identities are inventoried, least-privilege, and never in source.",
             "props": [
@@ -4768,12 +4756,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "33265c98-1a48-58bd-9692-ac6724e3eee2"
+                "observation-uuid": "23ef1797-5eec-50d9-9966-8728159d222b"
               }
             ]
           },
           {
-            "uuid": "a19312ed-cb89-5985-b0e1-e4d439b1d035",
+            "uuid": "871a0b00-92c5-598c-ba2c-0bd5d0f2c7e8",
             "title": "ia-5 \u2014 AI credentials and service accounts are scoped and owned",
             "description": "Provider keys and agent identities are inventoried, least-privilege, and never in source.",
             "props": [
@@ -4858,12 +4846,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "33265c98-1a48-58bd-9692-ac6724e3eee2"
+                "observation-uuid": "23ef1797-5eec-50d9-9966-8728159d222b"
               }
             ]
           },
           {
-            "uuid": "e144ba70-af79-5715-b3c5-f07f8d178415",
+            "uuid": "f71ca657-2be3-5d13-94e9-9e381d981d0d",
             "title": "ca-8 \u2014 Adversarial and red-team testing is performed and recorded",
             "description": "The system has been attacked deliberately \u2014 prompt injection, jailbreak, data extraction \u2014 and the results acted on.",
             "props": [
@@ -4950,12 +4938,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "331dde73-da1c-5057-a54b-9036ecd1b33f"
+                "observation-uuid": "4154f5f2-9661-55f7-af6a-3ddfd8c32e70"
               }
             ]
           },
           {
-            "uuid": "837e4583-2839-56aa-b4a3-f7cb12ae50d9",
+            "uuid": "e2c972f1-4fa4-5546-92c3-55fea18aed0b",
             "title": "ra-5 \u2014 Adversarial and red-team testing is performed and recorded",
             "description": "The system has been attacked deliberately \u2014 prompt injection, jailbreak, data extraction \u2014 and the results acted on.",
             "props": [
@@ -5042,12 +5030,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "331dde73-da1c-5057-a54b-9036ecd1b33f"
+                "observation-uuid": "4154f5f2-9661-55f7-af6a-3ddfd8c32e70"
               }
             ]
           },
           {
-            "uuid": "b5f6fd8e-6f9a-5005-a9bc-695cb0e16095",
+            "uuid": "8cbbd5ac-9687-554e-8847-861daf26d893",
             "title": "sa-11 \u2014 Adversarial and red-team testing is performed and recorded",
             "description": "The system has been attacked deliberately \u2014 prompt injection, jailbreak, data extraction \u2014 and the results acted on.",
             "props": [
@@ -5134,12 +5122,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "331dde73-da1c-5057-a54b-9036ecd1b33f"
+                "observation-uuid": "4154f5f2-9661-55f7-af6a-3ddfd8c32e70"
               }
             ]
           },
           {
-            "uuid": "fccf97aa-70cc-5bc3-a087-f2a1bb4ecd47",
+            "uuid": "341b8d45-9b86-545f-8309-5f2cf230776e",
             "title": "au-2 \u2014 Guardrail decisions are logged and reviewable",
             "description": "When a filter or policy blocks or allows a model action, the decision is recorded with enough context to review it.",
             "props": [
@@ -5225,12 +5213,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "bd04bd31-0714-5250-98b3-b841e387b815"
+                "observation-uuid": "09d7b428-6fd3-545d-93c7-2a97cdd46b32"
               }
             ]
           },
           {
-            "uuid": "e9d752ed-0a7b-5551-a961-1f0e95a4623e",
+            "uuid": "d55aa3ce-8d58-5564-8626-b5ae6481bcbc",
             "title": "au-3 \u2014 Guardrail decisions are logged and reviewable",
             "description": "When a filter or policy blocks or allows a model action, the decision is recorded with enough context to review it.",
             "props": [
@@ -5316,12 +5304,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "bd04bd31-0714-5250-98b3-b841e387b815"
+                "observation-uuid": "09d7b428-6fd3-545d-93c7-2a97cdd46b32"
               }
             ]
           },
           {
-            "uuid": "cb553665-2c81-5f18-8cc1-082c933afb2b",
+            "uuid": "2461481c-531b-57d5-a83a-99ade7e9b8e6",
             "title": "si-4 \u2014 Guardrail decisions are logged and reviewable",
             "description": "When a filter or policy blocks or allows a model action, the decision is recorded with enough context to review it.",
             "props": [
@@ -5407,12 +5395,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "bd04bd31-0714-5250-98b3-b841e387b815"
+                "observation-uuid": "09d7b428-6fd3-545d-93c7-2a97cdd46b32"
               }
             ]
           },
           {
-            "uuid": "9865a033-dec4-5098-8d7a-76af4ba807de",
+            "uuid": "5e9c985d-b81f-5a84-96a6-c3b6b3cccba8",
             "title": "sr-3 \u2014 AI suppliers are classified and contracted",
             "description": "Third-party model providers are treated as subservice organizations, with terms covering retention and training on your data.",
             "props": [
@@ -5499,12 +5487,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "652e0880-a3df-5066-8c8b-2b7833da40cd"
+                "observation-uuid": "41911801-7c7d-5528-a74c-c396b222f486"
               }
             ]
           },
           {
-            "uuid": "92605db6-8dcc-5e34-9597-2a00173b5e47",
+            "uuid": "d1895469-3c45-5cce-bac5-5e90b7f50c35",
             "title": "sa-9 \u2014 AI suppliers are classified and contracted",
             "description": "Third-party model providers are treated as subservice organizations, with terms covering retention and training on your data.",
             "props": [
@@ -5591,12 +5579,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "652e0880-a3df-5066-8c8b-2b7833da40cd"
+                "observation-uuid": "41911801-7c7d-5528-a74c-c396b222f486"
               }
             ]
           },
           {
-            "uuid": "7dd06a14-ca82-5ce1-ad90-0bfb7b7a0566",
+            "uuid": "375de276-fc95-58a0-881a-9bd1376e1354",
             "title": "cm-7 \u2014 Unsanctioned AI use is detected",
             "description": "AI tools in use outside the inventory are found, not assumed absent.",
             "props": [
@@ -5675,12 +5663,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "b2cb9348-f7f4-5dd4-ba5d-c2a3ea6d235a"
+                "observation-uuid": "2d8ad356-2f17-587a-b260-8de43ee4a260"
               }
             ]
           },
           {
-            "uuid": "baa5afaa-01eb-526f-a6ac-933e4da51ba0",
+            "uuid": "17637a14-acb7-5e45-a545-309a52d442f5",
             "title": "cm-8 \u2014 Unsanctioned AI use is detected",
             "description": "AI tools in use outside the inventory are found, not assumed absent.",
             "props": [
@@ -5759,12 +5747,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "b2cb9348-f7f4-5dd4-ba5d-c2a3ea6d235a"
+                "observation-uuid": "2d8ad356-2f17-587a-b260-8de43ee4a260"
               }
             ]
           },
           {
-            "uuid": "9fd211ec-bf27-5423-a543-47facbbd2219",
+            "uuid": "710994cb-b1a8-50d8-b321-dcd0af957f40",
             "title": "ir-4 \u2014 AI incident scenarios have been exercised",
             "description": "The incident process has been run against an AI-specific failure, not only a conventional breach.",
             "props": [
@@ -5851,12 +5839,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "23ef6bc4-8162-50f6-a013-2fe5104e4b8b"
+                "observation-uuid": "eda57b98-8ec4-58a2-aeb2-46619f34b74e"
               }
             ]
           },
           {
-            "uuid": "8a92bae7-07df-531e-8f7b-9bbc37cb7aa1",
+            "uuid": "18536c5f-13d1-5f4b-8ef5-1e1073727ba7",
             "title": "ir-8 \u2014 AI incident scenarios have been exercised",
             "description": "The incident process has been run against an AI-specific failure, not only a conventional breach.",
             "props": [
@@ -5943,12 +5931,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "23ef6bc4-8162-50f6-a013-2fe5104e4b8b"
+                "observation-uuid": "eda57b98-8ec4-58a2-aeb2-46619f34b74e"
               }
             ]
           },
           {
-            "uuid": "2ce15f22-3353-582f-bd4d-d36de2c99d9c",
+            "uuid": "58194a62-1444-51ae-80d1-d19e5eabe164",
             "title": "pl-4 \u2014 AI acceptable use is governed and understood",
             "description": "There is a versioned acceptable-use policy, approved, and the people in scope have acknowledged it.",
             "props": [
@@ -6057,12 +6045,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "b56611ab-d854-5482-a80a-1e9ff8cbd8d3"
+                "observation-uuid": "143dcfca-9a84-5dea-a1c0-860cd034597c"
               }
             ]
           },
           {
-            "uuid": "efdeddfc-9b77-53b4-aa9c-458d263cea01",
+            "uuid": "97078ea2-4ee4-5e44-9d48-3d65bab7b945",
             "title": "at-2 \u2014 AI acceptable use is governed and understood",
             "description": "There is a versioned acceptable-use policy, approved, and the people in scope have acknowledged it.",
             "props": [
@@ -6171,12 +6159,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "b56611ab-d854-5482-a80a-1e9ff8cbd8d3"
+                "observation-uuid": "143dcfca-9a84-5dea-a1c0-860cd034597c"
               }
             ]
           },
           {
-            "uuid": "4a710c33-0ba5-5300-a2d7-72a86e04f93f",
+            "uuid": "5aeb994d-1088-502e-993b-6befb0c005f2",
             "title": "si-12 \u2014 Training and fine-tuning data provenance is recorded",
             "description": "Where the data came from, what rights apply to it, and what it contains are documented before it trains anything.",
             "props": [
@@ -6280,12 +6268,12 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "38ede591-5884-508e-a401-bf7273aa0db1"
+                "observation-uuid": "912629cd-4247-5ceb-85dc-adcdcb832733"
               }
             ]
           },
           {
-            "uuid": "721dfe6b-b601-5642-9f2f-3f3d7fc49bb3",
+            "uuid": "11a1455e-05ae-520f-a45d-a0e1b3edc9ee",
             "title": "pm-5 \u2014 Training and fine-tuning data provenance is recorded",
             "description": "Where the data came from, what rights apply to it, and what it contains are documented before it trains anything.",
             "props": [
@@ -6389,14 +6377,14 @@
             },
             "related-observations": [
               {
-                "observation-uuid": "38ede591-5884-508e-a401-bf7273aa0db1"
+                "observation-uuid": "912629cd-4247-5ceb-85dc-adcdcb832733"
               }
             ]
           }
         ],
         "risks": [
           {
-            "uuid": "6ded94b3-3b96-500c-be8e-c8786700bdc4",
+            "uuid": "83be6301-db41-59c9-900a-30aa109d2fae",
             "title": "BL-IA-01 \u2014 Multi-factor authentication for privileged and remote access",
             "description": "Multi-factor authentication is enforced for privileged access",
             "statement": "Control BL-IA-01 reported an exception. Affected references: hipaa_security_rule: 164.312(d); iso_27001_2022: A.8.5; nist_800_171_r3: 03.05.03; nist_800_53_r5: IA-2(1), IA-2(2); soc2_tsc: CC6.1.",
@@ -6412,10 +6400,10 @@
               }
             ],
             "status": "open",
-            "deadline": "2027-01-19T00:00:00Z",
+            "deadline": "2027-01-21T00:00:00Z",
             "related-observations": [
               {
-                "observation-uuid": "29ad71ec-57b1-55b8-b460-5ced69ec8ba6"
+                "observation-uuid": "68397f2e-cc0d-5493-94a5-389df64fe8ba"
               }
             ],
             "remediations": [
@@ -6423,12 +6411,12 @@
                 "uuid": "374baba4-af23-5c33-bac7-08ed654a9408",
                 "lifecycle": "recommendation",
                 "title": "Remediate BL-IA-01",
-                "description": "Close the condition evidenced by chk-mfa-enforced and re-run the validator. Owner: Head of Security (Dana Reyes). Due 2027-01-19."
+                "description": "Close the condition evidenced by chk-mfa-enforced and re-run the validator. Owner: Head of Security (Dana Reyes). Due 2027-01-21."
               }
             ]
           },
           {
-            "uuid": "e0360fb8-0630-50a6-ae28-432db11dd7df",
+            "uuid": "1c5bc887-7eae-555a-8eb3-367f605695ca",
             "title": "BL-AU-02 \u2014 Logs are reviewed and anomalies are actioned",
             "description": "Security events are reviewed on the stated cadence",
             "statement": "Control BL-AU-02 reported an exception. Affected references: hipaa_security_rule: 164.308(a)(1)(ii)(D); iso_27001_2022: A.8.15, A.8.16; nist_800_171_r3: 03.03.05, 03.14.06; nist_800_53_r5: AU-6, SI-4; soc2_tsc: CC7.2, CC7.3.",
@@ -6444,10 +6432,10 @@
               }
             ],
             "status": "open",
-            "deadline": "2027-03-20T00:00:00Z",
+            "deadline": "2027-03-22T00:00:00Z",
             "related-observations": [
               {
-                "observation-uuid": "93e9dd61-5c0a-5783-b7ff-37554d656703"
+                "observation-uuid": "a28c4993-5abc-5096-b9c1-dbcd1d9e3223"
               }
             ],
             "remediations": [
@@ -6455,12 +6443,12 @@
                 "uuid": "bda7a41f-b480-580c-a7fa-edd8a0919ac4",
                 "lifecycle": "recommendation",
                 "title": "Remediate BL-AU-02",
-                "description": "Close the condition evidenced by chk-log-review-cadence and re-run the validator. Owner: unassigned. Due 2027-03-20."
+                "description": "Close the condition evidenced by chk-log-review-cadence and re-run the validator. Owner: unassigned. Due 2027-03-22."
               }
             ]
           },
           {
-            "uuid": "408dfd2d-f720-5385-b0d1-2a694520da99",
+            "uuid": "2cc9d942-8daa-5fea-84c2-f3ae24942f1b",
             "title": "BL-CA-01 \u2014 Automated security controls show they are still running",
             "description": "Automated controls show they are still running",
             "statement": "Control BL-CA-01 reported an exception. Affected references: hipaa_security_rule: 164.308(a)(8); nist_800_171_r3: 03.12.03; nist_800_53_r5: CA-7; soc2_tsc: CC4.1.",
@@ -6476,10 +6464,10 @@
               }
             ],
             "status": "open",
-            "deadline": "2027-03-20T00:00:00Z",
+            "deadline": "2027-03-22T00:00:00Z",
             "related-observations": [
               {
-                "observation-uuid": "90745b9d-640d-5240-942d-1cab75a7c002"
+                "observation-uuid": "23258f87-2e79-56de-a34d-eec655ec58e0"
               }
             ],
             "remediations": [
@@ -6487,12 +6475,12 @@
                 "uuid": "7c7b05be-3949-5985-ae10-19c2664120ba",
                 "lifecycle": "recommendation",
                 "title": "Remediate BL-CA-01",
-                "description": "Close the condition evidenced by chk-control-heartbeats and re-run the validator. Owner: unassigned. Due 2027-03-20."
+                "description": "Close the condition evidenced by chk-control-heartbeats and re-run the validator. Owner: unassigned. Due 2027-03-22."
               }
             ]
           },
           {
-            "uuid": "637c580e-d4d4-50ea-8a34-ff4fe38281a1",
+            "uuid": "a8a13ca6-099e-55f6-8a3d-46b16b115de3",
             "title": "BL-CM-02 \u2014 Changes are reviewed before they reach production",
             "description": "The default branch requires review before merge",
             "statement": "Control BL-CM-02 reported an exception. Affected references: hipaa_security_rule: 164.308(a)(8); iso_27001_2022: A.8.32, A.8.29; nist_800_171_r3: 03.04.03; nist_800_53_r5: CM-3, SA-11; soc2_tsc: CC8.1.",
@@ -6508,10 +6496,10 @@
               }
             ],
             "status": "open",
-            "deadline": "2027-01-19T00:00:00Z",
+            "deadline": "2027-01-21T00:00:00Z",
             "related-observations": [
               {
-                "observation-uuid": "9060d082-6959-56ff-ba1d-6cf5ee46d82a"
+                "observation-uuid": "1b2600c0-901b-57b2-8427-dfc920c4378b"
               }
             ],
             "remediations": [
@@ -6519,19 +6507,19 @@
                 "uuid": "44f8e401-84d2-536c-9364-f7a838d17579",
                 "lifecycle": "recommendation",
                 "title": "Remediate BL-CM-02",
-                "description": "Close the condition evidenced by chk-branch-protection and re-run the validator. Owner: Engineering Manager (Jo Park). Due 2027-01-19."
+                "description": "Close the condition evidenced by chk-branch-protection and re-run the validator. Owner: Engineering Manager (Jo Park). Due 2027-01-21."
               }
             ]
           },
           {
-            "uuid": "967ea7ac-527c-52a4-bf22-dbee965d96e8",
-            "title": "BL-SA-01 \u2014 First-party code is analysed for security flaws",
-            "description": "First-party code is analysed for security flaws",
-            "statement": "Control BL-SA-01 reported an exception. Affected references: hipaa_security_rule: 164.308(a)(8); iso_27001_2022: A.8.28, A.8.29; nist_800_53_r5: SA-11, SA-11(1); soc2_tsc: CC8.1.",
+            "uuid": "b2a9d6b8-0f8e-585a-9f71-bd54f5479f93",
+            "title": "BL-SI-01 \u2014 Flaws are remediated within a defined window",
+            "description": "Findings are remediated within the defined window",
+            "statement": "Control BL-SI-01 reported an exception. Affected references: hipaa_security_rule: 164.308(a)(5)(ii)(B); iso_27001_2022: A.8.8; nist_800_171_r3: 03.14.01; nist_800_53_r5: SI-2; soc2_tsc: CC7.1.",
             "props": [
               {
                 "name": "severity",
-                "value": "high"
+                "value": "moderate"
               },
               {
                 "name": "baseline-finding",
@@ -6540,26 +6528,26 @@
               }
             ],
             "status": "open",
-            "deadline": "2027-01-19T00:00:00Z",
+            "deadline": "2027-03-22T00:00:00Z",
             "related-observations": [
               {
-                "observation-uuid": "5ce9aa27-9894-5313-912e-5c7c1697f0d5"
+                "observation-uuid": "d39da59a-3e7d-5152-8288-ca93a3cd29f8"
               }
             ],
             "remediations": [
               {
                 "uuid": "01e9e178-cf5d-5f21-b7d0-330395e6dfca",
                 "lifecycle": "recommendation",
-                "title": "Remediate BL-SA-01",
-                "description": "Close the condition evidenced by chk-code-analysis and re-run the validator. Owner: unassigned. Due 2027-01-19."
+                "title": "Remediate BL-SI-01",
+                "description": "Close the condition evidenced by chk-remediation-sla and re-run the validator. Owner: unassigned. Due 2027-03-22."
               }
             ]
           },
           {
-            "uuid": "ce923eb9-93d7-5d83-8949-ea378d8f3b2b",
-            "title": "BL-SI-01 \u2014 Flaws are remediated within a defined window",
-            "description": "Findings are remediated within the defined window",
-            "statement": "Control BL-SI-01 reported an exception. Affected references: hipaa_security_rule: 164.308(a)(5)(ii)(B); iso_27001_2022: A.8.8; nist_800_171_r3: 03.14.01; nist_800_53_r5: SI-2; soc2_tsc: CC7.1.",
+            "uuid": "9430a6be-7f7b-50e4-b769-3824399900cb",
+            "title": "BL-IR-01 \u2014 An incident response process exists and has been exercised",
+            "description": "The incident response process has been exercised",
+            "statement": "Control BL-IR-01 reported an exception. Affected references: hipaa_security_rule: 164.308(a)(6)(ii); iso_27001_2022: A.5.24, A.5.26; nist_800_171_r3: 03.06.01, 03.06.03; nist_800_53_r5: IR-4, IR-8; soc2_tsc: CC7.4, CC7.5.",
             "props": [
               {
                 "name": "severity",
@@ -6572,50 +6560,18 @@
               }
             ],
             "status": "open",
-            "deadline": "2027-03-20T00:00:00Z",
+            "deadline": "2027-03-22T00:00:00Z",
             "related-observations": [
               {
-                "observation-uuid": "585fa9b1-850a-5e16-af31-69bace6dbfe9"
+                "observation-uuid": "da45122d-fbf5-58ee-9a23-3a964771efc6"
               }
             ],
             "remediations": [
               {
                 "uuid": "6a8f9dbd-cc8e-5690-b23e-b31bb5f8619c",
                 "lifecycle": "recommendation",
-                "title": "Remediate BL-SI-01",
-                "description": "Close the condition evidenced by chk-remediation-sla and re-run the validator. Owner: unassigned. Due 2027-03-20."
-              }
-            ]
-          },
-          {
-            "uuid": "be53dc63-c28e-5383-ba78-bb20fee02a3b",
-            "title": "BL-IR-01 \u2014 An incident response process exists and has been exercised",
-            "description": "The incident response process has been exercised",
-            "statement": "Control BL-IR-01 reported an exception. Affected references: hipaa_security_rule: 164.308(a)(6)(ii); iso_27001_2022: A.5.24, A.5.26; nist_800_171_r3: 03.06.01, 03.06.03; nist_800_53_r5: IR-4, IR-8; soc2_tsc: CC7.4, CC7.5.",
-            "props": [
-              {
-                "name": "severity",
-                "value": "moderate"
-              },
-              {
-                "name": "baseline-finding",
-                "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "F-007"
-              }
-            ],
-            "status": "open",
-            "deadline": "2027-03-20T00:00:00Z",
-            "related-observations": [
-              {
-                "observation-uuid": "4ec3560a-22e8-5014-b8d9-83e8f7d29a58"
-              }
-            ],
-            "remediations": [
-              {
-                "uuid": "55383821-e029-5ac2-ad8a-0129d0b97683",
-                "lifecycle": "recommendation",
                 "title": "Remediate BL-IR-01",
-                "description": "Close the condition evidenced by chk-ir-exercise-evidence and re-run the validator. Owner: unassigned. Due 2027-03-20."
+                "description": "Close the condition evidenced by chk-ir-exercise-evidence and re-run the validator. Owner: unassigned. Due 2027-03-22."
               }
             ]
           }

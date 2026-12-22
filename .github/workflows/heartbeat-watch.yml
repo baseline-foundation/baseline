@@ -1,0 +1,73 @@
+name: heartbeat watch
+
+# BL-CA-01. Once a day, read when each automated control last succeeded (from GitHub's
+# own run history, tools/heartbeats.py) and fail if any is overdue (more than twice its
+# interval) or disabled. A failure opens an issue, so it reaches whoever watches the
+# repository rather than depending on who GitHub mails about scheduled runs.
+#
+# GitHub disables scheduled workflows in a public repository after 60 days without
+# repository activity, this one included. The watch cannot report its own disabling; the
+# record regenerated with each release lists every control, the watch too.
+on:
+  schedule:
+    - cron: '47 10 * * *'   # 10:47 UTC daily
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    defaults:
+      run:
+        shell: bash
+    outputs:
+      report: ${{ steps.check.outputs.report }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read each control's last success
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/heartbeats.py --out evidence/control-heartbeats.json
+
+      - name: Every control is on time
+        id: check
+        run: |
+          rc=0
+          BASELINE_HOME="$PWD" bash tools/checks/control_heartbeats.sh > "$RUNNER_TEMP/watch.txt" || rc=$?
+          cat "$RUNNER_TEMP/watch.txt"
+          { echo "report<<END_OF_REPORT"; head -c 4000 "$RUNNER_TEMP/watch.txt"; echo; echo "END_OF_REPORT"; } >> "$GITHUB_OUTPUT"
+          exit "$rc"
+
+  # A separate job holds the only token that can write issues, so the steps that read the
+  # run history never have it.
+  alert:
+    needs: watch
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Open or update an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REPORT: ${{ needs.watch.outputs.report }}
+        run: |
+          title="An automated control has stopped running"
+          body="The heartbeat watch failed: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+
+          ${REPORT:-The watch could not read the run history; see the run log.}
+
+          Re-enable or repair the control named above, then close this issue."
+          existing=$(gh issue list --search "$title in:title" --state open --json number -q '.[0].number')
+          if [ -n "$existing" ]; then gh issue comment "$existing" --body "$body"; else gh issue create --title "$title" --body "$body"; fi

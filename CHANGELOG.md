@@ -3,6 +3,63 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.8.2] — 2026-12-22
+
+**Validator 0.7.2.** Two check scripts fixed, and the Foundation's own code is now
+analysed (BL-SA-01) with the machinery to show its automated controls still run
+(BL-CA-01). Protocol 0.2.1 and crosswalk 0.3.0 are unchanged.
+
+Fixed, both found by ShellCheck on its first run over the tooling:
+
+- **`chk-branch-protection` could never pass.** It piped the API's answer into a Python
+  script whose own program came from a heredoc, so the answer was lost; Python crashed on
+  the empty input, and the crash's exit 1 read as FAIL, whatever the branch settings were.
+  The settings now go in through the environment, and any error in reading them is
+  inconclusive. A branch that requires an approving review now passes.
+- **`chk-tls-minimum-version` could pass a server that accepts TLS 1.1.** It piped
+  openssl's output into `grep -q` under `pipefail`. grep stops at its first match, the
+  writer can then die of SIGPIPE, and the pipeline reports failure for a line that was
+  found: a completed TLS 1.1 handshake could read as refused, and a reachable server as
+  unreachable. Output is now captured first and searched whole.
+
+Self-test gate 15 holds both, with stand-in `gh` and `openssl`.
+
+Also:
+
+- **Code analysis (BL-SA-01).** `tools/code_analysis.py` runs Bandit over every tracked
+  Python file and ShellCheck over every tracked shell script, and writes every finding to
+  `evidence/code-analysis.sarif.json`. Accepted findings stay in the log, marked
+  suppressed with their reason from `tools/code-analysis-triage.json`; each entry states
+  how many findings it was reviewed for, so a new finding cannot slip in under an old
+  reason. Nothing can be hidden at the source or in the settings: Bandit ignores
+  `# nosec`; a ShellCheck disable directive in any spelling, a second `.shellcheckrc`,
+  any setting in `.bandit`, or any setting in `.shellcheckrc` but `disable=SC1091` (a
+  note that a sourced file was not opened) fails the run. A Dependabot update to an
+  analyser fails the check until the log is regenerated with the new version. A new workflow, `code analysis`, runs on every pull request, every change to
+  main and weekly, and fails unless the committed log matches a fresh run in full (every
+  result's file, line, rule, level, message and triage, plus a hash of the analyser
+  settings), with no date in the future. The log is regenerated with each release.
+  Not analysed: the Python inside heredocs in the shell check scripts, and the workflow
+  files. The analysers are pinned by hash in `tools/requirements-analysis.txt`, and
+  Dependabot watches them. From Bandit's findings: `verify-deployment.py` now fetches only
+  https addresses (plain http only to the machine it runs on, for the self-test),
+  redirects included, and two error handlers that caught every exception now catch only
+  what they expect.
+- **Heartbeats (BL-CA-01).** `tools/heartbeats.py` reads each automated control's last
+  successful run of main's own code (a schedule, a push, a manual run or Dependabot's;
+  not a pull request) from GitHub's run history and writes
+  `evidence/control-heartbeats.json`. A daily `heartbeat watch` workflow runs it and then
+  `chk-control-heartbeats`: a control GitHub has disabled fails the watch the next day,
+  and one that has stopped succeeding fails it once its last success is more than twice
+  its interval old (two days for a daily control, fourteen for a weekly one). A failed
+  watch opens an issue. A daily `live site check` confirms the published site still
+  matches main byte for byte, retrying once after fifteen minutes in case a deploy was
+  under way, and opens an issue if it does not. The self-test now also runs weekly, so
+  each control has a schedule to be late against. GitHub disables scheduled workflows
+  after 60 days without repository activity, the watch included, and the watch cannot
+  report its own disabling; the record committed with each release lists every control.
+  That record is first committed once these workflows have run on main.
+
 ## [0.8.1] — 2026-12-20
 
 **Protocol 0.2.1 and validator 0.7.1.** Fixes for three problems an adopter reported in
