@@ -93,6 +93,10 @@ def bundle_files(bundle: str) -> list[str]:
 
 
 def fetch(url: str, timeout: int = 30):
+    # Only ever https: urlopen would also open file:// and other schemes, and a --base
+    # given by mistake must not turn a site check into a local file read.
+    if urllib.parse.urlsplit(url).scheme != "https":
+        raise ValueError(f"refusing to fetch a non-https address: {url}")
     req = urllib.request.Request(url, headers={
         "User-Agent": "baseline-deploy-verify/1.0",
         "Cache-Control": "no-cache",
@@ -207,8 +211,8 @@ def main() -> int:
         print(f"  live: protocol {wk.get('protocol_version')} · "
               f"crosswalk {wk.get('crosswalk_version')} · "
               f"validator {wk.get('validator_version')}")
-    except Exception:
-        pass
+    except (OSError, ValueError, KeyError, IndexError):
+        pass    # informational only: the comparison above has already decided the result
     return 0
 
 

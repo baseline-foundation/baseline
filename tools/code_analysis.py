@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""
+Run the Foundation's code analysers and write their results as SARIF (BL-SA-01).
+
+    python3 tools/code_analysis.py            # write evidence/code-analysis.sarif.json
+    python3 tools/code_analysis.py --check    # exit 1 if the committed results are not
+                                              # what the analysers find in this code now
+
+Two analysers cover the first-party code under tools/: Bandit for the Python, ShellCheck
+for the shell. Every finding is kept in the SARIF log. A finding that has been reviewed
+and accepted is marked suppressed there, with the reason, from
+tools/code-analysis-triage.json; nothing is hidden at the source with an inline "nosec"
+or "shellcheck disable" comment, which would drop the finding from the log so that no
+one could see what was set aside or why.
+
+--check runs in CI on every pull request. A change that introduces a new finding, fixes
+one, or leaves a triage entry with nothing to match fails it until the results are
+regenerated and the new finding is fixed or triaged, so the committed log always
+describes the code beside it. Findings are compared by tool, rule, file and the text of
+the flagged line, not by line number, so unrelated edits do not churn the log.
+
+Standard library only; the analysers come from tools/requirements-analysis.txt.
+"""
+
+from __future__ import annotations
+
+import argparse
+import collections
+import datetime as dt
+import fnmatch
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = "evidence/code-analysis.sarif.json"
+TRIAGE = "tools/code-analysis-triage.json"
+LEVEL = {"HIGH": "error", "MEDIUM": "warning", "LOW": "note",
+         "error": "error", "warning": "warning", "info": "note", "style": "note"}
+
+
+def now() -> str:
+    return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def tracked(pattern: str) -> list[str]:
+    out = subprocess.run(["git", "-c", "core.quotePath=false", "ls-files", "-z", "--", pattern],
+                         cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    return sorted(p for p in out.split("\0") if p)
+
+
+def line_text(path: str, line: int) -> str:
+    try:
+        with open(os.path.join(ROOT, path), encoding="utf-8", errors="replace") as fh:
+            for n, text in enumerate(fh, 1):
+                if n == line:
+                    return text.strip()
+    except OSError:
+        pass
+    return ""
+
+
+def version(cmd: list[str], pick) -> str:
+    try:
+        out = subprocess.run(cmd, capture_output=True, text=True, timeout=60).stdout
+        return pick(out) or "unknown"
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+
+
+def run_bandit():
+    exe = shutil.which("bandit")
+    if not exe:
+        raise SystemExit("bandit is not installed: pip install -r tools/requirements-analysis.txt")
+    start = now()
+    proc = subprocess.run([exe, "--ini", ".bandit", "-f", "json", "-q"], cwd=ROOT,
+                          capture_output=True, text=True, timeout=600)
+    end = now()
+    ok = proc.returncode in (0, 1)
+    results = []
+    try:
+        doc = json.loads(proc.stdout or "{}")
+    except ValueError:
+        doc, ok = {}, False
+    if doc.get("errors"):
+        ok = False
+    for r in doc.get("results", []):
+        path = os.path.relpath(os.path.join(ROOT, r["filename"]), ROOT).replace(os.sep, "/")
+        results.append({"rule": r["test_id"], "name": r.get("test_name", ""),
+                        "level": LEVEL.get(r.get("issue_severity", ""), "warning"),
+                        "message": f"{r['issue_text']} (severity {r.get('issue_severity', '').lower()}, "
+                                   f"confidence {r.get('issue_confidence', '').lower()})",
+                        "path": path, "line": r["line_number"]})
+    ver = version([exe, "--version"], lambda o: (o.split() or [""])[1] if o.startswith("bandit") else "")
+    return {"name": "Bandit", "version": ver, "uri": "https://bandit.readthedocs.io/",
+            "start": start, "end": end, "ok": ok, "results": results,
+            "error": (proc.stderr or "").strip()[-500:] if not ok else ""}
+
+
+def run_shellcheck():
+    exe = shutil.which("shellcheck")
+    if not exe:
+        raise SystemExit("shellcheck is not installed: pip install -r tools/requirements-analysis.txt")
+    start, ok, results, errors = now(), True, [], []
+    # One file at a time: given several files at once, ShellCheck reads a variable in one
+    # file as the same variable in another and reports findings that are not there.
+    for path in tracked("*.sh"):
+        proc = subprocess.run([exe, "-f", "json1", path], cwd=ROOT, capture_output=True,
+                              text=True, timeout=300)
+        if proc.returncode not in (0, 1):
+            ok = False
+            errors.append(f"{path}: {(proc.stderr or '').strip()[:200]}")
+            continue
+        try:
+            comments = json.loads(proc.stdout or "{}").get("comments", [])
+        except ValueError:
+            ok = False
+            errors.append(f"{path}: unreadable output")
+            continue
+        for c in comments:
+            results.append({"rule": f"SC{c['code']}", "name": "",
+                            "level": LEVEL.get(c.get("level", ""), "warning"),
+                            "message": c["message"], "path": c["file"], "line": c["line"]})
+    ver = version([exe, "--version"],
+                  lambda o: next((l.split()[1] for l in o.splitlines() if l.startswith("version:")), ""))
+    return {"name": "ShellCheck", "version": ver, "uri": "https://www.shellcheck.net/",
+            "start": start, "end": now(), "ok": ok, "results": results, "error": "; ".join(errors)[:500]}
+
+
+def load_triage() -> list[dict]:
+    doc = json.load(open(os.path.join(ROOT, TRIAGE), encoding="utf-8"))
+    entries = doc.get("entries", [])
+    for e in entries:
+        if not str(e.get("justification", "")).strip() or not e.get("tool") or not e.get("rule"):
+            raise SystemExit(f"{TRIAGE}: every entry needs tool, rule and a justification: {e}")
+    return entries
+
+
+def triage_for(tool: str, r: dict, text: str, entries: list[dict]):
+    for i, e in enumerate(entries):
+        if e["tool"] != tool or e["rule"] != r["rule"]:
+            continue
+        if e.get("path") and not fnmatch.fnmatchcase(r["path"], e["path"]):
+            continue
+        if e.get("text") and e["text"] not in text:
+            continue
+        return i, e
+    return None, None
+
+
+def build() -> tuple[dict, list[str]]:
+    entries = load_triage()
+    used = collections.Counter()
+    runs, problems = [], []
+    for tool in (run_bandit(), run_shellcheck()):
+        if not tool["ok"]:
+            problems.append(f"{tool['name']} did not complete: {tool['error'] or 'unknown error'}")
+        rules, results = {}, []
+        for r in sorted(tool["results"], key=lambda r: (r["path"], r["line"], r["rule"])):
+            text = line_text(r["path"], r["line"])
+            fp = hashlib.sha256(f"{tool['name']}|{r['rule']}|{r['path']}|{text}".encode()).hexdigest()[:32]
+            rules.setdefault(r["rule"], {"id": r["rule"], "name": r["name"] or r["rule"]})
+            res = {"ruleId": r["rule"], "level": r["level"], "message": {"text": r["message"]},
+                   "locations": [{"physicalLocation": {"artifactLocation": {"uri": r["path"]},
+                                                       "region": {"startLine": r["line"]}}}],
+                   "partialFingerprints": {"baselineLineText/v1": fp}}
+            i, e = triage_for(tool["name"], r, text, entries)
+            if e is not None:
+                used[i] += 1
+                res["suppressions"] = [{"kind": "external", "status": "accepted",
+                                        "justification": e["justification"].strip()}]
+            results.append(res)
+        runs.append({"tool": {"driver": {"name": tool["name"], "version": tool["version"],
+                                         "informationUri": tool["uri"],
+                                         "rules": [rules[k] for k in sorted(rules)]}},
+                     "invocations": [{"executionSuccessful": tool["ok"],
+                                      "startTimeUtc": tool["start"], "endTimeUtc": tool["end"]}],
+                     "results": results})
+    for i, e in enumerate(entries):
+        if not used[i]:
+            problems.append(f"triage entry {i} ({e['tool']} {e['rule']} {e.get('path', '')}) matches no finding: "
+                            "remove it, or the finding it was for has moved")
+    sarif = {"$schema": "https://json.schemastore.org/sarif-2.1.0.json", "version": "2.1.0", "runs": runs}
+    return sarif, problems
+
+
+def summary(sarif: dict) -> collections.Counter:
+    c = collections.Counter()
+    for run in sarif.get("runs", []):
+        d = run["tool"]["driver"]
+        for r in run.get("results", []):
+            sup = (r.get("suppressions") or [{}])[0].get("justification", "")
+            c[(d["name"], d.get("version", ""), r["ruleId"],
+               r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"],
+               r["partialFingerprints"]["baselineLineText/v1"], sup)] += 1
+    return c
+
+
+def counts(sarif: dict) -> str:
+    parts = []
+    for run in sarif["runs"]:
+        res = run["results"]
+        sup = sum(1 for r in res if r.get("suppressions"))
+        parts.append(f"{run['tool']['driver']['name']}: {len(res)} findings, {sup} triaged, {len(res) - sup} open")
+    return "; ".join(parts)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--check", action="store_true",
+                    help="compare a fresh analysis with the committed results instead of writing them")
+    args = ap.parse_args()
+    sarif, problems = build()
+    if args.check:
+        try:
+            committed = json.load(open(os.path.join(ROOT, OUT), encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            print(f"FAIL: {OUT} cannot be read ({exc}); run python3 tools/code_analysis.py")
+            return 1
+        fresh, old = summary(sarif), summary(committed)
+        added, gone = fresh - old, old - fresh
+        for (tool, ver, rule, path, _, sup), n in sorted(added.items()):
+            print(f"  new: {tool} {ver} {rule} in {path}" + (" (triaged)" if sup else "") + (f" ×{n}" if n > 1 else ""))
+        for (tool, ver, rule, path, _, sup), n in sorted(gone.items()):
+            print(f"  no longer found: {tool} {ver} {rule} in {path}" + (f" ×{n}" if n > 1 else ""))
+        for p in problems:
+            print(f"  {p}")
+        if added or gone or problems:
+            print(f"FAIL: {OUT} does not match what the analysers find now. Fix or triage the new "
+                  f"findings, then run python3 tools/code_analysis.py and commit the result.")
+            return 1
+        print(f"ok: {OUT} matches the code ({counts(sarif)})")
+        return 0
+    with open(os.path.join(ROOT, OUT), "w", encoding="utf-8") as fh:
+        json.dump(sarif, fh, indent=1)
+        fh.write("\n")
+    print(f"wrote {OUT}: {counts(sarif)}")
+    for p in problems:
+        print(f"  {p}")
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

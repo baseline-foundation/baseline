@@ -3,6 +3,48 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.8.2] — 2026-12-22
+
+**Validator 0.7.2.** Two check scripts fixed, and the Foundation's own code is now
+analysed (BL-SA-01) with the machinery to show its automated controls still run
+(BL-CA-01). Protocol 0.2.1 and crosswalk 0.3.0 are unchanged.
+
+Fixed, both found by ShellCheck on its first run over the tooling:
+
+- **`chk-branch-protection` could never pass.** It piped the API's answer into a Python
+  script whose own program came from a heredoc, so the answer was lost; Python crashed on
+  the empty input, and the crash's exit 1 read as FAIL, whatever the branch settings were.
+  The settings now go in through the environment, and any error in reading them is
+  inconclusive. A branch that requires an approving review now passes.
+- **`chk-tls-minimum-version` could pass a server that accepts TLS 1.1.** It piped
+  openssl's output into `grep -q` under `pipefail`. grep stops at its first match, the
+  writer can then die of SIGPIPE, and the pipeline reports failure for a line that was
+  found: a completed TLS 1.1 handshake could read as refused, and a reachable server as
+  unreachable. Output is now captured first and searched whole.
+
+Self-test gate 15 holds both, with stand-in `gh` and `openssl`.
+
+Also:
+
+- **Code analysis (BL-SA-01).** `tools/code_analysis.py` runs Bandit over the Python and
+  ShellCheck over the shell under `tools/`, and writes every finding to
+  `evidence/code-analysis.sarif.json`. Accepted findings stay in the log, marked suppressed
+  with their reason from `tools/code-analysis-triage.json`; none is hidden with inline
+  comments. A new workflow, `code-analysis`, runs on every pull request, every change to
+  main and weekly, and fails unless the committed results match what the analysers find.
+  The analysers are pinned by hash in `tools/requirements-analysis.txt`, and Dependabot
+  watches them. From Bandit's findings: `verify-deployment.py` now refuses any address
+  that is not https, and two error handlers that caught every exception now catch only
+  the ones they expect.
+- **Heartbeats (BL-CA-01).** `tools/heartbeats.py` reads each automated control's last
+  successful run on main from GitHub's run history and writes
+  `evidence/control-heartbeats.json`. A daily `heartbeat watch` workflow runs it and then
+  `chk-control-heartbeats`, so a control that stops running, or that GitHub disables,
+  fails the watch within a day. A daily `live site check` confirms the published site
+  still matches main byte for byte, and the self-test now also runs weekly, so each
+  control has a schedule to be late against. The record is committed once these
+  workflows have run on main.
+
 ## [0.8.1] — 2026-12-20
 
 **Protocol 0.2.1 and validator 0.7.1.** Fixes for three problems an adopter reported in

@@ -11,8 +11,14 @@ list=evidence/endpoints.txt
 
 fail=0; passed=0; unreachable=0
 
+# Output is captured first and searched with a here-string. Piping into grep -q under
+# pipefail is a race: grep stops at its first match, the writer can then die of SIGPIPE,
+# and the pipeline reports failure for a line that was found (ShellCheck SC2337). Until
+# 0.8.2 that could read a completed TLS 1.1 handshake as refused: a false pass.
 reachable() {   # TCP and a TLS hello got through, whatever version was negotiated
-  echo | timeout 15 openssl s_client -connect "$1:443" 2>&1 | grep -q 'CONNECTED('
+  local out
+  out=$(echo | timeout 15 openssl s_client -connect "$1:443" 2>&1 || true)
+  grep -q 'CONNECTED(' <<< "$out"
 }
 
 while read -r host; do
@@ -28,20 +34,20 @@ while read -r host; do
   fi
 
   old=$(echo | timeout 15 openssl s_client -connect "$host:443" -tls1_1 2>&1 || true)
-  if printf '%s' "$old" | grep -qiE 'unknown option|unrecognized|not supported'; then
+  if grep -qiE 'unknown option|unrecognized|not supported' <<< "$old"; then
     echo "INCONCLUSIVE: $host — this openssl build cannot offer TLS 1.1, so a refusal"
     echo "  cannot be distinguished from an unsupported probe"
     unreachable=$((unreachable+1))
     continue
   fi
-  if printf '%s' "$old" | grep -q 'Cipher is' && ! printf '%s' "$old" | grep -qi 'Cipher is (NONE)'; then
+  if grep -q 'Cipher is' <<< "$old" && ! grep -qi 'Cipher is (NONE)' <<< "$old"; then
     echo "FAIL: $host completed a TLS 1.1 handshake"
     fail=1
     continue
   fi
 
   new=$(echo | timeout 15 openssl s_client -connect "$host:443" -tls1_2 2>&1 || true)
-  if printf '%s' "$new" | grep -q 'Cipher is' && ! printf '%s' "$new" | grep -qi 'Cipher is (NONE)'; then
+  if grep -q 'Cipher is' <<< "$new" && ! grep -qi 'Cipher is (NONE)' <<< "$new"; then
     echo "ok: $host refuses TLS 1.1 and completes TLS 1.2 or higher"
     passed=$((passed+1))
   else

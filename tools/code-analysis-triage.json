@@ -1,0 +1,46 @@
+{
+  "$comment": "Reviewed findings from tools/code_analysis.py (BL-SA-01). Each entry marks matching findings as suppressed in evidence/code-analysis.sarif.json with its justification; the findings themselves stay in the log. Match on tool and rule, optionally narrowed by path (a glob) and by text that must appear on the flagged line. An entry that matches nothing fails --check. Prefer fixing to triaging; add an entry only with a reason a reviewer can check.",
+  "reviewed": "2026-12-22",
+  "entries": [
+    {
+      "tool": "Bandit", "rule": "B404", "path": "tools/*",
+      "justification": "Importing subprocess is the purpose of this tooling: it runs git, the check scripts and the analysers. Each call is reviewed under B603."
+    },
+    {
+      "tool": "Bandit", "rule": "B603", "path": "tools/*",
+      "justification": "Every subprocess call passes an argument list, never a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or from the operator's own command line."
+    },
+    {
+      "tool": "Bandit", "rule": "B607", "path": "tools/*",
+      "justification": "git, python3, bash and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+    },
+    {
+      "tool": "Bandit", "rule": "B105", "path": "tools/baseline-validate.py",
+      "justification": "Not passwords: the flagged strings are result labels ('satisfied') and a zero used as a default count, assigned to names that happen to contain 'pass' (as in pass/fail)."
+    },
+    {
+      "tool": "Bandit", "rule": "B105", "path": "tools/selftest_deploy.py",
+      "justification": "Test fixtures for the deploy gate: empty strings and the literal GitHub expression '${{ secrets.CPANEL_FTP_PASSWORD }}', which names a secret without containing it. The gate's purpose is to prove that such a reference is accepted and a real value is not."
+    },
+    {
+      "tool": "Bandit", "rule": "B104", "path": "tools/checks/_deploy_detect.py", "text": "LOCAL_HOSTS",
+      "justification": "Not a bind: '0.0.0.0' is one of the host names the deploy detector recognises as local when it reads someone else's workflow, so that a deploy to it is not mistaken for a real one. Nothing listens on it."
+    },
+    {
+      "tool": "Bandit", "rule": "B103", "path": "tools/selftest_deploy.py",
+      "justification": "Marks a stand-in tool executable (0o755) inside the self-test's own temporary directory, which only the test uses and which is deleted afterwards. A stand-in that cannot execute would not test anything."
+    },
+    {
+      "tool": "Bandit", "rule": "B310", "path": "tools/verify-deployment.py",
+      "justification": "fetch() refuses any address whose scheme is not https before calling urlopen (added 2026-12-22 for this finding), so file:// and custom schemes cannot be opened. Bandit flags every urlopen call and cannot see the guard."
+    },
+    {
+      "tool": "ShellCheck", "rule": "SC2015", "path": "tools/selftest.sh",
+      "justification": "'cmd && ok \"...\" || bad \"...\"': ok only prints a line and cannot fail, so bad runs exactly when cmd fails, which is the intent."
+    },
+    {
+      "tool": "ShellCheck", "rule": "SC2012", "path": "tools/selftest.sh",
+      "justification": "Counts the check scripts for a message (ls tools/checks/*.sh | wc -l). The names are the repository's own, all plain ASCII without spaces or newlines, and the count decides nothing."
+    }
+  ]
+}

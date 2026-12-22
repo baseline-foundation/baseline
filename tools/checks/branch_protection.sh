@@ -32,9 +32,16 @@ prot=$(gh api "repos/$repo/branches/$branch/protection" 2>/dev/null) || {
 # Report what protection exists, not merely whether it clears the bar. A finding that says
 # "no approving review" when status checks, force-push and deletion protection are all on
 # describes a different system from one with nothing at all, and the remediation differs.
-printf '%s' "$prot" | python3 -I - <<'PY'
-import json, sys
-d = json.load(sys.stdin)
+# The settings go in through the environment: the heredoc below is Python's standard
+# input, so anything piped in as well would be lost. Until 0.8.2 they were piped, the
+# script read an empty input and crashed, and the crash's exit 1 read as FAIL.
+BASELINE_PROTECTION="$prot" python3 -I - <<'PY'
+import json, os, sys
+def unexpected(kind, value, tb):
+    print(f"INCONCLUSIVE: the branch protection settings could not be interpreted ({kind.__name__}: {value})")
+    sys.exit(2)
+sys.excepthook = unexpected
+d = json.loads(os.environ["BASELINE_PROTECTION"])
 reviews = d.get("required_pull_request_reviews") or {}
 count = reviews.get("required_approving_review_count", 0)
 checks = (d.get("required_status_checks") or {}).get("contexts") or \

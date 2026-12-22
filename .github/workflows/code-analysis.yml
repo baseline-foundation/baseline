@@ -1,0 +1,39 @@
+name: code analysis
+
+# BL-SA-01. Runs Bandit (Python) and ShellCheck (shell) over the tooling and fails unless
+# the committed results in evidence/code-analysis.sarif.json are exactly what they find:
+# a change that adds a finding has to fix it or triage it, with a reason, in
+# tools/code-analysis-triage.json before it can merge. The weekly run is also this
+# control's heartbeat (BL-CA-01): it proves the analysis still runs when nothing changes.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '17 6 * * 2'    # 06:17 UTC every Tuesday
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+
+      # Pinned by hash: pip refuses any package file that does not match.
+      - name: Install the analysers
+        run: python -m pip install --quiet --require-hashes -r tools/requirements-analysis.txt
+
+      - name: Committed results match the code
+        run: python3 tools/code_analysis.py --check

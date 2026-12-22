@@ -446,7 +446,7 @@ def main() -> int:
     finally:
         try:
             proc.stdin.close()
-        except Exception:
+        except OSError:      # git may already have exited; its exit code is checked below
             pass
         proc.wait()
     if proc.returncode not in (0, None):

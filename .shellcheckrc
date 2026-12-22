@@ -1,0 +1,6 @@
+# ShellCheck's settings for BL-SA-01, read by tools/code_analysis.py.
+#
+# SC1091 is disabled: it is a note that ShellCheck did not open a file named in a
+# "source" line, not a finding about the code. The check scripts load tools/checks/_lib.sh
+# from $BASELINE_HOME, a path known only at run time, and _lib.sh is analysed on its own.
+disable=SC1091

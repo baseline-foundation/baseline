@@ -1,0 +1,32 @@
+name: live site check
+
+# Once a day, confirm the published site is still exactly what main says it should be:
+# every file byte-for-byte, and the toolkit and workflows absent. The deploy checks this
+# once, at publish time; this catches anything that changes the site afterwards (a file
+# altered or added on the host, a restore from an old backup, a host-side cache). It is
+# also this control's heartbeat (BL-CA-01). Holds no credential: it only reads the site.
+on:
+  schedule:
+    - cron: '23 9 * * *'    # 09:23 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The runner's own python3; the build and the verifier are standard-library only.
+      - name: Build the bundle main publishes
+        run: bash tools/build-site-bundle.sh "$RUNNER_TEMP/site"
+
+      - name: Live site matches it
+        run: python3 tools/verify-deployment.py "$RUNNER_TEMP/site"

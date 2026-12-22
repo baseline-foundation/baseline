@@ -48,14 +48,14 @@ baseline_is_output_path() {
 baseline_search() {
   local list="$1" f rc worst=0 i
   shift
-  local -a files=() gone=()
+  local -a present=() gone=()
   while IFS= read -r f; do
     [ -z "$f" ] && continue
-    if [ -e "$f" ]; then files+=("$f"); else gone+=("$f"); fi
+    if [ -e "$f" ]; then present+=("$f"); else gone+=("$f"); fi
   done <<< "$list"
-  for ((i = 0; i < ${#files[@]}; i += 500)); do
+  for ((i = 0; i < ${#present[@]}; i += 500)); do
     rc=0
-    grep "$@" -- "${files[@]:i:500}" || rc=$?
+    grep "$@" -- "${present[@]:i:500}" || rc=$?
     [ "$rc" -gt 1 ] && worst=2
   done
   # Read into a variable first, not piped: grep -l and -q stop reading at the first match,

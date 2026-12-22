@@ -1,0 +1,37 @@
+name: heartbeat watch
+
+# BL-CA-01. Once a day, read when each automated control last succeeded (from GitHub's
+# own run history, tools/heartbeats.py) and fail if any is overdue: more than twice its
+# interval, or disabled. A control that stops running then fails this watch within a day
+# instead of going unnoticed, and GitHub reports the failed run.
+#
+# GitHub disables scheduled workflows in a public repository after 60 days with no
+# commits, this one included, and emails the maintainer before it does. The watch cannot
+# report its own disabling; the record regenerated with each release shows it as disabled.
+on:
+  schedule:
+    - cron: '47 10 * * *'   # 10:47 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Read each control's last success
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 tools/heartbeats.py --out evidence/control-heartbeats.json
+
+      - name: Every control is on time
+        run: BASELINE_HOME="$PWD" bash tools/checks/control_heartbeats.sh

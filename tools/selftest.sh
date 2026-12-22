@@ -2,7 +2,7 @@
 # Baseline self-test. Everything CI runs, runnable locally in one command.
 #   bash tools/selftest.sh
 set -uo pipefail
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/.." || exit 2
 fail=0
 step() { printf "\n\033[1m%s\033[0m\n" "$1"; }
 ok()   { echo "  ok   $1"; }
@@ -700,6 +700,9 @@ PY
 
 step "14. evidence is dated, the 0.8.0 checks decide as defined, attestations say who and what they replace"
 python3 tools/selftest_evidence.py || fail=1
+
+step "15. check scripts read their tools' output whole (fixed in 0.8.2, found by ShellCheck)"
+python3 tools/selftest_checks.py || fail=1
 
 rm -rf "$tmp"
 printf "\n%s\n" "$([ "$fail" -eq 0 ] && echo 'SELF-TEST PASSED' || echo 'SELF-TEST FAILED')"
