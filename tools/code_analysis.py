@@ -20,8 +20,12 @@ describes the code beside it. Every result is compared in full (file, line, rule
 message and triage), together with a hash of .bandit, .shellcheckrc and the triage file,
 so the log cannot be edited by hand to read better than the code. Moving code moves
 line numbers, so a change to the analysed files means regenerating the log; that is the
-point. Bandit ignores inline "# nosec" here, and a "shellcheck disable" directive, a
-second .shellcheckrc, or a skip in .bandit fails the run.
+point. Bandit ignores inline "# nosec" here, and a ShellCheck disable directive (in any
+spelling), a second .shellcheckrc, any setting in .bandit, or any setting in .shellcheckrc
+but disable=SC1091 fails the run.
+
+A Dependabot update to an analyser changes the tool version in every result, so its pull
+request fails this check until the log is regenerated with the new version.
 
 The dates in the log are those of the run that wrote it. The log is regenerated with each
 release; a release more than 30 days old shows BL-SA-01 as inconclusive (Protocol §3.7).
@@ -41,6 +45,7 @@ import fnmatch
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -145,24 +150,37 @@ def run_shellcheck():
             "start": start, "end": now(), "ok": ok, "results": results, "error": "; ".join(errors)[:500]}
 
 
+# ShellCheck's directive grammar is "# shellcheck key=value [key=value ...]", with any
+# whitespace; disable= anywhere in such a comment drops findings.
+DIRECTIVE = re.compile(r"^\s*#\s*shellcheck\s.*\bdisable\s*=", re.IGNORECASE)
+
+
 def hidden_in_source() -> list[str]:
     """Ways to drop a finding from the log without a triage entry. Bandit is run with
-    --ignore-nosec; ShellCheck has no such switch, so its directives are refused here, as
-    is any .shellcheckrc but the root one, and any skip in .bandit."""
+    --ignore-nosec. ShellCheck has no such switch, so its disable directives are refused,
+    and both configs are held to an allow-list: .bandit may hold no settings at all (the
+    files are chosen here, every test runs at every level), and .shellcheckrc may only
+    disable SC1091. Any other setting could exclude a file or a rule and still produce a
+    log that reads "0 open"."""
     found = []
     for path in tracked("*.sh"):
         with open(os.path.join(ROOT, path), encoding="utf-8", errors="replace") as fh:
             for n, line in enumerate(fh, 1):
-                if "shellcheck disable" in line:
-                    found.append(f"{path}:{n}: a 'shellcheck disable' directive; triage the finding instead")
-    for path in tracked("*.shellcheckrc") + tracked("*shellcheckrc"):
+                if DIRECTIVE.match(line):
+                    found.append(f"{path}:{n}: a ShellCheck disable directive; triage the finding instead")
+    for path in tracked("*shellcheckrc"):
         if path != ".shellcheckrc":
             found.append(f"{path}: a second ShellCheck config; keep settings in the root .shellcheckrc")
+    with open(os.path.join(ROOT, ".shellcheckrc"), encoding="utf-8") as fh:
+        for n, line in enumerate(fh, 1):
+            t = line.strip()
+            if t and not t.startswith("#") and t.replace(" ", "") != "disable=SC1091":
+                found.append(f".shellcheckrc:{n}: only 'disable=SC1091' is allowed here, not '{t}'")
     with open(os.path.join(ROOT, ".bandit"), encoding="utf-8") as fh:
         for n, line in enumerate(fh, 1):
-            key = line.split("=", 1)[0].strip().lower()
-            if key in ("skips", "tests") and not line.lstrip().startswith("#"):
-                found.append(f".bandit:{n}: '{key}' changes which tests run; triage findings instead")
+            t = line.strip()
+            if t and not t.startswith("#") and t != "[bandit]":
+                found.append(f".bandit:{n}: no settings are allowed here ('{t}'); triage findings instead")
     return sorted(set(found))
 
 

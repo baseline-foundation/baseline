@@ -9,7 +9,8 @@
   for a line that was found, so a completed TLS 1.1 handshake could read as refused: a
   false pass.
 
-Both are tested with stand-in tools first on PATH, as gates 12 and 13 do.
+Both are tested with stand-in tools first on PATH, as gates 12 and 13 do. The gate also
+holds tools/code_analysis.py to refusing every way found in review to hide a finding.
 """
 
 from __future__ import annotations
@@ -97,17 +98,55 @@ echo
     return problems
 
 
+def hiding_cases(tmp: pathlib.Path) -> list[str]:
+    """tools/code_analysis.py refuses every way found to drop a finding without a triage
+    entry: ShellCheck directives in any spelling, a second config, and any setting beyond
+    the allow-list in .bandit and .shellcheckrc."""
+    import importlib.util
+    problems = []
+    clone = tmp / "clone"
+    subprocess.run(["git", "clone", "-q", "--no-hardlinks", str(ROOT), str(clone)], check=True,
+                   capture_output=True)
+    for f in (".bandit", ".shellcheckrc"):          # the working-tree versions under test
+        shutil.copy(ROOT / f, clone / f)
+    spec = importlib.util.spec_from_file_location("code_analysis", ROOT / "tools" / "code_analysis.py")
+    ca = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(ca)
+    ca.ROOT = str(clone)
+    if ca.hidden_in_source():
+        problems.append(f"the repository's own settings are refused: {ca.hidden_in_source()}")
+    lib = clone / "tools" / "checks" / "_lib.sh"
+    original = lib.read_text()
+    for label, line in (("plain", "# shellcheck disable=SC2086"), ("no space", "#shellcheck disable=SC2086"),
+                        ("two spaces", "# shellcheck  disable=SC2086"), ("a tab", "# shellcheck\tdisable=SC2086"),
+                        ("combined", "# shellcheck source=/dev/null disable=SC2086")):
+        lib.write_text(original + line + "\n")
+        if not ca.hidden_in_source():
+            problems.append(f"a ShellCheck directive ({label}) was not refused")
+    lib.write_text(original)
+    for f, extra in ((".bandit", "exclude = tools/x.py"), (".bandit", "confidence = high"),
+                     (".bandit", "skips = B602"), (".shellcheckrc", "disable=SC1091,SC2086"),
+                     (".shellcheckrc", "severity=error")):
+        before = (clone / f).read_text()
+        (clone / f).write_text(before + extra + "\n")
+        if not ca.hidden_in_source():
+            problems.append(f"'{extra}' in {f} was not refused")
+        (clone / f).write_text(before)
+    return problems
+
+
 def main() -> int:
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="bl-gate15-"))
     try:
-        problems = branch_cases(tmp) + tls_cases(tmp)
+        problems = branch_cases(tmp) + tls_cases(tmp) + hiding_cases(tmp)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     if problems:
         print("\n".join("  FAIL " + p for p in problems))
         return 1
     print("  ok   branch protection is read from the API's answer (pass, fail, inconclusive); "
-          "a TLS 1.1 handshake is found however long openssl's output")
+          "a TLS 1.1 handshake is found however long openssl's output; code analysis refuses "
+          "every known way to hide a finding")
     return 0
 
 

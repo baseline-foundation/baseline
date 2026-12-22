@@ -13,17 +13,19 @@ on:
     - cron: '47 10 * * *'   # 10:47 UTC daily
   workflow_dispatch:
 
-permissions:
-  contents: read
-  actions: read
-  issues: write
+permissions: {}
 
 jobs:
   watch:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
     defaults:
       run:
         shell: bash
+    outputs:
+      report: ${{ steps.check.outputs.report }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -35,17 +37,36 @@ jobs:
         run: python3 tools/heartbeats.py --out evidence/control-heartbeats.json
 
       - name: Every control is on time
-        run: BASELINE_HOME="$PWD" bash tools/checks/control_heartbeats.sh | tee "$RUNNER_TEMP/watch.txt"
+        id: check
+        run: |
+          rc=0
+          BASELINE_HOME="$PWD" bash tools/checks/control_heartbeats.sh > "$RUNNER_TEMP/watch.txt" || rc=$?
+          cat "$RUNNER_TEMP/watch.txt"
+          { echo "report<<END_OF_REPORT"; head -c 4000 "$RUNNER_TEMP/watch.txt"; echo; echo "END_OF_REPORT"; } >> "$GITHUB_OUTPUT"
+          exit "$rc"
 
+  # A separate job holds the only token that can write issues, so the steps that read the
+  # run history never have it.
+  alert:
+    needs: watch
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    defaults:
+      run:
+        shell: bash
+    steps:
       - name: Open or update an issue
-        if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REPORT: ${{ needs.watch.outputs.report }}
         run: |
           title="An automated control has stopped running"
           body="The heartbeat watch failed: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
 
-          $(cat "$RUNNER_TEMP/watch.txt" 2>/dev/null || echo 'The watch could not read the run history; see the run log.')
+          ${REPORT:-The watch could not read the run history; see the run log.}
 
           Re-enable or repair the control named above, then close this issue."
           existing=$(gh issue list --search "$title in:title" --state open --json number -q '.[0].number')

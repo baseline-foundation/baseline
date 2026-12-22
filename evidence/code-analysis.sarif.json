@@ -43,8 +43,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-22T13:29:17Z",
-     "endTimeUtc": "2026-12-22T13:29:18Z"
+     "startTimeUtc": "2026-12-22T13:41:37Z",
+     "endTimeUtc": "2026-12-22T13:41:38Z"
     }
    ],
    "results": [
@@ -641,7 +641,7 @@
          "uri": "tools/code_analysis.py"
         },
         "region": {
-         "startLine": 45
+         "startLine": 50
         }
        }
       }
@@ -670,7 +670,7 @@
          "uri": "tools/code_analysis.py"
         },
         "region": {
-         "startLine": 60
+         "startLine": 65
         }
        }
       }
@@ -699,7 +699,7 @@
          "uri": "tools/code_analysis.py"
         },
         "region": {
-         "startLine": 60
+         "startLine": 65
         }
        }
       }
@@ -728,7 +728,7 @@
          "uri": "tools/code_analysis.py"
         },
         "region": {
-         "startLine": 78
+         "startLine": 83
         }
        }
       }
@@ -757,7 +757,7 @@
          "uri": "tools/code_analysis.py"
         },
         "region": {
-         "startLine": 93
+         "startLine": 98
         }
        }
       }
@@ -786,7 +786,7 @@
          "uri": "tools/code_analysis.py"
         },
         "region": {
-         "startLine": 126
+         "startLine": 131
         }
        }
       }
@@ -844,7 +844,7 @@
          "uri": "tools/selftest_checks.py"
         },
         "region": {
-         "startLine": 21
+         "startLine": 22
         }
        }
       }
@@ -873,7 +873,7 @@
          "uri": "tools/selftest_checks.py"
         },
         "region": {
-         "startLine": 36
+         "startLine": 37
         }
        }
       }
@@ -902,13 +902,71 @@
          "uri": "tools/selftest_checks.py"
         },
         "region": {
-         "startLine": 36
+         "startLine": 37
         }
        }
       }
      ],
      "partialFingerprints": {
       "baselineLineText/v1": "3afeb1e436a1a7d38ad190cfbeba68e2"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_checks.py"
+        },
+        "region": {
+         "startLine": 108
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "b4aca36541d84ff06e379d3bfe91b3e3"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_checks.py"
+        },
+        "region": {
+         "startLine": 108
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "fba2a12161d48aaf0fe7ee90016edbe8"
      },
      "suppressions": [
       {
@@ -2892,7 +2950,7 @@
     }
    ],
    "properties": {
-    "configDigest": "ca37640513dfb14201e7940333fc7675875affc591256d9d8d8849dfbe4d432e"
+    "configDigest": "11e84f33650661cf9178b9b8e140168f0481ac0417818a6239beaa947f45fa08"
    }
   },
   {
@@ -2916,8 +2974,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-22T13:29:18Z",
-     "endTimeUtc": "2026-12-22T13:29:19Z"
+     "startTimeUtc": "2026-12-22T13:41:38Z",
+     "endTimeUtc": "2026-12-22T13:41:40Z"
     }
    ],
    "results": [
@@ -3039,7 +3097,7 @@
     }
    ],
    "properties": {
-    "configDigest": "ca37640513dfb14201e7940333fc7675875affc591256d9d8d8849dfbe4d432e"
+    "configDigest": "11e84f33650661cf9178b9b8e140168f0481ac0417818a6239beaa947f45fa08"
    }
   }
  ]

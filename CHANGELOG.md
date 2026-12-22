@@ -31,9 +31,11 @@ Also:
   `evidence/code-analysis.sarif.json`. Accepted findings stay in the log, marked
   suppressed with their reason from `tools/code-analysis-triage.json`; each entry states
   how many findings it was reviewed for, so a new finding cannot slip in under an old
-  reason. Nothing can be hidden at the source: Bandit ignores `# nosec`, and a
-  `shellcheck disable` directive, a second `.shellcheckrc` or a skip in `.bandit` fails
-  the run. A new workflow, `code analysis`, runs on every pull request, every change to
+  reason. Nothing can be hidden at the source or in the settings: Bandit ignores
+  `# nosec`; a ShellCheck disable directive in any spelling, a second `.shellcheckrc`,
+  any setting in `.bandit`, or any setting in `.shellcheckrc` but `disable=SC1091` (a
+  note that a sourced file was not opened) fails the run. A Dependabot update to an
+  analyser fails the check until the log is regenerated with the new version. A new workflow, `code analysis`, runs on every pull request, every change to
   main and weekly, and fails unless the committed log matches a fresh run in full (every
   result's file, line, rule, level, message and triage, plus a hash of the analyser
   settings), with no date in the future. The log is regenerated with each release.

@@ -2,4 +2,6 @@
 # Every test runs: findings that are accepted are triaged, with a reason, in
 # tools/code-analysis-triage.json, where they stay visible in the results.
 [bandit]
-# The files to analyse are passed by tools/code_analysis.py: every tracked .py file.
+# No settings are allowed here (tools/code_analysis.py refuses any): the files to analyse
+# are passed by tools/code_analysis.py (every tracked .py file), and every test runs at every
+# severity and confidence level.
