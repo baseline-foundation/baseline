@@ -43,8 +43,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-22T13:03:11Z",
-     "endTimeUtc": "2026-12-22T13:03:12Z"
+     "startTimeUtc": "2026-12-22T13:05:55Z",
+     "endTimeUtc": "2026-12-22T13:05:55Z"
     }
    ],
    "results": [
@@ -799,6 +799,122 @@
        "kind": "external",
        "status": "accepted",
        "justification": "Every subprocess call passes an argument list, never a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or from the operator's own command line."
+      }
+     ]
+    },
+    {
+     "ruleId": "B310",
+     "level": "warning",
+     "message": {
+      "text": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected. (severity medium, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/heartbeats.py"
+        },
+        "region": {
+         "startLine": 68
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "4b007ad8fa8aea05219de3e0d599e390"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "The fetch function checks that the address's scheme is https before calling urlopen (added 2026-12-22 for this finding), so file:// and custom schemes cannot be opened. Bandit flags every urlopen call and cannot see the guard."
+      }
+     ]
+    },
+    {
+     "ruleId": "B404",
+     "level": "note",
+     "message": {
+      "text": "Consider possible security implications associated with the subprocess module. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_checks.py"
+        },
+        "region": {
+         "startLine": 21
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "1862f85e447e64fc9bea113dc6f42143"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Importing subprocess is the purpose of this tooling: it runs git, the check scripts and the analysers. Each call is reviewed under B603."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_checks.py"
+        },
+        "region": {
+         "startLine": 36
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "9c400e41155600916d07b85daab338ea"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every subprocess call passes an argument list, never a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or from the operator's own command line."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_checks.py"
+        },
+        "region": {
+         "startLine": 36
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "3afeb1e436a1a7d38ad190cfbeba68e2"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, python3, bash and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
       }
      ]
     },
@@ -2799,7 +2915,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "fetch() refuses any address whose scheme is not https before calling urlopen (added 2026-12-22 for this finding), so file:// and custom schemes cannot be opened. Bandit flags every urlopen call and cannot see the guard."
+       "justification": "The fetch function checks that the address's scheme is https before calling urlopen (added 2026-12-22 for this finding), so file:// and custom schemes cannot be opened. Bandit flags every urlopen call and cannot see the guard."
       }
      ]
     }
@@ -2826,8 +2942,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-22T13:03:12Z",
-     "endTimeUtc": "2026-12-22T13:03:12Z"
+     "startTimeUtc": "2026-12-22T13:05:56Z",
+     "endTimeUtc": "2026-12-22T13:05:56Z"
     }
    ],
    "results": [

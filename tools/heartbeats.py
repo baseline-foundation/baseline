@@ -62,8 +62,10 @@ def get(path: str, params: dict | None = None) -> dict:
     token = os.environ.get("GITHUB_TOKEN", "").strip()
     if token:
         headers["Authorization"] = f"Bearer {token}"
+    if urllib.parse.urlsplit(url).scheme != "https":      # never file:// or another scheme
+        raise ValueError(f"refusing to fetch a non-https address: {url}")
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=30) as resp:   # an https address built above
+    with urllib.request.urlopen(req, timeout=30) as resp:
         return json.load(resp)
 
 
