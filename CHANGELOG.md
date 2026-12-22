@@ -3,6 +3,16 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [Unreleased]
+
+- **Restore from backup (BL-CP-01).** `tools/restore-rehearsal.sh` takes an off-GitHub
+  backup of the repository (one git bundle: `main` and every release tag with their
+  history), and restores the site from it with no network: it verifies the bundle,
+  clones it, builds the site, runs the deploy preflight and prints the site's digest.
+  A manual workflow, `restore check`, rebuilds the same commit from GitHub, requires the
+  same digest, and verifies the restored copy and the live site byte for byte. DEPLOY.md
+  has the procedure under "Restoring from backup". Nothing published on the site changes.
+
 ## [0.8.2] — 2026-12-22
 
 **Validator 0.7.2.** Two check scripts fixed, and the Foundation's own code is now

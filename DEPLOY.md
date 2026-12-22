@@ -168,6 +168,46 @@ cPanel keeps its own files in a document root — AutoSSL's `.well-known/acme-ch
 certificate renewal. The verifier checks every file in the bundle, so a file left on the
 server that is no longer in the bundle is not caught. When a page is retired from the repo, retire it from the server too.
 
+## Restoring from backup (BL-CP-01)
+
+The site holds no data of its own; everything it serves is built from this repository.
+So the backup is the repository: `main` and every release tag with their full history,
+as one git bundle file, kept **off GitHub** in the hosting account's home folder under
+`_site-backups/` (outside every document root, so it is never served). GitHub and every
+clone are further copies. If GitHub were lost, the bundle alone rebuilds the site; if
+the host were lost, any copy does.
+
+**Take a backup** (after each release; it replaces the previous bundle):
+
+```bash
+bash tools/restore-rehearsal.sh backup baseline-YYYY-MM-DD.bundle
+```
+
+It refuses unless the clone is clean and at `main` as published, then prints the commit
+and the file's SHA-256. Upload it to `_site-backups/` with cPanel's File Manager, and note
+the SHA-256 beside it.
+
+**Restore** (to rebuild the site, or to rehearse):
+
+1. Fetch the bundle from `_site-backups/` and check its SHA-256 against the note.
+2. `bash tools/restore-rehearsal.sh restore baseline-YYYY-MM-DD.bundle <empty-folder>` —
+   verifies the bundle, clones it with no network, checks out `main`, builds the site,
+   runs the deploy preflight, prints the site's digest and packs `site.zip`. The script
+   comes from any copy of the repository; the bundle itself holds it too.
+3. Upload `site.zip` into the empty document root with File Manager and extract it there.
+   This is the "upload once by hand" that the deploy cannot do (see *One-time setup*).
+4. Check the copy: on GitHub, *Actions → restore check → Run workflow* with the commit,
+   the digest and the copy's address. It rebuilds the same commit from GitHub, requires
+   the same digest, then verifies the copy and the live site byte for byte. Without
+   GitHub, run `restore-rehearsal.sh verify <folder> <address>` from any machine that can
+   reach the site.
+5. For a real restore, follow *One-time setup* to give the deploy a credential for the
+   new document root; from then on the workflow keeps it current.
+
+**Rehearse** at least once a year, into a temporary subdomain with an empty document root,
+and record what was restored, by whom, how it was checked and the result in
+`evidence/restore-test-YYYY-MM-DD.md`. Remove the subdomain and its folder afterwards.
+
 ## Repository
 
 This is its own repository — `baseline-foundation/baseline`, under its own organization —

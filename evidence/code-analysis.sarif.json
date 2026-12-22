@@ -43,8 +43,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-22T13:41:37Z",
-     "endTimeUtc": "2026-12-22T13:41:38Z"
+     "startTimeUtc": "2026-12-22T19:28:13Z",
+     "endTimeUtc": "2026-12-22T19:28:14Z"
     }
    ],
    "results": [
@@ -2581,6 +2581,64 @@
       {
        "physicalLocation": {
         "artifactLocation": {
+         "uri": "tools/selftest_restore.py"
+        },
+        "region": {
+         "startLine": 15
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "7f58551942b58e150e0ed63d3607af36"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Importing subprocess is the purpose of this tooling: it runs git, the check scripts and the analysers. Each call is reviewed under B603."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_restore.py"
+        },
+        "region": {
+         "startLine": 24
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "4de29a799eb90781e305544b346a2627"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B404",
+     "level": "note",
+     "message": {
+      "text": "Consider possible security implications associated with the subprocess module. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
          "uri": "tools/selftest_secret_mutations.py"
         },
         "region": {
@@ -2950,7 +3008,7 @@
     }
    ],
    "properties": {
-    "configDigest": "11e84f33650661cf9178b9b8e140168f0481ac0417818a6239beaa947f45fa08"
+    "configDigest": "2ce619aed528e062eb7ecb13d07b121ed5fdf2ff25d8a5fd713dcd276ae452c1"
    }
   },
   {
@@ -2974,8 +3032,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-22T13:41:38Z",
-     "endTimeUtc": "2026-12-22T13:41:40Z"
+     "startTimeUtc": "2026-12-22T19:28:14Z",
+     "endTimeUtc": "2026-12-22T19:28:15Z"
     }
    ],
    "results": [
@@ -3097,7 +3155,7 @@
     }
    ],
    "properties": {
-    "configDigest": "11e84f33650661cf9178b9b8e140168f0481ac0417818a6239beaa947f45fa08"
+    "configDigest": "2ce619aed528e062eb7ecb13d07b121ed5fdf2ff25d8a5fd713dcd276ae452c1"
    }
   }
  ]

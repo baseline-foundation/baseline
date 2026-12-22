@@ -1,0 +1,66 @@
+name: restore check
+
+# BL-CP-01. Run by hand during a restore rehearsal (DEPLOY.md, "Restoring from backup").
+#
+# The site is restored from the off-GitHub backup by tools/restore-rehearsal.sh, which
+# rebuilds it with no network and prints its digest. This job rebuilds the same commit
+# from GitHub, requires the same digest (so the backup reproduced exactly what GitHub
+# holds), then checks the restored copy and the live site byte-for-byte against it with
+# the verifier the deploy uses. Holds no credential: it only reads.
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: "Commit the restore checked out (full SHA)"
+        required: true
+      digest:
+        description: "Site digest restore-rehearsal.sh printed"
+        required: true
+      restored_url:
+        description: "https address of the restored copy, on thebaselinefoundation.org"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Inputs are well formed
+        env:
+          COMMIT: ${{ inputs.commit }}
+          DIGEST: ${{ inputs.digest }}
+          URL: ${{ inputs.restored_url }}
+        run: |
+          [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::commit must be a full SHA"; exit 1; }
+          [[ "$DIGEST" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::digest must be 64 hex characters"; exit 1; }
+          [[ "$URL" =~ ^https://([a-z0-9-]+\.)*thebaselinefoundation\.org/?$ ]] \
+            || { echo "::error::the restored copy must be an https address on thebaselinefoundation.org"; exit 1; }
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ inputs.commit }}
+          persist-credentials: false
+
+      - name: Same commit from GitHub builds to the same site
+        env:
+          DIGEST: ${{ inputs.digest }}
+        run: |
+          bash tools/build-site-bundle.sh "$RUNNER_TEMP/site"
+          python3 tools/preflight-deploy.py "$RUNNER_TEMP/site" | tee "$RUNNER_TEMP/preflight.log"
+          built="$(sed -n 's/^BUNDLE_DIGEST=//p' "$RUNNER_TEMP/preflight.log")"
+          echo "built from GitHub: $built"
+          echo "restored offline:  $DIGEST"
+          [ "$built" = "$DIGEST" ] || { echo "::error::the backup did not reproduce what GitHub holds"; exit 1; }
+
+      - name: Restored copy matches, byte for byte
+        env:
+          URL: ${{ inputs.restored_url }}
+        run: python3 tools/verify-deployment.py "$RUNNER_TEMP/site" --base "${URL%/}"
+
+      - name: Live site matches, byte for byte
+        run: python3 tools/verify-deployment.py "$RUNNER_TEMP/site"

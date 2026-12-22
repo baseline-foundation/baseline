@@ -704,6 +704,9 @@ python3 tools/selftest_evidence.py || fail=1
 step "15. check scripts read their tools' output whole (fixed in 0.8.2, found by ShellCheck)"
 python3 tools/selftest_checks.py || fail=1
 
+step "16. the site restores from its backup with no network (BL-CP-01)"
+python3 tools/selftest_restore.py || fail=1
+
 rm -rf "$tmp"
 printf "\n%s\n" "$([ "$fail" -eq 0 ] && echo 'SELF-TEST PASSED' || echo 'SELF-TEST FAILED')"
 exit "$fail"
