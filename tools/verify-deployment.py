@@ -103,9 +103,17 @@ def allowed(url: str) -> bool:
     return parts.scheme == "https" or (parts.scheme == "http" and (parts.hostname or "") in LOOPBACK)
 
 
+# --no-redirects: every answer must come from the address asked, not one it points to.
+# A restore check uses it, so a test address that merely redirects to the live site
+# cannot pass for a restored copy.
+NO_REDIRECTS = False
+
+
 class SameRulesRedirect(urllib.request.HTTPRedirectHandler):
-    """A redirect is held to the same rule as the first address."""
+    """A redirect is held to the same rule as the first address, or refused outright."""
     def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if NO_REDIRECTS:
+            raise urllib.error.HTTPError(newurl, code, f"redirect refused (--no-redirects): {newurl}", headers, fp)
         if not allowed(newurl):
             raise urllib.error.HTTPError(newurl, code, f"redirect to a disallowed address: {newurl}", headers, fp)
         return super().redirect_request(req, fp, code, msg, headers, newurl)
@@ -133,7 +141,11 @@ def main() -> int:
     ap.add_argument("--retries", type=int, default=4,
                     help="the host's cache can serve the previous file briefly")
     ap.add_argument("--delay", type=int, default=15)
+    ap.add_argument("--no-redirects", action="store_true",
+                    help="fail on any redirect, so every file is proven to come from --base itself")
     args = ap.parse_args()
+    global NO_REDIRECTS
+    NO_REDIRECTS = args.no_redirects
     base = args.base.rstrip("/")
     if not allowed(base + "/"):
         print(f"refusing --base {base}: only https, or http to this machine")
