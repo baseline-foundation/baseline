@@ -3,16 +3,34 @@ name: restore check
 # BL-CP-01. Run by hand during a restore rehearsal (DEPLOY.md, "Restoring from backup").
 #
 # The site is restored from the off-GitHub backup by tools/restore-rehearsal.sh, which
-# rebuilds it with no network and prints its digest and a random restore marker. This
-# job rebuilds the same commit from GitHub and requires the same digest (so the backup
-# reproduced exactly what GitHub holds), requires the marker at the copy and not on the
-# live site (so the copy is the upload, in a document root of its own), then checks the
-# copy, with no redirects, and the live site byte-for-byte with the deploy's verifier.
-# The digest and marker are typed in by the operator; the record keeps the restore's own
-# transcript beside this run, so the two can be compared. Holds no credential.
+# rebuilds it with no network and prints the commit, the site's digest and a random
+# restore marker. Run this twice:
+#
+#   expect: empty     before the upload. Passes only if the copy's address answers 404
+#                     for both restore-marker.txt and index.html, so its document root is
+#                     shown to have started empty.
+#   expect: restored  after the upload. Rebuilds the same commit from GitHub and requires
+#                     the same digest (so the backup reproduced exactly what GitHub holds);
+#                     requires the marker at the copy with no redirect, and absent from the
+#                     live site and from the folder a subdomain gets by default inside it
+#                     (so the copy is the upload, in a document root of its own); then
+#                     checks the copy, with no redirects, and the live site byte for byte.
+#
+# The commit's own build script and preflight define its site and digest; the verifier is
+# this workflow's own, so a release made before --no-redirects existed can still be checked.
+# The digest and marker are typed in by the operator: the rehearsal record keeps the
+# restore's transcript beside these runs, so they can be compared. Holds no credential.
 on:
   workflow_dispatch:
     inputs:
+      expect:
+        description: "empty (before the upload) or restored (after it)"
+        required: true
+        type: choice
+        options: [restored, empty]
+      restored_url:
+        description: "https address of the copy: a subdomain such as https://restore-test.thebaselinefoundation.org"
+        required: true
       commit:
         description: "Commit the restore checked out (full SHA)"
         required: true
@@ -21,9 +39,6 @@ on:
         required: true
       marker:
         description: "Restore marker restore-rehearsal.sh printed"
-        required: true
-      restored_url:
-        description: "https address of the restored copy: a subdomain such as https://restore-test.thebaselinefoundation.org"
         required: true
 
 permissions:
@@ -36,8 +51,8 @@ jobs:
       run:
         shell: bash
     steps:
-      # The copy must be on its own subdomain: never the live site or www, which would make
-      # the check compare the live site with itself.
+      # The copy must be on a subdomain of its own: never the live site or www, which would
+      # make the check compare the live site with itself.
       - name: Inputs are well formed
         env:
           COMMIT: ${{ inputs.commit }}
@@ -49,29 +64,52 @@ jobs:
           [[ "$DIGEST" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::digest must be 64 hex characters"; exit 1; }
           [[ "$MARKER" =~ ^[0-9a-f]{32}$ ]] || { echo "::error::marker must be 32 hex characters"; exit 1; }
           [[ "$URL" =~ ^https://[a-z0-9]([a-z0-9-]*[a-z0-9])?\.thebaselinefoundation\.org/?$ ]] \
-            || { echo "::error::the restored copy must be https://<one-label>.thebaselinefoundation.org"; exit 1; }
-          [[ "$URL" != https://www.* ]] || { echo "::error::www is the live site, not a restored copy"; exit 1; }
+            || { echo "::error::the copy must be at https://<one-label>.thebaselinefoundation.org"; exit 1; }
+          [[ "$URL" != https://www.* ]] || { echo "::error::www is the live site, not a copy"; exit 1; }
+
+      - name: Before the upload, the copy's document root is empty
+        if: inputs.expect == 'empty'
+        env:
+          URL: ${{ inputs.restored_url }}
+        run: |
+          for f in restore-marker.txt index.html; do
+            code=$(curl -sS --max-redirs 0 -o /dev/null -w '%{http_code}' "${URL%/}/$f")
+            echo "$f: $code"
+            [ "$code" = 404 ] || { echo "::error::${URL%/}/$f answered $code, not 404: the document root is not empty"; exit 1; }
+          done
+          echo "the copy's address serves neither the marker nor a home page: its document root starts empty"
 
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        if: inputs.expect == 'restored'
+        with:
+          path: toolkit
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        if: inputs.expect == 'restored'
         with:
           ref: ${{ inputs.commit }}
+          path: restored-commit
           persist-credentials: false
 
       - name: Same commit from GitHub builds to the same site
+        if: inputs.expect == 'restored'
         env:
           DIGEST: ${{ inputs.digest }}
         run: |
-          bash tools/build-site-bundle.sh "$RUNNER_TEMP/site"
-          python3 tools/preflight-deploy.py "$RUNNER_TEMP/site" | tee "$RUNNER_TEMP/preflight.log"
+          bash restored-commit/tools/build-site-bundle.sh "$RUNNER_TEMP/site"
+          python3 restored-commit/tools/preflight-deploy.py "$RUNNER_TEMP/site" | tee "$RUNNER_TEMP/preflight.log"
           built="$(sed -n 's/^BUNDLE_DIGEST=//p' "$RUNNER_TEMP/preflight.log")"
           echo "built from GitHub: $built"
           echo "restored offline:  $DIGEST"
           [ "$built" = "$DIGEST" ] || { echo "::error::the backup did not reproduce what GitHub holds"; exit 1; }
 
       # The marker is a random value written into the upload after the digest was taken.
-      # Served at the copy with no redirect, and absent from the live site, it proves the
-      # copy is the restored upload in a document root of its own.
+      # Served at the copy with no redirect, and absent from the live site and from the
+      # folder cPanel suggests for a subdomain inside it, it proves the copy is the
+      # restored upload in a document root of its own.
       - name: The copy is the restored upload, not the live site
+        if: inputs.expect == 'restored'
         env:
           MARKER: ${{ inputs.marker }}
           URL: ${{ inputs.restored_url }}
@@ -80,15 +118,22 @@ jobs:
           [ "$code" = 200 ] || { echo "::error::the copy's restore-marker.txt answered $code, not 200"; exit 1; }
           [ "$(tr -d '\r\n' < "$RUNNER_TEMP/marker.txt")" = "$MARKER" ] \
             || { echo "::error::the copy's restore marker is not the one this restore printed"; exit 1; }
-          live=$(curl -sS --max-redirs 0 -o /dev/null -w '%{http_code}' "https://thebaselinefoundation.org/restore-marker.txt")
-          [ "$live" = 404 ] || { echo "::error::the live site answers $live for restore-marker.txt; the copy may share its document root"; exit 1; }
-          echo "marker found at the copy and absent from the live site"
+          label="${URL#https://}"; label="${label%%.*}"
+          for probe in "https://thebaselinefoundation.org/restore-marker.txt" \
+                       "https://thebaselinefoundation.org/$label/restore-marker.txt"; do
+            live=$(curl -sS --max-redirs 0 -o /dev/null -w '%{http_code}' "$probe")
+            echo "$probe: $live"
+            [ "$live" = 404 ] || { echo "::error::$probe answered $live: the copy may share or sit inside the live site's document root"; exit 1; }
+          done
+          echo "marker found at the copy, and nowhere on the live site"
 
       - name: Restored copy matches, byte for byte, with no redirects
+        if: inputs.expect == 'restored'
         env:
           URL: ${{ inputs.restored_url }}
-        run: python3 tools/verify-deployment.py "$RUNNER_TEMP/site" --base "${URL%/}" --no-redirects
+        run: python3 toolkit/tools/verify-deployment.py "$RUNNER_TEMP/site" --base "${URL%/}" --no-redirects
 
       # Fails if main has been deployed again since the backup was taken; take a new one.
       - name: Live site matches, byte for byte
-        run: python3 tools/verify-deployment.py "$RUNNER_TEMP/site"
+        if: inputs.expect == 'restored'
+        run: python3 toolkit/tools/verify-deployment.py "$RUNNER_TEMP/site"

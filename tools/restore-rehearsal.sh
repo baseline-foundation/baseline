@@ -22,8 +22,9 @@
 #            it under `unshare -rn` (no network at all) where available, as the rehearsal
 #            record should show.
 #   verify   checks a copy served at <https-base-url> byte-for-byte against
-#            <workdir>/site, with no redirects allowed. The workflow `restore check` does
-#            the same from GitHub.
+#            <workdir>/site, with no redirects allowed, using this toolkit's verifier.
+#            It compares the copy with the offline build only; the workflow `restore check`
+#            also compares that build with GitHub's and proves the copy is not the live site.
 #
 # Every step stops at the first failure. Nothing here writes to the live site.
 set -euo pipefail
@@ -54,6 +55,14 @@ case "$cmd" in
       exit 1
     fi
     origin="$(git -C "$HERE" remote get-url origin)"
+    # The published repository and nothing else: a clone tracking a fork or a local copy
+    # would back up that instead. BASELINE_BACKUP_SOURCE overrides this for the self-test.
+    want="${BASELINE_BACKUP_SOURCE:-https://github.com/baseline-foundation/baseline}"
+    case "$origin" in
+      "$want"|"$want.git"|git@github.com:baseline-foundation/baseline|git@github.com:baseline-foundation/baseline.git) ;;
+      *) echo "backup: origin is $origin, not $want; back up the published repository" >&2
+         exit 1 ;;
+    esac
     mirror="$(mktemp -d)"
     trap 'rm -rf "$mirror"' EXIT
     # What is published, nothing else: a fresh mirror of origin, never this clone's refs.
@@ -116,7 +125,9 @@ case "$cmd" in
     work="${2:?usage: restore-rehearsal.sh verify <workdir> <https-base-url>}"
     base="${3:?usage: restore-rehearsal.sh verify <workdir> <https-base-url>}"
     shift 3   # anything further goes to the verifier, e.g. --retries 1
-    python3 "$work/repo/tools/verify-deployment.py" "$work/site" --base "${base%/}" --no-redirects "$@"
+    # This toolkit's verifier, not the restored commit's: an older release's verifier
+    # predates --no-redirects, and the check must be the current one whatever is restored.
+    python3 "$HERE/tools/verify-deployment.py" "$work/site" --base "${base%/}" --no-redirects "$@"
     ;;
 
   *)

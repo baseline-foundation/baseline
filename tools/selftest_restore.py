@@ -136,7 +136,11 @@ def main() -> int:
 
         # 3. Backup.
         bundle = tmp / "backup.bundle"
-        out = ok(["bash", str(script), "backup", str(bundle)])
+        src_env = dict(os.environ, BASELINE_BACKUP_SOURCE=str(origin))
+        r = sh(["bash", str(script), "backup", str(tmp / "wrong-source.bundle")])
+        if r.returncode == 0:
+            problems.append("backup ran from an origin that is not the published repository")
+        out = ok(["bash", str(script), "backup", str(bundle)], env=src_env)
         heads = ok(["git", "-C", str(origin), "bundle", "list-heads", str(bundle)])
         refs = {line.split()[1]: line.split()[0] for line in heads.splitlines() if line.strip()}
         want = {"refs/heads/main": v2, "refs/tags/v0.0.1": None, "refs/tags/v0.0.2": None}
@@ -148,7 +152,7 @@ def main() -> int:
             problems.append("backup moved the working clone's main")
         if field(out, "main") != v2:
             problems.append(f"backup reported main {field(out, 'main')}, published main is {v2}")
-        r = sh(["bash", str(script), "backup", str(wc / "inside.bundle")])
+        r = sh(["bash", str(script), "backup", str(wc / "inside.bundle")], env=src_env)
         if r.returncode == 0 or (wc / "inside.bundle").exists():
             problems.append("backup wrote a bundle inside the repository")
 

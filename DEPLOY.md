@@ -203,30 +203,40 @@ checksum kept only next to the file it vouches for proves nothing if both are ch
 3. Upload `site.zip` into an **empty document root of its own** with File Manager,
    extract it there, then **delete `site.zip`** from the server. This is the "upload once
    by hand" the deploy cannot do (see *One-time setup*).
-4. Check the copy: on GitHub, *Actions → restore check → Run workflow* with the commit,
-   the digest, the marker and the copy's address. It rebuilds the same commit from GitHub
-   and requires the same digest, requires the marker at the copy (with no redirect) and
-   absent from the live site, then verifies the copy (redirects refused) and the live
-   site byte for byte. The live-site step fails if `main` has been deployed again since
-   the backup; take a new one. Without GitHub, run
-   `restore-rehearsal.sh verify <folder> <address>` from any machine that can reach it.
+4. Check the copy: on GitHub, *Actions → restore check → Run workflow* with
+   `expect: restored`, the commit, the digest, the marker and the copy's address. It
+   rebuilds the same commit from GitHub and requires the same digest; requires the marker
+   at the copy (with no redirect) and absent from the live site, including the folder a
+   subdomain gets by default inside it; then verifies the copy (redirects refused) and the
+   live site byte for byte, with the current verifier whichever release was restored. The
+   live-site step fails if `main` has been deployed again since the backup; take a new one.
+   Without GitHub, `restore-rehearsal.sh verify <folder> <address>` checks the copy
+   against the offline build from any machine that can reach it; it does not compare the
+   build with GitHub's or prove the copy is not the live site.
 5. For a real restore, follow *One-time setup* to give the deploy a credential for the new
-   document root and let the workflow take over; delete `restore-marker.txt` with the
-   first deploy, which does not ship it.
+   document root and let the workflow take over. Delete `restore-marker.txt` from the
+   server by hand: the deploy does not ship it, and does not delete files either.
 
 **Rehearse** at least once a year, into a temporary subdomain whose document root is a new
 folder directly in the hosting account's home folder, **not** inside the live site's
 folder (cPanel may suggest one inside it; a copy there would be served as part of the
-live site and the check could not tell the two apart).
+live site, and the check refuses it).
 
-1. Create the subdomain and its folder, and wait for its certificate.
-2. Run *restore check* once **before** uploading, and keep the failed run: it shows the
-   new document root started empty.
-3. Restore, upload and check as above.
-4. Record in `evidence/restore-test-YYYY-MM-DD.md`: the bundle file, its SHA-256 at
-   creation and after download, the restore transcript, the subdomain and its folder,
-   both *restore check* runs, who did each step and when, and the teardown.
-5. Remove the subdomain and its folder.
+1. Take a backup, upload it to `_site-backups/`, then download it again and check its
+   SHA-256: the restore must use the copy that was stored.
+2. Restore it (step 2 above), keeping the whole transcript.
+3. Create the subdomain and its folder, and wait for its certificate.
+4. Run *restore check* with `expect: empty` and the values from the transcript. It passes
+   only if the address serves neither the marker nor a home page: the folder starts empty.
+5. Upload, extract and delete `site.zip`, then run *restore check* with
+   `expect: restored`.
+6. Record in `evidence/restore-test-YYYY-MM-DD.md`: the bundle file, its SHA-256 at
+   creation and after download; the full restore transcript (bundle SHA-256, commit,
+   digest, marker, `site.zip` SHA-256); the subdomain and its folder's path; both
+   *restore check* runs with their links and results; who did each step and when; and
+   the teardown. The transcript is what ties the checked copy to the backup: the workflow
+   takes the digest and marker as typed.
+7. Remove the subdomain and its folder.
 
 ## Repository
 
