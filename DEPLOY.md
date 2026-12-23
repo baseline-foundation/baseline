@@ -163,10 +163,32 @@ The previous `index.html` from before automation is kept at
 
 It does not delete. `mirror --reverse` uploads and overwrites, but a file removed from
 this repository stays on the server until someone removes it by hand. That is deliberate:
-cPanel keeps its own files in a document root — AutoSSL's `.well-known/acme-challenge/`,
+cPanel keeps its own files in a document root — the certificate's `.well-known/acme-challenge/`,
 `cgi-bin/`, `error_log` — and a mirror that deleted whatever it did not send would break
 certificate renewal. The verifier checks every file in the bundle, so a file left on the
 server that is no longer in the bundle is not caught. When a page is retired from the repo, retire it from the server too.
+
+### Certificate
+
+Both addresses, `thebaselinefoundation.org` and `www.thebaselinefoundation.org`, are on one
+Let's Encrypt certificate (free). It lasts 90 days and renews itself. The hosting's own
+automatic certificates (cPanel AutoSSL) are not offered on this plan, and the host's free
+certificate covered one address and lasted one year, so it was replaced on 2026-12-23.
+
+- **What renews it.** [acme.sh](https://github.com/acmesh-official/acme.sh), installed in the
+  hosting account (release 3.1.8, commit `b97f768`, cloned by that commit and checked before
+  install). A cron job in the account runs it four times a day. It renews when Let's
+  Encrypt suggests, about 30 days before expiry, proving control of the domain with a file
+  under `.well-known/acme-challenge/` (which the deploy never touches), and installs the new
+  certificate through cPanel's own interface (`cpanel_uapi` deploy hook). No password or
+  API token is stored: it runs as the account itself.
+- **What watches it.** The daily live site check (`site-check.yml`) connects to both
+  addresses as a browser would and fails, opening an issue, if either certificate is
+  rejected or has fewer than 21 days left. That leaves three weeks to fix it by hand.
+- **Renewing by hand**, in cPanel → Terminal:
+  `~/.acme.sh/acme.sh --renew -d thebaselinefoundation.org --ecc --force`. That renews and
+  reinstalls it. If the domain or its `www` record moves off this host, renewal fails and
+  the check says so.
 
 ## Restoring from backup (BL-CP-01)
 

@@ -15,6 +15,11 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
   and verifies the copy (redirects refused) and the live site byte for byte.
   `verify-deployment.py` gains `--no-redirects`. Self-test gate 16 holds the procedure.
   DEPLOY.md has it under "Restoring from backup". Nothing published on the site changes.
+- **Site certificate.** The site's certificate now covers `www.thebaselinefoundation.org`
+  as well as the bare domain, and renews itself (Let's Encrypt, via acme.sh in the hosting
+  account). The daily live site check now also fails, and opens an issue, if either
+  address's certificate is rejected or has fewer than 21 days left
+  (`tools/check-certificates.py`). DEPLOY.md, "Certificate", says how it works.
 - **The Foundation's own record.** The restore was rehearsed on 2026-12-23 and passed
   (`evidence/restore-test-2026-12-23.md`); the maintainer re-attested
   `chk-restore-test-evidence` "yes", with the earlier "no" kept under
