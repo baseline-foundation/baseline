@@ -1,16 +1,28 @@
 {
   "check": "chk-restore-test-evidence",
-  "answer": "no",
+  "answer": "yes",
   "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
   "attester_shown_as": "role",
   "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-  "attested_on": "2026-12-13",
+  "attested_on": "2026-12-23",
   "evidence": [
     {
-      "description": "No restore has been performed or verified. The repository exists on GitHub and in local clones, which is redundancy, not a tested recovery: nobody has rebuilt the published site or the repository from a backup and confirmed the result works.",
-      "collected_on": "2026-12-11"
+      "description": "On 2026-12-23 the published site was restored from its off-GitHub backup into a usable state and verified. The restore used the backup alone, with no network, into an empty document root of its own. Success was confirmed by two runs of the restore check workflow: the copy and the live site each matched GitHub's build of the same commit byte for byte (121 files), and the copy was proven to be the upload, not the live site. Steps were carried out by Claude on the maintainer's behalf; the maintainer attests the result.",
+      "location": "evidence/restore-test-2026-12-23.md",
+      "collected_on": "2026-12-23"
+    },
+    {
+      "description": "restore check run 1 (expect: empty, before the upload) and run 2 (expect: restored), both passed.",
+      "location": "https://github.com/baseline-foundation/baseline/actions/runs/51340273727",
+      "collected_on": "2026-12-23"
     }
   ],
-  "scope_note": "The workflow can republish the site from the repository at any time, but rebuilding on an empty or new host needs a one-time upload by hand and a new FTP account (DEPLOY.md), and that procedure has never been rehearsed. The gap is real and is on the remediation list.",
-  "expires": "2027-06-30"
+  "scope_note": "The site holds no data of its own; everything it serves is built from the repository, so restoring the repository's published state and rebuilding the site from it restores everything the site has. The procedure is in DEPLOY.md, \"Restoring from backup\", and is rehearsed at least once a year.",
+  "expires": "2027-12-23",
+  "supersedes": {
+    "attested_on": "2026-12-13",
+    "answer": "no",
+    "kept_at": "attestations/superseded/chk-restore-test-evidence.2026-12-13.json",
+    "reason": "The restore procedure was written, tested (self-test gate 16) and rehearsed on 2026-12-23; the rehearsal passed."
+  }
 }
