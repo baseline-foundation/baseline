@@ -105,9 +105,9 @@
       ]
     },
     "BL-CP-01": {
-      "statement": "Not implemented. The repository exists on GitHub and in local clones, and the workflow can republish the site from it at any time. But rebuilding on an empty or new host needs a one-time upload by hand and a new FTP account (DEPLOY.md), and that procedure has never been rehearsed. Redundancy is not a tested restore.",
+      "statement": "Implemented. The site holds no data of its own; it is built entirely from the repository. The backup is the published repository (main and every release tag, with full history) as one file kept off GitHub in the hosting account, taken after each release. The restore procedure is in DEPLOY.md and is held by self-test gate 16. It is rehearsed at least once a year into an empty document root, and the result is verified by the restore check workflow. The last rehearsal was 2026-12-23 and passed.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-IA-01": {
       "statement": "Not implemented. Two-factor authentication is not enabled on the sole account holding push and organization-owner rights. One unprotected credential controls a published specification and the body that owns it. Remediation requires nothing but doing it.",
@@ -162,9 +162,9 @@
       "status": "partial"
     },
     "BL-SA-01": {
-      "statement": "Not implemented. The reference tooling (the Python and shell under tools/) is tested by the self-test on every pull request, including deliberate-breakage tests of the secret scanner, and each release is reviewed by an independent review agent before merge. But no security code analyser runs on it and no analysis results are kept, so nothing shows the code has been analysed for security flaws. Planned: run an analyser on every pull request and commit its results with each release.",
+      "statement": "Implemented. Two code analysers run over the Foundation's code: Bandit over every Python file and ShellCheck over every shell script in the repository. They run on every pull request, on every change to main and weekly. Their findings are committed as SARIF at evidence/code-analysis.sarif.json, and the code-analysis check fails unless the committed results match a fresh run exactly. Every finding is either fixed or kept in the results, marked accepted with a written reason from tools/code-analysis-triage.json. Nothing can be hidden in the source or the analyser settings: inline suppressions and extra settings are refused. Not analysed: the Python embedded inside the shell check scripts, the workflow files, and the site's HTML and JavaScript.",
       "responsible_role": "maintainer",
-      "status": "planned",
+      "status": "implemented",
       "components": [
         "reference-tooling"
       ]

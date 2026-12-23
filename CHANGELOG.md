@@ -15,6 +15,10 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
   and verifies the copy (redirects refused) and the live site byte for byte.
   `verify-deployment.py` gains `--no-redirects`. Self-test gate 16 holds the procedure.
   DEPLOY.md has it under "Restoring from backup". Nothing published on the site changes.
+- **The Foundation's own record.** The restore was rehearsed on 2026-12-23 and passed
+  (`evidence/restore-test-2026-12-23.md`); the maintainer re-attested
+  `chk-restore-test-evidence` "yes", with the earlier "no" kept under
+  `attestations/superseded/`. BL-CP-01 and BL-SA-01 are now stated as implemented.
 
 ## [0.8.2] — 2026-12-22
 
