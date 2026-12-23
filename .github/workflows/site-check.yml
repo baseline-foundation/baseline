@@ -4,7 +4,8 @@ name: live site check
 # every file byte-for-byte, and the toolkit and workflows absent. The deploy checks this
 # once, at publish time; this catches anything that changes the site afterwards (a file
 # altered or added on the host, a restore from an old backup, a host-side cache). It is
-# also this control's heartbeat (BL-CA-01). Holds no credential: it only reads the site.
+# also this control's heartbeat (BL-CA-01). It also checks the site's certificates (both
+# addresses valid, at least 21 days left). Holds no credential: it only reads the site.
 on:
   schedule:
     - cron: '23 9 * * *'    # 09:23 UTC daily
@@ -29,6 +30,7 @@ jobs:
       # A deploy that is mid-upload when this runs looks like a mismatch, so a failure is
       # retried once, fifteen minutes later, against main as it is then.
       - name: Live site matches main
+        id: content
         run: |
           bash tools/build-site-bundle.sh "$RUNNER_TEMP/site"
           if python3 tools/verify-deployment.py "$RUNNER_TEMP/site"; then exit 0; fi
@@ -39,8 +41,17 @@ jobs:
           bash tools/build-site-bundle.sh "$RUNNER_TEMP/site"
           python3 tools/verify-deployment.py "$RUNNER_TEMP/site"
 
-      - name: Open or update an issue
-        if: failure()
+      # Both site addresses must present a certificate a browser accepts, with at least 21
+      # days left. It renews itself about 30 days before expiry (DEPLOY.md, "Certificate"),
+      # so this fails only once renewal has stopped, with three weeks left to fix it.
+      # Runs even when the content check failed, so one run reports both.
+      - name: Certificates are valid and renewing
+        id: certificates
+        if: ${{ !cancelled() }}
+        run: python3 tools/check-certificates.py
+
+      - name: Open or update an issue (site content)
+        if: failure() && steps.content.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -49,5 +60,18 @@ jobs:
           body="The daily live site check failed: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
 
           Something on the published site differs from what main builds. Find out what changed on the host before redeploying over it. Close this issue when the check passes again."
+          existing=$(gh issue list --search "$title in:title" --state open --json number -q '.[0].number')
+          if [ -n "$existing" ]; then gh issue comment "$existing" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+
+      - name: Open or update an issue (certificates)
+        if: failure() && steps.certificates.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title="The site certificate is failing or not renewing"
+          body="The daily certificate check failed: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+
+          One of the site's addresses has a certificate a browser would reject, or one with fewer than 21 days left. DEPLOY.md, \"Certificate\", says how renewal works and how to renew by hand. Close this issue when the check passes again."
           existing=$(gh issue list --search "$title in:title" --state open --json number -q '.[0].number')
           if [ -n "$existing" ]; then gh issue comment "$existing" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
