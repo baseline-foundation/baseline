@@ -168,6 +168,76 @@ cPanel keeps its own files in a document root — AutoSSL's `.well-known/acme-ch
 certificate renewal. The verifier checks every file in the bundle, so a file left on the
 server that is no longer in the bundle is not caught. When a page is retired from the repo, retire it from the server too.
 
+## Restoring from backup (BL-CP-01)
+
+The site holds no data of its own; everything it serves is built from this repository.
+So the backup is the repository as published on GitHub: `main` and every tag there, with
+their full history, as one git bundle file, kept **off GitHub** in the hosting account's
+home folder under `_site-backups/` (outside every document root, so it is never served).
+GitHub and every clone are further copies. If GitHub were lost, the bundle alone rebuilds
+the site; if the host were lost, any copy does.
+
+**Take a backup** after each release:
+
+```bash
+bash tools/restore-rehearsal.sh backup /tmp/baseline-YYYY-MM-DD.bundle
+```
+
+It makes a fresh mirror of the published repository and bundles `main` and its tags from
+that, so nothing local can enter it, and prints the commit and the file's SHA-256. The
+bundle must be written outside the repository. Upload it to `_site-backups/` with cPanel's
+File Manager. Keep the newest two bundles there and delete older ones. Record each
+bundle's SHA-256 in the release's notes in this project as well as beside the file: a
+checksum kept only next to the file it vouches for proves nothing if both are changed.
+
+**Restore** (to rebuild the site, or to rehearse):
+
+1. Download the bundle from `_site-backups/` and check its SHA-256 against the record.
+2. With no network where possible:
+   `unshare -rn bash tools/restore-rehearsal.sh restore <bundle> <empty-folder>`. It
+   verifies the bundle, clones it, checks the clone's integrity, checks out `main`,
+   builds the site, runs the deploy preflight, and prints the commit, the site's digest
+   and a random **restore marker**, written into the site as `restore-marker.txt`; then
+   it packs `site.zip`. The script comes from any copy of the repository, the bundle
+   included.
+3. Upload `site.zip` into an **empty document root of its own** with File Manager,
+   extract it there, then **delete `site.zip`** from the server. This is the "upload once
+   by hand" the deploy cannot do (see *One-time setup*).
+4. Check the copy: on GitHub, *Actions → restore check → Run workflow* with
+   `expect: restored`, the commit, the digest, the marker and the copy's address. It
+   rebuilds the same commit from GitHub and requires the same digest; requires the marker
+   at the copy (with no redirect) and absent from the live site, including the folder a
+   subdomain gets by default inside it; then verifies the copy (redirects refused) and the
+   live site byte for byte, with the current verifier whichever release was restored. The
+   live-site step fails if `main` has been deployed again since the backup; take a new one.
+   Without GitHub, `restore-rehearsal.sh verify <folder> <address>` checks the copy
+   against the offline build from any machine that can reach it; it does not compare the
+   build with GitHub's or prove the copy is not the live site.
+5. For a real restore, follow *One-time setup* to give the deploy a credential for the new
+   document root and let the workflow take over. Delete `restore-marker.txt` from the
+   server by hand: the deploy does not ship it, and does not delete files either.
+
+**Rehearse** at least once a year, into a temporary subdomain whose document root is a new
+folder directly in the hosting account's home folder, **not** inside the live site's
+folder (cPanel may suggest one inside it; a copy there would be served as part of the
+live site, and the check refuses it).
+
+1. Take a backup, upload it to `_site-backups/`, then download it again and check its
+   SHA-256: the restore must use the copy that was stored.
+2. Restore it (step 2 above), keeping the whole transcript.
+3. Create the subdomain and its folder, and wait for its certificate.
+4. Run *restore check* with `expect: empty` and the values from the transcript. It passes
+   only if the address serves neither the marker nor a home page: the folder starts empty.
+5. Upload, extract and delete `site.zip`, then run *restore check* with
+   `expect: restored`.
+6. Record in `evidence/restore-test-YYYY-MM-DD.md`: the bundle file, its SHA-256 at
+   creation and after download; the full restore transcript (bundle SHA-256, commit,
+   digest, marker, `site.zip` SHA-256); the subdomain and its folder's path; both
+   *restore check* runs with their links and results; who did each step and when; and
+   the teardown. The transcript is what ties the checked copy to the backup: the workflow
+   takes the digest and marker as typed.
+7. Remove the subdomain and its folder.
+
 ## Repository
 
 This is its own repository — `baseline-foundation/baseline`, under its own organization —

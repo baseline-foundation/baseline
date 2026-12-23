@@ -7,7 +7,7 @@
       "rule": "B404",
       "path": "tools/*",
       "justification": "Importing subprocess is the purpose of this tooling: it runs git, the check scripts and the analysers. Each call is reviewed under B603.",
-      "count": 11
+      "count": 12
     },
     {
       "tool": "Bandit",
@@ -30,7 +30,7 @@
       "rule": "B603",
       "path": "tools/*",
       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above.",
-      "count": 44
+      "count": 45
     },
     {
       "tool": "Bandit",
