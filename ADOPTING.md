@@ -167,6 +167,24 @@ change, so a reader sees that "no" became "yes" and when (Protocol §3.8).
 which is a stronger record than leaving the control untested. Six of the Foundation's own
 thirteen attestations say no.
 
+### Three controls that read your own record
+
+- **BL-PL-02** asks for a policy and procedures for every SP 800-53 control family. List them
+  in `evidence/policy-index.json` ([format](evidence/README.md)). One document can cover
+  several families; a family that does not apply (physical security, for a system with no
+  premises) gets a one-line reason. Listing a family you have no policy for is how you find
+  out what to write.
+- **BL-PL-03** reads your scope file as the system security plan: boundary, categorization
+  (`system.sensitivity`), components, roles, and a statement or a reason for every control.
+  When a new release adds controls, this check tells you which ones your plan does not yet
+  mention.
+- **BL-CA-02** reads your previous record: assessed within 92 days, every open finding owned
+  and on time. **Your first run fails it,** because there is no previous record yet. Commit
+  the artifact the run writes, and pass it as `--previous` from then on, as the CI recipe in
+  section 6 does. Its judgment check asks whether anyone independent of the work has reviewed
+  the system in the last year. An AI agent's review does not count: it is not independent of
+  the organization that runs it.
+
 ### When an AI agent does some of the work
 
 An agent may draft an attestation, gather its evidence, and be reviewed by a second agent.

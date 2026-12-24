@@ -13,6 +13,7 @@ exists only on a maintainer's machine produces a record nobody else can reproduc
 | `dependency-scan.json` | `chk-dependency-scan` | Output of your dependency scanner, as JSON. At most 30 days old. |
 | `code-analysis.sarif.json` | `chk-code-analysis` | Your code analyser's latest results as a SARIF 2.1.0 log (Semgrep `--sarif`, CodeQL, `bandit -f sarif`, `gosec -fmt sarif`, …). At most 30 days old, dated by the run's end time. Every suppressed result needs a `justification`. |
 | `control-heartbeats.json` | `chk-control-heartbeats` | Each automated control's `name`, `interval_hours` (or `interval_days`) and `last_success`, plus a top-level `generated_at`. At most 7 days old. Best written by the jobs themselves. |
+| `policy-index.json` | `chk-policy-coverage` | For each of the 18 SP 800-53 control families, the committed `documents` that are its policy and procedures with `approved_on` and `approved_by` (a human, in a role from the scope file), or a `not_applicable` reason. `reviewed_at` at most 366 days old; approvals at most `review_months` (default 12) old. |
 | `security-events.json` | `chk-security-event-register` | The register of security events: `reviewed_at`, `closers` (the roles allowed to assess and close an event), `independent_closer`, and each event's assessment and closure, decided by a human (Protocol §3.9). `reviewed_at` at most 31 days old. An empty `events` list is a statement that none occurred. |
 
 **How old is too old.** A check that rests on one of these files declares its limit
@@ -33,7 +34,7 @@ A pass resting on evidence that is too old, dated after today, or cannot be date
 with full history (`fetch-depth: 0`).
 
 **When a file is missing.** `endpoints.txt` is an input: without it the TLS check cannot
-run and reports `inconclusive`. The other four are the evidence their control asks for:
+run and reports `inconclusive`. The others are the evidence their control asks for:
 when the file is absent the check reports `fail` (for the dependency scan, only when a
 lockfile shows there are components to scan). A control that does not apply to your
 system is scoped out once, with a reason, in `baseline-scope.json`. Neither is ever `pass`.
@@ -90,3 +91,22 @@ event. The agent drafted the assessment; the human made it and closed the event:
   ]
 }
 ```
+
+Example `policy-index.json`. One document may cover several families; a family that does not
+apply says why:
+
+```json
+{
+  "reviewed_at": "2026-12-24T15:00:00Z",
+  "review_months": 12,
+  "families": {
+    "AC": {"documents": ["policies/access.md"], "approved_on": "2026-11-02",
+           "approved_by": {"kind": "human", "role": "security-lead"}},
+    "IR": {"documents": ["SECURITY.md", "policies/incident.md"], "approved_on": "2026-11-02",
+           "approved_by": {"kind": "human", "role": "security-lead"}},
+    "PE": {"not_applicable": "No premises: everything runs on a cloud provider whose SOC 2 report covers physical security."}
+  }
+}
+```
+
+(A real index lists all 18 families: AC AT AU CA CM CP IA IR MA MP PE PL PS RA SA SC SI SR.)

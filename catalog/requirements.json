@@ -1,0 +1,9236 @@
+{
+ "$comment": "Every requirement in the seven frameworks the crosswalk maps to, so that coverage can be computed rather than estimated, and a mapping to a requirement that does not exist, or was withdrawn, is caught (tools/coverage.py, self-test gate 18). 'planned' says where an unmapped requirement is meant to go, and what kind of check it needs: script (decidable from code or configuration), judgment (a person's answer with evidence) or organizational (physical, personnel, media: usually scoped out by a software system, with a reason). Classifications are proposals until the control ships; see catalog/coverage-notes.md.",
+ "generated": "2026-12-24",
+ "frameworks": {
+  "nist_800_53_r5": {
+   "name": "NIST SP 800-53 Rev. 5",
+   "source": "NIST OSCAL content, usnistgov/oscal-content@f0de6d8d8c05 (catalog and moderate baseline)",
+   "counted": "base controls in the moderate baseline; a mapping to an enhancement counts for its control",
+   "requirements": [
+    {
+     "id": "AC-1",
+     "title": "Policy and Procedures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AC-2",
+     "title": "Account Management",
+     "moderate": true
+    },
+    {
+     "id": "AC-2(1)",
+     "title": "Automated System Account Management",
+     "moderate": true
+    },
+    {
+     "id": "AC-2(2)",
+     "title": "Automated Temporary and Emergency Account Management",
+     "moderate": true
+    },
+    {
+     "id": "AC-2(3)",
+     "title": "Disable Accounts",
+     "moderate": true
+    },
+    {
+     "id": "AC-2(4)",
+     "title": "Automated Audit Actions",
+     "moderate": true
+    },
+    {
+     "id": "AC-2(5)",
+     "title": "Inactivity Logout",
+     "moderate": true
+    },
+    {
+     "id": "AC-2(6)",
+     "title": "Dynamic Privilege Management"
+    },
+    {
+     "id": "AC-2(7)",
+     "title": "Privileged User Accounts"
+    },
+    {
+     "id": "AC-2(8)",
+     "title": "Dynamic Account Management"
+    },
+    {
+     "id": "AC-2(9)",
+     "title": "Restrictions on Use of Shared and Group Accounts"
+    },
+    {
+     "id": "AC-2(10)",
+     "title": "Shared and Group Account Credential Change",
+     "withdrawn": true
+    },
+    {
+     "id": "AC-2(11)",
+     "title": "Usage Conditions"
+    },
+    {
+     "id": "AC-2(12)",
+     "title": "Account Monitoring for Atypical Usage"
+    },
+    {
+     "id": "AC-2(13)",
+     "title": "Disable Accounts for High-risk Individuals",
+     "moderate": true
+    },
+    {
+     "id": "AC-3",
+     "title": "Access Enforcement",
+     "moderate": true
+    },
+    {
+     "id": "AC-3(1)",
+     "title": "Restricted Access to Privileged Functions",
+     "withdrawn": true
+    },
+    {
+     "id": "AC-3(2)",
+     "title": "Dual Authorization"
+    },
+    {
+     "id": "AC-3(3)",
+     "title": "Mandatory Access Control"
+    },
+    {
+     "id": "AC-3(4)",
+     "title": "Discretionary Access Control"
+    },
+    {
+     "id": "AC-3(5)",
+     "title": "Security-relevant Information"
+    },
+    {
+     "id": "AC-3(6)",
+     "title": "Protection of User and System Information",
+     "withdrawn": true
+    },
+    {
+     "id": "AC-3(7)",
+     "title": "Role-based Access Control"
+    },
+    {
+     "id": "AC-3(8)",
+     "title": "Revocation of Access Authorizations"
+    },
+    {
+     "id": "AC-3(9)",
+     "title": "Controlled Release"
+    },
+    {
+     "id": "AC-3(10)",
+     "title": "Audited Override of Access Control Mechanisms"
+    },
+    {
+     "id": "AC-3(11)",
+     "title": "Restrict Access to Specific Information Types"
+    },
+    {
+     "id": "AC-3(12)",
+     "title": "Assert and Enforce Application Access"
+    },
+    {
+     "id": "AC-3(13)",
+     "title": "Attribute-based Access Control"
+    },
+    {
+     "id": "AC-3(14)",
+     "title": "Individual Access"
+    },
+    {
+     "id": "AC-3(15)",
+     "title": "Discretionary and Mandatory Access Control"
+    },
+    {
+     "id": "AC-4",
+     "title": "Information Flow Enforcement",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AC-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AC-4(1)",
+     "title": "Object Security and Privacy Attributes"
+    },
+    {
+     "id": "AC-4(2)",
+     "title": "Processing Domains"
+    },
+    {
+     "id": "AC-4(3)",
+     "title": "Dynamic Information Flow Control"
+    },
+    {
+     "id": "AC-4(4)",
+     "title": "Flow Control of Encrypted Information"
+    },
+    {
+     "id": "AC-4(5)",
+     "title": "Embedded Data Types"
+    },
+    {
+     "id": "AC-4(6)",
+     "title": "Metadata"
+    },
+    {
+     "id": "AC-4(7)",
+     "title": "One-way Flow Mechanisms"
+    },
+    {
+     "id": "AC-4(8)",
+     "title": "Security and Privacy Policy Filters"
+    },
+    {
+     "id": "AC-4(9)",
+     "title": "Human Reviews"
+    },
+    {
+     "id": "AC-4(10)",
+     "title": "Enable and Disable Security or Privacy Policy Filters"
+    },
+    {
+     "id": "AC-4(11)",
+     "title": "Configuration of Security or Privacy Policy Filters"
+    },
+    {
+     "id": "AC-4(12)",
+     "title": "Data Type Identifiers"
+    },
+    {
+     "id": "AC-4(13)",
+     "title": "Decomposition into Policy-relevant Subcomponents"
+    },
+    {
+     "id": "AC-4(14)",
+     "title": "Security or Privacy Policy Filter Constraints"
+    },
+    {
+     "id": "AC-4(15)",
+     "title": "Detection of Unsanctioned Information"
+    },
+    {
+     "id": "AC-4(16)",
+     "title": "Information Transfers on Interconnected Systems",
+     "withdrawn": true
+    },
+    {
+     "id": "AC-4(17)",
+     "title": "Domain Authentication"
+    },
+    {
+     "id": "AC-4(18)",
+     "title": "Security Attribute Binding",
+     "withdrawn": true
+    },
+    {
+     "id": "AC-4(19)",
+     "title": "Validation of Metadata"
+    },
+    {
+     "id": "AC-4(20)",
+     "title": "Approved Solutions"
+    },
+    {
+     "id": "AC-4(21)",
+     "title": "Physical or Logical Separation of Information Flows"
+    },
+    {
+     "id": "AC-4(22)",
+     "title": "Access Only"
+    },
+    {
+     "id": "AC-4(23)",
+     "title": "Modify Non-releasable Information"
+    },
+    {
+     "id": "AC-4(24)",
+     "title": "Internal Normalized Format"
+    },
+    {
+     "id": "AC-4(25)",
+     "title": "Data Sanitization"
+    },
+    {
+     "id": "AC-4(26)",
+     "title": "Audit Filtering Actions"
+    },
+    {
+     "id": "AC-4(27)",
+     "title": "Redundant/Independent Filtering Mechanisms"
+    },
+    {
+     "id": "AC-4(28)",
+     "title": "Linear Filter Pipelines"
+    },
+    {
+     "id": "AC-4(29)",
+     "title": "Filter Orchestration Engines"
+    },
+    {
+     "id": "AC-4(30)",
+     "title": "Filter Mechanisms Using Multiple Processes"
+    },
+    {
+     "id": "AC-4(31)",
+     "title": "Failed Content Transfer Prevention"
+    },
+    {
+     "id": "AC-4(32)",
+     "title": "Process Requirements for Information Transfer"
+    },
+    {
+     "id": "AC-5",
+     "title": "Separation of Duties",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AC-04",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AC-6",
+     "title": "Least Privilege",
+     "moderate": true
+    },
+    {
+     "id": "AC-6(1)",
+     "title": "Authorize Access to Security Functions",
+     "moderate": true
+    },
+    {
+     "id": "AC-6(2)",
+     "title": "Non-privileged Access for Nonsecurity Functions",
+     "moderate": true
+    },
+    {
+     "id": "AC-6(3)",
+     "title": "Network Access to Privileged Commands"
+    },
+    {
+     "id": "AC-6(4)",
+     "title": "Separate Processing Domains"
+    },
+    {
+     "id": "AC-6(5)",
+     "title": "Privileged Accounts",
+     "moderate": true
+    },
+    {
+     "id": "AC-6(6)",
+     "title": "Privileged Access by Non-organizational Users"
+    },
+    {
+     "id": "AC-6(7)",
+     "title": "Review of User Privileges",
+     "moderate": true
+    },
+    {
+     "id": "AC-6(8)",
+     "title": "Privilege Levels for Code Execution"
+    },
+    {
+     "id": "AC-6(9)",
+     "title": "Log Use of Privileged Functions",
+     "moderate": true
+    },
+    {
+     "id": "AC-6(10)",
+     "title": "Prohibit Non-privileged Users from Executing Privileged Functions",
+     "moderate": true
+    },
+    {
+     "id": "AC-7",
+     "title": "Unsuccessful Logon Attempts",
+     "moderate": true,
+     "planned": {
+      "control": "BL-IA-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AC-7(1)",
+     "title": "Automatic Account Lock",
+     "withdrawn": true
+    },
+    {
+     "id": "AC-7(2)",
+     "title": "Purge or Wipe Mobile Device"
+    },
+    {
+     "id": "AC-7(3)",
+     "title": "Biometric Attempt Limiting"
+    },
+    {
+     "id": "AC-7(4)",
+     "title": "Use of Alternate Authentication Factor"
+    },
+    {
+     "id": "AC-8",
+     "title": "System Use Notification",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AC-06",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AC-9",
+     "title": "Previous Logon Notification"
+    },
+    {
+     "id": "AC-9(1)",
+     "title": "Unsuccessful Logons"
+    },
+    {
+     "id": "AC-9(2)",
+     "title": "Successful and Unsuccessful Logons"
+    },
+    {
+     "id": "AC-9(3)",
+     "title": "Notification of Account Changes"
+    },
+    {
+     "id": "AC-9(4)",
+     "title": "Additional Logon Information"
+    },
+    {
+     "id": "AC-10",
+     "title": "Concurrent Session Control"
+    },
+    {
+     "id": "AC-11",
+     "title": "Device Lock",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AC-06",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AC-11(1)",
+     "title": "Pattern-hiding Displays",
+     "moderate": true
+    },
+    {
+     "id": "AC-12",
+     "title": "Session Termination",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AC-06",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AC-12(1)",
+     "title": "User-initiated Logouts"
+    },
+    {
+     "id": "AC-12(2)",
+     "title": "Termination Message"
+    },
+    {
+     "id": "AC-12(3)",
+     "title": "Timeout Warning Message"
+    },
+    {
+     "id": "AC-13",
+     "title": "Supervision and Review — Access Control",
+     "withdrawn": true
+    },
+    {
+     "id": "AC-14",
+     "title": "Permitted Actions Without Identification or Authentication",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AC-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AC-14(1)",
+     "title": "Necessary Uses",
+     "withdrawn": true
+    },
+    {
+     "id": "AC-15",
+     "title": "Automated Marking",
+     "withdrawn": true
+    },
+    {
+     "id": "AC-16",
+     "title": "Security and Privacy Attributes"
+    },
+    {
+     "id": "AC-16(1)",
+     "title": "Dynamic Attribute Association"
+    },
+    {
+     "id": "AC-16(2)",
+     "title": "Attribute Value Changes by Authorized Individuals"
+    },
+    {
+     "id": "AC-16(3)",
+     "title": "Maintenance of Attribute Associations by System"
+    },
+    {
+     "id": "AC-16(4)",
+     "title": "Association of Attributes by Authorized Individuals"
+    },
+    {
+     "id": "AC-16(5)",
+     "title": "Attribute Displays on Objects to Be Output"
+    },
+    {
+     "id": "AC-16(6)",
+     "title": "Maintenance of Attribute Association"
+    },
+    {
+     "id": "AC-16(7)",
+     "title": "Consistent Attribute Interpretation"
+    },
+    {
+     "id": "AC-16(8)",
+     "title": "Association Techniques and Technologies"
+    },
+    {
+     "id": "AC-16(9)",
+     "title": "Attribute Reassignment — Regrading Mechanisms"
+    },
+    {
+     "id": "AC-16(10)",
+     "title": "Attribute Configuration by Authorized Individuals"
+    },
+    {
+     "id": "AC-17",
+     "title": "Remote Access",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AC-07",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AC-17(1)",
+     "title": "Monitoring and Control",
+     "moderate": true
+    },
+    {
+     "id": "AC-17(2)",
+     "title": "Protection of Confidentiality and Integrity Using Encryption",
+     "moderate": true
+    },
+    {
+     "id": "AC-17(3)",
+     "title": "Managed Access Control Points",
+     "moderate": true
+    },
+    {
+     "id": "AC-17(4)",
+     "title": "Privileged Commands and Access",
+     "moderate": true
+    },
+    {
+     "id": "AC-17(5)",
+     "title": "Monitoring for Unauthorized Connections",
+     "withdrawn": true
+    },
+    {
+     "id": "AC-17(6)",
+     "title": "Protection of Mechanism Information"
+    },
+    {
+     "id": "AC-17(7)",
+     "title": "Additional Protection for Security Function Access",
+     "withdrawn": true
+    },
+    {
+     "id": "AC-17(8)",
+     "title": "Disable Nonsecure Network Protocols",
+     "withdrawn": true
+    },
+    {
+     "id": "AC-17(9)",
+     "title": "Disconnect or Disable Access"
+    },
+    {
+     "id": "AC-17(10)",
+     "title": "Authenticate Remote Commands"
+    },
+    {
+     "id": "AC-18",
+     "title": "Wireless Access",
+     "moderate": true,
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AC-18(1)",
+     "title": "Authentication and Encryption",
+     "moderate": true
+    },
+    {
+     "id": "AC-18(2)",
+     "title": "Monitoring Unauthorized Connections",
+     "withdrawn": true
+    },
+    {
+     "id": "AC-18(3)",
+     "title": "Disable Wireless Networking",
+     "moderate": true
+    },
+    {
+     "id": "AC-18(4)",
+     "title": "Restrict Configurations by Users"
+    },
+    {
+     "id": "AC-18(5)",
+     "title": "Antennas and Transmission Power Levels"
+    },
+    {
+     "id": "AC-19",
+     "title": "Access Control for Mobile Devices",
+     "moderate": true,
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AC-19(1)",
+     "title": "Use of Writable and Portable Storage Devices",
+     "withdrawn": true
+    },
+    {
+     "id": "AC-19(2)",
+     "title": "Use of Personally Owned Portable Storage Devices",
+     "withdrawn": true
+    },
+    {
+     "id": "AC-19(3)",
+     "title": "Use of Portable Storage Devices with No Identifiable Owner",
+     "withdrawn": true
+    },
+    {
+     "id": "AC-19(4)",
+     "title": "Restrictions for Classified Information"
+    },
+    {
+     "id": "AC-19(5)",
+     "title": "Full Device or Container-based Encryption",
+     "moderate": true
+    },
+    {
+     "id": "AC-20",
+     "title": "Use of External Systems",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AC-20(1)",
+     "title": "Limits on Authorized Use",
+     "moderate": true
+    },
+    {
+     "id": "AC-20(2)",
+     "title": "Portable Storage Devices — Restricted Use",
+     "moderate": true
+    },
+    {
+     "id": "AC-20(3)",
+     "title": "Non-organizationally Owned Systems — Restricted Use"
+    },
+    {
+     "id": "AC-20(4)",
+     "title": "Network Accessible Storage Devices — Prohibited Use"
+    },
+    {
+     "id": "AC-20(5)",
+     "title": "Portable Storage Devices — Prohibited Use"
+    },
+    {
+     "id": "AC-21",
+     "title": "Information Sharing",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AC-21(1)",
+     "title": "Automated Decision Support"
+    },
+    {
+     "id": "AC-21(2)",
+     "title": "Information Search and Retrieval"
+    },
+    {
+     "id": "AC-22",
+     "title": "Publicly Accessible Content",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AC-08",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AC-23",
+     "title": "Data Mining Protection"
+    },
+    {
+     "id": "AC-24",
+     "title": "Access Control Decisions"
+    },
+    {
+     "id": "AC-24(1)",
+     "title": "Transmit Access Authorization Information"
+    },
+    {
+     "id": "AC-24(2)",
+     "title": "No User or Process Identity"
+    },
+    {
+     "id": "AC-25",
+     "title": "Reference Monitor"
+    },
+    {
+     "id": "AT-1",
+     "title": "Policy and Procedures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AT-2",
+     "title": "Literacy Training and Awareness",
+     "moderate": true
+    },
+    {
+     "id": "AT-2(1)",
+     "title": "Practical Exercises"
+    },
+    {
+     "id": "AT-2(2)",
+     "title": "Insider Threat",
+     "moderate": true
+    },
+    {
+     "id": "AT-2(3)",
+     "title": "Social Engineering and Mining",
+     "moderate": true
+    },
+    {
+     "id": "AT-2(4)",
+     "title": "Suspicious Communications and Anomalous System Behavior"
+    },
+    {
+     "id": "AT-2(5)",
+     "title": "Advanced Persistent Threat"
+    },
+    {
+     "id": "AT-2(6)",
+     "title": "Cyber Threat Environment"
+    },
+    {
+     "id": "AT-3",
+     "title": "Role-based Training",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AT-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AT-3(1)",
+     "title": "Environmental Controls"
+    },
+    {
+     "id": "AT-3(2)",
+     "title": "Physical Security Controls"
+    },
+    {
+     "id": "AT-3(3)",
+     "title": "Practical Exercises"
+    },
+    {
+     "id": "AT-3(4)",
+     "title": "Suspicious Communications and Anomalous System Behavior",
+     "withdrawn": true
+    },
+    {
+     "id": "AT-3(5)",
+     "title": "Processing Personally Identifiable Information"
+    },
+    {
+     "id": "AT-4",
+     "title": "Training Records",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AT-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AT-5",
+     "title": "Contacts with Security Groups and Associations",
+     "withdrawn": true
+    },
+    {
+     "id": "AT-6",
+     "title": "Training Feedback"
+    },
+    {
+     "id": "AU-1",
+     "title": "Policy and Procedures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AU-2",
+     "title": "Event Logging",
+     "moderate": true
+    },
+    {
+     "id": "AU-2(1)",
+     "title": "Compilation of Audit Records from Multiple Sources",
+     "withdrawn": true
+    },
+    {
+     "id": "AU-2(2)",
+     "title": "Selection of Audit Events by Component",
+     "withdrawn": true
+    },
+    {
+     "id": "AU-2(3)",
+     "title": "Reviews and Updates",
+     "withdrawn": true
+    },
+    {
+     "id": "AU-2(4)",
+     "title": "Privileged Functions",
+     "withdrawn": true
+    },
+    {
+     "id": "AU-3",
+     "title": "Content of Audit Records",
+     "moderate": true
+    },
+    {
+     "id": "AU-3(1)",
+     "title": "Additional Audit Information",
+     "moderate": true
+    },
+    {
+     "id": "AU-3(2)",
+     "title": "Centralized Management of Planned Audit Record Content",
+     "withdrawn": true
+    },
+    {
+     "id": "AU-3(3)",
+     "title": "Limit Personally Identifiable Information Elements"
+    },
+    {
+     "id": "AU-4",
+     "title": "Audit Log Storage Capacity",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AU-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AU-4(1)",
+     "title": "Transfer to Alternate Storage"
+    },
+    {
+     "id": "AU-5",
+     "title": "Response to Audit Logging Process Failures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-CA-01",
+      "kind": "script",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "AU-5(1)",
+     "title": "Storage Capacity Warning"
+    },
+    {
+     "id": "AU-5(2)",
+     "title": "Real-time Alerts"
+    },
+    {
+     "id": "AU-5(3)",
+     "title": "Configurable Traffic Volume Thresholds"
+    },
+    {
+     "id": "AU-5(4)",
+     "title": "Shutdown on Failure"
+    },
+    {
+     "id": "AU-5(5)",
+     "title": "Alternate Audit Logging Capability"
+    },
+    {
+     "id": "AU-6",
+     "title": "Audit Record Review, Analysis, and Reporting",
+     "moderate": true
+    },
+    {
+     "id": "AU-6(1)",
+     "title": "Automated Process Integration",
+     "moderate": true
+    },
+    {
+     "id": "AU-6(2)",
+     "title": "Automated Security Alerts",
+     "withdrawn": true
+    },
+    {
+     "id": "AU-6(3)",
+     "title": "Correlate Audit Record Repositories",
+     "moderate": true
+    },
+    {
+     "id": "AU-6(4)",
+     "title": "Central Review and Analysis"
+    },
+    {
+     "id": "AU-6(5)",
+     "title": "Integrated Analysis of Audit Records"
+    },
+    {
+     "id": "AU-6(6)",
+     "title": "Correlation with Physical Monitoring"
+    },
+    {
+     "id": "AU-6(7)",
+     "title": "Permitted Actions"
+    },
+    {
+     "id": "AU-6(8)",
+     "title": "Full Text Analysis of Privileged Commands"
+    },
+    {
+     "id": "AU-6(9)",
+     "title": "Correlation with Information from Nontechnical Sources"
+    },
+    {
+     "id": "AU-6(10)",
+     "title": "Audit Level Adjustment",
+     "withdrawn": true
+    },
+    {
+     "id": "AU-7",
+     "title": "Audit Record Reduction and Report Generation",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AU-02",
+      "kind": "script",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "AU-7(1)",
+     "title": "Automatic Processing",
+     "moderate": true
+    },
+    {
+     "id": "AU-7(2)",
+     "title": "Automatic Sort and Search",
+     "withdrawn": true
+    },
+    {
+     "id": "AU-8",
+     "title": "Time Stamps",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AU-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AU-8(1)",
+     "title": "Synchronization with Authoritative Time Source",
+     "withdrawn": true
+    },
+    {
+     "id": "AU-8(2)",
+     "title": "Secondary Authoritative Time Source",
+     "withdrawn": true
+    },
+    {
+     "id": "AU-9",
+     "title": "Protection of Audit Information",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AU-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AU-9(1)",
+     "title": "Hardware Write-once Media"
+    },
+    {
+     "id": "AU-9(2)",
+     "title": "Store on Separate Physical Systems or Components"
+    },
+    {
+     "id": "AU-9(3)",
+     "title": "Cryptographic Protection"
+    },
+    {
+     "id": "AU-9(4)",
+     "title": "Access by Subset of Privileged Users",
+     "moderate": true
+    },
+    {
+     "id": "AU-9(5)",
+     "title": "Dual Authorization"
+    },
+    {
+     "id": "AU-9(6)",
+     "title": "Read-only Access"
+    },
+    {
+     "id": "AU-9(7)",
+     "title": "Store on Component with Different Operating System"
+    },
+    {
+     "id": "AU-10",
+     "title": "Non-repudiation"
+    },
+    {
+     "id": "AU-10(1)",
+     "title": "Association of Identities"
+    },
+    {
+     "id": "AU-10(2)",
+     "title": "Validate Binding of Information Producer Identity"
+    },
+    {
+     "id": "AU-10(3)",
+     "title": "Chain of Custody"
+    },
+    {
+     "id": "AU-10(4)",
+     "title": "Validate Binding of Information Reviewer Identity"
+    },
+    {
+     "id": "AU-10(5)",
+     "title": "Digital Signatures",
+     "withdrawn": true
+    },
+    {
+     "id": "AU-11",
+     "title": "Audit Record Retention",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AU-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "AU-11(1)",
+     "title": "Long-term Retrieval Capability"
+    },
+    {
+     "id": "AU-12",
+     "title": "Audit Record Generation",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AU-01",
+      "kind": "script",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "AU-12(1)",
+     "title": "System-wide and Time-correlated Audit Trail"
+    },
+    {
+     "id": "AU-12(2)",
+     "title": "Standardized Formats"
+    },
+    {
+     "id": "AU-12(3)",
+     "title": "Changes by Authorized Individuals"
+    },
+    {
+     "id": "AU-12(4)",
+     "title": "Query Parameter Audits of Personally Identifiable Information"
+    },
+    {
+     "id": "AU-13",
+     "title": "Monitoring for Information Disclosure"
+    },
+    {
+     "id": "AU-13(1)",
+     "title": "Use of Automated Tools"
+    },
+    {
+     "id": "AU-13(2)",
+     "title": "Review of Monitored Sites"
+    },
+    {
+     "id": "AU-13(3)",
+     "title": "Unauthorized Replication of Information"
+    },
+    {
+     "id": "AU-14",
+     "title": "Session Audit"
+    },
+    {
+     "id": "AU-14(1)",
+     "title": "System Start-up"
+    },
+    {
+     "id": "AU-14(2)",
+     "title": "Capture and Record Content",
+     "withdrawn": true
+    },
+    {
+     "id": "AU-14(3)",
+     "title": "Remote Viewing and Listening"
+    },
+    {
+     "id": "AU-15",
+     "title": "Alternate Audit Logging Capability",
+     "withdrawn": true
+    },
+    {
+     "id": "AU-16",
+     "title": "Cross-organizational Audit Logging"
+    },
+    {
+     "id": "AU-16(1)",
+     "title": "Identity Preservation"
+    },
+    {
+     "id": "AU-16(2)",
+     "title": "Sharing of Audit Information"
+    },
+    {
+     "id": "AU-16(3)",
+     "title": "Disassociability"
+    },
+    {
+     "id": "CA-1",
+     "title": "Policy and Procedures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CA-2",
+     "title": "Control Assessments",
+     "moderate": true,
+     "planned": {
+      "control": "BL-CA-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CA-2(1)",
+     "title": "Independent Assessors",
+     "moderate": true
+    },
+    {
+     "id": "CA-2(2)",
+     "title": "Specialized Assessments"
+    },
+    {
+     "id": "CA-2(3)",
+     "title": "Leveraging Results from External Organizations"
+    },
+    {
+     "id": "CA-3",
+     "title": "Information Exchange",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CA-3(1)",
+     "title": "Unclassified National Security System Connections",
+     "withdrawn": true
+    },
+    {
+     "id": "CA-3(2)",
+     "title": "Classified National Security System Connections",
+     "withdrawn": true
+    },
+    {
+     "id": "CA-3(3)",
+     "title": "Unclassified Non-national Security System Connections",
+     "withdrawn": true
+    },
+    {
+     "id": "CA-3(4)",
+     "title": "Connections to Public Networks",
+     "withdrawn": true
+    },
+    {
+     "id": "CA-3(5)",
+     "title": "Restrictions on External System Connections",
+     "withdrawn": true
+    },
+    {
+     "id": "CA-3(6)",
+     "title": "Transfer Authorizations"
+    },
+    {
+     "id": "CA-3(7)",
+     "title": "Transitive Information Exchanges"
+    },
+    {
+     "id": "CA-4",
+     "title": "Security Certification",
+     "withdrawn": true
+    },
+    {
+     "id": "CA-5",
+     "title": "Plan of Action and Milestones",
+     "moderate": true,
+     "planned": {
+      "control": "BL-CA-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CA-5(1)",
+     "title": "Automation Support for Accuracy and Currency"
+    },
+    {
+     "id": "CA-6",
+     "title": "Authorization",
+     "moderate": true,
+     "planned": {
+      "control": "BL-CA-03",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CA-6(1)",
+     "title": "Joint Authorization — Intra-organization"
+    },
+    {
+     "id": "CA-6(2)",
+     "title": "Joint Authorization — Inter-organization"
+    },
+    {
+     "id": "CA-7",
+     "title": "Continuous Monitoring",
+     "moderate": true
+    },
+    {
+     "id": "CA-7(1)",
+     "title": "Independent Assessment",
+     "moderate": true
+    },
+    {
+     "id": "CA-7(2)",
+     "title": "Types of Assessments",
+     "withdrawn": true
+    },
+    {
+     "id": "CA-7(3)",
+     "title": "Trend Analyses"
+    },
+    {
+     "id": "CA-7(4)",
+     "title": "Risk Monitoring",
+     "moderate": true
+    },
+    {
+     "id": "CA-7(5)",
+     "title": "Consistency Analysis"
+    },
+    {
+     "id": "CA-7(6)",
+     "title": "Automation Support for Monitoring"
+    },
+    {
+     "id": "CA-8",
+     "title": "Penetration Testing"
+    },
+    {
+     "id": "CA-8(1)",
+     "title": "Independent Penetration Testing Agent or Team"
+    },
+    {
+     "id": "CA-8(2)",
+     "title": "Red Team Exercises"
+    },
+    {
+     "id": "CA-8(3)",
+     "title": "Facility Penetration Testing"
+    },
+    {
+     "id": "CA-9",
+     "title": "Internal System Connections",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AC-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CA-9(1)",
+     "title": "Compliance Checks"
+    },
+    {
+     "id": "CM-1",
+     "title": "Policy and Procedures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CM-2",
+     "title": "Baseline Configuration",
+     "moderate": true
+    },
+    {
+     "id": "CM-2(1)",
+     "title": "Reviews and Updates",
+     "withdrawn": true
+    },
+    {
+     "id": "CM-2(2)",
+     "title": "Automation Support for Accuracy and Currency",
+     "moderate": true
+    },
+    {
+     "id": "CM-2(3)",
+     "title": "Retention of Previous Configurations",
+     "moderate": true
+    },
+    {
+     "id": "CM-2(4)",
+     "title": "Unauthorized Software",
+     "withdrawn": true
+    },
+    {
+     "id": "CM-2(5)",
+     "title": "Authorized Software",
+     "withdrawn": true
+    },
+    {
+     "id": "CM-2(6)",
+     "title": "Development and Test Environments"
+    },
+    {
+     "id": "CM-2(7)",
+     "title": "Configure Systems and Components for High-risk Areas",
+     "moderate": true
+    },
+    {
+     "id": "CM-3",
+     "title": "Configuration Change Control",
+     "moderate": true
+    },
+    {
+     "id": "CM-3(1)",
+     "title": "Automated Documentation, Notification, and Prohibition of Changes"
+    },
+    {
+     "id": "CM-3(2)",
+     "title": "Testing, Validation, and Documentation of Changes",
+     "moderate": true
+    },
+    {
+     "id": "CM-3(3)",
+     "title": "Automated Change Implementation"
+    },
+    {
+     "id": "CM-3(4)",
+     "title": "Security and Privacy Representatives",
+     "moderate": true
+    },
+    {
+     "id": "CM-3(5)",
+     "title": "Automated Security Response"
+    },
+    {
+     "id": "CM-3(6)",
+     "title": "Cryptography Management"
+    },
+    {
+     "id": "CM-3(7)",
+     "title": "Review System Changes"
+    },
+    {
+     "id": "CM-3(8)",
+     "title": "Prevent or Restrict Configuration Changes"
+    },
+    {
+     "id": "CM-4",
+     "title": "Impact Analyses",
+     "moderate": true
+    },
+    {
+     "id": "CM-4(1)",
+     "title": "Separate Test Environments"
+    },
+    {
+     "id": "CM-4(2)",
+     "title": "Verification of Controls",
+     "moderate": true
+    },
+    {
+     "id": "CM-5",
+     "title": "Access Restrictions for Change",
+     "moderate": true,
+     "planned": {
+      "control": "BL-CM-02",
+      "kind": "script",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "CM-5(1)",
+     "title": "Automated Access Enforcement and Audit Records"
+    },
+    {
+     "id": "CM-5(2)",
+     "title": "Review System Changes",
+     "withdrawn": true
+    },
+    {
+     "id": "CM-5(3)",
+     "title": "Signed Components",
+     "withdrawn": true
+    },
+    {
+     "id": "CM-5(4)",
+     "title": "Dual Authorization"
+    },
+    {
+     "id": "CM-5(5)",
+     "title": "Privilege Limitation for Production and Operation"
+    },
+    {
+     "id": "CM-5(6)",
+     "title": "Limit Library Privileges"
+    },
+    {
+     "id": "CM-5(7)",
+     "title": "Automatic Implementation of Security Safeguards",
+     "withdrawn": true
+    },
+    {
+     "id": "CM-6",
+     "title": "Configuration Settings",
+     "moderate": true
+    },
+    {
+     "id": "CM-6(1)",
+     "title": "Automated Management, Application, and Verification"
+    },
+    {
+     "id": "CM-6(2)",
+     "title": "Respond to Unauthorized Changes"
+    },
+    {
+     "id": "CM-6(3)",
+     "title": "Unauthorized Change Detection",
+     "withdrawn": true
+    },
+    {
+     "id": "CM-6(4)",
+     "title": "Conformance Demonstration",
+     "withdrawn": true
+    },
+    {
+     "id": "CM-7",
+     "title": "Least Functionality",
+     "moderate": true
+    },
+    {
+     "id": "CM-7(1)",
+     "title": "Periodic Review",
+     "moderate": true
+    },
+    {
+     "id": "CM-7(2)",
+     "title": "Prevent Program Execution",
+     "moderate": true
+    },
+    {
+     "id": "CM-7(3)",
+     "title": "Registration Compliance"
+    },
+    {
+     "id": "CM-7(4)",
+     "title": "Unauthorized Software — Deny-by-exception"
+    },
+    {
+     "id": "CM-7(5)",
+     "title": "Authorized Software — Allow-by-exception",
+     "moderate": true
+    },
+    {
+     "id": "CM-7(6)",
+     "title": "Confined Environments with Limited Privileges"
+    },
+    {
+     "id": "CM-7(7)",
+     "title": "Code Execution in Protected Environments"
+    },
+    {
+     "id": "CM-7(8)",
+     "title": "Binary or Machine Executable Code"
+    },
+    {
+     "id": "CM-7(9)",
+     "title": "Prohibiting The Use of Unauthorized Hardware"
+    },
+    {
+     "id": "CM-8",
+     "title": "System Component Inventory",
+     "moderate": true
+    },
+    {
+     "id": "CM-8(1)",
+     "title": "Updates During Installation and Removal",
+     "moderate": true
+    },
+    {
+     "id": "CM-8(2)",
+     "title": "Automated Maintenance"
+    },
+    {
+     "id": "CM-8(3)",
+     "title": "Automated Unauthorized Component Detection",
+     "moderate": true
+    },
+    {
+     "id": "CM-8(4)",
+     "title": "Accountability Information"
+    },
+    {
+     "id": "CM-8(5)",
+     "title": "No Duplicate Accounting of Components",
+     "withdrawn": true
+    },
+    {
+     "id": "CM-8(6)",
+     "title": "Assessed Configurations and Approved Deviations"
+    },
+    {
+     "id": "CM-8(7)",
+     "title": "Centralized Repository"
+    },
+    {
+     "id": "CM-8(8)",
+     "title": "Automated Location Tracking"
+    },
+    {
+     "id": "CM-8(9)",
+     "title": "Assignment of Components to Systems"
+    },
+    {
+     "id": "CM-9",
+     "title": "Configuration Management Plan",
+     "moderate": true,
+     "planned": {
+      "control": "BL-CM-01",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "CM-9(1)",
+     "title": "Assignment of Responsibility"
+    },
+    {
+     "id": "CM-10",
+     "title": "Software Usage Restrictions",
+     "moderate": true,
+     "planned": {
+      "control": "BL-CM-04",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CM-10(1)",
+     "title": "Open-source Software"
+    },
+    {
+     "id": "CM-11",
+     "title": "User-installed Software",
+     "moderate": true,
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CM-11(1)",
+     "title": "Alerts for Unauthorized Installations",
+     "withdrawn": true
+    },
+    {
+     "id": "CM-11(2)",
+     "title": "Software Installation with Privileged Status"
+    },
+    {
+     "id": "CM-11(3)",
+     "title": "Automated Enforcement and Monitoring"
+    },
+    {
+     "id": "CM-12",
+     "title": "Information Location",
+     "moderate": true,
+     "planned": {
+      "control": "BL-CM-05",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CM-12(1)",
+     "title": "Automated Tools to Support Information Location",
+     "moderate": true
+    },
+    {
+     "id": "CM-13",
+     "title": "Data Action Mapping"
+    },
+    {
+     "id": "CM-14",
+     "title": "Signed Components"
+    },
+    {
+     "id": "CP-1",
+     "title": "Policy and Procedures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CP-2",
+     "title": "Contingency Plan",
+     "moderate": true,
+     "planned": {
+      "control": "BL-CP-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CP-2(1)",
+     "title": "Coordinate with Related Plans",
+     "moderate": true
+    },
+    {
+     "id": "CP-2(2)",
+     "title": "Capacity Planning"
+    },
+    {
+     "id": "CP-2(3)",
+     "title": "Resume Mission and Business Functions",
+     "moderate": true
+    },
+    {
+     "id": "CP-2(4)",
+     "title": "Resume All Mission and Business Functions",
+     "withdrawn": true
+    },
+    {
+     "id": "CP-2(5)",
+     "title": "Continue Mission and Business Functions"
+    },
+    {
+     "id": "CP-2(6)",
+     "title": "Alternate Processing and Storage Sites"
+    },
+    {
+     "id": "CP-2(7)",
+     "title": "Coordinate with External Service Providers"
+    },
+    {
+     "id": "CP-2(8)",
+     "title": "Identify Critical Assets",
+     "moderate": true
+    },
+    {
+     "id": "CP-3",
+     "title": "Contingency Training",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AT-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CP-3(1)",
+     "title": "Simulated Events"
+    },
+    {
+     "id": "CP-3(2)",
+     "title": "Mechanisms Used in Training Environments"
+    },
+    {
+     "id": "CP-4",
+     "title": "Contingency Plan Testing",
+     "moderate": true,
+     "planned": {
+      "control": "BL-CP-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CP-4(1)",
+     "title": "Coordinate with Related Plans",
+     "moderate": true
+    },
+    {
+     "id": "CP-4(2)",
+     "title": "Alternate Processing Site"
+    },
+    {
+     "id": "CP-4(3)",
+     "title": "Automated Testing"
+    },
+    {
+     "id": "CP-4(4)",
+     "title": "Full Recovery and Reconstitution"
+    },
+    {
+     "id": "CP-4(5)",
+     "title": "Self-challenge"
+    },
+    {
+     "id": "CP-5",
+     "title": "Contingency Plan Update",
+     "withdrawn": true
+    },
+    {
+     "id": "CP-6",
+     "title": "Alternate Storage Site",
+     "moderate": true,
+     "planned": {
+      "control": "BL-CP-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CP-6(1)",
+     "title": "Separation from Primary Site",
+     "moderate": true
+    },
+    {
+     "id": "CP-6(2)",
+     "title": "Recovery Time and Recovery Point Objectives"
+    },
+    {
+     "id": "CP-6(3)",
+     "title": "Accessibility",
+     "moderate": true
+    },
+    {
+     "id": "CP-7",
+     "title": "Alternate Processing Site",
+     "moderate": true,
+     "planned": {
+      "control": "BL-CP-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CP-7(1)",
+     "title": "Separation from Primary Site",
+     "moderate": true
+    },
+    {
+     "id": "CP-7(2)",
+     "title": "Accessibility",
+     "moderate": true
+    },
+    {
+     "id": "CP-7(3)",
+     "title": "Priority of Service",
+     "moderate": true
+    },
+    {
+     "id": "CP-7(4)",
+     "title": "Preparation for Use"
+    },
+    {
+     "id": "CP-7(5)",
+     "title": "Equivalent Information Security Safeguards",
+     "withdrawn": true
+    },
+    {
+     "id": "CP-7(6)",
+     "title": "Inability to Return to Primary Site"
+    },
+    {
+     "id": "CP-8",
+     "title": "Telecommunications Services",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CP-8(1)",
+     "title": "Priority of Service Provisions",
+     "moderate": true
+    },
+    {
+     "id": "CP-8(2)",
+     "title": "Single Points of Failure",
+     "moderate": true
+    },
+    {
+     "id": "CP-8(3)",
+     "title": "Separation of Primary and Alternate Providers"
+    },
+    {
+     "id": "CP-8(4)",
+     "title": "Provider Contingency Plan"
+    },
+    {
+     "id": "CP-8(5)",
+     "title": "Alternate Telecommunication Service Testing"
+    },
+    {
+     "id": "CP-9",
+     "title": "System Backup",
+     "moderate": true
+    },
+    {
+     "id": "CP-9(1)",
+     "title": "Testing for Reliability and Integrity",
+     "moderate": true
+    },
+    {
+     "id": "CP-9(2)",
+     "title": "Test Restoration Using Sampling"
+    },
+    {
+     "id": "CP-9(3)",
+     "title": "Separate Storage for Critical Information"
+    },
+    {
+     "id": "CP-9(4)",
+     "title": "Protection from Unauthorized Modification",
+     "withdrawn": true
+    },
+    {
+     "id": "CP-9(5)",
+     "title": "Transfer to Alternate Storage Site"
+    },
+    {
+     "id": "CP-9(6)",
+     "title": "Redundant Secondary System"
+    },
+    {
+     "id": "CP-9(7)",
+     "title": "Dual Authorization for Deletion or Destruction"
+    },
+    {
+     "id": "CP-9(8)",
+     "title": "Cryptographic Protection",
+     "moderate": true
+    },
+    {
+     "id": "CP-10",
+     "title": "System Recovery and Reconstitution",
+     "moderate": true
+    },
+    {
+     "id": "CP-10(1)",
+     "title": "Contingency Plan Testing",
+     "withdrawn": true
+    },
+    {
+     "id": "CP-10(2)",
+     "title": "Transaction Recovery",
+     "moderate": true
+    },
+    {
+     "id": "CP-10(3)",
+     "title": "Compensating Security Controls",
+     "withdrawn": true
+    },
+    {
+     "id": "CP-10(4)",
+     "title": "Restore Within Time Period"
+    },
+    {
+     "id": "CP-10(5)",
+     "title": "Failover Capability",
+     "withdrawn": true
+    },
+    {
+     "id": "CP-10(6)",
+     "title": "Component Protection"
+    },
+    {
+     "id": "CP-11",
+     "title": "Alternate Communications Protocols"
+    },
+    {
+     "id": "CP-12",
+     "title": "Safe Mode"
+    },
+    {
+     "id": "CP-13",
+     "title": "Alternative Security Mechanisms"
+    },
+    {
+     "id": "IA-1",
+     "title": "Policy and Procedures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "IA-2",
+     "title": "Identification and Authentication (Organizational Users)",
+     "moderate": true
+    },
+    {
+     "id": "IA-2(1)",
+     "title": "Multi-factor Authentication to Privileged Accounts",
+     "moderate": true
+    },
+    {
+     "id": "IA-2(2)",
+     "title": "Multi-factor Authentication to Non-privileged Accounts",
+     "moderate": true
+    },
+    {
+     "id": "IA-2(3)",
+     "title": "Local Access to Privileged Accounts",
+     "withdrawn": true
+    },
+    {
+     "id": "IA-2(4)",
+     "title": "Local Access to Non-privileged Accounts",
+     "withdrawn": true
+    },
+    {
+     "id": "IA-2(5)",
+     "title": "Individual Authentication with Group Authentication"
+    },
+    {
+     "id": "IA-2(6)",
+     "title": "Access to Accounts —separate Device"
+    },
+    {
+     "id": "IA-2(7)",
+     "title": "Network Access to Non-privileged Accounts — Separate Device",
+     "withdrawn": true
+    },
+    {
+     "id": "IA-2(8)",
+     "title": "Access to Accounts — Replay Resistant",
+     "moderate": true
+    },
+    {
+     "id": "IA-2(9)",
+     "title": "Network Access to Non-privileged Accounts — Replay Resistant",
+     "withdrawn": true
+    },
+    {
+     "id": "IA-2(10)",
+     "title": "Single Sign-on"
+    },
+    {
+     "id": "IA-2(11)",
+     "title": "Remote Access — Separate Device",
+     "withdrawn": true
+    },
+    {
+     "id": "IA-2(12)",
+     "title": "Acceptance of PIV Credentials",
+     "moderate": true
+    },
+    {
+     "id": "IA-2(13)",
+     "title": "Out-of-band Authentication"
+    },
+    {
+     "id": "IA-3",
+     "title": "Device Identification and Authentication",
+     "moderate": true,
+     "planned": {
+      "control": "BL-IA-04",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "IA-3(1)",
+     "title": "Cryptographic Bidirectional Authentication"
+    },
+    {
+     "id": "IA-3(2)",
+     "title": "Cryptographic Bidirectional Network Authentication",
+     "withdrawn": true
+    },
+    {
+     "id": "IA-3(3)",
+     "title": "Dynamic Address Allocation"
+    },
+    {
+     "id": "IA-3(4)",
+     "title": "Device Attestation"
+    },
+    {
+     "id": "IA-4",
+     "title": "Identifier Management",
+     "moderate": true,
+     "planned": {
+      "control": "BL-IA-04",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "IA-4(1)",
+     "title": "Prohibit Account Identifiers as Public Identifiers"
+    },
+    {
+     "id": "IA-4(2)",
+     "title": "Supervisor Authorization",
+     "withdrawn": true
+    },
+    {
+     "id": "IA-4(3)",
+     "title": "Multiple Forms of Certification",
+     "withdrawn": true
+    },
+    {
+     "id": "IA-4(4)",
+     "title": "Identify User Status",
+     "moderate": true
+    },
+    {
+     "id": "IA-4(5)",
+     "title": "Dynamic Management"
+    },
+    {
+     "id": "IA-4(6)",
+     "title": "Cross-organization Management"
+    },
+    {
+     "id": "IA-4(7)",
+     "title": "In-person Registration",
+     "withdrawn": true
+    },
+    {
+     "id": "IA-4(8)",
+     "title": "Pairwise Pseudonymous Identifiers"
+    },
+    {
+     "id": "IA-4(9)",
+     "title": "Attribute Maintenance and Protection"
+    },
+    {
+     "id": "IA-5",
+     "title": "Authenticator Management",
+     "moderate": true
+    },
+    {
+     "id": "IA-5(1)",
+     "title": "Password-based Authentication",
+     "moderate": true
+    },
+    {
+     "id": "IA-5(2)",
+     "title": "Public Key-based Authentication",
+     "moderate": true
+    },
+    {
+     "id": "IA-5(3)",
+     "title": "In-person or Trusted External Party Registration",
+     "withdrawn": true
+    },
+    {
+     "id": "IA-5(4)",
+     "title": "Automated Support for Password Strength Determination",
+     "withdrawn": true
+    },
+    {
+     "id": "IA-5(5)",
+     "title": "Change Authenticators Prior to Delivery"
+    },
+    {
+     "id": "IA-5(6)",
+     "title": "Protection of Authenticators",
+     "moderate": true
+    },
+    {
+     "id": "IA-5(7)",
+     "title": "No Embedded Unencrypted Static Authenticators"
+    },
+    {
+     "id": "IA-5(8)",
+     "title": "Multiple System Accounts"
+    },
+    {
+     "id": "IA-5(9)",
+     "title": "Federated Credential Management"
+    },
+    {
+     "id": "IA-5(10)",
+     "title": "Dynamic Credential Binding"
+    },
+    {
+     "id": "IA-5(11)",
+     "title": "Hardware Token-based Authentication",
+     "withdrawn": true
+    },
+    {
+     "id": "IA-5(12)",
+     "title": "Biometric Authentication Performance"
+    },
+    {
+     "id": "IA-5(13)",
+     "title": "Expiration of Cached Authenticators"
+    },
+    {
+     "id": "IA-5(14)",
+     "title": "Managing Content of PKI Trust Stores"
+    },
+    {
+     "id": "IA-5(15)",
+     "title": "GSA-approved Products and Services"
+    },
+    {
+     "id": "IA-5(16)",
+     "title": "In-person or Trusted External Party Authenticator Issuance"
+    },
+    {
+     "id": "IA-5(17)",
+     "title": "Presentation Attack Detection for Biometric Authenticators"
+    },
+    {
+     "id": "IA-5(18)",
+     "title": "Password Managers"
+    },
+    {
+     "id": "IA-6",
+     "title": "Authentication Feedback",
+     "moderate": true,
+     "planned": {
+      "control": "BL-IA-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "IA-7",
+     "title": "Cryptographic Module Authentication",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SC-01",
+      "kind": "script",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "IA-8",
+     "title": "Identification and Authentication (Non-organizational Users)",
+     "moderate": true,
+     "planned": {
+      "control": "BL-IA-05",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "IA-8(1)",
+     "title": "Acceptance of PIV Credentials from Other Agencies",
+     "moderate": true
+    },
+    {
+     "id": "IA-8(2)",
+     "title": "Acceptance of External Authenticators",
+     "moderate": true
+    },
+    {
+     "id": "IA-8(3)",
+     "title": "Use of FICAM-approved Products",
+     "withdrawn": true
+    },
+    {
+     "id": "IA-8(4)",
+     "title": "Use of Defined Profiles",
+     "moderate": true
+    },
+    {
+     "id": "IA-8(5)",
+     "title": "Acceptance of PIV-I Credentials"
+    },
+    {
+     "id": "IA-8(6)",
+     "title": "Disassociability"
+    },
+    {
+     "id": "IA-9",
+     "title": "Service Identification and Authentication"
+    },
+    {
+     "id": "IA-9(1)",
+     "title": "Information Exchange",
+     "withdrawn": true
+    },
+    {
+     "id": "IA-9(2)",
+     "title": "Transmission of Decisions",
+     "withdrawn": true
+    },
+    {
+     "id": "IA-10",
+     "title": "Adaptive Authentication"
+    },
+    {
+     "id": "IA-11",
+     "title": "Re-authentication",
+     "moderate": true,
+     "planned": {
+      "control": "BL-IA-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "IA-12",
+     "title": "Identity Proofing",
+     "moderate": true,
+     "planned": {
+      "control": "BL-IA-05",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "IA-12(1)",
+     "title": "Supervisor Authorization"
+    },
+    {
+     "id": "IA-12(2)",
+     "title": "Identity Evidence",
+     "moderate": true
+    },
+    {
+     "id": "IA-12(3)",
+     "title": "Identity Evidence Validation and Verification",
+     "moderate": true
+    },
+    {
+     "id": "IA-12(4)",
+     "title": "In-person Validation and Verification"
+    },
+    {
+     "id": "IA-12(5)",
+     "title": "Address Confirmation",
+     "moderate": true
+    },
+    {
+     "id": "IA-12(6)",
+     "title": "Accept Externally-proofed Identities"
+    },
+    {
+     "id": "IA-13",
+     "title": "Identity Providers and Authorization Servers"
+    },
+    {
+     "id": "IA-13(1)",
+     "title": "Protection of Cryptographic Keys"
+    },
+    {
+     "id": "IA-13(2)",
+     "title": "Verification of Identity Assertions and Access Tokens"
+    },
+    {
+     "id": "IA-13(3)",
+     "title": "Token Management"
+    },
+    {
+     "id": "IR-1",
+     "title": "Policy and Procedures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "IR-2",
+     "title": "Incident Response Training",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AT-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "IR-2(1)",
+     "title": "Simulated Events"
+    },
+    {
+     "id": "IR-2(2)",
+     "title": "Automated Training Environments"
+    },
+    {
+     "id": "IR-2(3)",
+     "title": "Breach"
+    },
+    {
+     "id": "IR-3",
+     "title": "Incident Response Testing",
+     "moderate": true,
+     "planned": {
+      "control": "BL-IR-01",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "IR-3(1)",
+     "title": "Automated Testing"
+    },
+    {
+     "id": "IR-3(2)",
+     "title": "Coordination with Related Plans",
+     "moderate": true
+    },
+    {
+     "id": "IR-3(3)",
+     "title": "Continuous Improvement"
+    },
+    {
+     "id": "IR-4",
+     "title": "Incident Handling",
+     "moderate": true
+    },
+    {
+     "id": "IR-4(1)",
+     "title": "Automated Incident Handling Processes",
+     "moderate": true
+    },
+    {
+     "id": "IR-4(2)",
+     "title": "Dynamic Reconfiguration"
+    },
+    {
+     "id": "IR-4(3)",
+     "title": "Continuity of Operations"
+    },
+    {
+     "id": "IR-4(4)",
+     "title": "Information Correlation"
+    },
+    {
+     "id": "IR-4(5)",
+     "title": "Automatic Disabling of System"
+    },
+    {
+     "id": "IR-4(6)",
+     "title": "Insider Threats"
+    },
+    {
+     "id": "IR-4(7)",
+     "title": "Insider Threats — Intra-organization Coordination"
+    },
+    {
+     "id": "IR-4(8)",
+     "title": "Correlation with External Organizations"
+    },
+    {
+     "id": "IR-4(9)",
+     "title": "Dynamic Response Capability"
+    },
+    {
+     "id": "IR-4(10)",
+     "title": "Supply Chain Coordination"
+    },
+    {
+     "id": "IR-4(11)",
+     "title": "Integrated Incident Response Team"
+    },
+    {
+     "id": "IR-4(12)",
+     "title": "Malicious Code and Forensic Analysis"
+    },
+    {
+     "id": "IR-4(13)",
+     "title": "Behavior Analysis"
+    },
+    {
+     "id": "IR-4(14)",
+     "title": "Security Operations Center"
+    },
+    {
+     "id": "IR-4(15)",
+     "title": "Public Relations and Reputation Repair"
+    },
+    {
+     "id": "IR-5",
+     "title": "Incident Monitoring",
+     "moderate": true
+    },
+    {
+     "id": "IR-5(1)",
+     "title": "Automated Tracking, Data Collection, and Analysis"
+    },
+    {
+     "id": "IR-6",
+     "title": "Incident Reporting",
+     "moderate": true,
+     "planned": {
+      "control": "BL-IR-03",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "IR-6(1)",
+     "title": "Automated Reporting",
+     "moderate": true
+    },
+    {
+     "id": "IR-6(2)",
+     "title": "Vulnerabilities Related to Incidents"
+    },
+    {
+     "id": "IR-6(3)",
+     "title": "Supply Chain Coordination",
+     "moderate": true
+    },
+    {
+     "id": "IR-7",
+     "title": "Incident Response Assistance",
+     "moderate": true,
+     "planned": {
+      "control": "BL-IR-03",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "IR-7(1)",
+     "title": "Automation Support for Availability of Information and Support",
+     "moderate": true
+    },
+    {
+     "id": "IR-7(2)",
+     "title": "Coordination with External Providers"
+    },
+    {
+     "id": "IR-8",
+     "title": "Incident Response Plan",
+     "moderate": true
+    },
+    {
+     "id": "IR-8(1)",
+     "title": "Breaches"
+    },
+    {
+     "id": "IR-9",
+     "title": "Information Spillage Response"
+    },
+    {
+     "id": "IR-9(1)",
+     "title": "Responsible Personnel",
+     "withdrawn": true
+    },
+    {
+     "id": "IR-9(2)",
+     "title": "Training"
+    },
+    {
+     "id": "IR-9(3)",
+     "title": "Post-spill Operations"
+    },
+    {
+     "id": "IR-9(4)",
+     "title": "Exposure to Unauthorized Personnel"
+    },
+    {
+     "id": "IR-10",
+     "title": "Integrated Information Security Analysis Team",
+     "withdrawn": true
+    },
+    {
+     "id": "MA-1",
+     "title": "Policy and Procedures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MA-2",
+     "title": "Controlled Maintenance",
+     "moderate": true,
+     "planned": {
+      "control": "BL-MA-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MA-2(1)",
+     "title": "Record Content",
+     "withdrawn": true
+    },
+    {
+     "id": "MA-2(2)",
+     "title": "Automated Maintenance Activities"
+    },
+    {
+     "id": "MA-3",
+     "title": "Maintenance Tools",
+     "moderate": true,
+     "planned": {
+      "control": "BL-MA-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MA-3(1)",
+     "title": "Inspect Tools",
+     "moderate": true
+    },
+    {
+     "id": "MA-3(2)",
+     "title": "Inspect Media",
+     "moderate": true
+    },
+    {
+     "id": "MA-3(3)",
+     "title": "Prevent Unauthorized Removal",
+     "moderate": true
+    },
+    {
+     "id": "MA-3(4)",
+     "title": "Restricted Tool Use"
+    },
+    {
+     "id": "MA-3(5)",
+     "title": "Execution with Privilege"
+    },
+    {
+     "id": "MA-3(6)",
+     "title": "Software Updates and Patches"
+    },
+    {
+     "id": "MA-4",
+     "title": "Nonlocal Maintenance",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AC-07",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MA-4(1)",
+     "title": "Logging and Review"
+    },
+    {
+     "id": "MA-4(2)",
+     "title": "Document Nonlocal Maintenance",
+     "withdrawn": true
+    },
+    {
+     "id": "MA-4(3)",
+     "title": "Comparable Security and Sanitization"
+    },
+    {
+     "id": "MA-4(4)",
+     "title": "Authentication and Separation of Maintenance Sessions"
+    },
+    {
+     "id": "MA-4(5)",
+     "title": "Approvals and Notifications"
+    },
+    {
+     "id": "MA-4(6)",
+     "title": "Cryptographic Protection"
+    },
+    {
+     "id": "MA-4(7)",
+     "title": "Disconnect Verification"
+    },
+    {
+     "id": "MA-5",
+     "title": "Maintenance Personnel",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PS-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MA-5(1)",
+     "title": "Individuals Without Appropriate Access"
+    },
+    {
+     "id": "MA-5(2)",
+     "title": "Security Clearances for Classified Systems"
+    },
+    {
+     "id": "MA-5(3)",
+     "title": "Citizenship Requirements for Classified Systems"
+    },
+    {
+     "id": "MA-5(4)",
+     "title": "Foreign Nationals"
+    },
+    {
+     "id": "MA-5(5)",
+     "title": "Non-system Maintenance"
+    },
+    {
+     "id": "MA-6",
+     "title": "Timely Maintenance",
+     "moderate": true,
+     "planned": {
+      "control": "BL-MA-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MA-6(1)",
+     "title": "Preventive Maintenance"
+    },
+    {
+     "id": "MA-6(2)",
+     "title": "Predictive Maintenance"
+    },
+    {
+     "id": "MA-6(3)",
+     "title": "Automated Support for Predictive Maintenance"
+    },
+    {
+     "id": "MA-7",
+     "title": "Field Maintenance"
+    },
+    {
+     "id": "MP-1",
+     "title": "Policy and Procedures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MP-2",
+     "title": "Media Access",
+     "moderate": true,
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MP-2(1)",
+     "title": "Automated Restricted Access",
+     "withdrawn": true
+    },
+    {
+     "id": "MP-2(2)",
+     "title": "Cryptographic Protection",
+     "withdrawn": true
+    },
+    {
+     "id": "MP-3",
+     "title": "Media Marking",
+     "moderate": true,
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MP-4",
+     "title": "Media Storage",
+     "moderate": true,
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MP-4(1)",
+     "title": "Cryptographic Protection",
+     "withdrawn": true
+    },
+    {
+     "id": "MP-4(2)",
+     "title": "Automated Restricted Access"
+    },
+    {
+     "id": "MP-5",
+     "title": "Media Transport",
+     "moderate": true,
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MP-5(1)",
+     "title": "Protection Outside of Controlled Areas",
+     "withdrawn": true
+    },
+    {
+     "id": "MP-5(2)",
+     "title": "Documentation of Activities",
+     "withdrawn": true
+    },
+    {
+     "id": "MP-5(3)",
+     "title": "Custodians"
+    },
+    {
+     "id": "MP-5(4)",
+     "title": "Cryptographic Protection",
+     "withdrawn": true
+    },
+    {
+     "id": "MP-6",
+     "title": "Media Sanitization",
+     "moderate": true,
+     "planned": {
+      "control": "BL-MP-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MP-6(1)",
+     "title": "Review, Approve, Track, Document, and Verify"
+    },
+    {
+     "id": "MP-6(2)",
+     "title": "Equipment Testing"
+    },
+    {
+     "id": "MP-6(3)",
+     "title": "Nondestructive Techniques"
+    },
+    {
+     "id": "MP-6(4)",
+     "title": "Controlled Unclassified Information",
+     "withdrawn": true
+    },
+    {
+     "id": "MP-6(5)",
+     "title": "Classified Information",
+     "withdrawn": true
+    },
+    {
+     "id": "MP-6(6)",
+     "title": "Media Destruction",
+     "withdrawn": true
+    },
+    {
+     "id": "MP-6(7)",
+     "title": "Dual Authorization"
+    },
+    {
+     "id": "MP-6(8)",
+     "title": "Remote Purging or Wiping of Information"
+    },
+    {
+     "id": "MP-7",
+     "title": "Media Use",
+     "moderate": true,
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MP-7(1)",
+     "title": "Prohibit Use Without Owner",
+     "withdrawn": true
+    },
+    {
+     "id": "MP-7(2)",
+     "title": "Prohibit Use of Sanitization-resistant Media"
+    },
+    {
+     "id": "MP-8",
+     "title": "Media Downgrading"
+    },
+    {
+     "id": "MP-8(1)",
+     "title": "Documentation of Process"
+    },
+    {
+     "id": "MP-8(2)",
+     "title": "Equipment Testing"
+    },
+    {
+     "id": "MP-8(3)",
+     "title": "Controlled Unclassified Information"
+    },
+    {
+     "id": "MP-8(4)",
+     "title": "Classified Information"
+    },
+    {
+     "id": "PE-1",
+     "title": "Policy and Procedures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PE-2",
+     "title": "Physical Access Authorizations",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PE-2(1)",
+     "title": "Access by Position or Role"
+    },
+    {
+     "id": "PE-2(2)",
+     "title": "Two Forms of Identification"
+    },
+    {
+     "id": "PE-2(3)",
+     "title": "Restrict Unescorted Access"
+    },
+    {
+     "id": "PE-3",
+     "title": "Physical Access Control",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PE-3(1)",
+     "title": "System Access"
+    },
+    {
+     "id": "PE-3(2)",
+     "title": "Facility and Systems"
+    },
+    {
+     "id": "PE-3(3)",
+     "title": "Continuous Guards"
+    },
+    {
+     "id": "PE-3(4)",
+     "title": "Lockable Casings"
+    },
+    {
+     "id": "PE-3(5)",
+     "title": "Tamper Protection"
+    },
+    {
+     "id": "PE-3(6)",
+     "title": "Facility Penetration Testing",
+     "withdrawn": true
+    },
+    {
+     "id": "PE-3(7)",
+     "title": "Physical Barriers"
+    },
+    {
+     "id": "PE-3(8)",
+     "title": "Access Control Vestibules"
+    },
+    {
+     "id": "PE-4",
+     "title": "Access Control for Transmission",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PE-5",
+     "title": "Access Control for Output Devices",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PE-5(1)",
+     "title": "Access to Output by Authorized Individuals",
+     "withdrawn": true
+    },
+    {
+     "id": "PE-5(2)",
+     "title": "Link to Individual Identity"
+    },
+    {
+     "id": "PE-5(3)",
+     "title": "Marking Output Devices",
+     "withdrawn": true
+    },
+    {
+     "id": "PE-6",
+     "title": "Monitoring Physical Access",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PE-6(1)",
+     "title": "Intrusion Alarms and Surveillance Equipment",
+     "moderate": true
+    },
+    {
+     "id": "PE-6(2)",
+     "title": "Automated Intrusion Recognition and Responses"
+    },
+    {
+     "id": "PE-6(3)",
+     "title": "Video Surveillance"
+    },
+    {
+     "id": "PE-6(4)",
+     "title": "Monitoring Physical Access to Systems"
+    },
+    {
+     "id": "PE-7",
+     "title": "Visitor Control",
+     "withdrawn": true
+    },
+    {
+     "id": "PE-8",
+     "title": "Visitor Access Records",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PE-8(1)",
+     "title": "Automated Records Maintenance and Review"
+    },
+    {
+     "id": "PE-8(2)",
+     "title": "Physical Access Records",
+     "withdrawn": true
+    },
+    {
+     "id": "PE-8(3)",
+     "title": "Limit Personally Identifiable Information Elements"
+    },
+    {
+     "id": "PE-9",
+     "title": "Power Equipment and Cabling",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PE-9(1)",
+     "title": "Redundant Cabling"
+    },
+    {
+     "id": "PE-9(2)",
+     "title": "Automatic Voltage Controls"
+    },
+    {
+     "id": "PE-10",
+     "title": "Emergency Shutoff",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PE-10(1)",
+     "title": "Accidental and Unauthorized Activation",
+     "withdrawn": true
+    },
+    {
+     "id": "PE-11",
+     "title": "Emergency Power",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PE-11(1)",
+     "title": "Alternate Power Supply — Minimal Operational Capability"
+    },
+    {
+     "id": "PE-11(2)",
+     "title": "Alternate Power Supply — Self-contained"
+    },
+    {
+     "id": "PE-12",
+     "title": "Emergency Lighting",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PE-12(1)",
+     "title": "Essential Mission and Business Functions"
+    },
+    {
+     "id": "PE-13",
+     "title": "Fire Protection",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PE-13(1)",
+     "title": "Detection Systems — Automatic Activation and Notification",
+     "moderate": true
+    },
+    {
+     "id": "PE-13(2)",
+     "title": "Suppression Systems — Automatic Activation and Notification"
+    },
+    {
+     "id": "PE-13(3)",
+     "title": "Automatic Fire Suppression",
+     "withdrawn": true
+    },
+    {
+     "id": "PE-13(4)",
+     "title": "Inspections"
+    },
+    {
+     "id": "PE-14",
+     "title": "Environmental Controls",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PE-14(1)",
+     "title": "Automatic Controls"
+    },
+    {
+     "id": "PE-14(2)",
+     "title": "Monitoring with Alarms and Notifications"
+    },
+    {
+     "id": "PE-15",
+     "title": "Water Damage Protection",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PE-15(1)",
+     "title": "Automation Support"
+    },
+    {
+     "id": "PE-16",
+     "title": "Delivery and Removal",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PE-17",
+     "title": "Alternate Work Site",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PE-18",
+     "title": "Location of System Components"
+    },
+    {
+     "id": "PE-18(1)",
+     "title": "Facility Site",
+     "withdrawn": true
+    },
+    {
+     "id": "PE-19",
+     "title": "Information Leakage"
+    },
+    {
+     "id": "PE-19(1)",
+     "title": "National Emissions Policies and Procedures"
+    },
+    {
+     "id": "PE-20",
+     "title": "Asset Monitoring and Tracking"
+    },
+    {
+     "id": "PE-21",
+     "title": "Electromagnetic Pulse Protection"
+    },
+    {
+     "id": "PE-22",
+     "title": "Component Marking"
+    },
+    {
+     "id": "PE-23",
+     "title": "Facility Location"
+    },
+    {
+     "id": "PL-1",
+     "title": "Policy and Procedures",
+     "moderate": true
+    },
+    {
+     "id": "PL-2",
+     "title": "System Security and Privacy Plans",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PL-2(1)",
+     "title": "Concept of Operations",
+     "withdrawn": true
+    },
+    {
+     "id": "PL-2(2)",
+     "title": "Functional Architecture",
+     "withdrawn": true
+    },
+    {
+     "id": "PL-2(3)",
+     "title": "Plan and Coordinate with Other Organizational Entities",
+     "withdrawn": true
+    },
+    {
+     "id": "PL-3",
+     "title": "System Security Plan Update",
+     "withdrawn": true
+    },
+    {
+     "id": "PL-4",
+     "title": "Rules of Behavior",
+     "moderate": true
+    },
+    {
+     "id": "PL-4(1)",
+     "title": "Social Media and External Site/Application Usage Restrictions",
+     "moderate": true
+    },
+    {
+     "id": "PL-5",
+     "title": "Privacy Impact Assessment",
+     "withdrawn": true
+    },
+    {
+     "id": "PL-6",
+     "title": "Security-related Activity Planning",
+     "withdrawn": true
+    },
+    {
+     "id": "PL-7",
+     "title": "Concept of Operations"
+    },
+    {
+     "id": "PL-8",
+     "title": "Security and Privacy Architectures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PL-8(1)",
+     "title": "Defense in Depth"
+    },
+    {
+     "id": "PL-8(2)",
+     "title": "Supplier Diversity"
+    },
+    {
+     "id": "PL-9",
+     "title": "Central Management"
+    },
+    {
+     "id": "PL-10",
+     "title": "Baseline Selection",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PL-11",
+     "title": "Baseline Tailoring",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PM-1",
+     "title": "Information Security Program Plan"
+    },
+    {
+     "id": "PM-2",
+     "title": "Information Security Program Leadership Role"
+    },
+    {
+     "id": "PM-3",
+     "title": "Information Security and Privacy Resources"
+    },
+    {
+     "id": "PM-4",
+     "title": "Plan of Action and Milestones Process"
+    },
+    {
+     "id": "PM-5",
+     "title": "System Inventory"
+    },
+    {
+     "id": "PM-5(1)",
+     "title": "Inventory of Personally Identifiable Information"
+    },
+    {
+     "id": "PM-6",
+     "title": "Measures of Performance"
+    },
+    {
+     "id": "PM-7",
+     "title": "Enterprise Architecture"
+    },
+    {
+     "id": "PM-7(1)",
+     "title": "Offloading"
+    },
+    {
+     "id": "PM-8",
+     "title": "Critical Infrastructure Plan"
+    },
+    {
+     "id": "PM-9",
+     "title": "Risk Management Strategy"
+    },
+    {
+     "id": "PM-10",
+     "title": "Authorization Process"
+    },
+    {
+     "id": "PM-11",
+     "title": "Mission and Business Process Definition"
+    },
+    {
+     "id": "PM-12",
+     "title": "Insider Threat Program"
+    },
+    {
+     "id": "PM-13",
+     "title": "Security and Privacy Workforce"
+    },
+    {
+     "id": "PM-14",
+     "title": "Testing, Training, and Monitoring"
+    },
+    {
+     "id": "PM-15",
+     "title": "Security and Privacy Groups and Associations"
+    },
+    {
+     "id": "PM-16",
+     "title": "Threat Awareness Program"
+    },
+    {
+     "id": "PM-16(1)",
+     "title": "Automated Means for Sharing Threat Intelligence"
+    },
+    {
+     "id": "PM-17",
+     "title": "Protecting Controlled Unclassified Information on External Systems"
+    },
+    {
+     "id": "PM-18",
+     "title": "Privacy Program Plan"
+    },
+    {
+     "id": "PM-19",
+     "title": "Privacy Program Leadership Role"
+    },
+    {
+     "id": "PM-20",
+     "title": "Dissemination of Privacy Program Information"
+    },
+    {
+     "id": "PM-20(1)",
+     "title": "Privacy Policies on Websites, Applications, and Digital Services"
+    },
+    {
+     "id": "PM-21",
+     "title": "Accounting of Disclosures"
+    },
+    {
+     "id": "PM-22",
+     "title": "Personally Identifiable Information Quality Management"
+    },
+    {
+     "id": "PM-23",
+     "title": "Data Governance Body"
+    },
+    {
+     "id": "PM-24",
+     "title": "Data Integrity Board"
+    },
+    {
+     "id": "PM-25",
+     "title": "Minimization of Personally Identifiable Information Used in Testing, Training, and Research"
+    },
+    {
+     "id": "PM-26",
+     "title": "Complaint Management"
+    },
+    {
+     "id": "PM-27",
+     "title": "Privacy Reporting"
+    },
+    {
+     "id": "PM-28",
+     "title": "Risk Framing"
+    },
+    {
+     "id": "PM-29",
+     "title": "Risk Management Program Leadership Roles"
+    },
+    {
+     "id": "PM-30",
+     "title": "Supply Chain Risk Management Strategy"
+    },
+    {
+     "id": "PM-30(1)",
+     "title": "Suppliers of Critical or Mission-essential Items"
+    },
+    {
+     "id": "PM-31",
+     "title": "Continuous Monitoring Strategy"
+    },
+    {
+     "id": "PM-32",
+     "title": "Purposing"
+    },
+    {
+     "id": "PS-1",
+     "title": "Policy and Procedures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PS-2",
+     "title": "Position Risk Designation",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PS-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PS-3",
+     "title": "Personnel Screening",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PS-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PS-3(1)",
+     "title": "Classified Information"
+    },
+    {
+     "id": "PS-3(2)",
+     "title": "Formal Indoctrination"
+    },
+    {
+     "id": "PS-3(3)",
+     "title": "Information Requiring Special Protective Measures"
+    },
+    {
+     "id": "PS-3(4)",
+     "title": "Citizenship Requirements"
+    },
+    {
+     "id": "PS-4",
+     "title": "Personnel Termination",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AC-01",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "PS-4(1)",
+     "title": "Post-employment Requirements"
+    },
+    {
+     "id": "PS-4(2)",
+     "title": "Automated Actions"
+    },
+    {
+     "id": "PS-5",
+     "title": "Personnel Transfer",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AC-01",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "PS-6",
+     "title": "Access Agreements",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PS-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PS-6(1)",
+     "title": "Information Requiring Special Protection",
+     "withdrawn": true
+    },
+    {
+     "id": "PS-6(2)",
+     "title": "Classified Information Requiring Special Protection"
+    },
+    {
+     "id": "PS-6(3)",
+     "title": "Post-employment Requirements"
+    },
+    {
+     "id": "PS-7",
+     "title": "External Personnel Security",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PS-8",
+     "title": "Personnel Sanctions",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PS-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PS-9",
+     "title": "Position Descriptions",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PS-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "PT-1",
+     "title": "Policy and Procedures"
+    },
+    {
+     "id": "PT-2",
+     "title": "Authority to Process Personally Identifiable Information"
+    },
+    {
+     "id": "PT-2(1)",
+     "title": "Data Tagging"
+    },
+    {
+     "id": "PT-2(2)",
+     "title": "Automation"
+    },
+    {
+     "id": "PT-3",
+     "title": "Personally Identifiable Information Processing Purposes"
+    },
+    {
+     "id": "PT-3(1)",
+     "title": "Data Tagging"
+    },
+    {
+     "id": "PT-3(2)",
+     "title": "Automation"
+    },
+    {
+     "id": "PT-4",
+     "title": "Consent"
+    },
+    {
+     "id": "PT-4(1)",
+     "title": "Tailored Consent"
+    },
+    {
+     "id": "PT-4(2)",
+     "title": "Just-in-time Consent"
+    },
+    {
+     "id": "PT-4(3)",
+     "title": "Revocation"
+    },
+    {
+     "id": "PT-5",
+     "title": "Privacy Notice"
+    },
+    {
+     "id": "PT-5(1)",
+     "title": "Just-in-time Notice"
+    },
+    {
+     "id": "PT-5(2)",
+     "title": "Privacy Act Statements"
+    },
+    {
+     "id": "PT-6",
+     "title": "System of Records Notice"
+    },
+    {
+     "id": "PT-6(1)",
+     "title": "Routine Uses"
+    },
+    {
+     "id": "PT-6(2)",
+     "title": "Exemption Rules"
+    },
+    {
+     "id": "PT-7",
+     "title": "Specific Categories of Personally Identifiable Information"
+    },
+    {
+     "id": "PT-7(1)",
+     "title": "Social Security Numbers"
+    },
+    {
+     "id": "PT-7(2)",
+     "title": "First Amendment Information"
+    },
+    {
+     "id": "PT-8",
+     "title": "Computer Matching Requirements"
+    },
+    {
+     "id": "RA-1",
+     "title": "Policy and Procedures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "RA-2",
+     "title": "Security Categorization",
+     "moderate": true,
+     "planned": {
+      "control": "BL-RA-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "RA-2(1)",
+     "title": "Impact-level Prioritization"
+    },
+    {
+     "id": "RA-3",
+     "title": "Risk Assessment",
+     "moderate": true,
+     "planned": {
+      "control": "BL-RA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "RA-3(1)",
+     "title": "Supply Chain Risk Assessment",
+     "moderate": true
+    },
+    {
+     "id": "RA-3(2)",
+     "title": "Use of All-source Intelligence"
+    },
+    {
+     "id": "RA-3(3)",
+     "title": "Dynamic Threat Awareness"
+    },
+    {
+     "id": "RA-3(4)",
+     "title": "Predictive Cyber Analytics"
+    },
+    {
+     "id": "RA-4",
+     "title": "Risk Assessment Update",
+     "withdrawn": true
+    },
+    {
+     "id": "RA-5",
+     "title": "Vulnerability Monitoring and Scanning",
+     "moderate": true
+    },
+    {
+     "id": "RA-5(1)",
+     "title": "Update Tool Capability",
+     "withdrawn": true
+    },
+    {
+     "id": "RA-5(2)",
+     "title": "Update Vulnerabilities to Be Scanned",
+     "moderate": true
+    },
+    {
+     "id": "RA-5(3)",
+     "title": "Breadth and Depth of Coverage"
+    },
+    {
+     "id": "RA-5(4)",
+     "title": "Discoverable Information"
+    },
+    {
+     "id": "RA-5(5)",
+     "title": "Privileged Access",
+     "moderate": true
+    },
+    {
+     "id": "RA-5(6)",
+     "title": "Automated Trend Analyses"
+    },
+    {
+     "id": "RA-5(7)",
+     "title": "Automated Detection and Notification of Unauthorized Components",
+     "withdrawn": true
+    },
+    {
+     "id": "RA-5(8)",
+     "title": "Review Historic Audit Logs"
+    },
+    {
+     "id": "RA-5(9)",
+     "title": "Penetration Testing and Analyses",
+     "withdrawn": true
+    },
+    {
+     "id": "RA-5(10)",
+     "title": "Correlate Scanning Information"
+    },
+    {
+     "id": "RA-5(11)",
+     "title": "Public Disclosure Program",
+     "moderate": true
+    },
+    {
+     "id": "RA-6",
+     "title": "Technical Surveillance Countermeasures Survey"
+    },
+    {
+     "id": "RA-7",
+     "title": "Risk Response",
+     "moderate": true,
+     "planned": {
+      "control": "BL-RA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "RA-8",
+     "title": "Privacy Impact Assessments"
+    },
+    {
+     "id": "RA-9",
+     "title": "Criticality Analysis",
+     "moderate": true,
+     "planned": {
+      "control": "BL-RA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "RA-10",
+     "title": "Threat Hunting"
+    },
+    {
+     "id": "SA-1",
+     "title": "Policy and Procedures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SA-2",
+     "title": "Allocation of Resources",
+     "moderate": true,
+     "planned": {
+      "control": "BL-GV-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SA-3",
+     "title": "System Development Life Cycle",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SA-3(1)",
+     "title": "Manage Preproduction Environment"
+    },
+    {
+     "id": "SA-3(2)",
+     "title": "Use of Live or Operational Data"
+    },
+    {
+     "id": "SA-3(3)",
+     "title": "Technology Refresh"
+    },
+    {
+     "id": "SA-4",
+     "title": "Acquisition Process",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SR-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SA-4(1)",
+     "title": "Functional Properties of Controls",
+     "moderate": true
+    },
+    {
+     "id": "SA-4(2)",
+     "title": "Design and Implementation Information for Controls",
+     "moderate": true
+    },
+    {
+     "id": "SA-4(3)",
+     "title": "Development Methods, Techniques, and Practices"
+    },
+    {
+     "id": "SA-4(4)",
+     "title": "Assignment of Components to Systems",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-4(5)",
+     "title": "System, Component, and Service Configurations"
+    },
+    {
+     "id": "SA-4(6)",
+     "title": "Use of Information Assurance Products"
+    },
+    {
+     "id": "SA-4(7)",
+     "title": "NIAP-approved Protection Profiles "
+    },
+    {
+     "id": "SA-4(8)",
+     "title": "Continuous Monitoring Plan for Controls"
+    },
+    {
+     "id": "SA-4(9)",
+     "title": "Functions, Ports, Protocols, and Services in Use",
+     "moderate": true
+    },
+    {
+     "id": "SA-4(10)",
+     "title": "Use of Approved PIV Products",
+     "moderate": true
+    },
+    {
+     "id": "SA-4(11)",
+     "title": "System of Records"
+    },
+    {
+     "id": "SA-4(12)",
+     "title": "Data Ownership"
+    },
+    {
+     "id": "SA-5",
+     "title": "System Documentation",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SA-04",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SA-5(1)",
+     "title": "Functional Properties of Security Controls",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-5(2)",
+     "title": "Security-relevant External System Interfaces",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-5(3)",
+     "title": "High-level Design",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-5(4)",
+     "title": "Low-level Design",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-5(5)",
+     "title": "Source Code",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-6",
+     "title": "Software Usage Restrictions",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-7",
+     "title": "User-installed Software",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-8",
+     "title": "Security and Privacy Engineering Principles",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SA-8(1)",
+     "title": "Clear Abstractions"
+    },
+    {
+     "id": "SA-8(2)",
+     "title": "Least Common Mechanism"
+    },
+    {
+     "id": "SA-8(3)",
+     "title": "Modularity and Layering"
+    },
+    {
+     "id": "SA-8(4)",
+     "title": "Partially Ordered Dependencies"
+    },
+    {
+     "id": "SA-8(5)",
+     "title": "Efficiently Mediated Access"
+    },
+    {
+     "id": "SA-8(6)",
+     "title": "Minimized Sharing"
+    },
+    {
+     "id": "SA-8(7)",
+     "title": "Reduced Complexity"
+    },
+    {
+     "id": "SA-8(8)",
+     "title": "Secure Evolvability"
+    },
+    {
+     "id": "SA-8(9)",
+     "title": "Trusted Components"
+    },
+    {
+     "id": "SA-8(10)",
+     "title": "Hierarchical Trust"
+    },
+    {
+     "id": "SA-8(11)",
+     "title": "Inverse Modification Threshold"
+    },
+    {
+     "id": "SA-8(12)",
+     "title": "Hierarchical Protection"
+    },
+    {
+     "id": "SA-8(13)",
+     "title": "Minimized Security Elements"
+    },
+    {
+     "id": "SA-8(14)",
+     "title": "Least Privilege"
+    },
+    {
+     "id": "SA-8(15)",
+     "title": "Predicate Permission"
+    },
+    {
+     "id": "SA-8(16)",
+     "title": "Self-reliant Trustworthiness"
+    },
+    {
+     "id": "SA-8(17)",
+     "title": "Secure Distributed Composition"
+    },
+    {
+     "id": "SA-8(18)",
+     "title": "Trusted Communications Channels"
+    },
+    {
+     "id": "SA-8(19)",
+     "title": "Continuous Protection"
+    },
+    {
+     "id": "SA-8(20)",
+     "title": "Secure Metadata Management"
+    },
+    {
+     "id": "SA-8(21)",
+     "title": "Self-analysis"
+    },
+    {
+     "id": "SA-8(22)",
+     "title": "Accountability and Traceability"
+    },
+    {
+     "id": "SA-8(23)",
+     "title": "Secure Defaults"
+    },
+    {
+     "id": "SA-8(24)",
+     "title": "Secure Failure and Recovery"
+    },
+    {
+     "id": "SA-8(25)",
+     "title": "Economic Security"
+    },
+    {
+     "id": "SA-8(26)",
+     "title": "Performance Security"
+    },
+    {
+     "id": "SA-8(27)",
+     "title": "Human Factored Security"
+    },
+    {
+     "id": "SA-8(28)",
+     "title": "Acceptable Security"
+    },
+    {
+     "id": "SA-8(29)",
+     "title": "Repeatable and Documented Procedures"
+    },
+    {
+     "id": "SA-8(30)",
+     "title": "Procedural Rigor"
+    },
+    {
+     "id": "SA-8(31)",
+     "title": "Secure System Modification"
+    },
+    {
+     "id": "SA-8(32)",
+     "title": "Sufficient Documentation"
+    },
+    {
+     "id": "SA-8(33)",
+     "title": "Minimization"
+    },
+    {
+     "id": "SA-9",
+     "title": "External System Services",
+     "moderate": true
+    },
+    {
+     "id": "SA-9(1)",
+     "title": "Risk Assessments and Organizational Approvals"
+    },
+    {
+     "id": "SA-9(2)",
+     "title": "Identification of Functions, Ports, Protocols, and Services",
+     "moderate": true
+    },
+    {
+     "id": "SA-9(3)",
+     "title": "Establish and Maintain Trust Relationship with Providers"
+    },
+    {
+     "id": "SA-9(4)",
+     "title": "Consistent Interests of Consumers and Providers"
+    },
+    {
+     "id": "SA-9(5)",
+     "title": "Processing, Storage, and Service Location"
+    },
+    {
+     "id": "SA-9(6)",
+     "title": "Organization-controlled Cryptographic Keys"
+    },
+    {
+     "id": "SA-9(7)",
+     "title": "Organization-controlled Integrity Checking"
+    },
+    {
+     "id": "SA-9(8)",
+     "title": "Processing and Storage Location — U.S. Jurisdiction"
+    },
+    {
+     "id": "SA-10",
+     "title": "Developer Configuration Management",
+     "moderate": true,
+     "planned": {
+      "control": "BL-CM-02",
+      "kind": "script",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "SA-10(1)",
+     "title": "Software and Firmware Integrity Verification"
+    },
+    {
+     "id": "SA-10(2)",
+     "title": "Alternative Configuration Management Processes"
+    },
+    {
+     "id": "SA-10(3)",
+     "title": "Hardware Integrity Verification"
+    },
+    {
+     "id": "SA-10(4)",
+     "title": "Trusted Generation"
+    },
+    {
+     "id": "SA-10(5)",
+     "title": "Mapping Integrity for Version Control"
+    },
+    {
+     "id": "SA-10(6)",
+     "title": "Trusted Distribution"
+    },
+    {
+     "id": "SA-10(7)",
+     "title": "Security and Privacy Representatives"
+    },
+    {
+     "id": "SA-11",
+     "title": "Developer Testing and Evaluation",
+     "moderate": true
+    },
+    {
+     "id": "SA-11(1)",
+     "title": "Static Code Analysis"
+    },
+    {
+     "id": "SA-11(2)",
+     "title": "Threat Modeling and Vulnerability Analyses"
+    },
+    {
+     "id": "SA-11(3)",
+     "title": "Independent Verification of Assessment Plans and Evidence"
+    },
+    {
+     "id": "SA-11(4)",
+     "title": "Manual Code Reviews"
+    },
+    {
+     "id": "SA-11(5)",
+     "title": "Penetration Testing"
+    },
+    {
+     "id": "SA-11(6)",
+     "title": "Attack Surface Reviews"
+    },
+    {
+     "id": "SA-11(7)",
+     "title": "Verify Scope of Testing and Evaluation"
+    },
+    {
+     "id": "SA-11(8)",
+     "title": "Dynamic Code Analysis"
+    },
+    {
+     "id": "SA-11(9)",
+     "title": "Interactive Application Security Testing"
+    },
+    {
+     "id": "SA-12",
+     "title": "Supply Chain Protection",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-12(1)",
+     "title": "Acquisition Strategies / Tools / Methods",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-12(2)",
+     "title": "Supplier Reviews",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-12(3)",
+     "title": "Trusted Shipping and Warehousing",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-12(4)",
+     "title": "Diversity of Suppliers",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-12(5)",
+     "title": "Limitation of Harm",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-12(6)",
+     "title": "Minimizing Procurement Time",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-12(7)",
+     "title": "Assessments Prior to Selection / Acceptance / Update",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-12(8)",
+     "title": "Use of All-source Intelligence",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-12(9)",
+     "title": "Operations Security",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-12(10)",
+     "title": "Validate as Genuine and Not Altered",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-12(11)",
+     "title": "Penetration Testing / Analysis of Elements, Processes, and Actors",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-12(12)",
+     "title": "Inter-organizational Agreements",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-12(13)",
+     "title": "Critical Information System Components",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-12(14)",
+     "title": "Identity and Traceability",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-12(15)",
+     "title": "Processes to Address Weaknesses or Deficiencies",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-13",
+     "title": "Trustworthiness",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-14",
+     "title": "Criticality Analysis",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-14(1)",
+     "title": "Critical Components with No Viable Alternative Sourcing",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-15",
+     "title": "Development Process, Standards, and Tools",
+     "moderate": true
+    },
+    {
+     "id": "SA-15(1)",
+     "title": "Quality Metrics"
+    },
+    {
+     "id": "SA-15(2)",
+     "title": "Security and Privacy Tracking Tools"
+    },
+    {
+     "id": "SA-15(3)",
+     "title": "Criticality Analysis",
+     "moderate": true
+    },
+    {
+     "id": "SA-15(4)",
+     "title": "Threat Modeling and Vulnerability Analysis",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-15(5)",
+     "title": "Attack Surface Reduction"
+    },
+    {
+     "id": "SA-15(6)",
+     "title": "Continuous Improvement"
+    },
+    {
+     "id": "SA-15(7)",
+     "title": "Automated Vulnerability Analysis"
+    },
+    {
+     "id": "SA-15(8)",
+     "title": "Reuse of Threat and Vulnerability Information"
+    },
+    {
+     "id": "SA-15(9)",
+     "title": "Use of Live Data",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-15(10)",
+     "title": "Incident Response Plan"
+    },
+    {
+     "id": "SA-15(11)",
+     "title": "Archive System or Component"
+    },
+    {
+     "id": "SA-15(12)",
+     "title": "Minimize Personally Identifiable Information"
+    },
+    {
+     "id": "SA-15(13)",
+     "title": "Logging Syntax"
+    },
+    {
+     "id": "SA-16",
+     "title": "Developer-provided Training"
+    },
+    {
+     "id": "SA-17",
+     "title": "Developer Security and Privacy Architecture and Design"
+    },
+    {
+     "id": "SA-17(1)",
+     "title": "Formal Policy Model"
+    },
+    {
+     "id": "SA-17(2)",
+     "title": "Security-relevant Components"
+    },
+    {
+     "id": "SA-17(3)",
+     "title": "Formal Correspondence"
+    },
+    {
+     "id": "SA-17(4)",
+     "title": "Informal Correspondence"
+    },
+    {
+     "id": "SA-17(5)",
+     "title": "Conceptually Simple Design"
+    },
+    {
+     "id": "SA-17(6)",
+     "title": "Structure for Testing"
+    },
+    {
+     "id": "SA-17(7)",
+     "title": "Structure for Least Privilege"
+    },
+    {
+     "id": "SA-17(8)",
+     "title": "Orchestration"
+    },
+    {
+     "id": "SA-17(9)",
+     "title": "Design Diversity"
+    },
+    {
+     "id": "SA-18",
+     "title": "Tamper Resistance and Detection",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-18(1)",
+     "title": "Multiple Phases of System Development Life Cycle",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-18(2)",
+     "title": "Inspection of Systems or Components",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-19",
+     "title": "Component Authenticity",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-19(1)",
+     "title": "Anti-counterfeit Training",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-19(2)",
+     "title": "Configuration Control for Component Service and Repair",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-19(3)",
+     "title": "Component Disposal",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-19(4)",
+     "title": "Anti-counterfeit Scanning",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-20",
+     "title": "Customized Development of Critical Components"
+    },
+    {
+     "id": "SA-21",
+     "title": "Developer Screening"
+    },
+    {
+     "id": "SA-21(1)",
+     "title": "Validation of Screening",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-22",
+     "title": "Unsupported System Components",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SA-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SA-22(1)",
+     "title": "Alternative Sources for Continued Support",
+     "withdrawn": true
+    },
+    {
+     "id": "SA-23",
+     "title": "Specialization"
+    },
+    {
+     "id": "SA-24",
+     "title": "Design For Cyber Resiliency"
+    },
+    {
+     "id": "SC-1",
+     "title": "Policy and Procedures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SC-2",
+     "title": "Separation of System and User Functionality",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SC-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SC-2(1)",
+     "title": "Interfaces for Non-privileged Users"
+    },
+    {
+     "id": "SC-2(2)",
+     "title": "Disassociability"
+    },
+    {
+     "id": "SC-3",
+     "title": "Security Function Isolation"
+    },
+    {
+     "id": "SC-3(1)",
+     "title": "Hardware Separation"
+    },
+    {
+     "id": "SC-3(2)",
+     "title": "Access and Flow Control Functions"
+    },
+    {
+     "id": "SC-3(3)",
+     "title": "Minimize Nonsecurity Functionality"
+    },
+    {
+     "id": "SC-3(4)",
+     "title": "Module Coupling and Cohesiveness"
+    },
+    {
+     "id": "SC-3(5)",
+     "title": "Layered Structures"
+    },
+    {
+     "id": "SC-4",
+     "title": "Information in Shared System Resources",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SC-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SC-4(1)",
+     "title": "Security Levels",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-4(2)",
+     "title": "Multilevel or Periods Processing"
+    },
+    {
+     "id": "SC-5",
+     "title": "Denial-of-service Protection",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SC-05",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SC-5(1)",
+     "title": "Restrict Ability to Attack Other Systems"
+    },
+    {
+     "id": "SC-5(2)",
+     "title": "Capacity, Bandwidth, and Redundancy"
+    },
+    {
+     "id": "SC-5(3)",
+     "title": "Detection and Monitoring"
+    },
+    {
+     "id": "SC-6",
+     "title": "Resource Availability"
+    },
+    {
+     "id": "SC-7",
+     "title": "Boundary Protection",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SC-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SC-7(1)",
+     "title": "Physically Separated Subnetworks",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-7(2)",
+     "title": "Public Access",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-7(3)",
+     "title": "Access Points",
+     "moderate": true
+    },
+    {
+     "id": "SC-7(4)",
+     "title": "External Telecommunications Services",
+     "moderate": true
+    },
+    {
+     "id": "SC-7(5)",
+     "title": "Deny by Default — Allow by Exception",
+     "moderate": true
+    },
+    {
+     "id": "SC-7(6)",
+     "title": "Response to Recognized Failures",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-7(7)",
+     "title": "Split Tunneling for Remote Devices",
+     "moderate": true
+    },
+    {
+     "id": "SC-7(8)",
+     "title": "Route Traffic to Authenticated Proxy Servers",
+     "moderate": true
+    },
+    {
+     "id": "SC-7(9)",
+     "title": "Restrict Threatening Outgoing Communications Traffic"
+    },
+    {
+     "id": "SC-7(10)",
+     "title": "Prevent Exfiltration"
+    },
+    {
+     "id": "SC-7(11)",
+     "title": "Restrict Incoming Communications Traffic"
+    },
+    {
+     "id": "SC-7(12)",
+     "title": "Host-based Protection"
+    },
+    {
+     "id": "SC-7(13)",
+     "title": "Isolation of Security Tools, Mechanisms, and Support Components"
+    },
+    {
+     "id": "SC-7(14)",
+     "title": "Protect Against Unauthorized Physical Connections"
+    },
+    {
+     "id": "SC-7(15)",
+     "title": "Networked Privileged Accesses"
+    },
+    {
+     "id": "SC-7(16)",
+     "title": "Prevent Discovery of System Components"
+    },
+    {
+     "id": "SC-7(17)",
+     "title": "Automated Enforcement of Protocol Formats"
+    },
+    {
+     "id": "SC-7(18)",
+     "title": "Fail Secure"
+    },
+    {
+     "id": "SC-7(19)",
+     "title": "Block Communication from Non-organizationally Configured Hosts"
+    },
+    {
+     "id": "SC-7(20)",
+     "title": "Dynamic Isolation and Segregation"
+    },
+    {
+     "id": "SC-7(21)",
+     "title": "Isolation of System Components"
+    },
+    {
+     "id": "SC-7(22)",
+     "title": "Separate Subnets for Connecting to Different Security Domains"
+    },
+    {
+     "id": "SC-7(23)",
+     "title": "Disable Sender Feedback on Protocol Validation Failure"
+    },
+    {
+     "id": "SC-7(24)",
+     "title": "Personally Identifiable Information"
+    },
+    {
+     "id": "SC-7(25)",
+     "title": "Unclassified National Security System Connections"
+    },
+    {
+     "id": "SC-7(26)",
+     "title": "Classified National Security System Connections"
+    },
+    {
+     "id": "SC-7(27)",
+     "title": "Unclassified Non-national Security System Connections"
+    },
+    {
+     "id": "SC-7(28)",
+     "title": "Connections to Public Networks"
+    },
+    {
+     "id": "SC-7(29)",
+     "title": "Separate Subnets to Isolate Functions"
+    },
+    {
+     "id": "SC-8",
+     "title": "Transmission Confidentiality and Integrity",
+     "moderate": true
+    },
+    {
+     "id": "SC-8(1)",
+     "title": "Cryptographic Protection",
+     "moderate": true
+    },
+    {
+     "id": "SC-8(2)",
+     "title": "Pre- and Post-transmission Handling"
+    },
+    {
+     "id": "SC-8(3)",
+     "title": "Cryptographic Protection for Message Externals"
+    },
+    {
+     "id": "SC-8(4)",
+     "title": "Conceal or Randomize Communications"
+    },
+    {
+     "id": "SC-8(5)",
+     "title": "Protected Distribution System"
+    },
+    {
+     "id": "SC-9",
+     "title": "Transmission Confidentiality",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-10",
+     "title": "Network Disconnect",
+     "moderate": true,
+     "planned": {
+      "control": "BL-AC-06",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SC-11",
+     "title": "Trusted Path"
+    },
+    {
+     "id": "SC-11(1)",
+     "title": "Irrefutable Communications Path"
+    },
+    {
+     "id": "SC-12",
+     "title": "Cryptographic Key Establishment and Management",
+     "moderate": true
+    },
+    {
+     "id": "SC-12(1)",
+     "title": "Availability"
+    },
+    {
+     "id": "SC-12(2)",
+     "title": "Symmetric Keys"
+    },
+    {
+     "id": "SC-12(3)",
+     "title": "Asymmetric Keys"
+    },
+    {
+     "id": "SC-12(4)",
+     "title": "PKI Certificates",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-12(5)",
+     "title": "PKI Certificates / Hardware Tokens",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-12(6)",
+     "title": "Physical Control of Keys"
+    },
+    {
+     "id": "SC-13",
+     "title": "Cryptographic Protection",
+     "moderate": true
+    },
+    {
+     "id": "SC-13(1)",
+     "title": "FIPS-validated Cryptography",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-13(2)",
+     "title": "NSA-approved Cryptography",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-13(3)",
+     "title": "Individuals Without Formal Access Approvals",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-13(4)",
+     "title": "Digital Signatures",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-14",
+     "title": "Public Access Protections",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-15",
+     "title": "Collaborative Computing Devices and Applications",
+     "moderate": true,
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SC-15(1)",
+     "title": "Physical or Logical Disconnect"
+    },
+    {
+     "id": "SC-15(2)",
+     "title": "Blocking Inbound and Outbound Communications Traffic",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-15(3)",
+     "title": "Disabling and Removal in Secure Work Areas"
+    },
+    {
+     "id": "SC-15(4)",
+     "title": "Explicitly Indicate Current Participants"
+    },
+    {
+     "id": "SC-16",
+     "title": "Transmission of Security and Privacy Attributes"
+    },
+    {
+     "id": "SC-16(1)",
+     "title": "Integrity Verification"
+    },
+    {
+     "id": "SC-16(2)",
+     "title": "Anti-spoofing Mechanisms"
+    },
+    {
+     "id": "SC-16(3)",
+     "title": "Cryptographic Binding"
+    },
+    {
+     "id": "SC-17",
+     "title": "Public Key Infrastructure Certificates",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SC-06",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SC-18",
+     "title": "Mobile Code",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SC-04",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SC-18(1)",
+     "title": "Identify Unacceptable Code and Take Corrective Actions"
+    },
+    {
+     "id": "SC-18(2)",
+     "title": "Acquisition, Development, and Use"
+    },
+    {
+     "id": "SC-18(3)",
+     "title": "Prevent Downloading and Execution"
+    },
+    {
+     "id": "SC-18(4)",
+     "title": "Prevent Automatic Execution"
+    },
+    {
+     "id": "SC-18(5)",
+     "title": "Allow Execution Only in Confined Environments"
+    },
+    {
+     "id": "SC-19",
+     "title": "Voice Over Internet Protocol",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-20",
+     "title": "Secure Name/Address Resolution Service (Authoritative Source)",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SC-06",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SC-20(1)",
+     "title": "Child Subspaces",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-20(2)",
+     "title": "Data Origin and Integrity"
+    },
+    {
+     "id": "SC-21",
+     "title": "Secure Name/Address Resolution Service (Recursive or Caching Resolver)",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SC-06",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SC-21(1)",
+     "title": "Data Origin and Integrity",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-22",
+     "title": "Architecture and Provisioning for Name/Address Resolution Service",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SC-06",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SC-23",
+     "title": "Session Authenticity",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SC-04",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SC-23(1)",
+     "title": "Invalidate Session Identifiers at Logout"
+    },
+    {
+     "id": "SC-23(2)",
+     "title": "User-initiated Logouts and Message Displays",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-23(3)",
+     "title": "Unique System-generated Session Identifiers"
+    },
+    {
+     "id": "SC-23(4)",
+     "title": "Unique Session Identifiers with Randomization",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-23(5)",
+     "title": "Allowed Certificate Authorities"
+    },
+    {
+     "id": "SC-24",
+     "title": "Fail in Known State"
+    },
+    {
+     "id": "SC-25",
+     "title": "Thin Nodes"
+    },
+    {
+     "id": "SC-26",
+     "title": "Decoys"
+    },
+    {
+     "id": "SC-26(1)",
+     "title": "Detection of Malicious Code",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-27",
+     "title": "Platform-independent Applications"
+    },
+    {
+     "id": "SC-28",
+     "title": "Protection of Information at Rest",
+     "moderate": true
+    },
+    {
+     "id": "SC-28(1)",
+     "title": "Cryptographic Protection",
+     "moderate": true
+    },
+    {
+     "id": "SC-28(2)",
+     "title": "Offline Storage"
+    },
+    {
+     "id": "SC-28(3)",
+     "title": "Cryptographic Keys"
+    },
+    {
+     "id": "SC-29",
+     "title": "Heterogeneity"
+    },
+    {
+     "id": "SC-29(1)",
+     "title": "Virtualization Techniques"
+    },
+    {
+     "id": "SC-30",
+     "title": "Concealment and Misdirection"
+    },
+    {
+     "id": "SC-30(1)",
+     "title": "Virtualization Techniques",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-30(2)",
+     "title": "Randomness"
+    },
+    {
+     "id": "SC-30(3)",
+     "title": "Change Processing and Storage Locations"
+    },
+    {
+     "id": "SC-30(4)",
+     "title": "Misleading Information"
+    },
+    {
+     "id": "SC-30(5)",
+     "title": "Concealment of System Components"
+    },
+    {
+     "id": "SC-31",
+     "title": "Covert Channel Analysis"
+    },
+    {
+     "id": "SC-31(1)",
+     "title": "Test Covert Channels for Exploitability"
+    },
+    {
+     "id": "SC-31(2)",
+     "title": "Maximum Bandwidth"
+    },
+    {
+     "id": "SC-31(3)",
+     "title": "Measure Bandwidth in Operational Environments"
+    },
+    {
+     "id": "SC-32",
+     "title": "System Partitioning"
+    },
+    {
+     "id": "SC-32(1)",
+     "title": "Separate Physical Domains for Privileged Functions"
+    },
+    {
+     "id": "SC-33",
+     "title": "Transmission Preparation Integrity",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-34",
+     "title": "Non-modifiable Executable Programs"
+    },
+    {
+     "id": "SC-34(1)",
+     "title": "No Writable Storage"
+    },
+    {
+     "id": "SC-34(2)",
+     "title": "Integrity Protection on Read-only Media"
+    },
+    {
+     "id": "SC-34(3)",
+     "title": "Hardware-based Protection",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-35",
+     "title": "External Malicious Code Identification"
+    },
+    {
+     "id": "SC-36",
+     "title": "Distributed Processing and Storage"
+    },
+    {
+     "id": "SC-36(1)",
+     "title": "Polling Techniques"
+    },
+    {
+     "id": "SC-36(2)",
+     "title": "Synchronization"
+    },
+    {
+     "id": "SC-37",
+     "title": "Out-of-band Channels"
+    },
+    {
+     "id": "SC-37(1)",
+     "title": "Ensure Delivery and Transmission"
+    },
+    {
+     "id": "SC-38",
+     "title": "Operations Security"
+    },
+    {
+     "id": "SC-39",
+     "title": "Process Isolation",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SC-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SC-39(1)",
+     "title": "Hardware Separation"
+    },
+    {
+     "id": "SC-39(2)",
+     "title": "Separate Execution Domain Per Thread"
+    },
+    {
+     "id": "SC-40",
+     "title": "Wireless Link Protection"
+    },
+    {
+     "id": "SC-40(1)",
+     "title": "Electromagnetic Interference"
+    },
+    {
+     "id": "SC-40(2)",
+     "title": "Reduce Detection Potential"
+    },
+    {
+     "id": "SC-40(3)",
+     "title": "Imitative or Manipulative Communications Deception"
+    },
+    {
+     "id": "SC-40(4)",
+     "title": "Signal Parameter Identification"
+    },
+    {
+     "id": "SC-41",
+     "title": "Port and I/O Device Access"
+    },
+    {
+     "id": "SC-42",
+     "title": "Sensor Capability and Data"
+    },
+    {
+     "id": "SC-42(1)",
+     "title": "Reporting to Authorized Individuals or Roles"
+    },
+    {
+     "id": "SC-42(2)",
+     "title": "Authorized Use"
+    },
+    {
+     "id": "SC-42(3)",
+     "title": "Prohibit Use of Devices",
+     "withdrawn": true
+    },
+    {
+     "id": "SC-42(4)",
+     "title": "Notice of Collection"
+    },
+    {
+     "id": "SC-42(5)",
+     "title": "Collection Minimization"
+    },
+    {
+     "id": "SC-43",
+     "title": "Usage Restrictions"
+    },
+    {
+     "id": "SC-44",
+     "title": "Detonation Chambers"
+    },
+    {
+     "id": "SC-45",
+     "title": "System Time Synchronization"
+    },
+    {
+     "id": "SC-45(1)",
+     "title": "Synchronization with Authoritative Time Source"
+    },
+    {
+     "id": "SC-45(2)",
+     "title": "Secondary Authoritative Time Source"
+    },
+    {
+     "id": "SC-46",
+     "title": "Cross Domain Policy Enforcement"
+    },
+    {
+     "id": "SC-47",
+     "title": "Alternate Communications Paths"
+    },
+    {
+     "id": "SC-48",
+     "title": "Sensor Relocation"
+    },
+    {
+     "id": "SC-48(1)",
+     "title": "Dynamic Relocation of Sensors or Monitoring Capabilities"
+    },
+    {
+     "id": "SC-49",
+     "title": "Hardware-enforced Separation and Policy Enforcement"
+    },
+    {
+     "id": "SC-50",
+     "title": "Software-enforced Separation and Policy Enforcement"
+    },
+    {
+     "id": "SC-51",
+     "title": "Hardware-based Protection"
+    },
+    {
+     "id": "SI-1",
+     "title": "Policy and Procedures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SI-2",
+     "title": "Flaw Remediation",
+     "moderate": true
+    },
+    {
+     "id": "SI-2(1)",
+     "title": "Central Management",
+     "withdrawn": true
+    },
+    {
+     "id": "SI-2(2)",
+     "title": "Automated Flaw Remediation Status",
+     "moderate": true
+    },
+    {
+     "id": "SI-2(3)",
+     "title": "Time to Remediate Flaws and Benchmarks for Corrective Actions"
+    },
+    {
+     "id": "SI-2(4)",
+     "title": "Automated Patch Management Tools"
+    },
+    {
+     "id": "SI-2(5)",
+     "title": "Automatic Software and Firmware Updates"
+    },
+    {
+     "id": "SI-2(6)",
+     "title": "Removal of Previous Versions of Software and Firmware"
+    },
+    {
+     "id": "SI-2(7)",
+     "title": "Root Cause Analysis"
+    },
+    {
+     "id": "SI-3",
+     "title": "Malicious Code Protection",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SI-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SI-3(1)",
+     "title": "Central Management",
+     "withdrawn": true
+    },
+    {
+     "id": "SI-3(2)",
+     "title": "Automatic Updates",
+     "withdrawn": true
+    },
+    {
+     "id": "SI-3(3)",
+     "title": "Non-privileged Users",
+     "withdrawn": true
+    },
+    {
+     "id": "SI-3(4)",
+     "title": "Updates Only by Privileged Users"
+    },
+    {
+     "id": "SI-3(5)",
+     "title": "Portable Storage Devices",
+     "withdrawn": true
+    },
+    {
+     "id": "SI-3(6)",
+     "title": "Testing and Verification"
+    },
+    {
+     "id": "SI-3(7)",
+     "title": "Nonsignature-based Detection",
+     "withdrawn": true
+    },
+    {
+     "id": "SI-3(8)",
+     "title": "Detect Unauthorized Commands"
+    },
+    {
+     "id": "SI-3(9)",
+     "title": "Authenticate Remote Commands",
+     "withdrawn": true
+    },
+    {
+     "id": "SI-3(10)",
+     "title": "Malicious Code Analysis"
+    },
+    {
+     "id": "SI-4",
+     "title": "System Monitoring",
+     "moderate": true
+    },
+    {
+     "id": "SI-4(1)",
+     "title": "System-wide Intrusion Detection System"
+    },
+    {
+     "id": "SI-4(2)",
+     "title": "Automated Tools and Mechanisms for Real-time Analysis",
+     "moderate": true
+    },
+    {
+     "id": "SI-4(3)",
+     "title": "Automated Tool and Mechanism Integration"
+    },
+    {
+     "id": "SI-4(4)",
+     "title": "Inbound and Outbound Communications Traffic",
+     "moderate": true
+    },
+    {
+     "id": "SI-4(5)",
+     "title": "System-generated Alerts",
+     "moderate": true
+    },
+    {
+     "id": "SI-4(6)",
+     "title": "Restrict Non-privileged Users",
+     "withdrawn": true
+    },
+    {
+     "id": "SI-4(7)",
+     "title": "Automated Response to Suspicious Events"
+    },
+    {
+     "id": "SI-4(8)",
+     "title": "Protection of Monitoring Information",
+     "withdrawn": true
+    },
+    {
+     "id": "SI-4(9)",
+     "title": "Testing of Monitoring Tools and Mechanisms"
+    },
+    {
+     "id": "SI-4(10)",
+     "title": "Visibility of Encrypted Communications"
+    },
+    {
+     "id": "SI-4(11)",
+     "title": "Analyze Communications Traffic Anomalies"
+    },
+    {
+     "id": "SI-4(12)",
+     "title": "Automated Organization-generated Alerts"
+    },
+    {
+     "id": "SI-4(13)",
+     "title": "Analyze Traffic and Event Patterns"
+    },
+    {
+     "id": "SI-4(14)",
+     "title": "Wireless Intrusion Detection"
+    },
+    {
+     "id": "SI-4(15)",
+     "title": "Wireless to Wireline Communications"
+    },
+    {
+     "id": "SI-4(16)",
+     "title": "Correlate Monitoring Information"
+    },
+    {
+     "id": "SI-4(17)",
+     "title": "Integrated Situational Awareness"
+    },
+    {
+     "id": "SI-4(18)",
+     "title": "Analyze Traffic and Covert Exfiltration"
+    },
+    {
+     "id": "SI-4(19)",
+     "title": "Risk for Individuals"
+    },
+    {
+     "id": "SI-4(20)",
+     "title": "Privileged Users"
+    },
+    {
+     "id": "SI-4(21)",
+     "title": "Probationary Periods"
+    },
+    {
+     "id": "SI-4(22)",
+     "title": "Unauthorized Network Services"
+    },
+    {
+     "id": "SI-4(23)",
+     "title": "Host-based Devices"
+    },
+    {
+     "id": "SI-4(24)",
+     "title": "Indicators of Compromise"
+    },
+    {
+     "id": "SI-4(25)",
+     "title": "Optimize Network Traffic Analysis"
+    },
+    {
+     "id": "SI-5",
+     "title": "Security Alerts, Advisories, and Directives",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SI-01",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "SI-5(1)",
+     "title": "Automated Alerts and Advisories"
+    },
+    {
+     "id": "SI-6",
+     "title": "Security and Privacy Function Verification"
+    },
+    {
+     "id": "SI-6(1)",
+     "title": "Notification of Failed Security Tests",
+     "withdrawn": true
+    },
+    {
+     "id": "SI-6(2)",
+     "title": "Automation Support for Distributed Testing"
+    },
+    {
+     "id": "SI-6(3)",
+     "title": "Report Verification Results"
+    },
+    {
+     "id": "SI-7",
+     "title": "Software, Firmware, and Information Integrity",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SI-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SI-7(1)",
+     "title": "Integrity Checks",
+     "moderate": true
+    },
+    {
+     "id": "SI-7(2)",
+     "title": "Automated Notifications of Integrity Violations"
+    },
+    {
+     "id": "SI-7(3)",
+     "title": "Centrally Managed Integrity Tools"
+    },
+    {
+     "id": "SI-7(4)",
+     "title": "Tamper-evident Packaging",
+     "withdrawn": true
+    },
+    {
+     "id": "SI-7(5)",
+     "title": "Automated Response to Integrity Violations"
+    },
+    {
+     "id": "SI-7(6)",
+     "title": "Cryptographic Protection"
+    },
+    {
+     "id": "SI-7(7)",
+     "title": "Integration of Detection and Response",
+     "moderate": true
+    },
+    {
+     "id": "SI-7(8)",
+     "title": "Auditing Capability for Significant Events"
+    },
+    {
+     "id": "SI-7(9)",
+     "title": "Verify Boot Process"
+    },
+    {
+     "id": "SI-7(10)",
+     "title": "Protection of Boot Firmware"
+    },
+    {
+     "id": "SI-7(11)",
+     "title": "Confined Environments with Limited Privileges",
+     "withdrawn": true
+    },
+    {
+     "id": "SI-7(12)",
+     "title": "Integrity Verification"
+    },
+    {
+     "id": "SI-7(13)",
+     "title": "Code Execution in Protected Environments",
+     "withdrawn": true
+    },
+    {
+     "id": "SI-7(14)",
+     "title": "Binary or Machine Executable Code",
+     "withdrawn": true
+    },
+    {
+     "id": "SI-7(15)",
+     "title": "Code Authentication"
+    },
+    {
+     "id": "SI-7(16)",
+     "title": "Time Limit on Process Execution Without Supervision"
+    },
+    {
+     "id": "SI-7(17)",
+     "title": "Runtime Application Self-protection"
+    },
+    {
+     "id": "SI-8",
+     "title": "Spam Protection",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SI-04",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SI-8(1)",
+     "title": "Central Management",
+     "withdrawn": true
+    },
+    {
+     "id": "SI-8(2)",
+     "title": "Automatic Updates",
+     "moderate": true
+    },
+    {
+     "id": "SI-8(3)",
+     "title": "Continuous Learning Capability"
+    },
+    {
+     "id": "SI-9",
+     "title": "Information Input Restrictions",
+     "withdrawn": true
+    },
+    {
+     "id": "SI-10",
+     "title": "Information Input Validation",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SI-05",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SI-10(1)",
+     "title": "Manual Override Capability"
+    },
+    {
+     "id": "SI-10(2)",
+     "title": "Review and Resolve Errors"
+    },
+    {
+     "id": "SI-10(3)",
+     "title": "Predictable Behavior"
+    },
+    {
+     "id": "SI-10(4)",
+     "title": "Timing Interactions"
+    },
+    {
+     "id": "SI-10(5)",
+     "title": "Restrict Inputs to Trusted Sources and Approved Formats"
+    },
+    {
+     "id": "SI-10(6)",
+     "title": "Injection Prevention"
+    },
+    {
+     "id": "SI-11",
+     "title": "Error Handling",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SI-05",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SI-12",
+     "title": "Information Management and Retention",
+     "moderate": true
+    },
+    {
+     "id": "SI-12(1)",
+     "title": "Limit Personally Identifiable Information Elements"
+    },
+    {
+     "id": "SI-12(2)",
+     "title": "Minimize Personally Identifiable Information in Testing, Training, and Research"
+    },
+    {
+     "id": "SI-12(3)",
+     "title": "Information Disposal"
+    },
+    {
+     "id": "SI-13",
+     "title": "Predictable Failure Prevention"
+    },
+    {
+     "id": "SI-13(1)",
+     "title": "Transferring Component Responsibilities"
+    },
+    {
+     "id": "SI-13(2)",
+     "title": "Time Limit on Process Execution Without Supervision",
+     "withdrawn": true
+    },
+    {
+     "id": "SI-13(3)",
+     "title": "Manual Transfer Between Components"
+    },
+    {
+     "id": "SI-13(4)",
+     "title": "Standby Component Installation and Notification"
+    },
+    {
+     "id": "SI-13(5)",
+     "title": "Failover Capability"
+    },
+    {
+     "id": "SI-14",
+     "title": "Non-persistence"
+    },
+    {
+     "id": "SI-14(1)",
+     "title": "Refresh from Trusted Sources"
+    },
+    {
+     "id": "SI-14(2)",
+     "title": "Non-persistent Information"
+    },
+    {
+     "id": "SI-14(3)",
+     "title": "Non-persistent Connectivity"
+    },
+    {
+     "id": "SI-15",
+     "title": "Information Output Filtering"
+    },
+    {
+     "id": "SI-16",
+     "title": "Memory Protection",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SI-05",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SI-17",
+     "title": "Fail-safe Procedures"
+    },
+    {
+     "id": "SI-18",
+     "title": "Personally Identifiable Information Quality Operations"
+    },
+    {
+     "id": "SI-18(1)",
+     "title": "Automation Support"
+    },
+    {
+     "id": "SI-18(2)",
+     "title": "Data Tags"
+    },
+    {
+     "id": "SI-18(3)",
+     "title": "Collection"
+    },
+    {
+     "id": "SI-18(4)",
+     "title": "Individual Requests"
+    },
+    {
+     "id": "SI-18(5)",
+     "title": "Notice of Correction or Deletion"
+    },
+    {
+     "id": "SI-19",
+     "title": "De-identification"
+    },
+    {
+     "id": "SI-19(1)",
+     "title": "Collection"
+    },
+    {
+     "id": "SI-19(2)",
+     "title": "Archiving"
+    },
+    {
+     "id": "SI-19(3)",
+     "title": "Release"
+    },
+    {
+     "id": "SI-19(4)",
+     "title": "Removal, Masking, Encryption, Hashing, or Replacement of Direct Identifiers"
+    },
+    {
+     "id": "SI-19(5)",
+     "title": "Statistical Disclosure Control"
+    },
+    {
+     "id": "SI-19(6)",
+     "title": "Differential Privacy"
+    },
+    {
+     "id": "SI-19(7)",
+     "title": "Validated Algorithms and Software"
+    },
+    {
+     "id": "SI-19(8)",
+     "title": "Motivated Intruder"
+    },
+    {
+     "id": "SI-20",
+     "title": "Tainting"
+    },
+    {
+     "id": "SI-21",
+     "title": "Information Refresh"
+    },
+    {
+     "id": "SI-22",
+     "title": "Information Diversity"
+    },
+    {
+     "id": "SI-23",
+     "title": "Information Fragmentation"
+    },
+    {
+     "id": "SR-1",
+     "title": "Policy and Procedures",
+     "moderate": true,
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SR-2",
+     "title": "Supply Chain Risk Management Plan",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SR-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SR-2(1)",
+     "title": "Establish SCRM Team",
+     "moderate": true
+    },
+    {
+     "id": "SR-3",
+     "title": "Supply Chain Controls and Processes",
+     "moderate": true
+    },
+    {
+     "id": "SR-3(1)",
+     "title": "Diverse Supply Base"
+    },
+    {
+     "id": "SR-3(2)",
+     "title": "Limitation of Harm"
+    },
+    {
+     "id": "SR-3(3)",
+     "title": "Sub-tier Flow Down"
+    },
+    {
+     "id": "SR-4",
+     "title": "Provenance"
+    },
+    {
+     "id": "SR-4(1)",
+     "title": "Identity"
+    },
+    {
+     "id": "SR-4(2)",
+     "title": "Track and Trace"
+    },
+    {
+     "id": "SR-4(3)",
+     "title": "Validate as Genuine and Not Altered"
+    },
+    {
+     "id": "SR-4(4)",
+     "title": "Supply Chain Integrity — Pedigree"
+    },
+    {
+     "id": "SR-5",
+     "title": "Acquisition Strategies, Tools, and Methods",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SR-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SR-5(1)",
+     "title": "Adequate Supply"
+    },
+    {
+     "id": "SR-5(2)",
+     "title": "Assessments Prior to Selection, Acceptance, Modification, or Update"
+    },
+    {
+     "id": "SR-6",
+     "title": "Supplier Assessments and Reviews",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SR-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SR-6(1)",
+     "title": "Testing and Analysis"
+    },
+    {
+     "id": "SR-7",
+     "title": "Supply Chain Operations Security"
+    },
+    {
+     "id": "SR-8",
+     "title": "Notification Agreements",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SR-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SR-9",
+     "title": "Tamper Resistance and Detection"
+    },
+    {
+     "id": "SR-9(1)",
+     "title": "Multiple Stages of System Development Life Cycle"
+    },
+    {
+     "id": "SR-10",
+     "title": "Inspection of Systems or Components",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SI-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SR-11",
+     "title": "Component Authenticity",
+     "moderate": true,
+     "planned": {
+      "control": "BL-SI-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "SR-11(1)",
+     "title": "Anti-counterfeit Training",
+     "moderate": true
+    },
+    {
+     "id": "SR-11(2)",
+     "title": "Configuration Control for Component Service and Repair",
+     "moderate": true
+    },
+    {
+     "id": "SR-11(3)",
+     "title": "Anti-counterfeit Scanning"
+    },
+    {
+     "id": "SR-12",
+     "title": "Component Disposal",
+     "moderate": true,
+     "planned": {
+      "control": "BL-MP-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    }
+   ]
+  },
+  "nist_800_171_r3": {
+   "name": "NIST SP 800-171 Rev. 3",
+   "source": "NIST OSCAL content, usnistgov/oscal-content@f0de6d8d8c05",
+   "counted": "requirements not withdrawn",
+   "requirements": [
+    {
+     "id": "03.01.01",
+     "title": "Account Management"
+    },
+    {
+     "id": "03.01.02",
+     "title": "Access Enforcement"
+    },
+    {
+     "id": "03.01.03",
+     "title": "Information Flow Enforcement",
+     "planned": {
+      "control": "BL-AC-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.01.04",
+     "title": "Separation of Duties",
+     "planned": {
+      "control": "BL-AC-04",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.01.05",
+     "title": "Least Privilege"
+    },
+    {
+     "id": "03.01.06",
+     "title": "Least Privilege – Privileged Accounts",
+     "planned": {
+      "control": "BL-AC-05",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.01.07",
+     "title": "Least Privilege – Privileged Functions",
+     "planned": {
+      "control": "BL-AC-05",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.01.08",
+     "title": "Unsuccessful Logon Attempts",
+     "planned": {
+      "control": "BL-IA-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.01.09",
+     "title": "System Use Notification",
+     "planned": {
+      "control": "BL-AC-06",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.01.10",
+     "title": "Device Lock",
+     "planned": {
+      "control": "BL-AC-06",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.01.11",
+     "title": "Session Termination",
+     "planned": {
+      "control": "BL-AC-06",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.01.12",
+     "title": "Remote Access",
+     "planned": {
+      "control": "BL-AC-07",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.01.13",
+     "title": "03.01.13",
+     "withdrawn": true
+    },
+    {
+     "id": "03.01.14",
+     "title": "03.01.14",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.01.12"
+     ]
+    },
+    {
+     "id": "03.01.15",
+     "title": "03.01.15",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.01.12"
+     ]
+    },
+    {
+     "id": "03.01.16",
+     "title": "Wireless Access",
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.01.17",
+     "title": "03.01.17",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.01.16"
+     ]
+    },
+    {
+     "id": "03.01.18",
+     "title": "Access Control for Mobile Devices",
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.01.19",
+     "title": "03.01.19",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.01.18"
+     ]
+    },
+    {
+     "id": "03.01.20",
+     "title": "Use of External Systems",
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.01.21",
+     "title": "03.01.21",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.01.20"
+     ]
+    },
+    {
+     "id": "03.01.22",
+     "title": "Publicly Accessible Content",
+     "planned": {
+      "control": "BL-AC-08",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.02.01",
+     "title": "Literacy Training and Awareness",
+     "planned": {
+      "control": "BL-AT-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.02.02",
+     "title": "Role-Based Training",
+     "planned": {
+      "control": "BL-AT-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.02.03",
+     "title": "03.02.03",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.02.01"
+     ]
+    },
+    {
+     "id": "03.03.01",
+     "title": "Event Logging"
+    },
+    {
+     "id": "03.03.02",
+     "title": "Audit Record Content"
+    },
+    {
+     "id": "03.03.03",
+     "title": "Audit Record Generation",
+     "planned": {
+      "control": "BL-AU-01",
+      "kind": "script",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "03.03.04",
+     "title": "Response to Audit Logging Process Failures",
+     "planned": {
+      "control": "BL-CA-01",
+      "kind": "script",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "03.03.05",
+     "title": "Audit Record Review, Analysis, and Reporting"
+    },
+    {
+     "id": "03.03.06",
+     "title": "Audit Record Reduction and Report Generation",
+     "planned": {
+      "control": "BL-AU-02",
+      "kind": "script",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "03.03.07",
+     "title": "Time Stamps",
+     "planned": {
+      "control": "BL-AU-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.03.08",
+     "title": "Protection of Audit Information",
+     "planned": {
+      "control": "BL-AU-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.03.09",
+     "title": "03.03.09",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.03.08"
+     ]
+    },
+    {
+     "id": "03.04.01",
+     "title": "Baseline Configuration"
+    },
+    {
+     "id": "03.04.02",
+     "title": "Configuration Settings"
+    },
+    {
+     "id": "03.04.03",
+     "title": "Configuration Change Control"
+    },
+    {
+     "id": "03.04.04",
+     "title": "Impact Analyses",
+     "planned": {
+      "control": "BL-CM-02",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "03.04.05",
+     "title": "Access Restrictions for Change",
+     "planned": {
+      "control": "BL-CM-02",
+      "kind": "script",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "03.04.06",
+     "title": "Least Functionality"
+    },
+    {
+     "id": "03.04.07",
+     "title": "03.04.07",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.04.06",
+      "03.04.08"
+     ]
+    },
+    {
+     "id": "03.04.08",
+     "title": "Authorized Software – Allow by Exception",
+     "planned": {
+      "control": "BL-CM-04",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.04.09",
+     "title": "03.04.09",
+     "withdrawn": true
+    },
+    {
+     "id": "03.04.10",
+     "title": "System Component Inventory",
+     "planned": {
+      "control": "BL-CM-05",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.04.11",
+     "title": "Information Location",
+     "planned": {
+      "control": "BL-CM-05",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.04.12",
+     "title": "System and Component Configuration for High-Risk Areas",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.05.01",
+     "title": "User Identification and Authentication",
+     "planned": {
+      "control": "BL-IA-04",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.05.02",
+     "title": "Device Identification and Authentication",
+     "planned": {
+      "control": "BL-IA-04",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.05.03",
+     "title": "Multi-Factor Authentication"
+    },
+    {
+     "id": "03.05.04",
+     "title": "Replay-Resistant Authentication",
+     "planned": {
+      "control": "BL-IA-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.05.05",
+     "title": "Identifier Management",
+     "planned": {
+      "control": "BL-IA-04",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.05.06",
+     "title": "03.05.06",
+     "withdrawn": true
+    },
+    {
+     "id": "03.05.07",
+     "title": "Password Management"
+    },
+    {
+     "id": "03.05.08",
+     "title": "03.05.08",
+     "withdrawn": true
+    },
+    {
+     "id": "03.05.09",
+     "title": "03.05.09",
+     "withdrawn": true
+    },
+    {
+     "id": "03.05.10",
+     "title": "03.05.10",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.05.07"
+     ]
+    },
+    {
+     "id": "03.05.11",
+     "title": "Authentication Feedback",
+     "planned": {
+      "control": "BL-IA-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.05.12",
+     "title": "Authenticator Management",
+     "planned": {
+      "control": "BL-IA-04",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.06.01",
+     "title": "Incident Handling"
+    },
+    {
+     "id": "03.06.02",
+     "title": "Incident Monitoring, Reporting, and Response Assistance"
+    },
+    {
+     "id": "03.06.03",
+     "title": "Incident Response Testing"
+    },
+    {
+     "id": "03.06.04",
+     "title": "Incident Response Training",
+     "planned": {
+      "control": "BL-AT-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.06.05",
+     "title": "Incident Response Plan",
+     "planned": {
+      "control": "BL-IR-01",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "03.07.01",
+     "title": "03.07.01",
+     "withdrawn": true
+    },
+    {
+     "id": "03.07.02",
+     "title": "03.07.02",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.07.04",
+      "03.07.06"
+     ]
+    },
+    {
+     "id": "03.07.03",
+     "title": "03.07.03",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.08.03"
+     ]
+    },
+    {
+     "id": "03.07.04",
+     "title": "Maintenance Tools",
+     "planned": {
+      "control": "BL-MA-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.07.05",
+     "title": "Nonlocal Maintenance",
+     "planned": {
+      "control": "BL-AC-07",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.07.06",
+     "title": "Maintenance Personnel",
+     "planned": {
+      "control": "BL-MA-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.08.01",
+     "title": "Media Storage",
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.08.02",
+     "title": "Media Access",
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.08.03",
+     "title": "Media Sanitization",
+     "planned": {
+      "control": "BL-MP-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.08.04",
+     "title": "Media Marking",
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.08.05",
+     "title": "Media Transport",
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.08.06",
+     "title": "03.08.06",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.13.08"
+     ]
+    },
+    {
+     "id": "03.08.07",
+     "title": "Media Use",
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.08.08",
+     "title": "03.08.08",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.08.07"
+     ]
+    },
+    {
+     "id": "03.08.09",
+     "title": "System Backup – Cryptographic Protection"
+    },
+    {
+     "id": "03.09.01",
+     "title": "Personnel Screening",
+     "planned": {
+      "control": "BL-PS-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.09.02",
+     "title": "Personnel Termination and Transfer",
+     "planned": {
+      "control": "BL-AC-01",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "03.10.01",
+     "title": "Physical Access Authorizations",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.10.02",
+     "title": "Monitoring Physical Access",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.10.03",
+     "title": "03.10.03",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.10.07"
+     ]
+    },
+    {
+     "id": "03.10.04",
+     "title": "03.10.04",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.10.07"
+     ]
+    },
+    {
+     "id": "03.10.05",
+     "title": "03.10.05",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.10.07"
+     ]
+    },
+    {
+     "id": "03.10.06",
+     "title": "Alternate Work Site",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.10.07",
+     "title": "Physical Access Control",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.10.08",
+     "title": "Access Control for Transmission",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.11.01",
+     "title": "Risk Assessment",
+     "planned": {
+      "control": "BL-RA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.11.02",
+     "title": "Vulnerability Monitoring and Scanning"
+    },
+    {
+     "id": "03.11.03",
+     "title": "03.11.03",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.11.02"
+     ]
+    },
+    {
+     "id": "03.11.04",
+     "title": "Risk Response",
+     "planned": {
+      "control": "BL-RA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.12.01",
+     "title": "Security Assessment",
+     "planned": {
+      "control": "BL-CA-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.12.02",
+     "title": "Plan of Action and Milestones",
+     "planned": {
+      "control": "BL-CA-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.12.03",
+     "title": "Continuous Monitoring"
+    },
+    {
+     "id": "03.12.04",
+     "title": "03.12.04",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.15.02"
+     ]
+    },
+    {
+     "id": "03.12.05",
+     "title": "Information Exchange",
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.13.01",
+     "title": "Boundary Protection",
+     "planned": {
+      "control": "BL-SC-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.13.02",
+     "title": "03.13.02",
+     "withdrawn": true
+    },
+    {
+     "id": "03.13.03",
+     "title": "03.13.03",
+     "withdrawn": true
+    },
+    {
+     "id": "03.13.04",
+     "title": "Information in Shared System Resources",
+     "planned": {
+      "control": "BL-SC-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.13.05",
+     "title": "03.13.05",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.13.01"
+     ]
+    },
+    {
+     "id": "03.13.06",
+     "title": "Network Communications – Deny by Default – Allow by Exception",
+     "planned": {
+      "control": "BL-SC-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.13.07",
+     "title": "03.13.07",
+     "withdrawn": true
+    },
+    {
+     "id": "03.13.08",
+     "title": "Transmission and Storage Confidentiality"
+    },
+    {
+     "id": "03.13.09",
+     "title": "Network Disconnect",
+     "planned": {
+      "control": "BL-AC-06",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.13.10",
+     "title": "Cryptographic Key Establishment and Management"
+    },
+    {
+     "id": "03.13.11",
+     "title": "Cryptographic Protection"
+    },
+    {
+     "id": "03.13.12",
+     "title": "Collaborative Computing Devices and Applications",
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.13.13",
+     "title": "Mobile Code",
+     "planned": {
+      "control": "BL-SC-04",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.13.14",
+     "title": "03.13.14",
+     "withdrawn": true
+    },
+    {
+     "id": "03.13.15",
+     "title": "Session Authenticity",
+     "planned": {
+      "control": "BL-SC-04",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.13.16",
+     "title": "03.13.16",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.13.08"
+     ]
+    },
+    {
+     "id": "03.14.01",
+     "title": "Flaw Remediation"
+    },
+    {
+     "id": "03.14.02",
+     "title": "Malicious Code Protection",
+     "planned": {
+      "control": "BL-SI-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.14.03",
+     "title": "Security Alerts, Advisories, and Directives",
+     "planned": {
+      "control": "BL-SI-01",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "03.14.04",
+     "title": "03.14.04",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.14.02"
+     ]
+    },
+    {
+     "id": "03.14.05",
+     "title": "03.14.05",
+     "withdrawn": true
+    },
+    {
+     "id": "03.14.06",
+     "title": "System Monitoring"
+    },
+    {
+     "id": "03.14.07",
+     "title": "03.14.07",
+     "withdrawn": true,
+     "incorporated_into": [
+      "03.14.06"
+     ]
+    },
+    {
+     "id": "03.14.08",
+     "title": "Information Management and Retention",
+     "planned": {
+      "control": "BL-MP-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.15.01",
+     "title": "Policy and Procedures"
+    },
+    {
+     "id": "03.15.02",
+     "title": "System Security Plan"
+    },
+    {
+     "id": "03.15.03",
+     "title": "Rules of Behavior",
+     "planned": {
+      "control": "BL-AI-09",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "03.16.01",
+     "title": "Security Engineering Principles",
+     "planned": {
+      "control": "BL-SA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.16.02",
+     "title": "Unsupported System Components",
+     "planned": {
+      "control": "BL-SA-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.16.03",
+     "title": "External System Services",
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.17.01",
+     "title": "Supply Chain Risk Management Plan",
+     "planned": {
+      "control": "BL-SR-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.17.02",
+     "title": "Acquisition Strategies, Tools, and Methods",
+     "planned": {
+      "control": "BL-SR-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "03.17.03",
+     "title": "Supply Chain Requirements and Processes",
+     "planned": {
+      "control": "BL-SR-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    }
+   ]
+  },
+  "iso_27001_2022": {
+   "name": "ISO/IEC 27001:2022 Annex A",
+   "source": "the standard's Annex A numbering; titles abbreviated, to be checked against a licensed copy",
+   "counted": "all Annex A controls",
+   "requirements": [
+    {
+     "id": "A.5.1",
+     "title": "Policies for information security"
+    },
+    {
+     "id": "A.5.2",
+     "title": "Information security roles and responsibilities",
+     "planned": {
+      "control": "BL-GV-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.3",
+     "title": "Segregation of duties",
+     "planned": {
+      "control": "BL-AC-04",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.4",
+     "title": "Management responsibilities",
+     "planned": {
+      "control": "BL-GV-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.5",
+     "title": "Contact with authorities",
+     "planned": {
+      "control": "BL-IR-03",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.6",
+     "title": "Contact with special interest groups",
+     "planned": {
+      "control": "BL-SI-01",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "A.5.7",
+     "title": "Threat intelligence",
+     "planned": {
+      "control": "BL-SI-01",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "A.5.8",
+     "title": "Information security in project management",
+     "planned": {
+      "control": "BL-SA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.9",
+     "title": "Inventory of information and other associated assets"
+    },
+    {
+     "id": "A.5.10",
+     "title": "Acceptable use of information and other associated assets",
+     "planned": {
+      "control": "BL-PS-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.11",
+     "title": "Return of assets",
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.12",
+     "title": "Classification of information",
+     "planned": {
+      "control": "BL-RA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.13",
+     "title": "Labelling of information",
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.14",
+     "title": "Information transfer",
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.15",
+     "title": "Access control"
+    },
+    {
+     "id": "A.5.16",
+     "title": "Identity management"
+    },
+    {
+     "id": "A.5.17",
+     "title": "Authentication information"
+    },
+    {
+     "id": "A.5.18",
+     "title": "Access rights"
+    },
+    {
+     "id": "A.5.19",
+     "title": "Information security in supplier relationships"
+    },
+    {
+     "id": "A.5.20",
+     "title": "Addressing information security within supplier agreements",
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.21",
+     "title": "Managing information security in the ICT supply chain"
+    },
+    {
+     "id": "A.5.22",
+     "title": "Monitoring, review and change management of supplier services",
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.23",
+     "title": "Information security for use of cloud services",
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.24",
+     "title": "Information security incident management planning and preparation"
+    },
+    {
+     "id": "A.5.25",
+     "title": "Assessment and decision on information security events"
+    },
+    {
+     "id": "A.5.26",
+     "title": "Response to information security incidents"
+    },
+    {
+     "id": "A.5.27",
+     "title": "Learning from information security incidents",
+     "planned": {
+      "control": "BL-IR-01",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "A.5.28",
+     "title": "Collection of evidence",
+     "planned": {
+      "control": "BL-IR-02",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "A.5.29",
+     "title": "Information security during disruption"
+    },
+    {
+     "id": "A.5.30",
+     "title": "ICT readiness for business continuity",
+     "planned": {
+      "control": "BL-CP-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.31",
+     "title": "Legal, statutory, regulatory and contractual requirements",
+     "planned": {
+      "control": "BL-PL-04",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.32",
+     "title": "Intellectual property rights",
+     "planned": {
+      "control": "BL-CM-04",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.33",
+     "title": "Protection of records",
+     "planned": {
+      "control": "BL-AU-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.34",
+     "title": "Privacy and protection of PII"
+    },
+    {
+     "id": "A.5.35",
+     "title": "Independent review of information security",
+     "planned": {
+      "control": "BL-CA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.36",
+     "title": "Compliance with policies, rules and standards for information security",
+     "planned": {
+      "control": "BL-CA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.37",
+     "title": "Documented operating procedures"
+    },
+    {
+     "id": "A.6.1",
+     "title": "Screening",
+     "planned": {
+      "control": "BL-PS-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.6.2",
+     "title": "Terms and conditions of employment",
+     "planned": {
+      "control": "BL-PS-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.6.3",
+     "title": "Information security awareness, education and training"
+    },
+    {
+     "id": "A.6.4",
+     "title": "Disciplinary process",
+     "planned": {
+      "control": "BL-PS-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.6.5",
+     "title": "Responsibilities after termination or change of employment",
+     "planned": {
+      "control": "BL-AC-01",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "A.6.6",
+     "title": "Confidentiality or non-disclosure agreements",
+     "planned": {
+      "control": "BL-PS-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.6.7",
+     "title": "Remote working",
+     "planned": {
+      "control": "BL-AC-07",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.6.8",
+     "title": "Information security event reporting",
+     "planned": {
+      "control": "BL-IR-02",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "A.7.1",
+     "title": "Physical security perimeters",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.7.2",
+     "title": "Physical entry",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.7.3",
+     "title": "Securing offices, rooms and facilities",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.7.4",
+     "title": "Physical security monitoring",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.7.5",
+     "title": "Protecting against physical and environmental threats",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.7.6",
+     "title": "Working in secure areas",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.7.7",
+     "title": "Clear desk and clear screen",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.7.8",
+     "title": "Equipment siting and protection",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.7.9",
+     "title": "Security of assets off-premises",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.7.10",
+     "title": "Storage media",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.7.11",
+     "title": "Supporting utilities",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.7.12",
+     "title": "Cabling security",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.7.13",
+     "title": "Equipment maintenance",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.7.14",
+     "title": "Secure disposal or re-use of equipment",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.1",
+     "title": "User end point devices",
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.2",
+     "title": "Privileged access rights"
+    },
+    {
+     "id": "A.8.3",
+     "title": "Information access restriction"
+    },
+    {
+     "id": "A.8.4",
+     "title": "Access to source code",
+     "planned": {
+      "control": "BL-CM-02",
+      "kind": "script",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "A.8.5",
+     "title": "Secure authentication"
+    },
+    {
+     "id": "A.8.6",
+     "title": "Capacity management",
+     "planned": {
+      "control": "BL-SC-05",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.7",
+     "title": "Protection against malware",
+     "planned": {
+      "control": "BL-SI-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.8",
+     "title": "Management of technical vulnerabilities"
+    },
+    {
+     "id": "A.8.9",
+     "title": "Configuration management"
+    },
+    {
+     "id": "A.8.10",
+     "title": "Information deletion",
+     "planned": {
+      "control": "BL-MP-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.11",
+     "title": "Data masking",
+     "planned": {
+      "control": "BL-SC-07",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.12",
+     "title": "Data leakage prevention"
+    },
+    {
+     "id": "A.8.13",
+     "title": "Information backup"
+    },
+    {
+     "id": "A.8.14",
+     "title": "Redundancy of information processing facilities",
+     "planned": {
+      "control": "BL-CP-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.15",
+     "title": "Logging"
+    },
+    {
+     "id": "A.8.16",
+     "title": "Monitoring activities"
+    },
+    {
+     "id": "A.8.17",
+     "title": "Clock synchronization",
+     "planned": {
+      "control": "BL-AU-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.18",
+     "title": "Use of privileged utility programs",
+     "planned": {
+      "control": "BL-AC-05",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.19",
+     "title": "Installation of software on operational systems"
+    },
+    {
+     "id": "A.8.20",
+     "title": "Networks security",
+     "planned": {
+      "control": "BL-SC-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.21",
+     "title": "Security of network services",
+     "planned": {
+      "control": "BL-SC-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.22",
+     "title": "Segregation of networks",
+     "planned": {
+      "control": "BL-SC-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.23",
+     "title": "Web filtering",
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.24",
+     "title": "Use of cryptography"
+    },
+    {
+     "id": "A.8.25",
+     "title": "Secure development life cycle",
+     "planned": {
+      "control": "BL-SA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.26",
+     "title": "Application security requirements",
+     "planned": {
+      "control": "BL-SI-05",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.27",
+     "title": "Secure system architecture and engineering principles",
+     "planned": {
+      "control": "BL-SA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.28",
+     "title": "Secure coding"
+    },
+    {
+     "id": "A.8.29",
+     "title": "Security testing in development and acceptance"
+    },
+    {
+     "id": "A.8.30",
+     "title": "Outsourced development",
+     "planned": {
+      "control": "BL-SR-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.31",
+     "title": "Separation of development, test and production environments",
+     "planned": {
+      "control": "BL-SC-08",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.32",
+     "title": "Change management"
+    },
+    {
+     "id": "A.8.33",
+     "title": "Test information",
+     "planned": {
+      "control": "BL-SC-07",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.34",
+     "title": "Protection of information systems during audit testing",
+     "planned": {
+      "control": "BL-GV-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    }
+   ]
+  },
+  "soc2_tsc": {
+   "name": "AICPA Trust Services Criteria 2017 (2022 points of focus)",
+   "source": "TSC numbering; titles abbreviated",
+   "counted": "common criteria; the optional categories (A, C, PI, P) are listed but counted separately",
+   "requirements": [
+    {
+     "id": "CC1.1",
+     "title": "Commitment to integrity and ethical values"
+    },
+    {
+     "id": "CC1.2",
+     "title": "Board independence and oversight",
+     "planned": {
+      "control": "BL-GV-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CC1.3",
+     "title": "Structures, reporting lines, authorities",
+     "planned": {
+      "control": "BL-GV-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CC1.4",
+     "title": "Commitment to competence"
+    },
+    {
+     "id": "CC1.5",
+     "title": "Accountability",
+     "planned": {
+      "control": "BL-GV-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CC2.1",
+     "title": "Relevant, quality information",
+     "planned": {
+      "control": "BL-GV-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CC2.2",
+     "title": "Internal communication"
+    },
+    {
+     "id": "CC2.3",
+     "title": "External communication",
+     "planned": {
+      "control": "BL-IR-03",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CC3.1",
+     "title": "Objectives specified",
+     "planned": {
+      "control": "BL-RA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CC3.2",
+     "title": "Risk identification and analysis"
+    },
+    {
+     "id": "CC3.3",
+     "title": "Fraud risk",
+     "planned": {
+      "control": "BL-RA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CC3.4",
+     "title": "Changes that impact internal control",
+     "planned": {
+      "control": "BL-RA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CC4.1",
+     "title": "Ongoing and separate evaluations"
+    },
+    {
+     "id": "CC4.2",
+     "title": "Deficiencies communicated",
+     "planned": {
+      "control": "BL-CA-02",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CC5.1",
+     "title": "Control activities selected",
+     "planned": {
+      "control": "BL-GV-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CC5.2",
+     "title": "General controls over technology",
+     "planned": {
+      "control": "BL-GV-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CC5.3",
+     "title": "Policies and procedures deployed"
+    },
+    {
+     "id": "CC6.1",
+     "title": "Logical access security software, infrastructure, architecture"
+    },
+    {
+     "id": "CC6.2",
+     "title": "User registration and authorization"
+    },
+    {
+     "id": "CC6.3",
+     "title": "Access modification and removal, least privilege"
+    },
+    {
+     "id": "CC6.4",
+     "title": "Physical access restricted",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CC6.5",
+     "title": "Asset disposal",
+     "planned": {
+      "control": "BL-MP-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CC6.6",
+     "title": "External threats at the boundary"
+    },
+    {
+     "id": "CC6.7",
+     "title": "Transmission and movement of information"
+    },
+    {
+     "id": "CC6.8",
+     "title": "Unauthorized or malicious software"
+    },
+    {
+     "id": "CC7.1",
+     "title": "Detection of configuration changes and vulnerabilities"
+    },
+    {
+     "id": "CC7.2",
+     "title": "Monitoring for anomalies"
+    },
+    {
+     "id": "CC7.3",
+     "title": "Evaluation of security events"
+    },
+    {
+     "id": "CC7.4",
+     "title": "Incident response"
+    },
+    {
+     "id": "CC7.5",
+     "title": "Recovery from incidents"
+    },
+    {
+     "id": "CC8.1",
+     "title": "Change management"
+    },
+    {
+     "id": "CC9.1",
+     "title": "Business disruption risk mitigation",
+     "planned": {
+      "control": "BL-CP-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "CC9.2",
+     "title": "Vendor and business partner risk"
+    },
+    {
+     "id": "A1.1",
+     "title": "Capacity managed to meet objectives",
+     "optional_category": true
+    },
+    {
+     "id": "A1.2",
+     "title": "Environmental protections, backup and recovery infrastructure",
+     "optional_category": true
+    },
+    {
+     "id": "A1.3",
+     "title": "Recovery plan procedures tested",
+     "optional_category": true
+    },
+    {
+     "id": "C1.1",
+     "title": "Confidential information identified and maintained",
+     "optional_category": true
+    },
+    {
+     "id": "C1.2",
+     "title": "Confidential information disposed of",
+     "optional_category": true
+    },
+    {
+     "id": "PI1.1",
+     "title": "Processing definitions and quality information",
+     "optional_category": true
+    },
+    {
+     "id": "PI1.2",
+     "title": "Input controls",
+     "optional_category": true
+    },
+    {
+     "id": "PI1.3",
+     "title": "Processing controls",
+     "optional_category": true
+    },
+    {
+     "id": "PI1.4",
+     "title": "Output controls",
+     "optional_category": true
+    },
+    {
+     "id": "PI1.5",
+     "title": "Stored data controls",
+     "optional_category": true
+    },
+    {
+     "id": "P1.1",
+     "title": "Notice of privacy practices",
+     "optional_category": true
+    },
+    {
+     "id": "P2.1",
+     "title": "Choice and consent",
+     "optional_category": true
+    },
+    {
+     "id": "P3.1",
+     "title": "Collection consistent with objectives",
+     "optional_category": true
+    },
+    {
+     "id": "P3.2",
+     "title": "Explicit consent for sensitive information",
+     "optional_category": true
+    },
+    {
+     "id": "P4.1",
+     "title": "Use of personal information limited",
+     "optional_category": true
+    },
+    {
+     "id": "P4.2",
+     "title": "Retention of personal information",
+     "optional_category": true
+    },
+    {
+     "id": "P4.3",
+     "title": "Disposal of personal information",
+     "optional_category": true
+    },
+    {
+     "id": "P5.1",
+     "title": "Access by data subjects",
+     "optional_category": true
+    },
+    {
+     "id": "P5.2",
+     "title": "Correction of personal information",
+     "optional_category": true
+    },
+    {
+     "id": "P6.1",
+     "title": "Disclosure to third parties with consent",
+     "optional_category": true
+    },
+    {
+     "id": "P6.2",
+     "title": "Record of authorized disclosures",
+     "optional_category": true
+    },
+    {
+     "id": "P6.3",
+     "title": "Record of unauthorized disclosures",
+     "optional_category": true
+    },
+    {
+     "id": "P6.4",
+     "title": "Commitments from third parties",
+     "optional_category": true
+    },
+    {
+     "id": "P6.5",
+     "title": "Notification of unauthorized disclosure by third parties",
+     "optional_category": true
+    },
+    {
+     "id": "P6.6",
+     "title": "Notification to data subjects of breaches",
+     "optional_category": true
+    },
+    {
+     "id": "P6.7",
+     "title": "Accounting of disclosures provided",
+     "optional_category": true
+    },
+    {
+     "id": "P7.1",
+     "title": "Quality of personal information",
+     "optional_category": true
+    },
+    {
+     "id": "P8.1",
+     "title": "Inquiries, complaints and disputes",
+     "optional_category": true
+    }
+   ]
+  },
+  "hipaa_security_rule": {
+   "name": "HIPAA Security Rule, 45 CFR 164 Subpart C",
+   "source": "45 CFR 164.308, .310, .312 and .316",
+   "counted": "standards and implementation specifications; a mapping to a standard's paragraph counts for its (i) paragraph",
+   "requirements": [
+    {
+     "id": "164.308(a)(1)(i)",
+     "title": "Security management process",
+     "planned": {
+      "control": "BL-RA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.308(a)(1)(ii)(A)",
+     "title": "Risk analysis"
+    },
+    {
+     "id": "164.308(a)(1)(ii)(B)",
+     "title": "Risk management",
+     "planned": {
+      "control": "BL-RA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.308(a)(1)(ii)(C)",
+     "title": "Sanction policy",
+     "planned": {
+      "control": "BL-PS-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.308(a)(1)(ii)(D)",
+     "title": "Information system activity review"
+    },
+    {
+     "id": "164.308(a)(2)",
+     "title": "Assigned security responsibility",
+     "planned": {
+      "control": "BL-GV-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.308(a)(3)(i)",
+     "title": "Workforce security"
+    },
+    {
+     "id": "164.308(a)(3)(ii)(A)",
+     "title": "Authorization and/or supervision",
+     "planned": {
+      "control": "BL-AC-01",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "164.308(a)(3)(ii)(B)",
+     "title": "Workforce clearance procedure",
+     "planned": {
+      "control": "BL-PS-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.308(a)(3)(ii)(C)",
+     "title": "Termination procedures",
+     "planned": {
+      "control": "BL-AC-01",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "164.308(a)(4)(i)",
+     "title": "Information access management"
+    },
+    {
+     "id": "164.308(a)(4)(ii)(B)",
+     "title": "Access authorization",
+     "planned": {
+      "control": "BL-AC-01",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "164.308(a)(4)(ii)(C)",
+     "title": "Access establishment and modification",
+     "planned": {
+      "control": "BL-AC-01",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "164.308(a)(5)(i)",
+     "title": "Security awareness and training",
+     "planned": {
+      "control": "BL-AT-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.308(a)(5)(ii)(A)",
+     "title": "Security reminders",
+     "planned": {
+      "control": "BL-AT-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.308(a)(5)(ii)(B)",
+     "title": "Protection from malicious software"
+    },
+    {
+     "id": "164.308(a)(5)(ii)(C)",
+     "title": "Log-in monitoring",
+     "planned": {
+      "control": "BL-IA-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.308(a)(5)(ii)(D)",
+     "title": "Password management"
+    },
+    {
+     "id": "164.308(a)(6)(i)",
+     "title": "Security incident procedures",
+     "planned": {
+      "control": "BL-IR-01",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "164.308(a)(6)(ii)",
+     "title": "Response and reporting"
+    },
+    {
+     "id": "164.308(a)(7)(i)",
+     "title": "Contingency plan",
+     "planned": {
+      "control": "BL-CP-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.308(a)(7)(ii)(A)",
+     "title": "Data backup plan"
+    },
+    {
+     "id": "164.308(a)(7)(ii)(B)",
+     "title": "Disaster recovery plan",
+     "planned": {
+      "control": "BL-CP-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.308(a)(7)(ii)(C)",
+     "title": "Emergency mode operation plan",
+     "planned": {
+      "control": "BL-CP-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.308(a)(7)(ii)(D)",
+     "title": "Testing and revision procedures"
+    },
+    {
+     "id": "164.308(a)(7)(ii)(E)",
+     "title": "Applications and data criticality analysis",
+     "planned": {
+      "control": "BL-RA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.308(a)(8)",
+     "title": "Evaluation"
+    },
+    {
+     "id": "164.308(b)(1)",
+     "title": "Business associate contracts",
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.310(a)(1)",
+     "title": "Facility access controls",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.310(a)(2)(i)",
+     "title": "Contingency operations",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.310(a)(2)(ii)",
+     "title": "Facility security plan",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.310(a)(2)(iii)",
+     "title": "Access control and validation procedures",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.310(a)(2)(iv)",
+     "title": "Maintenance records",
+     "planned": {
+      "control": "BL-PE-01",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.310(b)",
+     "title": "Workstation use",
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.310(c)",
+     "title": "Workstation security",
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.310(d)(1)",
+     "title": "Device and media controls",
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.310(d)(2)(i)",
+     "title": "Disposal",
+     "planned": {
+      "control": "BL-MP-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.310(d)(2)(ii)",
+     "title": "Media re-use",
+     "planned": {
+      "control": "BL-MP-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.310(d)(2)(iii)",
+     "title": "Accountability",
+     "planned": {
+      "control": "BL-MP-02",
+      "kind": "organizational",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.310(d)(2)(iv)",
+     "title": "Data backup and storage",
+     "planned": {
+      "control": "BL-CP-01",
+      "kind": "script",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "164.312(a)(1)",
+     "title": "Access control"
+    },
+    {
+     "id": "164.312(a)(2)(i)",
+     "title": "Unique user identification",
+     "planned": {
+      "control": "BL-IA-04",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.312(a)(2)(ii)",
+     "title": "Emergency access procedure",
+     "planned": {
+      "control": "BL-CP-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.312(a)(2)(iii)",
+     "title": "Automatic logoff",
+     "planned": {
+      "control": "BL-AC-06",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.312(a)(2)(iv)",
+     "title": "Encryption and decryption"
+    },
+    {
+     "id": "164.312(b)",
+     "title": "Audit controls"
+    },
+    {
+     "id": "164.312(c)(1)",
+     "title": "Integrity",
+     "planned": {
+      "control": "BL-SI-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.312(c)(2)",
+     "title": "Mechanism to authenticate ePHI",
+     "planned": {
+      "control": "BL-SI-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.312(d)",
+     "title": "Person or entity authentication"
+    },
+    {
+     "id": "164.312(e)(1)",
+     "title": "Transmission security"
+    },
+    {
+     "id": "164.312(e)(2)(i)",
+     "title": "Integrity controls",
+     "planned": {
+      "control": "BL-SI-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.312(e)(2)(ii)",
+     "title": "Encryption"
+    },
+    {
+     "id": "164.316(a)",
+     "title": "Policies and procedures"
+    },
+    {
+     "id": "164.316(b)(1)",
+     "title": "Documentation"
+    },
+    {
+     "id": "164.316(b)(2)(i)",
+     "title": "Time limit (retain 6 years)",
+     "planned": {
+      "control": "BL-AU-03",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.316(b)(2)(ii)",
+     "title": "Availability",
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.316(b)(2)(iii)",
+     "title": "Updates",
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    }
+   ]
+  },
+  "iso_42001": {
+   "name": "ISO/IEC 42001:2023 Annex A",
+   "source": "the standard's Annex A numbering; titles abbreviated, to be checked against a licensed copy",
+   "counted": "all Annex A controls",
+   "requirements": [
+    {
+     "id": "A.2.2",
+     "title": "AI policy"
+    },
+    {
+     "id": "A.2.3",
+     "title": "Alignment with other organizational policies"
+    },
+    {
+     "id": "A.2.4",
+     "title": "Review of the AI policy",
+     "planned": {
+      "control": "BL-AI-09",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "A.3.2",
+     "title": "AI roles and responsibilities"
+    },
+    {
+     "id": "A.3.3",
+     "title": "Reporting of concerns",
+     "planned": {
+      "control": "BL-AI-11",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.4.2",
+     "title": "Resource documentation"
+    },
+    {
+     "id": "A.4.3",
+     "title": "Data resources",
+     "planned": {
+      "control": "BL-AI-10",
+      "kind": "script",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "A.4.4",
+     "title": "Tooling resources",
+     "planned": {
+      "control": "BL-AI-01",
+      "kind": "script",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "A.4.5",
+     "title": "System and computing resources"
+    },
+    {
+     "id": "A.4.6",
+     "title": "Human resources"
+    },
+    {
+     "id": "A.5.2",
+     "title": "AI system impact assessment process",
+     "planned": {
+      "control": "BL-AI-12",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.3",
+     "title": "Documentation of AI system impact assessments",
+     "planned": {
+      "control": "BL-AI-12",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.4",
+     "title": "Assessing AI system impact on individuals or groups",
+     "planned": {
+      "control": "BL-AI-12",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.5.5",
+     "title": "Assessing societal impacts of AI systems",
+     "planned": {
+      "control": "BL-AI-12",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.6.1.2",
+     "title": "Objectives for responsible development of AI system",
+     "planned": {
+      "control": "BL-AI-13",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.6.1.3",
+     "title": "Processes for responsible AI system design and development",
+     "planned": {
+      "control": "BL-AI-13",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.6.2.2",
+     "title": "AI system requirements and specification",
+     "planned": {
+      "control": "BL-AI-13",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.6.2.3",
+     "title": "Documentation of AI system design and development"
+    },
+    {
+     "id": "A.6.2.4",
+     "title": "AI system verification and validation"
+    },
+    {
+     "id": "A.6.2.5",
+     "title": "AI system deployment"
+    },
+    {
+     "id": "A.6.2.6",
+     "title": "AI system operation and monitoring"
+    },
+    {
+     "id": "A.6.2.7",
+     "title": "AI system technical documentation"
+    },
+    {
+     "id": "A.6.2.8",
+     "title": "AI system recording of event logs"
+    },
+    {
+     "id": "A.7.2",
+     "title": "Data for development and enhancement of AI system",
+     "planned": {
+      "control": "BL-AI-10",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "A.7.3",
+     "title": "Acquisition of data"
+    },
+    {
+     "id": "A.7.4",
+     "title": "Quality of data for AI systems"
+    },
+    {
+     "id": "A.7.5",
+     "title": "Data provenance"
+    },
+    {
+     "id": "A.7.6",
+     "title": "Data preparation",
+     "planned": {
+      "control": "BL-AI-10",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "A.8.2",
+     "title": "System documentation and information for users",
+     "planned": {
+      "control": "BL-AI-15",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.3",
+     "title": "External reporting",
+     "planned": {
+      "control": "BL-AI-11",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.8.4",
+     "title": "Communication of incidents"
+    },
+    {
+     "id": "A.8.5",
+     "title": "Information for interested parties",
+     "planned": {
+      "control": "BL-AI-15",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "A.9.2",
+     "title": "Processes for responsible use of AI systems"
+    },
+    {
+     "id": "A.9.3",
+     "title": "Objectives for responsible use of AI system",
+     "planned": {
+      "control": "BL-AI-09",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "A.9.4",
+     "title": "Intended use of the AI system"
+    },
+    {
+     "id": "A.10.2",
+     "title": "Allocating responsibilities"
+    },
+    {
+     "id": "A.10.3",
+     "title": "Suppliers"
+    },
+    {
+     "id": "A.10.4",
+     "title": "Customers",
+     "planned": {
+      "control": "BL-AI-15",
+      "kind": "judgment",
+      "action": "new"
+     }
+    }
+   ]
+  },
+  "nist_ai_rmf": {
+   "name": "NIST AI RMF 1.0 (AI 100-1)",
+   "source": "AI 100-1 subcategory numbering; titles to be added",
+   "counted": "all subcategories",
+   "requirements": [
+    {
+     "id": "GOVERN 1.1",
+     "title": ""
+    },
+    {
+     "id": "GOVERN 1.2",
+     "title": ""
+    },
+    {
+     "id": "GOVERN 1.3",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-09",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "GOVERN 1.4",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-09",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "GOVERN 1.5",
+     "title": ""
+    },
+    {
+     "id": "GOVERN 1.6",
+     "title": ""
+    },
+    {
+     "id": "GOVERN 1.7",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-09",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "GOVERN 2.1",
+     "title": ""
+    },
+    {
+     "id": "GOVERN 2.2",
+     "title": ""
+    },
+    {
+     "id": "GOVERN 2.3",
+     "title": "",
+     "planned": {
+      "control": "BL-GV-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "GOVERN 3.1",
+     "title": "",
+     "planned": {
+      "control": "BL-GV-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "GOVERN 3.2",
+     "title": "",
+     "planned": {
+      "control": "BL-GV-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "GOVERN 4.1",
+     "title": "",
+     "planned": {
+      "control": "BL-GV-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "GOVERN 4.2",
+     "title": "",
+     "planned": {
+      "control": "BL-GV-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "GOVERN 4.3",
+     "title": "",
+     "planned": {
+      "control": "BL-GV-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "GOVERN 5.1",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-11",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "GOVERN 5.2",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-11",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "GOVERN 6.1",
+     "title": ""
+    },
+    {
+     "id": "GOVERN 6.2",
+     "title": ""
+    },
+    {
+     "id": "MAP 1.1",
+     "title": ""
+    },
+    {
+     "id": "MAP 1.2",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-12",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MAP 1.3",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-12",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MAP 1.4",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-12",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MAP 1.5",
+     "title": ""
+    },
+    {
+     "id": "MAP 1.6",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-12",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MAP 2.1",
+     "title": ""
+    },
+    {
+     "id": "MAP 2.2",
+     "title": ""
+    },
+    {
+     "id": "MAP 2.3",
+     "title": ""
+    },
+    {
+     "id": "MAP 3.1",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-12",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MAP 3.2",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-12",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MAP 3.3",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-12",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MAP 3.4",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-12",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MAP 3.5",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-12",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MAP 4.1",
+     "title": ""
+    },
+    {
+     "id": "MAP 4.2",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-06",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "MAP 5.1",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-12",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MAP 5.2",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-12",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MEASURE 1.1",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MEASURE 1.2",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MEASURE 1.3",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MEASURE 2.1",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MEASURE 2.2",
+     "title": ""
+    },
+    {
+     "id": "MEASURE 2.3",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MEASURE 2.4",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MEASURE 2.5",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MEASURE 2.6",
+     "title": ""
+    },
+    {
+     "id": "MEASURE 2.7",
+     "title": ""
+    },
+    {
+     "id": "MEASURE 2.8",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MEASURE 2.9",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MEASURE 2.10",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MEASURE 2.11",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MEASURE 2.12",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MEASURE 2.13",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MEASURE 3.1",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MEASURE 3.2",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "script",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MEASURE 3.3",
+     "title": ""
+    },
+    {
+     "id": "MEASURE 4.1",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MEASURE 4.2",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MEASURE 4.3",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MANAGE 1.1",
+     "title": "",
+     "planned": {
+      "control": "BL-RA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MANAGE 1.2",
+     "title": "",
+     "planned": {
+      "control": "BL-RA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MANAGE 1.3",
+     "title": "",
+     "planned": {
+      "control": "BL-RA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MANAGE 1.4",
+     "title": "",
+     "planned": {
+      "control": "BL-RA-02",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MANAGE 2.1",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-13",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MANAGE 2.2",
+     "title": ""
+    },
+    {
+     "id": "MANAGE 2.3",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-13",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MANAGE 2.4",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-13",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MANAGE 3.1",
+     "title": ""
+    },
+    {
+     "id": "MANAGE 3.2",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-06",
+      "kind": "judgment",
+      "action": "extend"
+     }
+    },
+    {
+     "id": "MANAGE 4.1",
+     "title": ""
+    },
+    {
+     "id": "MANAGE 4.2",
+     "title": "",
+     "planned": {
+      "control": "BL-AI-14",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "MANAGE 4.3",
+     "title": ""
+    }
+   ]
+  }
+ }
+}

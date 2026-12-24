@@ -1,0 +1,50 @@
+{
+  "$comment": "The Baseline Foundation's policy index (BL-PL-02), read by chk-policy-coverage. One entry per SP 800-53 control family: the committed documents that are its policy and procedures, when the maintainer approved them, or why the family does not apply. A family missing here has no policy yet; the check lists it, and the finding is the list of policies still to write.",
+  "reviewed_at": "2026-12-24T16:26:00Z",
+  "review_months": 12,
+  "families": {
+    "CM": {
+      "documents": [
+        "CONTRIBUTING.md"
+      ],
+      "approved_on": "2026-12-24",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
+    },
+    "IR": {
+      "documents": [
+        "SECURITY.md"
+      ],
+      "approved_on": "2026-12-24",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
+    },
+    "SA": {
+      "documents": [
+        "CONTRIBUTING.md",
+        "AI-USE.md"
+      ],
+      "approved_on": "2026-12-24",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
+    },
+    "MA": {
+      "not_applicable": "No hardware or servers are maintained inside the boundary: the published site is static files on a hosting provider's servers, which the provider maintains, and the tooling runs wherever it is checked out."
+    },
+    "MP": {
+      "not_applicable": "No physical or removable media hold anything inside the boundary: the repository and the site exist only on GitHub, the hosting account and contributors' clones."
+    },
+    "PE": {
+      "not_applicable": "No premises: the site is hosted by a provider and the repository by GitHub, and the Foundation has no office, server room or equipment of its own."
+    },
+    "PS": {
+      "not_applicable": "One person, the maintainer, holds every role; there are no staff or contractors to screen, transfer or remove, and any AI agent works only through access the maintainer grants (AI-USE.md)."
+    }
+  }
+}

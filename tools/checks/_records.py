@@ -1,0 +1,170 @@
+"""Shared reading rules for checks that judge a record the organization keeps (0.10.0).
+
+Imported by the policy, security plan and assessment checks. The rules are the security
+event register's (0.9.0): a record too malformed to read is a failure, never inconclusive,
+because an inconclusive result can be answered by attestation (Protocol §6.16); invisible
+characters do not make a value; times carry a time-zone offset; a cited file is one the
+repository has committed and not changed since.
+
+Standard library only.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+import unicodedata
+import urllib.parse
+
+SKEW = dt.timedelta(minutes=5)
+MAX_BYTES = 5 * 1024 * 1024
+_HOST = re.compile(r"^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$")
+
+
+def fail_on_error(path: str) -> None:
+    """Any error nothing else caught is a FAIL naming the file, never inconclusive."""
+    def hook(kind, value, tb):
+        print(f"FAIL: {path} could not be interpreted ({kind.__name__}: {value})")
+        sys.exit(1)
+    sys.excepthook = hook
+
+
+def clean(v):
+    """A string with invisible format characters removed and whitespace trimmed, or None."""
+    if not isinstance(v, str):
+        return None
+    v = "".join(ch for ch in v if unicodedata.category(ch) != "Cf").strip()
+    return v or None
+
+
+def text(v, minimum: int = 1) -> bool:
+    c = clean(v)
+    return c is not None and len(c) >= minimum
+
+
+def when(v):
+    """An ISO 8601 time with an explicit offset, or None."""
+    v = clean(v)
+    if v is None:
+        return None
+    try:
+        d = dt.datetime.fromisoformat(v.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return d if d.tzinfo else None
+
+
+def day(v):
+    """A calendar date (YYYY-MM-DD), or a time with an offset (its UTC date), or None."""
+    v2 = clean(v)
+    if v2 is None:
+        return None
+    try:
+        return dt.date.fromisoformat(v2)
+    except ValueError:
+        t = when(v2)
+        return t.astimezone(dt.timezone.utc).date() if t else None
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def _no_duplicate_keys(pairs):
+    seen = set()
+    for k, _ in pairs:
+        if k in seen:
+            raise ValueError(f"the key {k!r} appears twice in one object; readers disagree on which counts")
+        seen.add(k)
+    return dict(pairs)
+
+
+def load(path: str):
+    """The JSON document at path, refusing duplicate keys and anything over 5 MB.
+    Prints FAIL and exits 1 if it cannot be read."""
+    try:
+        if os.path.getsize(path) > MAX_BYTES:
+            print(f"FAIL: {path} is larger than {MAX_BYTES // (1024 * 1024)} MB"); sys.exit(1)
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh, object_pairs_hook=_no_duplicate_keys)
+    except (OSError, ValueError, RecursionError) as e:
+        print(f"FAIL: {path} is not readable JSON ({e})"); sys.exit(1)
+
+
+class Committed:
+    """Whether a cited file is committed in the repository and unchanged since. If git cannot
+    say, cited files are collected in .pending and the caller reports inconclusive only when
+    nothing else failed."""
+
+    def __init__(self, exclude: tuple = ()):
+        self.root = os.path.realpath(".")
+        self.exclude = {os.path.realpath(p) for p in exclude}
+        self.pending: list[str] = []
+        try:
+            def names(args):
+                out = subprocess.run(["git", "-c", "core.quotePath=false", *args], capture_output=True,
+                                     timeout=60, check=True).stdout
+                return {p.decode("utf-8", "surrogateescape") for p in out.split(b"\0") if p}
+            self.committed = names(["ls-tree", "-r", "-z", "--name-only", "HEAD"])
+            self.changed = names(["diff", "-z", "--name-only", "HEAD"])
+            self.git = True
+        except (OSError, subprocess.SubprocessError):
+            self.committed, self.changed, self.git = set(), set(), False
+
+    def problem(self, ref, allow_https: bool = True):
+        """None if ref is acceptable evidence; otherwise what is wrong with it."""
+        raw = ref
+        x = clean(ref)
+        if x is None:
+            return "an empty reference"
+        if "\0" in x:
+            return f"{x!r} contains a NUL character"
+        if "://" in x:
+            if not allow_https:
+                return f"{x!r} is an address; a file in the repository is required"
+            try:
+                u = urllib.parse.urlsplit(x)
+                u.port
+            except ValueError:
+                return f"{x!r} is not a valid address"
+            host = u.hostname or ""
+            if (u.scheme != "https" or u.username is not None or any(ch.isspace() for ch in raw)
+                    or not _HOST.match(host.rstrip("."))):
+                return f"{x!r} is not an https address with a real host name and no credentials"
+            return None
+        path = x.split("#", 1)[0]
+        norm = os.path.normpath(path) if path else ""
+        if not path or os.path.isabs(path) or ".." in path.split("/") or norm != path:
+            return f"{x!r} is not a plain repository path (no leading ./, .., // or trailing /)"
+        real = os.path.realpath(norm)
+        rel = os.path.relpath(real, self.root)
+        if (os.path.commonpath([self.root, real]) != self.root or rel.split(os.sep)[0] == ".git"
+                or real in self.exclude or not os.path.isfile(real)):
+            return f"{x!r} is not a file in this repository"
+        if not self.git:
+            self.pending.append(x)
+            return None
+        if norm not in self.committed or norm in self.changed:
+            return f"{x!r} is not a file committed in this repository, unchanged since"
+        return None
+
+
+def finish(problems: list, pending: list, what: str, ok: str) -> None:
+    """Print the verdict and exit: FAIL on any problem, INCONCLUSIVE only when the one thing
+    left undecided is whether cited files are committed, otherwise PASS."""
+    if problems:
+        print(f"FAIL: {len(problems)} problem(s) in {what}:")
+        for p in problems:
+            print(f"  {p}")
+        sys.exit(1)
+    if pending:
+        print(f"INCONCLUSIVE: git could not list the committed files, so {len(pending)} cited file(s) could not "
+              f"be confirmed as committed; everything else in {what} passed:")
+        for p in pending[:20]:
+            print(f"  {p}")
+        sys.exit(2)
+    print(f"PASS: {ok}")
+    sys.exit(0)

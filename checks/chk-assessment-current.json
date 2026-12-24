@@ -1,0 +1,21 @@
+{
+  "id": "chk-assessment-current",
+  "title": "The system was assessed recently and its open findings are tracked",
+  "kind": "deterministic",
+  "controls": [
+    "BL-CA-02"
+  ],
+  "severity": "moderate",
+  "description": "A Baseline run is a control assessment, and its findings with owners and due dates are the plan of action and milestones. The check reads the previous record for this subject (the artifact given as --previous, or the one at --out the run replaces): it must be no more than 92 days old, and every open finding in it must have an owner, an opened date and a due date not yet passed unless an accepted deviation is recorded against it. On a first run there is no previous record, so the check fails until one is committed.",
+  "run": {
+    "command": "bash \"$BASELINE_HOME/tools/checks/assessment_current.sh\"",
+    "requires": [
+      "python3"
+    ],
+    "timeout_seconds": 60
+  },
+  "evidence": {
+    "expect": "A previous Baseline artifact for the same subject, finished no more than 92 days before this run and not in the future, in which every open finding has an owner (not unassigned), an opened date and a due date that has not passed, or a non-empty deviation list. Malformed input fails.",
+    "cite": "command-output"
+  }
+}

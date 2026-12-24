@@ -710,6 +710,9 @@ python3 tools/selftest_restore.py || fail=1
 step "17. security events are assessed and closed by a human, on evidence (BL-IR-02, Protocol 3.9)"
 python3 tools/selftest_events.py || fail=1
 
+step "18. policy coverage, the security plan, the assessment record, and every framework requirement placed"
+python3 tools/selftest_batch1.py || fail=1
+
 rm -rf "$tmp"
 printf "\n%s\n" "$([ "$fail" -eq 0 ] && echo 'SELF-TEST PASSED' || echo 'SELF-TEST FAILED')"
 exit "$fail"

@@ -1,6 +1,6 @@
 {
   "schema": "https://thebaselinefoundation.org/schema/crosswalk.schema.json",
-  "crosswalk_version": "0.4.0",
+  "crosswalk_version": "0.5.0",
   "protocol_version": "0.3.0",
   "generated": "2026-12-24",
   "license": "CC-BY-4.0",
@@ -223,6 +223,37 @@
       ]
     },
     {
+      "id": "BL-CA-02",
+      "title": "The system is assessed and open findings are tracked to closure",
+      "intent": "Controls are assessed on a regular cycle, every open finding has an owner and a due date that is kept, and someone independent of the work reviews the system.",
+      "verifiability": "mixed",
+      "maps": {
+        "nist_800_53_r5": [
+          "CA-2",
+          "CA-2(1)",
+          "CA-5"
+        ],
+        "nist_800_171_r3": [
+          "03.12.01",
+          "03.12.02"
+        ],
+        "iso_27001_2022": [
+          "A.5.35",
+          "A.5.36"
+        ],
+        "soc2_tsc": [
+          "CC4.2"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(8)"
+        ]
+      },
+      "checks": [
+        "chk-assessment-current",
+        "chk-independent-review"
+      ]
+    },
+    {
       "id": "BL-CM-01",
       "title": "A baseline configuration exists and is version controlled",
       "intent": "Infrastructure and application configuration is declared in source, not applied by hand.",
@@ -347,7 +378,7 @@
           "SC-12"
         ],
         "nist_800_171_r3": [
-          "03.13.16",
+          "03.13.08",
           "03.13.10"
         ],
         "iso_27001_2022": [
@@ -565,6 +596,59 @@
       },
       "checks": [
         "chk-policy-approved"
+      ]
+    },
+    {
+      "id": "BL-PL-02",
+      "title": "A policy and procedures cover every control family",
+      "intent": "Each control family has approved, current policy and procedures, or a written reason it does not apply; nothing is left to an unwritten understanding.",
+      "verifiability": "deterministic",
+      "maps": {
+        "nist_800_53_r5": [
+          "AC-1",
+          "AT-1",
+          "AU-1",
+          "CA-1",
+          "CM-1",
+          "CP-1",
+          "IA-1",
+          "IR-1",
+          "MA-1",
+          "MP-1",
+          "PE-1",
+          "PS-1",
+          "RA-1",
+          "SA-1",
+          "SC-1",
+          "SI-1",
+          "SR-1"
+        ],
+        "hipaa_security_rule": [
+          "164.316(b)(2)(ii)",
+          "164.316(b)(2)(iii)"
+        ]
+      },
+      "checks": [
+        "chk-policy-coverage"
+      ]
+    },
+    {
+      "id": "BL-PL-03",
+      "title": "The system security plan states every control",
+      "intent": "The plan names the boundary, the system's categorization, its components and owners, and for every control how it is implemented or why it does not apply.",
+      "verifiability": "deterministic",
+      "maps": {
+        "nist_800_53_r5": [
+          "PL-2",
+          "PL-10",
+          "PL-11"
+        ],
+        "nist_800_171_r3": [
+          "03.15.02"
+        ]
+      },
+      "checks": [
+        "chk-security-plan-complete"
       ]
     },
     {

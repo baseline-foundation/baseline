@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Coverage: where every requirement in the seven frameworks stands against the crosswalk.
+
+    python3 tools/coverage.py            write catalog/coverage.json and print the summary
+    python3 tools/coverage.py --check    fail unless every mapping is valid, every unmapped
+                                         requirement has a planned home, and coverage.json
+                                         matches what the crosswalk gives now
+
+Reads catalog/requirements.json (every requirement, with a planned control for those not yet
+mapped) and catalog/crosswalk.json. It fails when:
+  - the crosswalk maps to a requirement that is not in the framework's list, or that the
+    framework has withdrawn (for SP 800-171 r3 it names what replaced it);
+  - the crosswalk names a framework requirements.json does not list;
+  - a counted requirement is neither mapped nor planned, so nobody has decided where it goes;
+  - a requirement is planned for a control the crosswalk now has but does not map it to
+    (the plan was carried out but the mapping was not made, or the plan is stale);
+  - with --check, catalog/coverage.json is not what this run computes.
+
+Standard library only.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "catalog", "coverage.json")
+
+
+def counted(fw: str, entry: dict) -> bool:
+    """Whether a requirement is in the coverage denominator."""
+    if entry.get("withdrawn"):
+        return False
+    if fw == "nist_800_53_r5":
+        return bool(entry.get("moderate")) and "(" not in entry["id"]
+    if fw == "soc2_tsc":
+        return not entry.get("optional_category")
+    return True
+
+
+def unit(fw: str, ref: str, ids: set) -> str | None:
+    """The counted requirement a crosswalk reference covers, or None."""
+    if fw == "nist_800_53_r5":
+        return ref.split("(")[0]
+    if fw == "hipaa_security_rule":
+        for candidate in (ref, ref + "(i)"):
+            if candidate in ids:
+                return candidate
+        return None
+    return ref
+
+
+def compute(crosswalk: dict, req: dict) -> tuple[dict, list[str]]:
+    problems: list[str] = []
+    result = {"crosswalk_version": crosswalk.get("crosswalk_version"), "generated_from": "catalog/requirements.json",
+              "frameworks": {}}
+    known_fw = req["frameworks"]
+    control_ids = {c["id"] for c in crosswalk["controls"]}
+    for c in crosswalk["controls"]:
+        for fw in c.get("maps", {}):
+            if fw not in known_fw:
+                problems.append(f"{c['id']}: maps to {fw!r}, which catalog/requirements.json does not list")
+    for fw, spec in known_fw.items():
+        entries = spec["requirements"]
+        by_id = {e["id"]: e for e in entries}
+        ids = set(by_id)
+        mapped: dict[str, list[str]] = {}
+        for c in crosswalk["controls"]:
+            for ref in c.get("maps", {}).get(fw, []):
+                e = by_id.get(ref)
+                if fw == "hipaa_security_rule" and e is None and any(i.startswith(ref + "(") for i in ids):
+                    e = {"id": ref}                       # a standard named by its parent paragraph
+                if e is None:
+                    problems.append(f"{c['id']}: {fw} {ref} is not a requirement in that framework")
+                    continue
+                if e.get("withdrawn"):
+                    into = ", ".join(e.get("incorporated_into") or [])
+                    problems.append(f"{c['id']}: {fw} {ref} was withdrawn" + (f" (incorporated into {into})" if into else ""))
+                    continue
+                u = unit(fw, ref, ids)
+                if u:
+                    mapped.setdefault(u, []).append(c["id"])
+        rows, kinds = [], {"script": 0, "judgment": 0, "organizational": 0}
+        n_counted = n_mapped = 0
+        for e in entries:
+            if not counted(fw, e):
+                continue
+            n_counted += 1
+            row = {"id": e["id"]}
+            if e["id"] in mapped:
+                n_mapped += 1
+                row["mapped_by"] = sorted(set(mapped[e["id"]]))
+            else:
+                plan = e.get("planned")
+                if not isinstance(plan, dict) or not plan.get("control") or plan.get("kind") not in kinds:
+                    problems.append(f"{fw} {e['id']}: not mapped and no planned control, so nobody has decided where it goes")
+                    continue
+                if plan["control"] in control_ids and plan.get("action") == "new":
+                    problems.append(f"{fw} {e['id']}: planned for {plan['control']}, which now exists but does not map it; "
+                                    f"add the mapping or re-plan it")
+                kinds[plan["kind"]] += 1
+                row["planned"] = {"control": plan["control"], "kind": plan["kind"]}
+            rows.append(row)
+        result["frameworks"][fw] = {"name": spec["name"], "counted": spec["counted"], "requirements": n_counted,
+                                    "mapped": n_mapped, "unmapped": n_counted - n_mapped, "unmapped_by_kind": kinds,
+                                    "detail": rows}
+    return result, problems
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--check", action="store_true")
+    args = ap.parse_args(argv)
+    with open(os.path.join(ROOT, "catalog", "crosswalk.json"), encoding="utf-8") as fh:
+        crosswalk = json.load(fh)
+    with open(os.path.join(ROOT, "catalog", "requirements.json"), encoding="utf-8") as fh:
+        req = json.load(fh)
+    result, problems = compute(crosswalk, req)
+    text = json.dumps(result, indent=1, ensure_ascii=False) + "\n"
+    if problems:
+        print(f"FAIL: {len(problems)} problem(s):")
+        for p in problems:
+            print(f"  {p}")
+        return 1
+    if args.check:
+        try:
+            current = open(OUT, encoding="utf-8").read()
+        except OSError:
+            current = ""
+        if current != text:
+            print("FAIL: catalog/coverage.json does not match the crosswalk; run python3 tools/coverage.py and commit it")
+            return 1
+    else:
+        with open(OUT, "w", encoding="utf-8") as fh:
+            fh.write(text)
+    for fw, r in result["frameworks"].items():
+        k = r["unmapped_by_kind"]
+        print(f"  {r['name']}: {r['mapped']} of {r['requirements']} mapped; unmapped {r['unmapped']} "
+              f"({k['script']} script, {k['judgment']} judgment, {k['organizational']} organizational)")
+    print("ok: every mapping is valid and every unmapped requirement has a planned home"
+          + ("" if args.check else f"; wrote {os.path.relpath(OUT, ROOT)}"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

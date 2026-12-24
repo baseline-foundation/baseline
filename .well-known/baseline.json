@@ -2,9 +2,9 @@
   "$comment": "Machine-readable entry point for the Baseline methodology. Stable path; fetch this first.",
   "organization": "Baseline Foundation",
   "site": "https://thebaselinefoundation.org",
-  "release": "0.9.0",
+  "release": "0.10.0",
   "protocol_version": "0.3.0",
-  "crosswalk_version": "0.4.0",
+  "crosswalk_version": "0.5.0",
   "crosswalk_status": "seed",
   "last_verified": "2026-12-11",
   "license": {
@@ -23,6 +23,8 @@
     "check_registry": "https://thebaselinefoundation.org/checks/",
     "check_schema": "https://thebaselinefoundation.org/schema/check.schema.json",
     "crosswalk": "https://thebaselinefoundation.org/catalog/crosswalk.json",
+    "coverage": "https://thebaselinefoundation.org/catalog/coverage.json",
+    "requirements": "https://thebaselinefoundation.org/catalog/requirements.json",
     "crosswalk_schema": "https://thebaselinefoundation.org/schema/crosswalk.schema.json",
     "example_artifact": "https://thebaselinefoundation.org/examples/example-artifact.json",
     "example_assessment_plan": "https://thebaselinefoundation.org/examples/oscal/assessment-plan.json",
@@ -69,7 +71,7 @@
     "ISO/IEC 42001:2023 (AI management)",
     "NIST AI RMF 1.0"
   ],
-  "validator_version": "0.8.0",
+  "validator_version": "0.9.0",
   "oscal": {
     "version": "1.2.3",
     "documents": [

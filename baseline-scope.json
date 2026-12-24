@@ -137,6 +137,16 @@
       "responsible_role": "maintainer",
       "status": "implemented"
     },
+    "BL-PL-02": {
+      "statement": "Partially implemented. evidence/policy-index.json maps each of the 18 SP 800-53 control families to its policy and procedures and records the maintainer's approval. Three families are covered: incident response (SECURITY.md), configuration management (CONTRIBUTING.md) and system development (CONTRIBUTING.md and AI-USE.md). Four do not apply and say why: physical, maintenance, media and personnel. The other eleven have no policy yet; the check lists them, and that list is the work still to do.",
+      "responsible_role": "maintainer",
+      "status": "partial"
+    },
+    "BL-PL-03": {
+      "statement": "Implemented. baseline-scope.json is the system security plan: the boundary, the system's categorization, its components and roles, and for every control an implementation statement with a responsible role or a reason it does not apply. The validator emits it as an OSCAL system security plan on every run, and the check fails if a control is left unstated, including one a new release adds.",
+      "responsible_role": "maintainer",
+      "status": "implemented"
+    },
     "BL-RA-01": {
       "statement": "Dependabot scans the GitHub Actions workflows weekly; the reference tooling has no third-party runtime dependencies at all, by design, so that an adopter can read every line that produces their evidence.",
       "responsible_role": "maintainer",
@@ -178,6 +188,11 @@
       "statement": "Not implemented. The automated controls are the self-test on every pull request, the deploy's byte-for-byte verification, the scheduled upstream currency check and Dependabot's weekly scan. Each reports in GitHub Actions or as a pull request, and a failure shows there. Nothing records when each last succeeded, so one that stopped running altogether (a disabled schedule, an expired token) would go unnoticed. Planned: a record of each automated control's interval and last success, kept current by the system itself.",
       "responsible_role": "maintainer",
       "status": "planned"
+    },
+    "BL-CA-02": {
+      "statement": "Partially implemented. The Foundation is assessed by the reference validator on every change to main and weekly, and the record is published with each release; every open finding has an owner and a due date, and the check reads the last published record. No one independent of the work has reviewed the Foundation's security: the reviews of each release are by separate AI agents, which are not independent of the organization that runs them.",
+      "responsible_role": "maintainer",
+      "status": "partial"
     }
   },
   "$not_applicable_comment": "Each exclusion is a claim this project makes and must defend, not a way of shortening the list. The test applied to every one of them: could a reasonable assessor read the boundary above and disagree? Where the answer was yes, the control stays in scope and is reported as untested or as an exception, however that reads. Seven AI controls are excluded because the system operates no model \u2014 the repository documents AI governance, which is not the same as doing AI. Two AI controls are deliberately NOT excluded (BL-AI-07, BL-AI-09): they ask whether the people building this use AI tools, and they do.",

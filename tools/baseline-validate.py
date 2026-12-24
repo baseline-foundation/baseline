@@ -41,7 +41,7 @@ import shutil
 import subprocess
 import sys
 
-VALIDATOR_VERSION = "0.8.0"
+VALIDATOR_VERSION = "0.9.0"
 OSCAL_TARGET = "1.2.3"
 
 # worst-wins ordering for check results
@@ -154,7 +154,7 @@ def natural_key(ref: str):
 
 # --------------------------------------------------------------------------- run
 
-def run_deterministic(check, target, baseline_home, output_paths=(), timeout_default=120):
+def run_deterministic(check, target, baseline_home, output_paths=(), timeout_default=120, context=None):
     spec = check.get("run") or {}
     command = spec.get("command")
     if not command:
@@ -173,6 +173,10 @@ def run_deterministic(check, target, baseline_home, output_paths=(), timeout_def
         # checks skip them so a committed report does not become the next run's finding. The
         # list is printed in §1 of the report: an exclusion nobody can see is a hole.
         env["BASELINE_OUTPUT_PATHS"] = "\n".join(output_paths)
+        # What this run is working from, for checks that read the record itself (0.10.0):
+        # BASELINE_SCOPE, BASELINE_CROSSWALK, BASELINE_SUBJECT, and BASELINE_PREVIOUS_ARTIFACT
+        # (empty when there is no previous record or --no-previous was given).
+        env.update(context or {})
         proc = subprocess.run(["bash", "-c", command], cwd=target, env=env,
                               capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
@@ -735,6 +739,16 @@ def main():
                 d["unmatched_paths"] = [p for p in d["paths"] if isinstance(p, str)
                                         and not any(path_covers(p, t) for t in tracked)]
 
+    # The previous record, resolved here as well as below, because a check (chk-assessment-current)
+    # reads it: whether the system was assessed before, and whether its open findings are tracked.
+    candidate = None if args.no_previous else (args.previous or args.out)
+    check_context = {
+        "BASELINE_SCOPE": os.path.abspath(scope_path) if os.path.exists(scope_path) else "",
+        "BASELINE_CROSSWALK": os.path.abspath(args.crosswalk or os.path.join(root, "catalog", "crosswalk.json")),
+        "BASELINE_SUBJECT": args.subject or scope.get("subject") or os.path.basename(target),
+        "BASELINE_PREVIOUS_ARTIFACT": os.path.abspath(candidate) if candidate and os.path.isfile(candidate) else "",
+    }
+
     started = now()
     results, evidence_index = [], []
     ev_seq = 0
@@ -744,7 +758,7 @@ def main():
         out_of_band = None
         freshness = None
         if check["kind"] == "deterministic":
-            status, evidence = run_deterministic(check, target, root, output_paths)
+            status, evidence = run_deterministic(check, target, root, output_paths, context=check_context)
             status, evidence, freshness = apply_freshness(check, target, status, evidence, today())
             attester = date = None
             if status == "inconclusive" and not (freshness or {}).get("stale"):
