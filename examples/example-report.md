@@ -9,11 +9,11 @@ Baseline Protocol 0.4.0 · crosswalk 0.5.0 (seed) · validator 0.10.0
 | Subject | acme-api |
 | Boundary | The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics. |
 | Repository | https://github.com/baseline-foundation/baseline |
-| Commit assessed | `a72156be5b4323b63f327fcd06c4d249f460264b` |
+| Commit assessed | `f5e9c122f63cddbcc7f6c661869b9ad35cb209c4` |
 | Coverage | point-in-time as at 2026-12-24 |
 | Executed by | self-hosted |
 | Verification tier | attested |
-| Run | 2026-12-24T19:46:44+00:00 → 2026-12-24T19:46:48+00:00 |
+| Run | 2026-12-24T20:00:12+00:00 → 2026-12-24T20:00:16+00:00 |
 | Finding dates carried from | --no-previous: every finding opened today, any earlier dates discarded |
 
 **Independence.** Execution and reporting were controlled by the assessed organization. This record supports the Attested tier only and carries no independence claim.
@@ -408,54 +408,51 @@ Before reporting results, Baseline reads the system to see what is in use, and f
 | NIST SP 800-53 Rev. 5 | reported for every system | 54 | 2 | 102 | 15 | 4 |
 | NIST SP 800-171 Rev. 3 | reported for every system | 26 | 0 | 63 | 4 | 4 |
 | ISO/IEC 27001:2022 Annex A | reported for every system | 28 | 2 | 50 | 9 | 4 |
-| AICPA Trust Services Criteria 2017 (2022 points of focus) | reported for every system | 20 | 0 | 12 | 1 | 28 |
+| AICPA Trust Services Criteria 2017 \(2022 points of focus\) | reported for every system | 20 | 0 | 12 | 1 | 28 |
 | HIPAA Security Rule, 45 CFR 164 Subpart C | no | 0 | 0 | 0 | 65 | 0 |
 | ISO/IEC 42001:2023 Annex A | yes | 13 | 0 | 7 | 0 | 18 |
-| NIST AI RMF 1.0 (AI 100-1) | yes | 21 | 0 | 40 | 0 | 11 |
+| NIST AI RMF 1.0 \(AI 100-1\) | yes | 21 | 0 | 40 | 0 | 11 |
 
 - *NIST SP 800-53 Rev. 5:* Reported for every system as the reference catalog. US federal systems must meet it; others use it as a benchmark.
 - *NIST SP 800-171 Rev. 3:* Reported for every system. It is required where a nonfederal system handles Controlled Unclassified Information for a US federal agency.
 - *ISO/IEC 27001:2022 Annex A:* Reported for every system. Certification is voluntary; organizations that seek it, or whose customers ask for it, meet Annex A.
-- *AICPA Trust Services Criteria 2017 (2022 points of focus):* The common criteria are reported for every system; each optional category applies when its fact holds. A SOC 2 report covers what the organization chooses to have examined.
+- *AICPA Trust Services Criteria 2017 \(2022 points of focus\):* The common criteria are reported for every system; each optional category applies when its fact holds. A SOC 2 report covers what the organization chooses to have examined.
 - *HIPAA Security Rule, 45 CFR 164 Subpart C:* the system does not handle electronic protected health information
 
 ### 4a.1 What discovery found
 
-Discovery 0.1.0 read 217 files: the files git tracks, as they are in the working copy.
- Skipped: 5 toolkit copy.
- Excluded by the scope file: `compliance/baseline/`.
-
+Discovery 0.1.0 read 217 files: the files git tracks, as they are in the working copy. Skipped: 5 copies of Baseline's own discovery files. Excluded by the scope file: `compliance/baseline/`.
 
 | Fact | Value | How it is known | Where |
 |---|---|---|---|
 | The organization writes code for the system | yes | found in the system | `brand/index.html`; `checks/index.html`; and 52 more |
 | The system uses third-party software packages | yes | found in the system | `tools/requirements-analysis.txt`; `.github/workflows/code-analysis.yml` line 26; and 7 more |
 | Changes are built or deployed by an automated pipeline | yes | found in the system | `.github/workflows/code-analysis.yml`; `.github/workflows/deploy.yml`; and 6 more |
-| Infrastructure is defined in code | not known yet | not known: its answer would change nothing here |  |
-| The system runs in containers | not known yet | not known: its answer would change nothing here |  |
+| Infrastructure is defined in code | not known yet | not known: recorded for information; no requirement turns on it here |  |
+| The system runs in containers | not known yet | not known: recorded for information; no requirement turns on it here |  |
 | The system runs on a provider's infrastructure or services | yes | found in the system | `.github/workflows/deploy.yml` line 23 |
 | The system serves a website or API | yes | found in the system | `index.html` |
 | The system keeps data in a database or storage service | not known yet | not known: a question below |  |
 | People sign in to the system itself | not known yet | not known: a question below |  |
-| The system holds personal information about people | not known yet | not known: its answer would change nothing here |  |
+| The system holds personal information about people | not known yet | not known: a question below |  |
 | The organization has made privacy commitments about personal information | not known yet | not known: a question below |  |
 | The system itself uses an AI model | not known yet | not known: a question below |  |
-| AI agents write code for, or operate, the system | yes | found in the system | commit `a72156b` (author); commit `fb75d10` (author); and 68 more |
+| AI agents write code for, or operate, the system | yes | found in the system | commit `f5e9c12` (author); commit `0f808be` (author); and 70 more |
 | AI is part of the system or of how it is run | yes | follows from other facts | the system uses an AI model, AI agents work on it, or the organization prepares data for AI |
 | The organization prepares data for an AI model | not known yet | not known: a question below |  |
 | The system handles electronic protected health information | no | answered in the scope file | acme-api handles order and account data only; no health information for anyone. (security-lead) |
-| The organization is part of a health care clearinghouse | not known yet | not known: its answer would change nothing here |  |
-| The organization is or sponsors a group health plan | not known yet | not known: its answer would change nothing here |  |
+| The organization is part of a health care clearinghouse | not known yet | not known: recorded for information; no requirement turns on it here |  |
+| The organization is or sponsors a group health plan | not known yet | not known: recorded for information; no requirement turns on it here |  |
 | The system holds information committed to be kept confidential | not known yet | not known: a question below |  |
 | The organization commits to the system being available | not known yet | not known: a question below |  |
 | The system processes transactions or data for others | not known yet | not known: a question below |  |
 | The organization brings people on and lets them go | yes | answered in the scope file | Engineers and contractors join and leave; HR runs onboarding and offboarding. (eng-manager) |
-| People besides a sole owner have access to the system | not known yet | not known: its answer would change nothing here |  |
+| People besides a sole owner have access to the system | not known yet | not known: recorded for information; no requirement turns on it here |  |
 | People work on the system from outside the organization's premises | not known yet | not known: a question below |  |
 | People use computers or phones to run the system | yes | answered in the scope file | Engineers administer the system from company-issued laptops. (security-lead) |
 | The organization runs premises that hold the system or its data | no | answered in the scope file | All equipment and data are in our cloud provider's regions; we run no office server room. (sre-lead) |
 | The organization buys or maintains the system's hardware | no | answered in the scope file | No servers or network gear of our own; everything is managed cloud services. (sre-lead) |
-| The system's data sits on media the organization handles | not known yet | not known: its answer would change nothing here |  |
+| The system's data sits on media the organization handles | not known yet | not known: recorded for information; no requirement turns on it here |  |
 | The organization runs a wireless network the system uses | not known yet | not known: a question below |  |
 | The organization runs email for the system's people | not known yet | not known: a question below |  |
 | Another party develops the system for the organization | not known yet | not known: a question below |  |
@@ -465,18 +462,19 @@ Discovery 0.1.0 read 217 files: the files git tracks, as they are in the working
 
 Each answer goes in the scope file's `facts`, with a reason. Until then the requirements it decides are listed as waiting on it. A question about a framework's details waits until whether the framework applies is answered.
 
-- **Does the system itself call or include an AI model (a language model, an AI API, a trained model it runs)?** (`ai.in_product`; decides 24 requirement(s): ISO 42001 A.5.4, ISO 42001 A.5.5, ISO 42001 A.6.1.2, ISO 42001 A.6.1.3, ISO 42001 A.6.2.2, ISO 42001 A.6.2.3, ISO 42001 A.6.2.4, ISO 42001 A.6.2.7, ISO 42001 A.8.2, ISO 42001 A.8.3, ISO 42001 A.8.4, ISO 42001 A.8.5, ISO 42001 A.10.4, AI RMF MEASURE 2.1, AI RMF MEASURE 2.2, AI RMF MEASURE 2.3, AI RMF MEASURE 2.4, AI RMF MEASURE 2.5, AI RMF MEASURE 2.8, AI RMF MEASURE 2.9, AI RMF MEASURE 2.10, AI RMF MEASURE 2.11, AI RMF MEASURE 2.12, AI RMF MEASURE 2.13)
-- **Has the organization made commitments about how it collects, uses, keeps or discloses personal information (a privacy notice, contract terms, or a law it must meet), and should a SOC 2 report cover them?** (`privacy.commitments`; decides 18 requirement(s): SOC 2 P1.1, SOC 2 P2.1, SOC 2 P3.1, SOC 2 P3.2, SOC 2 P4.1, SOC 2 P4.2, SOC 2 P4.3, SOC 2 P5.1, SOC 2 P5.2, SOC 2 P6.1, SOC 2 P6.2, SOC 2 P6.3, SOC 2 P6.4, SOC 2 P6.5, SOC 2 P6.6, SOC 2 P6.7, SOC 2 P7.1, SOC 2 P8.1)
-- **Does the organization train, fine-tune or evaluate an AI model, or prepare a body of data an AI model retrieves from (for example a vector database)?** (`ai.data_for_ai`; decides 5 requirement(s): ISO 42001 A.7.2, ISO 42001 A.7.3, ISO 42001 A.7.4, ISO 42001 A.7.5, ISO 42001 A.7.6)
+- **Does the system itself call or include an AI model \(a language model, an AI API, a trained model it runs\)?** (`ai.in_product`; decides 24 requirement(s): ISO 42001 A.5.4, ISO 42001 A.5.5, ISO 42001 A.6.1.2, ISO 42001 A.6.1.3, ISO 42001 A.6.2.2, ISO 42001 A.6.2.3, ISO 42001 A.6.2.4, ISO 42001 A.6.2.7, ISO 42001 A.8.2, ISO 42001 A.8.3, ISO 42001 A.8.4, ISO 42001 A.8.5, ISO 42001 A.10.4, AI RMF MEASURE 2.1, AI RMF MEASURE 2.2, AI RMF MEASURE 2.3, AI RMF MEASURE 2.4, AI RMF MEASURE 2.5, AI RMF MEASURE 2.8, AI RMF MEASURE 2.9, AI RMF MEASURE 2.10, AI RMF MEASURE 2.11, AI RMF MEASURE 2.12, AI RMF MEASURE 2.13)
+- **Has the organization made commitments about how it collects, uses, keeps or discloses personal information \(a privacy notice, contract terms, or a law it must meet\), and should a SOC 2 report cover them?** (`privacy.commitments`; decides 18 requirement(s): SOC 2 P1.1, SOC 2 P2.1, SOC 2 P3.1, SOC 2 P3.2, SOC 2 P4.1, SOC 2 P4.2, SOC 2 P4.3, SOC 2 P5.1, SOC 2 P5.2, SOC 2 P6.1, SOC 2 P6.2, SOC 2 P6.3, SOC 2 P6.4, SOC 2 P6.5, SOC 2 P6.6, SOC 2 P6.7, SOC 2 P7.1, SOC 2 P8.1)
+- **Does the organization train, fine-tune or evaluate an AI model, or prepare a body of data an AI model retrieves from \(for example a vector database\)?** (`ai.data_for_ai`; decides 5 requirement(s): ISO 42001 A.7.2, ISO 42001 A.7.3, ISO 42001 A.7.4, ISO 42001 A.7.5, ISO 42001 A.7.6)
 - **Does the system process transactions or data on behalf of customers, where they rely on the processing being complete, accurate and timely?** (`processing.for_others`; decides 5 requirement(s): SOC 2 PI1.1, SOC 2 PI1.2, SOC 2 PI1.3, SOC 2 PI1.4, SOC 2 PI1.5)
-- **Does the system keep data in a database, file store or storage service (beyond its own code)?** (`data.store`; decides 3 requirement(s): 800-171 03.04.11, 800-171 03.08.09, ISO 27001 A.8.11)
+- **Does the system keep data in a database, file store or storage service \(beyond its own code\)?** (`data.store`; decides 3 requirement(s): 800-171 03.04.11, 800-171 03.08.09, ISO 27001 A.8.11)
 - **Do people work on or administer the system from home or other places outside the organization's premises?** (`people.remote_work`; decides 3 requirement(s): 800-53 PE-17, 800-171 03.10.06, ISO 27001 A.6.7)
-- **Has the organization promised others that the system will be available (an uptime commitment or a service level in a contract or published terms)?** (`service.availability_commitment`; decides 3 requirement(s): SOC 2 A1.1, SOC 2 A1.2, SOC 2 A1.3)
-- **Do people (customers, members or staff) sign in to the system itself, with accounts it manages or an identity provider it uses? Signing in to your cloud console or code host does not count here.** (`auth.users`; decides 2 requirement(s): 800-53 IA-8, ISO 27001 A.5.34)
-- **Does the system hold information the organization has committed to keep confidential (customers' business data, trade secrets, contract terms)?** (`data.confidential`; decides 2 requirement(s): SOC 2 C1.1, SOC 2 C1.2)
+- **Has the organization promised others that the system will be available \(an uptime commitment or a service level in a contract or published terms\)?** (`service.availability_commitment`; decides 3 requirement(s): SOC 2 A1.1, SOC 2 A1.2, SOC 2 A1.3)
+- **Do people \(customers, members or staff\) sign in to the system itself, with accounts it manages or an identity provider it uses? Signing in to your cloud console or code host does not count here.** (`auth.users`; decides 2 requirement(s): 800-53 IA-8, ISO 27001 A.5.34)
+- **Does the system hold information the organization has committed to keep confidential \(customers' business data, trade secrets, contract terms\)?** (`data.confidential`; decides 2 requirement(s): SOC 2 C1.1, SOC 2 C1.2)
 - **Does the organization run a wireless network that the system, or the people administering it, connect through as part of the organization's own network?** (`network.wireless`; decides 2 requirement(s): 800-53 AC-18, 800-171 03.01.16)
+- **Does the system collect or keep personal information about people \(names, email addresses, account details, anything that identifies someone\)?** (`data.personal`; decides 1 requirement(s): ISO 27001 A.5.34)
 - **Does another company or contractor develop or change the system's code for the organization?** (`development.outsourced`; decides 1 requirement(s): ISO 27001 A.8.30)
-- **Does the organization run email for the people who build or run the system (its own mail server or a hosted mailbox in its domain)?** (`email.org_operated`; decides 1 requirement(s): 800-53 SI-8)
+- **Does the organization run email for the people who build or run the system \(its own mail server or a hosted mailbox in its domain\)?** (`email.org_operated`; decides 1 requirement(s): 800-53 SI-8)
 
 ### 4a.3 Scoping claims to look at again
 
@@ -553,7 +551,7 @@ Apply to every system, but the only Baseline controls that map them are scoped o
 
 - **HIPAA Security Rule, 45 CFR 164 Subpart C**, all 65 requirements: *the system does not handle electronic protected health information*
 - *the organization runs no premises holding the system or its data; its providers' facilities are theirs to protect*: 800-53 PE-1, 800-53 PE-2, 800-53 PE-3, 800-53 PE-4, 800-53 PE-5, 800-53 PE-6, 800-53 PE-8, 800-53 PE-9, 800-53 PE-10, 800-53 PE-11, 800-53 PE-12, 800-53 PE-13, 800-53 PE-14, 800-53 PE-15, 800-53 PE-16, 800-171 03.10.01, 800-171 03.10.02, 800-171 03.10.07, 800-171 03.10.08, ISO 27001 A.7.1, ISO 27001 A.7.2, ISO 27001 A.7.3, ISO 27001 A.7.4, ISO 27001 A.7.5, ISO 27001 A.7.6, ISO 27001 A.7.8, ISO 27001 A.7.11, ISO 27001 A.7.12
-- *the organization runs no premises holding the system or its data; physical access is addressed by its providers (the carve-out method) and monitored under CC9.2*: SOC 2 CC6.4
+- *the organization runs no premises holding the system or its data; physical access is addressed by its providers \(the carve-out method\) and monitored under CC9.2*: SOC 2 CC6.4
 
 ### 4a.6 Overridden in the scope file
 
@@ -660,44 +658,44 @@ Every status above resolves to a row here. Hashes are of the captured content at
 
 | ID | Type | Source | Collected | SHA-256 | Supports |
 |---|---|---|---|---|---|
-| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-24T19:46:44 | `440fe9e194460fca…` | chk-access-review-recorded |
-| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-24T19:46:44 | `5223d335b8402bd7…` | chk-ai-acceptable-use |
-| E-003 | note | `validator` | 2026-12-24T19:46:44 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
-| E-004 | note | `validator` | 2026-12-24T19:46:44 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
-| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-24T19:46:44 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
-| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-24T19:46:45 | `9a844aa9b9ac1413…` | chk-ai-keys-not-in-source |
-| E-007 | note | `validator` | 2026-12-24T19:46:45 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
-| E-008 | command-output | `bash tools/checks/assessment_current.sh` | 2026-12-24T19:46:45 | `1d63010726da9081…` | chk-assessment-current |
-| E-009 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-24T19:46:45 | `9fd7f348950514d1…` | chk-audit-logging-configured |
-| E-010 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-24T19:46:45 | `b94bb4d3c7fd2842…` | chk-authorization-enforced |
-| E-011 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-24T19:46:45 | `f988987932445fbb…` | chk-authorization-enforced |
-| E-012 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-24T19:46:45 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
-| E-013 | attestation | `attestations/chk-branch-protection.json` | 2026-12-24T19:46:45 | `36ad8d8e207ff923…` | chk-branch-protection |
-| E-014 | command-output | `bash tools/checks/code_analysis.sh` | 2026-12-24T19:46:45 | `b0d3399f1cfc09e8…` | chk-code-analysis |
-| E-015 | command-output | `bash tools/checks/control_heartbeats.sh` | 2026-12-24T19:46:46 | `cb8483005f842601…` | chk-control-heartbeats |
-| E-016 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-24T19:46:46 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
-| E-017 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-24T19:46:46 | `a2c2cbe27228a723…` | chk-dependency-scan |
-| E-018 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-24T19:46:46 | `a92368777bb27542…` | chk-encryption-at-rest |
-| E-019 | attestation | `attestations/chk-event-closure-evidence.json` | 2026-12-24T19:46:46 | `a2ce0abdf2af32a5…` | chk-event-closure-evidence |
-| E-020 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-24T19:46:46 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
-| E-021 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-24T19:46:46 | `ada0aa0c9ea01e86…` | chk-iac-present |
-| E-022 | attestation | `attestations/chk-independent-review.json` | 2026-12-24T19:46:46 | `de216748949b1188…` | chk-independent-review |
-| E-023 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-24T19:46:46 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
-| E-024 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-24T19:46:46 | `bd39132f3df26dce…` | chk-least-functionality |
-| E-025 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-24T19:46:46 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
-| E-026 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-24T19:46:46 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
-| E-027 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-24T19:46:46 | `4e644d32626fdcfe…` | chk-mfa-enforced |
-| E-028 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-24T19:46:46 | `6a75291060913038…` | chk-model-registry-versioned |
-| E-029 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-24T19:46:47 | `39ce3e991fee852f…` | chk-no-secrets-in-repo |
-| E-030 | attestation | `attestations/chk-policy-approved.json` | 2026-12-24T19:46:47 | `6d811af3f14cf61f…` | chk-policy-approved |
-| E-031 | command-output | `bash tools/checks/policy_coverage.sh` | 2026-12-24T19:46:47 | `6c9bb7d217767d7f…` | chk-policy-coverage |
-| E-032 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-24T19:46:48 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
-| E-033 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-24T19:46:48 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
-| E-034 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-24T19:46:48 | `82e0026ce2d94c52…` | chk-restore-test-evidence |
-| E-035 | command-output | `bash tools/checks/security_event_register.sh` | 2026-12-24T19:46:48 | `2f3f5c53432d0e5f…` | chk-security-event-register |
-| E-036 | command-output | `bash tools/checks/security_plan_complete.sh` | 2026-12-24T19:46:48 | `dc2321c3e5e9281c…` | chk-security-plan-complete |
-| E-037 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-24T19:46:48 | `15313be48acc11bc…` | chk-shadow-ai-detection |
-| E-038 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-24T19:46:48 | `0dcede5f624fb269…` | chk-tls-minimum-version |
+| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-24T20:00:12 | `440fe9e194460fca…` | chk-access-review-recorded |
+| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-24T20:00:12 | `5223d335b8402bd7…` | chk-ai-acceptable-use |
+| E-003 | note | `validator` | 2026-12-24T20:00:12 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
+| E-004 | note | `validator` | 2026-12-24T20:00:12 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
+| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-24T20:00:12 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
+| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-24T20:00:13 | `9a844aa9b9ac1413…` | chk-ai-keys-not-in-source |
+| E-007 | note | `validator` | 2026-12-24T20:00:13 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
+| E-008 | command-output | `bash tools/checks/assessment_current.sh` | 2026-12-24T20:00:13 | `1d63010726da9081…` | chk-assessment-current |
+| E-009 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-24T20:00:13 | `9fd7f348950514d1…` | chk-audit-logging-configured |
+| E-010 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-24T20:00:13 | `cec24cf1d7f21f5a…` | chk-authorization-enforced |
+| E-011 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-24T20:00:13 | `f988987932445fbb…` | chk-authorization-enforced |
+| E-012 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-24T20:00:13 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
+| E-013 | attestation | `attestations/chk-branch-protection.json` | 2026-12-24T20:00:13 | `36ad8d8e207ff923…` | chk-branch-protection |
+| E-014 | command-output | `bash tools/checks/code_analysis.sh` | 2026-12-24T20:00:13 | `ecab7cdd66c03d7b…` | chk-code-analysis |
+| E-015 | command-output | `bash tools/checks/control_heartbeats.sh` | 2026-12-24T20:00:13 | `cb8483005f842601…` | chk-control-heartbeats |
+| E-016 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-24T20:00:14 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
+| E-017 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-24T20:00:14 | `a2c2cbe27228a723…` | chk-dependency-scan |
+| E-018 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-24T20:00:14 | `a92368777bb27542…` | chk-encryption-at-rest |
+| E-019 | attestation | `attestations/chk-event-closure-evidence.json` | 2026-12-24T20:00:14 | `a2ce0abdf2af32a5…` | chk-event-closure-evidence |
+| E-020 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-24T20:00:14 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
+| E-021 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-24T20:00:14 | `ada0aa0c9ea01e86…` | chk-iac-present |
+| E-022 | attestation | `attestations/chk-independent-review.json` | 2026-12-24T20:00:14 | `de216748949b1188…` | chk-independent-review |
+| E-023 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-24T20:00:14 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
+| E-024 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-24T20:00:14 | `bd39132f3df26dce…` | chk-least-functionality |
+| E-025 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-24T20:00:14 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
+| E-026 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-24T20:00:14 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
+| E-027 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-24T20:00:14 | `4e644d32626fdcfe…` | chk-mfa-enforced |
+| E-028 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-24T20:00:14 | `6a75291060913038…` | chk-model-registry-versioned |
+| E-029 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-24T20:00:15 | `39ce3e991fee852f…` | chk-no-secrets-in-repo |
+| E-030 | attestation | `attestations/chk-policy-approved.json` | 2026-12-24T20:00:15 | `6d811af3f14cf61f…` | chk-policy-approved |
+| E-031 | command-output | `bash tools/checks/policy_coverage.sh` | 2026-12-24T20:00:15 | `6c9bb7d217767d7f…` | chk-policy-coverage |
+| E-032 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-24T20:00:15 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
+| E-033 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-24T20:00:15 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
+| E-034 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-24T20:00:15 | `82e0026ce2d94c52…` | chk-restore-test-evidence |
+| E-035 | command-output | `bash tools/checks/security_event_register.sh` | 2026-12-24T20:00:16 | `2f3f5c53432d0e5f…` | chk-security-event-register |
+| E-036 | command-output | `bash tools/checks/security_plan_complete.sh` | 2026-12-24T20:00:16 | `dc2321c3e5e9281c…` | chk-security-plan-complete |
+| E-037 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-24T20:00:16 | `15313be48acc11bc…` | chk-shadow-ai-detection |
+| E-038 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-24T20:00:16 | `0dcede5f624fb269…` | chk-tls-minimum-version |
 
 ### 6.1 Test detail
 
@@ -815,7 +813,7 @@ Objective: An analyser is configured: a Semgrep, CodeQL, Bandit, gosec or SonarQ
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/code_analysis.sh"  (exit 0)
-PASS: code analysed by Bandit, ShellCheck; results at evidence/code-analysis.sarif.json: 0 open finding(s), 163 suppressed, each with a justification
+PASS: code analysed by Bandit, ShellCheck; results at evidence/code-analysis.sarif.json: 0 open finding(s), 167 suppressed, each with a justification
 (open findings are remediated under BL-SI-01; the report's age is checked by the validator)
 ```
 
