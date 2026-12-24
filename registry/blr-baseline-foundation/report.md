@@ -9,12 +9,12 @@ Baseline Protocol 0.3.0 · crosswalk 0.4.0 (seed) · validator 0.8.0
 | Subject | baseline |
 | Boundary | The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from. |
 | Repository | https://github.com/baseline-foundation/baseline |
-| Commit assessed | `8dbc15548a345506aab432c9ccb7792da283e9c7` |
+| Commit assessed | `ef41e60beb11d38c06b0c65e3c19977e26df17e3` |
 | Coverage | point-in-time as at 2026-12-24 |
 | Executed by | self-hosted |
 | Verification tier | attested |
-| Run | 2026-12-24T13:55:11+00:00 → 2026-12-24T13:55:14+00:00 |
-| Finding dates carried from | `artifact.json`, run finished 2026-12-24T13:54:11, sha256 `51918cdfecfe8ecc…` |
+| Run | 2026-12-24T15:02:45+00:00 → 2026-12-24T15:02:48+00:00 |
+| Finding dates carried from | `artifact.json`, run finished 2026-12-24T13:55:14, sha256 `11bab27ea1076ce4…` |
 
 **Independence.** Execution and reporting were controlled by the assessed organization. This record supports the Attested tier only and carries no independence claim.
 
@@ -178,7 +178,7 @@ Partially implemented. SECURITY.md sets out how to report a vulnerability and ho
 
 **BL-IR-02 — Security events are assessed and closed only with evidence**  
 Status: partial · Responsible role: Maintainer  
-Partially implemented. Security events are kept in a register at evidence/security-events.json, checked on every run: each is assessed by the maintainer, and closed only with the actions taken, cited evidence and a statement of what the evidence shows. The AI agent that works on the repository may draft an entry, including for an event it caused, but never assesses or closes one (Protocol 3.9). The Foundation has one accountable person, so no closure is independent of the work, and each closure says so. The register was begun on 2026-12-24; earlier events were reconstructed from the commit history, so the last twelve months were not recorded as they happened.
+Partially implemented. SECURITY.md says how security events are handled: they are kept in a register at evidence/security-events.json, checked on every run; each is assessed by the maintainer, and closed only with the actions taken, cited evidence and a statement of what the evidence shows. The AI agent that works on the repository may draft an entry, including for an event it caused, but never assesses or closes one (Protocol 3.9). The Foundation has one accountable person, so no closure is independent of the work, and each closure says so. The register was begun on 2026-12-24; earlier events were reconstructed from the commit history, so the last twelve months were not recorded as they happened.
 
 **BL-PL-01 — Policy exists, is current, and is approved by an accountable role**  
 Status: implemented · Responsible role: Maintainer  
@@ -194,7 +194,7 @@ AI assistance used to build this project is declared in AI-USE.md section 1 and 
 
 **BL-AI-09 — AI acceptable use is governed and understood**  
 Status: implemented · Responsible role: Maintainer  
-AI-USE.md version 1.1, approved 2026-12-14, states how AI assistance is used: interactively, as a working agent that commits to branches, and as an independent reviewer. It bars a model from deciding a control result, handling credentials, merging to main, and acting on the hosting account or registrar without the maintainer approving the specific action. It allows statements, attestation wording and exclusion, deviation and boundary text to be drafted with AI assistance, provided the maintainer checks each against the evidence and adopts the final wording, and it states that authorship by a model transfers no responsibility. Everyone in scope has seen it: one person holds commit rights, and the AI agent working through access he grants is bound by it.
+AI-USE.md version 1.2, approved 2026-12-24, states how AI assistance is used: interactively, as a working agent that commits to branches, and as an independent reviewer. It bars a model from deciding a control result, handling credentials, assessing or closing a security event (including one it caused), merging to main, and acting on the hosting account or registrar without the maintainer approving the specific action. It allows statements, attestation wording and exclusion, deviation and boundary text to be drafted with AI assistance, provided the maintainer checks each against the evidence and adopts the final wording, and it states that authorship by a model transfers no responsibility. Everyone in scope has seen it: one person holds commit rights, and the AI agent working through access he grants is bound by it.
 
 ### 3.2 Statement and evidence coverage
 
@@ -477,7 +477,9 @@ Evidence a pass rests on is dated from inside the file or its last commit (Proto
 
 These attestations declare that they replace an earlier one (Protocol §3.8). A replacement that does not declare itself is visible only by comparing records, which `tools/baseline-diff.py` does.
 
+- **chk-ai-acceptable-use**: answer now **yes**; replaces **yes** of 2026-12-14, kept at `attestations/superseded/chk-ai-acceptable-use.2026-12-14.json` — AI-USE.md 1.2 adds that the agent never assesses or closes a security event, including one it caused (BL-IR-02, Protocol 3.9). The attestation cited 1.1, so it is renewed for 1.2.
 - **chk-iac-present**: answer now **yes**; replaces **no** of 2026-12-11, kept at `attestations/superseded/chk-iac-present.2026-12-11.json` — The deploy was declared in .github/workflows/deploy.yml (0.7.0), so the build and deploy no longer exist only as a manual procedure. The attestation is kept as a fallback; this check's result above is from the test.
+- **chk-policy-approved**: answer now **yes**; replaces **yes** of 2026-12-14, kept at `attestations/superseded/chk-policy-approved.2026-12-14.json` — SECURITY.md now states how security events are recorded and closed, and AI-USE.md is version 1.2. Both cited policies changed, so the attestation is renewed against their current text.
 - **chk-restore-test-evidence**: answer now **yes**; replaces **no** of 2026-12-13, kept at `attestations/superseded/chk-restore-test-evidence.2026-12-13.json` — The restore procedure was written, tested (self-test gate 16) and rehearsed on 2026-12-23; the rehearsal passed.
 
 ## 6. Evidence index
@@ -486,40 +488,40 @@ Every status above resolves to a row here. Hashes are of the captured content at
 
 | ID | Type | Source | Collected | SHA-256 | Supports |
 |---|---|---|---|---|---|
-| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-24T13:55:11 | `440fe9e194460fca…` | chk-access-review-recorded |
-| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-24T13:55:11 | `e74c2e062e53b5da…` | chk-ai-acceptable-use |
-| E-003 | note | `validator` | 2026-12-24T13:55:11 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
-| E-004 | note | `validator` | 2026-12-24T13:55:11 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
-| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-24T13:55:11 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
-| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-24T13:55:12 | `f8cad7939fb1ae64…` | chk-ai-keys-not-in-source |
-| E-007 | note | `validator` | 2026-12-24T13:55:12 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
-| E-008 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-24T13:55:12 | `9fd7f348950514d1…` | chk-audit-logging-configured |
-| E-009 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-24T13:55:12 | `7680931788dc2c31…` | chk-authorization-enforced |
-| E-010 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-24T13:55:12 | `f988987932445fbb…` | chk-authorization-enforced |
-| E-011 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-24T13:55:12 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
-| E-012 | attestation | `attestations/chk-branch-protection.json` | 2026-12-24T13:55:12 | `36ad8d8e207ff923…` | chk-branch-protection |
-| E-013 | command-output | `bash tools/checks/code_analysis.sh` | 2026-12-24T13:55:12 | `9a801d8a465d252d…` | chk-code-analysis |
-| E-014 | command-output | `bash tools/checks/control_heartbeats.sh` | 2026-12-24T13:55:12 | `cb8483005f842601…` | chk-control-heartbeats |
-| E-015 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-24T13:55:12 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
-| E-016 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-24T13:55:13 | `a2c2cbe27228a723…` | chk-dependency-scan |
-| E-017 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-24T13:55:13 | `a92368777bb27542…` | chk-encryption-at-rest |
-| E-018 | attestation | `attestations/chk-event-closure-evidence.json` | 2026-12-24T13:55:13 | `9c82838afbe7164f…` | chk-event-closure-evidence |
-| E-019 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-24T13:55:13 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
-| E-020 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-24T13:55:13 | `ada0aa0c9ea01e86…` | chk-iac-present |
-| E-021 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-24T13:55:13 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
-| E-022 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-24T13:55:13 | `bd39132f3df26dce…` | chk-least-functionality |
-| E-023 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-24T13:55:13 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
-| E-024 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-24T13:55:13 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
-| E-025 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-24T13:55:13 | `4e644d32626fdcfe…` | chk-mfa-enforced |
-| E-026 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-24T13:55:13 | `6a75291060913038…` | chk-model-registry-versioned |
-| E-027 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-24T13:55:14 | `f2e98867f1f6ce1b…` | chk-no-secrets-in-repo |
-| E-028 | attestation | `attestations/chk-policy-approved.json` | 2026-12-24T13:55:14 | `732d262343e24bcd…` | chk-policy-approved |
-| E-029 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-24T13:55:14 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
-| E-030 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-24T13:55:14 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
-| E-031 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-24T13:55:14 | `82e0026ce2d94c52…` | chk-restore-test-evidence |
-| E-032 | command-output | `bash tools/checks/security_event_register.sh` | 2026-12-24T13:55:14 | `2f3f5c53432d0e5f…` | chk-security-event-register |
-| E-033 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-24T13:55:14 | `15313be48acc11bc…` | chk-shadow-ai-detection |
-| E-034 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-24T13:55:14 | `0dcede5f624fb269…` | chk-tls-minimum-version |
+| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-24T15:02:45 | `440fe9e194460fca…` | chk-access-review-recorded |
+| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-24T15:02:45 | `5223d335b8402bd7…` | chk-ai-acceptable-use |
+| E-003 | note | `validator` | 2026-12-24T15:02:45 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
+| E-004 | note | `validator` | 2026-12-24T15:02:45 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
+| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-24T15:02:45 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
+| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-24T15:02:45 | `7a43d4f7d15d8018…` | chk-ai-keys-not-in-source |
+| E-007 | note | `validator` | 2026-12-24T15:02:45 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
+| E-008 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-24T15:02:45 | `9fd7f348950514d1…` | chk-audit-logging-configured |
+| E-009 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-24T15:02:45 | `99f3c5db215c80fc…` | chk-authorization-enforced |
+| E-010 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-24T15:02:45 | `f988987932445fbb…` | chk-authorization-enforced |
+| E-011 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-24T15:02:46 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
+| E-012 | attestation | `attestations/chk-branch-protection.json` | 2026-12-24T15:02:46 | `36ad8d8e207ff923…` | chk-branch-protection |
+| E-013 | command-output | `bash tools/checks/code_analysis.sh` | 2026-12-24T15:02:46 | `9a801d8a465d252d…` | chk-code-analysis |
+| E-014 | command-output | `bash tools/checks/control_heartbeats.sh` | 2026-12-24T15:02:46 | `cb8483005f842601…` | chk-control-heartbeats |
+| E-015 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-24T15:02:46 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
+| E-016 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-24T15:02:46 | `a2c2cbe27228a723…` | chk-dependency-scan |
+| E-017 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-24T15:02:46 | `a92368777bb27542…` | chk-encryption-at-rest |
+| E-018 | attestation | `attestations/chk-event-closure-evidence.json` | 2026-12-24T15:02:46 | `a2ce0abdf2af32a5…` | chk-event-closure-evidence |
+| E-019 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-24T15:02:46 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
+| E-020 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-24T15:02:46 | `ada0aa0c9ea01e86…` | chk-iac-present |
+| E-021 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-24T15:02:46 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
+| E-022 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-24T15:02:46 | `bd39132f3df26dce…` | chk-least-functionality |
+| E-023 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-24T15:02:46 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
+| E-024 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-24T15:02:47 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
+| E-025 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-24T15:02:47 | `4e644d32626fdcfe…` | chk-mfa-enforced |
+| E-026 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-24T15:02:47 | `6a75291060913038…` | chk-model-registry-versioned |
+| E-027 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-24T15:02:47 | `7222bb997ceb1c10…` | chk-no-secrets-in-repo |
+| E-028 | attestation | `attestations/chk-policy-approved.json` | 2026-12-24T15:02:47 | `6d811af3f14cf61f…` | chk-policy-approved |
+| E-029 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-24T15:02:47 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
+| E-030 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-24T15:02:47 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
+| E-031 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-24T15:02:47 | `82e0026ce2d94c52…` | chk-restore-test-evidence |
+| E-032 | command-output | `bash tools/checks/security_event_register.sh` | 2026-12-24T15:02:47 | `2f3f5c53432d0e5f…` | chk-security-event-register |
+| E-033 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-24T15:02:48 | `15313be48acc11bc…` | chk-shadow-ai-detection |
+| E-034 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-24T15:02:48 | `0dcede5f624fb269…` | chk-tls-minimum-version |
 
 ### 6.1 Test detail
 
@@ -533,9 +535,9 @@ Cited: {'description': "Review of the organization's access on 2026-12-13, after
 **chk-ai-acceptable-use** — AI acceptable use is published, approved and acknowledged  
 Method: Examine / Interview · Controls: BL-AI-09 · Result: pass · Evidence: E-002  
 Objective: Is there a current, approved AI acceptable-use policy, and have the people in scope acknowledged it within the review period?  
-Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-14  
+Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-24  
 
-Cited: {'description': 'AI-USE.md version 1.1, approved 2026-12-14 by the maintainer, review period 12 months. States how AI assistance is used (interactively, as a working agent on branches, and as an independent reviewer) and what it may not be used for: deciding a control result, handling credentials, merging to main, or acting on the hosting account or registrar without the maintainer approving the specific action. Statements, attestation wording and exclusion, deviation and boundary text may be drafted with AI assistance, but the maintainer checks and adopts the final wording, and authorship by a model transfers no responsibility.', 'location': 'AI-USE.md', 'collected_on': '2026-12-14'}, {'description': 'Everyone in scope has seen it: commit rights are held by one person, the author and approver of the document, and the AI agent working through access he grants is bound by it.', 'collected_on': '2026-12-13'}
+Cited: {'description': 'AI-USE.md version 1.2, approved 2026-12-24 by the maintainer, review period 12 months. States how AI assistance is used (interactively, as a working agent on branches, and as an independent reviewer) and what it may not be used for: deciding a control result, handling credentials, assessing or closing a security event (including one the agent caused), merging to main, or acting on the hosting account or registrar without the maintainer approving the specific action. Statements, attestation wording and exclusion, deviation and boundary text may be drafted with AI assistance, but the maintainer checks and adopts the final wording, and authorship by a model transfers no responsibility.', 'location': 'AI-USE.md', 'collected_on': '2026-12-24'}, {'description': 'Everyone in scope has seen it: commit rights are held by one person, the author and approver of the document, and the AI agent working through access he grants is bound by it.', 'collected_on': '2026-12-24'}
 
 **chk-ai-adversarial-testing** — Adversarial testing has been performed and the findings actioned  
 Method: Examine / Interview · Controls: BL-AI-04 · Result: requires-attestation · Evidence: E-003  
@@ -568,7 +570,7 @@ Objective: No AI provider credential in tracked files: an sk- key (OpenAI sk-, s
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh"  (exit 0)
-PASS: no AI provider credentials in 155 tracked file(s) searched; 20 binary, 1 empty, 21 skipped by rule, 0 submodule(s) not searched
+PASS: no AI provider credentials in 155 tracked file(s) searched; 20 binary, 1 empty, 23 skipped by rule, 0 submodule(s) not searched
 ```
 
 **chk-ai-supplier-terms** — AI suppliers are classified and their terms recorded  
@@ -602,7 +604,7 @@ authorization is enforced rather than merely mentioned.
 
 Authorization calls appear here — a reviewer can confirm in a minute whether these
 sit on the request path or are incidental:
-  examples/example-artifact.json:394:          "stdout": "INCONCLUSIVE: no policy artifact found, so this check cannot establish that\nauthorization is enforced r
+  examples/example-artifact.json:408:          "stdout": "INCONCLUSIVE: no policy artifact found, so this check cannot establish that\nauthorization is enforced r
 ```
 
 Cited: {'description': 'GitHub organization and repository permission model. The baseline-foundation organization has one owner and no other members or outside collaborators; push to the default branch requires org membership with write access, which is granted by role rather than by convention.', 'location': 'github.com/orgs/baseline-foundation/people', 'collected_on': '2026-12-11'}
@@ -679,10 +681,10 @@ the store, or attest to the encryption configuration.
 
 **chk-event-closure-evidence** — Security events were recorded, assessed and closed only on evidence  
 Method: Examine / Interview · Controls: BL-IR-02 · Result: fail · Evidence: E-018  
-Objective: Over the last twelve months, was every security event recorded in the register and assessed by an accountable human, and was each closed event closed only when its cited evidence showed it was resolved, with events an AI agent caused assessed and closed by a human rather than the agent?  
+Objective: Over the last twelve months, was every security event recorded in the register and assessed by an accountable human, and was each closed event closed only when its cited evidence showed it was resolved, with events an AI agent caused assessed and closed by a human rather than the agent; and does the organization's incident or security policy say where events are recorded and who may close them?  
 Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-24  
 
-Cited: {'description': 'The register, begun 2026-12-24. Its two events were reconstructed from the commit history and release notes, not recorded when they happened; the one closed event cites the commit and release that closed it.', 'location': 'evidence/security-events.json', 'collected_on': '2026-12-24'}
+Cited: {'description': 'The register, begun 2026-12-24. Its two events were reconstructed from the commit history and release notes, not recorded when they happened; the one closed event cites the two commits that closed it and the changelog entry for the release.', 'location': 'evidence/security-events.json', 'collected_on': '2026-12-24'}, {'description': "SECURITY.md, 'How security events are recorded and closed': names the register, the 72-hour assessment, closure only with evidence, the maintainer as the only closer and never the AI agent, and where the logs events are investigated from are kept.", 'location': 'SECURITY.md', 'collected_on': '2026-12-24'}
 
 **chk-guardrail-logging-configured** — Guardrail and moderation decisions are logged  
 Method: Test · Controls: BL-AI-05 · Result: inconclusive · Evidence: E-019  
@@ -768,15 +770,15 @@ Objective: No credential in tracked files: a private key header of any type, in 
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh"  (exit 0)
-PASS: no candidate secrets in 155 tracked file(s) searched; 20 binary, 1 empty, 21 skipped by rule, 0 submodule(s) not searched
+PASS: no candidate secrets in 155 tracked file(s) searched; 20 binary, 1 empty, 23 skipped by rule, 0 submodule(s) not searched
 ```
 
 **chk-policy-approved** — Policy is current and approved by the accountable role  
 Method: Examine / Interview · Controls: BL-PL-01 · Result: pass · Evidence: E-028  
 Objective: Is each policy in scope within its review period and approved by the named accountable role — and for generated policy, did that role review the generated text rather than only the request to generate it?  
-Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-14  
+Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-24  
 
-Cited: {'description': "SECURITY.md — vulnerability reporting and the project's position that a false pass is its most serious defect class. Current, in version control, approved by the maintainer.", 'location': 'SECURITY.md', 'collected_on': '2026-12-11'}, {'description': 'CONTRIBUTING.md — how changes are proposed and what a crosswalk correction must carry.', 'location': 'CONTRIBUTING.md', 'collected_on': '2026-12-11'}, {'description': 'AI-USE.md version 1.1 — AI acceptable use, approved 2026-12-14, review period 12 months. Drafted with AI assistance; the maintainer read and approved the final text of version 1.1, not only the request to draft it.', 'location': 'AI-USE.md', 'collected_on': '2026-12-14'}
+Cited: {'description': "SECURITY.md: vulnerability reporting, the project's position that a false pass is its most serious defect class, and (from 2026-12-24) how security events are recorded in evidence/security-events.json, assessed within 72 hours, closed only with evidence, and decided by the maintainer, never the AI agent; and where the logs they are investigated from are kept. Current, in version control, approved by the maintainer.", 'location': 'SECURITY.md', 'collected_on': '2026-12-24'}, {'description': 'CONTRIBUTING.md — how changes are proposed and what a crosswalk correction must carry.', 'location': 'CONTRIBUTING.md', 'collected_on': '2026-12-11'}, {'description': 'AI-USE.md version 1.2: AI acceptable use, approved 2026-12-24, review period 12 months. Drafted with AI assistance; the maintainer read and approved the final text of version 1.2, not only the request to draft it.', 'location': 'AI-USE.md', 'collected_on': '2026-12-24'}
 
 **chk-prompts-version-controlled** — System prompts and AI configuration are version controlled  
 Method: Test · Controls: BL-AI-02 · Result: inconclusive · Evidence: E-029  
