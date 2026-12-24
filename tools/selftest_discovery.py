@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# baseline-toolkit-file: discovery (tools/discover.py skips copies of this file)
 """Self-test gate 19: discovery and applicability (Protocol 0.4.0 section 3.10).
 
 Each case builds a small repository (or folder) imitating a system, runs discovery and the
@@ -368,6 +369,57 @@ r = subprocess.run(["bash", os.path.join(HOME, "tools", "checks", "ai_inventory_
                    capture_output=True, text=True, env={**os.environ, "BASELINE_HOME": HOME})
 ok("a check script does not read the toolkit's own catalog as the system using AI", r.returncode == 2, r.stdout[:200])
 
+# --- every requirement that waits on a question has its question asked ---------------------------
+def check_waits(res, label):
+    asked = {q["fact"] for q in res["questions"]}
+    titles = {f["id"]: f for f in CAT["discovery"]["facts"]}
+
+    def up(x, seen=None):
+        seen = seen or set()
+        if x in seen:
+            return seen
+        seen.add(x)
+        for y in (titles.get(x) or {}).get("derived_from") or []:
+            up(y, seen)
+        return seen
+    stuck = [f"{fw} {d['id']}" for fw, f in res["frameworks"].items() for d in f["detail"]
+             if d["state"] == "question" and not any(up(x) & asked for x in d.get("waiting_on") or [])]
+    ok(f"no requirement waits on a question nobody is asked ({label})", not stuck, ", ".join(stuck[:8]))
+
+
+one_py = repo({"app.py": "print(1)\n"})
+everything_but = {"facts": {k: {"value": (k == "data.ephi"), "reason": "answered for the test, long enough"}
+                            for k in [f["id"] for f in CAT["discovery"]["facts"]]
+                            if k not in ("ai.data_for_ai", "ai.in_use", "vendors.handle_data", "data.personal", "code.present")}}
+check_waits(decided(d=one_py), "a fresh repository")
+check_waits(decided(everything_but, d=one_py), "everything answered but data for AI")
+res = decided(everything_but, d=one_py)
+ok("the last unanswered AI source is asked", "ai.data_for_ai" in {q["fact"] for q in res["questions"]})
+ok("a fact that only implies others is asked when it decides something (vendors.handle_data)",
+   "vendors.handle_data" in {q["fact"] for q in res["questions"]})
+check_waits(decided(no_ephi, d=agents), "agents, no health data")
+r = decided({"requirement_overrides": [{"framework": "nist_800_171_r3", "id": "03.08.09", "applies": True,
+                                        "reason": "we keep backups of the configuration on our own disk"}],
+             "facts": {"data.store": {"value": False, "reason": "no database or storage service at all"}}},
+            declared_na={"BL-CP-01": "no backups"})
+ok("an override is never credited to a fact in a conflict", not any("03.08.09" in " ".join(c["requirements"]) and c.get("facts")
+                                                                     for c in r["conflicts"]))
+ok("an ML library alone is a hint, not AI in the product", val(repo({"requirements.txt": "scikit-learn\n"}), "ai.in_product") is None)
+old_cat = json.load(open(os.path.join(HOME, "catalog", "discovery.json")))
+old_cat["discovery_version"] = "0.0.9"
+p = facts(repo({"vendor-bl/catalog/discovery.json": json.dumps(old_cat)}))
+ok("a vendored catalog from another version is not evidence", p["facts"]["iac.present"]["value"] is None
+   and p["facts"]["auth.users"]["value"] is None and p["skipped"].get("toolkit_copy") == 1)
+lib2 = repo({"vendor/x/catalog/discovery.json": json.dumps(old_cat)})
+r = subprocess.run(["bash", os.path.join(HOME, "tools", "checks", "ai_inventory_present.sh")], cwd=lib2,
+                   capture_output=True, text=True, env={**os.environ, "BASELINE_HOME": HOME})
+ok("a check script skips a vendored catalog from another version", r.returncode == 2, r.stdout[:200])
+walkp = repo({"README.md": "x"})
+os.makedirs(os.path.join(walkp, "sub", "build"))
+open(os.path.join(walkp, "sub", "build", "package.json"), "w").write('{"dependencies": {"openai": "1"}}')
+p = facts(os.path.join(walkp, "sub"))
+ok("a walk counts the build folders it skips", p["skipped"].get("generated_folder") == 1)
+
 # --- the validator carries it ---------------------------------------------------------------------
 d = repo({"app.py": f"import anthropic\nKEY = '{CANARY}'\nURL = 'https://api.anthropic.com'\n",
           "requirements.txt": "anthropic\nflask\n"})
@@ -391,6 +443,22 @@ r = subprocess.run([sys.executable, VALIDATOR, "--target", esc, "--no-previous",
 rep_e = open(os.path.join(out, "e.md")).read() if os.path.exists(os.path.join(out, "e.md")) else ""
 ok("a scope file's text cannot inject HTML or headings into the report", "<script>" not in rep_e
    and "\n# Fake heading" not in rep_e and "&lt;script&gt;" in rep_e)
+esc2 = repo({"requirements.txt": "flask\n", "baseline-scope.json": {"requirement_overrides": [{"framework": "nist_800_53_r5",
+       "id": "AU-4", "applies": False, "reason": "a \\| b ![t](https://x.example/p.png) [l](https://x.example) *e*"}]}})
+subprocess.run([sys.executable, VALIDATOR, "--target", esc2, "--no-previous", "--fail-on", "never",
+                "--out", os.path.join(out, "f.json"), "--report", os.path.join(out, "f.md")], capture_output=True, text=True)
+line = next((l for l in open(os.path.join(out, "f.md")).read().splitlines() if "x.example" in l), "")
+ok("links, images, emphasis and an escaped pipe in a reason stay text", "![t](" not in line and "[l](" not in line
+   and "\\\\\\|" in line and "\\*e\\*" in line, line[:200])
+bad_prev = json.loads(open(os.path.join(out, "a.json")).read())
+bad_prev["applicability"]["profile"]["facts"]["web.endpoint"]["value"] = ["not", "a", "bool"]
+bad_prev["applicability"]["frameworks"]["nist_800_53_r5"]["detail"].append({"id": 5, "state": "checked"})
+json.dump(bad_prev, open(os.path.join(out, "bad_prev.json"), "w"))
+r = subprocess.run([sys.executable, VALIDATOR, "--target", d, "--previous", os.path.join(out, "bad_prev.json"),
+                    "--fail-on", "never", "--out", os.path.join(out, "g.json"), "--report", os.path.join(out, "g.md")],
+                   capture_output=True, text=True)
+ok("a corrupt previous record does not crash the run", r.returncode == 0 and os.path.exists(os.path.join(out, "g.md")),
+   r.stderr[-300:])
 scratch = tempfile.mkdtemp(prefix="bl-gate19-home-")
 shutil.copytree(HOME, scratch, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".git", "registry", "examples"))
 apath = os.path.join(scratch, "catalog", "applicability.json")
@@ -431,7 +499,7 @@ MUTATIONS = [
     ("discovery reads binary files", "discover.py", 'if b"\\0" in data[:8192]:', "if False:",
      lambda m: held(m, binr, {}, lambda p: p["facts"]["iac.present"]["value"] is None)),
     ("the toolkit's own catalog counts as evidence", "discover.py",
-     "if hashlib.sha256(fh.read()).hexdigest() in self_hashes:", "if False:",
+     "if hashlib.sha256(data).hexdigest() in self_hashes or SELF_MARKER.search(data[:4096]):", "if False:",
      lambda m: held(m, copyr, {}, lambda p: p["facts"]["iac.present"]["value"] is None)),
     ("exclusions are ignored", "discover.py", "if self._excluded(p):", "if False:",
      lambda m: held(m, fixt, {"discovery_exclude": ["fixtures/"]}, lambda p: p["facts"]["hosting.provider"]["value"] is None)),
@@ -468,8 +536,12 @@ MUTATIONS = [
     ("an answer may silently contradict a derived fact", "discover.py", 'if found is not None and found != a["value"]:', "if False:",
      lambda m: held(m, agents, {"facts": {"ai.in_use": {"value": False, "reason": "we say AI is not part of how this is built"}}},
                     lambda p: bool(p["facts"]["ai.in_use"].get("overrides")))),
+    ("the tested fact is worked out again too", "discover.py", "        if f[\"id\"] == fixed:\n            continue\n", "",
+     lambda m: "vendors.handle_data" in {q["fact"] for q in m.decide(
+         m.discover.discover(one_py, everything_but, m.load_catalogs(m.ROOT)["discovery"], toolkit_root=m.ROOT),
+         m.load_catalogs(m.ROOT), everything_but)["questions"]}),
     ("derived facts are not worked out again for a question", "applicability.py",
-     "        vt = discover.rederive(pf, disc, dict(values, **{fid: True}))\n        vf = discover.rederive(pf, disc, dict(values, **{fid: False}))\n",
+     "        vt = discover.rederive(pf, disc, dict(values, **{fid: True}), fixed=fid)\n        vf = discover.rederive(pf, disc, dict(values, **{fid: False}), fixed=fid)\n",
      "        vt = dict(values, **{fid: True})\n        vf = dict(values, **{fid: False})\n",
      lambda m: "ai.agent_operations" in {q["fact"] for q in dec(m)["questions"]}),
     ("every unknown fact is asked", "applicability.py", "        if affected:\n", "        if True:\n",

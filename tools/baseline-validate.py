@@ -1186,16 +1186,28 @@ SHORT_NAME = {"nist_800_53_r5": "800-53", "nist_800_171_r3": "800-171", "iso_270
 
 def _md(text) -> str:
     """Text from a scope file or a target, safe in a Markdown table cell or list item: no new
-    lines, no table pipes, no HTML, no code spans opened or closed."""
+    lines, no HTML, and every character Markdown gives a meaning (pipes, emphasis, links,
+    images, code spans, headings) escaped, backslash first, so the text reads as written."""
     t = re.sub(r"[\x00-\x1f\x7f]+", " ", str(text))
-    return (t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-             .replace("|", "\\|").replace("`", "'"))
+    t = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return re.sub(r"([\\`*_\[\]()!|#~])", r"\\\1", t)
 
 
 def _code(text) -> str:
-    """A path or name from the target as a code span that cannot be broken out of."""
-    t = re.sub(r"[\x00-\x1f\x7f]+", "?", str(text)).replace("`", "'").replace("|", "\\|")
+    """A path or name from the target as a code span that cannot be broken out of. A backtick
+    cannot appear inside a span, so one is shown as U+02CB."""
+    t = re.sub(r"[\x00-\x1f\x7f]+", "?", str(text)).replace("`", "\u02cb").replace("|", "\\|")
     return f"`{t}`"
+
+
+def _word(v) -> str:
+    if v is True:
+        return "yes"
+    if v is False:
+        return "no"
+    if v is None:
+        return "not known yet"
+    return _md(v)
 
 
 def _cite(ev: dict) -> str:
@@ -1252,22 +1264,30 @@ def render_applicability(ap) -> list[str]:
     L.append("### 4a.1 What discovery found\n")
     src = {"git": "the files git tracks, as they are in the working copy",
            "walk": "every file in the folder"}.get(prof.get("file_source"), _md(prof.get("file_source")))
-    L.append(f"Discovery {_md(prof.get('discovery_version'))} read {prof.get('files_examined', 0)} files: {src}.")
+    para = f"Discovery {_md(prof.get('discovery_version'))} read {prof.get('files_examined', 0)} files: {src}."
     if prof.get("file_note"):
-        L.append(f" Note: {_md(prof['file_note'])}.")
+        para += f" Note: {_md(prof['file_note'])}."
     skipped = prof.get("skipped") or {}
-    if skipped:
-        L.append(" Skipped: " + ", ".join(f"{n} {_md(k.replace('_', ' '))}" for k, n in sorted(skipped.items())) + ".")
+    label = {"toolkit_copy": "copies of Baseline's own discovery files", "symlink": "symbolic links",
+             "submodule": "submodules", "large": "files over 2 MB", "binary": "binary files",
+             "outside": "paths outside the target", "unreadable": "unreadable files", "odd_name": "odd file names",
+             "excluded": "files excluded by the scope file", "over_limit": "files past the limit",
+             "manifest_unread": "manifests that could not be parsed", "toml_unread": "TOML manifests (needs Python 3.11)",
+             "generated_folder": "build, vendor and similar folders"}
+    if isinstance(skipped, dict) and skipped:
+        para += " Skipped: " + ", ".join(f"{n} {label.get(k, _md(str(k).replace('_', ' ')))}"
+                                         for k, n in sorted(skipped.items(), key=lambda kv: str(kv[0]))) + "."
     if prof.get("excluded_paths"):
-        L.append(" Excluded by the scope file: " + ", ".join(_code(x) for x in prof["excluded_paths"]) + ".")
+        para += " Excluded by the scope file: " + ", ".join(_code(x) for x in prof["excluded_paths"]) + "."
     if not prof.get("files_examined"):
-        L.append(" **No files were read, so nothing below was found in the system itself.**")
-    L.append("\n")
+        para += " **No files were read, so nothing below was found in the system itself.**"
+    L.append(para + "\n")
     L.append("| Fact | Value | How it is known | Where |")
     L.append("|---|---|---|---|")
     how = {"detected": "found in the system", "answered": "answered in the scope file", "derived": "follows from other facts",
            "unknown": "not known"}
     asked = {q["fact"] for q in ap.get("questions") or []}
+    waited = {x for f in fws.values() for d in f["detail"] for x in (d.get("waiting_on") or [])}
     for fid, r in prof["facts"].items():
         where = ""
         if r.get("evidence"):
@@ -1281,7 +1301,12 @@ def render_applicability(ap) -> list[str]:
             where = _md(r["note"])
         h = how.get(r["source"], _md(r["source"]))
         if r["value"] is None:
-            h += ": a question below" if fid in asked else ": its answer would change nothing here"
+            if fid in asked:
+                h += ": a question below"
+            elif fid in waited:
+                h += ": asked once a question it depends on is answered"
+            else:
+                h += ": recorded for information; no requirement turns on it here"
         if r.get("overrides"):
             h += (f" (**overrides what was {'found' if r['overrides']['how'] == 'detected' else 'worked out'}: "
                   f"{word[r['overrides']['found']]}**)")
@@ -1387,8 +1412,8 @@ def render_applicability(ap) -> list[str]:
         L.append("Nothing changed: the same facts, and the same requirements apply.\n")
     else:
         for c in ch["facts"]:
-            was = c["was"] if isinstance(c["was"], str) else word.get(c["was"], c["was"])
-            L.append(f"- {_code(c['fact'])} was {_md(was)}, now {word[c['now']]} ({how.get(c['source'], _md(c['source']))})")
+            L.append(f"- {_code(c['fact'])} was {_word(c['was'])}, now {_word(c['now'])} "
+                     f"({how.get(c['source'], _md(c['source']))})")
         if ch["now_apply"]:
             L.append(f"- **Now apply ({len(ch['now_apply'])}):** " + ", ".join(_ref(r) for r in ch["now_apply"]))
         if ch["no_longer_apply"]:
@@ -1583,7 +1608,12 @@ def render_report(a):
         L.append("")
 
     # 4a. what applies
-    L.extend(render_applicability(a.get("applicability")))
+    try:
+        L.extend(render_applicability(a.get("applicability")))
+    except Exception as exc:  # a corrupt record must not take the report down with it
+        L.append("## 4a. What applies to this system\n")
+        L.append(f"**This section could not be rendered** ({_md(type(exc).__name__)}: {_md(exc)}). The record does "
+                 f"not conform to Protocol §3.10 as shown.\n")
 
     # 5. exceptions
     L.append("## 5. Exceptions and corrective actions\n")

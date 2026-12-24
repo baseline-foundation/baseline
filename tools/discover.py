@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# baseline-toolkit-file: discovery (tools/discover.py skips copies of this file)
 """Discovery: what is in use in a system, read from its repository (Protocol 0.4.0 section 3.10).
 
     python3 tools/discover.py --target PATH [--scope FILE] [--out profile.json]
@@ -19,8 +20,9 @@ scope file. Each fact comes out true, false or unknown, with where it came from:
 It reads the files git tracks, as they are in the working copy (staged and uncommitted edits
 included); a folder with no tracked files is walked instead, and the profile says so.
 Files are read with care for a target that may be hostile: symbolic links, submodules, files
-over 2 MB, binary files, odd file names and anything outside the target are skipped and
-counted, as is a manifest that cannot be parsed; regular expressions run line by line; no file
+over 2 MB, binary files, odd file names, anything outside the target and (when walking)
+build, vendor and similar folders are skipped and counted, as is a manifest that cannot be
+parsed; paths with '..' in them are never listed; regular expressions run line by line; no file
 in the target is executed or imported, and git runs there with its file-system monitor off. Files identical to this
 toolkit's own discovery catalog and code are skipped (they name every detector's pattern and
 would otherwise match themselves), as are the scope file's output_paths and discovery_exclude.
@@ -56,6 +58,11 @@ WALK_SKIP = {".git", "node_modules", ".venv", "venv", "__pycache__", ".tox", "ve
 # not using any of what they name.
 SELF_FILES = ("catalog/discovery.json", "catalog/applicability.json", "tools/discover.py",
               "tools/applicability.py", "tools/selftest_discovery.py")
+SELF_NAMES = {f.rsplit("/", 1)[-1] for f in SELF_FILES}
+# A copy of these files from any Baseline version, edited or not, names every pattern and would
+# match itself. Each carries a marker near its top; a file with that name and marker is skipped
+# and counted (the scope file can still name anything else in discovery_exclude).
+SELF_MARKER = re.compile(rb'"(discovery|applicability)_version"|baseline-toolkit-file: discovery')
 
 
 # ---------------------------------------------------------------- matching helpers
@@ -117,7 +124,7 @@ class Files:
         self.target = os.path.realpath(target)
         self.skipped = {"symlink": 0, "submodule": 0, "large": 0, "binary": 0, "outside": 0, "unreadable": 0,
                         "odd_name": 0, "excluded": 0, "toolkit_copy": 0, "over_limit": 0, "manifest_unread": 0,
-                        "toml_unread": 0}
+                        "toml_unread": 0, "generated_folder": 0}
         self.note = ""
         self.exclude = [e for e in (exclude or []) if isinstance(e, str) and e]
         self._text: dict[str, list[str] | None] = {}
@@ -161,12 +168,13 @@ class Files:
             if st.st_size > MAX_BYTES:
                 self.skipped["large"] += 1
                 continue
-            if self_hashes and st.st_size < MAX_BYTES:
+            if p.rsplit("/", 1)[-1] in SELF_NAMES:
                 try:
                     with open(full, "rb") as fh:
-                        if hashlib.sha256(fh.read()).hexdigest() in self_hashes:
-                            self.skipped["toolkit_copy"] += 1
-                            continue
+                        data = fh.read()
+                    if hashlib.sha256(data).hexdigest() in self_hashes or SELF_MARKER.search(data[:4096]):
+                        self.skipped["toolkit_copy"] += 1
+                        continue
                 except OSError:
                     self.skipped["unreadable"] += 1
                     continue
@@ -190,15 +198,21 @@ class Files:
                     return "git", [n for n in names if ".." not in n.split("/")]
                 # Inside a repository but nothing here is tracked (nothing committed yet, or an
                 # untracked folder): read the folder rather than conclude it is empty.
-                self.note = ("the folder is inside a git repository but none of its files are tracked, "
-                             "so every file in it was read")
+                self.note = ("the folder is inside a git repository but none of its files are tracked, so its "
+                             "files were read as they are on disk (build, vendor and similar folders excepted, "
+                             "and counted)")
         except (OSError, subprocess.SubprocessError):
             pass
         found = []
         for dirpath, dirnames, filenames in os.walk(self.target, followlinks=False):
-            dirnames[:] = sorted(d for d in dirnames if d not in WALK_SKIP)
+            kept = sorted(d for d in dirnames if d not in WALK_SKIP)
+            self.skipped["generated_folder"] += sum(1 for d in dirnames if d in WALK_SKIP and d != ".git")
+            dirnames[:] = kept
             for f in filenames:
                 found.append(os.path.relpath(os.path.join(dirpath, f), self.target).replace(os.sep, "/"))
+                if len(found) > 2 * MAX_FILES:
+                    self.skipped["over_limit"] += 1
+                    return "walk", found
         return "walk", found
 
     def lines(self, p: str):
@@ -511,12 +525,15 @@ def derive_value(f: dict, source_values: dict):
     return None
 
 
-def rederive(profile_facts: dict, catalog: dict, values: dict) -> dict:
-    """Values after a change to one fact, with every fact that follows from others worked out
-    again (unless it was answered or detected, which a change elsewhere cannot alter)."""
+def rederive(profile_facts: dict, catalog: dict, values: dict, fixed: str | None = None) -> dict:
+    """Values after a change to one fact (`fixed`, held as given), with every fact that follows
+    from others worked out again (unless it was answered or detected, which a change elsewhere
+    cannot alter)."""
     vals = dict(values)
     for f in order_facts(catalog["facts"]):
         r = profile_facts.get(f["id"]) or {}
+        if f["id"] == fixed:
+            continue
         if f.get("derived_from") and r.get("source") not in ("answered", "detected"):
             vals[f["id"]] = derive_value(f, vals)
     return vals

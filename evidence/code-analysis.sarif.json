@@ -43,8 +43,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-24T19:45:58Z",
-     "endTimeUtc": "2026-12-24T19:45:59Z"
+     "startTimeUtc": "2026-12-24T20:00:06Z",
+     "endTimeUtc": "2026-12-24T20:00:08Z"
     }
    ],
    "results": [
@@ -960,7 +960,7 @@
          "uri": "tools/discover.py"
         },
         "region": {
-         "startLine": 38
+         "startLine": 40
         }
        }
       }
@@ -989,7 +989,7 @@
          "uri": "tools/discover.py"
         },
         "region": {
-         "startLine": 184
+         "startLine": 192
         }
        }
       }
@@ -1018,7 +1018,7 @@
          "uri": "tools/discover.py"
         },
         "region": {
-         "startLine": 185
+         "startLine": 193
         }
        }
       }
@@ -1047,7 +1047,7 @@
          "uri": "tools/discover.py"
         },
         "region": {
-         "startLine": 375
+         "startLine": 389
         }
        }
       }
@@ -1076,7 +1076,7 @@
          "uri": "tools/discover.py"
         },
         "region": {
-         "startLine": 378
+         "startLine": 392
         }
        }
       }
@@ -2816,7 +2816,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 21
+         "startLine": 22
         }
        }
       }
@@ -2845,7 +2845,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 53
+         "startLine": 54
         }
        }
       }
@@ -2874,7 +2874,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 53
+         "startLine": 54
         }
        }
       }
@@ -2903,7 +2903,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 367
+         "startLine": 368
         }
        }
       }
@@ -2932,7 +2932,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 367
+         "startLine": 368
         }
        }
       }
@@ -2961,7 +2961,65 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 375
+         "startLine": 414
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "0c499712f3502968cca1dca33f0dfa51"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_discovery.py"
+        },
+        "region": {
+         "startLine": 414
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "ce7303130c985aa95bf9bf184030facf"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_discovery.py"
+        },
+        "region": {
+         "startLine": 427
         }
        }
       }
@@ -2990,7 +3048,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 389
+         "startLine": 441
         }
        }
       }
@@ -3019,7 +3077,65 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 400
+         "startLine": 448
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "753e294d22397056da1b998cedc86c51"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_discovery.py"
+        },
+        "region": {
+         "startLine": 457
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "678d8ed97d7c2357673d6c55d4693bcd"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_discovery.py"
+        },
+        "region": {
+         "startLine": 468
         }
        }
       }
@@ -4661,7 +4777,7 @@
     }
    ],
    "properties": {
-    "configDigest": "a036d1d09e9a6fc8c0aa3d5a60ce1882dd66ed801474634ce2a84f8700e2a107"
+    "configDigest": "a7c097cc0780c2fde6c66c27514c89c22c000de8a1c15757bc4194189ad3bbea"
    }
   },
   {
@@ -4685,8 +4801,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-24T19:45:59Z",
-     "endTimeUtc": "2026-12-24T19:46:00Z"
+     "startTimeUtc": "2026-12-24T20:00:08Z",
+     "endTimeUtc": "2026-12-24T20:00:09Z"
     }
    ],
    "results": [
@@ -4808,7 +4924,7 @@
     }
    ],
    "properties": {
-    "configDigest": "a036d1d09e9a6fc8c0aa3d5a60ce1882dd66ed801474634ce2a84f8700e2a107"
+    "configDigest": "a7c097cc0780c2fde6c66c27514c89c22c000de8a1c15757bc4194189ad3bbea"
    }
   }
  ]

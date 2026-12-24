@@ -97,7 +97,8 @@ alone in `requirement_overrides`, with a reason. If discovery reads fixtures tha
 other systems, list them in `discovery_exclude`. All of these are shown in the report.
 
 **What discovery cannot see.** It reads the repository only: the files git tracks, as they
-are in your working copy. It does not look at your cloud accounts, SaaS tools or running
+are in your working copy (a folder with nothing tracked in it yet is read as it is on disk,
+and the report says so). It does not look at your cloud accounts, SaaS tools or running
 systems, so anything made by hand in a console has to come from your answers. Its detectors
 can be wrong in both directions: a library you only use for tests, or a stack it does not
 recognise. Read §4a.1 and correct anything wrong in `facts`.

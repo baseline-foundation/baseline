@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# baseline-toolkit-file: discovery (tools/discover.py skips copies of this file)
 """Applicability: which framework requirements apply to a system (Protocol 0.4.0 section 3.10).
 
     python3 tools/applicability.py --check             fail unless the catalogs are complete
@@ -9,11 +10,16 @@ catalog/crosswalk.json from this toolkit. For each requirement (every counted re
 every SOC 2 optional-category criterion) it decides, from the facts discovery found:
 
   applies, checked        it applies and a Baseline control maps it, so the run tests it
+  applies, scoped out     it applies, but every control that maps it is declared not applicable,
+                          so nothing tests it (never counted as checked)
   applies, no check yet   it applies and no control maps it yet; the planned control is named
   not applicable          a rule shows it cannot apply, and says why
   question                it turns on a fact only a person can answer
 
-A requirement is never dropped silently: a rule that rules it out says why, an override in the
+A question is asked whenever its answer, with every fact that follows from it worked out again,
+changes at least one requirement. A fact defined as "any of" others (ai.in_use) is asked through
+those others, and a question about a framework's details waits until whether the framework
+applies is known. A requirement is never dropped silently: a rule that rules it out says why, an override in the
 scope file needs a written reason, and an unknown fact is asked, not assumed. --check fails on
 a requirement no rule matches, a rule that decides nothing (an id that does not exist, or one
 always beaten by a more specific rule), a rule or framework that names a fact discovery does not
@@ -128,10 +134,9 @@ def check_catalogs(cat: dict) -> list[str]:
         for k in ("title", "question"):
             if not isinstance(f.get(k), str) or len(f[k]) < 10:
                 problems.append(f"discovery.json {fid}: needs a {k}")
-        if f.get("absent") not in ("false", "ask"):
-            problems.append(f"discovery.json {fid}: absent must be 'false' or 'ask'")
-        if f.get("absent") == "false" and not f.get("absent_reason"):
-            problems.append(f"discovery.json {fid}: absent 'false' needs an absent_reason")
+        if f.get("absent", "ask") != "ask" or "absent_reason" in f:
+            problems.append(f"discovery.json {fid}: a fact is never false for lack of detection (Protocol 3.10); "
+                            f"absent can only be 'ask'")
         for src in f.get("derived_from") or []:
             if src not in known:
                 problems.append(f"discovery.json {fid}: derived from {src}, which is not a fact")
@@ -305,7 +310,8 @@ def decide(profile: dict, cat: dict, scope: dict | None = None, control_status: 
             ov = overrides.get((fw, e["id"]))
             if ov is not None:
                 row["override"] = {"from": applies, "reason": ov["reason"]}
-                applies, why = ov["applies"], ov["reason"]
+                # The result is the person's, not the facts': no fact is credited with it.
+                applies, why, facts = ov["applies"], ov["reason"], []
             if applies is True:
                 counts["applicable"] += 1
                 controls = maps[fw].get(e["id"])
@@ -364,17 +370,29 @@ def decide(profile: dict, cat: dict, scope: dict | None = None, control_status: 
     titles = {f["id"]: f for f in disc["facts"]}
     questions = []
     pf = profile["facts"]
+
+    def upstream(ids):
+        """Facts plus everything they are derived from, so the sources of a derived gate count."""
+        out, todo = set(), list(ids)
+        while todo:
+            x = todo.pop()
+            if x in out:
+                continue
+            out.add(x)
+            todo += (titles.get(x) or {}).get("derived_from") or []
+        return out
+
     for fid, val in values.items():
         if val is not None:
             continue
         f_def = titles[fid]
         if f_def.get("derived_from") and f_def.get("derived_mode", "or") == "or":
             continue
-        vt = discover.rederive(pf, disc, dict(values, **{fid: True}))
-        vf = discover.rederive(pf, disc, dict(values, **{fid: False}))
+        vt = discover.rederive(pf, disc, dict(values, **{fid: True}), fixed=fid)
+        vf = discover.rederive(pf, disc, dict(values, **{fid: False}), fixed=fid)
         affected = []
         for fw, spec in req["frameworks"].items():
-            gate_facts = facts_in(gates[fw]["when"])
+            gate_facts = upstream(facts_in(gates[fw]["when"]))
             if evaluate(gates[fw]["when"], values) is None and fid not in gate_facts:
                 continue
             for e in spec["requirements"]:
@@ -403,13 +421,16 @@ def decide(profile: dict, cat: dict, scope: dict | None = None, control_status: 
                 fact_changes.append({"fact": fid, "was": "not in the previous record", "now": r["value"], "source": r["source"]})
                 continue
             before = prev_facts[fid].get("value") if isinstance(prev_facts.get(fid), dict) else None
+            if not isinstance(before, (bool, type(None))):
+                before = "unreadable in the previous record"
             if before != r["value"]:
                 fact_changes.append({"fact": fid, "was": before, "now": r["value"], "source": r["source"]})
         applies_states = ("checked", "scoped-out", "no-check-yet")
         newly, no_longer, dropped = [], [], []
         for fw, f in frameworks.items():
             pfw = (prev_app.get("frameworks") or {}).get(fw)
-            before = ({d.get("id"): d.get("state") for d in (pfw or {}).get("detail") or [] if isinstance(d, dict)}
+            before = ({d.get("id"): d.get("state") for d in (pfw or {}).get("detail") or []
+                       if isinstance(d, dict) and isinstance(d.get("id"), str)}
                       if isinstance(pfw, dict) else {})
             now_ids = set()
             for d in f["detail"]:

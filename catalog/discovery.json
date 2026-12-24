@@ -578,13 +578,6 @@
             "llama_index",
             "transformers",
             "sentence-transformers",
-            "torch",
-            "tensorflow",
-            "keras",
-            "jax",
-            "scikit-learn",
-            "xgboost",
-            "lightgbm",
             "google-generativeai",
             "@google/generative-ai",
             "@google/genai",
@@ -645,6 +638,21 @@
             "**/*.tf"
           ],
           "regex": "(bedrock-runtime|bedrock-agent-runtime|sagemaker-runtime|api\\.anthropic\\.com|api\\.openai\\.com|generativelanguage\\.googleapis\\.com|openai\\.azure\\.com|aws_bedrock_\\w+|AWS::Bedrock::|anthropic\\.claude-|aws_sagemaker_endpoint)"
+        }
+      ],
+      "hints": [
+        {
+          "id": "ml-library",
+          "kind": "dependency",
+          "names": [
+            "torch",
+            "tensorflow",
+            "keras",
+            "scikit-learn",
+            "xgboost",
+            "lightgbm",
+            "jax"
+          ]
         }
       ]
     },

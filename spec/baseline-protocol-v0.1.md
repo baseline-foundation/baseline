@@ -138,7 +138,10 @@ the system uses. The requirements decided are those the published requirements l
   written reason, or *derived* from other facts. Otherwise it is *unknown*. An unknown fact
   MUST NOT be treated as false: the requirements it decides are reported as waiting on it,
   and it is asked as a question whenever its answer, with every fact that follows from it
-  worked out again, would change at least one requirement.
+  worked out again, would change at least one requirement. A fact defined as any of several
+  others MAY be asked through those others, and a question that only bears on a framework
+  whose own applicability is unknown MAY wait until that is answered; either way, every
+  requirement waiting on a fact MUST have a question asked that can settle it.
 - A detection MUST cite where it was found (a path and line, a commit, or a scope-file field)
   and MUST NOT copy the text it matched.
 - A person's answer MAY contradict what was detected or derived. The record MUST show that

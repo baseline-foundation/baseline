@@ -21,8 +21,8 @@ Each fact is either:
 - derived from other facts; or
 - answered by a person in the scope file's new `facts`, with a reason.
 
-Weak signals, such as a JWT library for sign-in or an ML library for training data, are
-*hints*: shown beside the question, never decisive. Nothing found means unknown, never false.
+Weak signals, such as a JWT library for sign-in or a general ML library for AI, are *hints*:
+shown beside the question, never decisive. Nothing found means unknown, never false.
 Every detection cites the path and line, or the commit, never the text it matched.
 
 Discovery protects itself against a hostile repository:
@@ -32,8 +32,9 @@ Discovery protects itself against a hostile repository:
 - It matches path patterns without backtracking, so a hostile exclusion pattern cannot stall
   it.
 - It executes no file from the target, and runs git there with the file-system monitor off.
-- It does not count a copy of the toolkit's own catalog as evidence. The check scripts that
-  scan for AI libraries and data stores now skip those copies too.
+- It does not count a copy of the toolkit's own discovery files as evidence, from this or any
+  other Baseline version. The check scripts that scan for AI libraries and data stores now
+  skip those copies too.
 
 **Added — applicability (`catalog/applicability.json`, `tools/applicability.py`).** One rule
 decides each of 603 requirements, from the facts. That is every requirement the list counts
@@ -51,8 +52,11 @@ Each requirement comes out in one of five states:
 - not applicable, with the rule's reason;
 - waiting on a question.
 
-A question is asked only when its answer, with every fact that follows from it worked out
-again, changes at least one requirement. It lists those requirements. The record also lists:
+A question is asked when its answer, with every fact that follows from it worked out again,
+changes at least one requirement, and it lists those requirements. `ai.in_use` is asked
+through its sources, and a question about a framework's details waits until whether the
+framework applies is answered. Every requirement that waits on a fact has a question that can
+settle it; the self-test checks this. The record also lists:
 - controls declared not applicable although a fact that is true brings in a requirement only
   they test;
 - requirements that newly apply, no longer apply, or are no longer listed since the previous
@@ -80,19 +84,20 @@ the record says it does not conform to §3.10, and the validator exits non-zero 
 `discovery_exclude`; the artifact schema gains `applicability`. OSCAL output does not carry
 applicability yet.
 
-**Self-test gate 19** (`tools/selftest_discovery.py`): 115 cases. They cover:
+**Self-test gate 19** (`tools/selftest_discovery.py`): 127 cases. They cover:
 - every detector and manifest format;
 - hostile targets: links, binaries, large files, deep nesting, a byte-order mark, odd file
-  names, a stalling pattern, a fake credential on a matched line, a vendored catalog;
+  names, a stalling pattern, a fake credential on a matched line, a vendored catalog from this version or another;
 - people named like agents;
 - answers and overrides without reasons, and answers that contradict a derivation;
 - three-valued logic and rule precedence;
 - scoped-out requirements and conflicts;
 - changes since the previous record;
-- report escaping.
+- report escaping;
+- that no requirement waits on a question nobody is asked.
 
-17 mutations, each removing a guard, are all caught. Two independent reviews of the first
-draft found the problems these cases now hold fixed.
+18 mutations, each removing a guard, are all caught. Two independent reviews of the first
+draft, and a third of the fixes, found the problems these cases now hold fixed.
 
 **The Foundation's own record.** Discovery finds that AI agents write the Foundation's code,
 so ISO 42001 and the AI RMF apply. That conflicts with several BL-AI controls the Foundation's
