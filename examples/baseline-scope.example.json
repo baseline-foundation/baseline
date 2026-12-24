@@ -126,6 +126,14 @@
       ]
     }
   },
+  "$facts_comment": "Answers to the questions discovery cannot settle from the repository (report section 4a.2). Each needs a reason. An answer that contradicts what discovery found is shown as an override.",
+  "facts": {
+    "data.ephi": {"value": false, "reason": "acme-api handles order and account data only; no health information for anyone.", "answered_by": "security-lead"},
+    "facility.controlled": {"value": false, "reason": "All equipment and data are in our cloud provider's regions; we run no office server room.", "answered_by": "sre-lead"},
+    "hardware.org_managed": {"value": false, "reason": "No servers or network gear of our own; everything is managed cloud services.", "answered_by": "sre-lead"},
+    "people.hired": {"value": true, "reason": "Engineers and contractors join and leave; HR runs onboarding and offboarding.", "answered_by": "eng-manager"},
+    "endpoints.devices": {"value": true, "reason": "Engineers administer the system from company-issued laptops.", "answered_by": "security-lead"}
+  },
   "not_applicable": {
     "BL-CP-01": "No persistent state is held in this boundary; the datastore is assessed under a separate boundary with its own artifact."
   },
