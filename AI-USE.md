@@ -1,7 +1,7 @@
 # AI acceptable use — Baseline Foundation
 
-**Version 1.1 · 2026-12-14 · Approved by: the Maintainer**
-Review period: 12 months. Next review due 2027-12-14.
+**Version 1.2 · 2026-12-24 · Approved by: the Maintainer**
+Review period: 12 months. Next review due 2027-12-24.
 
 Baseline publishes ten controls covering AI governance. A project that asks others to
 declare how they use AI, and does not declare its own, is asking for a courtesy it will
@@ -50,6 +50,10 @@ produces their evidence.
   enters them himself. The agent reaches the repository only through the GitHub connection
   the maintainer set up; the tool environment holds that connection's token, and the agent
   never types or stores it.
+- **Assessing or closing a security event,** including one the agent caused. The agent
+  records the event in [`evidence/security-events.json`](evidence/security-events.json) when
+  it finds or causes one, and may draft the assessment and the closure and gather the
+  evidence; the maintainer assesses and closes it (Protocol §3.9, [SECURITY.md](SECURITY.md)).
 - **Merging to `main`.** Only the maintainer merges.
 - **Acting on the hosting account or registrar** without the maintainer approving the
   specific action.

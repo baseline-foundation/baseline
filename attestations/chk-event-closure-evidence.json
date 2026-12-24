@@ -7,11 +7,17 @@
   "attested_on": "2026-12-24",
   "evidence": [
     {
-      "description": "The register, begun 2026-12-24. Its two events were reconstructed from the commit history and release notes, not recorded when they happened; the one closed event cites the commit and release that closed it.",
+      "description": "The register, begun 2026-12-24. Its two events were reconstructed from the commit history and release notes, not recorded when they happened; the one closed event cites the two commits that closed it and the changelog entry for the release.",
       "location": "evidence/security-events.json",
+      "collected_on": "2026-12-24"
+    },
+    {
+      "description": "SECURITY.md, 'How security events are recorded and closed': names the register, the 72-hour assessment, closure only with evidence, the maintainer as the only closer and never the AI agent, and where the logs events are investigated from are kept.",
+      "location": "SECURITY.md",
       "collected_on": "2026-12-24"
     }
   ],
   "scope_note": "Events were handled, but not recorded, assessed and closed in a register as they happened, so the answer for the last twelve months is no. From 2026-12-24 they are.",
-  "expires": "2027-06-30"
+  "expires": "2027-06-30",
+  "attester_kind": "human"
 }

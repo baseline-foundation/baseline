@@ -4,18 +4,25 @@
   "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
   "attester_shown_as": "role",
   "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-  "attested_on": "2026-12-14",
+  "attested_on": "2026-12-24",
   "evidence": [
     {
-      "description": "AI-USE.md version 1.1, approved 2026-12-14 by the maintainer, review period 12 months. States how AI assistance is used (interactively, as a working agent on branches, and as an independent reviewer) and what it may not be used for: deciding a control result, handling credentials, merging to main, or acting on the hosting account or registrar without the maintainer approving the specific action. Statements, attestation wording and exclusion, deviation and boundary text may be drafted with AI assistance, but the maintainer checks and adopts the final wording, and authorship by a model transfers no responsibility.",
+      "description": "AI-USE.md version 1.2, approved 2026-12-24 by the maintainer, review period 12 months. States how AI assistance is used (interactively, as a working agent on branches, and as an independent reviewer) and what it may not be used for: deciding a control result, handling credentials, assessing or closing a security event (including one the agent caused), merging to main, or acting on the hosting account or registrar without the maintainer approving the specific action. Statements, attestation wording and exclusion, deviation and boundary text may be drafted with AI assistance, but the maintainer checks and adopts the final wording, and authorship by a model transfers no responsibility.",
       "location": "AI-USE.md",
-      "collected_on": "2026-12-14"
+      "collected_on": "2026-12-24"
     },
     {
       "description": "Everyone in scope has seen it: commit rights are held by one person, the author and approver of the document, and the AI agent working through access he grants is bound by it.",
-      "collected_on": "2026-12-13"
+      "collected_on": "2026-12-24"
     }
   ],
-  "scope_note": "This attestation cites version 1.1 specifically. If AI-USE.md changes materially, this attestation is stale and must be renewed rather than inherited.",
-  "expires": "2027-06-30"
+  "scope_note": "This attestation cites version 1.2 specifically. If AI-USE.md changes materially, this attestation is stale and must be renewed rather than inherited.",
+  "expires": "2027-06-30",
+  "attester_kind": "human",
+  "supersedes": {
+    "attested_on": "2026-12-14",
+    "answer": "yes",
+    "kept_at": "attestations/superseded/chk-ai-acceptable-use.2026-12-14.json",
+    "reason": "AI-USE.md 1.2 adds that the agent never assesses or closes a security event, including one it caused (BL-IR-02, Protocol 3.9). The attestation cited 1.1, so it is renewed for 1.2."
+  }
 }

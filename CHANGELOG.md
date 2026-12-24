@@ -46,6 +46,15 @@ Where nobody independent of the work can decide, as in a one-person organization
 record says so instead of implying a separation that does not exist. ADOPTING §4 has a new section on this, and
 `evidence/README.md` documents the register with a worked example.
 
+**Changed — the Foundation's policies say where events go.** SECURITY.md gains "How security
+events are recorded and closed": the register's location, assessment within 72 hours,
+closure only with evidence, the maintainer as the only closer and never the AI agent, and
+where the logs events are investigated from are kept. AI-USE.md is version 1.2, adding that
+the agent never assesses or closes a security event. The attestations citing them
+(`chk-ai-acceptable-use`, `chk-policy-approved`) are renewed, with the earlier answers kept
+under `attestations/superseded/`. The judgment check asks adopters the same: does your
+policy say where events are recorded and who may close them?
+
 Self-test gate 17: 97 cases, including every way two independent reviews found to make
 the register check pass when it should not, and 20 mutations, each removing one guard and
 proving a case notices.

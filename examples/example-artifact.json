@@ -9,7 +9,7 @@
   "subject": {
     "name": "acme-api",
     "repository": "https://github.com/baseline-foundation/baseline",
-    "commit": "f19e7870a9f4e829be7f1c58b59f3590d0308dbc",
+    "commit": "a2864ceac20788a0bf0c2a61568e569126b66d73",
     "boundary": "The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics.",
     "output_paths": [
       "compliance/baseline/"
@@ -72,8 +72,8 @@
     }
   },
   "run": {
-    "started": "2026-12-24T13:54:05+00:00",
-    "finished": "2026-12-24T13:54:08+00:00",
+    "started": "2026-12-24T15:02:38+00:00",
+    "finished": "2026-12-24T15:02:41+00:00",
     "period_start": "",
     "coverage": "point-in-time",
     "previous_artifact": {
@@ -124,7 +124,7 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-24T13:54:05+00:00",
+          "collected": "2026-12-24T15:02:38+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "yes",
@@ -161,20 +161,27 @@
           "path": "attestations/chk-ai-acceptable-use.json",
           "cites": [
             {
-              "description": "AI-USE.md version 1.1, approved 2026-12-14 by the maintainer, review period 12 months. States how AI assistance is used (interactively, as a working agent on branches, and as an independent reviewer) and what it may not be used for: deciding a control result, handling credentials, merging to main, or acting on the hosting account or registrar without the maintainer approving the specific action. Statements, attestation wording and exclusion, deviation and boundary text may be drafted with AI assistance, but the maintainer checks and adopts the final wording, and authorship by a model transfers no responsibility.",
+              "description": "AI-USE.md version 1.2, approved 2026-12-24 by the maintainer, review period 12 months. States how AI assistance is used (interactively, as a working agent on branches, and as an independent reviewer) and what it may not be used for: deciding a control result, handling credentials, assessing or closing a security event (including one the agent caused), merging to main, or acting on the hosting account or registrar without the maintainer approving the specific action. Statements, attestation wording and exclusion, deviation and boundary text may be drafted with AI assistance, but the maintainer checks and adopts the final wording, and authorship by a model transfers no responsibility.",
               "location": "AI-USE.md",
-              "collected_on": "2026-12-14"
+              "collected_on": "2026-12-24"
             },
             {
               "description": "Everyone in scope has seen it: commit rights are held by one person, the author and approver of the document, and the AI agent working through access he grants is bound by it.",
-              "collected_on": "2026-12-13"
+              "collected_on": "2026-12-24"
             }
           ],
-          "collected": "2026-12-24T13:54:05+00:00",
+          "collected": "2026-12-24T15:02:38+00:00",
           "attester_shown_as": "role",
-          "attester_kind": "not stated",
+          "attester_kind": "human",
           "answer": "yes",
           "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+          "supersedes": {
+            "attested_on": "2026-12-14",
+            "answer": "yes",
+            "kept_at": "attestations/superseded/chk-ai-acceptable-use.2026-12-14.json",
+            "reason": "AI-USE.md 1.2 adds that the agent never assesses or closes a security event, including one it caused (BL-IR-02, Protocol 3.9). The attestation cited 1.1, so it is renewed for 1.2.",
+            "kept_at_found": true
+          },
           "id": "E-002"
         }
       ],
@@ -182,10 +189,17 @@
         "E-002"
       ],
       "attested_answer": "yes",
+      "supersedes": {
+        "attested_on": "2026-12-14",
+        "answer": "yes",
+        "kept_at": "attestations/superseded/chk-ai-acceptable-use.2026-12-14.json",
+        "reason": "AI-USE.md 1.2 adds that the agent never assesses or closes a security event, including one it caused (BL-IR-02, Protocol 3.9). The attestation cited 1.1, so it is renewed for 1.2.",
+        "kept_at_found": true
+      },
       "attester_shown_as": "role",
       "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
       "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
-      "attested_on": "2026-12-14"
+      "attested_on": "2026-12-24"
     },
     {
       "id": "chk-ai-adversarial-testing",
@@ -259,7 +273,7 @@
           "stdout": "INCONCLUSIVE: no AI inventory is tracked, and no AI client library is referenced\nin source either. Nothing here distinguishes a system that uses no AI from one\nthat reaches a model over plain HTTP. If nothing in scope uses a model, scope the\ncontrol out in baseline-scope.json with a justification; chk-shadow-ai-detection\nis the judgment check that asks a human the same question.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:05+00:00",
+          "collected": "2026-12-24T15:02:38+00:00",
           "id": "E-005"
         }
       ],
@@ -309,7 +323,7 @@
           "stdout": "PASS: no AI provider credentials in 155 tracked file(s) searched; 20 binary, 1 empty, 21 skipped by rule, 0 submodule(s) not searched",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:05+00:00",
+          "collected": "2026-12-24T15:02:39+00:00",
           "id": "E-006"
         }
       ],
@@ -364,7 +378,7 @@
           "stdout": "PASS: structured event fields present (actor/action/time) in:\nCHANGELOG.md\nchecks/chk-audit-logging-configured.json\ntools/checks/audit_logging_configured.sh",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:06+00:00",
+          "collected": "2026-12-24T15:02:39+00:00",
           "id": "E-008"
         }
       ],
@@ -391,10 +405,10 @@
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/authorization_enforced.sh\"",
           "exit_code": 2,
-          "stdout": "INCONCLUSIVE: no policy artifact found, so this check cannot establish that\nauthorization is enforced rather than merely mentioned.\n\nAuthorization calls appear here \u2014 a reviewer can confirm in a minute whether these\nsit on the request path or are incidental:\n  examples/example-artifact.json:394:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorization is enforced r\n  registry/blr-baseline-foundation/artifact.json:352:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorizati\n  registry/blr-baseline-foundation/finding-dates-restored-2026-12-20.json:333:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot es\n  tools/checks/authorization_enforced.sh:47:layer=$(baseline_search \"$files\" -rInE '\\b(require_role|has_permission|can_access|pre_?authorize|authorize!?\\(|check_p\n\nDenial paths referenced here:\n  CHANGELOG.md:477:  - probes every file git tracks under `tools/` and `.github/`, counts only HTTP 403,\n  DEPLOY.md:83:   and `DEPLOY.md`, is confirmed *absent* \u2014 only 403, 404 or 410 count, and \"could not\n  brand/baseline-verified-attested-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-attested-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\"80.0\" height=\"8\n  brand/baseline-verified-attested-on-dark-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-attested-on-dark-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\n  brand/baseline-verified-certified-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-certified-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\"80.0\" height=\n  brand/baseline-verified-certified-on-dark-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-certified-on-dark-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" widt\n  examples/example-artifact.json:394:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorization is enforced r\n  registry/blr-baseline-foundation/artifact.json:352:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorizati\n  registry/blr-baseline-foundation/finding-dates-restored-2026-12-20.json:333:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot es\n  tools/checks/authorization_enforced.sh:50:denials=$(baseline_search \"$files\" -rInE '\\b(403|forbidden|unauthoriz|permission_?denied|access_denied)\\b') \\\n  tools/selftest_deploy.py:402:        # 2e. Absence means 403/404/410 and nothing else, for every tracked tools/ file, and a\n  tools/selftest_deploy.py:455:            notes.append(\"verifier: anything but 403/404/410 is not absent; every tracked \"\n\nTo close this on the record: express authorization as policy (OPA, Casbin, Cerbos,\nOso) so it can be tested, or attest to it at attestations/chk-authorization-enforced.json\nciting the review that confirmed it.",
+          "stdout": "INCONCLUSIVE: no policy artifact found, so this check cannot establish that\nauthorization is enforced rather than merely mentioned.\n\nAuthorization calls appear here \u2014 a reviewer can confirm in a minute whether these\nsit on the request path or are incidental:\n  examples/example-artifact.json:394:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorization is enforced r\n  registry/blr-baseline-foundation/artifact.json:352:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorizati\n  registry/blr-baseline-foundation/finding-dates-restored-2026-12-20.json:333:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot es\n  tools/checks/authorization_enforced.sh:47:layer=$(baseline_search \"$files\" -rInE '\\b(require_role|has_permission|can_access|pre_?authorize|authorize!?\\(|check_p\n\nDenial paths referenced here:\n  CHANGELOG.md:486:  - probes every file git tracks under `tools/` and `.github/`, counts only HTTP 403,\n  DEPLOY.md:83:   and `DEPLOY.md`, is confirmed *absent* \u2014 only 403, 404 or 410 count, and \"could not\n  brand/baseline-verified-attested-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-attested-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\"80.0\" height=\"8\n  brand/baseline-verified-attested-on-dark-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-attested-on-dark-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\n  brand/baseline-verified-certified-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-certified-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\"80.0\" height=\n  brand/baseline-verified-certified-on-dark-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-certified-on-dark-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" widt\n  examples/example-artifact.json:394:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorization is enforced r\n  registry/blr-baseline-foundation/artifact.json:352:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorizati\n  registry/blr-baseline-foundation/finding-dates-restored-2026-12-20.json:333:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot es\n  tools/checks/authorization_enforced.sh:50:denials=$(baseline_search \"$files\" -rInE '\\b(403|forbidden|unauthoriz|permission_?denied|access_denied)\\b') \\\n  tools/selftest_deploy.py:402:        # 2e. Absence means 403/404/410 and nothing else, for every tracked tools/ file, and a\n  tools/selftest_deploy.py:455:            notes.append(\"verifier: anything but 403/404/410 is not absent; every tracked \"\n\nTo close this on the record: express authorization as policy (OPA, Casbin, Cerbos,\nOso) so it can be tested, or attest to it at attestations/chk-authorization-enforced.json\nciting the review that confirmed it.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:06+00:00",
+          "collected": "2026-12-24T15:02:39+00:00",
           "id": "E-009"
         },
         {
@@ -407,7 +421,7 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-24T13:54:06+00:00",
+          "collected": "2026-12-24T15:02:39+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "yes",
@@ -447,7 +461,7 @@
           "stdout": "INCONCLUSIVE: host API unreachable",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:06+00:00",
+          "collected": "2026-12-24T15:02:39+00:00",
           "id": "E-011"
         },
         {
@@ -460,7 +474,7 @@
               "collected_on": "2026-12-12"
             }
           ],
-          "collected": "2026-12-24T13:54:06+00:00",
+          "collected": "2026-12-24T15:02:39+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "no",
@@ -497,10 +511,10 @@
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/code_analysis.sh\"",
           "exit_code": 0,
-          "stdout": "PASS: code analysed by Bandit, ShellCheck; results at evidence/code-analysis.sarif.json: 1 open finding(s), 115 suppressed, each with a justification\n(open findings are remediated under BL-SI-01; the report's age is checked by the validator)",
+          "stdout": "PASS: code analysed by Bandit, ShellCheck; results at evidence/code-analysis.sarif.json: 0 open finding(s), 115 suppressed, each with a justification\n(open findings are remediated under BL-SI-01; the report's age is checked by the validator)",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:06+00:00",
+          "collected": "2026-12-24T15:02:40+00:00",
           "id": "E-013"
         }
       ],
@@ -510,7 +524,7 @@
       "evidence_freshness": {
         "path": "evidence/code-analysis.sarif.json",
         "max_age_days": 30,
-        "dated_by": "the date at /runs/*/invocations/0/endTimeUtc (the oldest run) inside evidence/code-analysis.sarif.json (evidence/code-analysis.sarif.json has uncommitted changes, so only that date can date it)",
+        "dated_by": "the date at /runs/*/invocations/0/endTimeUtc (the oldest run) inside evidence/code-analysis.sarif.json",
         "evidence_date": "2026-12-24",
         "age_days": 0
       }
@@ -537,7 +551,7 @@
           "stdout": "FAIL: no heartbeat record at evidence/control-heartbeats.json, so nothing shows the automated controls are still running",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:06+00:00",
+          "collected": "2026-12-24T15:02:40+00:00",
           "id": "E-014"
         }
       ],
@@ -567,7 +581,7 @@
           "stdout": "INCONCLUSIVE: no training, fine-tuning or dataset artefacts are tracked here.\nA system that calls a hosted model, or loads data from outside the repository,\nlooks exactly like one that uses no data at all. If no data feeds a model in\nscope, record that in baseline-scope.json under not_applicable with a\njustification \u2014 this check cannot make that determination for you.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:06+00:00",
+          "collected": "2026-12-24T15:02:40+00:00",
           "id": "E-015"
         }
       ],
@@ -597,7 +611,7 @@
           "stdout": "PASS: no dependency manifest, no remotely loaded script or stylesheet, no vendored\nlibrary and no native project file. Nothing third-party enters this system, so\nthere is no component inventory to pin and no transitive surface to scan.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:06+00:00",
+          "collected": "2026-12-24T15:02:40+00:00",
           "id": "E-016"
         }
       ],
@@ -633,7 +647,7 @@
           "stdout": "INCONCLUSIVE: no datastore or bucket is declared in the tracked infrastructure.\nThat is not the same as the system holding no data at rest \u2014 a managed database\nprovisioned outside this repository looks identical from here. If the control\ngenuinely does not apply, say so in baseline-scope.json under not_applicable with\na justification; if it does, point this check at the infrastructure that declares\nthe store, or attest to the encryption configuration.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:06+00:00",
+          "collected": "2026-12-24T15:02:40+00:00",
           "id": "E-017"
         }
       ],
@@ -654,21 +668,26 @@
       "method": "Examine / Interview",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "Over the last twelve months, was every security event recorded in the register and assessed by an accountable human, and was each closed event closed only when its cited evidence showed it was resolved, with events an AI agent caused assessed and closed by a human rather than the agent?",
+      "objective": "Over the last twelve months, was every security event recorded in the register and assessed by an accountable human, and was each closed event closed only when its cited evidence showed it was resolved, with events an AI agent caused assessed and closed by a human rather than the agent; and does the organization's incident or security policy say where events are recorded and who may close them?",
       "evidence": [
         {
           "type": "attestation",
           "path": "attestations/chk-event-closure-evidence.json",
           "cites": [
             {
-              "description": "The register, begun 2026-12-24. Its two events were reconstructed from the commit history and release notes, not recorded when they happened; the one closed event cites the commit and release that closed it.",
+              "description": "The register, begun 2026-12-24. Its two events were reconstructed from the commit history and release notes, not recorded when they happened; the one closed event cites the two commits that closed it and the changelog entry for the release.",
               "location": "evidence/security-events.json",
+              "collected_on": "2026-12-24"
+            },
+            {
+              "description": "SECURITY.md, 'How security events are recorded and closed': names the register, the 72-hour assessment, closure only with evidence, the maintainer as the only closer and never the AI agent, and where the logs events are investigated from are kept.",
+              "location": "SECURITY.md",
               "collected_on": "2026-12-24"
             }
           ],
-          "collected": "2026-12-24T13:54:06+00:00",
+          "collected": "2026-12-24T15:02:40+00:00",
           "attester_shown_as": "role",
-          "attester_kind": "not stated",
+          "attester_kind": "human",
           "answer": "no",
           "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
           "id": "E-018"
@@ -705,7 +724,7 @@
           "stdout": "INCONCLUSIVE: no AI client library found in tracked source, so this check has\nnothing to inspect. If the system genuinely uses no model or AI service, scope the\ncontrol out in baseline-scope.json under not_applicable, with a justification \u2014 a\ncheck cannot make that call for you.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:06+00:00",
+          "collected": "2026-12-24T15:02:40+00:00",
           "id": "E-019"
         }
       ],
@@ -735,7 +754,7 @@
           "stdout": "PASS: the system's configuration is declared and version controlled:\n  .github/workflows/deploy.yml",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:07+00:00",
+          "collected": "2026-12-24T15:02:40+00:00",
           "id": "E-020"
         }
       ],
@@ -777,7 +796,7 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-24T13:54:07+00:00",
+          "collected": "2026-12-24T15:02:40+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "no",
@@ -816,7 +835,7 @@
           "stdout": "INCONCLUSIVE: no infrastructure declarations are tracked here, so there is no\ndeclared service or port surface to inspect. A system provisioned elsewhere and a\nsystem with nothing exposed look identical from here. Point the check at the\nrepository holding the declarations, attest to the surface, or scope the control\nout in baseline-scope.json with a justification.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:07+00:00",
+          "collected": "2026-12-24T15:02:40+00:00",
           "id": "E-022"
         }
       ],
@@ -849,7 +868,7 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-24T13:54:07+00:00",
+          "collected": "2026-12-24T15:02:40+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "no",
@@ -888,7 +907,7 @@
           "stdout": "INCONCLUSIVE: no GitHub organization resolved for this repository.\n\nEnforcement lives at the identity provider, not in this repository. If MFA is\nrequired for everyone who can reach the system, record it at\nattestations/chk-mfa-enforced.json citing the provider's policy page or export \u2014\nit is then reported as an assertion you signed, not as something tested here.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:07+00:00",
+          "collected": "2026-12-24T15:02:40+00:00",
           "id": "E-024"
         },
         {
@@ -901,7 +920,7 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-24T13:54:07+00:00",
+          "collected": "2026-12-24T15:02:40+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "no",
@@ -941,7 +960,7 @@
           "stdout": "INCONCLUSIVE: no AI client library is referenced in tracked source, so there is no\nmodel whose version this check could expect to find pinned. If nothing in scope\ncalls a model, scope the control out in baseline-scope.json with a justification.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:07+00:00",
+          "collected": "2026-12-24T15:02:40+00:00",
           "id": "E-026"
         }
       ],
@@ -971,7 +990,7 @@
           "stdout": "PASS: no candidate secrets in 155 tracked file(s) searched; 20 binary, 1 empty, 21 skipped by rule, 0 submodule(s) not searched",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:07+00:00",
+          "collected": "2026-12-24T15:02:41+00:00",
           "id": "E-027"
         }
       ],
@@ -999,9 +1018,9 @@
           "path": "attestations/chk-policy-approved.json",
           "cites": [
             {
-              "description": "SECURITY.md \u2014 vulnerability reporting and the project's position that a false pass is its most serious defect class. Current, in version control, approved by the maintainer.",
+              "description": "SECURITY.md: vulnerability reporting, the project's position that a false pass is its most serious defect class, and (from 2026-12-24) how security events are recorded in evidence/security-events.json, assessed within 72 hours, closed only with evidence, and decided by the maintainer, never the AI agent; and where the logs they are investigated from are kept. Current, in version control, approved by the maintainer.",
               "location": "SECURITY.md",
-              "collected_on": "2026-12-11"
+              "collected_on": "2026-12-24"
             },
             {
               "description": "CONTRIBUTING.md \u2014 how changes are proposed and what a crosswalk correction must carry.",
@@ -1009,16 +1028,23 @@
               "collected_on": "2026-12-11"
             },
             {
-              "description": "AI-USE.md version 1.1 \u2014 AI acceptable use, approved 2026-12-14, review period 12 months. Drafted with AI assistance; the maintainer read and approved the final text of version 1.1, not only the request to draft it.",
+              "description": "AI-USE.md version 1.2: AI acceptable use, approved 2026-12-24, review period 12 months. Drafted with AI assistance; the maintainer read and approved the final text of version 1.2, not only the request to draft it.",
               "location": "AI-USE.md",
-              "collected_on": "2026-12-14"
+              "collected_on": "2026-12-24"
             }
           ],
-          "collected": "2026-12-24T13:54:07+00:00",
+          "collected": "2026-12-24T15:02:41+00:00",
           "attester_shown_as": "role",
-          "attester_kind": "not stated",
+          "attester_kind": "human",
           "answer": "yes",
           "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+          "supersedes": {
+            "attested_on": "2026-12-14",
+            "answer": "yes",
+            "kept_at": "attestations/superseded/chk-policy-approved.2026-12-14.json",
+            "reason": "SECURITY.md now states how security events are recorded and closed, and AI-USE.md is version 1.2. Both cited policies changed, so the attestation is renewed against their current text.",
+            "kept_at_found": true
+          },
           "id": "E-028"
         }
       ],
@@ -1026,10 +1052,17 @@
         "E-028"
       ],
       "attested_answer": "yes",
+      "supersedes": {
+        "attested_on": "2026-12-14",
+        "answer": "yes",
+        "kept_at": "attestations/superseded/chk-policy-approved.2026-12-14.json",
+        "reason": "SECURITY.md now states how security events are recorded and closed, and AI-USE.md is version 1.2. Both cited policies changed, so the attestation is renewed against their current text.",
+        "kept_at_found": true
+      },
       "attester_shown_as": "role",
       "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
       "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
-      "attested_on": "2026-12-14"
+      "attested_on": "2026-12-24"
     },
     {
       "id": "chk-prompts-version-controlled",
@@ -1053,7 +1086,7 @@
           "stdout": "INCONCLUSIVE: no AI client library found in tracked source, so there is no prompt\nto find. Scope the control out in baseline-scope.json if the system uses no model.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:08+00:00",
+          "collected": "2026-12-24T15:02:41+00:00",
           "id": "E-029"
         }
       ],
@@ -1091,7 +1124,7 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-24T13:54:08+00:00",
+          "collected": "2026-12-24T15:02:41+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "no",
@@ -1138,7 +1171,7 @@
               "collected_on": "2026-12-23"
             }
           ],
-          "collected": "2026-12-24T13:54:08+00:00",
+          "collected": "2026-12-24T15:02:41+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "yes",
@@ -1191,7 +1224,7 @@
           "stdout": "FAIL: 1 problem(s) in the security event register (2 event(s)):\n  EV-2026-001: evidence 'CHANGELOG.md' is not a file committed in this repository, unchanged since",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:08+00:00",
+          "collected": "2026-12-24T15:02:41+00:00",
           "id": "E-032"
         }
       ],
@@ -1229,7 +1262,7 @@
               "collected_on": "2026-12-13"
             }
           ],
-          "collected": "2026-12-24T13:54:08+00:00",
+          "collected": "2026-12-24T15:02:41+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "yes",
@@ -1268,7 +1301,7 @@
           "stdout": "INCONCLUSIVE: thebaselinefoundation.org could not be reached from this workspace \u2014 no TLS conclusion\n  (network egress may be restricted here; run this check from a host that can\n   reach the endpoint, or record the result by attestation)\nINCONCLUSIVE: no endpoint could be tested (1 unreachable or unprobeable)",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-24T13:54:08+00:00",
+          "collected": "2026-12-24T15:02:41+00:00",
           "id": "E-034"
         }
       ],
@@ -4846,7 +4879,7 @@
       "id": "E-001",
       "type": "attestation",
       "source": "attestations/chk-access-review-recorded.json",
-      "collected": "2026-12-24T13:54:05+00:00",
+      "collected": "2026-12-24T15:02:38+00:00",
       "sha256": "440fe9e194460fca9cf24d1260e4fdeb62252c0c69b8c6ec85e8977df38940f8",
       "bytes": 709,
       "supports_check": "chk-access-review-recorded",
@@ -4859,9 +4892,9 @@
       "id": "E-002",
       "type": "attestation",
       "source": "attestations/chk-ai-acceptable-use.json",
-      "collected": "2026-12-24T13:54:05+00:00",
-      "sha256": "e74c2e062e53b5da5667c7bb4508765159629f8fd64fbbb39fb37cec227d154b",
-      "bytes": 921,
+      "collected": "2026-12-24T15:02:38+00:00",
+      "sha256": "5223d335b8402bd76120f03982059f0e5d9d3346e1cd3c364966c78130968852",
+      "bytes": 993,
       "supports_check": "chk-ai-acceptable-use",
       "supports_controls": [
         "BL-AI-09"
@@ -4872,7 +4905,7 @@
       "id": "E-003",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-24T13:54:05+00:00",
+      "collected": "2026-12-24T15:02:38+00:00",
       "sha256": "96dbb841d0c007000cbbd77fcf3ddbe200cbe571cdadca2ba9b9c277ab608c5c",
       "bytes": 62,
       "supports_check": "chk-ai-adversarial-testing",
@@ -4885,7 +4918,7 @@
       "id": "E-004",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-24T13:54:05+00:00",
+      "collected": "2026-12-24T15:02:38+00:00",
       "sha256": "4aa985915b4d37eabab15e52511ee3fa3fcc72d2b6707f97697d03f530be4587",
       "bytes": 60,
       "supports_check": "chk-ai-incident-exercise",
@@ -4898,7 +4931,7 @@
       "id": "E-005",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/ai_inventory_present.sh\"",
-      "collected": "2026-12-24T13:54:05+00:00",
+      "collected": "2026-12-24T15:02:38+00:00",
       "sha256": "ed3ed9962702f3c2e67f3f54795a146012ae2143141ebb35916c251f10721252",
       "bytes": 450,
       "supports_check": "chk-ai-inventory-present",
@@ -4911,7 +4944,7 @@
       "id": "E-006",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh\"",
-      "collected": "2026-12-24T13:54:05+00:00",
+      "collected": "2026-12-24T15:02:39+00:00",
       "sha256": "f8cad7939fb1ae641b65346695e7db4292fe47fd8a7b1e2fbba1d5d957dcadfa",
       "bytes": 203,
       "supports_check": "chk-ai-keys-not-in-source",
@@ -4925,7 +4958,7 @@
       "id": "E-007",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-24T13:54:05+00:00",
+      "collected": "2026-12-24T15:02:39+00:00",
       "sha256": "c8d52fdd20dbb7529ff1cceca2472d62e823620b380b18702e374f33e6362ab1",
       "bytes": 57,
       "supports_check": "chk-ai-supplier-terms",
@@ -4938,7 +4971,7 @@
       "id": "E-008",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/audit_logging_configured.sh\"",
-      "collected": "2026-12-24T13:54:06+00:00",
+      "collected": "2026-12-24T15:02:39+00:00",
       "sha256": "9fd7f348950514d1501de43efe596eeebdfcc67e259b85406ce2b9c6cd19e194",
       "bytes": 229,
       "supports_check": "chk-audit-logging-configured",
@@ -4951,8 +4984,8 @@
       "id": "E-009",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/authorization_enforced.sh\"",
-      "collected": "2026-12-24T13:54:06+00:00",
-      "sha256": "7680931788dc2c31983468d5bffb7f7a581b119222ea2dbcd23e52f55adbdf40",
+      "collected": "2026-12-24T15:02:39+00:00",
+      "sha256": "fbbaf11c4dd04b4fd2bb14af0306ed8a91f98a553edb9e1889fdaba78c93e469",
       "bytes": 2978,
       "supports_check": "chk-authorization-enforced",
       "supports_controls": [
@@ -4964,7 +4997,7 @@
       "id": "E-010",
       "type": "attestation",
       "source": "attestations/chk-authorization-enforced.json",
-      "collected": "2026-12-24T13:54:06+00:00",
+      "collected": "2026-12-24T15:02:39+00:00",
       "sha256": "f988987932445fbb309079c7c062b5f5ecb774f7b508b4abef4c33c21911591b",
       "bytes": 381,
       "supports_check": "chk-authorization-enforced",
@@ -4977,7 +5010,7 @@
       "id": "E-011",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/branch_protection.sh\"",
-      "collected": "2026-12-24T13:54:06+00:00",
+      "collected": "2026-12-24T15:02:39+00:00",
       "sha256": "b1f0ffa0aa5cb696cf5efecab514091b5545734a106f203848406cbf1141ad06",
       "bytes": 100,
       "supports_check": "chk-branch-protection",
@@ -4990,7 +5023,7 @@
       "id": "E-012",
       "type": "attestation",
       "source": "attestations/chk-branch-protection.json",
-      "collected": "2026-12-24T13:54:06+00:00",
+      "collected": "2026-12-24T15:02:39+00:00",
       "sha256": "36ad8d8e207ff9237248d8d2a135986da265415f19b39598cb535859e95d6b4c",
       "bytes": 356,
       "supports_check": "chk-branch-protection",
@@ -5003,8 +5036,8 @@
       "id": "E-013",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/code_analysis.sh\"",
-      "collected": "2026-12-24T13:54:06+00:00",
-      "sha256": "93a25c4bf7c0f87595b6881fe68f16c434bc945831054a2eee1f81c558465051",
+      "collected": "2026-12-24T15:02:40+00:00",
+      "sha256": "9a801d8a465d252dfeca329ee65d9080b0e239c9420da7621a016cb751d74bef",
       "bytes": 303,
       "supports_check": "chk-code-analysis",
       "supports_controls": [
@@ -5016,7 +5049,7 @@
       "id": "E-014",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/control_heartbeats.sh\"",
-      "collected": "2026-12-24T13:54:06+00:00",
+      "collected": "2026-12-24T15:02:40+00:00",
       "sha256": "cb8483005f842601421e10ef6c2e070fd4968852be7281299b88a88743773ef9",
       "bytes": 187,
       "supports_check": "chk-control-heartbeats",
@@ -5029,7 +5062,7 @@
       "id": "E-015",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/data_provenance_recorded.sh\"",
-      "collected": "2026-12-24T13:54:06+00:00",
+      "collected": "2026-12-24T15:02:40+00:00",
       "sha256": "9f21797d6dac57d571f3ad0684c151f0ea024375de2499373f1a5a8a5736a2c8",
       "bytes": 445,
       "supports_check": "chk-data-provenance-recorded",
@@ -5042,7 +5075,7 @@
       "id": "E-016",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/dependency_scan.sh\"",
-      "collected": "2026-12-24T13:54:06+00:00",
+      "collected": "2026-12-24T15:02:40+00:00",
       "sha256": "a2c2cbe27228a7238bc9347095658be72e4c32772abe8b8ce7f5168dafe09101",
       "bytes": 299,
       "supports_check": "chk-dependency-scan",
@@ -5055,7 +5088,7 @@
       "id": "E-017",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/encryption_at_rest.sh\"",
-      "collected": "2026-12-24T13:54:06+00:00",
+      "collected": "2026-12-24T15:02:40+00:00",
       "sha256": "a92368777bb275425a8cc5c636b09a298ab6e663be059eb4d2acf0e6ed5e7e2a",
       "bytes": 524,
       "supports_check": "chk-encryption-at-rest",
@@ -5068,9 +5101,9 @@
       "id": "E-018",
       "type": "attestation",
       "source": "attestations/chk-event-closure-evidence.json",
-      "collected": "2026-12-24T13:54:06+00:00",
-      "sha256": "9c82838afbe7164fd8dec7ca0cdc4c155cfaf5c30a4c90feeec63d414fcf5a34",
-      "bytes": 303,
+      "collected": "2026-12-24T15:02:40+00:00",
+      "sha256": "a2ce0abdf2af32a5039df34488a87f3da6cca4a80c6b323917459ec6306e8c6e",
+      "bytes": 661,
       "supports_check": "chk-event-closure-evidence",
       "supports_controls": [
         "BL-IR-02"
@@ -5081,7 +5114,7 @@
       "id": "E-019",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/guardrail_logging_configured.sh\"",
-      "collected": "2026-12-24T13:54:06+00:00",
+      "collected": "2026-12-24T15:02:40+00:00",
       "sha256": "39dbc28a2edcc47d8d3cb5985839325c37271eeaa1d90dda8d505dc3abf7f716",
       "bytes": 358,
       "supports_check": "chk-guardrail-logging-configured",
@@ -5094,7 +5127,7 @@
       "id": "E-020",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/iac_present.sh\"",
-      "collected": "2026-12-24T13:54:07+00:00",
+      "collected": "2026-12-24T15:02:40+00:00",
       "sha256": "ada0aa0c9ea01e866b9c42bd050ba17649cfed06e00723ad3b8bd32f3491152d",
       "bytes": 159,
       "supports_check": "chk-iac-present",
@@ -5107,7 +5140,7 @@
       "id": "E-021",
       "type": "attestation",
       "source": "attestations/chk-ir-exercise-evidence.json",
-      "collected": "2026-12-24T13:54:07+00:00",
+      "collected": "2026-12-24T15:02:40+00:00",
       "sha256": "f2e1b3e749076b1adcfb9ee8d28937877dfe26e8cf4a6126d438fe72cc1dbc5e",
       "bytes": 274,
       "supports_check": "chk-ir-exercise-evidence",
@@ -5120,7 +5153,7 @@
       "id": "E-022",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/least_functionality.sh\"",
-      "collected": "2026-12-24T13:54:07+00:00",
+      "collected": "2026-12-24T15:02:40+00:00",
       "sha256": "bd39132f3df26dce7c71450b3bf86d5a68bc194c6eada8b9853c7f529fea3f72",
       "bytes": 434,
       "supports_check": "chk-least-functionality",
@@ -5133,7 +5166,7 @@
       "id": "E-023",
       "type": "attestation",
       "source": "attestations/chk-log-review-cadence.json",
-      "collected": "2026-12-24T13:54:07+00:00",
+      "collected": "2026-12-24T15:02:40+00:00",
       "sha256": "d5fe4336a70d57d9f96334efe4e2e6894608d17bfef03aaec40d5f6e2926645c",
       "bytes": 356,
       "supports_check": "chk-log-review-cadence",
@@ -5146,7 +5179,7 @@
       "id": "E-024",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/mfa_enforced.sh\"",
-      "collected": "2026-12-24T13:54:07+00:00",
+      "collected": "2026-12-24T15:02:40+00:00",
       "sha256": "8bd3ccf6727ed3926c32f7507d3841c2f3dee7d5ee820a7ae38d58860c8353f9",
       "bytes": 428,
       "supports_check": "chk-mfa-enforced",
@@ -5159,7 +5192,7 @@
       "id": "E-025",
       "type": "attestation",
       "source": "attestations/chk-mfa-enforced.json",
-      "collected": "2026-12-24T13:54:07+00:00",
+      "collected": "2026-12-24T15:02:40+00:00",
       "sha256": "4e644d32626fdcfe0ddc5de6bf2d4b5bbc15a1d3553ad4c17d7a9a83c8dd9cc5",
       "bytes": 231,
       "supports_check": "chk-mfa-enforced",
@@ -5172,7 +5205,7 @@
       "id": "E-026",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/model_registry_versioned.sh\"",
-      "collected": "2026-12-24T13:54:07+00:00",
+      "collected": "2026-12-24T15:02:40+00:00",
       "sha256": "6a7529106091303819547d5e0df9ebb39549711fb125975bcafe8ff7b116ea77",
       "bytes": 317,
       "supports_check": "chk-model-registry-versioned",
@@ -5185,7 +5218,7 @@
       "id": "E-027",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh\"",
-      "collected": "2026-12-24T13:54:07+00:00",
+      "collected": "2026-12-24T15:02:41+00:00",
       "sha256": "f2e98867f1f6ce1b8c2efb9a43b6b96e1f6155002c1685e9ad8cca0c3c03cd9a",
       "bytes": 194,
       "supports_check": "chk-no-secrets-in-repo",
@@ -5198,9 +5231,9 @@
       "id": "E-028",
       "type": "attestation",
       "source": "attestations/chk-policy-approved.json",
-      "collected": "2026-12-24T13:54:07+00:00",
-      "sha256": "732d262343e24bcd29730d5735acadbf70b1455de1199ab20246622c3d9dedca",
-      "bytes": 724,
+      "collected": "2026-12-24T15:02:41+00:00",
+      "sha256": "6d811af3f14cf61f31b36756a9fc73fa62283a70ba1ccd83e43f7991101f7918",
+      "bytes": 958,
       "supports_check": "chk-policy-approved",
       "supports_controls": [
         "BL-PL-01"
@@ -5211,7 +5244,7 @@
       "id": "E-029",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/prompts_version_controlled.sh\"",
-      "collected": "2026-12-24T13:54:08+00:00",
+      "collected": "2026-12-24T15:02:41+00:00",
       "sha256": "bb2eea120a72445c63955404d92edece0e9b0713c7ca3a3d6abce615fd67fdfa",
       "bytes": 239,
       "supports_check": "chk-prompts-version-controlled",
@@ -5224,7 +5257,7 @@
       "id": "E-030",
       "type": "attestation",
       "source": "attestations/chk-remediation-sla.json",
-      "collected": "2026-12-24T13:54:08+00:00",
+      "collected": "2026-12-24T15:02:41+00:00",
       "sha256": "bdb336ea53dc9b6c07d8e231898dcfa613b78ff86708b2d88ddff077a48a4e1d",
       "bytes": 431,
       "supports_check": "chk-remediation-sla",
@@ -5237,7 +5270,7 @@
       "id": "E-031",
       "type": "attestation",
       "source": "attestations/chk-restore-test-evidence.json",
-      "collected": "2026-12-24T13:54:08+00:00",
+      "collected": "2026-12-24T15:02:41+00:00",
       "sha256": "82e0026ce2d94c523188834074d22dafabb69c1cefeb98986c545308fdcf83ab",
       "bytes": 859,
       "supports_check": "chk-restore-test-evidence",
@@ -5250,7 +5283,7 @@
       "id": "E-032",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/security_event_register.sh\"",
-      "collected": "2026-12-24T13:54:08+00:00",
+      "collected": "2026-12-24T15:02:41+00:00",
       "sha256": "08017eb69fa183260ea6d6eb2315e39441486d94ef25d353b5ea544fabf425f1",
       "bytes": 234,
       "supports_check": "chk-security-event-register",
@@ -5263,7 +5296,7 @@
       "id": "E-033",
       "type": "attestation",
       "source": "attestations/chk-shadow-ai-detection.json",
-      "collected": "2026-12-24T13:54:08+00:00",
+      "collected": "2026-12-24T15:02:41+00:00",
       "sha256": "15313be48acc11bc6024c967171c75b2539d0f5f08cec3026c391a168e2284c9",
       "bytes": 583,
       "supports_check": "chk-shadow-ai-detection",
@@ -5276,7 +5309,7 @@
       "id": "E-034",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/tls_minimum_version.sh\"",
-      "collected": "2026-12-24T13:54:08+00:00",
+      "collected": "2026-12-24T15:02:41+00:00",
       "sha256": "0dcede5f624fb26932f7e3f25948f49c6593beaa2b0e7c3e1d56996708db2061",
       "bytes": 381,
       "supports_check": "chk-tls-minimum-version",

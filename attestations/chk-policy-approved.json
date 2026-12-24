@@ -4,12 +4,12 @@
   "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
   "attester_shown_as": "role",
   "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-  "attested_on": "2026-12-14",
+  "attested_on": "2026-12-24",
   "evidence": [
     {
-      "description": "SECURITY.md \u2014 vulnerability reporting and the project's position that a false pass is its most serious defect class. Current, in version control, approved by the maintainer.",
+      "description": "SECURITY.md: vulnerability reporting, the project's position that a false pass is its most serious defect class, and (from 2026-12-24) how security events are recorded in evidence/security-events.json, assessed within 72 hours, closed only with evidence, and decided by the maintainer, never the AI agent; and where the logs they are investigated from are kept. Current, in version control, approved by the maintainer.",
       "location": "SECURITY.md",
-      "collected_on": "2026-12-11"
+      "collected_on": "2026-12-24"
     },
     {
       "description": "CONTRIBUTING.md \u2014 how changes are proposed and what a crosswalk correction must carry.",
@@ -17,11 +17,18 @@
       "collected_on": "2026-12-11"
     },
     {
-      "description": "AI-USE.md version 1.1 \u2014 AI acceptable use, approved 2026-12-14, review period 12 months. Drafted with AI assistance; the maintainer read and approved the final text of version 1.1, not only the request to draft it.",
+      "description": "AI-USE.md version 1.2: AI acceptable use, approved 2026-12-24, review period 12 months. Drafted with AI assistance; the maintainer read and approved the final text of version 1.2, not only the request to draft it.",
       "location": "AI-USE.md",
-      "collected_on": "2026-12-14"
+      "collected_on": "2026-12-24"
     }
   ],
   "scope_note": "Three policies, all published, all version controlled, each approved by the maintainer, who is the accountable role for this system. None is older than its review period. What this does not claim: a wider information-security policy set of the kind a larger organization would hold. The boundary is a specification repository and a static site.",
-  "expires": "2027-06-30"
+  "expires": "2027-06-30",
+  "attester_kind": "human",
+  "supersedes": {
+    "attested_on": "2026-12-14",
+    "answer": "yes",
+    "kept_at": "attestations/superseded/chk-policy-approved.2026-12-14.json",
+    "reason": "SECURITY.md now states how security events are recorded and closed, and AI-USE.md is version 1.2. Both cited policies changed, so the attestation is renewed against their current text."
+  }
 }

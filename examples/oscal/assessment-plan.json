@@ -1,9 +1,9 @@
 {
   "assessment-plan": {
-    "uuid": "4354777e-f012-5dfb-b3dc-dcf241fab7bb",
+    "uuid": "5b121658-e644-55c6-9fdc-ac8013d11dc7",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-24T13:54:08+00:00",
+      "last-modified": "2026-12-24T15:02:41+00:00",
       "version": "0.4.0",
       "oscal-version": "1.2.3"
     },
@@ -639,7 +639,7 @@
         {
           "uuid": "a0e6f655-e36a-5ec7-993d-97ab7d94e6e2",
           "title": "Security events were recorded, assessed and closed only on evidence",
-          "description": "Over the last twelve months, was every security event recorded in the register and assessed by an accountable human, and was each closed event closed only when its cited evidence showed it was resolved, with events an AI agent caused assessed and closed by a human rather than the agent?",
+          "description": "Over the last twelve months, was every security event recorded in the register and assessed by an accountable human, and was each closed event closed only when its cited evidence showed it was resolved, with events an AI agent caused assessed and closed by a human rather than the agent; and does the organization's incident or security policy say where events are recorded and who may close them?",
           "props": [
             {
               "name": "method",
@@ -659,7 +659,7 @@
             {
               "uuid": "c0dd4b5f-7497-56d2-9803-df14a9b0eac2",
               "title": "Obtain attestation",
-              "description": "Over the last twelve months, was every security event recorded in the register and assessed by an accountable human, and was each closed event closed only when its cited evidence showed it was resolved, with events an AI agent caused assessed and closed by a human rather than the agent?"
+              "description": "Over the last twelve months, was every security event recorded in the register and assessed by an accountable human, and was each closed event closed only when its cited evidence showed it was resolved, with events an AI agent caused assessed and closed by a human rather than the agent; and does the organization's incident or security policy say where events are recorded and who may close them?"
             }
           ],
           "related-controls": {
