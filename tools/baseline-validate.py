@@ -154,6 +154,16 @@ def natural_key(ref: str):
 
 # --------------------------------------------------------------------------- run
 
+def resolve_subject(given, scope: dict, target: str) -> str:
+    """The subject this run is for, as a string; a scope subject that is not one is ignored with a
+    warning rather than crashing the run or being compared as something else."""
+    name = given or scope.get("subject")
+    if name is not None and not isinstance(name, str):
+        print(f"warning: ignoring a scope subject that is not text ({name!r})", file=sys.stderr)
+        name = None
+    return name or os.path.basename(target)
+
+
 def shown_path(path: str, target: str) -> str:
     """A path as the record shows it: relative to the target when inside it, otherwise its file
     name. The record must not carry the machine's directory layout."""
@@ -167,11 +177,16 @@ def strip_paths(text: str, target: str, baseline_home: str) -> str:
     """Remove the runner's absolute paths from check output before it enters the record: a
     published record must not carry the machine's directory layout (it can name a person or an
     account). The target becomes '.', the toolkit '$BASELINE_HOME', the home folder '~'."""
-    for path, shown in ((os.path.realpath(target), "."), (os.path.abspath(target), "."),
-                        (os.path.realpath(baseline_home), "$BASELINE_HOME"), (os.path.abspath(baseline_home), "$BASELINE_HOME"),
-                        (os.path.expanduser("~"), "~")):
-        if path and path not in ("/", "~"):
-            text = text.replace(path + os.sep, shown + "/").replace(path, shown)
+    pairs = [(os.path.realpath(target), "."), (os.path.abspath(target), "."),
+             (os.path.realpath(baseline_home), "$BASELINE_HOME"), (os.path.abspath(baseline_home), "$BASELINE_HOME"),
+             (os.path.expanduser("~"), "~")]
+    # Longest first, so a toolkit inside the home folder is named as the toolkit. A path is
+    # replaced only where it stands as a whole path: after the start, whitespace, a quote, a
+    # bracket, '=' or ':' that is not part of '://', and before the end, '/', whitespace or
+    # punctuation. /tmp/a is left alone inside /tmp/ab, and /root inside https://h.org/root.
+    for path, shown in sorted({p for p in pairs if p[0] and p[0] not in ("/", "~")}, key=lambda p: -len(p[0])):
+        pattern = r"(?:(?<=^)|(?<=[\s\"'`(\[=,])|(?<=(?<!:/):))" + re.escape(path) + r"(?=$|[/\s\"'`)\],:;.])"
+        text = re.sub(pattern, shown, text, flags=re.M)
     return text
 
 
@@ -768,7 +783,7 @@ def main():
         # to some other scope file when --scope was mistyped.
         "BASELINE_SCOPE": os.path.abspath(scope_path),
         "BASELINE_CROSSWALK": os.path.abspath(args.crosswalk or os.path.join(root, "catalog", "crosswalk.json")),
-        "BASELINE_SUBJECT": str(args.subject or scope.get("subject") or os.path.basename(target)),
+        "BASELINE_SUBJECT": resolve_subject(args.subject, scope, target),
         "BASELINE_PREVIOUS_ARTIFACT": os.path.abspath(candidate) if candidate and os.path.isfile(candidate) else "",
     }
 

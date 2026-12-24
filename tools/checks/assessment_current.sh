@@ -10,16 +10,22 @@
 #   - it is malformed, or does not look like a validator's record (no protocol version,
 #     validator version, checks or controls), or is for another subject; or the subject this
 #     run is for is not known;
-#   - the commit it records is not in the repository's history (it was not made from this
-#     system); in a shallow clone, where git cannot tell, the result is inconclusive;
+#   - the commit it records is not a full commit id, or not an ancestor of HEAD (it was not
+#     made from this system's history); in a shallow clone, where git cannot tell, the result
+#     is inconclusive;
 #   - it finished more than 92 days ago, or in the future;
-#   - a finding's state is not exactly "open" or "closed";
-#   - an open finding names a control the record does not show as an exception;
+#   - a finding's state is not exactly "open" (the validator writes no other), or a control
+#     the record shows as an exception has no open finding, or an open finding names a
+#     control the record does not show as an exception;
 #   - an open finding has no owner (or is "unassigned"), no opened date, or no due date, or
 #     a due date before it opened or more than a year after;
 #   - an open finding is past its due date, unless the record carries an accepted deviation
 #     for it that has a justification, says who declared it, and has not expired.
-# The current run's own findings are not judged here: they are the next record's.
+# The current run's own findings are not judged here: they are the next record's. The check
+# reads a committed record; it cannot tell a record the validator wrote from one edited by
+# hand and committed. History shows who committed it, and the Certified tier, where an
+# independent party runs the validator, is what rules that out. Deviations are judged as
+# the record carries them, not against the current scope file.
 # Whether anyone independent of the work has reviewed the system is chk-independent-review.
 set -uo pipefail
 command -v python3 >/dev/null 2>&1 || { echo "INCONCLUSIVE: python3 not on PATH"; exit 2; }
@@ -31,12 +37,13 @@ if [ -z "$prev" ] || [ ! -f "$prev" ]; then
   exit 1
 fi
 python3 -I - "$prev" "${BASELINE_SUBJECT:-}" "$home" <<'PY'
-import os, subprocess, sys
+import os, re, subprocess, sys
 path, subject, home = sys.argv[1], sys.argv[2], sys.argv[3]
 sys.path.insert(0, os.path.join(home, "tools", "checks"))
 import _records as R
 rel = os.path.relpath(os.path.realpath(path), os.path.realpath("."))
-shown = rel if not rel.startswith("..") else os.path.basename(path)
+outside = rel.split(os.sep)[0] == ".."
+shown = os.path.basename(path) if outside else rel
 R.fail_on_error(shown)
 
 MAX_AGE, MAX_SPAN = 92, 366
@@ -52,12 +59,12 @@ if not (R.text(base.get("protocol_version")) and R.text(run.get("validator_versi
         and isinstance(a.get("checks"), list) and a["checks"] and isinstance(a.get("controls"), list) and a["controls"]):
     print(f"FAIL: {shown} does not look like a Baseline validator's record (no protocol or validator version, checks or controls)")
     sys.exit(1)
-if subj.get("name") != subject:
+if str(subj.get("name")) != subject:
     print(f"FAIL: {shown} is the record for {subj.get('name')!r}, not {subject!r}, so it says nothing about this system"); sys.exit(1)
 
 problems = []
 committed = R.Committed()
-state = committed.is_committed(rel) if not rel.startswith("..") else False
+state = committed.is_committed(rel) if not outside else False
 undecided = []
 if state is False:
     problems.append(f"{shown} is not a file committed in this repository, unchanged since; an assessment that is "
@@ -67,8 +74,12 @@ elif state is None:
 commit = R.clean(subj.get("commit"))
 if not commit:
     problems.append("the record names no commit, so it cannot be tied to this repository")
+elif not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", commit):
+    problems.append(f"the record's commit {commit!r} is not a full commit id")
 elif committed.git and not committed.no_commits:
-    known = subprocess.run(["git", "cat-file", "-e", f"{commit}^{{commit}}"], capture_output=True, timeout=60).returncode == 0
+    # In the history of what is assessed now: an ancestor of HEAD, not merely an object git has.
+    known = subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"], capture_output=True,
+                           timeout=60).returncode == 0
     if not known:
         shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], capture_output=True, text=True,
                                  timeout=60).stdout.strip() == "true"
@@ -109,16 +120,18 @@ def accepted(f) -> bool:
     return False
 
 
+with_finding = set()
 for i, f in enumerate(findings):
     if not isinstance(f, dict):
         problems.append(f"finding {i + 1}: not an object"); continue
     fid = R.clean(f.get("id")) or f"finding {i + 1}"
     label = f"{fid} ({R.clean(f.get('control')) or 'no control'})"
     st = f.get("state")
-    if st not in ("open", "closed"):
-        problems.append(f"{label}: state {st!r} is neither \"open\" nor \"closed\""); continue
     if st != "open":
-        continue
+        # The validator writes every finding open: one per control shown as an exception. A
+        # finding is closed by the next run no longer finding it, not by editing the record.
+        problems.append(f"{label}: state {st!r}; a validator's record holds only open findings"); continue
+    with_finding.add(f.get("control"))
     open_n += 1
     if f.get("control") not in exceptions:
         problems.append(f"{label}: open, but the record does not show its control as an exception")
@@ -135,6 +148,8 @@ for i, f in enumerate(findings):
     if due < today and not accepted(f):
         problems.append(f"{label}: past its due date ({due.isoformat()}) with no unexpired, accepted deviation")
 
+for cid in sorted(c for c in exceptions if c not in with_finding):
+    problems.append(f"{cid}: shown as an exception, but the record has no open finding for it")
 if problems:
     R.finish(problems, [], f"the previous assessment record ({shown})", "")
 if undecided:

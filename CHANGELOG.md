@@ -21,8 +21,9 @@ The self-test fails when:
   replaced it, from NIST's catalogs);
 - a requirement has no mapping and no plan, or is mapped but still carries a plan;
 - a requirement is planned for a control that now exists but does not map it;
-- a framework's list does not hold the number of requirements its source has, pinned in the
-  tool, so a deleted requirement is caught.
+- a framework's list, its counted requirements or its withdrawn ones do not match the
+  numbers its source has, pinned in the tool, so a deleted requirement or a changed flag is
+  caught.
 
 Coverage at this release, of the requirements counted:
 
@@ -55,9 +56,12 @@ check found it.
   control in the crosswalk. Maps PL-2, PL-10, PL-11 and 800-171 03.15.02.
 - **BL-CA-02, the system is assessed and open findings are tracked to closure.**
   `chk-assessment-current` reads the previous record. It must be a validator's record,
-  committed in the repository, made from a commit in its history, and no more than 92 days
-  old. Every open finding must be owned and dated, due within a year of opening, and not
-  past due without an unexpired, accepted deviation.
+  committed in the repository and unchanged, made from a commit that is an ancestor of HEAD,
+  and no more than 92 days old. It must hold an open finding for every exception it shows.
+  Every open finding must be owned and dated, due within a year of opening, and not past due
+  without an unexpired, accepted deviation. It cannot tell a hand-edited, committed record
+  from the validator's: history shows who committed it, and the Certified tier, run by an
+  independent party, rules it out.
   `chk-independent-review` (judgment) asks whether anyone independent of the work has
   reviewed the system in the last year; an AI agent's review does not count. Maps CA-2,
   CA-2(1), CA-5, 800-171 03.12.01 and 03.12.02, ISO 27001 A.5.35 and A.5.36, SOC 2 CC4.2,
@@ -71,21 +75,24 @@ cover the new files.
   even if missing, so a mistyped `--scope` fails instead of falling back to another file),
   `BASELINE_CROSSWALK`, `BASELINE_SUBJECT` and `BASELINE_PREVIOUS_ARTIFACT`.
 - It strips the runner's absolute paths (the target, the toolkit, the home folder) from
-  check output before it enters the record, and records the previous record's path relative
+  check output, only where it stands as a whole path (never inside a longer name or a URL),
+  before it enters the record, and records the previous record's path relative
   to the target, so a published record never carries the machine's directory layout. Until
   now an absolute `--previous` or `--out` was recorded as given.
 
 **Fixed — evidence checks in a subfolder.** A cited file changed since its commit could pass
 when the target was a subfolder of the repository, in this release's checks and in 0.9.0's
 security event register. Paths are now compared from the top of the repository. A
-repository with nothing committed now fails instead of being left undecided.
+repository with nothing committed now fails instead of being left undecided. This
+release's checks also compare a cited file's contents with the committed copy, so git's
+skip-worktree and assume-unchanged flags cannot hide an edit.
 
 **Changed — the Foundation's CI assesses itself as the record it publishes:** the same
 subject, the published record as `--previous`, and full history.
 
-Self-test gate 18: 88 cases and 11 mutations over the three checks, the coverage tool and the
-validator's new context, including every case an independent review found. Gate 17 gains the
-subfolder case.
+Self-test gate 18: 96 cases and 13 mutations over the three checks, the coverage tool and the
+validator's new context, including every case two independent reviews found. Gate 17 gains
+the subfolder cases.
 
 **The Foundation's own record:**
 - BL-PL-02 is partial. Two families have a policy (incident response and development, both

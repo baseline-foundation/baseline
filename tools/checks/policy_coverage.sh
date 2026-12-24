@@ -63,7 +63,10 @@ if not isinstance(families, dict):
 
 roles = set()
 scope_file = scope_path or "baseline-scope.json"
-if os.path.isfile(scope_file):
+if scope_path and not os.path.isfile(scope_file) and scope_file != "baseline-scope.json":
+    problems.append(f"the scope file this run uses ({os.path.basename(scope_file)}) does not exist, so approvers "
+                    f"cannot be checked against its roles")
+elif os.path.isfile(scope_file):
     scope = R.load(scope_file)
     listed = scope.get("roles") if isinstance(scope, dict) else None
     if listed is not None and not isinstance(listed, list):

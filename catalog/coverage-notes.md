@@ -10,8 +10,9 @@ self-test (gate 18) fails if:
 - a counted requirement has no mapping and no planned home;
 - a requirement is planned for a control that now exists but does not map it; or
 - `coverage.json` is not what the crosswalk gives now;
-- a framework's list does not hold the number of requirements its source has (pinned in
-  `tools/coverage.py`, so a deleted requirement is caught);
+- a framework's list, its counted requirements or its withdrawn ones do not match the
+  numbers its source has (pinned in `tools/coverage.py`, so a deleted requirement or a
+  changed flag is caught);
 - a mapped requirement still carries a plan, or a plan's action is not `new` or `extend`, or
   extends a control that does not exist.
 

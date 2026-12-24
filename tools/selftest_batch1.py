@@ -135,6 +135,13 @@ def no_commits(files):
     return d
 
 
+def skip_worktree(d):
+    subprocess.run(["git", "update-index", "--skip-worktree", "POLICY.md"], cwd=d, check=True)
+    open(os.path.join(d, "POLICY.md"), "a").write("edited, hidden from git diff\n")
+
+
+expect("a cited document edited behind skip-worktree", pol(POL, after=skip_worktree), 1)
+expect("--scope names a file that does not exist (policy approvers)", pol(POL, env={"BASELINE_SCOPE": "{d}/mistyped.json"}), 1)
 expect("a repository with nothing committed", run("policy_coverage.sh", None, d=no_commits({"POLICY.md": "x", PI: POL})), 1)
 expect("roles in the scope file that are not a list", pol(POL, {"baseline-scope.json": {"roles": {"id": "maintainer"}}}), 1)
 
@@ -239,7 +246,39 @@ expect("due ten years after it opened", rec(at(REC, "findings", [at(FIND, "due",
 expect("a state of 'Open'", rec(at(REC, "findings", [at(at(FIND, "state", "Open"), "due", day(-1))])), 1)
 expect("an open finding whose control the record does not show as an exception",
        rec(at(REC, "controls", [{"id": "BL-AA-01", "status_detail": "satisfied"}])), 1)
-expect("a closed finding past due is not judged", rec(at(REC, "findings", [at(at(FIND, "state", "closed"), "due", day(-90))])), 0)
+expect("a finding marked closed by hand", rec(at(REC, "findings", [at(at(FIND, "state", "closed"), "due", day(-90))])), 1)
+expect("an exception with no open finding", rec(at(REC, "findings", [])), 1)
+expect("a commit given as HEAD", rec(at(REC, "subject.commit", "HEAD")), 1)
+
+
+def orphan_record(_):
+    d = repo({"app.py": "print('hi')\n"})
+    g = lambda *a: subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a], cwd=d, capture_output=True, text=True)
+    main = g("rev-parse", "--abbrev-ref", "HEAD").stdout.strip()
+    g("checkout", "-q", "--orphan", "elsewhere")
+    g("commit", "-qm", "not this system's history")
+    other = g("rev-parse", "HEAD").stdout.strip()
+    g("checkout", "-q", "-f", main)
+    g("branch", "-D", "elsewhere")
+    open(os.path.join(d, "prev.json"), "w").write(json.dumps(REC).replace("{commit}", other))
+    g("add", "-A"); g("commit", "-qm", "record")
+    return d
+
+
+expect("a commit that exists but is not in HEAD's history",
+       run("assessment_current.sh", None, env=AENV, d=orphan_record(None)), 1)
+
+
+def dotdot_dir(_):
+    d = rec_repo(REC)
+    os.makedirs(os.path.join(d, "..records"))
+    subprocess.run(["git", "mv", "prev.json", "..records/prev.json"], cwd=d, check=True)
+    subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-qm", "move"], cwd=d, check=True)
+    return d
+
+
+expect("a committed record in a folder whose name starts with '..'",
+       run("assessment_current.sh", None, env={**AENV, "BASELINE_PREVIOUS_ARTIFACT": "{d}/..records/prev.json"}, d=dotdot_dir(None)), 0)
 expect("no findings list", rec(at(REC, "findings", None)), 1)
 expect("an unreadable record", rec("{not json"), 1)
 
@@ -346,6 +385,18 @@ def plan_on_mapped(d):
             e["planned"] = {"control": "BL-SC-02", "kind": "script", "action": "new"}; return
 
 
+def flip(flag, value):
+    def go(d):
+        for e in d["frameworks"]["nist_800_53_r5"]["requirements"]:
+            if e.get("moderate") and "(" not in e["id"] and e.get("planned"):
+                if value is None: e.pop(flag, None)
+                else: e[flag] = value
+                return
+    return go
+
+
+expect("an unmapped requirement marked withdrawn", coverage(edit("catalog/requirements.json", flip("withdrawn", True))), 1)
+expect("an unmapped requirement taken out of the moderate baseline", coverage(edit("catalog/requirements.json", flip("moderate", None))), 1)
 expect("a plan to extend a control that does not exist", coverage(edit("catalog/requirements.json", plan_extend_missing)), 1)
 expect("a mapped requirement that still carries a plan", coverage(edit("catalog/requirements.json", plan_on_mapped)), 1)
 r = coverage(add_map("nist_800_53_r5", "AC-13"))
@@ -379,11 +430,16 @@ MUTATIONS = [
      lambda s: rec(REC, commit_kw={"commit_it": False}, script_dir=s)),
     ("assessment: any commit accepted", "assessment_current.sh", "if not known:", "if False:",
      lambda s: rec(at(REC, "subject.commit", "0" * 40), script_dir=s)),
+    ("assessment: any object counts as history", "assessment_current.sh",
+     '["git", "merge-base", "--is-ancestor", commit, "HEAD"]', '["git", "cat-file", "-e", commit]',
+     lambda s: run("assessment_current.sh", None, env=AENV, d=orphan_record(None), script_dir=s)),
+    ("assessment: exceptions need no finding", "assessment_current.sh",
+     'problems.append(f"{cid}: shown as an exception, but the record has no open finding for it")', "pass",
+     lambda s: rec(at(REC, "findings", []), script_dir=s)),
+    ("records: skip-worktree hides an edit", "_records.py", "or not self._same_as_head(norm, full):", ":",
+     lambda s: pol(POL, after=skip_worktree, script_dir=s)),
     ("assessment: expired deviations accepted", "assessment_current.sh", "and expires is not None and expires >= today):", "):",
      lambda s: rec(at(REC, "findings", [at(at(FIND, "due", day(-1)), "deviation", [at(DEV_OK, "expires", day(-90))])]), script_dir=s)),
-    ("records: changed files accepted", "_records.py", "if self.no_commits or full not in self.committed or full in self.changed:",
-     "if self.no_commits or full not in self.committed:",
-     lambda s: pol(POL, after=lambda d: open(os.path.join(d, "POLICY.md"), "a").write("edited\n"), script_dir=s)),
 ]
 caught = 0
 for what, script, old, new, case in MUTATIONS:

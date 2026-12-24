@@ -294,6 +294,16 @@ def in_sub(reg, after):
 count += 1
 if in_sub(register(C), sub_repo_modified).returncode != 1:
     problems.append("in a subfolder: evidence changed since its commit passed")
+
+
+def sub_repo_clean(d):
+    sub_repo_modified(d)
+    subprocess.run(["git", "checkout", "--", "sub/evidence/ev-1.txt"], cwd=d, check=True)
+
+
+count += 1
+if in_sub(register(C), sub_repo_clean).returncode != 0:
+    problems.append("in a subfolder: a sound register with committed evidence did not pass")
 for label, ref in (("a space in the host", "https://a b"), ("a host of -", "https://-"), ("a host of .", "https://."),
                    ("an out-of-range port", "https://example.org:99999"), ("credentials", "https://user:pw@example.org/x"),
                    ("a trailing slash on a file", "evidence/ev-1.txt/"), ("a doubled slash", "evidence//ev-1.txt")):

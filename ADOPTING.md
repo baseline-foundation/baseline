@@ -181,7 +181,10 @@ thirteen attestations say no.
   mention.
 - **BL-CA-02** reads your previous record: assessed within 92 days, every open finding owned
   and on time. The record must be committed in your repository, made from a commit in its
-  history (check out with full history), and for the same subject. **Your first run fails
+  history (check out with full history), and for the same subject: set `subject` in your
+  scope file, so a run from any folder or CI checkout is the same subject. The check reads
+  the record as committed, so it cannot tell a hand-edited record from the validator's;
+  history shows who committed it. **Your first run fails
   it,** because there is no previous record yet. Commit the artifact the run writes, and pass
   it as `--previous` from then on, as the CI recipe in section 6 does. Its judgment check asks whether anyone independent of the work has reviewed
   the system in the last year. An AI agent's review does not count: it is not independent of

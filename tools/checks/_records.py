@@ -166,17 +166,32 @@ class Committed:
             self.pending.append(x)
             return None
         full = self.prefix + norm
-        if self.no_commits or full not in self.committed or full in self.changed:
+        if self.no_commits or full not in self.committed or full in self.changed or not self._same_as_head(norm, full):
             return f"{x!r} is not a file committed in this repository, unchanged since"
         return None
+
+    def _same_as_head(self, path: str, full: str) -> bool:
+        """The file's contents hash to the blob committed at HEAD. git diff alone can be told to
+        look away (update-index --skip-worktree or --assume-unchanged); this cannot."""
+        try:
+            def out(*args):
+                r = subprocess.run(["git", *args], capture_output=True, timeout=60)
+                return r.stdout.strip() if r.returncode == 0 else None
+            work = out("hash-object", "--", path)
+            head = out("rev-parse", f"HEAD:{full}")
+            return work is not None and work == head
+        except (OSError, subprocess.SubprocessError):
+            return False
 
     def is_committed(self, path: str):
         """True if path (relative to the working directory) is committed and unchanged; False if not;
         None if git cannot say."""
         if not self.git:
             return None
-        full = self.prefix + os.path.normpath(path)
-        return not self.no_commits and full in self.committed and full not in self.changed
+        norm = os.path.normpath(path)
+        full = self.prefix + norm
+        return (not self.no_commits and full in self.committed and full not in self.changed
+                and self._same_as_head(norm, full))
 
 
 def finish(problems: list, pending: list, what: str, ok: str) -> None:
