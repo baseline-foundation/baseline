@@ -1,9 +1,9 @@
 {
   "assessment-plan": {
-    "uuid": "95fd74c3-1387-5ea3-b4ab-b7b8e4a060b0",
+    "uuid": "3178a0da-e441-5588-9b51-ea1233f2a8e1",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-24T16:56:47+00:00",
+      "last-modified": "2026-12-24T17:23:36+00:00",
       "version": "0.5.0",
       "oscal-version": "1.2.3"
     },
@@ -311,7 +311,7 @@
         {
           "uuid": "849472b3-3585-58eb-bd86-24ba8171d7d7",
           "title": "The system was assessed recently and its open findings are tracked",
-          "description": "A previous Baseline artifact for the same subject (protocol and validator versions, checks and controls present), committed in the assessed repository and unchanged since, whose subject.commit is in the repository's history (a shallow clone leaves this undecided: inconclusive), finished no more than 92 days before this run and not in the future. Every finding's state is exactly open or closed. Every open finding names a control the record shows as an exception, has an owner (not unassigned), an opened date and a due date no earlier than it and within 366 days of it, and is not past due unless it carries a deviation with a justification, a declared_by and an expiry not yet passed. Malformed input fails.",
+          "description": "A previous Baseline artifact for the same subject (protocol and validator versions, checks and controls present), committed in the assessed repository and unchanged since (compared by content with the committed copy), whose subject.commit is a full commit id and an ancestor of HEAD (a shallow clone leaves this undecided: inconclusive), finished no more than 92 days before this run and not in the future. Every finding's state is exactly open. Each control the record shows as an exception, partial or deviation-accepted has an open finding, and each open finding names such a control, has an owner (not unassigned), an opened date and a due date no earlier than it and within 366 days of it, and is not past due unless it carries a deviation with a justification, a declared_by and an expiry not yet passed (as the record carries it; the current scope file is not consulted). Malformed input fails.",
           "props": [
             {
               "name": "method",
