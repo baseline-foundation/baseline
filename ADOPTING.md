@@ -368,7 +368,8 @@ jobs:
 Two things the recipe gets right, and why. **Full history** (`fetch-depth: 0`): an evidence
 file with no date inside it is dated by its last commit, and a shallow clone's only commit
 says nothing about when the file changed, so in a shallow clone such a file cannot be dated
-and its check is `inconclusive`. **The previous record** (`--previous`): a finding keeps the
+and its check is `inconclusive`. Discovery also reads who made the commits, so a shallow clone
+hides AI agents' work from it; the report says when the clone was shallow. **The previous record** (`--previous`): a finding keeps the
 date it was first opened only if the validator can see the record that opened it; a fresh
 CI checkout has no `artifact.json` of its own. Commit the last published artifact in the
 repository, where the job can read it: BL-CA-02 accepts only a committed record. The report says which previous record dates came from, or that none did.

@@ -41,7 +41,7 @@ import shutil
 import subprocess
 import sys
 
-VALIDATOR_VERSION = "0.10.0"
+VALIDATOR_VERSION = "0.11.0"
 OSCAL_TARGET = "1.2.3"
 
 # worst-wins ordering for check results
@@ -787,6 +787,24 @@ def main():
         "BASELINE_PREVIOUS_ARTIFACT": os.path.abspath(candidate) if candidate and os.path.isfile(candidate) else "",
     }
 
+    # Discovery runs before the checks, so a check can use what it found (chk-ai-inventory-present
+    # reads whether AI agents work on the system). Its profile is handed over as a file.
+    _profile, _profile_error, _profile_file = None, None, ""
+    try:
+        import applicability as _applicability
+        _cat = _applicability.load_catalogs(root)
+        _problems = _applicability.check_catalogs(_cat)
+        if _problems:
+            raise ValueError("the toolkit's applicability catalogs are incomplete: " + "; ".join(_problems[:3]))
+        _profile = _applicability.discover.discover(target, scope, _cat["discovery"], toolkit_root=root)
+        import tempfile as _tempfile
+        _fd, _profile_file = _tempfile.mkstemp(prefix="baseline-discovery-", suffix=".json")
+        with os.fdopen(_fd, "w", encoding="utf-8") as _fh:
+            json.dump(_profile, _fh)
+    except Exception as exc:  # recorded below, never hidden
+        _profile_error = f"{type(exc).__name__}: {exc}"
+    check_context["BASELINE_DISCOVERY"] = _profile_file
+
     started = now()
     results, evidence_index = [], []
     ev_seq = 0
@@ -1043,12 +1061,8 @@ def main():
     # in. A failure here is recorded in the artifact and does not stop the run, but it is never
     # silent: the report and the console say what went wrong.
     try:
-        import applicability as _applicability
-        _cat = _applicability.load_catalogs(root)
-        _problems = _applicability.check_catalogs(_cat)
-        if _problems:
-            raise ValueError("the toolkit's applicability catalogs are incomplete: " + "; ".join(_problems[:3]))
-        _profile = _applicability.discover.discover(target, scope, _cat["discovery"], toolkit_root=root)
+        if _profile_error:
+            raise RuntimeError(_profile_error)
         applicability_out = _applicability.decide(
             _profile, _cat, scope,
             control_status={c["id"]: c["status_detail"] for c in controls_out},
@@ -1057,6 +1071,11 @@ def main():
         applicability_out = {"protocol_section": "3.10", "error": f"{type(exc).__name__}: {exc}",
                              "conformance": "this record does not conform to Protocol section 3.10"}
         print(f"  applicability NOT worked out: {exc}", file=sys.stderr)
+    if _profile_file:
+        try:
+            os.unlink(_profile_file)
+        except OSError:
+            pass
 
     artifact = {
         "baseline": {
@@ -1267,6 +1286,8 @@ def render_applicability(ap) -> list[str]:
     para = f"Discovery {_md(prof.get('discovery_version'))} read {prof.get('files_examined', 0)} files: {src}."
     if prof.get("file_note"):
         para += f" Note: {_md(prof['file_note'])}."
+    if prof.get("history_note"):
+        para += f" **Note: {_md(prof['history_note'])}.**"
     skipped = prof.get("skipped") or {}
     label = {"toolkit_copy": "copies of Baseline's own discovery files", "symlink": "symbolic links",
              "submodule": "submodules", "large": "files over 2 MB", "binary": "binary files",
@@ -1353,8 +1374,9 @@ def render_applicability(ap) -> list[str]:
                 key = (d.get("planned") or {}).get("control") or "no plan recorded"
                 gaps.setdefault(key, []).append(ref)
             elif d["state"] == "scoped-out" and ref not in conflicted:
-                for c in d.get("controls") or []:
-                    scoped.setdefault(c["id"], []).append(ref)
+                plan = (d.get("general_plan") or {}).get("control")
+                key = ", ".join(c["id"] for c in d.get("controls") or []) + (f" → planned general control {plan}" if plan else "")
+                scoped.setdefault(key, []).append(ref)
     L.append("### 4a.4 Requirements that apply but nothing tests yet\n")
     if not gaps and not scoped:
         L.append("None.\n")
@@ -1364,8 +1386,8 @@ def render_applicability(ap) -> list[str]:
         for ctl in sorted(gaps):
             L.append(f"- **{_md(ctl)}**: " + ", ".join(_ref(r) for r in gaps[ctl]))
         if scoped:
-            L.append("\nApply to every system, but the only Baseline controls that map them are scoped out here, so "
-                     "nothing tests them (a gap in the crosswalk until another control maps them):\n")
+            L.append("\nThese apply, but the only Baseline controls that map them are scoped out here, so nothing tests "
+                     "them. Each is a gap in the crosswalk until the general control planned for it ships:\n")
             for ctl in sorted(scoped):
                 L.append(f"- **{_md(ctl)}**: " + ", ".join(_ref(r) for r in scoped[ctl]))
         L.append("")

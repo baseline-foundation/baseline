@@ -43,8 +43,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-24T20:00:06Z",
-     "endTimeUtc": "2026-12-24T20:00:08Z"
+     "startTimeUtc": "2026-12-24T23:56:54Z",
+     "endTimeUtc": "2026-12-24T23:56:55Z"
     }
    ],
    "results": [
@@ -351,7 +351,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 946
+         "startLine": 964
         }
        }
       }
@@ -380,7 +380,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1165
+         "startLine": 1184
         }
        }
       }
@@ -409,7 +409,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1165
+         "startLine": 1184
         }
        }
       }
@@ -438,7 +438,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1174
+         "startLine": 1193
         }
        }
       }
@@ -467,7 +467,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1174
+         "startLine": 1193
         }
        }
       }
@@ -1083,6 +1083,35 @@
      ],
      "partialFingerprints": {
       "baselineLineText/v1": "8217a6d0b417f1e1276ab1ac67828cd5"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/discover.py"
+        },
+        "region": {
+         "startLine": 570
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "602e459f2f74672bed2e775edd89052f"
      },
      "suppressions": [
       {
@@ -3019,7 +3048,152 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 427
+         "startLine": 426
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "3b3da049c734f8f6d136d4850a74b716"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_discovery.py"
+        },
+        "region": {
+         "startLine": 426
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "f953c976d50ba9db1bcb567e3b44d3a5"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_discovery.py"
+        },
+        "region": {
+         "startLine": 434
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "3da96bd1562baaf25dab77639d476630"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_discovery.py"
+        },
+        "region": {
+         "startLine": 434
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "68b676046eb41b3a44690fdfa4ae1eb7"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_discovery.py"
+        },
+        "region": {
+         "startLine": 457
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "54026d53db59e6081fd6b515a79cc4a6"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_discovery.py"
+        },
+        "region": {
+         "startLine": 467
         }
        }
       }
@@ -3048,7 +3222,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 441
+         "startLine": 481
         }
        }
       }
@@ -3077,7 +3251,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 448
+         "startLine": 488
         }
        }
       }
@@ -3106,7 +3280,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 457
+         "startLine": 497
         }
        }
       }
@@ -3135,7 +3309,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 468
+         "startLine": 508
         }
        }
       }
@@ -4777,7 +4951,7 @@
     }
    ],
    "properties": {
-    "configDigest": "a7c097cc0780c2fde6c66c27514c89c22c000de8a1c15757bc4194189ad3bbea"
+    "configDigest": "f9daf00963dd272a9aef638058b04e43521c5d5004a52d78191065a97b0c6b00"
    }
   },
   {
@@ -4801,8 +4975,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-24T20:00:08Z",
-     "endTimeUtc": "2026-12-24T20:00:09Z"
+     "startTimeUtc": "2026-12-24T23:56:55Z",
+     "endTimeUtc": "2026-12-24T23:56:56Z"
     }
    ],
    "results": [
@@ -4924,7 +5098,7 @@
     }
    ],
    "properties": {
-    "configDigest": "a7c097cc0780c2fde6c66c27514c89c22c000de8a1c15757bc4194189ad3bbea"
+    "configDigest": "f9daf00963dd272a9aef638058b04e43521c5d5004a52d78191065a97b0c6b00"
    }
   }
  ]

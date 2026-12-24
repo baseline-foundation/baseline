@@ -3,6 +3,34 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.12.0] — 2026-12-24
+
+**Crosswalk 0.6.0, validator 0.11.0.** Protocol 0.4.0 is unchanged. Follow-ups from 0.11.0's
+first runs. Adopters should re-run, and should fetch full history in CI (`fetch-depth: 0`).
+
+**Checks use what discovery finds.** The validator now runs discovery before the checks and
+hands its findings to them (as a file named in `BASELINE_DISCOVERY`). The first check to use
+them is `chk-ai-inventory-present`. It used to look only for AI client libraries in the code,
+so AI agents that write the code from outside it went unseen and the check was inconclusive.
+Now, when discovery has found AI agents at work or AI in the product, and no inventory is
+tracked, the check fails, citing where discovery found them.
+
+**Shallow clones are recorded.** A shallow clone hides most of the history, and with it the
+commits AI agents made. The record now says when the clone was shallow, and the report shows
+it with a note to fetch the full history. The Foundation's deploy now checks out the full
+history. ADOPTING.md's CI recipe already did; it now says why discovery needs it too.
+
+**Crosswalk 0.6.0.** BL-CM-02 now maps SP 800-53 CM-4 and SP 800-171 03.04.04 (impact
+analyses). Fifteen general requirements were mapped only through AI controls, which a system
+without AI scopes out. Each now names the general control planned to take it
+(`general_plan`), and the report shows that plan beside them. `tools/coverage.py` fails if
+such a requirement has no plan. Details: `catalog/crosswalk-0.6.0-notes.md`.
+
+**Self-test gate 19:** 135 cases and 19 mutations.
+
+**The Foundation's own record.** BL-AI-01 now fails: discovery found the agent commits, and
+no AI inventory exists yet. That adds one exception, with its finding.
+
 ## [0.11.0] — 2026-12-24
 
 **Protocol 0.4.0, validator 0.10.0.** The crosswalk's mappings are unchanged (0.5.0; only its

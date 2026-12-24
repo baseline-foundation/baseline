@@ -1,6 +1,6 @@
 {
   "$comment": "What Baseline can learn about a system before it checks anything (Protocol 0.4.0 section 3.10). Each fact is detected from the target's committed files, its git history or its scope file; derived from other facts; or, where nothing in the repository can show it, answered by a person in the scope file. Detection records where a fact was found (path, line and the detector that matched), never the text it matched. A fact that is not detected and not answered is unknown, never false; it becomes a question only if its answer would change which requirements apply. Weak signals are 'hints': shown beside the question, never decisive. catalog/applicability.json says which requirements each fact brings in.",
-  "discovery_version": "0.1.0",
+  "discovery_version": "0.1.1",
   "facts": [
     {
       "id": "code.present",

@@ -564,6 +564,18 @@ def read_answers(scope: dict, known: set[str]):
     return answers, problems
 
 
+def history_state(target: str) -> str:
+    """'full', 'shallow' (a clone made with --depth: most history is missing), or 'none'."""
+    try:
+        r = subprocess.run([*GIT, "rev-parse", "--is-shallow-repository"], cwd=target, capture_output=True,
+                           text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return "none"
+    if r.returncode != 0:
+        return "none"
+    return "shallow" if r.stdout.strip() == "true" else "full"
+
+
 def discover(target: str, scope: dict | None = None, catalog: dict | None = None,
              toolkit_root: str = ROOT) -> dict:
     catalog = catalog or load_catalog(os.path.join(toolkit_root, "catalog", "discovery.json"))
@@ -619,11 +631,16 @@ def discover(target: str, scope: dict | None = None, catalog: dict | None = None
         out[f["id"]] = row
     # Report facts in catalog order, not dependency order.
     ordered = {f["id"]: out[f["id"]] for f in catalog["facts"]}
+    history = history_state(os.path.realpath(target))
     return {
         "discovery_version": catalog.get("discovery_version"),
         "file_source": files.source,
         **({"file_note": files.note} if files.note else {}),
         "files_examined": len(files.paths),
+        "history": history,
+        **({"history_note": "the repository is a shallow clone, so most of its history was not read and "
+                            "commits by AI agents may not be seen; fetch the full history (for example "
+                            "fetch-depth: 0 in actions/checkout) before running"} if history == "shallow" else {}),
         "skipped": {k: v for k, v in files.skipped.items() if v},
         "excluded_paths": sorted(set(files.exclude)),
         "facts": ordered,

@@ -322,6 +322,9 @@ def decide(profile: dict, cat: dict, scope: dict | None = None, control_status: 
                     # contradict the scoping claim; otherwise it is a gap in what Baseline maps.
                     row["state"] = "scoped-out"
                     row["controls"] = [{"id": c, "status": "not-applicable"} for c in controls]
+                    if e.get("general_plan"):
+                        row["general_plan"] = {"control": e["general_plan"].get("control"),
+                                               "kind": e["general_plan"].get("kind")}
                     counts["scoped_out"] += 1
                     if facts:
                         for c in na:

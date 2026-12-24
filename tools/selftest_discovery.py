@@ -420,6 +420,46 @@ open(os.path.join(walkp, "sub", "build", "package.json"), "w").write('{"dependen
 p = facts(os.path.join(walkp, "sub"))
 ok("a walk counts the build folders it skips", p["skipped"].get("generated_folder") == 1)
 
+# --- 0.12.0: history, checks that use discovery, and AI-only mappings ---------------------------
+shallow_src = repo({"README.md": "x"}, commits=[(("Claude", "noreply@anthropic.com"), "work")])
+shallow = tempfile.mkdtemp(prefix="bl-gate19-shallow-")
+subprocess.run(["git", "clone", "-q", "--depth", "1", "file://" + shallow_src, shallow + "/c"], check=True, capture_output=True)
+p = facts(shallow + "/c")
+ok("a shallow clone is recorded as such, with a note", p.get("history") == "shallow" and p.get("history_note"))
+ok("a full clone is recorded as full", facts(shallow_src).get("history") == "full")
+inv = repo({"README.md": "x"}, commits=[(("Claude", "noreply@anthropic.com"), "work")])
+prof_path = os.path.join(tempfile.mkdtemp(prefix="bl-gate19-prof-"), "p.json")
+json.dump(facts(inv), open(prof_path, "w"))
+def inv_check(env_extra):
+    return subprocess.run(["bash", os.path.join(HOME, "tools", "checks", "ai_inventory_present.sh")], cwd=inv,
+                          capture_output=True, text=True, env={**os.environ, "BASELINE_HOME": HOME, **env_extra})
+r = inv_check({"BASELINE_DISCOVERY": prof_path})
+ok("the AI inventory check fails when discovery found agents and no inventory exists", r.returncode == 1
+   and "found by discovery" in r.stdout, r.stdout[:300])
+ok("...and stays inconclusive without discovery's profile", inv_check({"BASELINE_DISCOVERY": ""}).returncode == 2)
+open(prof_path, "w").write("{ not json")
+ok("...and an unreadable profile is not read as AI", inv_check({"BASELINE_DISCOVERY": prof_path}).returncode == 2)
+ai_ctls = {c["id"] for c in CAT["crosswalk"]["controls"] if c["id"].startswith("BL-AI-")}
+res = decided(declared_na={c: "no AI here" for c in ai_ctls})
+r = state(res, "nist_800_53_r5", "SA-9")
+ok("a requirement only AI controls map shows its planned general control when they are scoped out",
+   r["state"] == "scoped-out" and r.get("general_plan", {}).get("control") == "BL-SR-01")
+cov_home = tempfile.mkdtemp(prefix="bl-gate19-cov-")
+os.makedirs(os.path.join(cov_home, "tools"))
+shutil.copytree(os.path.join(HOME, "catalog"), os.path.join(cov_home, "catalog"))
+shutil.copy(os.path.join(HOME, "tools", "coverage.py"), os.path.join(cov_home, "tools", "coverage.py"))
+reqp = os.path.join(cov_home, "catalog", "requirements.json")
+rq = json.load(open(reqp))
+for e in rq["frameworks"]["nist_800_53_r5"]["requirements"]:
+    if e["id"] == "SA-9":
+        e.pop("general_plan", None)
+json.dump(rq, open(reqp, "w"))
+COV_CASE = lambda home: subprocess.run([sys.executable, os.path.join(home, "tools", "coverage.py")], capture_output=True, text=True)
+r = COV_CASE(cov_home)
+ok("coverage fails when a requirement only AI controls map has no general plan", r.returncode == 1
+   and "SA-9" in r.stdout and "general_plan" in r.stdout, r.stdout[-300:])
+ok("the shipped catalog passes coverage", COV_CASE(HOME).returncode == 0)
+
 # --- the validator carries it ---------------------------------------------------------------------
 d = repo({"app.py": f"import anthropic\nKEY = '{CANARY}'\nURL = 'https://api.anthropic.com'\n",
           "requirements.txt": "anthropic\nflask\n"})
@@ -478,6 +518,21 @@ leak = repo({"app.py": f"URL = 'https://api.openai.com/v1?key={CANARY}'\n"})
 binr = repo({"blob.yaml": b"AWSTemplateFormatVersion\0\x01"})
 copyr = repo({"vendor/catalog/discovery.json": open(os.path.join(HOME, "catalog", "discovery.json")).read()})
 fixt = repo({"fixtures/main.tf": 'provider "aws" {}\n'})
+
+
+def COV_CASE_AT(home):
+    """Run home's coverage.py against a catalog with no general plans at all; True if it fails."""
+    work = tempfile.mkdtemp(prefix="bl-gate19-covm-")
+    os.makedirs(os.path.join(work, "tools"))
+    shutil.copytree(os.path.join(cov_home, "catalog"), os.path.join(work, "catalog"))
+    rp = os.path.join(work, "catalog", "requirements.json")
+    rq2 = json.load(open(rp))
+    for f in rq2["frameworks"].values():
+        for e in f["requirements"]:
+            e.pop("general_plan", None)
+    json.dump(rq2, open(rp, "w"))
+    shutil.copy(os.path.join(home, "tools", "coverage.py"), os.path.join(work, "tools", "coverage.py"))
+    return COV_CASE(work).returncode == 1
 
 
 def held(m, d, scope, check):
@@ -540,6 +595,9 @@ MUTATIONS = [
      lambda m: "vendors.handle_data" in {q["fact"] for q in m.decide(
          m.discover.discover(one_py, everything_but, m.load_catalogs(m.ROOT)["discovery"], toolkit_root=m.ROOT),
          m.load_catalogs(m.ROOT), everything_but)["questions"]}),
+    ("a requirement only AI controls map needs no general plan", "coverage.py",
+     'ai_only = e["id"] in mapped and all(c.startswith("BL-AI-") for c in mapped[e["id"]])', "ai_only = False",
+     lambda m: COV_CASE_AT(os.path.dirname(os.path.dirname(m.__file__)))),
     ("derived facts are not worked out again for a question", "applicability.py",
      "        vt = discover.rederive(pf, disc, dict(values, **{fid: True}), fixed=fid)\n        vf = discover.rederive(pf, disc, dict(values, **{fid: False}), fixed=fid)\n",
      "        vt = dict(values, **{fid: True})\n        vf = dict(values, **{fid: False})\n",

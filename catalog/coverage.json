@@ -1,5 +1,5 @@
 {
- "crosswalk_version": "0.5.0",
+ "crosswalk_version": "0.6.0",
  "generated_from": "catalog/requirements.json",
  "frameworks": {
   "nist_800_53_r5": {
@@ -139,6 +139,10 @@
     },
     {
      "id": "AT-2",
+     "general_plan": {
+      "control": "BL-AT-01",
+      "kind": "judgment"
+     },
      "mapped_by": [
       "BL-AI-09"
      ]
@@ -299,7 +303,8 @@
     {
      "id": "CM-4",
      "mapped_by": [
-      "BL-AI-02"
+      "BL-AI-02",
+      "BL-CM-02"
      ]
     },
     {
@@ -324,6 +329,10 @@
     },
     {
      "id": "CM-8",
+     "general_plan": {
+      "control": "BL-CM-05",
+      "kind": "script"
+     },
      "mapped_by": [
       "BL-AI-01",
       "BL-AI-07"
@@ -754,6 +763,10 @@
     },
     {
      "id": "PL-4",
+     "general_plan": {
+      "control": "BL-PS-01",
+      "kind": "judgment"
+     },
      "mapped_by": [
       "BL-AI-09"
      ]
@@ -923,6 +936,10 @@
     },
     {
      "id": "SA-9",
+     "general_plan": {
+      "control": "BL-SR-01",
+      "kind": "judgment"
+     },
      "mapped_by": [
       "BL-AI-06"
      ]
@@ -1139,6 +1156,10 @@
     },
     {
      "id": "SI-12",
+     "general_plan": {
+      "control": "BL-MP-01",
+      "kind": "judgment"
+     },
      "mapped_by": [
       "BL-AI-10"
      ]
@@ -1218,11 +1239,11 @@
    "name": "NIST SP 800-171 Rev. 3",
    "counted": "requirements not withdrawn",
    "requirements": 97,
-   "mapped": 27,
-   "unmapped": 70,
+   "mapped": 28,
+   "unmapped": 69,
    "unmapped_by_kind": {
     "script": 30,
-    "judgment": 24,
+    "judgment": 23,
     "organizational": 16
    },
    "detail": [
@@ -1422,10 +1443,9 @@
     },
     {
      "id": "03.04.04",
-     "planned": {
-      "control": "BL-CM-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-CM-02"
+     ]
     },
     {
      "id": "03.04.05",
@@ -1955,6 +1975,10 @@
     },
     {
      "id": "A.5.9",
+     "general_plan": {
+      "control": "BL-CM-05",
+      "kind": "script"
+     },
      "mapped_by": [
       "BL-AI-01"
      ]
@@ -2021,6 +2045,10 @@
     },
     {
      "id": "A.5.19",
+     "general_plan": {
+      "control": "BL-SR-01",
+      "kind": "judgment"
+     },
      "mapped_by": [
       "BL-AI-06"
      ]
@@ -2034,6 +2062,10 @@
     },
     {
      "id": "A.5.21",
+     "general_plan": {
+      "control": "BL-SR-02",
+      "kind": "judgment"
+     },
      "mapped_by": [
       "BL-AI-06"
      ]
@@ -2123,6 +2155,10 @@
     },
     {
      "id": "A.5.34",
+     "general_plan": {
+      "control": "BL-PT-01",
+      "kind": "judgment"
+     },
      "mapped_by": [
       "BL-AI-10"
      ]
@@ -2161,6 +2197,10 @@
     },
     {
      "id": "A.6.3",
+     "general_plan": {
+      "control": "BL-AT-01",
+      "kind": "judgment"
+     },
      "mapped_by": [
       "BL-AI-09"
      ]
@@ -2374,6 +2414,10 @@
     },
     {
      "id": "A.8.12",
+     "general_plan": {
+      "control": "BL-MP-01",
+      "kind": "judgment"
+     },
      "mapped_by": [
       "BL-AI-10"
      ]
@@ -2570,6 +2614,10 @@
     },
     {
      "id": "CC1.4",
+     "general_plan": {
+      "control": "BL-AT-01",
+      "kind": "judgment"
+     },
      "mapped_by": [
       "BL-AI-09"
      ]
@@ -2590,6 +2638,10 @@
     },
     {
      "id": "CC2.2",
+     "general_plan": {
+      "control": "BL-GV-01",
+      "kind": "judgment"
+     },
      "mapped_by": [
       "BL-AI-09"
      ]
@@ -2610,6 +2662,10 @@
     },
     {
      "id": "CC3.2",
+     "general_plan": {
+      "control": "BL-RA-02",
+      "kind": "judgment"
+     },
      "mapped_by": [
       "BL-AI-01",
       "BL-AI-07",
@@ -2778,6 +2834,10 @@
     },
     {
      "id": "CC9.2",
+     "general_plan": {
+      "control": "BL-SR-01",
+      "kind": "judgment"
+     },
      "mapped_by": [
       "BL-AI-06"
      ]

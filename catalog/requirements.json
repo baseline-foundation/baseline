@@ -773,7 +773,12 @@
     {
      "id": "AT-2",
      "title": "Literacy Training and Awareness",
-     "moderate": true
+     "moderate": true,
+     "general_plan": {
+      "control": "BL-AT-01",
+      "kind": "judgment",
+      "why": "mapped today only through an AI control, which a system without AI scopes out"
+     }
     },
     {
      "id": "AT-2(1)",
@@ -1649,7 +1654,12 @@
     {
      "id": "CM-8",
      "title": "System Component Inventory",
-     "moderate": true
+     "moderate": true,
+     "general_plan": {
+      "control": "BL-CM-05",
+      "kind": "script",
+      "why": "mapped today only through an AI control, which a system without AI scopes out"
+     }
     },
     {
      "id": "CM-8(1)",
@@ -3464,7 +3474,12 @@
     {
      "id": "PL-4",
      "title": "Rules of Behavior",
-     "moderate": true
+     "moderate": true,
+     "general_plan": {
+      "control": "BL-PS-01",
+      "kind": "judgment",
+      "why": "mapped today only through an AI control, which a system without AI scopes out"
+     }
     },
     {
      "id": "PL-4(1)",
@@ -4346,7 +4361,12 @@
     {
      "id": "SA-9",
      "title": "External System Services",
-     "moderate": true
+     "moderate": true,
+     "general_plan": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "why": "mapped today only through an AI control, which a system without AI scopes out"
+     }
     },
     {
      "id": "SA-9(1)",
@@ -6113,7 +6133,12 @@
     {
      "id": "SI-12",
      "title": "Information Management and Retention",
-     "moderate": true
+     "moderate": true,
+     "general_plan": {
+      "control": "BL-MP-01",
+      "kind": "judgment",
+      "why": "mapped today only through an AI control, which a system without AI scopes out"
+     }
     },
     {
      "id": "SI-12(1)",
@@ -6710,12 +6735,7 @@
     },
     {
      "id": "03.04.04",
-     "title": "Impact Analyses",
-     "planned": {
-      "control": "BL-CM-02",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "title": "Impact Analyses"
     },
     {
      "id": "03.04.05",
@@ -7503,7 +7523,12 @@
     },
     {
      "id": "A.5.9",
-     "title": "Inventory of information and other associated assets"
+     "title": "Inventory of information and other associated assets",
+     "general_plan": {
+      "control": "BL-CM-05",
+      "kind": "script",
+      "why": "mapped today only through an AI control, which a system without AI scopes out"
+     }
     },
     {
      "id": "A.5.10",
@@ -7568,7 +7593,12 @@
     },
     {
      "id": "A.5.19",
-     "title": "Information security in supplier relationships"
+     "title": "Information security in supplier relationships",
+     "general_plan": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "why": "mapped today only through an AI control, which a system without AI scopes out"
+     }
     },
     {
      "id": "A.5.20",
@@ -7581,7 +7611,12 @@
     },
     {
      "id": "A.5.21",
-     "title": "Managing information security in the ICT supply chain"
+     "title": "Managing information security in the ICT supply chain",
+     "general_plan": {
+      "control": "BL-SR-02",
+      "kind": "judgment",
+      "why": "mapped today only through an AI control, which a system without AI scopes out"
+     }
     },
     {
      "id": "A.5.22",
@@ -7673,7 +7708,12 @@
     },
     {
      "id": "A.5.34",
-     "title": "Privacy and protection of PII"
+     "title": "Privacy and protection of PII",
+     "general_plan": {
+      "control": "BL-PT-01",
+      "kind": "judgment",
+      "why": "mapped today only through an AI control, which a system without AI scopes out"
+     }
     },
     {
      "id": "A.5.35",
@@ -7707,7 +7747,12 @@
     },
     {
      "id": "A.6.3",
-     "title": "Information security awareness, education and training"
+     "title": "Information security awareness, education and training",
+     "general_plan": {
+      "control": "BL-AT-01",
+      "kind": "judgment",
+      "why": "mapped today only through an AI control, which a system without AI scopes out"
+     }
     },
     {
      "id": "A.6.4",
@@ -7956,7 +8001,12 @@
     },
     {
      "id": "A.8.12",
-     "title": "Data leakage prevention"
+     "title": "Data leakage prevention",
+     "general_plan": {
+      "control": "BL-MP-01",
+      "kind": "judgment",
+      "why": "mapped today only through an AI control, which a system without AI scopes out"
+     }
     },
     {
      "id": "A.8.13",
@@ -8148,7 +8198,12 @@
     },
     {
      "id": "CC1.4",
-     "title": "Commitment to competence"
+     "title": "Commitment to competence",
+     "general_plan": {
+      "control": "BL-AT-01",
+      "kind": "judgment",
+      "why": "mapped today only through an AI control, which a system without AI scopes out"
+     }
     },
     {
      "id": "CC1.5",
@@ -8170,7 +8225,12 @@
     },
     {
      "id": "CC2.2",
-     "title": "Internal communication"
+     "title": "Internal communication",
+     "general_plan": {
+      "control": "BL-GV-01",
+      "kind": "judgment",
+      "why": "mapped today only through an AI control, which a system without AI scopes out"
+     }
     },
     {
      "id": "CC2.3",
@@ -8192,7 +8252,12 @@
     },
     {
      "id": "CC3.2",
-     "title": "Risk identification and analysis"
+     "title": "Risk identification and analysis",
+     "general_plan": {
+      "control": "BL-RA-02",
+      "kind": "judgment",
+      "why": "mapped today only through an AI control, which a system without AI scopes out"
+     }
     },
     {
      "id": "CC3.3",
@@ -8319,7 +8384,12 @@
     },
     {
      "id": "CC9.2",
-     "title": "Vendor and business partner risk"
+     "title": "Vendor and business partner risk",
+     "general_plan": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "why": "mapped today only through an AI control, which a system without AI scopes out"
+     }
     },
     {
      "id": "A1.1",
