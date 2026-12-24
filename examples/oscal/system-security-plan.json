@@ -1,10 +1,10 @@
 {
   "system-security-plan": {
-    "uuid": "5738bb15-18c8-5690-9aac-e22e2d182835",
+    "uuid": "e238a70a-150c-506f-9d09-037af7f6434c",
     "metadata": {
       "title": "acme-api \u2014 system security plan (Baseline-generated)",
-      "last-modified": "2026-12-22T13:41:47+00:00",
-      "version": "0.3.0",
+      "last-modified": "2026-12-24T13:11:30+00:00",
+      "version": "0.4.0",
       "oscal-version": "1.2.3",
       "roles": [
         {
@@ -2241,6 +2241,150 @@
             }
           ],
           "remarks": "No implementation statement recorded for BL-IR-01 (An incident response process exists and has been exercised). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "1e88fe39-459c-57ae-82ee-9ee1d92166a4",
+          "control-id": "ir-4",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-IR-02"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(6)(ii)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.5.25",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.5.26",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.06.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.06.02",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IR-4",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IR-5",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "MANAGE 4.3",
+              "class": "nist_ai_rmf"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CC7.3",
+              "class": "soc2_tsc"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CC7.4",
+              "class": "soc2_tsc"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-IR-02 (Security events are assessed and closed only with evidence). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "5e452af6-c3ca-5c76-9c38-457476d645b9",
+          "control-id": "ir-5",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-IR-02"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(6)(ii)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.5.25",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.5.26",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.06.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.06.02",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IR-4",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IR-5",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "MANAGE 4.3",
+              "class": "nist_ai_rmf"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CC7.3",
+              "class": "soc2_tsc"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CC7.4",
+              "class": "soc2_tsc"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-IR-02 (Security events are assessed and closed only with evidence). The Baseline artifact records how it was tested, not how it is implemented."
         },
         {
           "uuid": "bafc1d9c-fa63-5248-acbb-fdf1759d1067",

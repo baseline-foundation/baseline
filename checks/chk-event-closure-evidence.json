@@ -1,0 +1,14 @@
+{
+  "id": "chk-event-closure-evidence",
+  "title": "Security events were recorded, assessed and closed only on evidence",
+  "kind": "judgment",
+  "controls": [
+    "BL-IR-02"
+  ],
+  "question": "Over the last twelve months, was every security event recorded in the register and assessed by an accountable human, and was each closed event closed only when its cited evidence showed it was resolved, with events an AI agent caused assessed and closed by a human rather than the agent?",
+  "evidence": {
+    "expect": "The security event register, with the evidence each closure cites; and the sources events are found in (alerts, logs, reports, the AI agent's own records), compared with the register.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-event-closure-evidence.json"
+}

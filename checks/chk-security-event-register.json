@@ -1,0 +1,28 @@
+{
+  "id": "chk-security-event-register",
+  "title": "Security events are assessed and closed with evidence on record",
+  "kind": "deterministic",
+  "controls": [
+    "BL-IR-02"
+  ],
+  "severity": "moderate",
+  "description": "The organization keeps a register of security events. Every event is assessed within 72 hours by a human in an accountable role, carries a severity and a decision on whether it is an incident, and is either open within its due date or closed by a named closer role with the actions taken, the evidence and what the evidence shows. An AI agent may draft an assessment or closure but is never recorded as making it (Protocol §3.9), and a closer who is not independent of the work says so. The check reads the record, not the world: whether every event was recorded and whether the evidence shows each one resolved is chk-event-closure-evidence.",
+  "run": {
+    "command": "bash \"$BASELINE_HOME/tools/checks/security_event_register.sh\"",
+    "requires": [
+      "python3"
+    ],
+    "timeout_seconds": 60
+  },
+  "evidence": {
+    "expect": "evidence/security-events.json has reviewed_at (a time with a time-zone offset), closers (the accountable roles allowed to close an event), independent_closer (true or false) and an events list, which may be empty. Each event has a unique id, detected_at, summary and caused_by (ai-agent, person, external, system or unknown); an assessment by a human (kind human, with a role) with assessed_at, severity (low, moderate, high or critical), incident (true or false) and reason, required once the event is 72 hours old; and status. An open, assessed event has a due date not yet passed. A closed event has a closure by a human in one of the closer roles, with closed_at, actions, evidence (repository paths that exist, or https addresses), verified, and independent (true or false; false needs an independence_note, and true is refused when independent_closer is false). Times are in order and not in the future. The validator requires reviewed_at to be no more than 31 days old (Protocol §3.7).",
+    "cite": "command-output",
+    "freshness": {
+      "path": "evidence/security-events.json",
+      "max_age_days": 31,
+      "date_pointers": [
+        "/reviewed_at"
+      ]
+    }
+  }
+}

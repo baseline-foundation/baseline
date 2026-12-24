@@ -1,0 +1,68 @@
+{
+  "$comment": "The Baseline Foundation's register of security events (BL-IR-02), read by chk-security-event-register. Begun 2026-12-24; events before that date were reconstructed from the commit history and the release notes, and their times are approximate where marked. An AI agent may draft an entry; the maintainer assesses and closes (Protocol 3.9). The Foundation has one accountable person, so no closure is independent of the work.",
+  "reviewed_at": "2026-12-24T18:00:00Z",
+  "closers": [
+    "Maintainer"
+  ],
+  "independent_closer": false,
+  "events": [
+    {
+      "id": "EV-2026-001",
+      "detected_at": "2026-12-13T15:00:00Z",
+      "summary": "The maintainer's personal name, the hosting account's username and home path, and a personal domain appeared in files published on the site and in the repository. They had been written into deployment documents and example records during AI-assisted drafting. Reconstructed 2026-12-24; detection time approximate.",
+      "caused_by": "ai-agent",
+      "assessment": {
+        "assessed_at": "2026-12-13T16:00:00Z",
+        "assessed_by": {
+          "kind": "human",
+          "role": "Maintainer"
+        },
+        "drafted_by": {
+          "kind": "ai-agent",
+          "name": "Claude"
+        },
+        "severity": "low",
+        "incident": false,
+        "reason": "Personal and account details, no credential. The hosting username narrows what an attacker must guess, so it is worth removing, but nothing was accessed and nothing could be accessed with it alone."
+      },
+      "status": "closed",
+      "closure": {
+        "closed_at": "2026-12-14T16:00:00Z",
+        "closed_by": {
+          "kind": "human",
+          "role": "Maintainer"
+        },
+        "actions": "Removed from every tracked file and from the published site; attestations show the attester by role with a non-public signatory record (Protocol 3.6); commits now carry a no-reply address.",
+        "evidence": [
+          "https://github.com/baseline-foundation/baseline/commit/24bbc699acdb2d6d0cd59206ef13570248ebb67f",
+          "CHANGELOG.md#0.7.4"
+        ],
+        "verified": "After the deploy on 2026-12-14 every published text file on the live site was fetched and searched: none named the maintainer, the personal domain or the hosting username. Older commits are a separate open event (EV-2026-002).",
+        "independent": false,
+        "independence_note": "Sole accountable person; no independent closer available."
+      }
+    },
+    {
+      "id": "EV-2026-002",
+      "detected_at": "2026-12-14T16:00:00Z",
+      "summary": "Commits before 2026-12-14 in the public repository history still carry the maintainer's account name and email, and older versions of two deployment files carry the hosting username, home path and personal domain.",
+      "caused_by": "ai-agent",
+      "assessment": {
+        "assessed_at": "2026-12-14T16:30:00Z",
+        "assessed_by": {
+          "kind": "human",
+          "role": "Maintainer"
+        },
+        "drafted_by": {
+          "kind": "ai-agent",
+          "name": "Claude"
+        },
+        "severity": "low",
+        "incident": false,
+        "reason": "The same details as EV-2026-001, visible only to someone reading old commits. Removing them means rewriting published history, which breaks every existing clone; that trade-off is the maintainer's decision."
+      },
+      "status": "open",
+      "due": "2027-01-31"
+    }
+  ]
+}

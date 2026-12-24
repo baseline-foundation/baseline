@@ -1,0 +1,17 @@
+{
+  "check": "chk-event-closure-evidence",
+  "answer": "no",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-24",
+  "evidence": [
+    {
+      "description": "The register, begun 2026-12-24. Its two events were reconstructed from the commit history and release notes, not recorded when they happened; the one closed event cites the commit and release that closed it.",
+      "location": "evidence/security-events.json",
+      "collected_on": "2026-12-24"
+    }
+  ],
+  "scope_note": "Events were handled, but not recorded, assessed and closed in a register as they happened, so the answer for the last twelve months is no. From 2026-12-24 they are.",
+  "expires": "2027-06-30"
+}

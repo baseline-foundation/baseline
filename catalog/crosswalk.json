@@ -1,8 +1,8 @@
 {
   "schema": "https://thebaselinefoundation.org/schema/crosswalk.schema.json",
-  "crosswalk_version": "0.3.0",
-  "protocol_version": "0.2.1",
-  "generated": "2026-12-20",
+  "crosswalk_version": "0.4.0",
+  "protocol_version": "0.3.0",
+  "generated": "2026-12-24",
   "license": "CC-BY-4.0",
   "status": "seed",
   "review_required": true,
@@ -500,6 +500,40 @@
       },
       "checks": [
         "chk-ir-exercise-evidence"
+      ]
+    },
+    {
+      "id": "BL-IR-02",
+      "title": "Security events are assessed and closed only with evidence",
+      "intent": "Every security event is recorded, assessed by an accountable human, and closed only when evidence shows it is resolved; an AI agent may draft but never assesses or closes, and a closer who is not independent of the work says so.",
+      "verifiability": "mixed",
+      "maps": {
+        "nist_800_53_r5": [
+          "IR-4",
+          "IR-5"
+        ],
+        "nist_800_171_r3": [
+          "03.06.01",
+          "03.06.02"
+        ],
+        "iso_27001_2022": [
+          "A.5.25",
+          "A.5.26"
+        ],
+        "soc2_tsc": [
+          "CC7.3",
+          "CC7.4"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(6)(ii)"
+        ],
+        "nist_ai_rmf": [
+          "MANAGE 4.3"
+        ]
+      },
+      "checks": [
+        "chk-security-event-register",
+        "chk-event-closure-evidence"
       ]
     },
     {

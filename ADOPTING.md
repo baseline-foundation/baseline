@@ -167,6 +167,27 @@ change, so a reader sees that "no" became "yes" and when (Protocol §3.8).
 which is a stronger record than leaving the control untested. Six of the Foundation's own
 twelve attestations say no.
 
+### When an AI agent does some of the work
+
+An agent may draft an attestation, gather its evidence, and be reviewed by a second agent.
+It never answers one: the attestation is the named human's (Protocol §3.9). The same goes
+for security events (BL-IR-02). Keep a register at `evidence/security-events.json`
+([format](evidence/README.md)); an event the agent caused is still assessed and closed by
+a human in a role you list as a closer, and the agent appears only as `drafted_by`.
+
+**If you are one person,** you are the closer for everything, including your own mistakes
+and the agent's. There is nobody independent to hand it to, so do not pretend there is: set
+`"independent_closer": false`, and each closure says `"independent": false` with a short
+`independence_note` ("sole accountable person; no independent closer"). That is a complete,
+honest record. For a high-severity event, consider asking an outside adviser to read the
+closed record and note it in the closure's evidence.
+
+**Closing means evidence, not a status change.** A closure lists what was done, the
+evidence (files in the repository, or https links to the ticket, log extract or re-run),
+and in `verified` what that evidence shows. "Fixed" is not a closure. An empty register is
+a statement that nothing happened since `reviewed_at`; keep that date current (31 days at
+most), because it is what the statement rests on.
+
 ### When a deterministic check cannot run where you assess
 
 A test that could not execute leaves the question open — but if you performed it

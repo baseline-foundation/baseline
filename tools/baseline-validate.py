@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Baseline reference validator (Protocol v0.2.1).
+Baseline reference validator (Protocol v0.3.0).
 
 Runs the check registry against a repository from OUTSIDE the build, rolls results
 up to controls and then to every standard those controls map to, and writes one
@@ -41,7 +41,7 @@ import shutil
 import subprocess
 import sys
 
-VALIDATOR_VERSION = "0.7.2"
+VALIDATOR_VERSION = "0.8.0"
 OSCAL_TARGET = "1.2.3"
 
 # worst-wins ordering for check results

@@ -127,6 +127,11 @@
       "responsible_role": "maintainer",
       "status": "partial"
     },
+    "BL-IR-02": {
+      "statement": "Partially implemented. Security events are kept in a register at evidence/security-events.json, checked on every run: each is assessed by the maintainer, and closed only with the actions taken, cited evidence and a statement of what the evidence shows. The AI agent that works on the repository may draft an entry, including for an event it caused, but never assesses or closes one (Protocol 3.9). The Foundation has one accountable person, so no closure is independent of the work, and each closure says so. The register was begun on 2026-12-24; earlier events were reconstructed from the commit history, so the last twelve months were not recorded as they happened.",
+      "responsible_role": "maintainer",
+      "status": "partial"
+    },
     "BL-PL-01": {
       "statement": "Three policies are published, version controlled and approved by the maintainer within their review periods: SECURITY.md, CONTRIBUTING.md and AI-USE.md. No wider information-security policy set exists, which is proportionate to a boundary containing a specification and a static site.",
       "responsible_role": "maintainer",

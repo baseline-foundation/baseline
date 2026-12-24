@@ -1,10 +1,10 @@
 {
   "assessment-plan": {
-    "uuid": "56ddbe84-0b79-5b9f-8940-0d8ed2ad2074",
+    "uuid": "30d30f16-f318-5c7d-839e-cf85c79e15b2",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-22T13:41:47+00:00",
-      "version": "0.3.0",
+      "last-modified": "2026-12-24T13:11:30+00:00",
+      "version": "0.4.0",
       "oscal-version": "1.2.3"
     },
     "import-ssp": {
@@ -637,6 +637,47 @@
           }
         },
         {
+          "uuid": "a0e6f655-e36a-5ec7-993d-97ab7d94e6e2",
+          "title": "Security events were recorded, assessed and closed only on evidence",
+          "description": "Over the last twelve months, was every security event recorded in the register and assessed by an accountable human, and was each closed event closed only when its cited evidence showed it was resolved, with events an AI agent caused assessed and closed by a human rather than the agent?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-event-closure-evidence"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "c0dd4b5f-7497-56d2-9803-df14a9b0eac2",
+              "title": "Obtain attestation",
+              "description": "Over the last twelve months, was every security event recorded in the register and assessed by an accountable human, and was each closed event closed only when its cited evidence showed it was resolved, with events an AI agent caused assessed and closed by a human rather than the agent?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ir-4"
+                  },
+                  {
+                    "control-id": "ir-5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "a086d69e-e93a-572e-99b5-e31ece8330d8",
           "title": "Guardrail and moderation decisions are logged",
           "description": "A tracked guardrail, filter or moderation path that records its verdict, the input reference and the decision reason.",
@@ -1126,6 +1167,47 @@
           }
         },
         {
+          "uuid": "adf6b8f9-6e58-57c8-9313-a68414597130",
+          "title": "Security events are assessed and closed with evidence on record",
+          "description": "evidence/security-events.json has reviewed_at (a time with a time-zone offset), closers (the accountable roles allowed to close an event), independent_closer (true or false) and an events list, which may be empty. Each event has a unique id, detected_at, summary and caused_by (ai-agent, person, external, system or unknown); an assessment by a human (kind human, with a role) with assessed_at, severity (low, moderate, high or critical), incident (true or false) and reason, required once the event is 72 hours old; and status. An open, assessed event has a due date not yet passed. A closed event has a closure by a human in one of the closer roles, with closed_at, actions, evidence (repository paths that exist, or https addresses), verified, and independent (true or false; false needs an independence_note, and true is refused when independent_closer is false). Times are in order and not in the future. The validator requires reviewed_at to be no more than 31 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-security-event-register"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "4ba90882-e345-5e6c-a861-6b2eee859f6d",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/security_event_register.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ir-4"
+                  },
+                  {
+                    "control-id": "ir-5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "de6e8efb-e5fd-5f34-a791-2f56b67ec94a",
           "title": "Unsanctioned AI use is actively looked for",
           "description": "In the last period, did someone actively look for AI tools in use outside the inventory \u2014 egress, SSO, expense or endpoint signals \u2014 and was anything found reconciled?",
@@ -1283,6 +1365,9 @@
             },
             {
               "control-id": "ir-4"
+            },
+            {
+              "control-id": "ir-5"
             },
             {
               "control-id": "ir-8"
