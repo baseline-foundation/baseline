@@ -100,11 +100,14 @@ applicability yet.
 draft, and a third of the fixes, found the problems these cases now hold fixed.
 
 **The Foundation's own record.** Discovery finds that AI agents write the Foundation's code,
-so ISO 42001 and the AI RMF apply. That conflicts with several BL-AI controls the Foundation's
-scope file declares not applicable, and the record says so (§4a.3) until the maintainer
-decides. Some general requirements (800-53 SA-9, SI-12, CM-4 and others) are mapped only
-through BL-AI controls. They show as scoped out until later releases map them to their general
-controls.
+so ISO 42001 and the AI RMF apply. The maintainer answered the Foundation's 20 questions (in
+`baseline-scope.json` → `facts`) and brought BL-AI-01 (AI inventory) and BL-AI-06 (AI
+suppliers) into scope. Their not-applicable claims said no agent was in scope and no AI
+service was a supplier, and both were wrong. BL-AI-01 now fails until an inventory exists, and
+BL-AI-06 waits on the maintainer's attestation. BL-AI-02, 04, 05, 08 and 10 stay scoped out
+and are flagged in §4a.3, until a later release decides how agent-only use is tested. Some
+general requirements (800-53 SA-9, SI-12, CM-4 and others) are mapped only through BL-AI
+controls. They show as scoped out until later releases map them to their general controls.
 
 ## [0.10.0] — 2026-12-24
 

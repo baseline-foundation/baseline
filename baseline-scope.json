@@ -53,6 +53,16 @@
       "responsible_role": "maintainer",
       "status": "implemented"
     },
+    "BL-AI-01": {
+      "statement": "Planned. Discovery found that AI agents write the Foundation's code (Claude, through the GitHub App AI-USE.md declares), so an AI inventory is in scope. None is tracked yet; chk-ai-inventory-present fails until ai-inventory.json names each agent, what it is used for and who owns it.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-AI-06": {
+      "statement": "Planned. Anthropic supplies the AI agent that writes the Foundation's code, so it is an AI supplier. Its classification and terms (retention, and whether the Foundation's data is used for training) are not yet recorded; chk-ai-supplier-terms is answered by the maintainer once they are.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
     "BL-AI-07": {
       "statement": "AI assistance used to build this project is declared in AI-USE.md section 1 and is therefore known, sanctioned and disclosed rather than shadow. With one person holding commit rights, and the only other access being the AI agent that section declares, this is self-knowledge, not a detection capability, and the attestation expires accordingly.",
       "responsible_role": "maintainer",
@@ -195,13 +205,34 @@
       "status": "partial"
     }
   },
+  "$facts_comment": "Answers to discovery's questions (Protocol section 3.10), approved by the maintainer on 2026-12-24. What discovery found on its own (code, packages, CI, a hosting provider, a website, AI agents writing the code) is not repeated here.",
+  "facts": {
+    "data.ephi": {"value": false, "reason": "The Foundation publishes a method and public files; it handles no health information for anyone.", "answered_by": "maintainer"},
+    "endpoints.devices": {"value": true, "reason": "The maintainer builds and administers the repository and the hosting account from his own computer.", "answered_by": "maintainer"},
+    "hardware.org_managed": {"value": false, "reason": "The Foundation owns and administers no servers or network equipment; GitHub and the hosting provider run theirs.", "answered_by": "maintainer"},
+    "facility.controlled": {"value": false, "reason": "No premises: the code is on GitHub, the site on the hosting provider's servers, and the maintainer works from home.", "answered_by": "maintainer"},
+    "ai.in_product": {"value": false, "reason": "The tooling is deterministic Python and shell with no model call anywhere in it.", "answered_by": "maintainer"},
+    "privacy.commitments": {"value": false, "reason": "The site collects no personal information, and the Foundation has made no privacy commitments for a SOC 2 report to cover.", "answered_by": "maintainer"},
+    "media.physical": {"value": false, "reason": "The system's data is files in the repository and on the host; none is kept on drives, tapes or paper the Foundation handles.", "answered_by": "maintainer"},
+    "people.hired": {"value": true, "reason": "A second maintainer with merge rights is planned before 1.0.", "answered_by": "maintainer"},
+    "people.others_have_access": {"value": false, "reason": "Only the maintainer has access today; AI agents act through his accounts and under his approvals.", "answered_by": "maintainer"},
+    "auth.users": {"value": false, "reason": "Nobody signs in to the site; it is static files.", "answered_by": "maintainer"},
+    "ai.data_for_ai": {"value": false, "reason": "Nothing is trained, tuned or grounded on the Foundation's data.", "answered_by": "maintainer"},
+    "processing.for_others": {"value": false, "reason": "The system processes no transactions or data on anyone's behalf; adopters run the tools themselves.", "answered_by": "maintainer"},
+    "data.store": {"value": false, "reason": "The site is static files, and the records are files in the repository, not a database or storage service.", "answered_by": "maintainer"},
+    "people.remote_work": {"value": true, "reason": "The maintainer works from home; there are no premises.", "answered_by": "maintainer"},
+    "service.availability_commitment": {"value": false, "reason": "No uptime or service level has been promised to anyone.", "answered_by": "maintainer"},
+    "data.confidential": {"value": true, "reason": "SECURITY.md commits to keeping vulnerability reports private until a fix is published.", "answered_by": "maintainer"},
+    "network.wireless": {"value": false, "reason": "The Foundation runs no network; the maintainer's home network is not the Foundation's.", "answered_by": "maintainer"},
+    "data.personal": {"value": false, "reason": "The site collects nothing about visitors; vulnerability reports arrive by email in a mailbox outside this boundary.", "answered_by": "maintainer"},
+    "development.outsourced": {"value": false, "reason": "Only the maintainer, and AI agents working under his approvals, write the code.", "answered_by": "maintainer"},
+    "email.org_operated": {"value": true, "reason": "security@thebaselinefoundation.org is a hosted mailbox in the Foundation's domain.", "answered_by": "maintainer"}
+  },
   "$not_applicable_comment": "Each exclusion is a claim this project makes and must defend, not a way of shortening the list. The test applied to every one of them: could a reasonable assessor read the boundary above and disagree? Where the answer was yes, the control stays in scope and is reported as untested or as an exception, however that reads. Seven AI controls are excluded because the system operates no model \u2014 the repository documents AI governance, which is not the same as doing AI. Two AI controls are deliberately NOT excluded (BL-AI-07, BL-AI-09): they ask whether the people building this use AI tools, and they do.",
   "not_applicable": {
-    "BL-AI-01": "No AI system, model or agent is in scope. The repository publishes a crosswalk covering AI governance controls and a check registry that tests for them; it operates none itself. An inventory of nothing is not evidence of anything.",
     "BL-AI-02": "No model, prompt or inference configuration exists in the boundary. The reference tooling is deterministic Python and shell with no model call anywhere in it \u2014 deliberately, so that an adopter can read every line that produces their evidence.",
     "BL-AI-04": "Adversarial testing presumes a model to test. The tooling has no inference path and no prompt surface; the thing worth attacking here is the crosswalk's correctness, which is handled by review and by the check-defect issue template, not by red-teaming.",
     "BL-AI-05": "No guardrail exists because no model output is accepted or refused anywhere in the system. Declaring one to satisfy the control would be inventing a control point that does not exist.",
-    "BL-AI-06": "No third-party model or AI service is a supplier to this system. GitHub and the hosting provider are suppliers, and they are covered by the supply-chain and availability controls rather than this one.",
     "BL-AI-08": "An AI incident scenario presumes an AI system that could have one. BL-IR-01 covers incident response for the system that does exist.",
     "BL-AI-10": "No training or fine-tuning data exists. Nothing in the boundary trains, tunes or embeds anything.",
     "BL-CM-03": "The boundary excludes the hosting account the site is served from, and that account is where this control's subject lives: the services running on the server and the ports it listens on are administered by the hosting provider, not by this project. What is inside the boundary \u2014 static files with no server-side execution and tooling with no third-party runtime dependency \u2014 has no service surface to reduce. Note what this exclusion does not claim: that the server is minimally configured. Nobody here can see that, and saying so would be asserting something we cannot check."
