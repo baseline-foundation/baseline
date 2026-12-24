@@ -1,9 +1,9 @@
 {
   "system-security-plan": {
-    "uuid": "48271fd3-879a-59c8-a2a5-a0fd930eb9e5",
+    "uuid": "e0d921ba-1c71-5abd-a84d-bad7ede24210",
     "metadata": {
       "title": "acme-api \u2014 system security plan (Baseline-generated)",
-      "last-modified": "2026-12-24T16:27:17+00:00",
+      "last-modified": "2026-12-24T16:56:47+00:00",
       "version": "0.5.0",
       "oscal-version": "1.2.3",
       "roles": [
@@ -1710,6 +1710,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.11",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-28",
               "class": "nist_800_53_r5"
             },
@@ -1786,6 +1792,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.11",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-28",
               "class": "nist_800_53_r5"
             },
@@ -1857,6 +1869,12 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "03.13.10",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.11",
               "class": "nist_800_171_r3"
             },
             {
@@ -2770,6 +2788,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.15.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-1",
               "class": "nist_800_53_r5"
             },
@@ -2892,6 +2916,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "164.316(b)(2)(iii)",
               "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.15.01",
+              "class": "nist_800_171_r3"
             },
             {
               "name": "framework-reference",
@@ -3022,6 +3052,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.15.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-1",
               "class": "nist_800_53_r5"
             },
@@ -3144,6 +3180,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "164.316(b)(2)(iii)",
               "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.15.01",
+              "class": "nist_800_171_r3"
             },
             {
               "name": "framework-reference",
@@ -3274,6 +3316,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.15.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-1",
               "class": "nist_800_53_r5"
             },
@@ -3396,6 +3444,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "164.316(b)(2)(iii)",
               "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.15.01",
+              "class": "nist_800_171_r3"
             },
             {
               "name": "framework-reference",
@@ -3526,6 +3580,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.15.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-1",
               "class": "nist_800_53_r5"
             },
@@ -3648,6 +3708,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "164.316(b)(2)(iii)",
               "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.15.01",
+              "class": "nist_800_171_r3"
             },
             {
               "name": "framework-reference",
@@ -3778,6 +3844,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.15.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-1",
               "class": "nist_800_53_r5"
             },
@@ -3900,6 +3972,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "164.316(b)(2)(iii)",
               "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.15.01",
+              "class": "nist_800_171_r3"
             },
             {
               "name": "framework-reference",
@@ -4030,6 +4108,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.15.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-1",
               "class": "nist_800_53_r5"
             },
@@ -4152,6 +4236,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "164.316(b)(2)(iii)",
               "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.15.01",
+              "class": "nist_800_171_r3"
             },
             {
               "name": "framework-reference",
@@ -4282,6 +4372,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.15.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-1",
               "class": "nist_800_53_r5"
             },
@@ -4404,6 +4500,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "164.316(b)(2)(iii)",
               "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.15.01",
+              "class": "nist_800_171_r3"
             },
             {
               "name": "framework-reference",
@@ -4534,6 +4636,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.15.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-1",
               "class": "nist_800_53_r5"
             },
@@ -4660,6 +4768,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.15.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-1",
               "class": "nist_800_53_r5"
             },
@@ -4782,6 +4896,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "164.316(b)(2)(iii)",
               "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.15.01",
+              "class": "nist_800_171_r3"
             },
             {
               "name": "framework-reference",

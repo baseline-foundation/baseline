@@ -1,9 +1,9 @@
 {
   "assessment-plan": {
-    "uuid": "709eaa29-cb42-52b5-bfcf-a3dff480c6f7",
+    "uuid": "95fd74c3-1387-5ea3-b4ab-b7b8e4a060b0",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-24T16:27:17+00:00",
+      "last-modified": "2026-12-24T16:56:47+00:00",
       "version": "0.5.0",
       "oscal-version": "1.2.3"
     },
@@ -311,7 +311,7 @@
         {
           "uuid": "849472b3-3585-58eb-bd86-24ba8171d7d7",
           "title": "The system was assessed recently and its open findings are tracked",
-          "description": "A previous Baseline artifact for the same subject, finished no more than 92 days before this run and not in the future, in which every open finding has an owner (not unassigned), an opened date and a due date that has not passed, or a non-empty deviation list. Malformed input fails.",
+          "description": "A previous Baseline artifact for the same subject (protocol and validator versions, checks and controls present), committed in the assessed repository and unchanged since, whose subject.commit is in the repository's history (a shallow clone leaves this undecided: inconclusive), finished no more than 92 days before this run and not in the future. Every finding's state is exactly open or closed. Every open finding names a control the record shows as an exception, has an owner (not unassigned), an opened date and a due date no earlier than it and within 366 days of it, and is not past due unless it carries a deviation with a justification, a declared_by and an expiry not yet passed. Malformed input fails.",
           "props": [
             {
               "name": "method",
@@ -1137,7 +1137,7 @@
         {
           "uuid": "31b97c79-0229-5871-b7af-c56dc937f2c0",
           "title": "A policy and procedures cover every control family",
-          "description": "evidence/policy-index.json has reviewed_at (a time with a time-zone offset, not in the future), optional review_months (1 to 24, default 12), and families with exactly the 18 SP 800-53 family codes (AC AT AU CA CM CP IA IR MA MP PE PL PS RA SA SC SI SR). Each family has either a not_applicable reason of at least 20 characters, or documents (files committed in the repository and unchanged since, or https addresses with a real host name and no credentials), approved_on (a date not in the future and within review_months) and approved_by (kind exactly human, with a role that is one of the scope file's roles when it lists any). Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "description": "evidence/policy-index.json has reviewed_at (a time with a time-zone offset, not in the future), optional review_months (1 to 24, default 12), and families with exactly the 18 SP 800-53 family codes (AC AT AU CA CM CP IA IR MA MP PE PL PS RA SA SC SI SR). Each family has either a not_applicable reason of at least 20 characters, or documents (files committed in the repository and unchanged since, or https addresses with a real host name and no credentials), approved_on (a date no later than tomorrow, UTC, and within review_months) and approved_by (kind exactly human, with a role matching the id or title of one of the scope file's roles when the scope file lists any; roles that are not a list fail). Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
           "props": [
             {
               "name": "method",
@@ -1384,7 +1384,7 @@
         {
           "uuid": "16fed585-d305-5694-8f8c-551be1ca9929",
           "title": "The system security plan states every control",
-          "description": "The scope file (baseline-scope.json, or the --scope given) has a boundary of at least 20 characters; system.sensitivity of low, moderate or high, or system.impact_level giving all three security objectives; at least one component (each named) and one role (each with an id). Every control in the crosswalk has either an implementation entry (statement of at least 20 characters, a status, and a responsible_role that is one of the roles) or a not-applicable reason of at least 20 characters; both are allowed only when the statement's status is not-applicable, and that status needs the reason (Protocol \u00a76.15). No control is stated that the crosswalk does not have. Malformed input fails.",
+          "description": "The scope file (baseline-scope.json, or the --scope given, which fails if it does not exist) has a boundary of at least 20 characters; system.sensitivity of low, moderate or high, or system.impact_level giving all three security objectives; at least one component (each named) and one role (each with an id). Every control in the crosswalk has either an implementation entry (statement of at least 20 characters, a status, and a responsible_role that is one of the roles) or a not-applicable reason of at least 20 characters; both are allowed only when the statement's status is not-applicable, and that status needs the reason (Protocol \u00a76.15). No control is stated that the crosswalk does not have. Malformed input fails.",
           "props": [
             {
               "name": "method",
