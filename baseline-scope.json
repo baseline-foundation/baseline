@@ -54,7 +54,7 @@
       "status": "implemented"
     },
     "BL-AI-01": {
-      "statement": "Planned. Discovery found that AI agents write the Foundation's code (Claude, through the GitHub App AI-USE.md declares), so an AI inventory is in scope. None is tracked yet; chk-ai-inventory-present fails until ai-inventory.json names each agent, what it is used for and who owns it.",
+      "statement": "Planned. Discovery found that AI agents write the Foundation's code (Claude, through the GitHub App AI-USE.md declares), so an AI inventory is in scope. None is tracked yet. chk-ai-inventory-present cannot tell on its own, because it looks for AI client libraries in the code and the agents work from outside it; ai-inventory.json is to name each agent, what it is used for and who owns it.",
       "responsible_role": "maintainer",
       "status": "planned"
     },

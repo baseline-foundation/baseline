@@ -103,8 +103,9 @@ draft, and a third of the fixes, found the problems these cases now hold fixed.
 so ISO 42001 and the AI RMF apply. The maintainer answered the Foundation's 20 questions (in
 `baseline-scope.json` → `facts`) and brought BL-AI-01 (AI inventory) and BL-AI-06 (AI
 suppliers) into scope. Their not-applicable claims said no agent was in scope and no AI
-service was a supplier, and both were wrong. BL-AI-01 now fails until an inventory exists, and
-BL-AI-06 waits on the maintainer's attestation. BL-AI-02, 04, 05, 08 and 10 stay scoped out
+service was a supplier, and both were wrong. BL-AI-01 is not tested yet: its check looks for AI
+client libraries in the code, and the agents work from outside it, so it cannot tell. A later
+release lets it use discovery's finding. BL-AI-06 waits on the maintainer's attestation. BL-AI-02, 04, 05, 08 and 10 stay scoped out
 and are flagged in §4a.3, until a later release decides how agent-only use is tested. Some
 general requirements (800-53 SA-9, SI-12, CM-4 and others) are mapped only through BL-AI
 controls. They show as scoped out until later releases map them to their general controls.
