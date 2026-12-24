@@ -6,7 +6,7 @@
     "BL-PL-02"
   ],
   "severity": "moderate",
-  "description": "Every SP 800-53 family opens with a policy-and-procedures requirement (AC-1 to SR-1). evidence/policy-index.json says, for each of the 18 families, which committed documents are its policy and procedures, when they were approved and by whom, or why the family does not apply. The check reads the index, not the documents: whether they are adequate is chk-policy-approved's question, for a person.",
+  "description": "Every control family in SP 800-53's moderate baseline opens with a policy-and-procedures requirement (AC-1 to SR-1; PM and PT, outside that baseline, are not included). evidence/policy-index.json says, for each of those 18 families, which committed documents are its policy and procedures, when they were approved and by whom, or why the family does not apply. The check reads the index, not the documents: whether they are adequate is chk-policy-approved's question, for a person.",
   "run": {
     "command": "bash \"$BASELINE_HOME/tools/checks/policy_coverage.sh\"",
     "requires": [
@@ -15,7 +15,7 @@
     "timeout_seconds": 60
   },
   "evidence": {
-    "expect": "evidence/policy-index.json has reviewed_at (a time with a time-zone offset, not in the future), optional review_months (1 to 24, default 12), and families with exactly the 18 SP 800-53 family codes (AC AT AU CA CM CP IA IR MA MP PE PL PS RA SA SC SI SR). Each family has either a not_applicable reason of at least 20 characters, or documents (files committed in the repository and unchanged since, or https addresses with a real host name and no credentials), approved_on (a date not in the future and within review_months) and approved_by (kind exactly human, with a role that is one of the scope file's roles when it lists any). Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
+    "expect": "evidence/policy-index.json has reviewed_at (a time with a time-zone offset, not in the future), optional review_months (1 to 24, default 12), and families with exactly the 18 SP 800-53 family codes (AC AT AU CA CM CP IA IR MA MP PE PL PS RA SA SC SI SR). Each family has either a not_applicable reason of at least 20 characters, or documents (files committed in the repository and unchanged since, or https addresses with a real host name and no credentials), approved_on (a date no later than tomorrow, UTC, and within review_months) and approved_by (kind exactly human, with a role matching the id or title of one of the scope file's roles when the scope file lists any; roles that are not a list fail). Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
     "cite": "command-output",
     "freshness": {
       "path": "evidence/policy-index.json",

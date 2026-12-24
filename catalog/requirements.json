@@ -10,12 +10,7 @@
     {
      "id": "AC-1",
      "title": "Policy and Procedures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AC-2",
@@ -66,7 +61,10 @@
     {
      "id": "AC-2(10)",
      "title": "Shared and Group Account Credential Change",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AC-2"
+     ]
     },
     {
      "id": "AC-2(11)",
@@ -89,7 +87,10 @@
     {
      "id": "AC-3(1)",
      "title": "Restricted Access to Privileged Functions",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AC-6"
+     ]
     },
     {
      "id": "AC-3(2)",
@@ -110,7 +111,11 @@
     {
      "id": "AC-3(6)",
      "title": "Protection of User and System Information",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "MP-4",
+      "SC-28"
+     ]
     },
     {
      "id": "AC-3(7)",
@@ -221,7 +226,10 @@
     {
      "id": "AC-4(16)",
      "title": "Information Transfers on Interconnected Systems",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AC-4"
+     ]
     },
     {
      "id": "AC-4(17)",
@@ -230,7 +238,10 @@
     {
      "id": "AC-4(18)",
      "title": "Security Attribute Binding",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AC-16"
+     ]
     },
     {
      "id": "AC-4(19)",
@@ -362,7 +373,10 @@
     {
      "id": "AC-7(1)",
      "title": "Automatic Account Lock",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AC-7"
+     ]
     },
     {
      "id": "AC-7(2)",
@@ -450,7 +464,11 @@
     {
      "id": "AC-13",
      "title": "Supervision and Review — Access Control",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AC-2",
+      "AU-6"
+     ]
     },
     {
      "id": "AC-14",
@@ -465,12 +483,18 @@
     {
      "id": "AC-14(1)",
      "title": "Necessary Uses",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AC-14"
+     ]
     },
     {
      "id": "AC-15",
      "title": "Automated Marking",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "MP-3"
+     ]
     },
     {
      "id": "AC-16",
@@ -549,7 +573,10 @@
     {
      "id": "AC-17(5)",
      "title": "Monitoring for Unauthorized Connections",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SI-4"
+     ]
     },
     {
      "id": "AC-17(6)",
@@ -558,12 +585,18 @@
     {
      "id": "AC-17(7)",
      "title": "Additional Protection for Security Function Access",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AC-3(10)"
+     ]
     },
     {
      "id": "AC-17(8)",
      "title": "Disable Nonsecure Network Protocols",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CM-7"
+     ]
     },
     {
      "id": "AC-17(9)",
@@ -591,7 +624,10 @@
     {
      "id": "AC-18(2)",
      "title": "Monitoring Unauthorized Connections",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SI-4"
+     ]
     },
     {
      "id": "AC-18(3)",
@@ -619,17 +655,26 @@
     {
      "id": "AC-19(1)",
      "title": "Use of Writable and Portable Storage Devices",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "MP-7"
+     ]
     },
     {
      "id": "AC-19(2)",
      "title": "Use of Personally Owned Portable Storage Devices",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "MP-7"
+     ]
     },
     {
      "id": "AC-19(3)",
      "title": "Use of Portable Storage Devices with No Identifiable Owner",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "MP-7"
+     ]
     },
     {
      "id": "AC-19(4)",
@@ -723,12 +768,7 @@
     {
      "id": "AT-1",
      "title": "Policy and Procedures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AT-2",
@@ -786,7 +826,10 @@
     {
      "id": "AT-3(4)",
      "title": "Suspicious Communications and Anomalous System Behavior",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AT-2(4)"
+     ]
     },
     {
      "id": "AT-3(5)",
@@ -805,7 +848,10 @@
     {
      "id": "AT-5",
      "title": "Contacts with Security Groups and Associations",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "PM-15"
+     ]
     },
     {
      "id": "AT-6",
@@ -814,12 +860,7 @@
     {
      "id": "AU-1",
      "title": "Policy and Procedures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AU-2",
@@ -829,22 +870,34 @@
     {
      "id": "AU-2(1)",
      "title": "Compilation of Audit Records from Multiple Sources",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AU-12"
+     ]
     },
     {
      "id": "AU-2(2)",
      "title": "Selection of Audit Events by Component",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AU-12"
+     ]
     },
     {
      "id": "AU-2(3)",
      "title": "Reviews and Updates",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AU-2"
+     ]
     },
     {
      "id": "AU-2(4)",
      "title": "Privileged Functions",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AC-6(9)"
+     ]
     },
     {
      "id": "AU-3",
@@ -859,7 +912,10 @@
     {
      "id": "AU-3(2)",
      "title": "Centralized Management of Planned Audit Record Content",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "PL-9"
+     ]
     },
     {
      "id": "AU-3(3)",
@@ -922,7 +978,10 @@
     {
      "id": "AU-6(2)",
      "title": "Automated Security Alerts",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SI-4"
+     ]
     },
     {
      "id": "AU-6(3)",
@@ -956,7 +1015,10 @@
     {
      "id": "AU-6(10)",
      "title": "Audit Level Adjustment",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AU-6"
+     ]
     },
     {
      "id": "AU-7",
@@ -976,7 +1038,10 @@
     {
      "id": "AU-7(2)",
      "title": "Automatic Sort and Search",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AU-7(1)"
+     ]
     },
     {
      "id": "AU-8",
@@ -991,12 +1056,18 @@
     {
      "id": "AU-8(1)",
      "title": "Synchronization with Authoritative Time Source",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-45(1)"
+     ]
     },
     {
      "id": "AU-8(2)",
      "title": "Secondary Authoritative Time Source",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-45(2)"
+     ]
     },
     {
      "id": "AU-9",
@@ -1060,7 +1131,10 @@
     {
      "id": "AU-10(5)",
      "title": "Digital Signatures",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SI-7"
+     ]
     },
     {
      "id": "AU-11",
@@ -1129,7 +1203,10 @@
     {
      "id": "AU-14(2)",
      "title": "Capture and Record Content",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AU-14"
+     ]
     },
     {
      "id": "AU-14(3)",
@@ -1138,7 +1215,10 @@
     {
      "id": "AU-15",
      "title": "Alternate Audit Logging Capability",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AU-5(5)"
+     ]
     },
     {
      "id": "AU-16",
@@ -1159,22 +1239,12 @@
     {
      "id": "CA-1",
      "title": "Policy and Procedures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "CA-2",
      "title": "Control Assessments",
-     "moderate": true,
-     "planned": {
-      "control": "BL-CA-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "CA-2(1)",
@@ -1202,27 +1272,42 @@
     {
      "id": "CA-3(1)",
      "title": "Unclassified National Security System Connections",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-7(25)"
+     ]
     },
     {
      "id": "CA-3(2)",
      "title": "Classified National Security System Connections",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-7(26)"
+     ]
     },
     {
      "id": "CA-3(3)",
      "title": "Unclassified Non-national Security System Connections",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-7(27)"
+     ]
     },
     {
      "id": "CA-3(4)",
      "title": "Connections to Public Networks",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-7(28)"
+     ]
     },
     {
      "id": "CA-3(5)",
      "title": "Restrictions on External System Connections",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-7(5)"
+     ]
     },
     {
      "id": "CA-3(6)",
@@ -1235,17 +1320,15 @@
     {
      "id": "CA-4",
      "title": "Security Certification",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CA-2"
+     ]
     },
     {
      "id": "CA-5",
      "title": "Plan of Action and Milestones",
-     "moderate": true,
-     "planned": {
-      "control": "BL-CA-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "CA-5(1)",
@@ -1282,7 +1365,10 @@
     {
      "id": "CA-7(2)",
      "title": "Types of Assessments",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CA-2"
+     ]
     },
     {
      "id": "CA-7(3)",
@@ -1334,12 +1420,7 @@
     {
      "id": "CM-1",
      "title": "Policy and Procedures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "CM-2",
@@ -1349,7 +1430,10 @@
     {
      "id": "CM-2(1)",
      "title": "Reviews and Updates",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CM-2"
+     ]
     },
     {
      "id": "CM-2(2)",
@@ -1364,12 +1448,18 @@
     {
      "id": "CM-2(4)",
      "title": "Unauthorized Software",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CM-7(4)"
+     ]
     },
     {
      "id": "CM-2(5)",
      "title": "Authorized Software",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CM-7(5)"
+     ]
     },
     {
      "id": "CM-2(6)",
@@ -1450,12 +1540,18 @@
     {
      "id": "CM-5(2)",
      "title": "Review System Changes",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CM-3(7)"
+     ]
     },
     {
      "id": "CM-5(3)",
      "title": "Signed Components",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CM-14"
+     ]
     },
     {
      "id": "CM-5(4)",
@@ -1472,7 +1568,10 @@
     {
      "id": "CM-5(7)",
      "title": "Automatic Implementation of Security Safeguards",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SI-7"
+     ]
     },
     {
      "id": "CM-6",
@@ -1490,12 +1589,18 @@
     {
      "id": "CM-6(3)",
      "title": "Unauthorized Change Detection",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SI-7"
+     ]
     },
     {
      "id": "CM-6(4)",
      "title": "Conformance Demonstration",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CM-4"
+     ]
     },
     {
      "id": "CM-7",
@@ -1567,7 +1672,10 @@
     {
      "id": "CM-8(5)",
      "title": "No Duplicate Accounting of Components",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CM-8"
+     ]
     },
     {
      "id": "CM-8(6)",
@@ -1626,7 +1734,10 @@
     {
      "id": "CM-11(1)",
      "title": "Alerts for Unauthorized Installations",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CM-8(3)"
+     ]
     },
     {
      "id": "CM-11(2)",
@@ -1662,12 +1773,7 @@
     {
      "id": "CP-1",
      "title": "Policy and Procedures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "CP-2",
@@ -1696,7 +1802,10 @@
     {
      "id": "CP-2(4)",
      "title": "Resume All Mission and Business Functions",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CP-2(3)"
+     ]
     },
     {
      "id": "CP-2(5)",
@@ -1767,7 +1876,10 @@
     {
      "id": "CP-5",
      "title": "Contingency Plan Update",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CP-2"
+     ]
     },
     {
      "id": "CP-6",
@@ -1825,7 +1937,10 @@
     {
      "id": "CP-7(5)",
      "title": "Equivalent Information Security Safeguards",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CP-7"
+     ]
     },
     {
      "id": "CP-7(6)",
@@ -1884,7 +1999,10 @@
     {
      "id": "CP-9(4)",
      "title": "Protection from Unauthorized Modification",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CP-9"
+     ]
     },
     {
      "id": "CP-9(5)",
@@ -1911,7 +2029,10 @@
     {
      "id": "CP-10(1)",
      "title": "Contingency Plan Testing",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CP-4"
+     ]
     },
     {
      "id": "CP-10(2)",
@@ -1930,7 +2051,10 @@
     {
      "id": "CP-10(5)",
      "title": "Failover Capability",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SI-13"
+     ]
     },
     {
      "id": "CP-10(6)",
@@ -1951,12 +2075,7 @@
     {
      "id": "IA-1",
      "title": "Policy and Procedures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "IA-2",
@@ -1976,12 +2095,18 @@
     {
      "id": "IA-2(3)",
      "title": "Local Access to Privileged Accounts",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "IA-2(1)"
+     ]
     },
     {
      "id": "IA-2(4)",
      "title": "Local Access to Non-privileged Accounts",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "IA-2(2)"
+     ]
     },
     {
      "id": "IA-2(5)",
@@ -1994,7 +2119,10 @@
     {
      "id": "IA-2(7)",
      "title": "Network Access to Non-privileged Accounts — Separate Device",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "IA-2(6)"
+     ]
     },
     {
      "id": "IA-2(8)",
@@ -2004,7 +2132,10 @@
     {
      "id": "IA-2(9)",
      "title": "Network Access to Non-privileged Accounts — Replay Resistant",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "IA-2(8)"
+     ]
     },
     {
      "id": "IA-2(10)",
@@ -2013,7 +2144,10 @@
     {
      "id": "IA-2(11)",
      "title": "Remote Access — Separate Device",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "IA-2(6)"
+     ]
     },
     {
      "id": "IA-2(12)",
@@ -2041,7 +2175,10 @@
     {
      "id": "IA-3(2)",
      "title": "Cryptographic Bidirectional Network Authentication",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "IA-3(1)"
+     ]
     },
     {
      "id": "IA-3(3)",
@@ -2068,12 +2205,18 @@
     {
      "id": "IA-4(2)",
      "title": "Supervisor Authorization",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "IA-12(1)"
+     ]
     },
     {
      "id": "IA-4(3)",
      "title": "Multiple Forms of Certification",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "IA-12(2)"
+     ]
     },
     {
      "id": "IA-4(4)",
@@ -2091,7 +2234,10 @@
     {
      "id": "IA-4(7)",
      "title": "In-person Registration",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "IA-12(4)"
+     ]
     },
     {
      "id": "IA-4(8)",
@@ -2119,12 +2265,18 @@
     {
      "id": "IA-5(3)",
      "title": "In-person or Trusted External Party Registration",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "IA-12(4)"
+     ]
     },
     {
      "id": "IA-5(4)",
      "title": "Automated Support for Password Strength Determination",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "IA-5(1)"
+     ]
     },
     {
      "id": "IA-5(5)",
@@ -2154,7 +2306,11 @@
     {
      "id": "IA-5(11)",
      "title": "Hardware Token-based Authentication",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "IA-2(1)",
+      "IA-2(2)"
+     ]
     },
     {
      "id": "IA-5(12)",
@@ -2227,7 +2383,10 @@
     {
      "id": "IA-8(3)",
      "title": "Use of FICAM-approved Products",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "IA-8(2)"
+     ]
     },
     {
      "id": "IA-8(4)",
@@ -2249,12 +2408,18 @@
     {
      "id": "IA-9(1)",
      "title": "Information Exchange",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "IA-9"
+     ]
     },
     {
      "id": "IA-9(2)",
      "title": "Transmission of Decisions",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "IA-9"
+     ]
     },
     {
      "id": "IA-10",
@@ -2326,12 +2491,7 @@
     {
      "id": "IR-1",
      "title": "Policy and Procedures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "IR-2",
@@ -2512,7 +2672,10 @@
     {
      "id": "IR-9(1)",
      "title": "Responsible Personnel",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "IR-9"
+     ]
     },
     {
      "id": "IR-9(2)",
@@ -2529,17 +2692,15 @@
     {
      "id": "IR-10",
      "title": "Integrated Information Security Analysis Team",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "IR-4(11)"
+     ]
     },
     {
      "id": "MA-1",
      "title": "Policy and Procedures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "MA-2",
@@ -2554,7 +2715,10 @@
     {
      "id": "MA-2(1)",
      "title": "Record Content",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "MA-2"
+     ]
     },
     {
      "id": "MA-2(2)",
@@ -2614,7 +2778,11 @@
     {
      "id": "MA-4(2)",
      "title": "Document Nonlocal Maintenance",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "MA-1",
+      "MA-4"
+     ]
     },
     {
      "id": "MA-4(3)",
@@ -2695,12 +2863,7 @@
     {
      "id": "MP-1",
      "title": "Policy and Procedures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "MP-2",
@@ -2715,12 +2878,18 @@
     {
      "id": "MP-2(1)",
      "title": "Automated Restricted Access",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "MP-4(2)"
+     ]
     },
     {
      "id": "MP-2(2)",
      "title": "Cryptographic Protection",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-28(1)"
+     ]
     },
     {
      "id": "MP-3",
@@ -2745,7 +2914,10 @@
     {
      "id": "MP-4(1)",
      "title": "Cryptographic Protection",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-28(1)"
+     ]
     },
     {
      "id": "MP-4(2)",
@@ -2764,12 +2936,18 @@
     {
      "id": "MP-5(1)",
      "title": "Protection Outside of Controlled Areas",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "MP-5"
+     ]
     },
     {
      "id": "MP-5(2)",
      "title": "Documentation of Activities",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "MP-5"
+     ]
     },
     {
      "id": "MP-5(3)",
@@ -2778,7 +2956,10 @@
     {
      "id": "MP-5(4)",
      "title": "Cryptographic Protection",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-28(1)"
+     ]
     },
     {
      "id": "MP-6",
@@ -2805,17 +2986,26 @@
     {
      "id": "MP-6(4)",
      "title": "Controlled Unclassified Information",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "MP-6"
+     ]
     },
     {
      "id": "MP-6(5)",
      "title": "Classified Information",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "MP-6"
+     ]
     },
     {
      "id": "MP-6(6)",
      "title": "Media Destruction",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "MP-6"
+     ]
     },
     {
      "id": "MP-6(7)",
@@ -2838,7 +3028,10 @@
     {
      "id": "MP-7(1)",
      "title": "Prohibit Use Without Owner",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "MP-7"
+     ]
     },
     {
      "id": "MP-7(2)",
@@ -2867,12 +3060,7 @@
     {
      "id": "PE-1",
      "title": "Policy and Procedures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PE-2",
@@ -2929,7 +3117,10 @@
     {
      "id": "PE-3(6)",
      "title": "Facility Penetration Testing",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CA-8"
+     ]
     },
     {
      "id": "PE-3(7)",
@@ -2962,7 +3153,10 @@
     {
      "id": "PE-5(1)",
      "title": "Access to Output by Authorized Individuals",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "PE-5"
+     ]
     },
     {
      "id": "PE-5(2)",
@@ -2971,7 +3165,10 @@
     {
      "id": "PE-5(3)",
      "title": "Marking Output Devices",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "PE-22"
+     ]
     },
     {
      "id": "PE-6",
@@ -3003,7 +3200,11 @@
     {
      "id": "PE-7",
      "title": "Visitor Control",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "PE-2",
+      "PE-3"
+     ]
     },
     {
      "id": "PE-8",
@@ -3022,7 +3223,10 @@
     {
      "id": "PE-8(2)",
      "title": "Physical Access Records",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "PE-2"
+     ]
     },
     {
      "id": "PE-8(3)",
@@ -3059,7 +3263,10 @@
     {
      "id": "PE-10(1)",
      "title": "Accidental and Unauthorized Activation",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "PE-10"
+     ]
     },
     {
      "id": "PE-11",
@@ -3115,7 +3322,10 @@
     {
      "id": "PE-13(3)",
      "title": "Automatic Fire Suppression",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "PE-13(2)"
+     ]
     },
     {
      "id": "PE-13(4)",
@@ -3180,7 +3390,10 @@
     {
      "id": "PE-18(1)",
      "title": "Facility Site",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "PE-23"
+     ]
     },
     {
      "id": "PE-19",
@@ -3214,32 +3427,39 @@
     {
      "id": "PL-2",
      "title": "System Security and Privacy Plans",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PL-2(1)",
      "title": "Concept of Operations",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "PL-7"
+     ]
     },
     {
      "id": "PL-2(2)",
      "title": "Functional Architecture",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "PL-8"
+     ]
     },
     {
      "id": "PL-2(3)",
      "title": "Plan and Coordinate with Other Organizational Entities",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "PL-2"
+     ]
     },
     {
      "id": "PL-3",
      "title": "System Security Plan Update",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "PL-2"
+     ]
     },
     {
      "id": "PL-4",
@@ -3254,12 +3474,18 @@
     {
      "id": "PL-5",
      "title": "Privacy Impact Assessment",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "RA-8"
+     ]
     },
     {
      "id": "PL-6",
      "title": "Security-related Activity Planning",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "PL-2"
+     ]
     },
     {
      "id": "PL-7",
@@ -3290,22 +3516,12 @@
     {
      "id": "PL-10",
      "title": "Baseline Selection",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PL-11",
      "title": "Baseline Tailoring",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PM-1",
@@ -3458,12 +3674,7 @@
     {
      "id": "PS-1",
      "title": "Policy and Procedures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PS-2",
@@ -3542,7 +3753,10 @@
     {
      "id": "PS-6(1)",
      "title": "Information Requiring Special Protection",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "PS-3"
+     ]
     },
     {
      "id": "PS-6(2)",
@@ -3669,12 +3883,7 @@
     {
      "id": "RA-1",
      "title": "Policy and Procedures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "RA-2",
@@ -3720,7 +3929,10 @@
     {
      "id": "RA-4",
      "title": "Risk Assessment Update",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "RA-3"
+     ]
     },
     {
      "id": "RA-5",
@@ -3730,7 +3942,10 @@
     {
      "id": "RA-5(1)",
      "title": "Update Tool Capability",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "RA-5"
+     ]
     },
     {
      "id": "RA-5(2)",
@@ -3757,7 +3972,10 @@
     {
      "id": "RA-5(7)",
      "title": "Automated Detection and Notification of Unauthorized Components",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CM-8"
+     ]
     },
     {
      "id": "RA-5(8)",
@@ -3766,7 +3984,10 @@
     {
      "id": "RA-5(9)",
      "title": "Penetration Testing and Analyses",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CA-8"
+     ]
     },
     {
      "id": "RA-5(10)",
@@ -3812,12 +4033,7 @@
     {
      "id": "SA-1",
      "title": "Policy and Procedures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SA-2",
@@ -3878,7 +4094,10 @@
     {
      "id": "SA-4(4)",
      "title": "Assignment of Components to Systems",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CM-8(9)"
+     ]
     },
     {
      "id": "SA-4(5)",
@@ -3927,37 +4146,60 @@
     {
      "id": "SA-5(1)",
      "title": "Functional Properties of Security Controls",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SA-4(1)"
+     ]
     },
     {
      "id": "SA-5(2)",
      "title": "Security-relevant External System Interfaces",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SA-4(2)"
+     ]
     },
     {
      "id": "SA-5(3)",
      "title": "High-level Design",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SA-4(2)"
+     ]
     },
     {
      "id": "SA-5(4)",
      "title": "Low-level Design",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SA-4(2)"
+     ]
     },
     {
      "id": "SA-5(5)",
      "title": "Source Code",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SA-4(2)"
+     ]
     },
     {
      "id": "SA-6",
      "title": "Software Usage Restrictions",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CM-10",
+      "SI-7"
+     ]
     },
     {
      "id": "SA-7",
      "title": "User-installed Software",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CM-11",
+      "SI-7"
+     ]
     },
     {
      "id": "SA-8",
@@ -4221,97 +4463,156 @@
     {
      "id": "SA-12",
      "title": "Supply Chain Protection",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "the SR family"
+     ]
     },
     {
      "id": "SA-12(1)",
      "title": "Acquisition Strategies / Tools / Methods",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-5"
+     ]
     },
     {
      "id": "SA-12(2)",
      "title": "Supplier Reviews",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-6"
+     ]
     },
     {
      "id": "SA-12(3)",
      "title": "Trusted Shipping and Warehousing",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-3"
+     ]
     },
     {
      "id": "SA-12(4)",
      "title": "Diversity of Suppliers",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-3(1)"
+     ]
     },
     {
      "id": "SA-12(5)",
      "title": "Limitation of Harm",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-3(2)"
+     ]
     },
     {
      "id": "SA-12(6)",
      "title": "Minimizing Procurement Time",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-5(1)"
+     ]
     },
     {
      "id": "SA-12(7)",
      "title": "Assessments Prior to Selection / Acceptance / Update",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-5(2)"
+     ]
     },
     {
      "id": "SA-12(8)",
      "title": "Use of All-source Intelligence",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "RA-3(2)"
+     ]
     },
     {
      "id": "SA-12(9)",
      "title": "Operations Security",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-7"
+     ]
     },
     {
      "id": "SA-12(10)",
      "title": "Validate as Genuine and Not Altered",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-4(3)"
+     ]
     },
     {
      "id": "SA-12(11)",
      "title": "Penetration Testing / Analysis of Elements, Processes, and Actors",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-6(1)"
+     ]
     },
     {
      "id": "SA-12(12)",
      "title": "Inter-organizational Agreements",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-8"
+     ]
     },
     {
      "id": "SA-12(13)",
      "title": "Critical Information System Components",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "MA-6",
+      "RA-9"
+     ]
     },
     {
      "id": "SA-12(14)",
      "title": "Identity and Traceability",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-4(1)",
+      "SR-4(2)"
+     ]
     },
     {
      "id": "SA-12(15)",
      "title": "Processes to Address Weaknesses or Deficiencies",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-3"
+     ]
     },
     {
      "id": "SA-13",
      "title": "Trustworthiness",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SA-8"
+     ]
     },
     {
      "id": "SA-14",
      "title": "Criticality Analysis",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "RA-9"
+     ]
     },
     {
      "id": "SA-14(1)",
      "title": "Critical Components with No Viable Alternative Sourcing",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SA-20"
+     ]
     },
     {
      "id": "SA-15",
@@ -4334,7 +4635,10 @@
     {
      "id": "SA-15(4)",
      "title": "Threat Modeling and Vulnerability Analysis",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SA-11(2)"
+     ]
     },
     {
      "id": "SA-15(5)",
@@ -4355,7 +4659,10 @@
     {
      "id": "SA-15(9)",
      "title": "Use of Live Data",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SA-3(2)"
+     ]
     },
     {
      "id": "SA-15(10)",
@@ -4420,42 +4727,66 @@
     {
      "id": "SA-18",
      "title": "Tamper Resistance and Detection",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-9"
+     ]
     },
     {
      "id": "SA-18(1)",
      "title": "Multiple Phases of System Development Life Cycle",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-9(1)"
+     ]
     },
     {
      "id": "SA-18(2)",
      "title": "Inspection of Systems or Components",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-10"
+     ]
     },
     {
      "id": "SA-19",
      "title": "Component Authenticity",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-11"
+     ]
     },
     {
      "id": "SA-19(1)",
      "title": "Anti-counterfeit Training",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-11(1)"
+     ]
     },
     {
      "id": "SA-19(2)",
      "title": "Configuration Control for Component Service and Repair",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-11(2)"
+     ]
     },
     {
      "id": "SA-19(3)",
      "title": "Component Disposal",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-12"
+     ]
     },
     {
      "id": "SA-19(4)",
      "title": "Anti-counterfeit Scanning",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-11(3)"
+     ]
     },
     {
      "id": "SA-20",
@@ -4468,7 +4799,10 @@
     {
      "id": "SA-21(1)",
      "title": "Validation of Screening",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SA-21"
+     ]
     },
     {
      "id": "SA-22",
@@ -4483,7 +4817,10 @@
     {
      "id": "SA-22(1)",
      "title": "Alternative Sources for Continued Support",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SA-22"
+     ]
     },
     {
      "id": "SA-23",
@@ -4496,12 +4833,7 @@
     {
      "id": "SC-1",
      "title": "Policy and Procedures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SC-2",
@@ -4558,7 +4890,10 @@
     {
      "id": "SC-4(1)",
      "title": "Security Levels",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-4"
+     ]
     },
     {
      "id": "SC-4(2)",
@@ -4603,12 +4938,18 @@
     {
      "id": "SC-7(1)",
      "title": "Physically Separated Subnetworks",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-7"
+     ]
     },
     {
      "id": "SC-7(2)",
      "title": "Public Access",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-7"
+     ]
     },
     {
      "id": "SC-7(3)",
@@ -4628,7 +4969,10 @@
     {
      "id": "SC-7(6)",
      "title": "Response to Recognized Failures",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-7(18)"
+     ]
     },
     {
      "id": "SC-7(7)",
@@ -4753,7 +5097,10 @@
     {
      "id": "SC-9",
      "title": "Transmission Confidentiality",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-8"
+     ]
     },
     {
      "id": "SC-10",
@@ -4793,12 +5140,18 @@
     {
      "id": "SC-12(4)",
      "title": "PKI Certificates",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-12(3)"
+     ]
     },
     {
      "id": "SC-12(5)",
      "title": "PKI Certificates / Hardware Tokens",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-12(3)"
+     ]
     },
     {
      "id": "SC-12(6)",
@@ -4812,27 +5165,50 @@
     {
      "id": "SC-13(1)",
      "title": "FIPS-validated Cryptography",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-13"
+     ]
     },
     {
      "id": "SC-13(2)",
      "title": "NSA-approved Cryptography",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-13"
+     ]
     },
     {
      "id": "SC-13(3)",
      "title": "Individuals Without Formal Access Approvals",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-13"
+     ]
     },
     {
      "id": "SC-13(4)",
      "title": "Digital Signatures",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-13"
+     ]
     },
     {
      "id": "SC-14",
      "title": "Public Access Protections",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AC-2",
+      "AC-3",
+      "AC-5",
+      "AC-6",
+      "SI-10",
+      "SI-3",
+      "SI-4",
+      "SI-5",
+      "SI-7"
+     ]
     },
     {
      "id": "SC-15",
@@ -4851,7 +5227,10 @@
     {
      "id": "SC-15(2)",
      "title": "Blocking Inbound and Outbound Communications Traffic",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-7"
+     ]
     },
     {
      "id": "SC-15(3)",
@@ -4935,7 +5314,10 @@
     {
      "id": "SC-20(1)",
      "title": "Child Subspaces",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-20"
+     ]
     },
     {
      "id": "SC-20(2)",
@@ -4954,7 +5336,10 @@
     {
      "id": "SC-21(1)",
      "title": "Data Origin and Integrity",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-21"
+     ]
     },
     {
      "id": "SC-22",
@@ -4983,7 +5368,10 @@
     {
      "id": "SC-23(2)",
      "title": "User-initiated Logouts and Message Displays",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AC-12(1)"
+     ]
     },
     {
      "id": "SC-23(3)",
@@ -4992,7 +5380,10 @@
     {
      "id": "SC-23(4)",
      "title": "Unique Session Identifiers with Randomization",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-23(3)"
+     ]
     },
     {
      "id": "SC-23(5)",
@@ -5013,7 +5404,10 @@
     {
      "id": "SC-26(1)",
      "title": "Detection of Malicious Code",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-35"
+     ]
     },
     {
      "id": "SC-27",
@@ -5052,7 +5446,10 @@
     {
      "id": "SC-30(1)",
      "title": "Virtualization Techniques",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-29(1)"
+     ]
     },
     {
      "id": "SC-30(2)",
@@ -5097,7 +5494,10 @@
     {
      "id": "SC-33",
      "title": "Transmission Preparation Integrity",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-8"
+     ]
     },
     {
      "id": "SC-34",
@@ -5114,7 +5514,10 @@
     {
      "id": "SC-34(3)",
      "title": "Hardware-based Protection",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-51"
+     ]
     },
     {
      "id": "SC-35",
@@ -5201,7 +5604,10 @@
     {
      "id": "SC-42(3)",
      "title": "Prohibit Use of Devices",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SC-42"
+     ]
     },
     {
      "id": "SC-42(4)",
@@ -5262,12 +5668,7 @@
     {
      "id": "SI-1",
      "title": "Policy and Procedures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SI-2",
@@ -5277,7 +5678,10 @@
     {
      "id": "SI-2(1)",
      "title": "Central Management",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "PL-9"
+     ]
     },
     {
      "id": "SI-2(2)",
@@ -5317,17 +5721,26 @@
     {
      "id": "SI-3(1)",
      "title": "Central Management",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "PL-9"
+     ]
     },
     {
      "id": "SI-3(2)",
      "title": "Automatic Updates",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SI-3"
+     ]
     },
     {
      "id": "SI-3(3)",
      "title": "Non-privileged Users",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AC-6(10)"
+     ]
     },
     {
      "id": "SI-3(4)",
@@ -5336,7 +5749,10 @@
     {
      "id": "SI-3(5)",
      "title": "Portable Storage Devices",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "MP-7"
+     ]
     },
     {
      "id": "SI-3(6)",
@@ -5345,7 +5761,10 @@
     {
      "id": "SI-3(7)",
      "title": "Nonsignature-based Detection",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SI-3"
+     ]
     },
     {
      "id": "SI-3(8)",
@@ -5354,7 +5773,10 @@
     {
      "id": "SI-3(9)",
      "title": "Authenticate Remote Commands",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AC-17(10)"
+     ]
     },
     {
      "id": "SI-3(10)",
@@ -5391,7 +5813,10 @@
     {
      "id": "SI-4(6)",
      "title": "Restrict Non-privileged Users",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AC-6(10)"
+     ]
     },
     {
      "id": "SI-4(7)",
@@ -5400,7 +5825,10 @@
     {
      "id": "SI-4(8)",
      "title": "Protection of Monitoring Information",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SI-4"
+     ]
     },
     {
      "id": "SI-4(9)",
@@ -5491,7 +5919,10 @@
     {
      "id": "SI-6(1)",
      "title": "Notification of Failed Security Tests",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SI-6"
+     ]
     },
     {
      "id": "SI-6(2)",
@@ -5527,7 +5958,10 @@
     {
      "id": "SI-7(4)",
      "title": "Tamper-evident Packaging",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SR-9"
+     ]
     },
     {
      "id": "SI-7(5)",
@@ -5557,7 +5991,10 @@
     {
      "id": "SI-7(11)",
      "title": "Confined Environments with Limited Privileges",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CM-7(6)"
+     ]
     },
     {
      "id": "SI-7(12)",
@@ -5566,12 +6003,18 @@
     {
      "id": "SI-7(13)",
      "title": "Code Execution in Protected Environments",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CM-7(7)"
+     ]
     },
     {
      "id": "SI-7(14)",
      "title": "Binary or Machine Executable Code",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "CM-7(8)"
+     ]
     },
     {
      "id": "SI-7(15)",
@@ -5598,7 +6041,10 @@
     {
      "id": "SI-8(1)",
      "title": "Central Management",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "PL-9"
+     ]
     },
     {
      "id": "SI-8(2)",
@@ -5612,7 +6058,13 @@
     {
      "id": "SI-9",
      "title": "Information Input Restrictions",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "AC-2",
+      "AC-3",
+      "AC-5",
+      "AC-6"
+     ]
     },
     {
      "id": "SI-10",
@@ -5686,7 +6138,10 @@
     {
      "id": "SI-13(2)",
      "title": "Time Limit on Process Execution Without Supervision",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "SI-7(16)"
+     ]
     },
     {
      "id": "SI-13(3)",
@@ -5813,12 +6268,7 @@
     {
      "id": "SR-1",
      "title": "Policy and Procedures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SR-2",
@@ -5970,7 +6420,8 @@
       "action": "new"
      }
     }
-   ]
+   ],
+   "listed": 1196
   },
   "nist_800_171_r3": {
    "name": "NIST SP 800-171 Rev. 3",
@@ -6073,13 +6524,16 @@
     {
      "id": "03.01.13",
      "title": "03.01.13",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "03.13.08"
+     ]
     },
     {
      "id": "03.01.14",
      "title": "03.01.14",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.01.12"
      ]
     },
@@ -6087,7 +6541,7 @@
      "id": "03.01.15",
      "title": "03.01.15",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.01.12"
      ]
     },
@@ -6104,7 +6558,7 @@
      "id": "03.01.17",
      "title": "03.01.17",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.01.16"
      ]
     },
@@ -6121,7 +6575,7 @@
      "id": "03.01.19",
      "title": "03.01.19",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.01.18"
      ]
     },
@@ -6138,7 +6592,7 @@
      "id": "03.01.21",
      "title": "03.01.21",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.01.20"
      ]
     },
@@ -6173,7 +6627,7 @@
      "id": "03.02.03",
      "title": "03.02.03",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.02.01"
      ]
     },
@@ -6238,7 +6692,7 @@
      "id": "03.03.09",
      "title": "03.03.09",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.03.08"
      ]
     },
@@ -6280,7 +6734,7 @@
      "id": "03.04.07",
      "title": "03.04.07",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.04.06",
       "03.04.08"
      ]
@@ -6297,7 +6751,14 @@
     {
      "id": "03.04.09",
      "title": "03.04.09",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "03.01.05",
+      "03.01.06",
+      "03.01.07",
+      "03.04.08",
+      "03.12.03"
+     ]
     },
     {
      "id": "03.04.10",
@@ -6389,7 +6850,7 @@
      "id": "03.05.10",
      "title": "03.05.10",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.05.07"
      ]
     },
@@ -6450,7 +6911,7 @@
      "id": "03.07.02",
      "title": "03.07.02",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.07.04",
       "03.07.06"
      ]
@@ -6459,7 +6920,7 @@
      "id": "03.07.03",
      "title": "03.07.03",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.08.03"
      ]
     },
@@ -6539,7 +7000,7 @@
      "id": "03.08.06",
      "title": "03.08.06",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.13.08"
      ]
     },
@@ -6556,7 +7017,7 @@
      "id": "03.08.08",
      "title": "03.08.08",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.08.07"
      ]
     },
@@ -6604,7 +7065,7 @@
      "id": "03.10.03",
      "title": "03.10.03",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.10.07"
      ]
     },
@@ -6612,7 +7073,7 @@
      "id": "03.10.04",
      "title": "03.10.04",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.10.07"
      ]
     },
@@ -6620,7 +7081,7 @@
      "id": "03.10.05",
      "title": "03.10.05",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.10.07"
      ]
     },
@@ -6668,7 +7129,7 @@
      "id": "03.11.03",
      "title": "03.11.03",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.11.02"
      ]
     },
@@ -6683,21 +7144,11 @@
     },
     {
      "id": "03.12.01",
-     "title": "Security Assessment",
-     "planned": {
-      "control": "BL-CA-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Security Assessment"
     },
     {
      "id": "03.12.02",
-     "title": "Plan of Action and Milestones",
-     "planned": {
-      "control": "BL-CA-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Plan of Action and Milestones"
     },
     {
      "id": "03.12.03",
@@ -6707,7 +7158,7 @@
      "id": "03.12.04",
      "title": "03.12.04",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.15.02"
      ]
     },
@@ -6737,7 +7188,16 @@
     {
      "id": "03.13.03",
      "title": "03.13.03",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "03.01.01",
+      "03.01.02",
+      "03.01.03",
+      "03.01.04",
+      "03.01.05",
+      "03.01.06",
+      "03.01.07"
+     ]
     },
     {
      "id": "03.13.04",
@@ -6752,7 +7212,7 @@
      "id": "03.13.05",
      "title": "03.13.05",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.13.01"
      ]
     },
@@ -6768,7 +7228,12 @@
     {
      "id": "03.13.07",
      "title": "03.13.07",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "03.01.12",
+      "03.04.02",
+      "03.04.06"
+     ]
     },
     {
      "id": "03.13.08",
@@ -6827,7 +7292,7 @@
      "id": "03.13.16",
      "title": "03.13.16",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.13.08"
      ]
     },
@@ -6857,14 +7322,17 @@
      "id": "03.14.04",
      "title": "03.14.04",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.14.02"
      ]
     },
     {
      "id": "03.14.05",
      "title": "03.14.05",
-     "withdrawn": true
+     "withdrawn": true,
+     "replaced_by": [
+      "03.14.02"
+     ]
     },
     {
      "id": "03.14.06",
@@ -6874,7 +7342,7 @@
      "id": "03.14.07",
      "title": "03.14.07",
      "withdrawn": true,
-     "incorporated_into": [
+     "replaced_by": [
       "03.14.06"
      ]
     },
@@ -6958,7 +7426,8 @@
       "action": "new"
      }
     }
-   ]
+   ],
+   "listed": 130
   },
   "iso_27001_2022": {
    "name": "ISO/IEC 27001:2022 Annex A",
@@ -7208,21 +7677,11 @@
     },
     {
      "id": "A.5.35",
-     "title": "Independent review of information security",
-     "planned": {
-      "control": "BL-CA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Independent review of information security"
     },
     {
      "id": "A.5.36",
-     "title": "Compliance with policies, rules and standards for information security",
-     "planned": {
-      "control": "BL-CA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Compliance with policies, rules and standards for information security"
     },
     {
      "id": "A.5.37",
@@ -7657,12 +8116,13 @@
       "action": "new"
      }
     }
-   ]
+   ],
+   "listed": 93
   },
   "soc2_tsc": {
    "name": "AICPA Trust Services Criteria 2017 (2022 points of focus)",
    "source": "TSC numbering; titles abbreviated",
-   "counted": "common criteria; the optional categories (A, C, PI, P) are listed but counted separately",
+   "counted": "common criteria CC1-CC9; the optional categories (A, C, PI, P) are listed, and a mapping to them is checked, but they are not counted",
    "requirements": [
     {
      "id": "CC1.1",
@@ -7758,12 +8218,7 @@
     },
     {
      "id": "CC4.2",
-     "title": "Deficiencies communicated",
-     "planned": {
-      "control": "BL-CA-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Deficiencies communicated"
     },
     {
      "id": "CC5.1",
@@ -8006,12 +8461,13 @@
      "title": "Inquiries, complaints and disputes",
      "optional_category": true
     }
-   ]
+   ],
+   "listed": 61
   },
   "hipaa_security_rule": {
    "name": "HIPAA Security Rule, 45 CFR 164 Subpart C",
-   "source": "45 CFR 164.308, .310, .312 and .316",
-   "counted": "standards and implementation specifications; a mapping to a standard's paragraph counts for its (i) paragraph",
+   "source": "45 CFR 164.308, .310, .312, .314 and .316",
+   "counted": "standards and implementation specifications; a crosswalk reference to a standard by its paragraph (for example 164.308(a)(3)) counts for the paragraph that holds its text, listed under aliases",
    "requirements": [
     {
      "id": "164.308(a)(1)(i)",
@@ -8091,6 +8547,15 @@
     {
      "id": "164.308(a)(4)(i)",
      "title": "Information access management"
+    },
+    {
+     "id": "164.308(a)(4)(ii)(A)",
+     "title": "Isolating health care clearinghouse functions",
+     "planned": {
+      "control": "BL-SC-03",
+      "kind": "judgment",
+      "action": "new"
+     }
     },
     {
      "id": "164.308(a)(4)(ii)(B)",
@@ -8209,6 +8674,15 @@
     {
      "id": "164.308(b)(1)",
      "title": "Business associate contracts",
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.308(b)(3)",
+     "title": "Written contract or other arrangement",
      "planned": {
       "control": "BL-SR-01",
       "kind": "judgment",
@@ -8402,6 +8876,60 @@
      "title": "Encryption"
     },
     {
+     "id": "164.314(a)(1)",
+     "title": "Business associate contracts or other arrangements",
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.314(a)(2)(i)",
+     "title": "Business associate contracts",
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.314(a)(2)(ii)",
+     "title": "Other arrangements",
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.314(a)(2)(iii)",
+     "title": "Business associate contracts with subcontractors",
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.314(b)(1)",
+     "title": "Requirements for group health plans",
+     "planned": {
+      "control": "BL-PL-04",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
+     "id": "164.314(b)(2)",
+     "title": "Implementation specifications (group health plans)",
+     "planned": {
+      "control": "BL-PL-04",
+      "kind": "judgment",
+      "action": "new"
+     }
+    },
+    {
      "id": "164.316(a)",
      "title": "Policies and procedures"
     },
@@ -8420,23 +8948,22 @@
     },
     {
      "id": "164.316(b)(2)(ii)",
-     "title": "Availability",
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Availability"
     },
     {
      "id": "164.316(b)(2)(iii)",
-     "title": "Updates",
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Updates"
     }
-   ]
+   ],
+   "aliases": {
+    "164.308(a)(1)": "164.308(a)(1)(i)",
+    "164.308(a)(3)": "164.308(a)(3)(i)",
+    "164.308(a)(4)": "164.308(a)(4)(i)",
+    "164.308(a)(5)": "164.308(a)(5)(i)",
+    "164.308(a)(6)": "164.308(a)(6)(i)",
+    "164.308(a)(7)": "164.308(a)(7)(i)"
+   },
+   "listed": 65
   },
   "iso_42001": {
    "name": "ISO/IEC 42001:2023 Annex A",
@@ -8685,7 +9212,8 @@
       "action": "new"
      }
     }
-   ]
+   ],
+   "listed": 38
   },
   "nist_ai_rmf": {
    "name": "NIST AI RMF 1.0 (AI 100-1)",
@@ -9230,7 +9758,8 @@
      "id": "MANAGE 4.3",
      "title": ""
     }
-   ]
+   ],
+   "listed": 72
   }
  }
 }

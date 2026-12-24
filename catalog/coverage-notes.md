@@ -9,7 +9,14 @@ self-test (gate 18) fails if:
   replaced it);
 - a counted requirement has no mapping and no planned home;
 - a requirement is planned for a control that now exists but does not map it; or
-- `coverage.json` is not what the crosswalk gives now.
+- `coverage.json` is not what the crosswalk gives now;
+- a framework's list does not hold the number of requirements its source has (pinned in
+  `tools/coverage.py`, so a deleted requirement is caught);
+- a mapped requirement still carries a plan, or a plan's action is not `new` or `extend`, or
+  extends a control that does not exist.
+
+A mapping to a withdrawn requirement is refused with what replaced it, as NIST's catalogs
+record it (`replaced_by`).
 
 So Baseline cannot quietly lose track of a requirement, and a new control cannot ship
 without its mappings being accounted for.
@@ -22,7 +29,7 @@ without its mappings being accounted for.
 | NIST SP 800-171 r3 | requirements not withdrawn | NIST's OSCAL catalog |
 | ISO/IEC 27001:2022 | Annex A controls | Annex A numbering; titles abbreviated |
 | SOC 2 (TSC 2017) | common criteria CC1–CC9; the optional categories (A, C, PI, P) are listed but not counted | TSC numbering; titles abbreviated |
-| HIPAA Security Rule | standards and implementation specifications, incl. §164.316 | 45 CFR 164.308–.316 |
+| HIPAA Security Rule | standards and implementation specifications; a standard named by its paragraph counts through `aliases` | 45 CFR 164.308, .310, .312, .314 and .316 |
 | ISO/IEC 42001:2023 | Annex A controls | Annex A numbering; titles abbreviated |
 | NIST AI RMF 1.0 | subcategories | AI 100-1 numbering; titles to be added |
 

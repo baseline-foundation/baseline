@@ -138,7 +138,7 @@
       "status": "implemented"
     },
     "BL-PL-02": {
-      "statement": "Partially implemented. evidence/policy-index.json maps each of the 18 SP 800-53 control families to its policy and procedures and records the maintainer's approval. Three families are covered: incident response (SECURITY.md), configuration management (CONTRIBUTING.md) and system development (CONTRIBUTING.md and AI-USE.md). Four do not apply and say why: physical, maintenance, media and personnel. The other eleven have no policy yet; the check lists them, and that list is the work still to do.",
+      "statement": "Partially implemented. evidence/policy-index.json maps each of the 18 control families in SP 800-53's moderate baseline to its policy and procedures, with the maintainer's approval, or says why the family does not apply. Two families have a policy: incident response (SECURITY.md, which covers reporting and the security event register but not yet containment, recovery or notification) and system development (CONTRIBUTING.md and AI-USE.md, which cover how the tooling is built but not how services are acquired). Four do not apply and say why: physical, maintenance, media and personnel. The other twelve have no policy yet; the check lists them, and that list is the work still to do.",
       "responsible_role": "maintainer",
       "status": "partial"
     },
@@ -190,7 +190,7 @@
       "status": "planned"
     },
     "BL-CA-02": {
-      "statement": "Partially implemented. The Foundation is assessed by the reference validator on every change to main and weekly, and the record is published with each release; every open finding has an owner and a due date, and the check reads the last published record. No one independent of the work has reviewed the Foundation's security: the reviews of each release are by separate AI agents, which are not independent of the organization that runs them.",
+      "statement": "Partially implemented. The reference validator assesses the Foundation on every change to main and weekly in CI, against the last published record, which is committed in the repository and regenerated with each release; every open finding in it has an owner and a due date. No one independent of the work has reviewed the Foundation's security: the reviews of each release are by separate AI agents, which are not independent of the organization that runs them.",
       "responsible_role": "maintainer",
       "status": "partial"
     }

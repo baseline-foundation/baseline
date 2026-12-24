@@ -22,31 +22,36 @@
 # It reads what the plan says, not whether it is true: that is what the other checks test.
 set -uo pipefail
 command -v python3 >/dev/null 2>&1 || { echo "INCONCLUSIVE: python3 not on PATH"; exit 2; }
-scope="${BASELINE_SCOPE:-}"
+home="${BASELINE_HOME:-}"
+[ -n "$home" ] || home="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"   # never the target's own tools
+# The scope file this run uses. Set but missing (a mistyped --scope) is a failure: the
+# plan the run was told to use does not exist, whatever else is lying in the repository.
+scope="${BASELINE_SCOPE-baseline-scope.json}"
 [ -n "$scope" ] || scope=baseline-scope.json
-crosswalk="${BASELINE_CROSSWALK:-${BASELINE_HOME:-.}/catalog/crosswalk.json}"
+crosswalk="${BASELINE_CROSSWALK:-$home/catalog/crosswalk.json}"
 if [ ! -f "$scope" ]; then
-  echo "FAIL: no scope file ($scope), so there is no security plan: no boundary, no categorization, no statement for any control"
+  echo "FAIL: no scope file ($(basename "$scope")), so there is no security plan: no boundary, no categorization, no statement for any control"
   exit 1
 fi
 if [ ! -f "$crosswalk" ]; then
-  echo "INCONCLUSIVE: the crosswalk ($crosswalk) is not readable, so the plan cannot be compared with the control set"
+  echo "INCONCLUSIVE: the crosswalk ($(basename "$crosswalk")) is not readable, so the plan cannot be compared with the control set"
   exit 2
 fi
-python3 -I - "$scope" "$crosswalk" "${BASELINE_HOME:-.}" <<'PY'
+python3 -I - "$scope" "$crosswalk" "$home" <<'PY'
 import os, sys
 scope_path, crosswalk_path, home = sys.argv[1], sys.argv[2], sys.argv[3]
 sys.path.insert(0, os.path.join(home, "tools", "checks"))
 import _records as R
-R.fail_on_error(scope_path)
+shown = os.path.relpath(scope_path) if not os.path.relpath(scope_path).startswith("..") else os.path.basename(scope_path)
+R.fail_on_error(shown)
 
-scope = R.load(scope_path)
-crosswalk = R.load(crosswalk_path)
+scope = R.load(scope_path, shown)
+crosswalk = R.load(crosswalk_path, os.path.basename(crosswalk_path))
 if not isinstance(scope, dict):
-    print(f"FAIL: {scope_path} is not a scope object"); sys.exit(1)
+    print(f"FAIL: {shown} is not a scope object"); sys.exit(1)
 controls = [c.get("id") for c in (crosswalk.get("controls") or []) if isinstance(c, dict)]
 if not controls:
-    print(f"INCONCLUSIVE: {crosswalk_path} lists no controls"); sys.exit(2)
+    print(f"INCONCLUSIVE: {os.path.basename(crosswalk_path)} lists no controls"); sys.exit(2)
 problems = []
 LEVELS = {"low", "moderate", "high"}
 OBJECTIVES = ("security-objective-confidentiality", "security-objective-integrity", "security-objective-availability")
@@ -111,7 +116,7 @@ for cid in sorted((set(impl) | set(na)) - set(controls)):
     if not cid.startswith("$"):
         problems.append(f"{cid}: stated in the scope file but not a control in the crosswalk")
 
-R.finish(problems, [], f"the security plan ({scope_path})",
+R.finish(problems, [], f"the security plan ({shown})",
          f"the security plan states all {len(controls)} controls: {stated} with an implementation statement and "
          f"an owner, {scoped_out} scoped out with a reason; boundary, categorization, components and roles are set")
 PY

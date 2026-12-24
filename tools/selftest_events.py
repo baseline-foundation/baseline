@@ -273,6 +273,27 @@ def modified(d):
 
 expect("evidence staged but never committed", register(with_(C, "closure.evidence", ["evidence/staged.txt"])), 1, after=staged_only)
 expect("evidence changed since it was committed", register(C), 1, after=modified)
+
+
+def sub_repo_modified(d):
+    os.makedirs(os.path.join(d, "sub", "evidence"))
+    shutil.copy(os.path.join(d, REG), os.path.join(d, "sub", REG))
+    shutil.copy(os.path.join(d, "evidence", "ev-1.txt"), os.path.join(d, "sub", "evidence", "ev-1.txt"))
+    for a in (["add", "-A"], ["commit", "-qm", "sub"]):
+        subprocess.run(["git", "-c", "user.email=t@t", "-c", "user.name=t", *a], cwd=d, check=True, capture_output=True)
+    open(os.path.join(d, "sub", "evidence", "ev-1.txt"), "a").write("changed after the commit\n")
+
+
+def in_sub(reg, after):
+    d = repo({"evidence/ev-1.txt": "run log\n", REG: json.dumps(reg)})
+    after(d)
+    return subprocess.run(["bash", SCRIPT], cwd=os.path.join(d, "sub"), capture_output=True, text=True,
+                          env={**os.environ, "BASELINE_HOME": HOME})
+
+
+count += 1
+if in_sub(register(C), sub_repo_modified).returncode != 1:
+    problems.append("in a subfolder: evidence changed since its commit passed")
 for label, ref in (("a space in the host", "https://a b"), ("a host of -", "https://-"), ("a host of .", "https://."),
                    ("an out-of-range port", "https://example.org:99999"), ("credentials", "https://user:pw@example.org/x"),
                    ("a trailing slash on a file", "evidence/ev-1.txt/"), ("a doubled slash", "evidence//ev-1.txt")):

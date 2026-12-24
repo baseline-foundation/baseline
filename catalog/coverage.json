@@ -1762,7 +1762,8 @@
     {
      "id": "03.13.11",
      "mapped_by": [
-      "BL-SC-01"
+      "BL-SC-01",
+      "BL-SC-02"
      ]
     },
     {
@@ -1822,7 +1823,8 @@
     {
      "id": "03.15.01",
      "mapped_by": [
-      "BL-PL-01"
+      "BL-PL-01",
+      "BL-PL-02"
      ]
     },
     {
@@ -2535,7 +2537,7 @@
   },
   "soc2_tsc": {
    "name": "AICPA Trust Services Criteria 2017 (2022 points of focus)",
-   "counted": "common criteria; the optional categories (A, C, PI, P) are listed but counted separately",
+   "counted": "common criteria CC1-CC9; the optional categories (A, C, PI, P) are listed, and a mapping to them is checked, but they are not counted",
    "requirements": 33,
    "mapped": 20,
    "unmapped": 13,
@@ -2784,13 +2786,13 @@
   },
   "hipaa_security_rule": {
    "name": "HIPAA Security Rule, 45 CFR 164 Subpart C",
-   "counted": "standards and implementation specifications; a mapping to a standard's paragraph counts for its (i) paragraph",
-   "requirements": 57,
+   "counted": "standards and implementation specifications; a crosswalk reference to a standard by its paragraph (for example 164.308(a)(3)) counts for the paragraph that holds its text, listed under aliases",
+   "requirements": 65,
    "mapped": 20,
-   "unmapped": 37,
+   "unmapped": 45,
    "unmapped_by_kind": {
     "script": 8,
-    "judgment": 18,
+    "judgment": 26,
     "organizational": 11
    },
    "detail": [
@@ -2866,6 +2868,13 @@
      "mapped_by": [
       "BL-AC-01"
      ]
+    },
+    {
+     "id": "164.308(a)(4)(ii)(A)",
+     "planned": {
+      "control": "BL-SC-03",
+      "kind": "judgment"
+     }
     },
     {
      "id": "164.308(a)(4)(ii)(B)",
@@ -2981,6 +2990,13 @@
     },
     {
      "id": "164.308(b)(1)",
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment"
+     }
+    },
+    {
+     "id": "164.308(b)(3)",
      "planned": {
       "control": "BL-SR-01",
       "kind": "judgment"
@@ -3147,6 +3163,48 @@
      "mapped_by": [
       "BL-SC-01"
      ]
+    },
+    {
+     "id": "164.314(a)(1)",
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment"
+     }
+    },
+    {
+     "id": "164.314(a)(2)(i)",
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment"
+     }
+    },
+    {
+     "id": "164.314(a)(2)(ii)",
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment"
+     }
+    },
+    {
+     "id": "164.314(a)(2)(iii)",
+     "planned": {
+      "control": "BL-SR-01",
+      "kind": "judgment"
+     }
+    },
+    {
+     "id": "164.314(b)(1)",
+     "planned": {
+      "control": "BL-PL-04",
+      "kind": "judgment"
+     }
+    },
+    {
+     "id": "164.314(b)(2)",
+     "planned": {
+      "control": "BL-PL-04",
+      "kind": "judgment"
+     }
     },
     {
      "id": "164.316(a)",

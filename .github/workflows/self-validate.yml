@@ -34,6 +34,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0   # full history: evidence is dated by its last commit, and the previous record's commit is checked
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
@@ -43,7 +44,8 @@ jobs:
         run: bash tools/selftest.sh
 
       - name: Run the reference validator and emit OSCAL
-        run: python3 tools/baseline-validate.py --target . --subject "thebaselinefoundation.org" --boundary "This repository and the published site." --fail-on never --oscal-dir oscal --out artifact.json --report report.md
+        # The same subject as the published record, which is the previous record: BL-CA-02 reads it.
+        run: python3 tools/baseline-validate.py --target . --previous registry/blr-baseline-foundation/artifact.json --fail-on never --oscal-dir oscal --out artifact.json --report report.md
 
       - name: Validate the OSCAL package against the NIST models
         run: |

@@ -82,16 +82,17 @@ def _no_duplicate_keys(pairs):
     return dict(pairs)
 
 
-def load(path: str):
+def load(path: str, shown: str | None = None):
     """The JSON document at path, refusing duplicate keys and anything over 5 MB.
-    Prints FAIL and exits 1 if it cannot be read."""
+    Prints FAIL (naming it as shown, never by an absolute path) and exits 1 if it cannot be read."""
+    shown = shown or path
     try:
         if os.path.getsize(path) > MAX_BYTES:
-            print(f"FAIL: {path} is larger than {MAX_BYTES // (1024 * 1024)} MB"); sys.exit(1)
+            print(f"FAIL: {shown} is larger than {MAX_BYTES // (1024 * 1024)} MB"); sys.exit(1)
         with open(path, encoding="utf-8") as fh:
             return json.load(fh, object_pairs_hook=_no_duplicate_keys)
     except (OSError, ValueError, RecursionError) as e:
-        print(f"FAIL: {path} is not readable JSON ({e})"); sys.exit(1)
+        print(f"FAIL: {shown} is not readable JSON ({type(e).__name__})"); sys.exit(1)
 
 
 class Committed:
@@ -103,13 +104,30 @@ class Committed:
         self.root = os.path.realpath(".")
         self.exclude = {os.path.realpath(p) for p in exclude}
         self.pending: list[str] = []
+        self.no_commits = False
+        self.committed, self.changed, self.git, self.prefix = set(), set(), False, ""
+
+        def git(*args):
+            return subprocess.run(["git", "-c", "core.quotePath=false", *args], capture_output=True, timeout=60)
         try:
-            def names(args):
-                out = subprocess.run(["git", "-c", "core.quotePath=false", *args], capture_output=True,
-                                     timeout=60, check=True).stdout
-                return {p.decode("utf-8", "surrogateescape") for p in out.split(b"\0") if p}
-            self.committed = names(["ls-tree", "-r", "-z", "--name-only", "HEAD"])
-            self.changed = names(["diff", "-z", "--name-only", "HEAD"])
+            inside = git("rev-parse", "--is-inside-work-tree")
+            if inside.returncode != 0 or inside.stdout.strip() != b"true":
+                return                                   # no repository git will read: undecided
+            if git("rev-parse", "--verify", "-q", "HEAD").returncode != 0:
+                self.no_commits = True                   # a repository with nothing committed
+                self.git = True
+                return
+            # Paths from the top of the repository, so a target in a subfolder compares like
+            # with like: ls-tree and diff both list them that way with --full-name / by default.
+            self.prefix = git("rev-parse", "--show-prefix").stdout.decode("utf-8", "surrogateescape").strip()
+
+            def names(*args):
+                out = git(*args)
+                if out.returncode != 0:
+                    raise subprocess.SubprocessError(out.stderr)
+                return {p.decode("utf-8", "surrogateescape") for p in out.stdout.split(b"\0") if p}
+            self.committed = names("ls-tree", "-r", "-z", "--full-name", "--name-only", "HEAD")
+            self.changed = names("diff", "-z", "--name-only", "HEAD")
             self.git = True
         except (OSError, subprocess.SubprocessError):
             self.committed, self.changed, self.git = set(), set(), False
@@ -147,9 +165,18 @@ class Committed:
         if not self.git:
             self.pending.append(x)
             return None
-        if norm not in self.committed or norm in self.changed:
+        full = self.prefix + norm
+        if self.no_commits or full not in self.committed or full in self.changed:
             return f"{x!r} is not a file committed in this repository, unchanged since"
         return None
+
+    def is_committed(self, path: str):
+        """True if path (relative to the working directory) is committed and unchanged; False if not;
+        None if git cannot say."""
+        if not self.git:
+            return None
+        full = self.prefix + os.path.normpath(path)
+        return not self.no_commits and full in self.committed and full not in self.changed
 
 
 def finish(problems: list, pending: list, what: str, ok: str) -> None:

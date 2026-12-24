@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # BL-PL-02 — a policy and procedures cover every control family.
 #
-# Every control family in SP 800-53 opens with the same requirement (AC-1, AU-1, ... SR-1):
+# Every control family in SP 800-53's moderate baseline opens with the same requirement
+# (AC-1, AU-1, ... SR-1; the program-management and PII families, PM and PT, are not here):
 # policy and procedures for that family, approved and reviewed. This check reads
 # evidence/policy-index.json, which says, family by family, where they are:
 #
@@ -28,13 +29,15 @@
 # old (Protocol §3.7).
 set -uo pipefail
 command -v python3 >/dev/null 2>&1 || { echo "INCONCLUSIVE: python3 not on PATH"; exit 2; }
+home="${BASELINE_HOME:-}"
+[ -n "$home" ] || home="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"   # never the target's own tools
 file=evidence/policy-index.json
 if [ ! -f "$file" ]; then
   echo "FAIL: no policy index at $file, so nothing shows which policy covers each control family"
   exit 1
 fi
-python3 -I - "$file" "${BASELINE_HOME:-.}" "${BASELINE_SCOPE:-}" <<'PY'
-import os, sys
+python3 -I - "$file" "$home" "${BASELINE_SCOPE-baseline-scope.json}" <<'PY'
+import datetime as dt, os, sys
 path, home, scope_path = sys.argv[1], sys.argv[2], sys.argv[3]
 sys.path.insert(0, os.path.join(home, "tools", "checks"))
 import _records as R
@@ -62,7 +65,10 @@ roles = set()
 scope_file = scope_path or "baseline-scope.json"
 if os.path.isfile(scope_file):
     scope = R.load(scope_file)
-    for r in (scope.get("roles") if isinstance(scope, dict) else None) or []:
+    listed = scope.get("roles") if isinstance(scope, dict) else None
+    if listed is not None and not isinstance(listed, list):
+        problems.append("the scope file's roles is not a list, so approvers cannot be checked against it")
+    for r in listed if isinstance(listed, list) else []:
         if isinstance(r, dict):
             for k in ("id", "title"):
                 if R.text(r.get(k)):
@@ -98,7 +104,7 @@ for fam in FAMILIES:
     approved = R.day(entry.get("approved_on"))
     if approved is None:
         problems.append(f"{fam}: no approved_on date")
-    elif approved > today:
+    elif approved > today + dt.timedelta(days=1):     # a day's grace: approval dates are local
         problems.append(f"{fam}: approved_on is in the future")
     elif (today - approved).days > limit_days:
         problems.append(f"{fam}: approved {approved.isoformat()}, more than {months} months ago; review it")

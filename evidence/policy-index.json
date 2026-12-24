@@ -3,16 +3,6 @@
   "reviewed_at": "2026-12-24T16:26:00Z",
   "review_months": 12,
   "families": {
-    "CM": {
-      "documents": [
-        "CONTRIBUTING.md"
-      ],
-      "approved_on": "2026-12-24",
-      "approved_by": {
-        "kind": "human",
-        "role": "maintainer"
-      }
-    },
     "IR": {
       "documents": [
         "SECURITY.md"
@@ -38,7 +28,7 @@
       "not_applicable": "No hardware or servers are maintained inside the boundary: the published site is static files on a hosting provider's servers, which the provider maintains, and the tooling runs wherever it is checked out."
     },
     "MP": {
-      "not_applicable": "No physical or removable media hold anything inside the boundary: the repository and the site exist only on GitHub, the hosting account and contributors' clones."
+      "not_applicable": "Nothing inside the boundary is confidential: the repository and the site are public by design, so copies on contributors' machines or any other media hold nothing that needs media protection. Credentials are outside the boundary, in GitHub's and the host's stores."
     },
     "PE": {
       "not_applicable": "No premises: the site is hosted by a provider and the repository by GitHub, and the Foundation has no office, server room or equipment of its own."

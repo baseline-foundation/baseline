@@ -154,6 +154,27 @@ def natural_key(ref: str):
 
 # --------------------------------------------------------------------------- run
 
+def shown_path(path: str, target: str) -> str:
+    """A path as the record shows it: relative to the target when inside it, otherwise its file
+    name. The record must not carry the machine's directory layout."""
+    real, top = os.path.realpath(path), os.path.realpath(target)
+    if real == top or real.startswith(top + os.sep):
+        return os.path.relpath(real, top)
+    return os.path.basename(path)
+
+
+def strip_paths(text: str, target: str, baseline_home: str) -> str:
+    """Remove the runner's absolute paths from check output before it enters the record: a
+    published record must not carry the machine's directory layout (it can name a person or an
+    account). The target becomes '.', the toolkit '$BASELINE_HOME', the home folder '~'."""
+    for path, shown in ((os.path.realpath(target), "."), (os.path.abspath(target), "."),
+                        (os.path.realpath(baseline_home), "$BASELINE_HOME"), (os.path.abspath(baseline_home), "$BASELINE_HOME"),
+                        (os.path.expanduser("~"), "~")):
+        if path and path not in ("/", "~"):
+            text = text.replace(path + os.sep, shown + "/").replace(path, shown)
+    return text
+
+
 def run_deterministic(check, target, baseline_home, output_paths=(), timeout_default=120, context=None):
     spec = check.get("run") or {}
     command = spec.get("command")
@@ -184,8 +205,8 @@ def run_deterministic(check, target, baseline_home, output_paths=(), timeout_def
     except OSError as exc:
         return "inconclusive", [{"type": "note", "detail": f"could not execute: {exc}"}]
 
-    out = redact((proc.stdout or "").strip())
-    err = redact((proc.stderr or "").strip())
+    out = redact(strip_paths((proc.stdout or "").strip(), target, baseline_home))
+    err = redact(strip_paths((proc.stderr or "").strip(), target, baseline_home))
     findings = (finding_texts(out) if proc.returncode == 1 and
                 (check.get("evidence") or {}).get("findings_format") == "path:line" else None)
     evidence = [{
@@ -743,9 +764,11 @@ def main():
     # reads it: whether the system was assessed before, and whether its open findings are tracked.
     candidate = None if args.no_previous else (args.previous or args.out)
     check_context = {
-        "BASELINE_SCOPE": os.path.abspath(scope_path) if os.path.exists(scope_path) else "",
+        # The path this run was told to use, even if it does not exist: a check must not fall back
+        # to some other scope file when --scope was mistyped.
+        "BASELINE_SCOPE": os.path.abspath(scope_path),
         "BASELINE_CROSSWALK": os.path.abspath(args.crosswalk or os.path.join(root, "catalog", "crosswalk.json")),
-        "BASELINE_SUBJECT": args.subject or scope.get("subject") or os.path.basename(target),
+        "BASELINE_SUBJECT": str(args.subject or scope.get("subject") or os.path.basename(target)),
         "BASELINE_PREVIOUS_ARTIFACT": os.path.abspath(candidate) if candidate and os.path.isfile(candidate) else "",
     }
 
@@ -939,9 +962,9 @@ def main():
             subject_name = args.subject or scope.get("subject") or os.path.basename(target)
             prev_finished = _parse_date(((prev.get("run") or {}).get("finished")) or "")
             if (prev.get("subject") or {}).get("name") != subject_name:
-                previous_used = {"path": prev_path, "note": "for another subject; not used"}
+                previous_used = {"path": shown_path(prev_path, target), "note": "for another subject; not used"}
             else:
-                previous_used = {"path": prev_path, "sha256": hashlib.sha256(raw_prev.encode("utf-8")).hexdigest(),
+                previous_used = {"path": shown_path(prev_path, target), "sha256": hashlib.sha256(raw_prev.encode("utf-8")).hexdigest(),
                                  "run_finished": (prev.get("run") or {}).get("finished"), "note": "used"}
                 rejected = []
                 for f in prev.get("findings") or []:
@@ -962,9 +985,9 @@ def main():
                     previous_used["rejected_dates"] = rejected
         except (OSError, ValueError, AttributeError, TypeError) as exc:
             first_opened = {}
-            previous_used = {"path": prev_path, "note": f"not read ({exc}); every finding opened today"}
+            previous_used = {"path": shown_path(prev_path, target), "note": f"not read ({exc}); every finding opened today"}
     elif args.previous:
-        previous_used = {"path": args.previous, "note": "not found; every finding opened today"}
+        previous_used = {"path": shown_path(args.previous, target), "note": "not found; every finding opened today"}
     findings, f_seq = [], 0
     for control in controls_out:
         if control["status_detail"] not in ("exception", "partial", "deviation-accepted"):

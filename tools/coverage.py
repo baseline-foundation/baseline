@@ -29,6 +29,13 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "catalog", "coverage.json")
 
+# How many requirements each framework's list holds, withdrawn ones included. Pinned here, in
+# code a reviewer reads, so a requirement deleted from catalog/requirements.json is caught
+# rather than quietly dropping out of the count. Change a number only with the source that
+# justifies it.
+LISTED = {"nist_800_53_r5": 1196, "nist_800_171_r3": 130, "iso_27001_2022": 93, "soc2_tsc": 61,
+          "hipaa_security_rule": 65, "iso_42001": 38, "nist_ai_rmf": 72}
+
 
 def counted(fw: str, entry: dict) -> bool:
     """Whether a requirement is in the coverage denominator."""
@@ -41,15 +48,10 @@ def counted(fw: str, entry: dict) -> bool:
     return True
 
 
-def unit(fw: str, ref: str, ids: set) -> str | None:
-    """The counted requirement a crosswalk reference covers, or None."""
+def unit(fw: str, ref: str) -> str:
+    """The counted requirement a crosswalk reference covers."""
     if fw == "nist_800_53_r5":
         return ref.split("(")[0]
-    if fw == "hipaa_security_rule":
-        for candidate in (ref, ref + "(i)"):
-            if candidate in ids:
-                return candidate
-        return None
     return ref
 
 
@@ -63,26 +65,32 @@ def compute(crosswalk: dict, req: dict) -> tuple[dict, list[str]]:
         for fw in c.get("maps", {}):
             if fw not in known_fw:
                 problems.append(f"{c['id']}: maps to {fw!r}, which catalog/requirements.json does not list")
+    for fw in sorted(set(LISTED) - set(known_fw)):
+        problems.append(f"catalog/requirements.json no longer lists {fw}")
     for fw, spec in known_fw.items():
         entries = spec["requirements"]
+        if fw not in LISTED:
+            problems.append(f"{fw}: not a framework this tool knows; add it to LISTED with its source")
+        elif len(entries) != LISTED[fw]:
+            problems.append(f"{fw}: {len(entries)} requirements listed, but its source has {LISTED[fw]}; "
+                            f"a requirement was added or deleted")
         by_id = {e["id"]: e for e in entries}
-        ids = set(by_id)
+        if len(by_id) != len(entries):
+            problems.append(f"{fw}: a requirement id is listed twice")
+        aliases = spec.get("aliases") or {}
         mapped: dict[str, list[str]] = {}
         for c in crosswalk["controls"]:
             for ref in c.get("maps", {}).get(fw, []):
-                e = by_id.get(ref)
-                if fw == "hipaa_security_rule" and e is None and any(i.startswith(ref + "(") for i in ids):
-                    e = {"id": ref}                       # a standard named by its parent paragraph
+                target = aliases.get(ref, ref)
+                e = by_id.get(target)
                 if e is None:
                     problems.append(f"{c['id']}: {fw} {ref} is not a requirement in that framework")
                     continue
                 if e.get("withdrawn"):
-                    into = ", ".join(e.get("incorporated_into") or [])
-                    problems.append(f"{c['id']}: {fw} {ref} was withdrawn" + (f" (incorporated into {into})" if into else ""))
+                    into = ", ".join(e.get("replaced_by") or [])
+                    problems.append(f"{c['id']}: {fw} {ref} was withdrawn" + (f"; it was replaced by {into}" if into else ""))
                     continue
-                u = unit(fw, ref, ids)
-                if u:
-                    mapped.setdefault(u, []).append(c["id"])
+                mapped.setdefault(unit(fw, target), []).append(c["id"])
         rows, kinds = [], {"script": 0, "judgment": 0, "organizational": 0}
         n_counted = n_mapped = 0
         for e in entries:
@@ -90,17 +98,25 @@ def compute(crosswalk: dict, req: dict) -> tuple[dict, list[str]]:
                 continue
             n_counted += 1
             row = {"id": e["id"]}
+            plan = e.get("planned")
             if e["id"] in mapped:
                 n_mapped += 1
                 row["mapped_by"] = sorted(set(mapped[e["id"]]))
+                if plan is not None:
+                    problems.append(f"{fw} {e['id']}: mapped by {', '.join(row['mapped_by'])} but still carries a plan; "
+                                    f"remove the plan")
             else:
-                plan = e.get("planned")
                 if not isinstance(plan, dict) or not plan.get("control") or plan.get("kind") not in kinds:
                     problems.append(f"{fw} {e['id']}: not mapped and no planned control, so nobody has decided where it goes")
                     continue
-                if plan["control"] in control_ids and plan.get("action") == "new":
+                action = plan.get("action")
+                if action not in ("new", "extend"):
+                    problems.append(f"{fw} {e['id']}: plan action must be new or extend, not {action!r}")
+                elif action == "new" and plan["control"] in control_ids:
                     problems.append(f"{fw} {e['id']}: planned for {plan['control']}, which now exists but does not map it; "
                                     f"add the mapping or re-plan it")
+                elif action == "extend" and plan["control"] not in control_ids:
+                    problems.append(f"{fw} {e['id']}: planned to extend {plan['control']}, which is not a control")
                 kinds[plan["kind"]] += 1
                 row["planned"] = {"control": plan["control"], "kind": plan["kind"]}
             rows.append(row)

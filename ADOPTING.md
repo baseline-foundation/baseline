@@ -169,7 +169,8 @@ thirteen attestations say no.
 
 ### Three controls that read your own record
 
-- **BL-PL-02** asks for a policy and procedures for every SP 800-53 control family. List them
+- **BL-PL-02** asks for a policy and procedures for each of the 18 control families in SP
+  800-53's moderate baseline. List them
   in `evidence/policy-index.json` ([format](evidence/README.md)). One document can cover
   several families; a family that does not apply (physical security, for a system with no
   premises) gets a one-line reason. Listing a family you have no policy for is how you find
@@ -179,9 +180,10 @@ thirteen attestations say no.
   When a new release adds controls, this check tells you which ones your plan does not yet
   mention.
 - **BL-CA-02** reads your previous record: assessed within 92 days, every open finding owned
-  and on time. **Your first run fails it,** because there is no previous record yet. Commit
-  the artifact the run writes, and pass it as `--previous` from then on, as the CI recipe in
-  section 6 does. Its judgment check asks whether anyone independent of the work has reviewed
+  and on time. The record must be committed in your repository, made from a commit in its
+  history (check out with full history), and for the same subject. **Your first run fails
+  it,** because there is no previous record yet. Commit the artifact the run writes, and pass
+  it as `--previous` from then on, as the CI recipe in section 6 does. Its judgment check asks whether anyone independent of the work has reviewed
   the system in the last year. An AI agent's review does not count: it is not independent of
   the organization that runs it.
 
@@ -312,8 +314,8 @@ file with no date inside it is dated by its last commit, and a shallow clone's o
 says nothing about when the file changed, so in a shallow clone such a file cannot be dated
 and its check is `inconclusive`. **The previous record** (`--previous`): a finding keeps the
 date it was first opened only if the validator can see the record that opened it; a fresh
-CI checkout has no `artifact.json` of its own. Keep the last published artifact where the
-job can read it. The report says which previous record dates came from, or that none did.
+CI checkout has no `artifact.json` of its own. Commit the last published artifact in the
+repository, where the job can read it: BL-CA-02 accepts only a committed record. The report says which previous record dates came from, or that none did.
 
 ## 7. Extend the registry
 
