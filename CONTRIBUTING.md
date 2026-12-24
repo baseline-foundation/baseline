@@ -26,6 +26,16 @@ Checks worth contributing are the ones true for everyone, not the ones specific 
 stack. A check that only works against one framework or one cloud belongs in your own
 registry.
 
+## Teaching discovery something new
+
+Discovery is data, not code: add a detector to a fact in `catalog/discovery.json` (a path
+pattern, a package name, a regular expression over named files, a git author pattern, or a
+scope-file field), or a new fact with the question a person would answer when nothing is
+found. Then say which requirements the fact brings in, in `catalog/applicability.json`, with a
+`why` for when it does not hold. Add a case to `tools/selftest_discovery.py` that the
+detector finds what it is for and nothing else, and run `python3 tools/applicability.py --check`.
+A detector must never record the text it matched, only where.
+
 ## Writing a check that runs against untrusted code
 
 Your script runs with someone else's repository as the working directory. Read, don't

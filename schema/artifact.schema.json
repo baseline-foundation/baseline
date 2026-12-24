@@ -551,6 +551,22 @@
         }
       }
     },
+    "applicability": {
+      "type": "object",
+      "description": "Protocol 0.4.0 section 3.10. What discovery found in the system (each fact with where it was found, or the answer and reason a person gave), and for every requirement in each framework whether it applies: checked, no check yet, not applicable (with why), or waiting on a question. Present from validator 0.10.0; a record made before it has none. If it could not be worked out, it holds only 'error', and the report says so.",
+      "properties": {
+        "protocol_section": {"type": "string"},
+        "discovery_version": {"type": "string"},
+        "applicability_version": {"type": "string"},
+        "profile": {"type": "object"},
+        "frameworks": {"type": "object"},
+        "questions": {"type": "array"},
+        "conflicts": {"type": "array"},
+        "changes_since_previous": {"type": ["object", "null"]},
+        "problems": {"type": "array", "items": {"type": "string"}},
+        "error": {"type": "string"}
+      }
+    },
     "oscal_package": {
       "type": "object",
       "description": "Where the OSCAL rendering of this run was written, if one was emitted.",

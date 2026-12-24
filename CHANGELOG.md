@@ -3,6 +3,60 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.11.0] — 2026-12-24
+
+**Protocol 0.4.0, validator 0.10.0.** The crosswalk is unchanged at 0.5.0. Every run now starts
+by reading the system to see what is in use, works out which framework requirements apply to
+it, and lists every one of them from the first run. Adopters should re-run: §4a of the report
+is new, and it will ask questions only you can answer.
+
+**Added — discovery (`catalog/discovery.json`, `tools/discover.py`).** 29 facts about a system,
+each detected from its committed files, package manifests (npm, PyPI, Go, Ruby, Maven, Gradle,
+NuGet, Composer, Cargo, Dart, Elixir, Swift), git history (authors and co-author trailers, for
+AI agents) or scope file; derived from other facts; or answered by a person in the scope file's
+new `facts`, with a reason. Every detection cites the path and line, or the commit, never the
+text it matched. Discovery reads committed files only (a folder that is not a repository is
+walked, and the record says so), skips symbolic links, binaries and files over 2 MB, executes
+nothing from the target, and does not count a copy of the toolkit's own catalog as evidence.
+
+**Added — applicability (`catalog/applicability.json`, `tools/applicability.py`).** For each of
+603 requirements (every counted requirement plus SOC 2's optional categories), one rule decides
+whether it applies, from the facts. A framework can also turn on a fact: HIPAA on electronic
+protected health information, ISO 42001 and the AI RMF on AI being part of the system or of how
+it is built or run. Each requirement comes out *checked*, *no check yet* (naming the control
+planned for it), *not applicable* (with the rule's reason), or *waiting on a question*. An
+unknown fact is never treated as false. A question is asked only when its answer would change
+at least one requirement. The record also lists:
+- controls the scope file declares not applicable although a requirement only they test applies;
+- requirements that newly apply, or no longer apply, since the previous record;
+- every answer that overrides a detection, and every per-requirement override (new
+  `requirement_overrides`, with a reason).
+
+`tools/applicability.py --check` fails when a requirement has no rule, a rule decides nothing
+or names an unknown fact, an expression is malformed, or a detector cannot compile.
+
+**Protocol 0.4.0, §3.10 and conformance item 19.** An implementation must work out which
+requirements apply from the system's facts, list every one that applies whether or not it is
+tested, never treat an unknown fact as false, cite where each detected fact was found without
+copying it, and show every answer that overrides a detection.
+
+**Validator 0.10.0.** Writes `applicability` into the artifact and §4a into the report, and prints
+a summary line. If the catalogs are broken, the artifact records the error and the report says
+applicability was not worked out; it never records an empty result. The scope schema gains
+`facts`, `requirement_overrides` and `discovery_exclude`; the artifact schema gains
+`applicability`. OSCAL output does not carry applicability yet.
+
+**Self-test gate 19** (`tools/selftest_discovery.py`): 91 cases, including each detector and
+manifest format; hostile targets (links in and out of the target, binaries, large files, a
+fake credential on a matched line, a vendored copy of the catalog); answers and overrides
+without reasons; three-valued logic; rule precedence; and every requirement decided exactly
+once. 14 mutations, each removing a guard, are all caught.
+
+**The Foundation's own record.** Discovery finds that AI agents write the Foundation's code,
+so ISO 42001 and the AI RMF apply. That conflicts with several BL-AI controls the Foundation's
+scope file declares not applicable, and the record now says so (§4a.3) until the maintainer
+decides.
+
 ## [0.10.0] — 2026-12-24
 
 **Crosswalk 0.5.0, validator 0.9.0.** Protocol 0.3.0 is unchanged. Baseline now knows every

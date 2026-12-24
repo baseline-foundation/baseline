@@ -1,6 +1,6 @@
 # The Baseline Protocol
 
-**Version 0.3.0 · 2026-12-24 · Status: draft for public comment**
+**Version 0.4.0 · 2026-12-24 · Status: draft for public comment**
 Published by the Baseline Foundation · <https://thebaselinefoundation.org>
 Licensed CC BY 4.0. Implementations are not required to be licensed to anyone.
 
@@ -128,6 +128,24 @@ answering truthfully, as every attestation does. Where nobody independent of the
 available to decide, as in an organization of one accountable person, the record MUST say
 so rather than imply a separation that does not exist; a decision by someone not independent
 of the work is still a decision, and stating the limit is what keeps it honest.
+
+3.10 **What applies to the system.** Before reporting results, an implementation MUST work
+out which requirements in each mapped framework apply to the system, from facts about what
+the system uses. A fact is detected in the system itself, answered by a person in the scope
+file with a written reason, or derived from other facts. Where nothing in the system shows a
+fact and only a person can say, it is unknown. Each requirement then applies, does not apply
+(with the reason the rule that decided it gives), or waits on a question. The record MUST
+list every requirement that applies, whether or not a check tests it, so that a gap in what
+can be tested is visible from the first run rather than found later. A detection MUST cite
+where it was found and MUST NOT copy the text it matched. A person's answer MAY override a
+detection; the record MUST show that it did, and why. An unknown fact MUST NOT be treated as
+false: the requirements it decides are reported as waiting on it, and the question is asked.
+Where the scope file declares a control not applicable but the facts say a requirement that
+only that control tests does apply, the record MUST say so. The record SHOULD say which
+requirements newly apply, or no longer apply, since the previous record for the subject. The
+detectors and rules are published with the crosswalk (`catalog/discovery.json`,
+`catalog/applicability.json`); a requirement that no rule decides is a defect in the catalog,
+never a requirement that does not apply.
 
 ---
 
@@ -363,7 +381,7 @@ denotes Attested; the two-check mark denotes Certified.
 
 ## 9. Conformance
 
-An implementation conforms to Protocol 0.3.0 when it:
+An implementation conforms to Protocol 0.4.0 when it:
 
 1. resolves controls from a published catalog and states the crosswalk version used;
 2. distinguishes deterministic from judgment checks, and never converts one to the other;
@@ -394,10 +412,14 @@ An implementation conforms to Protocol 0.3.0 when it:
 16. records an attestation shown by role with no signatory record as inconclusive (§3.6);
 17. lists every attestation that declares it replaced an earlier one (§3.8), and keeps a
     finding's first-opened date when the record is regenerated while it is still open,
-    recording which previous record the date came from (§6.18); and
+    recording which previous record the date came from (§6.18);
 18. fails a check whose security event register records anyone but a human as having
     assessed or closed an event, and records as inconclusive an attestation whose
-    `attester_kind` is anything but `human` (§3.9).
+    `attester_kind` is anything but `human` (§3.9); and
+19. works out from the system's facts which requirements apply, lists every requirement
+    that applies whether or not it is tested, never treats an unknown fact as false, cites
+    where each detected fact was found, and shows every answer that overrides a detection
+    (§3.10).
 
 ---
 

@@ -49,6 +49,38 @@
       "items": {"type": "string"},
       "examples": [["compliance/baseline/"]]
     },
+    "facts": {
+      "type": "object",
+      "description": "Answers, by a person, to discovery's questions (Protocol section 3.10), keyed by fact id from catalog/discovery.json. An answer overrides what discovery found, and the report says so. Every answer needs a reason a reader can check.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["value", "reason"],
+        "properties": {
+          "value": {"type": "boolean"},
+          "reason": {"type": "string", "minLength": 20},
+          "answered_by": {"type": "string", "description": "The role that answered, from roles."}
+        }
+      }
+    },
+    "requirement_overrides": {
+      "type": "array",
+      "description": "Where the rules in catalog/applicability.json get one framework requirement wrong for this system. Each override is shown in the report with its reason; it never hides a requirement.",
+      "items": {
+        "type": "object",
+        "required": ["framework", "id", "applies", "reason"],
+        "properties": {
+          "framework": {"type": "string"},
+          "id": {"type": "string"},
+          "applies": {"type": "boolean"},
+          "reason": {"type": "string", "minLength": 20}
+        }
+      }
+    },
+    "discovery_exclude": {
+      "type": "array",
+      "description": "Paths discovery does not read (test fixtures that imitate other systems, for example). Listed in the report: an exclusion nobody can see is a hole. Never use it to hide what the system uses.",
+      "items": {"type": "string"}
+    },
     "deviations": {
       "type": "object",
       "description": "Keyed by check id. A deviation records that a human accepted a failing result — it never removes the result or its evidence, and never makes the control satisfied.",
