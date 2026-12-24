@@ -279,22 +279,27 @@ def decide(profile: dict, cat: dict, scope: dict | None = None, control_status: 
         g = evaluate(gate["when"], vals)
         r, _ = rule_for(fw, e["id"], rules)
         v = evaluate(r["when"], vals)
+        # The facts named are the ones that decided: those that are false where it does not
+        # apply, those that are true where it does.
         if g is False:
-            return False, gate.get("why", ""), sorted(facts_in(gate["when"]))
+            return False, gate.get("why", ""), sorted(f for f in facts_in(gate["when"]) if vals.get(f) is False)
         if v is False:
-            return False, r.get("why", ""), sorted(facts_in(r["when"]))
+            return False, r.get("why", ""), sorted(f for f in facts_in(r["when"]) if vals.get(f) is False)
         if g is True and v is True:
-            return True, "", sorted(facts_in(gate["when"]) | facts_in(r["when"]))
+            return True, "", sorted(f for f in facts_in(gate["when"]) | facts_in(r["when"]) if vals.get(f) is True)
         unknown = sorted(f for f in facts_in(gate["when"]) | facts_in(r["when"]) if vals.get(f) is None)
         return None, "", unknown
 
     for fw, spec in req["frameworks"].items():
-        rows, counts = [], {"applicable": 0, "checked": 0, "no_check_yet": 0, "not_applicable": 0, "question": 0}
+        rows, counts = [], {"applicable": 0, "checked": 0, "scoped_out": 0, "no_check_yet": 0, "not_applicable": 0,
+                            "question": 0}
         for e in spec["requirements"]:
             if not evaluated(fw, e):
                 continue
             applies, why, facts = outcome(fw, e, values)
             row = {"id": e["id"]}
+            if e.get("title"):
+                row["title"] = e["title"]
             if e.get("optional_category"):
                 row["optional"] = True
             ov = overrides.get((fw, e["id"]))
@@ -304,16 +309,23 @@ def decide(profile: dict, cat: dict, scope: dict | None = None, control_status: 
             if applies is True:
                 counts["applicable"] += 1
                 controls = maps[fw].get(e["id"])
-                if controls:
+                na = [c for c in (controls or []) if c in declared_na]
+                if controls and len(na) == len(controls):
+                    # It applies, but every control that would test it is scoped out, so nothing
+                    # tests it. Where a fact brought it in (the rule is not "always"), the facts
+                    # contradict the scoping claim; otherwise it is a gap in what Baseline maps.
+                    row["state"] = "scoped-out"
+                    row["controls"] = [{"id": c, "status": "not-applicable"} for c in controls]
+                    counts["scoped_out"] += 1
+                    if facts:
+                        for c in na:
+                            conflict_reqs.setdefault(c, {"requirements": [], "facts": set()})
+                            conflict_reqs[c]["requirements"].append(f"{fw} {e['id']}")
+                            conflict_reqs[c]["facts"].update(facts)
+                elif controls:
                     row["state"] = "checked"
                     row["controls"] = [{"id": c, "status": control_status.get(c, "not-run")} for c in controls]
                     counts["checked"] += 1
-                    na = [c for c in controls if c in declared_na]
-                    if na and len(na) == len(controls):
-                        # Every control that would test this requirement is scoped out, yet the
-                        # facts say the requirement applies: the scoping claim needs a second look.
-                        for c in na:
-                            conflict_reqs.setdefault(c, []).append(f"{fw} {e['id']}")
                 else:
                     row["state"] = "no-check-yet"
                     plan = e.get("planned") or {}
@@ -332,35 +344,48 @@ def decide(profile: dict, cat: dict, scope: dict | None = None, control_status: 
                 row["facts"] = facts
             rows.append(row)
         g = evaluate(gates[fw]["when"], values)
-        frameworks[fw] = {"name": spec["name"], "applies": g, "evaluated": len(rows), **counts, "detail": rows}
+        frameworks[fw] = {"name": spec["name"], "applies": g, "reference": bool(gates[fw].get("reference")),
+                          "evaluated": len(rows), **counts, "detail": rows}
         if gates[fw].get("note"):
             frameworks[fw]["note"] = gates[fw]["note"]
         if g is False:
             frameworks[fw]["why"] = gates[fw].get("why", "")
 
-    conflicts = [{"control": c, "requirements": sorted(set(r)),
-                  "said": f"the scope file declares {c} not applicable, but the facts say "
-                          f"{len(set(r))} requirement(s) only it covers apply"}
-                 for c, r in sorted(conflict_reqs.items())]
+    conflicts = [{"control": c, "requirements": sorted(set(v["requirements"])), "facts": sorted(v["facts"]),
+                  "said": f"the scope file declares {c} not applicable, but {', '.join(sorted(v['facts']))} "
+                          f"{'is' if len(v['facts']) == 1 else 'are'} true, so {len(set(v['requirements']))} "
+                          f"requirement(s) that only {c} tests apply"}
+                 for c, v in sorted(conflict_reqs.items())]
 
-    # Questions: an unknown fact is asked only if its answer changes at least one requirement.
+    # Questions: an unknown fact is asked only if its answer changes at least one requirement,
+    # working out again every fact that follows from it. A fact defined as "any of" others is not
+    # asked itself; its sources are. A requirement in a framework whose own gate is still unknown
+    # does not make a question (answer the gate first), unless the fact is part of that gate.
     titles = {f["id"]: f for f in disc["facts"]}
     questions = []
+    pf = profile["facts"]
     for fid, val in values.items():
         if val is not None:
             continue
-        changed = 0
+        f_def = titles[fid]
+        if f_def.get("derived_from") and f_def.get("derived_mode", "or") == "or":
+            continue
+        vt = discover.rederive(pf, disc, dict(values, **{fid: True}))
+        vf = discover.rederive(pf, disc, dict(values, **{fid: False}))
+        affected = []
         for fw, spec in req["frameworks"].items():
+            gate_facts = facts_in(gates[fw]["when"])
+            if evaluate(gates[fw]["when"], values) is None and fid not in gate_facts:
+                continue
             for e in spec["requirements"]:
                 if not evaluated(fw, e) or (fw, e["id"]) in overrides:
                     continue
-                t = outcome(fw, e, dict(values, **{fid: True}))[0]
-                f = outcome(fw, e, dict(values, **{fid: False}))[0]
-                if t != f:
-                    changed += 1
-        if changed:
-            q = {"fact": fid, "question": titles[fid]["question"], "requirements_affected": changed}
-            hints = profile["facts"][fid].get("hints")
+                if outcome(fw, e, vt)[0] != outcome(fw, e, vf)[0]:
+                    affected.append(f"{fw} {e['id']}")
+        if affected:
+            q = {"fact": fid, "question": f_def["question"], "requirements_affected": len(affected),
+                 "requirements": affected}
+            hints = pf[fid].get("hints")
             if hints:
                 q["hints"] = hints
             questions.append(q)
@@ -368,26 +393,35 @@ def decide(profile: dict, cat: dict, scope: dict | None = None, control_status: 
 
     changes = None
     prev_app = (previous or {}).get("applicability") if isinstance(previous, dict) else None
+    if isinstance(prev_app, dict) and prev_app.get("error"):
+        changes = {"note": "the previous record could not work out applicability, so there is nothing to compare"}
     prev_facts = ((prev_app or {}).get("profile") or {}).get("facts") if isinstance(prev_app, dict) else None
     if isinstance(prev_facts, dict):
         fact_changes = []
         for fid, r in profile["facts"].items():
+            if fid not in prev_facts:
+                fact_changes.append({"fact": fid, "was": "not in the previous record", "now": r["value"], "source": r["source"]})
+                continue
             before = prev_facts[fid].get("value") if isinstance(prev_facts.get(fid), dict) else None
-            if fid in prev_facts and before != r["value"]:
+            if before != r["value"]:
                 fact_changes.append({"fact": fid, "was": before, "now": r["value"], "source": r["source"]})
-        newly, no_longer = [], []
+        applies_states = ("checked", "scoped-out", "no-check-yet")
+        newly, no_longer, dropped = [], [], []
         for fw, f in frameworks.items():
-            pf = (prev_app.get("frameworks") or {}).get(fw) or {}
-            before = {d.get("id"): d.get("state") for d in pf.get("detail") or [] if isinstance(d, dict)}
+            pfw = (prev_app.get("frameworks") or {}).get(fw)
+            before = ({d.get("id"): d.get("state") for d in (pfw or {}).get("detail") or [] if isinstance(d, dict)}
+                      if isinstance(pfw, dict) else {})
+            now_ids = set()
             for d in f["detail"]:
+                now_ids.add(d["id"])
                 was = before.get(d["id"])
-                now_applies = d["state"] in ("checked", "no-check-yet")
-                was_applies = was in ("checked", "no-check-yet")
-                if was is not None and now_applies and not was_applies:
+                if d["state"] in applies_states and was not in applies_states:
                     newly.append(f"{fw} {d['id']}")
-                elif was is not None and was_applies and not now_applies:
+                elif d["state"] not in applies_states and was in applies_states:
                     no_longer.append(f"{fw} {d['id']}")
-        changes = {"facts": fact_changes, "now_apply": newly, "no_longer_apply": no_longer}
+            dropped += [f"{fw} {i}" for i in sorted(set(before) - now_ids) if i]
+        changes = {"facts": fact_changes, "now_apply": newly, "no_longer_apply": no_longer,
+                   "no_longer_listed": dropped}
 
     return {
         "protocol_section": "3.10",
@@ -429,7 +463,7 @@ def main(argv=None) -> int:
     result = decide(discover.discover(target, scope), cat, scope, declared_na=scope.get("not_applicable") or {})
     for fw, f in result["frameworks"].items():
         state = {True: "applies", False: "does not apply", None: "unknown"}[f["applies"]]
-        print(f"  {f['name']}: {state}; {f['checked']} checked, {f['no_check_yet']} no check yet, "
+        print(f"  {f['name']}: {state}; {f['checked']} checked, {f['scoped_out']} scoped out, {f['no_check_yet']} no check yet, "
               f"{f['not_applicable']} not applicable, {f['question']} waiting on a question")
     for q in result["questions"]:
         print(f"  ? {q['fact']} ({q['requirements_affected']} requirements): {q['question']}")

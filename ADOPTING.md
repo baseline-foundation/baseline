@@ -63,21 +63,30 @@ source: §6.14 of the Protocol still forbids inferring exclusions from paths.
 
 ### What applies to your system, from the first run
 
-Before any check runs, the validator reads your repository to see what is in use: code and
+Before reporting results, the validator reads your repository to see what is in use: code and
 packages, AI models and agents, infrastructure code and cloud providers, databases, web
 frameworks, sign-in libraries, CI. From that it works out which requirements in each framework
-apply to you, and §4a of the report lists every one: *checked* (a control tests it), *no check
-yet* (it applies, and the control planned to test it is named), *not applicable* (with the
-reason), or *waiting on a question*.
+apply to you. For SP 800-53 those are the moderate baseline's base controls; for every
+framework, the requirements `catalog/requirements.json` counts, plus SOC 2's optional
+categories (603 in all). §4a of the report lists every one as:
 
-Some facts no scan can see, such as whether you run premises, hire people, or handle health
-information. Those come back as questions in §4a.2, each saying how many requirements it
+- *checked*: a control tests it;
+- *scoped out*: it applies, but every control that would test it is declared not applicable;
+- *no check yet*: it applies, and the control planned to test it is named;
+- *not applicable*: a rule rules it out, with the reason;
+- *waiting on a question*.
+
+SP 800-53, SP 800-171, ISO 27001 and SOC 2's common criteria are reported for every system
+as references. The report says so; it does not claim you are legally bound by them.
+
+Some facts no scan can see, such as whether you run premises, have staff, or handle health
+information. Those come back as questions in §4a.2, each listing the requirements it
 decides. Answer them in the scope file, with a reason:
 
 ```json
 "facts": {
   "data.ephi": {"value": false, "reason": "We handle no health information for anyone.", "answered_by": "owner"},
-  "facility.controlled": {"value": false, "reason": "All equipment and data are at our cloud provider."}
+  "facility.controlled": {"value": false, "reason": "All equipment and data are at our cloud provider; we all work remotely."}
 }
 ```
 
@@ -85,15 +94,24 @@ An answer can also correct a detection, for example Terraform that is a template
 customers rather than your own infrastructure. The report then marks it as overriding what
 was found. If one rule gets a single requirement wrong for you, override that requirement
 alone in `requirement_overrides`, with a reason. If discovery reads fixtures that imitate
-other systems, list them in `discovery_exclude`. Both are shown in the report.
+other systems, list them in `discovery_exclude`. All of these are shown in the report.
 
-Discovery records where it found each fact (file and line, or commit), never the text there,
-so a secret on a matched line is not copied into your record. It reads committed files only,
-skips links, binaries and files over 2 MB, and runs nothing from your repository. If a
-control you declared not applicable covers a requirement the facts say applies, §4a.3 says
-so: either the facts or the scoping claim needs another look. And when something new appears
-in the repository, such as an AI library, §4a.7 lists the requirements it brought in since
-your last record.
+**What discovery cannot see.** It reads the repository only: the files git tracks, as they
+are in your working copy. It does not look at your cloud accounts, SaaS tools or running
+systems, so anything made by hand in a console has to come from your answers. Its detectors
+can be wrong in both directions: a library you only use for tests, or a stack it does not
+recognise. Read §4a.1 and correct anything wrong in `facts`.
+
+**How it treats your repository.** It records where it found each fact (file and line, or
+commit), never the text there, so a secret on a matched line is not copied into your record.
+It skips links, submodules, binaries, files over 2 MB and odd file names, and counts what it
+skipped. It executes no file from your repository; it runs git there with the file-system
+monitor turned off.
+
+**What it tells you next.** If a fact that is true brings in a requirement that only a control
+you declared not applicable tests, §4a.3 says so: either the fact or the scoping claim needs
+another look. When something new appears in the repository, such as an AI library, §4a.7
+lists the requirements it brought in since your last record.
 
 ### The part that actually moves the numbers
 

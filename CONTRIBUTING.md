@@ -31,7 +31,8 @@ registry.
 Discovery is data, not code: add a detector to a fact in `catalog/discovery.json` (a path
 pattern, a package name, a regular expression over named files, a git author pattern, or a
 scope-file field), or a new fact with the question a person would answer when nothing is
-found. Then say which requirements the fact brings in, in `catalog/applicability.json`, with a
+found. A weak signal goes under `hints`, not `detect`: it is shown beside the question and
+decides nothing. Then say which requirements the fact brings in, in `catalog/applicability.json`, with a
 `why` for when it does not hold. Add a case to `tools/selftest_discovery.py` that the
 detector finds what it is for and nothing else, and run `python3 tools/applicability.py --check`.
 A detector must never record the text it matched, only where.

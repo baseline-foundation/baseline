@@ -83,11 +83,11 @@ def val(d, fact, scope=None):
 # --- detectors find what they are for, and only that ----------------------------------------------
 empty = repo({"README.md": "# nothing here\n"})
 p = facts(empty)
-ok("an empty repository has no code", p["facts"]["code.present"]["value"] is False
-   and p["facts"]["code.present"]["source"] == "absent")
+ok("nothing found is unknown, never false (code.present)", p["facts"]["code.present"]["value"] is None
+   and p["facts"]["code.present"]["source"] == "unknown")
 ok("an empty repository leaves AI unknown, not false", p["facts"]["ai.in_use"]["value"] is None)
-ok("an empty repository detects nothing else", all(r["value"] is None for k, r in p["facts"].items()
-                                                    if k not in ("code.present",)), json.dumps({k: r["value"] for k, r in p["facts"].items()}))
+ok("an empty repository detects nothing", all(r["value"] is None for r in p["facts"].values()),
+   json.dumps({k: r["value"] for k, r in p["facts"].items()}))
 
 cases = [
     ("express in package.json is a web endpoint", {"package.json": {"dependencies": {"express": "^4"}}}, "web.endpoint", True),
@@ -127,6 +127,23 @@ d = repo({"README.md": "x"}, commits=[(("Ann", "a@b"), "work\n\nCo-authored-by: 
 ok("a Copilot co-author trailer means AI agents work on the system", val(d, "ai.agent_operations") is True)
 d = repo({"README.md": "x"}, commits=[(("Ann", "a@b"), "asked claude about this but wrote it myself")])
 ok("a commit message that only mentions an agent is not agent work", val(d, "ai.agent_operations") is None)
+d = repo({"README.md": "x"}, commits=[(("Devin Patel", "devin@corp.example"), "work"),
+                                      (("Claude Martin", "claude.martin@corp.example"), "work")])
+ok("people called Devin or Claude are not agents", val(d, "ai.agent_operations") is None)
+d = repo({"site/index.html": "<p>x</p>", "app.js": "term.fit(); new Trainer();"})
+ok("'.fit(' and 'Trainer(' in ordinary code are not data for AI", val(d, "ai.data_for_ai") is None)
+ok("an HTML page is code the organization writes", val(d, "code.present") is True)
+d = repo({"deploy/stack.yaml": "AWSTemplateFormatVersion: '2010-09-09'\n"})
+ok("infrastructure code implies the organization writes code", val(d, "code.present") is True)
+ok("an empty repository asks about agent work (its effect reaches the AI frameworks)",
+   "ai.agent_operations" in {q["fact"] for q in APP.decide(facts(empty), CAT, {})["questions"]})
+ok("a fact defined as 'any of' others is never asked itself (ai.in_use)",
+   "ai.in_use" not in {q["fact"] for q in APP.decide(facts(empty), CAT, {})["questions"]})
+ok("a HIPAA detail is not asked while whether HIPAA applies is unknown",
+   "hipaa.clearinghouse" not in {q["fact"] for q in APP.decide(facts(empty), CAT, {})["questions"]})
+ok("the same detail is asked once HIPAA applies", "hipaa.clearinghouse" in {q["fact"] for q in APP.decide(
+    facts(empty, {"facts": {"data.ephi": {"value": True, "reason": "a clinic's patient records live here"}}}), CAT,
+    {"facts": {"data.ephi": {"value": True, "reason": "a clinic's patient records live here"}}})["questions"]})
 
 # --- a hostile or awkward target -----------------------------------------------------------------
 d = repo({"app.py": f"URL = 'https://api.openai.com/v1?key={CANARY}'\n"})
@@ -163,14 +180,41 @@ p = facts(d)
 ok("a folder that is not a repository is walked, and says so", p["file_source"] == "walk"
    and p["facts"]["hosting.provider"]["value"] is True)
 d = repo({"package.json": "{ not json"})
-ok("a malformed manifest is no detection, not a crash", val(d, "web.endpoint") is None)
+p = facts(d)
+ok("a malformed manifest is counted as unread, not a crash", p["facts"]["web.endpoint"]["value"] is None
+   and p["skipped"].get("manifest_unread") == 1)
+d = repo({"package.json": "[" * 200000})
+p = facts(d)
+ok("a deeply nested manifest is counted as unread, not a crash", p["skipped"].get("manifest_unread") == 1)
+d = repo({"package.json": "\ufeff" + json.dumps({"dependencies": {"express": "4"}})})
+ok("a manifest with a byte-order mark is read", val(d, "web.endpoint") is True)
+d = repo({"requirements/base.txt": "Django==5\n", "dev-requirements.txt": "openai\n"})
+ok("requirements/base.txt is read", val(d, "web.endpoint") is True)
+ok("dev-requirements.txt is read", val(d, "ai.in_product") is True)
+d = repo({"gradle/libs.versions.toml": '[libraries]\nweb = { module = "org.springframework.boot:spring-boot-starter-web", version = "3" }\n'})
+ok("a Gradle version catalog is read", val(d, "web.endpoint") is True)
+d = repo({"a.py": "x"}, after=lambda d: open(os.path.join(d, "odd\nname.py"), "w").write("import anthropic\n"))
+p = facts(d)
+ok("a file name with a line break is skipped and counted", p["skipped"].get("odd_name") == 1)
+import time
+deep = repo({"/".join(["d"] * 40) + "/f.txt": "x"})
+t0 = time.monotonic()
+facts(deep, {"discovery_exclude": ["**/" * 12 + "zz"]})
+ok("a hostile exclusion pattern cannot stall discovery", time.monotonic() - t0 < 10, f"{time.monotonic() - t0:.1f}s")
+parent = repo({"README.md": "x"}, commits=[(("Claude", "noreply@anthropic.com"), "work")])
+os.makedirs(os.path.join(parent, "newapp"))
+open(os.path.join(parent, "newapp", "requirements.txt"), "w").write("flask\n")
+p = facts(os.path.join(parent, "newapp"))
+ok("an untracked folder inside a repository is read, and the record says so", p["file_source"] == "walk"
+   and p.get("file_note") and p["facts"]["web.endpoint"]["value"] is True)
+ok("its parent repository's agent commits are not its own", p["facts"]["ai.agent_operations"]["value"] is None)
 
 # --- answers -----------------------------------------------------------------------------------
 d = repo({"infra/main.tf": 'provider "aws" {}\n'})
 p = facts(d, {"facts": {"hosting.provider": {"value": False, "reason": "the Terraform here is a template for customers"}}})
 r = p["facts"]["hosting.provider"]
 ok("an answer overrides a detection and the record says so", r["value"] is False and r["source"] == "answered"
-   and r.get("overrides_detection") is True and r.get("evidence"))
+   and r.get("overrides", {}).get("how") == "detected" and r.get("evidence"))
 p = facts(d, {"facts": {"hosting.provider": {"value": False, "reason": "too short"}}})
 ok("an answer with a short reason is ignored and reported", p["facts"]["hosting.provider"]["value"] is True
    and any("hosting.provider" in x for x in p["problems"]))
@@ -181,8 +225,14 @@ ok("an answer that is not true or false is reported", p["facts"]["data.ephi"]["v
    and any("data.ephi" in x for x in p["problems"]))
 p = facts(d, {"facts": []})
 ok("a facts entry that is not an object is reported", p["problems"])
+agents = repo({"CLAUDE.md": "notes"})
+p = facts(agents, {"facts": {"ai.in_use": {"value": False, "reason": "we say AI is not part of how this is built"}}})
+r = p["facts"]["ai.in_use"]
+ok("an answer that contradicts a derived fact is marked and reported", r["value"] is False
+   and r.get("overrides", {}).get("how") == "derived" and any("ai.in_use" in x for x in p["problems"]))
 both_no = {"facts": {"ai.in_product": {"value": False, "reason": "no model call anywhere in the code"},
-                     "ai.agent_operations": {"value": False, "reason": "people write every line by hand"}}}
+                     "ai.agent_operations": {"value": False, "reason": "people write every line by hand"},
+                     "ai.data_for_ai": {"value": False, "reason": "no model is trained, tuned or grounded"}}}
 ok("ai.in_use is false when both its sources are false", val(empty, "ai.in_use", both_no) is False)
 one_no = {"facts": {"ai.in_product": {"value": False, "reason": "no model call anywhere in the code"}}}
 ok("ai.in_use stays unknown while one source is unknown", val(empty, "ai.in_use", one_no) is None)
@@ -289,7 +339,13 @@ res = decided({"requirement_overrides": [{"framework": "nist_800_53_r5", "id": "
 ok("an override of a requirement that does not exist is reported", any("XX-1" in x for x in res["problems"]))
 ctl = next(c["id"] for c in CAT["crosswalk"]["controls"] if "SA-9" in (c.get("maps") or {}).get("nist_800_53_r5", []))
 res = decided(declared_na={ctl: "declared not applicable for the test"})
-ok("a scoped-out control whose requirement applies is a conflict", any(c["control"] == ctl for c in res["conflicts"]))
+r = state(res, "nist_800_53_r5", "SA-9")
+ok("a requirement whose only control is scoped out is not counted as checked", r["state"] == "scoped-out")
+ok("...and, where no fact brought it in, it is a crosswalk gap, not a contradicted claim",
+   not any("nist_800_53_r5 SA-9" in c["requirements"] for c in res["conflicts"]))
+res = decided(declared_na={"BL-AI-01": "no AI here"}, d=agents)
+ok("a scoped-out control whose requirement a true fact brings in is a conflict naming the fact",
+   any(c["control"] == "BL-AI-01" and "ai.in_use" in c["facts"] for c in res["conflicts"]))
 prev = decided()
 prev_doc = {"applicability": copy.deepcopy(prev)}
 prev_doc["applicability"]["profile"]["facts"]["web.endpoint"]["value"] = None
@@ -301,6 +357,16 @@ state(prev2, "nist_800_53_r5", "SC-5")["state"] = "not-applicable"
 res = decided({"site": "https://example.org"}, previous={"applicability": prev2})
 ok("a requirement that now applies is listed", "nist_800_53_r5 SC-5" in res["changes_since_previous"]["now_apply"])
 ok("with no previous record there are no changes, not an empty list", decided()["changes_since_previous"] is None)
+prev3 = copy.deepcopy(prev)
+prev3["frameworks"]["nist_800_53_r5"]["detail"] = [x for x in prev3["frameworks"]["nist_800_53_r5"]["detail"] if x["id"] != "AU-4"]
+res = decided(previous={"applicability": prev3})
+ok("a requirement missing from the previous record that applies now is listed", "nist_800_53_r5 AU-4" in res["changes_since_previous"]["now_apply"])
+res = decided(previous={"applicability": {"error": "boom"}})
+ok("a previous record without applicability says so", "note" in (res["changes_since_previous"] or {}))
+lib = repo({"vendor/x/catalog/discovery.json": open(os.path.join(HOME, "catalog", "discovery.json")).read()})
+r = subprocess.run(["bash", os.path.join(HOME, "tools", "checks", "ai_inventory_present.sh")], cwd=lib,
+                   capture_output=True, text=True, env={**os.environ, "BASELINE_HOME": HOME})
+ok("a check script does not read the toolkit's own catalog as the system using AI", r.returncode == 2, r.stdout[:200])
 
 # --- the validator carries it ---------------------------------------------------------------------
 d = repo({"app.py": f"import anthropic\nKEY = '{CANARY}'\nURL = 'https://api.anthropic.com'\n",
@@ -318,6 +384,13 @@ ok("the report has its applicability section", "## 4a. What applies to this syst
 ok("neither record nor report copies the secret on a matched line", CANARY not in json.dumps(art.get("applicability"))
    and CANARY not in rep.split("## 4a.", 1)[-1].split("## 5.", 1)[0])
 ok("the console says what applies", "applies to this system:" in r.stderr)
+esc = repo({"requirements.txt": "flask\n", "baseline-scope.json": {"requirement_overrides": [{"framework": "nist_800_53_r5",
+      "id": "AU-4", "applies": False, "reason": "<script>alert(1)</script>\n\n# Fake heading | x"}]}})
+r = subprocess.run([sys.executable, VALIDATOR, "--target", esc, "--no-previous", "--fail-on", "never",
+                    "--out", os.path.join(out, "e.json"), "--report", os.path.join(out, "e.md")], capture_output=True, text=True)
+rep_e = open(os.path.join(out, "e.md")).read() if os.path.exists(os.path.join(out, "e.md")) else ""
+ok("a scope file's text cannot inject HTML or headings into the report", "<script>" not in rep_e
+   and "\n# Fake heading" not in rep_e and "&lt;script&gt;" in rep_e)
 scratch = tempfile.mkdtemp(prefix="bl-gate19-home-")
 shutil.copytree(HOME, scratch, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".git", "registry", "examples"))
 apath = os.path.join(scratch, "catalog", "applicability.json")
@@ -343,10 +416,10 @@ def held(m, d, scope, check):
     return check(m.discover.discover(d, scope, m.load_catalogs(m.ROOT)["discovery"], toolkit_root=m.ROOT))
 
 
-def dec(m, scope=None, **kw):
+def dec(m, scope=None, d=None, **kw):
     s = scope or {}
     c = m.load_catalogs(m.ROOT)
-    return m.decide(m.discover.discover(empty, s, c["discovery"], toolkit_root=m.ROOT), c, s, **kw)
+    return m.decide(m.discover.discover(d or empty, s, c["discovery"], toolkit_root=m.ROOT), c, s, **kw)
 
 
 MUTATIONS = [
@@ -366,8 +439,8 @@ MUTATIONS = [
      lambda m: held(m, empty, {"facts": {"data.ephi": {"value": False, "reason": "no"}}},
                     lambda p: p["facts"]["data.ephi"]["value"] is None)),
     ("'implies' is read as 'or'", "discover.py",
-     'elif f.get("derived_mode", "or") == "or" and vals and all(v is False for v in vals):',
-     "elif vals and all(v is False for v in vals):",
+     'if f.get("derived_mode", "or") == "or" and all(v is False for v in vals):',
+     "if all(v is False for v in vals):",
      lambda m: held(m, empty, no_auth, lambda p: p["facts"]["data.personal"]["value"] is None)),
     ("an unknown fact counts as false", "applicability.py", "        return values.get(expr)\n",
      "        return bool(values.get(expr))\n",
@@ -386,9 +459,20 @@ MUTATIONS = [
      "        if not isinstance(reason, str) or len(reason.strip()) < MIN_REASON:\n            problems.append(f\"{where}",
      "        if False:\n            problems.append(f\"{where}",
      lambda m: next(x for x in dec(m, bad)["frameworks"]["nist_800_53_r5"]["detail"] if x["id"] == "AU-4")["state"] == "no-check-yet"),
-    ("conflicts go unreported", "applicability.py", 'conflict_reqs.setdefault(c, []).append(f"{fw} {e[\'id\']}")', "pass",
-     lambda m: any(c["control"] == ctl for c in dec(m, declared_na={ctl: "x"})["conflicts"])),
-    ("every unknown fact is asked", "applicability.py", "        if changed:\n", "        if True:\n",
+    ("conflicts go unreported", "applicability.py", '                    if facts:\n                        for c in na:',
+     '                    if False:\n                        for c in na:',
+     lambda m: any(c["control"] == "BL-AI-01" for c in dec(m, declared_na={"BL-AI-01": "x"}, d=agents)["conflicts"])),
+    ("a scoped-out requirement counts as checked", "applicability.py", "if controls and len(na) == len(controls):", "if False:",
+     lambda m: next(x for x in dec(m, declared_na={ctl: "x"})["frameworks"]["nist_800_53_r5"]["detail"]
+                    if x["id"] == "SA-9")["state"] == "scoped-out"),
+    ("an answer may silently contradict a derived fact", "discover.py", 'if found is not None and found != a["value"]:', "if False:",
+     lambda m: held(m, agents, {"facts": {"ai.in_use": {"value": False, "reason": "we say AI is not part of how this is built"}}},
+                    lambda p: bool(p["facts"]["ai.in_use"].get("overrides")))),
+    ("derived facts are not worked out again for a question", "applicability.py",
+     "        vt = discover.rederive(pf, disc, dict(values, **{fid: True}))\n        vf = discover.rederive(pf, disc, dict(values, **{fid: False}))\n",
+     "        vt = dict(values, **{fid: True})\n        vf = dict(values, **{fid: False})\n",
+     lambda m: "ai.agent_operations" in {q["fact"] for q in dec(m)["questions"]}),
+    ("every unknown fact is asked", "applicability.py", "        if affected:\n", "        if True:\n",
      lambda m: not any(q["fact"] == "containers" for q in dec(m)["questions"])),
 ]
 caught = 0

@@ -5,57 +5,101 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
 
 ## [0.11.0] — 2026-12-24
 
-**Protocol 0.4.0, validator 0.10.0.** The crosswalk is unchanged at 0.5.0. Every run now starts
-by reading the system to see what is in use, works out which framework requirements apply to
-it, and lists every one of them from the first run. Adopters should re-run: §4a of the report
-is new, and it will ask questions only you can answer.
+**Protocol 0.4.0, validator 0.10.0.** The crosswalk's mappings are unchanged (0.5.0; only its
+`protocol_version` moves). Every run now starts by reading the system to see what is in use,
+works out which framework requirements apply to it, and lists every one of them from the first
+run. Adopters should re-run: §4a of the report is new, and it asks questions only you can
+answer.
 
-**Added — discovery (`catalog/discovery.json`, `tools/discover.py`).** 29 facts about a system,
-each detected from its committed files, package manifests (npm, PyPI, Go, Ruby, Maven, Gradle,
-NuGet, Composer, Cargo, Dart, Elixir, Swift), git history (authors and co-author trailers, for
-AI agents) or scope file; derived from other facts; or answered by a person in the scope file's
-new `facts`, with a reason. Every detection cites the path and line, or the commit, never the
-text it matched. Discovery reads committed files only (a folder that is not a repository is
-walked, and the record says so), skips symbolic links, binaries and files over 2 MB, executes
-nothing from the target, and does not count a copy of the toolkit's own catalog as evidence.
+**Added — discovery (`catalog/discovery.json`, `tools/discover.py`).** 32 facts about a system.
+Each fact is either:
+- detected from the files git tracks (as they are in the working copy), from package
+  manifests (npm, PyPI including `requirements/` folders, Go, Ruby, Maven, Gradle including
+  version catalogs, NuGet, Composer, Cargo, Dart, Elixir, Swift), from git history (bot and
+  vendor identities only, so a person called Claude or Devin is not an agent), or from the
+  scope file;
+- derived from other facts; or
+- answered by a person in the scope file's new `facts`, with a reason.
 
-**Added — applicability (`catalog/applicability.json`, `tools/applicability.py`).** For each of
-603 requirements (every counted requirement plus SOC 2's optional categories), one rule decides
-whether it applies, from the facts. A framework can also turn on a fact: HIPAA on electronic
-protected health information, ISO 42001 and the AI RMF on AI being part of the system or of how
-it is built or run. Each requirement comes out *checked*, *no check yet* (naming the control
-planned for it), *not applicable* (with the rule's reason), or *waiting on a question*. An
-unknown fact is never treated as false. A question is asked only when its answer would change
-at least one requirement. The record also lists:
-- controls the scope file declares not applicable although a requirement only they test applies;
-- requirements that newly apply, or no longer apply, since the previous record;
-- every answer that overrides a detection, and every per-requirement override (new
-  `requirement_overrides`, with a reason).
+Weak signals, such as a JWT library for sign-in or an ML library for training data, are
+*hints*: shown beside the question, never decisive. Nothing found means unknown, never false.
+Every detection cites the path and line, or the commit, never the text it matched.
+
+Discovery protects itself against a hostile repository:
+- It skips symbolic links, submodules, binaries, files over 2 MB and odd file names, and
+  manifests it cannot parse, and counts each kind.
+- A folder with no tracked files is read whole, and the record says so.
+- It matches path patterns without backtracking, so a hostile exclusion pattern cannot stall
+  it.
+- It executes no file from the target, and runs git there with the file-system monitor off.
+- It does not count a copy of the toolkit's own catalog as evidence. The check scripts that
+  scan for AI libraries and data stores now skip those copies too.
+
+**Added — applicability (`catalog/applicability.json`, `tools/applicability.py`).** One rule
+decides each of 603 requirements, from the facts. That is every requirement the list counts
+(for SP 800-53, the moderate baseline's base controls) plus SOC 2's optional categories. A
+whole framework can turn on a fact: HIPAA on electronic protected health information, and ISO
+42001 and the AI RMF on AI being part of the system or of how it is built or run. SP 800-53,
+SP 800-171, ISO 27001 and SOC 2's common criteria are reported for every system as references,
+and the report says so.
+
+Each requirement comes out in one of five states:
+- checked;
+- scoped out (it applies, but every control that would test it is declared not applicable;
+  it is never counted as checked);
+- no check yet, naming the planned control;
+- not applicable, with the rule's reason;
+- waiting on a question.
+
+A question is asked only when its answer, with every fact that follows from it worked out
+again, changes at least one requirement. It lists those requirements. The record also lists:
+- controls declared not applicable although a fact that is true brings in a requirement only
+  they test;
+- requirements that newly apply, no longer apply, or are no longer listed since the previous
+  record;
+- every answer that contradicts a detection or a derivation;
+- every per-requirement override (new `requirement_overrides`, with a reason).
 
 `tools/applicability.py --check` fails when a requirement has no rule, a rule decides nothing
 or names an unknown fact, an expression is malformed, or a detector cannot compile.
 
-**Protocol 0.4.0, §3.10 and conformance item 19.** An implementation must work out which
-requirements apply from the system's facts, list every one that applies whether or not it is
-tested, never treat an unknown fact as false, cite where each detected fact was found without
-copying it, and show every answer that overrides a detection.
+**Protocol 0.4.0, §3.10 and conformance item 19.** An implementation must:
+- work out from the system's facts which requirements apply;
+- never treat an unknown fact as false;
+- cite where each detected fact was found, without copying it;
+- list every requirement that applies, and say whether it is tested, scoped out or not yet
+  tested;
+- report a scoped-out control that a true fact contradicts;
+- show every contradicting answer and every override, with its reason.
 
-**Validator 0.10.0.** Writes `applicability` into the artifact and §4a into the report, and prints
-a summary line. If the catalogs are broken, the artifact records the error and the report says
-applicability was not worked out; it never records an empty result. The scope schema gains
-`facts`, `requirement_overrides` and `discovery_exclude`; the artifact schema gains
-`applicability`. OSCAL output does not carry applicability yet.
+**Validator 0.10.0.** Writes `applicability` into the artifact and §4a into the report. §4
+notes any framework that does not apply. Text from the scope file and the target is escaped,
+so it cannot inject HTML or Markdown into the report. If applicability cannot be worked out,
+the record says it does not conform to §3.10, and the validator exits non-zero unless run with
+`--fail-on never`. The scope schema gains `facts`, `requirement_overrides` and
+`discovery_exclude`; the artifact schema gains `applicability`. OSCAL output does not carry
+applicability yet.
 
-**Self-test gate 19** (`tools/selftest_discovery.py`): 91 cases, including each detector and
-manifest format; hostile targets (links in and out of the target, binaries, large files, a
-fake credential on a matched line, a vendored copy of the catalog); answers and overrides
-without reasons; three-valued logic; rule precedence; and every requirement decided exactly
-once. 14 mutations, each removing a guard, are all caught.
+**Self-test gate 19** (`tools/selftest_discovery.py`): 115 cases. They cover:
+- every detector and manifest format;
+- hostile targets: links, binaries, large files, deep nesting, a byte-order mark, odd file
+  names, a stalling pattern, a fake credential on a matched line, a vendored catalog;
+- people named like agents;
+- answers and overrides without reasons, and answers that contradict a derivation;
+- three-valued logic and rule precedence;
+- scoped-out requirements and conflicts;
+- changes since the previous record;
+- report escaping.
+
+17 mutations, each removing a guard, are all caught. Two independent reviews of the first
+draft found the problems these cases now hold fixed.
 
 **The Foundation's own record.** Discovery finds that AI agents write the Foundation's code,
 so ISO 42001 and the AI RMF apply. That conflicts with several BL-AI controls the Foundation's
-scope file declares not applicable, and the record now says so (§4a.3) until the maintainer
-decides.
+scope file declares not applicable, and the record says so (§4a.3) until the maintainer
+decides. Some general requirements (800-53 SA-9, SI-12, CM-4 and others) are mapped only
+through BL-AI controls. They show as scoped out until later releases map them to their general
+controls.
 
 ## [0.10.0] — 2026-12-24
 

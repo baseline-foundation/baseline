@@ -17,6 +17,7 @@ command -v git >/dev/null 2>&1 || exit 2
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "INCONCLUSIVE: not a git work tree, so no file list can be read"; exit 2; }
 
 files=$(git -c core.quotePath=false ls-files || true)
+files=$(baseline_drop_toolkit_copies "$files")
 
 # Declarations whose whole purpose is to provision or configure the system.
 infra=$(baseline_infra_files "$files")

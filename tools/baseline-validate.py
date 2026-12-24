@@ -1054,7 +1054,8 @@ def main():
             control_status={c["id"]: c["status_detail"] for c in controls_out},
             declared_na=excluded, previous=prev_doc)
     except Exception as exc:  # recorded, never hidden
-        applicability_out = {"protocol_section": "3.10", "error": f"{type(exc).__name__}: {exc}"}
+        applicability_out = {"protocol_section": "3.10", "error": f"{type(exc).__name__}: {exc}",
+                             "conformance": "this record does not conform to Protocol section 3.10"}
         print(f"  applicability NOT worked out: {exc}", file=sys.stderr)
 
     artifact = {
@@ -1148,6 +1149,10 @@ def main():
           f"{unclear} not tested, {len(findings)} finding(s). "
           f"Artifact: {args.out}  Report: {args.report}", file=sys.stderr)
 
+    if "error" in applicability_out:
+        print("  this record does not conform to Protocol §3.10: applicability was not worked out", file=sys.stderr)
+        if args.fail_on != "never":
+            return 1
     if args.fail_on == "never":
         return 0
     if args.fail_on == "any":
@@ -1180,18 +1185,33 @@ SHORT_NAME = {"nist_800_53_r5": "800-53", "nist_800_171_r3": "800-171", "iso_270
 
 
 def _md(text) -> str:
-    return str(text).replace("|", "\\|").replace("\n", " ")
+    """Text from a scope file or a target, safe in a Markdown table cell or list item: no new
+    lines, no table pipes, no HTML, no code spans opened or closed."""
+    t = re.sub(r"[\x00-\x1f\x7f]+", " ", str(text))
+    return (t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+             .replace("|", "\\|").replace("`", "'"))
+
+
+def _code(text) -> str:
+    """A path or name from the target as a code span that cannot be broken out of."""
+    t = re.sub(r"[\x00-\x1f\x7f]+", "?", str(text)).replace("`", "'").replace("|", "\\|")
+    return f"`{t}`"
 
 
 def _cite(ev: dict) -> str:
     if "commit" in ev:
-        return f"commit `{ev['commit']}` ({ev.get('field', 'author')})"
+        return f"commit {_code(ev['commit'])} ({_md(ev.get('field', 'author'))})"
     if "scope" in ev:
-        return f"scope file `{ev['scope']}`"
-    where = f"`{ev.get('path', '')}`" + (f" line {ev['line']}" if ev.get("line") else "")
+        return f"scope file {_code(ev['scope'])}"
+    where = _code(ev.get("path", "")) + (f" line {int(ev['line'])}" if isinstance(ev.get("line"), int) else "")
     if ev.get("package"):
-        where += f" (package `{ev['package']}`)"
+        where += f" (package {_code(ev['package'])})"
     return where
+
+
+def _ref(r: str) -> str:
+    fw, _, rid = r.partition(" ")
+    return f"{SHORT_NAME.get(fw, fw)} {_md(rid)}"
 
 
 def render_applicability(ap) -> list[str]:
@@ -1201,21 +1221,25 @@ def render_applicability(ap) -> list[str]:
         L.append("This record was made by a validator that does not work out applicability.\n")
         return L
     if ap.get("error"):
-        L.append(f"**Applicability was not worked out:** {_md(ap['error'])}. Nothing in this section can be "
-                 f"relied on; fix the toolkit and run again.\n")
+        L.append(f"**Applicability was not worked out:** {_md(ap['error'])}. This record does not conform to "
+                 f"Protocol §3.10, and nothing in this section can be relied on; fix the toolkit and run again.\n")
         return L
     fws = ap["frameworks"]
-    L.append("Before any check runs, Baseline reads the system to see what is in use, and from that works "
-             "out which requirements in each framework apply to it (Protocol §3.10). A requirement is "
-             "*checked* when it applies and a Baseline control tests it; *no check yet* when it applies and no "
-             "control tests it yet; *not applicable* when a rule shows it cannot apply, and the reason is "
-             "given below; and *waiting on a question* when it turns on something only a person can say. "
-             "Nothing is dropped silently.\n")
-    L.append("| Framework | Applies to this system | Checked | No check yet | Not applicable | Waiting on a question |")
-    L.append("|---|---|---|---|---|---|")
+    L.append("Before reporting results, Baseline reads the system to see what is in use, and from that works out "
+             "which requirements in each framework apply to it (Protocol §3.10). A requirement is *checked* when it "
+             "applies and a Baseline control tests it; *scoped out* when it applies but every control that would "
+             "test it is declared not applicable; *no check yet* when it applies and no control tests it yet; *not "
+             "applicable* when a rule shows it cannot apply, with the reason below; and *waiting on a question* when "
+             "it turns on something only a person can say. For SP 800-53 the requirements decided are the moderate "
+             "baseline's base controls; for every framework, those `catalog/requirements.json` counts, plus SOC 2's "
+             "optional categories. Discovery reads the repository only: what it cannot see there, such as resources "
+             "made by hand in a cloud console, it asks about or misses, so check §4a.1.\n")
+    L.append("| Framework | Applies to this system | Checked | Scoped out | No check yet | Not applicable | Waiting on a question |")
+    L.append("|---|---|---|---|---|---|---|")
     word = {True: "yes", False: "no", None: "not known yet"}
     for fw, f in fws.items():
-        L.append(f"| {_md(f['name'])} | {word[f['applies']]} | {f['checked']} | {f['no_check_yet']} "
+        applies = "reported for every system" if (f.get("reference") and f["applies"] is True) else word[f["applies"]]
+        L.append(f"| {_md(f['name'])} | {applies} | {f['checked']} | {f.get('scoped_out', 0)} | {f['no_check_yet']} "
                  f"| {f['not_applicable']} | {f['question']} |")
     L.append("")
     notes = [(f["name"], f.get("why") or f.get("note")) for f in fws.values() if f.get("why") or f.get("note")]
@@ -1226,110 +1250,157 @@ def render_applicability(ap) -> list[str]:
 
     prof = ap["profile"]
     L.append("### 4a.1 What discovery found\n")
-    src = {"git": "the files committed to the repository", "walk": "every file in the folder (it is not a git "
-           "repository, so uncommitted files were read too)"}.get(prof.get("file_source"), prof.get("file_source"))
-    L.append(f"Discovery {prof.get('discovery_version')} read {prof.get('files_examined', 0)} files from {src}.")
+    src = {"git": "the files git tracks, as they are in the working copy",
+           "walk": "every file in the folder"}.get(prof.get("file_source"), _md(prof.get("file_source")))
+    L.append(f"Discovery {_md(prof.get('discovery_version'))} read {prof.get('files_examined', 0)} files: {src}.")
+    if prof.get("file_note"):
+        L.append(f" Note: {_md(prof['file_note'])}.")
     skipped = prof.get("skipped") or {}
     if skipped:
-        L.append(" Skipped: " + ", ".join(f"{n} {k.replace('_', ' ')}" for k, n in sorted(skipped.items())) + ".")
+        L.append(" Skipped: " + ", ".join(f"{n} {_md(k.replace('_', ' '))}" for k, n in sorted(skipped.items())) + ".")
     if prof.get("excluded_paths"):
-        L.append(" Excluded by the scope file: " + ", ".join(f"`{_md(x)}`" for x in prof["excluded_paths"]) + ".")
+        L.append(" Excluded by the scope file: " + ", ".join(_code(x) for x in prof["excluded_paths"]) + ".")
+    if not prof.get("files_examined"):
+        L.append(" **No files were read, so nothing below was found in the system itself.**")
     L.append("\n")
     L.append("| Fact | Value | How it is known | Where |")
     L.append("|---|---|---|---|")
     how = {"detected": "found in the system", "answered": "answered in the scope file", "derived": "follows from other facts",
-           "absent": "not found, and not finding it is enough", "unknown": "not known: a question below"}
+           "unknown": "not known"}
+    asked = {q["fact"] for q in ap.get("questions") or []}
     for fid, r in prof["facts"].items():
-        if r["value"] is None:
-            continue
         where = ""
         if r.get("evidence"):
             where = "; ".join(_cite(e) for e in r["evidence"][:2])
             if r.get("evidence_count", 0) > 2:
                 where += f"; and {r['evidence_count'] - 2} more"
-        elif r.get("answer"):
-            where = _md(r["answer"]["reason"])
+        if r.get("answer"):
+            where = _md(r["answer"]["reason"]) + (f" ({_md(r['answer']['answered_by'])})" if r["answer"].get("answered_by") else "") \
+                + (f". Found: {where}" if where else "")
         elif r.get("note"):
             where = _md(r["note"])
-        h = how.get(r["source"], r["source"])
-        if r.get("overrides_detection"):
-            h += " (**overrides what was found**)"
+        h = how.get(r["source"], _md(r["source"]))
+        if r["value"] is None:
+            h += ": a question below" if fid in asked else ": its answer would change nothing here"
+        if r.get("overrides"):
+            h += (f" (**overrides what was {'found' if r['overrides']['how'] == 'detected' else 'worked out'}: "
+                  f"{word[r['overrides']['found']]}**)")
         L.append(f"| {_md(r['title'])} | {word[r['value']]} | {h} | {where} |")
     L.append("")
 
-    if ap.get("questions"):
-        L.append("### 4a.2 Questions for a person\n")
-        L.append("Each answer goes in the scope file's `facts`, with a reason. Until then the requirements it "
-                 "decides are listed as waiting on it.\n")
+    L.append("### 4a.2 Questions for a person\n")
+    if not ap.get("questions"):
+        L.append("None.\n")
+    else:
+        L.append("Each answer goes in the scope file's `facts`, with a reason. Until then the requirements it decides "
+                 "are listed as waiting on it. A question about a framework's details waits until whether the "
+                 "framework applies is answered.\n")
         for q in ap["questions"]:
-            line = f"- **{_md(q['question'])}** (`{q['fact']}`; decides {q['requirements_affected']} requirement(s))"
+            line = f"- **{_md(q['question'])}** ({_code(q['fact'])}; decides {q['requirements_affected']} requirement(s)"
+            reqs = q.get("requirements") or []
+            if reqs:
+                line += ": " + ", ".join(_ref(r) for r in reqs[:25]) + (f", and {len(reqs) - 25} more" if len(reqs) > 25 else "")
+            line += ")"
             if q.get("hints"):
                 line += " Found that may bear on it: " + "; ".join(_cite(h) for h in q["hints"][:3]) + "."
             L.append(line)
         L.append("")
 
-    if ap.get("conflicts"):
-        L.append("### 4a.3 Scoping claims to look at again\n")
-        L.append("The scope file declares these controls not applicable, but the facts say requirements that only "
-                 "they test do apply. Either the facts are wrong (answer them in `facts`) or the control's "
-                 "not-applicable reason needs revisiting.\n")
+    L.append("### 4a.3 Scoping claims to look at again\n")
+    if not ap.get("conflicts"):
+        L.append("None.\n")
+    else:
+        L.append("The scope file declares these controls not applicable, but a fact that is true brings in requirements "
+                 "that only they test. Either the fact is wrong (answer it in `facts`) or the control's not-applicable "
+                 "reason needs revisiting.\n")
         for c in ap["conflicts"]:
-            refs = [SHORT_NAME.get(r.split(" ", 1)[0], r.split(" ", 1)[0]) + " " + r.split(" ", 1)[-1]
-                    for r in c["requirements"]]
-            L.append(f"- **{c['control']}**: " + ", ".join(refs))
+            L.append(f"- **{_md(c['control'])}** ({', '.join(_code(x) for x in c.get('facts') or [])} true): "
+                     + ", ".join(_ref(r) for r in c["requirements"]))
         L.append("")
 
     gaps: dict[str, list[str]] = {}
+    scoped: dict[str, list[str]] = {}
+    conflicted = {r for c in ap.get("conflicts") or [] for r in c["requirements"]}
     for fw, f in fws.items():
         for d in f["detail"]:
+            ref = f"{fw} {d['id']}"
             if d["state"] == "no-check-yet":
                 key = (d.get("planned") or {}).get("control") or "no plan recorded"
-                gaps.setdefault(key, []).append(f"{SHORT_NAME.get(fw, fw)} {d['id']}")
-    if gaps:
-        L.append("### 4a.4 Requirements that apply but have no check yet\n")
-        L.append("Grouped by the Baseline control planned to test them. These are gaps in what Baseline can test "
-                 "today, not findings against the system.\n")
+                gaps.setdefault(key, []).append(ref)
+            elif d["state"] == "scoped-out" and ref not in conflicted:
+                for c in d.get("controls") or []:
+                    scoped.setdefault(c["id"], []).append(ref)
+    L.append("### 4a.4 Requirements that apply but nothing tests yet\n")
+    if not gaps and not scoped:
+        L.append("None.\n")
+    else:
+        L.append("Gaps in what Baseline tests today, not findings against the system. Grouped by the control planned "
+                 "to test them:\n")
         for ctl in sorted(gaps):
-            L.append(f"- **{ctl}**: " + ", ".join(gaps[ctl]))
+            L.append(f"- **{_md(ctl)}**: " + ", ".join(_ref(r) for r in gaps[ctl]))
+        if scoped:
+            L.append("\nApply to every system, but the only Baseline controls that map them are scoped out here, so "
+                     "nothing tests them (a gap in the crosswalk until another control maps them):\n")
+            for ctl in sorted(scoped):
+                L.append(f"- **{_md(ctl)}**: " + ", ".join(_ref(r) for r in scoped[ctl]))
         L.append("")
 
     ruled: dict[str, list[str]] = {}
     overrides = []
+    off = []
     for fw, f in fws.items():
+        if f["applies"] is False and not any(d.get("override") for d in f["detail"]):
+            off.append(f)
+            continue
         for d in f["detail"]:
-            ref = f"{SHORT_NAME.get(fw, fw)} {d['id']}"
+            ref = f"{fw} {d['id']}"
             if d.get("override"):
                 overrides.append((ref, d))
             elif d["state"] == "not-applicable":
                 ruled.setdefault(d.get("why") or "no reason recorded", []).append(ref)
-    if ruled or any(f["applies"] is False for f in fws.values()):
-        L.append("### 4a.5 Requirements that do not apply, and why\n")
+    L.append("### 4a.5 Requirements that do not apply, and why\n")
+    if not ruled and not off:
+        L.append("None.\n")
+    else:
+        for f in off:
+            L.append(f"- **{_md(f['name'])}**, all {f['evaluated']} requirements: *{_md(f.get('why') or '')}*")
         for why in sorted(ruled):
-            L.append(f"- *{_md(why)}*: " + ", ".join(ruled[why]))
+            L.append(f"- *{_md(why)}*: " + ", ".join(_ref(r) for r in ruled[why]))
         L.append("")
-    if overrides:
-        L.append("### 4a.6 Overridden in the scope file\n")
+    L.append("### 4a.6 Overridden in the scope file\n")
+    if not overrides:
+        L.append("None.\n")
+    else:
         for ref, d in overrides:
-            now_ = "applies" if d["state"] in ("checked", "no-check-yet") else "does not apply"
-            L.append(f"- {ref}: {now_} (the rules gave {word[d['override']['from']]}). Reason: {_md(d['override']['reason'])}")
+            now_ = "applies" if d["state"] in ("checked", "scoped-out", "no-check-yet") else "does not apply"
+            L.append(f"- {_ref(ref)}: {now_} (the rules gave {word[d['override']['from']]}). "
+                     f"Reason: {_md(d['override']['reason'])}")
         L.append("")
 
     ch = ap.get("changes_since_previous")
     L.append("### 4a.7 Changes since the previous record\n")
     if ch is None:
         L.append("No previous record with applicability to compare against.\n")
-    elif not (ch["facts"] or ch["now_apply"] or ch["no_longer_apply"]):
+    elif ch.get("note"):
+        L.append(_md(ch["note"]) + ".\n")
+    elif not (ch["facts"] or ch["now_apply"] or ch["no_longer_apply"] or ch.get("no_longer_listed")):
         L.append("Nothing changed: the same facts, and the same requirements apply.\n")
     else:
         for c in ch["facts"]:
-            L.append(f"- `{c['fact']}` was {word.get(c['was'], c['was'])}, now {word[c['now']]} ({how.get(c['source'], c['source'])})")
+            was = c["was"] if isinstance(c["was"], str) else word.get(c["was"], c["was"])
+            L.append(f"- {_code(c['fact'])} was {_md(was)}, now {word[c['now']]} ({how.get(c['source'], _md(c['source']))})")
         if ch["now_apply"]:
-            L.append(f"- **Now apply ({len(ch['now_apply'])}):** " + ", ".join(ch["now_apply"]))
+            L.append(f"- **Now apply ({len(ch['now_apply'])}):** " + ", ".join(_ref(r) for r in ch["now_apply"]))
         if ch["no_longer_apply"]:
-            L.append(f"- **No longer apply ({len(ch['no_longer_apply'])}):** " + ", ".join(ch["no_longer_apply"]))
+            L.append(f"- **No longer apply ({len(ch['no_longer_apply'])}):** " + ", ".join(_ref(r) for r in ch["no_longer_apply"]))
+        if ch.get("no_longer_listed"):
+            L.append(f"- **No longer listed by the catalog ({len(ch['no_longer_listed'])}):** "
+                     + ", ".join(_ref(r) for r in ch["no_longer_listed"]))
         L.append("")
-    if ap.get("problems"):
-        L.append("### 4a.8 Problems in the scope file's answers\n")
+    L.append("### 4a.8 Notes on the scope file's answers\n")
+    if not ap.get("problems"):
+        L.append("None.\n")
+    else:
         for p in ap["problems"]:
             L.append(f"- {_md(p)}")
         L.append("")
@@ -1499,6 +1570,10 @@ def render_report(a):
         name, label = STANDARD_META.get(std, (std, "Control"))
         refs = a["standards"][std]["references"]
         L.append(f"### 4.{sorted(a['standards']).index(std) + 1} {name}\n")
+        _fa = ((a.get("applicability") or {}).get("frameworks") or {}).get(std) or {}
+        if _fa.get("applies") is False:
+            L.append(f"*This framework does not apply to this system ({_md(_fa.get('why', ''))}; §4a). The results "
+                     f"below are what Baseline's controls show, kept for completeness.*\n")
         L.append(f"| {label} | Result | Baseline control | Evidence |")
         L.append("|---|---|---|---|")
         for ref in sorted(refs, key=natural_key):

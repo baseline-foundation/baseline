@@ -126,7 +126,7 @@
       ]
     }
   },
-  "$facts_comment": "Answers to the questions discovery cannot settle from the repository (report section 4a.2). Each needs a reason. An answer that contradicts what discovery found is shown as an override.",
+  "$facts_comment": "Answers to the questions discovery cannot settle from the repository (report section 4a.2). Each needs a reason. An answer that contradicts what discovery found is shown as an override. In the published example, the checks and discovery run against the Baseline repository itself while this file describes a fictional acme-api, so section 4a of the example report shows the Baseline repository's files beside acme-api's answers.",
   "facts": {
     "data.ephi": {"value": false, "reason": "acme-api handles order and account data only; no health information for anyone.", "answered_by": "security-lead"},
     "facility.controlled": {"value": false, "reason": "All equipment and data are in our cloud provider's regions; we run no office server room.", "answered_by": "sre-lead"},

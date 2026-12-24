@@ -1,13 +1,12 @@
 {
-  "$comment": "What Baseline can learn about a system before it checks anything (Protocol 0.4.0 section 3.10). Each fact is detected from the target's committed files, its git history or its scope file; derived from other facts; or, where nothing in the repository can show it, answered by a person in the scope file. Detection records where a fact was found (path, line and the detector that matched), never the text it matched. A fact that is not detected and has absent 'ask' becomes a question only if its answer would change which requirements apply. catalog/applicability.json says which requirements each fact brings in.",
+  "$comment": "What Baseline can learn about a system before it checks anything (Protocol 0.4.0 section 3.10). Each fact is detected from the target's committed files, its git history or its scope file; derived from other facts; or, where nothing in the repository can show it, answered by a person in the scope file. Detection records where a fact was found (path, line and the detector that matched), never the text it matched. A fact that is not detected and not answered is unknown, never false; it becomes a question only if its answer would change which requirements apply. Weak signals are 'hints': shown beside the question, never decisive. catalog/applicability.json says which requirements each fact brings in.",
   "discovery_version": "0.1.0",
   "facts": [
     {
       "id": "code.present",
       "title": "The organization writes code for the system",
       "question": "Does the organization write or change code, scripts or configuration for this system?",
-      "absent": "false",
-      "absent_reason": "no source files are committed in the target",
+      "absent": "ask",
       "detect": [
         {
           "id": "source-files",
@@ -39,10 +38,38 @@
             "**/*.tf",
             "**/*.dart",
             "**/*.ex",
-            "**/*.exs"
+            "**/*.exs",
+            "**/*.html",
+            "**/*.vue",
+            "**/*.svelte",
+            "**/*.astro",
+            "**/*.css",
+            "**/*.scss",
+            "**/*.lua",
+            "**/*.pl",
+            "**/*.pm",
+            "**/*.r",
+            "**/*.R",
+            "**/*.ipynb",
+            "**/*.groovy",
+            "**/*.gradle",
+            "**/*.kts",
+            "**/*.m",
+            "**/*.mm",
+            "**/*.hcl",
+            "**/*.bicep",
+            "**/Jenkinsfile",
+            "**/Makefile",
+            "**/Dockerfile"
           ]
         }
-      ]
+      ],
+      "derived_from": [
+        "iac.present",
+        "ci.present"
+      ],
+      "derived_mode": "implies",
+      "derived_reason": "infrastructure code or a pipeline definition is code the organization writes"
     },
     {
       "id": "deps.manifest",
@@ -72,7 +99,10 @@
             "**/pubspec.yaml",
             "**/mix.exs",
             "**/Package.swift",
-            "**/Podfile"
+            "**/Podfile",
+            "**/*requirements*.txt",
+            "**/requirements/*.txt",
+            "**/libs.versions.toml"
           ]
         },
         {
@@ -245,7 +275,7 @@
             "bitbucket-pipelines.yml",
             "azure-pipelines.yml"
           ],
-          "regex": "(aws-actions/|azure/login|google-github-actions/|amondnet/vercel|netlify|flyctl|heroku|wrangler|\\blftp\\b|ftp-deploy|SamKirkland/FTP-Deploy|\\brsync\\b.*@|\\bscp\\b)"
+          "regex": "(aws-actions/|azure/login|google-github-actions/|amondnet/vercel|netlify|flyctl|heroku|wrangler|\\blftp\\b|ftp-deploy|SamKirkland/FTP-Deploy)"
         }
       ]
     },
@@ -383,8 +413,7 @@
             "@elastic/elasticsearch",
             "cassandra-driver",
             "neo4j-driver",
-            "@supabase/supabase-js",
-            "firebase"
+            "@supabase/supabase-js"
           ]
         },
         {
@@ -413,12 +442,22 @@
             "**/flyway.conf"
           ]
         }
+      ],
+      "hints": [
+        {
+          "id": "maybe-storage",
+          "kind": "dependency",
+          "names": [
+            "firebase",
+            "firebase-admin"
+          ]
+        }
       ]
     },
     {
       "id": "auth.users",
       "title": "People sign in to the system itself",
-      "question": "Do people (customers, members or staff) sign in to the system itself, with accounts it manages or an identity provider it uses?",
+      "question": "Do people (customers, members or staff) sign in to the system itself, with accounts it manages or an identity provider it uses? Signing in to your cloud console or code host does not count here.",
       "absent": "ask",
       "detect": [
         {
@@ -440,16 +479,11 @@
             "amazon-cognito-identity-js",
             "@aws-sdk/client-cognito-identity-provider",
             "aws-amplify",
-            "firebase",
-            "firebase-admin",
             "django-allauth",
             "dj-rest-auth",
             "djangorestframework-simplejwt",
             "flask-login",
             "flask-security*",
-            "authlib",
-            "python-jose",
-            "pyjwt",
             "fastapi-users",
             "devise",
             "omniauth*",
@@ -457,14 +491,7 @@
             "spring-boot-starter-security",
             "org.springframework.boot:spring-boot-starter-security",
             "Microsoft.AspNetCore.Identity*",
-            "Microsoft.Identity.Web",
-            "github.com/golang-jwt/jwt*",
-            "jsonwebtoken",
-            "bcrypt",
-            "bcryptjs",
-            "argon2",
-            "argon2-cffi",
-            "passlib"
+            "Microsoft.Identity.Web"
           ]
         },
         {
@@ -479,6 +506,26 @@
             "**/*.ts"
           ],
           "regex": "(aws_cognito_user_pool|AWS::Cognito::UserPool|cognito\\.UserPool|azuread_application|auth0_client|okta_app_)"
+        }
+      ],
+      "hints": [
+        {
+          "id": "token-or-password-library",
+          "kind": "dependency",
+          "names": [
+            "firebase",
+            "firebase-admin",
+            "authlib",
+            "python-jose",
+            "pyjwt",
+            "github.com/golang-jwt/jwt*",
+            "jsonwebtoken",
+            "bcrypt",
+            "bcryptjs",
+            "argon2",
+            "argon2-cffi",
+            "passlib"
+          ]
         },
         {
           "id": "django-auth",
@@ -501,6 +548,12 @@
       ],
       "derived_reason": "a system people sign in to keeps their account details, which are personal information",
       "derived_mode": "implies"
+    },
+    {
+      "id": "privacy.commitments",
+      "title": "The organization has made privacy commitments about personal information",
+      "question": "Has the organization made commitments about how it collects, uses, keeps or discloses personal information (a privacy notice, contract terms, or a law it must meet), and should a SOC 2 report cover them?",
+      "absent": "ask"
     },
     {
       "id": "ai.in_product",
@@ -589,9 +642,7 @@
             "**/*.rb",
             "**/*.cs",
             "**/*.php",
-            "**/*.tf",
-            "**/*.yml",
-            "**/*.yaml"
+            "**/*.tf"
           ],
           "regex": "(bedrock-runtime|bedrock-agent-runtime|sagemaker-runtime|api\\.anthropic\\.com|api\\.openai\\.com|generativelanguage\\.googleapis\\.com|openai\\.azure\\.com|aws_bedrock_\\w+|AWS::Bedrock::|anthropic\\.claude-|aws_sagemaker_endpoint)"
         }
@@ -636,8 +687,9 @@
         {
           "id": "agent-commits",
           "kind": "git_author",
-          "regex": "(?i)(\\bclaude\\b|noreply@anthropic\\.com|\\bcopilot\\b|\\bdevin-ai\\b|\\bdevin\\b|cursoragent|cursor agent|\\bcodex\\b|\\baider\\b|gemini-code-assist|\\bjules\\b@google)",
-          "max_commits": 500
+          "regex": "(?i)(noreply@anthropic\\.com|claude@anthropic\\.com|claude\\[bot\\]|\\bcopilot\\b[^<]*<[^>]*(noreply\\.github\\.com|copilot@github\\.com)|copilot-swe-agent|devin-ai-integration|cursoragent@cursor\\.com|cursoragent\\b|chatgpt-codex-connector|codex@openai\\.com|gemini-code-assist|google-labs-jules|\\(aider\\))",
+          "max_commits": 500,
+          "note": "Bot and vendor identities only, matched against 'Name <email>'; a person who happens to be called Claude or Devin is not an agent."
         }
       ]
     },
@@ -648,9 +700,10 @@
       "absent": "ask",
       "derived_from": [
         "ai.in_product",
-        "ai.agent_operations"
+        "ai.agent_operations",
+        "ai.data_for_ai"
       ],
-      "derived_reason": "the system uses an AI model, or AI agents work on it",
+      "derived_reason": "the system uses an AI model, AI agents work on it, or the organization prepares data for AI",
       "derived_mode": "or"
     },
     {
@@ -684,13 +737,7 @@
             "trl",
             "deepspeed",
             "mlflow",
-            "wandb",
-            "torch",
-            "tensorflow",
-            "keras",
-            "scikit-learn",
-            "xgboost",
-            "lightgbm"
+            "wandb"
           ]
         },
         {
@@ -701,7 +748,21 @@
             "**/*.js",
             "**/*.ts"
           ],
-          "regex": "(fine_tuning\\.jobs|fine_tunes\\.create|create_model_customization_job|CreateModelCustomizationJob|\\.fit\\(|Trainer\\()"
+          "regex": "(fine_tuning\\.jobs|fine_tunes\\.create|create_model_customization_job|CreateModelCustomizationJob)"
+        }
+      ],
+      "hints": [
+        {
+          "id": "ml-library",
+          "kind": "dependency",
+          "names": [
+            "torch",
+            "tensorflow",
+            "keras",
+            "scikit-learn",
+            "xgboost",
+            "lightgbm"
+          ]
         }
       ]
     },
@@ -763,7 +824,7 @@
     {
       "id": "service.availability_commitment",
       "title": "The organization commits to the system being available",
-      "question": "Has the organization promised others that the system will be available (an uptime commitment, a service level, or a service customers depend on)?",
+      "question": "Has the organization promised others that the system will be available (an uptime commitment or a service level in a contract or published terms)?",
       "absent": "ask"
     },
     {
@@ -798,6 +859,12 @@
       "absent": "ask"
     },
     {
+      "id": "people.others_have_access",
+      "title": "People besides a sole owner have access to the system",
+      "question": "Does anyone besides one sole owner have access to the system: staff, contractors, partners or volunteers?",
+      "absent": "ask"
+    },
+    {
       "id": "people.remote_work",
       "title": "People work on the system from outside the organization's premises",
       "question": "Do people work on or administer the system from home or other places outside the organization's premises?",
@@ -806,19 +873,19 @@
     {
       "id": "endpoints.devices",
       "title": "People use computers or phones to run the system",
-      "question": "Do people use computers, laptops or phones to build, administer or reach the system's administration (whether the organization's or their own)?",
+      "question": "Do people use computers or phones (the organization's or their own) to build or administer the system? Almost every system answers yes.",
       "absent": "ask"
     },
     {
       "id": "facility.controlled",
       "title": "The organization runs premises that hold the system or its data",
-      "question": "Does the organization run any premises (an office, a server room, a data center) where the system's equipment or data is kept, rather than leaving all of it to providers?",
+      "question": "Does the organization run any premises where the system's equipment or data is kept or used: a server room, a data center, or an office or clinic where people work with the system's data on site? Say no only if all of it is left to providers and people work remotely.",
       "absent": "ask"
     },
     {
       "id": "hardware.org_managed",
       "title": "The organization buys or maintains the system's hardware",
-      "question": "Does the organization buy, keep or maintain servers, network equipment or other hardware that is part of the system (not laptops, which are covered separately)?",
+      "question": "Does the organization buy, keep or administer servers, virtual machines, network equipment or other hardware that is part of the system (not laptops and phones, which are asked about separately)?",
       "absent": "ask"
     },
     {
@@ -844,6 +911,20 @@
       "title": "Another party develops the system for the organization",
       "question": "Does another company or contractor develop or change the system's code for the organization?",
       "absent": "ask"
+    },
+    {
+      "id": "vendors.handle_data",
+      "title": "Other companies handle the system or its data",
+      "question": "Does any other company handle the system or its data for the organization: a hosting or cloud provider, an IT contractor, a SaaS tool, an AI service, a backup or shredding service?",
+      "absent": "ask",
+      "derived_from": [
+        "hosting.provider",
+        "development.outsourced",
+        "ai.in_product",
+        "ai.agent_operations"
+      ],
+      "derived_mode": "implies",
+      "derived_reason": "a hosting provider, an outside developer or an AI service handles the system or its data"
     }
   ]
 }

@@ -8,6 +8,7 @@ command -v git >/dev/null 2>&1 || { echo "INCONCLUSIVE: git not on PATH"; exit 2
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "INCONCLUSIVE: not a git work tree, so no file list can be read — an empty list is not an absence of files"; exit 2; }
 
 files=$(git -c core.quotePath=false ls-files | grep -vE '(^|/)(vendor|node_modules|third_party)/' || true)
+files=$(baseline_drop_toolkit_copies "$files")
 [ -z "$files" ] && { echo "INCONCLUSIVE: no tracked files"; exit 2; }
 
 uses_ai=$(baseline_uses_ai "$files") || baseline_search_failed

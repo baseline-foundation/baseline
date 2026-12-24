@@ -115,6 +115,29 @@ baseline_is_real_value() {
 #
 # So: a declared dependency, or an import, or a client construction. Those are things a
 # program does, not words a document contains.
+# The toolkit's own discovery catalog and code spell out every library name and pattern that
+# discovery and these checks look for. A tracked file identical to one of them (the Foundation's
+# own repository, or a vendored copy of Baseline) is the toolkit, not the system using any of
+# what it names, so it is dropped from a scan, as tools/discover.py drops it. Only files with
+# one of those names are compared, by content as it is in the working copy, and only an exact
+# copy is dropped.
+baseline_drop_toolkit_copies() {
+  local files="$1" blobs drop="" f rel
+  blobs=$(for rel in catalog/discovery.json catalog/applicability.json tools/discover.py \
+                     tools/applicability.py tools/selftest_discovery.py; do
+            [ -f "$BASELINE_HOME/$rel" ] && git hash-object --no-filters -- "$BASELINE_HOME/$rel" 2>/dev/null
+          done)
+  if [ -z "$blobs" ]; then printf '%s\n' "$files"; return 0; fi
+  while IFS= read -r f; do
+    [ -n "$f" ] && [ -f "$f" ] && [ ! -L "$f" ] || continue
+    if printf '%s\n' "$blobs" | grep -qxF -- "$(git hash-object --no-filters -- "$f" 2>/dev/null)"; then
+      drop="$drop$f"$'\n'
+    fi
+  done < <(printf '%s\n' "$files" | grep -E '(^|/)(discovery\.json|applicability\.json|discover\.py|applicability\.py|selftest_discovery\.py)$' || true)
+  if [ -z "$drop" ]; then printf '%s\n' "$files"; return 0; fi
+  printf '%s\n' "$files" | grep -vxF -f <(printf '%s' "$drop") || true
+}
+
 baseline_uses_ai() {
   local files="$1" hits=""
   local names='openai|anthropic|cohere|mistralai|huggingface_hub|transformers|langchain|llama[-_]index|google-generativeai|@google/generative-ai|@ai-sdk'

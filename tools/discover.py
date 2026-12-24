@@ -13,13 +13,15 @@ scope file. Each fact comes out true, false or unknown, with where it came from:
   detected   a detector matched; the evidence names the path, line and detector, never the text
              it matched, so a secret on a matched line is not copied into the record
   derived    worked out from other facts (catalog/discovery.json says how)
-  absent     nothing was found and, for this fact, finding nothing is evidence enough
-  unknown    nothing was found and only a person can say; it becomes a question if the answer
-             would change which requirements apply
+  unknown    nothing was found and nobody has answered; never treated as false, it becomes a
+             question if the answer would change which requirements apply
 
-Files are read with care for a target that may be hostile: symbolic links, files over 2 MB,
-binary files and anything outside the target are skipped and counted, regular expressions run
-line by line, and nothing in the target is executed or imported. Files identical to this
+It reads the files git tracks, as they are in the working copy (staged and uncommitted edits
+included); a folder with no tracked files is walked instead, and the profile says so.
+Files are read with care for a target that may be hostile: symbolic links, submodules, files
+over 2 MB, binary files, odd file names and anything outside the target are skipped and
+counted, as is a manifest that cannot be parsed; regular expressions run line by line; no file
+in the target is executed or imported, and git runs there with its file-system monitor off. Files identical to this
 toolkit's own discovery catalog and code are skipped (they name every detector's pattern and
 would otherwise match themselves), as are the scope file's output_paths and discovery_exclude.
 
@@ -45,6 +47,9 @@ CATALOG = os.path.join(ROOT, "catalog", "discovery.json")
 MAX_BYTES = 2 * 1024 * 1024
 MAX_FILES = 50000
 MAX_EVIDENCE = 5
+MAX_LINE = 20000
+SAFE_NAME = re.compile(r"^[\w@./:+~-]{1,200}$")
+GIT = ["git", "-c", "core.fsmonitor=false", "-c", "core.quotePath=false"]
 MIN_REASON = 20
 WALK_SKIP = {".git", "node_modules", ".venv", "venv", "__pycache__", ".tox", "vendor", "dist", "build", ".terraform"}
 # The toolkit's own files that spell out every detector; a target holding an identical copy is
@@ -55,32 +60,36 @@ SELF_FILES = ("catalog/discovery.json", "catalog/applicability.json", "tools/dis
 
 # ---------------------------------------------------------------- matching helpers
 
-_glob_cache: dict[str, re.Pattern] = {}
+def _segments_match(pat: list[str], parts: list[str]) -> bool:
+    """Glob segments against path segments: '**' is zero or more folders. Memoised, so no
+    pattern a scope file supplies can make it backtrack exponentially."""
+    memo: dict[tuple[int, int], bool] = {}
+
+    def go(i: int, j: int) -> bool:
+        key = (i, j)
+        if key in memo:
+            return memo[key]
+        if i == len(pat):
+            r = j == len(parts)
+        elif pat[i] == "**":
+            r = go(i + 1, j) or (j < len(parts) and go(i, j + 1))
+        else:
+            r = j < len(parts) and fnmatch.fnmatchcase(parts[j], pat[i]) and go(i + 1, j + 1)
+        memo[key] = r
+        return r
+
+    return go(0, 0)
 
 
-def glob_regex(pattern: str) -> re.Pattern:
-    """A path glob as a regex: ** crosses folders, * and ? do not; no slash means the top folder."""
-    rx = _glob_cache.get(pattern)
-    if rx is None:
-        out, i = [], 0
-        while i < len(pattern):
-            if pattern.startswith("**/", i):
-                out.append("(?:.*/)?"); i += 3
-            elif pattern.startswith("**", i):
-                out.append(".*"); i += 2
-            elif pattern[i] == "*":
-                out.append("[^/]*"); i += 1
-            elif pattern[i] == "?":
-                out.append("[^/]"); i += 1
-            else:
-                out.append(re.escape(pattern[i])); i += 1
-        rx = re.compile("".join(out) + r"\Z")
-        _glob_cache[pattern] = rx
-    return rx
+def glob_match(pattern: str, path: str) -> bool:
+    """A path glob: ** crosses folders, * and ? do not; no slash means the top folder."""
+    if len(pattern) > 400:
+        return False
+    return _segments_match([x for x in pattern.strip("/").split("/") if x != ""], path.split("/"))
 
 
 def path_matches(path: str, patterns) -> bool:
-    return any(glob_regex(p).match(path) for p in patterns)
+    return any(glob_match(p, path) for p in patterns)
 
 
 def norm_name(name: str) -> str:
@@ -106,8 +115,10 @@ class Files:
 
     def __init__(self, target: str, exclude, toolkit_root: str):
         self.target = os.path.realpath(target)
-        self.skipped = {"symlink": 0, "large": 0, "binary": 0, "outside": 0, "unreadable": 0,
-                        "excluded": 0, "toolkit_copy": 0, "over_limit": 0}
+        self.skipped = {"symlink": 0, "submodule": 0, "large": 0, "binary": 0, "outside": 0, "unreadable": 0,
+                        "odd_name": 0, "excluded": 0, "toolkit_copy": 0, "over_limit": 0, "manifest_unread": 0,
+                        "toml_unread": 0}
+        self.note = ""
         self.exclude = [e for e in (exclude or []) if isinstance(e, str) and e]
         self._text: dict[str, list[str] | None] = {}
         self.source, paths = self._list()
@@ -122,6 +133,9 @@ class Files:
         for p in sorted(paths):
             if len(self.paths) >= MAX_FILES:
                 self.skipped["over_limit"] += 1
+                continue
+            if any(ord(ch) < 32 or ch == "\x7f" for ch in p) or "`" in p or "|" in p:
+                self.skipped["odd_name"] += 1
                 continue
             if self._excluded(p):
                 self.skipped["excluded"] += 1
@@ -138,6 +152,9 @@ class Files:
             real = os.path.realpath(full)
             if os.path.commonpath([real, self.target]) != self.target:
                 self.skipped["outside"] += 1
+                continue
+            if os.path.isdir(full):
+                self.skipped["submodule"] += 1
                 continue
             if not os.path.isfile(full):
                 continue
@@ -158,19 +175,23 @@ class Files:
     def _excluded(self, p: str) -> bool:
         for e in self.exclude:
             e = e.strip("/")
-            if p == e or p.startswith(e + "/") or glob_regex(e).match(p):
+            if p == e or p.startswith(e + "/") or glob_match(e, p):
                 return True
         return False
 
     def _list(self):
         try:
-            out = subprocess.run(["git", "-c", "core.quotePath=false", "ls-files", "-z"], cwd=self.target,
-                                 capture_output=True, timeout=120)
-            inside = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], cwd=self.target,
+            out = subprocess.run([*GIT, "ls-files", "-z"], cwd=self.target, capture_output=True, timeout=120)
+            inside = subprocess.run([*GIT, "rev-parse", "--is-inside-work-tree"], cwd=self.target,
                                     capture_output=True, text=True, timeout=60).stdout.strip()
             if out.returncode == 0 and inside == "true":
                 names = [n for n in out.stdout.decode("utf-8", "replace").split("\0") if n]
-                return "git", [n for n in names if ".." not in n.split("/")]
+                if names:
+                    return "git", [n for n in names if ".." not in n.split("/")]
+                # Inside a repository but nothing here is tracked (nothing committed yet, or an
+                # untracked folder): read the folder rather than conclude it is empty.
+                self.note = ("the folder is inside a git repository but none of its files are tracked, "
+                             "so every file in it was read")
         except (OSError, subprocess.SubprocessError):
             pass
         found = []
@@ -190,7 +211,7 @@ class Files:
             if b"\0" in data[:8192]:
                 self.skipped["binary"] += 1
             else:
-                result = data.decode("utf-8", "replace").splitlines()
+                result = data.decode("utf-8-sig", "replace").splitlines()
         except OSError:
             self.skipped["unreadable"] += 1
         self._text[p] = result
@@ -212,7 +233,7 @@ def manifest_deps(path: str, lines) -> list[tuple[str, int]] | None:
     base = path.rsplit("/", 1)[-1]
     text = "\n".join(lines)
     names: list[str] = []
-    try:
+    if True:
         if base in ("package.json", "composer.json"):
             doc = json.loads(text)
             keys = (("dependencies", "devDependencies", "peerDependencies", "optionalDependencies")
@@ -220,7 +241,7 @@ def manifest_deps(path: str, lines) -> list[tuple[str, int]] | None:
             for k in keys:
                 if isinstance(doc.get(k), dict):
                     names += [n for n in doc[k] if isinstance(n, str)]
-        elif base.startswith("requirements") and base.endswith(".txt"):
+        elif base.endswith(".txt"):
             for line in lines:
                 line = line.split("#", 1)[0].strip()
                 if not line or line.startswith("-"):
@@ -228,6 +249,18 @@ def manifest_deps(path: str, lines) -> list[tuple[str, int]] | None:
                 m = re.match(r"([A-Za-z0-9][A-Za-z0-9_.\-]*)", line)
                 if m:
                     names.append(m.group(1))
+        elif base == "libs.versions.toml":
+            if tomllib is None:
+                return None
+            for v in (tomllib.loads(text).get("libraries") or {}).values():
+                if isinstance(v, str):
+                    g_a = ":".join(v.split(":")[:2])
+                elif isinstance(v, dict):
+                    g_a = v.get("module") or (f"{v.get('group')}:{v.get('name')}" if v.get("group") else "")
+                else:
+                    continue
+                if g_a:
+                    names += [g_a, g_a.split(":")[-1]]
         elif base in ("pyproject.toml", "Pipfile", "Cargo.toml"):
             if tomllib is None:
                 return None
@@ -284,6 +317,8 @@ def manifest_deps(path: str, lines) -> list[tuple[str, int]] | None:
         elif base in ("build.gradle", "build.gradle.kts"):
             for g, a in re.findall(r"""(?:implementation|api|compileOnly|runtimeOnly|testImplementation)\s*\(?\s*["']([\w.\-]+):([\w.\-]+)""", text):
                 names += [f"{g}:{a}", a]
+            for g, a in re.findall(r"""group\s*[:=]\s*["']([\w.\-]+)["']\s*,\s*name\s*[:=]\s*["']([\w.\-]+)["']""", text):
+                names += [f"{g}:{a}", a]
         elif base.endswith(".csproj"):
             names += re.findall(r"""<PackageReference\s+Include\s*=\s*["']([^"']+)["']""", text)
         elif base == "packages.config":
@@ -303,8 +338,6 @@ def manifest_deps(path: str, lines) -> list[tuple[str, int]] | None:
         elif base == "Package.swift":
             names += [u.rsplit("/", 1)[-1].removesuffix(".git") for u in
                       re.findall(r"""\.package\s*\(\s*(?:name:\s*"[^"]*"\s*,\s*)?url:\s*"([^"]+)\"""", text)]
-    except (ValueError, AttributeError, TypeError):  # tomllib.TOMLDecodeError is a ValueError
-        return []
     seen, out = set(), []
     for n in names:
         if isinstance(n, str) and n and n not in seen:
@@ -313,7 +346,8 @@ def manifest_deps(path: str, lines) -> list[tuple[str, int]] | None:
     return out
 
 
-MANIFESTS = ["**/package.json", "**/composer.json", "**/requirements*.txt", "**/pyproject.toml", "**/Pipfile",
+MANIFESTS = ["**/package.json", "**/composer.json", "**/*requirements*.txt", "**/requirements/*.txt",
+             "**/libs.versions.toml", "**/pyproject.toml", "**/Pipfile",
              "**/Cargo.toml", "**/setup.py", "**/setup.cfg", "**/go.mod", "**/Gemfile", "**/Podfile", "**/pom.xml",
              "**/build.gradle", "**/build.gradle.kts", "**/*.csproj", "**/packages.config", "**/pubspec.yaml",
              "**/mix.exs", "**/Package.swift"]
@@ -336,8 +370,12 @@ def json_pointer(doc, pointer):
 def git_authors(target: str, limit: int):
     """(commit, field, text) for each author and co-author trailer in the last `limit` commits."""
     try:
-        out = subprocess.run(["git", "log", "-n", str(int(limit)), "--format=%h%x1f%an <%ae>%x1f%B%x1e"],
-                             cwd=target, capture_output=True, timeout=120)
+        # A target that is a folder inside a repository reads only the commits that touched it,
+        # not the whole repository's history.
+        prefix = subprocess.run([*GIT, "rev-parse", "--show-prefix"], cwd=target, capture_output=True,
+                                text=True, timeout=60).stdout.strip()
+        cmd = [*GIT, "log", "-n", str(int(limit)), "--format=%h%x1f%an <%ae>%x1f%B%x1e"] + (["--", "."] if prefix else [])
+        out = subprocess.run(cmd, cwd=target, capture_output=True, timeout=120)
     except (OSError, subprocess.SubprocessError):
         return []
     if out.returncode != 0:
@@ -371,10 +409,14 @@ class Detector:
                 if path_matches(p, MANIFESTS):
                     lines = self.files.lines(p)
                     if lines is not None:
-                        found = manifest_deps(p, lines)
+                        try:
+                            found = manifest_deps(p, lines)
+                        except Exception:  # malformed or hostile (deep nesting): counted, never silent
+                            self.files.skipped["manifest_unread"] += 1
+                            continue
                         if found is None:
                             # A TOML manifest on a Python without tomllib: counted, never silent.
-                            self.files.skipped["toml_unread"] = self.files.skipped.get("toml_unread", 0) + 1
+                            self.files.skipped["toml_unread"] += 1
                             continue
                         self._deps += [(p, name, line) for name, line in found]
         return self._deps
@@ -395,15 +437,15 @@ class Detector:
                 if not lines:
                     continue
                 for i, line in enumerate(lines, 1):
-                    if len(line) > 4000:
-                        line = line[:4000]
+                    if len(line) > MAX_LINE:
+                        line = line[:MAX_LINE]
                     if rx.search(line):
                         hits.append({"path": p, "line": i})
                         break
         elif kind == "dependency":
             for p, name, line in self.deps():
                 if name_matches(name, det["names"]):
-                    hits.append({"path": p, "line": line, "package": name})
+                    hits.append({"path": p, "line": line, "package": name if SAFE_NAME.match(name) else "(name not shown)"})
         elif kind == "git_author":
             limit = int(det.get("max_commits", 500))
             if limit not in self._authors:
@@ -456,6 +498,30 @@ def order_facts(facts: list[dict]) -> list[dict]:
     return out
 
 
+def derive_value(f: dict, source_values: dict):
+    """A derived fact's value from its sources. "or": the fact is defined as any of its sources,
+    so all false means false. "implies": a source being true implies it; false proves nothing."""
+    vals = [source_values.get(x) for x in (f.get("derived_from") or [])]
+    if not vals:
+        return None
+    if any(v is True for v in vals):
+        return True
+    if f.get("derived_mode", "or") == "or" and all(v is False for v in vals):
+        return False
+    return None
+
+
+def rederive(profile_facts: dict, catalog: dict, values: dict) -> dict:
+    """Values after a change to one fact, with every fact that follows from others worked out
+    again (unless it was answered or detected, which a change elsewhere cannot alter)."""
+    vals = dict(values)
+    for f in order_facts(catalog["facts"]):
+        r = profile_facts.get(f["id"]) or {}
+        if f.get("derived_from") and r.get("source") not in ("answered", "detected"):
+            vals[f["id"]] = derive_value(f, vals)
+    return vals
+
+
 def read_answers(scope: dict, known: set[str]):
     answers, problems = {}, []
     raw = (scope or {}).get("facts")
@@ -504,29 +570,26 @@ def discover(target: str, scope: dict | None = None, catalog: dict | None = None
             hint_hits += det.run(d)
         row = {"title": f["title"]}
         detected = bool(hits)
-        derived = None
         srcs = f.get("derived_from") or []
-        if srcs:
-            vals = [out[s]["value"] for s in srcs if s in out]
-            if any(v is True for v in vals):
-                derived = True
-            elif f.get("derived_mode", "or") == "or" and vals and all(v is False for v in vals):
-                # "or": the fact is defined as any of its sources, so all false means false.
-                # "implies": a source being true implies this fact; false proves nothing.
-                derived = False
+        derived = derive_value(f, {x: out[x]["value"] for x in srcs if x in out})
+        found = True if detected else derived
         if f["id"] in answers:
             a = answers[f["id"]]
             row.update({"value": a["value"], "source": "answered", "answer": a})
-            if detected and a["value"] is False:
-                row["overrides_detection"] = True
+            if found is not None and found != a["value"]:
+                # The answer contradicts what was found, or what follows from other facts. It
+                # stands (a person may know better), but the record says so plainly.
+                how = "detected" if detected else "derived"
+                row["overrides"] = {"found": found, "how": how}
+                problems.append(f"facts.{f['id']}: answered {str(a['value']).lower()}, but discovery "
+                                f"{'found' if how == 'detected' else 'worked out'} {str(found).lower()}; "
+                                f"the answer is used and the report marks it")
         elif detected:
             row.update({"value": True, "source": "detected"})
         elif derived is not None:
             row.update({"value": derived, "source": "derived",
                         "note": f.get("derived_reason", "") if derived else
                         "every fact it is derived from is false"})
-        elif f.get("absent") == "false":
-            row.update({"value": False, "source": "absent", "note": f.get("absent_reason", "not detected")})
         else:
             row.update({"value": None, "source": "unknown"})
         if srcs:
@@ -542,6 +605,7 @@ def discover(target: str, scope: dict | None = None, catalog: dict | None = None
     return {
         "discovery_version": catalog.get("discovery_version"),
         "file_source": files.source,
+        **({"file_note": files.note} if files.note else {}),
         "files_examined": len(files.paths),
         "skipped": {k: v for k, v in files.skipped.items() if v},
         "excluded_paths": sorted(set(files.exclude)),

@@ -4,6 +4,7 @@ set -uo pipefail
 command -v git >/dev/null 2>&1 || { echo "INCONCLUSIVE: git not on PATH"; exit 2; }
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "INCONCLUSIVE: not a git work tree, so no file list can be read — an empty list is not an absence of files"; exit 2; }
 iac=$(git -c core.quotePath=false ls-files | grep -E '(\.tf$|\.ya?ml$|\.json$)' | grep -vE '(package-lock|node_modules)' || true)
+iac=$(baseline_drop_toolkit_copies "$iac")
 [ -z "$iac" ] && { echo "INCONCLUSIVE: no tracked infrastructure declarations"; exit 2; }
 
 stores=$(baseline_search "$iac" -rIlEi '(aws_db_instance|aws_rds_cluster|aws_s3_bucket|aws_ebs_volume|aws_dynamodb_table|google_sql_database_instance|azurerm_storage_account|persistentvolumeclaim)') \
