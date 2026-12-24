@@ -678,8 +678,9 @@ if r.returncode != 1 or "infra/main.tf" not in r.stdout:
     problems.append(f"least_functionality: a world-open rule in a file deleted from the work tree "
                     f"was not found: exit {r.returncode}: {r.stdout.strip()[-160:]}")
 shutil.rmtree(shim)
-# This repository must not look like an AI system to its own checks.
-r = subprocess.run(["bash", "-c", '. tools/checks/_lib.sh; baseline_uses_ai "$(git ls-files)"'],
+# This repository must not look like an AI system to its own checks, read as they read it: the
+# toolkit's own discovery files (which list every AI library name) dropped first.
+r = subprocess.run(["bash", "-c", '. tools/checks/_lib.sh; baseline_uses_ai "$(baseline_drop_toolkit_copies "$(git ls-files)")"'],
                    capture_output=True, text=True, env={**os.environ, "BASELINE_HOME": home})
 if r.returncode != 0 or r.stdout.strip():
     problems.append("this repository's own files look like AI client code to baseline_uses_ai: "
