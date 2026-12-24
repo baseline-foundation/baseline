@@ -9,11 +9,11 @@ Baseline Protocol 0.4.0 · crosswalk 0.5.0 (seed) · validator 0.10.0
 | Subject | acme-api |
 | Boundary | The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics. |
 | Repository | https://github.com/baseline-foundation/baseline |
-| Commit assessed | `75a16d5373ebeb9a3a9edf13165bc39a6ae2e369` |
+| Commit assessed | `a72156be5b4323b63f327fcd06c4d249f460264b` |
 | Coverage | point-in-time as at 2026-12-24 |
 | Executed by | self-hosted |
 | Verification tier | attested |
-| Run | 2026-12-24T19:28:53+00:00 → 2026-12-24T19:28:57+00:00 |
+| Run | 2026-12-24T19:46:44+00:00 → 2026-12-24T19:46:48+00:00 |
 | Finding dates carried from | --no-previous: every finding opened today, any earlier dates discarded |
 
 **Independence.** Execution and reporting were controlled by the assessed organization. This record supports the Attested tier only and carries no independence claim.
@@ -37,27 +37,27 @@ The checks also do not search binary, empty or untracked files, submodules or hi
 
 | Result | Controls |
 |---|---|
-| Exception | 12 |
+| Exception | 9 |
 | Partially satisfied | 1 |
-| Undetermined (not tested) | 4 |
+| Undetermined (not tested) | 7 |
 | Awaiting attestation | 3 |
 | Not applicable | 1 |
 | Satisfied | 11 |
 | **Total** | **32** |
 
-**13 exception(s)** are listed in §5 with remediation dates.
+**10 exception(s)** are listed in §5 with remediation dates.
 
 ### 2.1 Coverage by framework
 
 | Framework | References touched | Satisfied | Exceptions | Not tested |
 |---|---|---|---|---|
-| HIPAA Security Rule, 45 CFR Part 164 Subpart C | 20 | 8 | 8 | 4 |
-| ISO/IEC 27001:2022 Annex A | 31 | 11 | 13 | 7 |
-| ISO/IEC 42001:2023 Annex A (AI management) | 20 | 7 | 5 | 8 |
-| NIST SP 800-171 Rev. 3 | 27 | 9 | 16 | 2 |
-| NIST SP 800-53 Rev. 5 | 65 | 12 | 40 | 13 |
-| NIST AI Risk Management Framework 1.0 | 22 | 6 | 6 | 10 |
-| AICPA Trust Services Criteria (SOC 2) | 23 | 6 | 11 | 6 |
+| HIPAA Security Rule, 45 CFR Part 164 Subpart C | 20 | 8 | 7 | 5 |
+| ISO/IEC 27001:2022 Annex A | 31 | 11 | 11 | 9 |
+| ISO/IEC 42001:2023 Annex A (AI management) | 20 | 7 | 0 | 13 |
+| NIST SP 800-171 Rev. 3 | 27 | 9 | 13 | 5 |
+| NIST SP 800-53 Rev. 5 | 65 | 12 | 34 | 19 |
+| NIST AI Risk Management Framework 1.0 | 22 | 6 | 1 | 15 |
+| AICPA Trust Services Criteria (SOC 2) | 23 | 6 | 9 | 8 |
 
 > Coverage is not compliance. These counts describe the control references this assessment reached, not an opinion on the framework as a whole.
 
@@ -79,7 +79,7 @@ Baseline control identifiers. Each framework's own numbering follows in §4.
 | **BL-CM-02** — Changes are reviewed before they reach production | implemented | Exception | Examine / Interview (test not executable) | E-012, E-013 |
 | **BL-CM-03** — Least functionality — unused services and ports are off | — not stated | Undetermined (not tested) | Test | E-024 |
 | **BL-SC-01** — Data in transit is encrypted with current protocols | — not stated | Undetermined (not tested) | Test | E-038 |
-| **BL-SC-02** — Data at rest is encrypted | implemented | Exception | Test | E-018 |
+| **BL-SC-02** — Data at rest is encrypted | implemented | Undetermined (not tested) | Test | E-018 |
 | **BL-RA-01** — Dependencies are scanned and known vulnerabilities are tracked | partial | Satisfied | Test | E-017 |
 | **BL-SA-01** — First-party code is analysed for security flaws | — not stated | Satisfied | Test | E-014 |
 | **BL-SI-01** — Flaws are remediated within a defined window | — not stated | Exception | Examine / Interview | E-033 |
@@ -89,8 +89,8 @@ Baseline control identifiers. Each framework's own numbering follows in §4.
 | **BL-PL-01** — Policy exists, is current, and is approved by an accountable role | implemented | Satisfied | Examine / Interview | E-030 |
 | **BL-PL-02** — A policy and procedures cover every control family | — not stated | Exception | Test | E-031 |
 | **BL-PL-03** — The system security plan states every control | — not stated | Exception | Test | E-036 |
-| **BL-AI-01** — AI systems and agents are inventoried | — not stated | Exception | Test | E-005 |
-| **BL-AI-02** — Model, prompt and configuration changes are version controlled | — not stated | Exception | Test | E-028, E-032 |
+| **BL-AI-01** — AI systems and agents are inventoried | — not stated | Undetermined (not tested) | Test | E-005 |
+| **BL-AI-02** — Model, prompt and configuration changes are version controlled | — not stated | Undetermined (not tested) | Test | E-028, E-032 |
 | **BL-AI-03** — AI credentials and service accounts are scoped and owned | — not stated | Satisfied | Test | E-006 |
 | **BL-AI-04** — Adversarial and red-team testing is performed and recorded | — not stated | Awaiting attestation | Examine / Interview | E-003 |
 | **BL-AI-05** — Guardrail decisions are logged and reviewable | — not stated | Undetermined (not tested) | Test | E-020 |
@@ -142,10 +142,10 @@ Policies are held in the policy register, reviewed annually, and approved by the
 
 | | Controls |
 |---|---|
-| Stated **and** evidenced | BL-AU-01, BL-CM-01, BL-CM-02, BL-IA-01, BL-IA-02, BL-PL-01, BL-RA-01, BL-SC-02 |
-| Stated, not yet evidenced | — |
-| Evidenced, no statement | BL-AC-01, BL-AC-02, BL-AI-01, BL-AI-02, BL-AI-03, BL-AI-07, BL-AI-09, BL-AU-02, BL-CA-01, BL-CA-02, BL-IR-01, BL-IR-02, BL-PL-02, BL-PL-03, BL-SA-01, BL-SI-01 |
-| Neither | BL-AI-04, BL-AI-05, BL-AI-06, BL-AI-08, BL-AI-10, BL-CM-03, BL-SC-01 |
+| Stated **and** evidenced | BL-AU-01, BL-CM-01, BL-CM-02, BL-IA-01, BL-IA-02, BL-PL-01, BL-RA-01 |
+| Stated, not yet evidenced | BL-SC-02 |
+| Evidenced, no statement | BL-AC-01, BL-AC-02, BL-AI-03, BL-AI-07, BL-AI-09, BL-AU-02, BL-CA-01, BL-CA-02, BL-IR-01, BL-IR-02, BL-PL-02, BL-PL-03, BL-SA-01, BL-SI-01 |
+| Neither | BL-AI-01, BL-AI-02, BL-AI-04, BL-AI-05, BL-AI-06, BL-AI-08, BL-AI-10, BL-CM-03, BL-SC-01 |
 | Not applicable | BL-CP-01 |
 
 An assertion with no evidence and evidence with no assertion are both incomplete, and they fail differently: the first is unverified, the second is unexplained.
@@ -155,6 +155,8 @@ An assertion with no evidence and evidence with no assertion are both incomplete
 The same evidence, pivoted onto the reference numbers an assessor works from.
 
 ### 4.1 HIPAA Security Rule, 45 CFR Part 164 Subpart C
+
+*This framework does not apply to this system (the system does not handle electronic protected health information; §4a). The results below are what Baseline's controls show, kept for completeness.*
 
 | Section | Result | Baseline control | Evidence |
 |---|---|---|---|
@@ -169,7 +171,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `164.308(a)(7)(ii)(D)` | Not applicable | BL-CP-01 | E-034 |
 | `164.308(a)(8)` | Exception | BL-CA-01, BL-CA-02, BL-CM-01, BL-CM-02, BL-SA-01 | E-008, E-012, E-013, E-014, E-015, E-021, E-022 |
 | `164.312(a)(1)` | Satisfied | BL-AC-02 | E-010, E-011 |
-| `164.312(a)(2)(iv)` | Exception | BL-SC-02 | E-018 |
+| `164.312(a)(2)(iv)` | Undetermined (not tested) | BL-SC-02 | E-018 |
 | `164.312(b)` | Satisfied | BL-AU-01 | E-009 |
 | `164.312(d)` | Exception | BL-IA-01 | E-026, E-027 |
 | `164.312(e)(1)` | Undetermined (not tested) | BL-SC-01 | E-038 |
@@ -184,7 +186,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | Control | Result | Baseline control | Evidence |
 |---|---|---|---|
 | `A.5.1` | Satisfied | BL-AI-09, BL-PL-01 | E-002, E-030 |
-| `A.5.9` | Exception | BL-AI-01 | E-005 |
+| `A.5.9` | Undetermined (not tested) | BL-AI-01 | E-005 |
 | `A.5.15` | Satisfied | BL-AC-02 | E-010, E-011 |
 | `A.5.16` | Satisfied | BL-AC-01 | E-001 |
 | `A.5.17` | Satisfied | BL-AI-03, BL-IA-02 | E-006, E-029 |
@@ -210,7 +212,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `A.8.15` | Exception | BL-AI-05, BL-AU-01, BL-AU-02 | E-009, E-020, E-025 |
 | `A.8.16` | Exception | BL-AI-05, BL-AU-02 | E-020, E-025 |
 | `A.8.19` | Undetermined (not tested) | BL-AI-07, BL-CM-03 | E-024, E-037 |
-| `A.8.24` | Exception | BL-IA-02, BL-SC-01, BL-SC-02 | E-006, E-018, E-029, E-038 |
+| `A.8.24` | Undetermined (not tested) | BL-IA-02, BL-SC-01, BL-SC-02 | E-006, E-018, E-029, E-038 |
 | `A.8.28` | Satisfied | BL-SA-01 | E-014 |
 | `A.8.29` | Exception | BL-AI-04, BL-CM-02, BL-SA-01 | E-003, E-012, E-013, E-014 |
 | `A.8.32` | Exception | BL-AI-02, BL-CM-02 | E-012, E-013, E-028, E-032 |
@@ -222,14 +224,14 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `A.2.2` | Satisfied | BL-AI-09 | E-002 |
 | `A.2.3` | Satisfied | BL-AI-09 | E-002 |
 | `A.3.2` | Satisfied | BL-AI-09 | E-002 |
-| `A.4.2` | Exception | BL-AI-01 | E-005 |
+| `A.4.2` | Undetermined (not tested) | BL-AI-01 | E-005 |
 | `A.4.5` | Satisfied | BL-AI-03 | E-006 |
 | `A.4.6` | Satisfied | BL-AI-09 | E-002 |
-| `A.6.2.3` | Exception | BL-AI-02 | E-028, E-032 |
+| `A.6.2.3` | Undetermined (not tested) | BL-AI-02 | E-028, E-032 |
 | `A.6.2.4` | Awaiting attestation | BL-AI-04 | E-003 |
-| `A.6.2.5` | Exception | BL-AI-02 | E-028, E-032 |
-| `A.6.2.6` | Exception | BL-AI-02, BL-AI-05, BL-AI-08 | E-004, E-020, E-028, E-032 |
-| `A.6.2.7` | Exception | BL-AI-01 | E-005 |
+| `A.6.2.5` | Undetermined (not tested) | BL-AI-02 | E-028, E-032 |
+| `A.6.2.6` | Undetermined (not tested) | BL-AI-02, BL-AI-05, BL-AI-08 | E-004, E-020, E-028, E-032 |
+| `A.6.2.7` | Undetermined (not tested) | BL-AI-01 | E-005 |
 | `A.6.2.8` | Undetermined (not tested) | BL-AI-10 | E-016 |
 | `A.7.3` | Undetermined (not tested) | BL-AI-10 | E-016 |
 | `A.7.4` | Undetermined (not tested) | BL-AI-10 | E-016 |
@@ -264,9 +266,9 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `03.12.01` | Exception | BL-CA-02 | E-008, E-022 |
 | `03.12.02` | Exception | BL-CA-02 | E-008, E-022 |
 | `03.12.03` | Exception | BL-CA-01 | E-015 |
-| `03.13.08` | Exception | BL-SC-01, BL-SC-02 | E-018, E-038 |
-| `03.13.10` | Exception | BL-SC-02 | E-018 |
-| `03.13.11` | Exception | BL-SC-01, BL-SC-02 | E-018, E-038 |
+| `03.13.08` | Undetermined (not tested) | BL-SC-01, BL-SC-02 | E-018, E-038 |
+| `03.13.10` | Undetermined (not tested) | BL-SC-02 | E-018 |
+| `03.13.11` | Undetermined (not tested) | BL-SC-01, BL-SC-02 | E-018, E-038 |
 | `03.14.01` | Exception | BL-SI-01 | E-033 |
 | `03.14.06` | Exception | BL-AU-02 | E-025 |
 | `03.15.01` | Exception | BL-PL-01, BL-PL-02 | E-030, E-031 |
@@ -295,10 +297,10 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `CM-1` | Exception | BL-PL-02 | E-031 |
 | `CM-2` | Satisfied | BL-CM-01 | E-021 |
 | `CM-3` | Exception | BL-AI-02, BL-CM-02 | E-012, E-013, E-028, E-032 |
-| `CM-4` | Exception | BL-AI-02 | E-028, E-032 |
+| `CM-4` | Undetermined (not tested) | BL-AI-02 | E-028, E-032 |
 | `CM-6` | Satisfied | BL-CM-01 | E-021 |
 | `CM-7` | Undetermined (not tested) | BL-AI-07, BL-CM-03 | E-024, E-037 |
-| `CM-8` | Exception | BL-AI-01, BL-AI-07 | E-005, E-037 |
+| `CM-8` | Undetermined (not tested) | BL-AI-01, BL-AI-07 | E-005, E-037 |
 | `CP-1` | Exception | BL-PL-02 | E-031 |
 | `CP-9` | Not applicable | BL-CP-01 | E-034 |
 | `CP-10` | Not applicable | BL-CP-01 | E-034 |
@@ -319,7 +321,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `PL-10` | Exception | BL-PL-03 | E-036 |
 | `PL-11` | Exception | BL-PL-03 | E-036 |
 | `PM-1` | Satisfied | BL-PL-01 | E-030 |
-| `PM-5` | Exception | BL-AI-01, BL-AI-10 | E-005, E-016 |
+| `PM-5` | Undetermined (not tested) | BL-AI-01, BL-AI-10 | E-005, E-016 |
 | `PS-1` | Exception | BL-PL-02 | E-031 |
 | `RA-1` | Exception | BL-PL-02 | E-031 |
 | `RA-5` | Awaiting attestation | BL-AI-04, BL-RA-01 | E-003, E-017 |
@@ -331,10 +333,10 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `SC-1` | Exception | BL-PL-02 | E-031 |
 | `SC-8` | Undetermined (not tested) | BL-SC-01 | E-038 |
 | `SC-8(1)` | Undetermined (not tested) | BL-SC-01 | E-038 |
-| `SC-12` | Exception | BL-SC-02 | E-018 |
+| `SC-12` | Undetermined (not tested) | BL-SC-02 | E-018 |
 | `SC-13` | Undetermined (not tested) | BL-SC-01 | E-038 |
-| `SC-28` | Exception | BL-SC-02 | E-018 |
-| `SC-28(1)` | Exception | BL-SC-02 | E-018 |
+| `SC-28` | Undetermined (not tested) | BL-SC-02 | E-018 |
+| `SC-28(1)` | Undetermined (not tested) | BL-SC-02 | E-018 |
 | `SI-1` | Exception | BL-PL-02 | E-031 |
 | `SI-2` | Exception | BL-SI-01 | E-033 |
 | `SI-4` | Exception | BL-AI-05, BL-AU-02 | E-020, E-025 |
@@ -349,19 +351,19 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `GOVERN 1.1` | Satisfied | BL-AI-09 | E-002 |
 | `GOVERN 1.2` | Undetermined (not tested) | BL-AI-10 | E-016 |
 | `GOVERN 1.5` | Satisfied | BL-AI-07 | E-037 |
-| `GOVERN 1.6` | Exception | BL-AI-01 | E-005 |
+| `GOVERN 1.6` | Undetermined (not tested) | BL-AI-01 | E-005 |
 | `GOVERN 2.1` | Satisfied | BL-AI-09 | E-002 |
 | `GOVERN 2.2` | Satisfied | BL-AI-09 | E-002 |
 | `GOVERN 6.1` | Awaiting attestation | BL-AI-03, BL-AI-06 | E-006, E-007 |
 | `GOVERN 6.2` | Awaiting attestation | BL-AI-06 | E-007 |
 | `MANAGE 2.2` | Awaiting attestation | BL-AI-04 | E-003 |
 | `MANAGE 3.1` | Satisfied | BL-AI-03 | E-006 |
-| `MANAGE 4.1` | Exception | BL-AI-02, BL-AI-05 | E-020, E-028, E-032 |
+| `MANAGE 4.1` | Undetermined (not tested) | BL-AI-02, BL-AI-05 | E-020, E-028, E-032 |
 | `MANAGE 4.3` | Partially satisfied | BL-AI-08, BL-IR-02 | E-004, E-019, E-035 |
-| `MAP 1.1` | Exception | BL-AI-01 | E-005 |
+| `MAP 1.1` | Undetermined (not tested) | BL-AI-01 | E-005 |
 | `MAP 1.5` | Satisfied | BL-AI-07 | E-037 |
-| `MAP 2.1` | Exception | BL-AI-01 | E-005 |
-| `MAP 2.2` | Exception | BL-AI-02 | E-028, E-032 |
+| `MAP 2.1` | Undetermined (not tested) | BL-AI-01 | E-005 |
+| `MAP 2.2` | Undetermined (not tested) | BL-AI-02 | E-028, E-032 |
 | `MAP 2.3` | Undetermined (not tested) | BL-AI-10 | E-016 |
 | `MAP 4.1` | Awaiting attestation | BL-AI-06 | E-007 |
 | `MEASURE 2.2` | Undetermined (not tested) | BL-AI-10 | E-016 |
@@ -378,7 +380,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `CC1.1` | Satisfied | BL-AI-09, BL-PL-01 | E-002, E-030 |
 | `CC1.4` | Satisfied | BL-AI-09 | E-002 |
 | `CC2.2` | Satisfied | BL-AI-09 | E-002 |
-| `CC3.2` | Exception | BL-AI-01, BL-AI-07, BL-AI-10 | E-005, E-016, E-037 |
+| `CC3.2` | Undetermined (not tested) | BL-AI-01, BL-AI-07, BL-AI-10 | E-005, E-016, E-037 |
 | `CC4.1` | Exception | BL-AI-04, BL-CA-01 | E-003, E-015 |
 | `CC4.2` | Exception | BL-CA-02 | E-008, E-022 |
 | `CC5.3` | Satisfied | BL-PL-01 | E-030 |
@@ -386,7 +388,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `CC6.2` | Satisfied | BL-AC-01 | E-001 |
 | `CC6.3` | Satisfied | BL-AC-01, BL-AC-02, BL-AI-03 | E-001, E-006, E-010, E-011 |
 | `CC6.6` | Undetermined (not tested) | BL-CM-03 | E-024 |
-| `CC6.7` | Exception | BL-SC-01, BL-SC-02 | E-018, E-038 |
+| `CC6.7` | Undetermined (not tested) | BL-SC-01, BL-SC-02 | E-018, E-038 |
 | `CC6.8` | Undetermined (not tested) | BL-AI-07, BL-CM-03 | E-024, E-037 |
 | `CC7.1` | Exception | BL-AI-04, BL-RA-01, BL-SI-01 | E-003, E-017, E-033 |
 | `CC7.2` | Exception | BL-AI-05, BL-AU-01, BL-AU-02 | E-009, E-020, E-025 |
@@ -399,88 +401,106 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 
 ## 4a. What applies to this system
 
-Before any check runs, Baseline reads the system to see what is in use, and from that works out which requirements in each framework apply to it (Protocol §3.10). A requirement is *checked* when it applies and a Baseline control tests it; *no check yet* when it applies and no control tests it yet; *not applicable* when a rule shows it cannot apply, and the reason is given below; and *waiting on a question* when it turns on something only a person can say. Nothing is dropped silently.
+Before reporting results, Baseline reads the system to see what is in use, and from that works out which requirements in each framework apply to it (Protocol §3.10). A requirement is *checked* when it applies and a Baseline control tests it; *scoped out* when it applies but every control that would test it is declared not applicable; *no check yet* when it applies and no control tests it yet; *not applicable* when a rule shows it cannot apply, with the reason below; and *waiting on a question* when it turns on something only a person can say. For SP 800-53 the requirements decided are the moderate baseline's base controls; for every framework, those `catalog/requirements.json` counts, plus SOC 2's optional categories. Discovery reads the repository only: what it cannot see there, such as resources made by hand in a cloud console, it asks about or misses, so check §4a.1.
 
-| Framework | Applies to this system | Checked | No check yet | Not applicable | Waiting on a question |
-|---|---|---|---|---|---|
-| NIST SP 800-53 Rev. 5 | yes | 54 | 94 | 22 | 7 |
-| NIST SP 800-171 Rev. 3 | yes | 25 | 60 | 7 | 5 |
-| ISO/IEC 27001:2022 Annex A | yes | 29 | 47 | 10 | 7 |
-| AICPA Trust Services Criteria 2017 (2022 points of focus) | yes | 20 | 12 | 1 | 28 |
-| HIPAA Security Rule, 45 CFR 164 Subpart C | no | 0 | 0 | 65 | 0 |
-| ISO/IEC 42001:2023 Annex A | yes | 10 | 9 | 0 | 19 |
-| NIST AI RMF 1.0 (AI 100-1) | yes | 22 | 50 | 0 | 0 |
+| Framework | Applies to this system | Checked | Scoped out | No check yet | Not applicable | Waiting on a question |
+|---|---|---|---|---|---|---|
+| NIST SP 800-53 Rev. 5 | reported for every system | 54 | 2 | 102 | 15 | 4 |
+| NIST SP 800-171 Rev. 3 | reported for every system | 26 | 0 | 63 | 4 | 4 |
+| ISO/IEC 27001:2022 Annex A | reported for every system | 28 | 2 | 50 | 9 | 4 |
+| AICPA Trust Services Criteria 2017 (2022 points of focus) | reported for every system | 20 | 0 | 12 | 1 | 28 |
+| HIPAA Security Rule, 45 CFR 164 Subpart C | no | 0 | 0 | 0 | 65 | 0 |
+| ISO/IEC 42001:2023 Annex A | yes | 13 | 0 | 7 | 0 | 18 |
+| NIST AI RMF 1.0 (AI 100-1) | yes | 21 | 0 | 40 | 0 | 11 |
 
 - *NIST SP 800-53 Rev. 5:* Reported for every system as the reference catalog. US federal systems must meet it; others use it as a benchmark.
 - *NIST SP 800-171 Rev. 3:* Reported for every system. It is required where a nonfederal system handles Controlled Unclassified Information for a US federal agency.
-- *AICPA Trust Services Criteria 2017 (2022 points of focus):* The common criteria apply to every system; each optional category applies when its fact holds.
+- *ISO/IEC 27001:2022 Annex A:* Reported for every system. Certification is voluntary; organizations that seek it, or whose customers ask for it, meet Annex A.
+- *AICPA Trust Services Criteria 2017 (2022 points of focus):* The common criteria are reported for every system; each optional category applies when its fact holds. A SOC 2 report covers what the organization chooses to have examined.
 - *HIPAA Security Rule, 45 CFR 164 Subpart C:* the system does not handle electronic protected health information
 
 ### 4a.1 What discovery found
 
-Discovery 0.1.0 read 217 files from the files committed to the repository.
+Discovery 0.1.0 read 217 files: the files git tracks, as they are in the working copy.
  Skipped: 5 toolkit copy.
  Excluded by the scope file: `compliance/baseline/`.
 
 
 | Fact | Value | How it is known | Where |
 |---|---|---|---|
-| The organization writes code for the system | yes | found in the system | `tools/baseline-diff.py`; `tools/baseline-validate.py`; and 47 more |
+| The organization writes code for the system | yes | found in the system | `brand/index.html`; `checks/index.html`; and 52 more |
 | The system uses third-party software packages | yes | found in the system | `tools/requirements-analysis.txt`; `.github/workflows/code-analysis.yml` line 26; and 7 more |
 | Changes are built or deployed by an automated pipeline | yes | found in the system | `.github/workflows/code-analysis.yml`; `.github/workflows/deploy.yml`; and 6 more |
+| Infrastructure is defined in code | not known yet | not known: its answer would change nothing here |  |
+| The system runs in containers | not known yet | not known: its answer would change nothing here |  |
 | The system runs on a provider's infrastructure or services | yes | found in the system | `.github/workflows/deploy.yml` line 23 |
 | The system serves a website or API | yes | found in the system | `index.html` |
-| AI agents write code for, or operate, the system | yes | found in the system | commit `75a16d5` (author); commit `5c9808c` (author); and 66 more |
-| AI is part of the system or of how it is run | yes | follows from other facts | the system uses an AI model, or AI agents work on it |
-| The system handles electronic protected health information | no | answered in the scope file | acme-api handles order and account data only; no health information for anyone. |
-| The organization brings people on and lets them go | yes | answered in the scope file | Engineers and contractors join and leave; HR runs onboarding and offboarding. |
-| People use computers or phones to run the system | yes | answered in the scope file | Engineers administer the system from company-issued laptops. |
-| The organization runs premises that hold the system or its data | no | answered in the scope file | All equipment and data are in our cloud provider's regions; we run no office server room. |
-| The organization buys or maintains the system's hardware | no | answered in the scope file | No servers or network gear of our own; everything is managed cloud services. |
+| The system keeps data in a database or storage service | not known yet | not known: a question below |  |
+| People sign in to the system itself | not known yet | not known: a question below |  |
+| The system holds personal information about people | not known yet | not known: its answer would change nothing here |  |
+| The organization has made privacy commitments about personal information | not known yet | not known: a question below |  |
+| The system itself uses an AI model | not known yet | not known: a question below |  |
+| AI agents write code for, or operate, the system | yes | found in the system | commit `a72156b` (author); commit `fb75d10` (author); and 68 more |
+| AI is part of the system or of how it is run | yes | follows from other facts | the system uses an AI model, AI agents work on it, or the organization prepares data for AI |
+| The organization prepares data for an AI model | not known yet | not known: a question below |  |
+| The system handles electronic protected health information | no | answered in the scope file | acme-api handles order and account data only; no health information for anyone. (security-lead) |
+| The organization is part of a health care clearinghouse | not known yet | not known: its answer would change nothing here |  |
+| The organization is or sponsors a group health plan | not known yet | not known: its answer would change nothing here |  |
+| The system holds information committed to be kept confidential | not known yet | not known: a question below |  |
+| The organization commits to the system being available | not known yet | not known: a question below |  |
+| The system processes transactions or data for others | not known yet | not known: a question below |  |
+| The organization brings people on and lets them go | yes | answered in the scope file | Engineers and contractors join and leave; HR runs onboarding and offboarding. (eng-manager) |
+| People besides a sole owner have access to the system | not known yet | not known: its answer would change nothing here |  |
+| People work on the system from outside the organization's premises | not known yet | not known: a question below |  |
+| People use computers or phones to run the system | yes | answered in the scope file | Engineers administer the system from company-issued laptops. (security-lead) |
+| The organization runs premises that hold the system or its data | no | answered in the scope file | All equipment and data are in our cloud provider's regions; we run no office server room. (sre-lead) |
+| The organization buys or maintains the system's hardware | no | answered in the scope file | No servers or network gear of our own; everything is managed cloud services. (sre-lead) |
+| The system's data sits on media the organization handles | not known yet | not known: its answer would change nothing here |  |
+| The organization runs a wireless network the system uses | not known yet | not known: a question below |  |
+| The organization runs email for the system's people | not known yet | not known: a question below |  |
+| Another party develops the system for the organization | not known yet | not known: a question below |  |
+| Other companies handle the system or its data | yes | follows from other facts | a hosting provider, an outside developer or an AI service handles the system or its data |
 
 ### 4a.2 Questions for a person
 
-Each answer goes in the scope file's `facts`, with a reason. Until then the requirements it decides are listed as waiting on it.
+Each answer goes in the scope file's `facts`, with a reason. Until then the requirements it decides are listed as waiting on it. A question about a framework's details waits until whether the framework applies is answered.
 
-- **Does the system collect or keep personal information about people (names, email addresses, account details, anything that identifies someone)?** (`data.personal`; decides 19 requirement(s))
-- **Does the system itself call or include an AI model (a language model, an AI API, a trained model it runs)?** (`ai.in_product`; decides 14 requirement(s))
-- **Does the system keep data in a database, file store or storage service (beyond its own code)?** (`data.store`; decides 8 requirement(s))
-- **Does the organization train, fine-tune or evaluate an AI model, or prepare a body of data an AI model retrieves from (for example a vector database)?** (`ai.data_for_ai`; decides 5 requirement(s))
-- **Does the system process transactions or data on behalf of customers, where they rely on the processing being complete, accurate and timely?** (`processing.for_others`; decides 5 requirement(s))
-- **Do people work on or administer the system from home or other places outside the organization's premises?** (`people.remote_work`; decides 3 requirement(s))
-- **Has the organization promised others that the system will be available (an uptime commitment, a service level, or a service customers depend on)?** (`service.availability_commitment`; decides 3 requirement(s))
-- **Do people (customers, members or staff) sign in to the system itself, with accounts it manages or an identity provider it uses?** (`auth.users`; decides 2 requirement(s))
-- **Does the system hold information the organization has committed to keep confidential (customers' business data, trade secrets, contract terms)?** (`data.confidential`; decides 2 requirement(s))
-- **Does the organization run a wireless network that the system, or the people administering it, connect through as part of the organization's own network?** (`network.wireless`; decides 2 requirement(s))
-- **Does another company or contractor develop or change the system's code for the organization?** (`development.outsourced`; decides 1 requirement(s))
-- **Does the organization run email for the people who build or run the system (its own mail server or a hosted mailbox in its domain)?** (`email.org_operated`; decides 1 requirement(s))
-- **Does the system's data ever sit on media the organization handles itself (removable drives, backup tapes or disks, printouts)?** (`media.physical`; decides 1 requirement(s))
+- **Does the system itself call or include an AI model (a language model, an AI API, a trained model it runs)?** (`ai.in_product`; decides 24 requirement(s): ISO 42001 A.5.4, ISO 42001 A.5.5, ISO 42001 A.6.1.2, ISO 42001 A.6.1.3, ISO 42001 A.6.2.2, ISO 42001 A.6.2.3, ISO 42001 A.6.2.4, ISO 42001 A.6.2.7, ISO 42001 A.8.2, ISO 42001 A.8.3, ISO 42001 A.8.4, ISO 42001 A.8.5, ISO 42001 A.10.4, AI RMF MEASURE 2.1, AI RMF MEASURE 2.2, AI RMF MEASURE 2.3, AI RMF MEASURE 2.4, AI RMF MEASURE 2.5, AI RMF MEASURE 2.8, AI RMF MEASURE 2.9, AI RMF MEASURE 2.10, AI RMF MEASURE 2.11, AI RMF MEASURE 2.12, AI RMF MEASURE 2.13)
+- **Has the organization made commitments about how it collects, uses, keeps or discloses personal information (a privacy notice, contract terms, or a law it must meet), and should a SOC 2 report cover them?** (`privacy.commitments`; decides 18 requirement(s): SOC 2 P1.1, SOC 2 P2.1, SOC 2 P3.1, SOC 2 P3.2, SOC 2 P4.1, SOC 2 P4.2, SOC 2 P4.3, SOC 2 P5.1, SOC 2 P5.2, SOC 2 P6.1, SOC 2 P6.2, SOC 2 P6.3, SOC 2 P6.4, SOC 2 P6.5, SOC 2 P6.6, SOC 2 P6.7, SOC 2 P7.1, SOC 2 P8.1)
+- **Does the organization train, fine-tune or evaluate an AI model, or prepare a body of data an AI model retrieves from (for example a vector database)?** (`ai.data_for_ai`; decides 5 requirement(s): ISO 42001 A.7.2, ISO 42001 A.7.3, ISO 42001 A.7.4, ISO 42001 A.7.5, ISO 42001 A.7.6)
+- **Does the system process transactions or data on behalf of customers, where they rely on the processing being complete, accurate and timely?** (`processing.for_others`; decides 5 requirement(s): SOC 2 PI1.1, SOC 2 PI1.2, SOC 2 PI1.3, SOC 2 PI1.4, SOC 2 PI1.5)
+- **Does the system keep data in a database, file store or storage service (beyond its own code)?** (`data.store`; decides 3 requirement(s): 800-171 03.04.11, 800-171 03.08.09, ISO 27001 A.8.11)
+- **Do people work on or administer the system from home or other places outside the organization's premises?** (`people.remote_work`; decides 3 requirement(s): 800-53 PE-17, 800-171 03.10.06, ISO 27001 A.6.7)
+- **Has the organization promised others that the system will be available (an uptime commitment or a service level in a contract or published terms)?** (`service.availability_commitment`; decides 3 requirement(s): SOC 2 A1.1, SOC 2 A1.2, SOC 2 A1.3)
+- **Do people (customers, members or staff) sign in to the system itself, with accounts it manages or an identity provider it uses? Signing in to your cloud console or code host does not count here.** (`auth.users`; decides 2 requirement(s): 800-53 IA-8, ISO 27001 A.5.34)
+- **Does the system hold information the organization has committed to keep confidential (customers' business data, trade secrets, contract terms)?** (`data.confidential`; decides 2 requirement(s): SOC 2 C1.1, SOC 2 C1.2)
+- **Does the organization run a wireless network that the system, or the people administering it, connect through as part of the organization's own network?** (`network.wireless`; decides 2 requirement(s): 800-53 AC-18, 800-171 03.01.16)
+- **Does another company or contractor develop or change the system's code for the organization?** (`development.outsourced`; decides 1 requirement(s): ISO 27001 A.8.30)
+- **Does the organization run email for the people who build or run the system (its own mail server or a hosted mailbox in its domain)?** (`email.org_operated`; decides 1 requirement(s): 800-53 SI-8)
 
 ### 4a.3 Scoping claims to look at again
 
-The scope file declares these controls not applicable, but the facts say requirements that only they test do apply. Either the facts are wrong (answer them in `facts`) or the control's not-applicable reason needs revisiting.
+None.
 
-- **BL-CP-01**: ISO 27001 A.5.29, ISO 27001 A.8.13, 800-53 CP-10, 800-53 CP-9
+### 4a.4 Requirements that apply but nothing tests yet
 
-### 4a.4 Requirements that apply but have no check yet
-
-Grouped by the Baseline control planned to test them. These are gaps in what Baseline can test today, not findings against the system.
+Gaps in what Baseline tests today, not findings against the system. Grouped by the control planned to test them:
 
 - **BL-AC-01**: 800-53 PS-4, 800-53 PS-5, 800-171 03.09.02, ISO 27001 A.6.5
 - **BL-AC-03**: 800-53 AC-4, 800-53 AC-14, 800-53 CA-9, 800-171 03.01.03
 - **BL-AC-04**: 800-53 AC-5, 800-171 03.01.04, ISO 27001 A.5.3
 - **BL-AC-05**: 800-171 03.01.06, 800-171 03.01.07, ISO 27001 A.8.18
 - **BL-AC-06**: 800-53 AC-8, 800-53 AC-11, 800-53 AC-12, 800-53 SC-10, 800-171 03.01.09, 800-171 03.01.10, 800-171 03.01.11, 800-171 03.13.09
-- **BL-AC-07**: 800-53 AC-17, 800-171 03.01.12
+- **BL-AC-07**: 800-53 AC-17, 800-53 MA-4, 800-171 03.01.12, 800-171 03.07.05
 - **BL-AC-08**: 800-53 AC-22, 800-171 03.01.22
 - **BL-AI-01**: ISO 42001 A.4.4
 - **BL-AI-06**: AI RMF MAP 4.2, AI RMF MANAGE 3.2
 - **BL-AI-09**: 800-171 03.15.03, ISO 42001 A.2.4, ISO 42001 A.9.3, AI RMF GOVERN 1.3, AI RMF GOVERN 1.4, AI RMF GOVERN 1.7
 - **BL-AI-10**: ISO 42001 A.4.3
 - **BL-AI-11**: ISO 42001 A.3.3, AI RMF GOVERN 5.1, AI RMF GOVERN 5.2
-- **BL-AI-12**: ISO 42001 A.5.2, ISO 42001 A.5.3, ISO 42001 A.5.4, ISO 42001 A.5.5, AI RMF MAP 1.2, AI RMF MAP 1.3, AI RMF MAP 1.4, AI RMF MAP 1.6, AI RMF MAP 3.1, AI RMF MAP 3.2, AI RMF MAP 3.3, AI RMF MAP 3.4, AI RMF MAP 3.5, AI RMF MAP 5.1, AI RMF MAP 5.2
+- **BL-AI-12**: ISO 42001 A.5.2, ISO 42001 A.5.3, AI RMF MAP 1.2, AI RMF MAP 1.3, AI RMF MAP 1.4, AI RMF MAP 1.6, AI RMF MAP 3.1, AI RMF MAP 3.2, AI RMF MAP 3.3, AI RMF MAP 3.4, AI RMF MAP 3.5, AI RMF MAP 5.1, AI RMF MAP 5.2
 - **BL-AI-13**: AI RMF MANAGE 2.1, AI RMF MANAGE 2.3, AI RMF MANAGE 2.4
-- **BL-AI-14**: AI RMF MEASURE 1.1, AI RMF MEASURE 1.2, AI RMF MEASURE 1.3, AI RMF MEASURE 2.1, AI RMF MEASURE 2.3, AI RMF MEASURE 2.4, AI RMF MEASURE 2.5, AI RMF MEASURE 2.8, AI RMF MEASURE 2.9, AI RMF MEASURE 2.10, AI RMF MEASURE 2.11, AI RMF MEASURE 2.12, AI RMF MEASURE 2.13, AI RMF MEASURE 3.1, AI RMF MEASURE 3.2, AI RMF MEASURE 4.1, AI RMF MEASURE 4.2, AI RMF MEASURE 4.3, AI RMF MANAGE 4.2
+- **BL-AI-14**: AI RMF MEASURE 1.1, AI RMF MEASURE 1.2, AI RMF MEASURE 1.3, AI RMF MEASURE 3.1, AI RMF MEASURE 3.2, AI RMF MEASURE 4.1, AI RMF MEASURE 4.2, AI RMF MEASURE 4.3, AI RMF MANAGE 4.2
 - **BL-AT-01**: 800-53 AT-3, 800-53 AT-4, 800-53 CP-3, 800-53 IR-2, 800-171 03.02.01, 800-171 03.02.02, 800-171 03.06.04
 - **BL-AU-01**: 800-53 AU-12, 800-171 03.03.03
 - **BL-AU-02**: 800-53 AU-7, 800-171 03.03.06
@@ -490,7 +510,7 @@ Grouped by the Baseline control planned to test them. These are gaps in what Bas
 - **BL-CM-01**: 800-53 CM-9
 - **BL-CM-02**: 800-53 CM-5, 800-53 SA-10, 800-171 03.04.04, 800-171 03.04.05, ISO 27001 A.8.4
 - **BL-CM-04**: 800-53 CM-10, 800-171 03.04.08, ISO 27001 A.5.32
-- **BL-CM-05**: 800-171 03.04.10
+- **BL-CM-05**: 800-53 CM-12, 800-171 03.04.10
 - **BL-CP-02**: 800-53 CP-2, 800-53 CP-4, ISO 27001 A.5.30, SOC 2 CC9.1
 - **BL-CP-03**: 800-53 CP-6, 800-53 CP-7, ISO 27001 A.8.14
 - **BL-GV-01**: 800-53 SA-2, ISO 27001 A.5.2, ISO 27001 A.5.4, ISO 27001 A.8.34, SOC 2 CC1.2, SOC 2 CC1.3, SOC 2 CC1.5, SOC 2 CC2.1, SOC 2 CC5.1, SOC 2 CC5.2, AI RMF GOVERN 2.3, AI RMF GOVERN 3.1, AI RMF GOVERN 3.2, AI RMF GOVERN 4.1, AI RMF GOVERN 4.2, AI RMF GOVERN 4.3
@@ -500,18 +520,19 @@ Grouped by the Baseline control planned to test them. These are gaps in what Bas
 - **BL-IR-01**: 800-53 IR-3, 800-171 03.06.05, ISO 27001 A.5.27
 - **BL-IR-02**: ISO 27001 A.5.28, ISO 27001 A.6.8
 - **BL-IR-03**: 800-53 IR-6, 800-53 IR-7, ISO 27001 A.5.5, SOC 2 CC2.3
-- **BL-MP-01**: 800-53 MP-6, 800-53 SR-12, 800-171 03.08.03, 800-171 03.14.08, SOC 2 CC6.5
+- **BL-MA-01**: 800-53 MA-2, 800-53 MA-3, 800-53 MA-6, 800-171 03.07.04, 800-171 03.07.06
+- **BL-MP-01**: 800-53 MP-6, 800-53 SR-12, 800-171 03.08.03, 800-171 03.14.08, ISO 27001 A.8.10, SOC 2 CC6.5
 - **BL-MP-02**: 800-53 AC-19, 800-53 CM-11, 800-53 MP-2, 800-53 MP-3, 800-53 MP-4, 800-53 MP-5, 800-53 MP-7, 800-53 SC-15, 800-171 03.01.18, 800-171 03.08.01, 800-171 03.08.02, 800-171 03.08.04, 800-171 03.08.05, 800-171 03.08.07, 800-171 03.13.12, ISO 27001 A.5.11, ISO 27001 A.5.13, ISO 27001 A.8.1, ISO 27001 A.8.23
-- **BL-PE-01**: 800-171 03.04.12, ISO 27001 A.7.7, ISO 27001 A.7.9, ISO 27001 A.7.14
+- **BL-PE-01**: 800-53 CP-8, 800-171 03.04.12, ISO 27001 A.7.7, ISO 27001 A.7.9, ISO 27001 A.7.10, ISO 27001 A.7.13, ISO 27001 A.7.14
 - **BL-PL-04**: ISO 27001 A.5.31
 - **BL-PS-01**: 800-53 PS-6, ISO 27001 A.5.10, ISO 27001 A.6.6
-- **BL-PS-02**: 800-53 PS-2, 800-53 PS-3, 800-53 PS-8, 800-53 PS-9, 800-171 03.09.01, ISO 27001 A.6.1, ISO 27001 A.6.2, ISO 27001 A.6.4
+- **BL-PS-02**: 800-53 MA-5, 800-53 PS-2, 800-53 PS-3, 800-53 PS-8, 800-53 PS-9, 800-171 03.09.01, ISO 27001 A.6.1, ISO 27001 A.6.2, ISO 27001 A.6.4
 - **BL-RA-02**: 800-53 RA-2, 800-53 RA-3, 800-53 RA-7, 800-53 RA-9, 800-171 03.11.01, 800-171 03.11.04, ISO 27001 A.5.12, SOC 2 CC3.1, SOC 2 CC3.3, SOC 2 CC3.4, AI RMF MANAGE 1.1, AI RMF MANAGE 1.2, AI RMF MANAGE 1.3, AI RMF MANAGE 1.4
 - **BL-SA-02**: 800-53 PL-8, 800-53 SA-3, 800-53 SA-8, 800-171 03.16.01, ISO 27001 A.5.8, ISO 27001 A.8.25, ISO 27001 A.8.27
 - **BL-SA-03**: 800-53 SA-22, 800-171 03.16.02
 - **BL-SA-04**: 800-53 SA-5
 - **BL-SC-01**: 800-53 IA-7
-- **BL-SC-03**: 800-53 SC-4, 800-53 SC-7, 800-53 SC-39, 800-171 03.13.01, 800-171 03.13.04, 800-171 03.13.06, ISO 27001 A.8.20, ISO 27001 A.8.21, ISO 27001 A.8.22
+- **BL-SC-03**: 800-53 SC-2, 800-53 SC-4, 800-53 SC-7, 800-53 SC-39, 800-171 03.13.01, 800-171 03.13.04, 800-171 03.13.06, ISO 27001 A.8.20, ISO 27001 A.8.21, ISO 27001 A.8.22
 - **BL-SC-04**: 800-53 SC-18, 800-53 SC-23, 800-171 03.13.13, 800-171 03.13.15
 - **BL-SC-05**: 800-53 SC-5, ISO 27001 A.8.6
 - **BL-SC-06**: 800-53 SC-17, 800-53 SC-20, 800-53 SC-21, 800-53 SC-22
@@ -524,17 +545,27 @@ Grouped by the Baseline control planned to test them. These are gaps in what Bas
 - **BL-SR-01**: 800-53 AC-20, 800-53 AC-21, 800-53 CA-3, 800-53 PS-7, 800-171 03.01.20, 800-171 03.12.05, 800-171 03.16.03, ISO 27001 A.5.14, ISO 27001 A.5.20, ISO 27001 A.5.22, ISO 27001 A.5.23
 - **BL-SR-02**: 800-53 SA-4, 800-53 SR-2, 800-53 SR-5, 800-53 SR-6, 800-53 SR-8, 800-171 03.17.01, 800-171 03.17.02, 800-171 03.17.03
 
+Apply to every system, but the only Baseline controls that map them are scoped out here, so nothing tests them (a gap in the crosswalk until another control maps them):
+
+- **BL-CP-01**: 800-53 CP-9, 800-53 CP-10, ISO 27001 A.5.29, ISO 27001 A.8.13
+
 ### 4a.5 Requirements that do not apply, and why
 
-- *the organization maintains no hardware that is part of the system*: 800-171 03.07.04, 800-171 03.07.05, 800-171 03.07.06, ISO 27001 A.7.13
-- *the organization maintains no hardware that is part of the system; its providers maintain theirs*: 800-53 MA-1, 800-53 MA-2, 800-53 MA-3, 800-53 MA-4, 800-53 MA-5, 800-53 MA-6
-- *the organization runs no premises holding the system or its data*: 800-171 03.10.01, 800-171 03.10.02, 800-171 03.10.07, 800-171 03.10.08, ISO 27001 A.7.1, ISO 27001 A.7.2, ISO 27001 A.7.3, ISO 27001 A.7.4, ISO 27001 A.7.5, ISO 27001 A.7.6, ISO 27001 A.7.8, ISO 27001 A.7.11, ISO 27001 A.7.12, SOC 2 CC6.4
-- *the organization runs no premises holding the system or its data; its providers' facilities are theirs to protect*: 800-53 CP-8, 800-53 PE-1, 800-53 PE-2, 800-53 PE-3, 800-53 PE-4, 800-53 PE-5, 800-53 PE-6, 800-53 PE-8, 800-53 PE-9, 800-53 PE-10, 800-53 PE-11, 800-53 PE-12, 800-53 PE-13, 800-53 PE-14, 800-53 PE-15, 800-53 PE-16
-- *the system does not handle electronic protected health information*: HIPAA 164.308(a)(1)(i), HIPAA 164.308(a)(1)(ii)(A), HIPAA 164.308(a)(1)(ii)(B), HIPAA 164.308(a)(1)(ii)(C), HIPAA 164.308(a)(1)(ii)(D), HIPAA 164.308(a)(2), HIPAA 164.308(a)(3)(i), HIPAA 164.308(a)(3)(ii)(A), HIPAA 164.308(a)(3)(ii)(B), HIPAA 164.308(a)(3)(ii)(C), HIPAA 164.308(a)(4)(i), HIPAA 164.308(a)(4)(ii)(A), HIPAA 164.308(a)(4)(ii)(B), HIPAA 164.308(a)(4)(ii)(C), HIPAA 164.308(a)(5)(i), HIPAA 164.308(a)(5)(ii)(A), HIPAA 164.308(a)(5)(ii)(B), HIPAA 164.308(a)(5)(ii)(C), HIPAA 164.308(a)(5)(ii)(D), HIPAA 164.308(a)(6)(i), HIPAA 164.308(a)(6)(ii), HIPAA 164.308(a)(7)(i), HIPAA 164.308(a)(7)(ii)(A), HIPAA 164.308(a)(7)(ii)(B), HIPAA 164.308(a)(7)(ii)(C), HIPAA 164.308(a)(7)(ii)(D), HIPAA 164.308(a)(7)(ii)(E), HIPAA 164.308(a)(8), HIPAA 164.308(b)(1), HIPAA 164.308(b)(3), HIPAA 164.310(a)(1), HIPAA 164.310(a)(2)(i), HIPAA 164.310(a)(2)(ii), HIPAA 164.310(a)(2)(iii), HIPAA 164.310(a)(2)(iv), HIPAA 164.310(b), HIPAA 164.310(c), HIPAA 164.310(d)(1), HIPAA 164.310(d)(2)(i), HIPAA 164.310(d)(2)(ii), HIPAA 164.310(d)(2)(iii), HIPAA 164.310(d)(2)(iv), HIPAA 164.312(a)(1), HIPAA 164.312(a)(2)(i), HIPAA 164.312(a)(2)(ii), HIPAA 164.312(a)(2)(iii), HIPAA 164.312(a)(2)(iv), HIPAA 164.312(b), HIPAA 164.312(c)(1), HIPAA 164.312(c)(2), HIPAA 164.312(d), HIPAA 164.312(e)(1), HIPAA 164.312(e)(2)(i), HIPAA 164.312(e)(2)(ii), HIPAA 164.314(a)(1), HIPAA 164.314(a)(2)(i), HIPAA 164.314(a)(2)(ii), HIPAA 164.314(a)(2)(iii), HIPAA 164.314(b)(1), HIPAA 164.314(b)(2), HIPAA 164.316(a), HIPAA 164.316(b)(1), HIPAA 164.316(b)(2)(i), HIPAA 164.316(b)(2)(ii), HIPAA 164.316(b)(2)(iii)
+- **HIPAA Security Rule, 45 CFR 164 Subpart C**, all 65 requirements: *the system does not handle electronic protected health information*
+- *the organization runs no premises holding the system or its data; its providers' facilities are theirs to protect*: 800-53 PE-1, 800-53 PE-2, 800-53 PE-3, 800-53 PE-4, 800-53 PE-5, 800-53 PE-6, 800-53 PE-8, 800-53 PE-9, 800-53 PE-10, 800-53 PE-11, 800-53 PE-12, 800-53 PE-13, 800-53 PE-14, 800-53 PE-15, 800-53 PE-16, 800-171 03.10.01, 800-171 03.10.02, 800-171 03.10.07, 800-171 03.10.08, ISO 27001 A.7.1, ISO 27001 A.7.2, ISO 27001 A.7.3, ISO 27001 A.7.4, ISO 27001 A.7.5, ISO 27001 A.7.6, ISO 27001 A.7.8, ISO 27001 A.7.11, ISO 27001 A.7.12
+- *the organization runs no premises holding the system or its data; physical access is addressed by its providers (the carve-out method) and monitored under CC9.2*: SOC 2 CC6.4
+
+### 4a.6 Overridden in the scope file
+
+None.
 
 ### 4a.7 Changes since the previous record
 
 No previous record with applicability to compare against.
+
+### 4a.8 Notes on the scope file's answers
+
+None.
 
 ## 5. Exceptions and corrective actions
 
@@ -545,14 +576,11 @@ No previous record with applicability to compare against.
 | **F-003** | BL-CA-01 | moderate | Automated controls show they are still running | E-015 | unassigned | 2026-12-24 | 2027-03-24 |
 | **F-004** | BL-CA-02 | moderate | The system was assessed recently and its open findings are tracked; Someone independent of the work has reviewed the system's security | E-008, E-022 | unassigned | 2026-12-24 | 2027-03-24 |
 | **F-005** | BL-CM-02 | high | The default branch requires review before merge | E-012, E-013 | Engineering Manager (Jo Park) | 2026-12-24 | 2027-01-23 |
-| **F-006** | BL-SC-02 | high | Stored data is declared encrypted | E-018 | SRE Lead (Sam Idris) | 2026-12-24 | 2027-01-23 |
-| **F-007** | BL-SI-01 | moderate | Findings are remediated within the defined window | E-033 | unassigned | 2026-12-24 | 2027-03-24 |
-| **F-008** | BL-IR-01 | moderate | The incident response process has been exercised | E-023 | unassigned | 2026-12-24 | 2027-03-24 |
-| **F-009** | BL-IR-02 | moderate | Security events were recorded, assessed and closed only on evidence | E-019 | unassigned | 2026-12-24 | 2027-03-24 |
-| **F-010** | BL-PL-02 | moderate | A policy and procedures cover every control family | E-031 | unassigned | 2026-12-24 | 2027-03-24 |
-| **F-011** | BL-PL-03 | moderate | The system security plan states every control | E-036 | unassigned | 2026-12-24 | 2027-03-24 |
-| **F-012** | BL-AI-01 | high | An AI system and agent inventory is maintained in source | E-005 | unassigned | 2026-12-24 | 2027-01-23 |
-| **F-013** | BL-AI-02 | high | Models are registered with version, data reference and approval; System prompts and AI configuration are version controlled | E-028, E-032 | unassigned | 2026-12-24 | 2027-01-23 |
+| **F-006** | BL-SI-01 | moderate | Findings are remediated within the defined window | E-033 | unassigned | 2026-12-24 | 2027-03-24 |
+| **F-007** | BL-IR-01 | moderate | The incident response process has been exercised | E-023 | unassigned | 2026-12-24 | 2027-03-24 |
+| **F-008** | BL-IR-02 | moderate | Security events were recorded, assessed and closed only on evidence | E-019 | unassigned | 2026-12-24 | 2027-03-24 |
+| **F-009** | BL-PL-02 | moderate | A policy and procedures cover every control family | E-031 | unassigned | 2026-12-24 | 2027-03-24 |
+| **F-010** | BL-PL-03 | moderate | The system security plan states every control | E-036 | unassigned | 2026-12-24 | 2027-03-24 |
 
 **F-001 — Multi-factor authentication for privileged and remote access**  
 Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.312(d); ISO/IEC 27001:2022 Annex A: A.8.5; NIST SP 800-171 Rev. 3: 03.05.03; NIST SP 800-53 Rev. 5: IA-2(1), IA-2(2); AICPA Trust Services Criteria (SOC 2): CC6.1.  
@@ -574,37 +602,25 @@ Remediation due 2027-03-24 (90 days, moderate severity). Owner: unassigned.
 Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(8); ISO/IEC 27001:2022 Annex A: A.8.32, A.8.29; NIST SP 800-171 Rev. 3: 03.04.03; NIST SP 800-53 Rev. 5: CM-3, SA-11; AICPA Trust Services Criteria (SOC 2): CC8.1.  
 Remediation due 2027-01-23 (30 days, high severity). Owner: Engineering Manager (Jo Park).
 
-**F-006 — Data at rest is encrypted**  
-Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.312(a)(2)(iv); ISO/IEC 27001:2022 Annex A: A.8.24; NIST SP 800-171 Rev. 3: 03.13.08, 03.13.10, 03.13.11; NIST SP 800-53 Rev. 5: SC-28, SC-28(1), SC-12; AICPA Trust Services Criteria (SOC 2): CC6.7.  
-Remediation due 2027-01-23 (30 days, high severity). Owner: SRE Lead (Sam Idris).
-
-**F-007 — Flaws are remediated within a defined window**  
+**F-006 — Flaws are remediated within a defined window**  
 Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(5)(ii)(B); ISO/IEC 27001:2022 Annex A: A.8.8; NIST SP 800-171 Rev. 3: 03.14.01; NIST SP 800-53 Rev. 5: SI-2; AICPA Trust Services Criteria (SOC 2): CC7.1.  
 Remediation due 2027-03-24 (90 days, moderate severity). Owner: unassigned.
 
-**F-008 — An incident response process exists and has been exercised**  
+**F-007 — An incident response process exists and has been exercised**  
 Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(6)(ii); ISO/IEC 27001:2022 Annex A: A.5.24, A.5.26; NIST SP 800-171 Rev. 3: 03.06.01, 03.06.03; NIST SP 800-53 Rev. 5: IR-4, IR-8; AICPA Trust Services Criteria (SOC 2): CC7.4, CC7.5.  
 Remediation due 2027-03-24 (90 days, moderate severity). Owner: unassigned.
 
-**F-009 — Security events are assessed and closed only with evidence**  
+**F-008 — Security events are assessed and closed only with evidence**  
 Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(6)(ii); ISO/IEC 27001:2022 Annex A: A.5.25, A.5.26; NIST SP 800-171 Rev. 3: 03.06.01, 03.06.02; NIST SP 800-53 Rev. 5: IR-4, IR-5; NIST AI Risk Management Framework 1.0: MANAGE 4.3; AICPA Trust Services Criteria (SOC 2): CC7.3, CC7.4.  
 Remediation due 2027-03-24 (90 days, moderate severity). Owner: unassigned.
 
-**F-010 — A policy and procedures cover every control family**  
+**F-009 — A policy and procedures cover every control family**  
 Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.316(b)(2)(ii), 164.316(b)(2)(iii); NIST SP 800-171 Rev. 3: 03.15.01; NIST SP 800-53 Rev. 5: AC-1, AT-1, AU-1, CA-1, CM-1, CP-1, IA-1, IR-1, MA-1, MP-1, PE-1, PS-1, RA-1, SA-1, SC-1, SI-1, SR-1.  
 Remediation due 2027-03-24 (90 days, moderate severity). Owner: unassigned.
 
-**F-011 — The system security plan states every control**  
+**F-010 — The system security plan states every control**  
 Affects NIST SP 800-171 Rev. 3: 03.15.02; NIST SP 800-53 Rev. 5: PL-2, PL-10, PL-11.  
 Remediation due 2027-03-24 (90 days, moderate severity). Owner: unassigned.
-
-**F-012 — AI systems and agents are inventoried**  
-Affects ISO/IEC 27001:2022 Annex A: A.5.9; ISO/IEC 42001:2023 Annex A (AI management): A.4.2, A.6.2.7; NIST SP 800-53 Rev. 5: CM-8, PM-5; NIST AI Risk Management Framework 1.0: MAP 1.1, MAP 2.1, GOVERN 1.6; AICPA Trust Services Criteria (SOC 2): CC6.1, CC3.2.  
-Remediation due 2027-01-23 (30 days, high severity). Owner: unassigned.
-
-**F-013 — Model, prompt and configuration changes are version controlled**  
-Affects ISO/IEC 27001:2022 Annex A: A.8.32; ISO/IEC 42001:2023 Annex A (AI management): A.6.2.3, A.6.2.5, A.6.2.6; NIST SP 800-53 Rev. 5: CM-3, CM-4; NIST AI Risk Management Framework 1.0: MANAGE 4.1, MAP 2.2; AICPA Trust Services Criteria (SOC 2): CC8.1.  
-Remediation due 2027-01-23 (30 days, high severity). Owner: unassigned.
 
 ### 5.1 Accepted deviations
 
@@ -644,44 +660,44 @@ Every status above resolves to a row here. Hashes are of the captured content at
 
 | ID | Type | Source | Collected | SHA-256 | Supports |
 |---|---|---|---|---|---|
-| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-24T19:28:53 | `440fe9e194460fca…` | chk-access-review-recorded |
-| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-24T19:28:53 | `5223d335b8402bd7…` | chk-ai-acceptable-use |
-| E-003 | note | `validator` | 2026-12-24T19:28:53 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
-| E-004 | note | `validator` | 2026-12-24T19:28:53 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
-| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-24T19:28:53 | `a9b8ad8f8c049d12…` | chk-ai-inventory-present |
-| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-24T19:28:54 | `9a844aa9b9ac1413…` | chk-ai-keys-not-in-source |
-| E-007 | note | `validator` | 2026-12-24T19:28:54 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
-| E-008 | command-output | `bash tools/checks/assessment_current.sh` | 2026-12-24T19:28:54 | `1d63010726da9081…` | chk-assessment-current |
-| E-009 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-24T19:28:54 | `9fd7f348950514d1…` | chk-audit-logging-configured |
-| E-010 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-24T19:28:54 | `0f7aeb1339ab612c…` | chk-authorization-enforced |
-| E-011 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-24T19:28:54 | `f988987932445fbb…` | chk-authorization-enforced |
-| E-012 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-24T19:28:54 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
-| E-013 | attestation | `attestations/chk-branch-protection.json` | 2026-12-24T19:28:54 | `36ad8d8e207ff923…` | chk-branch-protection |
-| E-014 | command-output | `bash tools/checks/code_analysis.sh` | 2026-12-24T19:28:54 | `5bd2173e0a3df557…` | chk-code-analysis |
-| E-015 | command-output | `bash tools/checks/control_heartbeats.sh` | 2026-12-24T19:28:54 | `cb8483005f842601…` | chk-control-heartbeats |
-| E-016 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-24T19:28:54 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
-| E-017 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-24T19:28:55 | `a2c2cbe27228a723…` | chk-dependency-scan |
-| E-018 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-24T19:28:55 | `65f612d2533595d3…` | chk-encryption-at-rest |
-| E-019 | attestation | `attestations/chk-event-closure-evidence.json` | 2026-12-24T19:28:55 | `a2ce0abdf2af32a5…` | chk-event-closure-evidence |
-| E-020 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-24T19:28:55 | `4fc6c27354c86bf9…` | chk-guardrail-logging-configured |
-| E-021 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-24T19:28:55 | `ada0aa0c9ea01e86…` | chk-iac-present |
-| E-022 | attestation | `attestations/chk-independent-review.json` | 2026-12-24T19:28:55 | `de216748949b1188…` | chk-independent-review |
-| E-023 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-24T19:28:55 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
-| E-024 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-24T19:28:55 | `bd39132f3df26dce…` | chk-least-functionality |
-| E-025 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-24T19:28:55 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
-| E-026 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-24T19:28:55 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
-| E-027 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-24T19:28:55 | `4e644d32626fdcfe…` | chk-mfa-enforced |
-| E-028 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-24T19:28:55 | `00b7088db004cc03…` | chk-model-registry-versioned |
-| E-029 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-24T19:28:56 | `39ce3e991fee852f…` | chk-no-secrets-in-repo |
-| E-030 | attestation | `attestations/chk-policy-approved.json` | 2026-12-24T19:28:56 | `6d811af3f14cf61f…` | chk-policy-approved |
-| E-031 | command-output | `bash tools/checks/policy_coverage.sh` | 2026-12-24T19:28:56 | `6c9bb7d217767d7f…` | chk-policy-coverage |
-| E-032 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-24T19:28:56 | `173349549259d7a1…` | chk-prompts-version-controlled |
-| E-033 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-24T19:28:56 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
-| E-034 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-24T19:28:56 | `82e0026ce2d94c52…` | chk-restore-test-evidence |
-| E-035 | command-output | `bash tools/checks/security_event_register.sh` | 2026-12-24T19:28:56 | `2f3f5c53432d0e5f…` | chk-security-event-register |
-| E-036 | command-output | `bash tools/checks/security_plan_complete.sh` | 2026-12-24T19:28:57 | `dc2321c3e5e9281c…` | chk-security-plan-complete |
-| E-037 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-24T19:28:57 | `15313be48acc11bc…` | chk-shadow-ai-detection |
-| E-038 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-24T19:28:57 | `0dcede5f624fb269…` | chk-tls-minimum-version |
+| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-24T19:46:44 | `440fe9e194460fca…` | chk-access-review-recorded |
+| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-24T19:46:44 | `5223d335b8402bd7…` | chk-ai-acceptable-use |
+| E-003 | note | `validator` | 2026-12-24T19:46:44 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
+| E-004 | note | `validator` | 2026-12-24T19:46:44 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
+| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-24T19:46:44 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
+| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-24T19:46:45 | `9a844aa9b9ac1413…` | chk-ai-keys-not-in-source |
+| E-007 | note | `validator` | 2026-12-24T19:46:45 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
+| E-008 | command-output | `bash tools/checks/assessment_current.sh` | 2026-12-24T19:46:45 | `1d63010726da9081…` | chk-assessment-current |
+| E-009 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-24T19:46:45 | `9fd7f348950514d1…` | chk-audit-logging-configured |
+| E-010 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-24T19:46:45 | `b94bb4d3c7fd2842…` | chk-authorization-enforced |
+| E-011 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-24T19:46:45 | `f988987932445fbb…` | chk-authorization-enforced |
+| E-012 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-24T19:46:45 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
+| E-013 | attestation | `attestations/chk-branch-protection.json` | 2026-12-24T19:46:45 | `36ad8d8e207ff923…` | chk-branch-protection |
+| E-014 | command-output | `bash tools/checks/code_analysis.sh` | 2026-12-24T19:46:45 | `b0d3399f1cfc09e8…` | chk-code-analysis |
+| E-015 | command-output | `bash tools/checks/control_heartbeats.sh` | 2026-12-24T19:46:46 | `cb8483005f842601…` | chk-control-heartbeats |
+| E-016 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-24T19:46:46 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
+| E-017 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-24T19:46:46 | `a2c2cbe27228a723…` | chk-dependency-scan |
+| E-018 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-24T19:46:46 | `a92368777bb27542…` | chk-encryption-at-rest |
+| E-019 | attestation | `attestations/chk-event-closure-evidence.json` | 2026-12-24T19:46:46 | `a2ce0abdf2af32a5…` | chk-event-closure-evidence |
+| E-020 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-24T19:46:46 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
+| E-021 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-24T19:46:46 | `ada0aa0c9ea01e86…` | chk-iac-present |
+| E-022 | attestation | `attestations/chk-independent-review.json` | 2026-12-24T19:46:46 | `de216748949b1188…` | chk-independent-review |
+| E-023 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-24T19:46:46 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
+| E-024 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-24T19:46:46 | `bd39132f3df26dce…` | chk-least-functionality |
+| E-025 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-24T19:46:46 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
+| E-026 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-24T19:46:46 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
+| E-027 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-24T19:46:46 | `4e644d32626fdcfe…` | chk-mfa-enforced |
+| E-028 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-24T19:46:46 | `6a75291060913038…` | chk-model-registry-versioned |
+| E-029 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-24T19:46:47 | `39ce3e991fee852f…` | chk-no-secrets-in-repo |
+| E-030 | attestation | `attestations/chk-policy-approved.json` | 2026-12-24T19:46:47 | `6d811af3f14cf61f…` | chk-policy-approved |
+| E-031 | command-output | `bash tools/checks/policy_coverage.sh` | 2026-12-24T19:46:47 | `6c9bb7d217767d7f…` | chk-policy-coverage |
+| E-032 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-24T19:46:48 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
+| E-033 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-24T19:46:48 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
+| E-034 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-24T19:46:48 | `82e0026ce2d94c52…` | chk-restore-test-evidence |
+| E-035 | command-output | `bash tools/checks/security_event_register.sh` | 2026-12-24T19:46:48 | `2f3f5c53432d0e5f…` | chk-security-event-register |
+| E-036 | command-output | `bash tools/checks/security_plan_complete.sh` | 2026-12-24T19:46:48 | `dc2321c3e5e9281c…` | chk-security-plan-complete |
+| E-037 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-24T19:46:48 | `15313be48acc11bc…` | chk-shadow-ai-detection |
+| E-038 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-24T19:46:48 | `0dcede5f624fb269…` | chk-tls-minimum-version |
 
 ### 6.1 Test detail
 
@@ -712,16 +728,16 @@ Objective: Within the last twelve months, was the incident process exercised aga
 > no attestation at attestations/chk-ai-incident-exercise.json
 
 **chk-ai-inventory-present** — An AI system and agent inventory is maintained in source  
-Method: Test · Controls: BL-AI-01 · Result: fail · Evidence: E-005  
+Method: Test · Controls: BL-AI-01 · Result: inconclusive · Evidence: E-005  
 Objective: A tracked inventory (ai-inventory.json/yaml, or ai/inventory.*) listing each model, agent or AI service with a named owner and purpose.  
 
 ```
-$ bash "$BASELINE_HOME/tools/checks/ai_inventory_present.sh"  (exit 1)
-FAIL: this system references an AI client library but tracks no inventory of what
-it runs, for what purpose, and who owns it. Expected ai-inventory.json|yaml or
-ai/inventory.*. Referenced in:
-catalog/discovery.json
-tools/selftest_discovery.py
+$ bash "$BASELINE_HOME/tools/checks/ai_inventory_present.sh"  (exit 2)
+INCONCLUSIVE: no AI inventory is tracked, and no AI client library is referenced
+in source either. Nothing here distinguishes a system that uses no AI from one
+that reaches a model over plain HTTP. If nothing in scope uses a model, scope the
+control out in baseline-scope.json with a justification; chk-shadow-ai-detection
+is the judgment check that asks a human the same question.
 ```
 
 **chk-ai-keys-not-in-source** — AI provider credentials are not committed to the repository  
@@ -799,7 +815,7 @@ Objective: An analyser is configured: a Semgrep, CodeQL, Bandit, gosec or SonarQ
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/code_analysis.sh"  (exit 0)
-PASS: code analysed by Bandit, ShellCheck; results at evidence/code-analysis.sarif.json: 0 open finding(s), 162 suppressed, each with a justification
+PASS: code analysed by Bandit, ShellCheck; results at evidence/code-analysis.sarif.json: 0 open finding(s), 163 suppressed, each with a justification
 (open findings are remediated under BL-SI-01; the report's age is checked by the validator)
 ```
 
@@ -837,13 +853,17 @@ there is no component inventory to pin and no transitive surface to scan.
 ```
 
 **chk-encryption-at-rest** — Stored data is declared encrypted  
-Method: Test · Controls: BL-SC-02 · Result: fail · Evidence: E-018  
+Method: Test · Controls: BL-SC-02 · Result: inconclusive · Evidence: E-018  
 Objective: Every tracked datastore or bucket declaration enables encryption, and none disables it explicitly.  
 
 ```
-$ bash "$BASELINE_HOME/tools/checks/encryption_at_rest.sh"  (exit 1)
-FAIL: datastore declarations found but none declares encryption at rest:
-catalog/discovery.json
+$ bash "$BASELINE_HOME/tools/checks/encryption_at_rest.sh"  (exit 2)
+INCONCLUSIVE: no datastore or bucket is declared in the tracked infrastructure.
+That is not the same as the system holding no data at rest — a managed database
+provisioned outside this repository looks identical from here. If the control
+genuinely does not apply, say so in baseline-scope.json under not_applicable with
+a justification; if it does, point this check at the infrastructure that declares
+the store, or attest to the encryption configuration.
 ```
 
 **chk-event-closure-evidence** — Security events were recorded, assessed and closed only on evidence  
@@ -859,12 +879,10 @@ Objective: A tracked guardrail, filter or moderation path that records its verdi
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/guardrail_logging_configured.sh"  (exit 2)
-INCONCLUSIVE: this repository uses an AI service but declares no ai-inventory.json,
-so there is nothing to verify guardrails against. Declare them there — see
-examples/ai-inventory.example.json — then this check becomes a test rather than a guess.
-AI client libraries referenced in:
-catalog/discovery.json
-tools/selftest_discovery.py
+INCONCLUSIVE: no AI client library found in tracked source, so this check has
+nothing to inspect. If the system genuinely uses no model or AI service, scope the
+control out in baseline-scope.json under not_applicable, with a justification — a
+check cannot make that call for you.
 ```
 
 **chk-iac-present** — Infrastructure and application configuration is declared in source  
@@ -930,17 +948,14 @@ it is then reported as an assertion you signed, not as something tested here.
 Cited: {'description': 'GitHub account security settings for the sole account with push and organization-owner rights; two-factor authentication is not enabled.', 'location': 'github.com/settings/security', 'collected_on': '2026-12-11'}
 
 **chk-model-registry-versioned** — Models are registered with version, data reference and approval  
-Method: Test · Controls: BL-AI-02 · Result: fail · Evidence: E-028  
+Method: Test · Controls: BL-AI-02 · Result: inconclusive · Evidence: E-028  
 Objective: A tracked model registry where each entry carries a version or pinned model id, a training or evaluation data reference, and an approver.  
 
 ```
-$ bash "$BASELINE_HOME/tools/checks/model_registry_versioned.sh"  (exit 1)
-FAIL: this system calls a model but tracks no registry recording which one.
-A model is a dependency whose behaviour changes without its name changing;
-without a pinned version there is nothing to compare an incident against.
-AI client libraries referenced in:
-catalog/discovery.json
-tools/selftest_discovery.py
+$ bash "$BASELINE_HOME/tools/checks/model_registry_versioned.sh"  (exit 2)
+INCONCLUSIVE: no AI client library is referenced in tracked source, so there is no
+model whose version this check could expect to find pinned. If nothing in scope
+calls a model, scope the control out in baseline-scope.json with a justification.
 ```
 
 **chk-no-secrets-in-repo** — No credentials, keys or tokens committed to the repository  
@@ -974,17 +989,13 @@ FAIL: 14 problem(s) in the policy index:
 ```
 
 **chk-prompts-version-controlled** — System prompts and AI configuration are version controlled  
-Method: Test · Controls: BL-AI-02 · Result: fail · Evidence: E-032  
+Method: Test · Controls: BL-AI-02 · Result: inconclusive · Evidence: E-032  
 Objective: Prompts and model parameters live in tracked files rather than being assembled from untracked configuration at runtime.  
 
 ```
-$ bash "$BASELINE_HOME/tools/checks/prompts_version_controlled.sh"  (exit 1)
-FAIL: this system calls an AI service, but no prompt or model configuration is
-tracked as an artifact. The instruction given to a model determines what it does;
-if it is not in version control, a change to it leaves no record and no reviewer.
-Add the prompts to the repository, or name them in ai-inventory.json under
-prompt_sources. AI client libraries referenced in:
-catalog/discovery.json
+$ bash "$BASELINE_HOME/tools/checks/prompts_version_controlled.sh"  (exit 2)
+INCONCLUSIVE: no AI client library found in tracked source, so there is no prompt
+to find. Scope the control out in baseline-scope.json if the system uses no model.
 ```
 
 **chk-remediation-sla** — Findings are remediated within the defined window  
