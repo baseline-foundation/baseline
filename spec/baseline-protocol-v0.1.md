@@ -1,6 +1,6 @@
 # The Baseline Protocol
 
-**Version 0.2.1 · 2026-12-20 · Status: draft for public comment**
+**Version 0.3.0 · 2026-12-24 · Status: draft for public comment**
 Published by the Baseline Foundation · <https://thebaselinefoundation.org>
 Licensed CC BY 4.0. Implementations are not required to be licensed to anyone.
 
@@ -113,6 +113,21 @@ not overwritten in place without trace. An implementation MUST list every replac
 the report, so a reader sees that "no" became "yes" and when, not only the latest answer.
 A replacement that does not declare itself is visible only by comparing records; the diff
 tool names every changed answer and flags one that does not say what it replaced.
+
+3.9 **Decisions an AI agent may not make.** An AI agent MAY draft an attestation's
+wording, an assessment of a security event or its closure, and gather the evidence for
+them; a separate agent MAY review the draft. The decision is a human's: an attestation is
+made by the human it names (§3.5), and a security event is assessed and closed by a human
+in an accountable role, including an event the agent itself caused. A security event
+register MUST record, for each assessment and closure, whether a human made it and in which
+role, and a check that reads it MUST fail where it records anyone but a human as having
+decided. An attestation MAY record `attester_kind`; one that records anything but `human`
+is not an attestation and MUST be recorded as `inconclusive` (§3.5). An implementation cannot
+tell from free text whether a named attester is a person, so this rests on the organization
+answering truthfully, as every attestation does. Where nobody independent of the work is
+available to decide, as in an organization of one accountable person, the record MUST say
+so rather than imply a separation that does not exist; a decision by someone not independent
+of the work is still a decision, and stating the limit is what keeps it honest.
 
 ---
 
@@ -348,7 +363,7 @@ denotes Attested; the two-check mark denotes Certified.
 
 ## 9. Conformance
 
-An implementation conforms to Protocol 0.2.1 when it:
+An implementation conforms to Protocol 0.3.0 when it:
 
 1. resolves controls from a published catalog and states the crosswalk version used;
 2. distinguishes deterministic from judgment checks, and never converts one to the other;
@@ -377,10 +392,12 @@ An implementation conforms to Protocol 0.2.1 when it:
     its modification time, and records a pass on stale or undatable evidence as
     inconclusive (§3.7);
 16. records an attestation shown by role with no signatory record as inconclusive (§3.6);
-    and
 17. lists every attestation that declares it replaced an earlier one (§3.8), and keeps a
     finding's first-opened date when the record is regenerated while it is still open,
-    recording which previous record the date came from (§6.18).
+    recording which previous record the date came from (§6.18); and
+18. fails a check whose security event register records anyone but a human as having
+    assessed or closed an event, and records as inconclusive an attestation whose
+    `attester_kind` is anything but `human` (§3.9).
 
 ---
 

@@ -3,7 +3,70 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
-## [Unreleased]
+## [0.9.0] — 2026-12-24
+
+**Protocol 0.3.0, crosswalk 0.4.0, validator 0.8.0.** One new control, BL-IR-02, and a new
+Protocol rule on what an AI agent may and may not decide. Adopters should re-run: BL-IR-02
+is new in every record.
+
+**Added — BL-IR-02, security events are assessed and closed only with evidence.** BL-IR-01
+asks that an incident process exists and was exercised; BL-AU-02 that logs are reviewed;
+BL-SI-01 that findings meet a deadline. None asked that each security event be assessed
+and then closed on evidence, so a record could pass all three while real events sat open
+or were closed with nothing behind them. An adopter found the gap, together with a question
+no control answered: who closes an event an AI agent caused, when the organization has one
+human? Two checks:
+
+- `chk-security-event-register` (deterministic) reads `evidence/security-events.json`. Every
+  event is assessed within 72 hours of detection by a human in one of the register's
+  accountable roles, with a severity and a decision on whether it is an incident; is open
+  within a due date (no more than a year out), or closed by a human in one of those roles
+  with the actions taken, the evidence (files committed in the repository, or https links
+  to a real host) and what the evidence shows. Malformed input fails, never inconclusive,
+  so an attestation cannot stand in for a broken register; without git the register is
+  still judged, and only a cited file that cannot be confirmed as committed leaves it
+  inconclusive. An empty register passes, as a statement that
+  nothing happened; `reviewed_at` must be no more than 31 days old. The roles are the
+  organization's own statement: the check can tell a human was recorded, not that the
+  human is real.
+- `chk-event-closure-evidence` (judgment) asks whether every event was recorded and whether
+  each closure's evidence really showed it resolved: what a script cannot see.
+
+Mapped to SP 800-53 IR-4, IR-5; SP 800-171 03.06.01, 03.06.02; ISO/IEC 27001 A.5.25,
+A.5.26; SOC 2 CC7.3, CC7.4; HIPAA 164.308(a)(6)(ii); NIST AI RMF MANAGE 4.3. How and why:
+`catalog/crosswalk-0.4.0-notes.md`.
+
+**Added — Protocol §3.9, decisions an AI agent may not make,** and conformance clause 18.
+An agent may draft an attestation, an event assessment or a closure, and a second agent may
+review it; a human decides. Evidence that records who decided says whether it was a human,
+and the register check fails where it records anyone else. An attestation may now carry
+`attester_kind`; the validator records one that says anything but `human` as inconclusive,
+and the record shows the kind, or that it was not stated (free text cannot be read for it).
+Where nobody independent of the work can decide, as in a one-person organization, the
+record says so instead of implying a separation that does not exist. ADOPTING §4 has a new section on this, and
+`evidence/README.md` documents the register with a worked example.
+
+**Changed — the Foundation's policies say where events go.** SECURITY.md gains "How security
+events are recorded and closed": the register's location, assessment within 72 hours,
+closure only with evidence, the maintainer as the only closer and never the AI agent, and
+where the logs events are investigated from are kept. AI-USE.md is version 1.2, adding that
+the agent never assesses or closes a security event. The attestations citing them
+(`chk-ai-acceptable-use`, `chk-policy-approved`) are renewed, with the earlier answers kept
+under `attestations/superseded/`. The judgment check asks adopters the same: does your
+policy say where events are recorded and who may close them?
+
+Self-test gate 17: 97 cases, including every way two independent reviews found to make
+the register check pass when it should not, and 20 mutations, each removing one guard and
+proving a case notices.
+
+**The Foundation's own record.** Its register is begun, with two events reconstructed from
+the commit history: the maintainer's personal details in published files (closed
+2026-12-14) and the same details in older commits (open; rewriting published history is the
+maintainer's decision). BL-IR-02 is stated as partially implemented, and
+`chk-event-closure-evidence` is answered **no**: events were handled but not recorded as
+they happened.
+
+Also since 0.8.2:
 
 - **Restore from backup (BL-CP-01).** `tools/restore-rehearsal.sh` takes an off-GitHub
   backup of the published repository (one git bundle of `main` and every tag on GitHub,

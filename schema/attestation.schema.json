@@ -26,6 +26,10 @@
       "default": "name",
       "description": "Protocol 3.6. 'role' when the published record shows the attester's role rather than their name. signatory_record is then required, and an attestation without one is recorded as inconclusive."
     },
+    "attester_kind": {
+      "enum": ["human"],
+      "description": "Protocol 3.9 (0.3.0). Who made the attestation: always a human. An AI agent may draft one but never makes it, and an attestation recording any other kind is recorded as inconclusive. Optional, because free text cannot be read for it; where it is absent the record says the kind was not stated."
+    },
     "signatory_record": {
       "type": "string",
       "minLength": 3,

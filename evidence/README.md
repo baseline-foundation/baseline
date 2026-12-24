@@ -13,6 +13,7 @@ exists only on a maintainer's machine produces a record nobody else can reproduc
 | `dependency-scan.json` | `chk-dependency-scan` | Output of your dependency scanner, as JSON. At most 30 days old. |
 | `code-analysis.sarif.json` | `chk-code-analysis` | Your code analyser's latest results as a SARIF 2.1.0 log (Semgrep `--sarif`, CodeQL, `bandit -f sarif`, `gosec -fmt sarif`, …). At most 30 days old, dated by the run's end time. Every suppressed result needs a `justification`. |
 | `control-heartbeats.json` | `chk-control-heartbeats` | Each automated control's `name`, `interval_hours` (or `interval_days`) and `last_success`, plus a top-level `generated_at`. At most 7 days old. Best written by the jobs themselves. |
+| `security-events.json` | `chk-security-event-register` | The register of security events: `reviewed_at`, `closers` (the roles allowed to assess and close an event), `independent_closer`, and each event's assessment and closure, decided by a human (Protocol §3.9). `reviewed_at` at most 31 days old. An empty `events` list is a statement that none occurred. |
 
 **How old is too old.** A check that rests on one of these files declares its limit
 (Protocol §3.7). The validator never uses the file's modification time, which a clone
@@ -32,7 +33,7 @@ A pass resting on evidence that is too old, dated after today, or cannot be date
 with full history (`fetch-depth: 0`).
 
 **When a file is missing.** `endpoints.txt` is an input: without it the TLS check cannot
-run and reports `inconclusive`. The other three are the evidence their control asks for:
+run and reports `inconclusive`. The other four are the evidence their control asks for:
 when the file is absent the check reports `fail` (for the dependency scan, only when a
 lockfile shows there are components to scan). A control that does not apply to your
 system is scoped out once, with a reason, in `baseline-scope.json`. Neither is ever `pass`.
@@ -49,6 +50,43 @@ Example `control-heartbeats.json`:
   "jobs": [
     {"name": "dependency scan", "interval_hours": 24, "last_success": "2026-12-20T05:43:00Z"},
     {"name": "offsite backup",  "interval_days": 7,   "last_success": "2026-12-16T02:00:00Z"}
+  ]
+}
+```
+
+Example `security-events.json`, from a one-person organization whose AI agent caused an
+event. The agent drafted the assessment; the human made it and closed the event:
+
+```json
+{
+  "reviewed_at": "2026-12-24T15:00:00Z",
+  "closers": ["Maintainer"],
+  "independent_closer": false,
+  "events": [
+    {
+      "id": "EV-2026-001",
+      "detected_at": "2026-12-20T14:02:00Z",
+      "summary": "The agent committed a debug log line that printed a session token to CI output.",
+      "caused_by": "ai-agent",
+      "assessment": {
+        "assessed_at": "2026-12-20T15:10:00Z",
+        "assessed_by": {"kind": "human", "role": "Maintainer"},
+        "drafted_by": {"kind": "ai-agent", "name": "coding agent"},
+        "severity": "moderate",
+        "incident": true,
+        "reason": "A live credential was exposed in logs readable by every collaborator."
+      },
+      "status": "closed",
+      "closure": {
+        "closed_at": "2026-12-21T09:30:00Z",
+        "closed_by": {"kind": "human", "role": "Maintainer"},
+        "actions": "Token revoked and reissued; log line removed; CI logs for the affected runs deleted.",
+        "evidence": ["https://github.com/acme/api/pull/412", "https://github.com/acme/api/actions/runs/123456"],
+        "verified": "The revoked token is refused by the API; the re-run log shows no token.",
+        "independent": false,
+        "independence_note": "Sole accountable person; no independent closer available."
+      }
+    }
   ]
 }
 ```

@@ -65,6 +65,8 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>Dependencies are inventoried and scanned for known vulnerabilities</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-RA-01</code></td></tr>
 <tr><td><a href="/checks/chk-encryption-at-rest.json"><code>chk-encryption-at-rest</code></a></td>
 <td>Stored data is declared encrypted</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-SC-02</code></td></tr>
+<tr><td><a href="/checks/chk-event-closure-evidence.json"><code>chk-event-closure-evidence</code></a></td>
+<td>Security events were recorded, assessed and closed only on evidence</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-IR-02</code></td></tr>
 <tr><td><a href="/checks/chk-guardrail-logging-configured.json"><code>chk-guardrail-logging-configured</code></a></td>
 <td>Guardrail and moderation decisions are logged</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AI-05</code></td></tr>
 <tr><td><a href="/checks/chk-iac-present.json"><code>chk-iac-present</code></a></td>
@@ -89,6 +91,8 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>Findings are remediated within the defined window</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-SI-01</code></td></tr>
 <tr><td><a href="/checks/chk-restore-test-evidence.json"><code>chk-restore-test-evidence</code></a></td>
 <td>A restoration from backup has been tested and evidenced</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-CP-01</code></td></tr>
+<tr><td><a href="/checks/chk-security-event-register.json"><code>chk-security-event-register</code></a></td>
+<td>Security events are assessed and closed with evidence on record</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-IR-02</code></td></tr>
 <tr><td><a href="/checks/chk-shadow-ai-detection.json"><code>chk-shadow-ai-detection</code></a></td>
 <td>Unsanctioned AI use is actively looked for</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AI-07</code></td></tr>
 <tr><td><a href="/checks/chk-tls-minimum-version.json"><code>chk-tls-minimum-version</code></a></td>
@@ -99,6 +103,6 @@ id to the controls it evidences in <a href="/catalog/crosswalk.json">crosswalk.j
 <a href="/ADOPTING.md">ADOPTING.md</a>.</p>
 </div>
 <footer><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;width:100%">
-<span>29 checks · Protocol 0.2.1</span><span>Apache-2.0</span>
+<span>31 checks · Protocol 0.3.0</span><span>Apache-2.0</span>
 <span><a href="/.well-known/baseline.json">/.well-known/baseline.json</a></span></div></footer>
 </body></html>

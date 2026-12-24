@@ -707,6 +707,9 @@ python3 tools/selftest_checks.py || fail=1
 step "16. the site restores from its backup with no network (BL-CP-01)"
 python3 tools/selftest_restore.py || fail=1
 
+step "17. security events are assessed and closed by a human, on evidence (BL-IR-02, Protocol 3.9)"
+python3 tools/selftest_events.py || fail=1
+
 rm -rf "$tmp"
 printf "\n%s\n" "$([ "$fail" -eq 0 ] && echo 'SELF-TEST PASSED' || echo 'SELF-TEST FAILED')"
 exit "$fail"

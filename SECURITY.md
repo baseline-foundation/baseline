@@ -29,6 +29,34 @@ issue is a false pass, we will say so publicly in the changelog when it is fixed
 which check and which versions were affected — an adopter who relied on that check needs
 to know their artifact overstated their position.
 
+## How security events are recorded and closed
+
+Every security event is recorded in the register at
+[`evidence/security-events.json`](evidence/security-events.json), which is public and
+checked on every run (BL-IR-02). That includes a report made through this page, an issue
+opened by one of the scheduled checks, something found in review, and anything the AI agent
+that works on this repository causes.
+
+- **Recorded** when it is found, with when it was detected, what happened and its cause.
+- **Assessed within 72 hours** by the maintainer: how serious it is, whether it is an
+  incident, and why.
+- **Closed only with evidence:** what was done, the commit, run or record that shows it,
+  and a sentence saying what that evidence shows. An open event carries a due date.
+- **Decided by a human.** The AI agent may draft an entry, including for an event it
+  caused, but never assesses or closes one ([Protocol §3.9](spec/baseline-protocol-v0.1.md),
+  [AI-USE.md](AI-USE.md) §3). The Foundation has one accountable person, so no closure is
+  independent of the work, and each one says so.
+
+Details that could harm someone are not published in the register while the event is open.
+It records that an event exists and when it was assessed, and the full entry is added when
+it is closed.
+
+The records an event is investigated from stay where they are made: GitHub Actions run logs
+for the self-test, deploy, live site check and heartbeat watch (kept for the repository's
+log retention period; GitHub's default is 90 days), the issues those checks open, and the
+pull request and commit history. A closure cites them by link. Anything needed beyond the
+log retention period is copied into the repository before it lapses.
+
 ## Scope note
 
 The validator executes check scripts with the assessed repository as the working
