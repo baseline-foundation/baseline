@@ -32,14 +32,17 @@
 #   - is open with no due date (once assessed), or past its due date, or with a due date
 #     before it was detected or more than a year after;
 #   - is closed without the actions taken, at least one piece of evidence, and a statement
-#     of what the evidence shows; evidence is a file tracked in the repository (not under
-#     .git/, not the register itself) or an https address with a host;
+#     of what the evidence shows; evidence is a file committed in the repository and
+#     unchanged since (not under .git/, not the register, after following links) or an
+#     https address with a real host name and no credentials;
 #   - is closed as independent when the register says no independent closer exists, or
 #     not independent with no note saying so (a one-person organization says so; it does
 #     not imply a separation it lacks);
 #   - has times out of order, in the future, or without a time-zone offset.
 # Malformed input is a failure, never inconclusive: an inconclusive result can be answered
-# by attestation (Protocol §6.16), and a register too broken to read is not evidence.
+# by attestation (Protocol §6.16), and a register too broken to read is not evidence. The
+# register is judged in full even where git cannot run; the result is inconclusive only
+# when everything else passed and a cited file could not be confirmed as committed.
 # A register with no events passes: it states that none occurred. The validator requires
 # reviewed_at to be no more than 31 days old (Protocol §3.7), so the statement is current.
 # Whether every event was recorded, and whether the evidence really shows each one was
@@ -52,16 +55,17 @@ if [ ! -f "$file" ]; then
   echo "FAIL: no security event register at $file, so nothing shows events are assessed and closed with evidence"
   exit 1
 fi
-# Files git tracks, NUL-separated: evidence must be something the repository records.
-tracked=$(mktemp) || { echo "INCONCLUSIVE: could not create a temporary file"; exit 2; }
-trap 'rm -f "$tracked"' EXIT
-if ! git -c core.quotePath=false ls-files -z > "$tracked" 2>/dev/null; then
-  echo "INCONCLUSIVE: not a git repository, so cited evidence cannot be checked against tracked files"
-  exit 2
-fi
-python3 -I - "$file" "$tracked" <<'PY'
-import datetime as dt, json, os, sys, unicodedata, urllib.parse
-path, tracked_list = sys.argv[1], sys.argv[2]
+# Files committed at HEAD, and files changed since: evidence must be something the
+# repository records as it is. If git cannot say, the register is still judged on
+# everything else, and only a closure that rests on a file is left undecided.
+committed=$(mktemp) && changed=$(mktemp) || { echo "INCONCLUSIVE: could not create a temporary file"; exit 2; }
+trap 'rm -f "$committed" "$changed"' EXIT
+git_ok=1
+git -c core.quotePath=false ls-tree -r -z --name-only HEAD > "$committed" 2>/dev/null || git_ok=0
+git -c core.quotePath=false diff -z --name-only HEAD > "$changed" 2>/dev/null || git_ok=0
+python3 -I - "$file" "$committed" "$changed" "$git_ok" <<'PY'
+import datetime as dt, json, os, re, sys, unicodedata, urllib.parse
+path, committed_list, changed_list, git_ok = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] == "1"
 def unexpected(kind, value, tb):
     # A register this check cannot interpret is not evidence of anything: fail, never
     # inconclusive, which an attestation could answer (Protocol §6.16).
@@ -69,8 +73,16 @@ def unexpected(kind, value, tb):
     sys.exit(1)
 sys.excepthook = unexpected
 
-with open(tracked_list, "rb") as fh:
-    TRACKED = {p.decode("utf-8", "surrogateescape") for p in fh.read().split(b"\0") if p}
+def names(listing):
+    with open(listing, "rb") as fh:
+        return {p.decode("utf-8", "surrogateescape") for p in fh.read().split(b"\0") if p}
+COMMITTED = names(committed_list) if git_ok else set()
+CHANGED = names(changed_list) if git_ok else set()
+ROOT = os.path.realpath(".")
+REGISTER = os.path.realpath(path)
+MAX_BYTES = 5 * 1024 * 1024           # a register larger than this is not one a person reads
+HOST = re.compile(r"^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$")
+needs_git = []
 
 def clean(v):
     """A string with invisible format characters removed and whitespace trimmed, or None."""
@@ -119,6 +131,8 @@ GRACE = dt.timedelta(hours=72)        # time allowed to assess a new event
 SKEW = dt.timedelta(minutes=5)        # clock skew allowed on "not in the future"
 MAX_OPEN = dt.timedelta(days=366)     # the furthest a due date may be set past detection
 
+if os.path.getsize(path) > MAX_BYTES:
+    print(f"FAIL: {path} is larger than {MAX_BYTES // (1024 * 1024)} MB"); sys.exit(1)
 try:
     with open(path, encoding="utf-8") as fh:
         doc = json.load(fh, object_pairs_hook=no_duplicate_keys)
@@ -151,8 +165,8 @@ def decider(who, what, name):
     """who must be a human in one of the closer roles. Returns a problem or None."""
     if not isinstance(who, dict):
         return f"{name}: {what} does not say who (kind and role)"
-    kind = clean(who.get("kind"))
-    if kind != "human":
+    kind = who.get("kind")
+    if kind != "human":                    # exactly "human": no normalising a near-miss into a pass
         return (f"{name}: {what} is recorded as {who.get('kind')!r}; an AI agent may draft an assessment "
                 f"or a closure, but a human must make it (Protocol §3.9)")
     role = clean(who.get("role"))
@@ -163,27 +177,37 @@ def decider(who, what, name):
     return None
 
 def evidence_problem(name, x):
+    raw = x
     x = clean(x)
     if x is None:
         return f"{name}: an empty evidence entry"
     if "\0" in x:
         return f"{name}: evidence {x!r} contains a NUL character"
     if "://" in x:
-        u = urllib.parse.urlsplit(x)
-        if u.scheme != "https" or not u.hostname:
-            return f"{name}: evidence {x!r} is not an https address with a host"
+        try:
+            u = urllib.parse.urlsplit(x)
+            port = u.port                          # raises on a port out of range
+        except ValueError:
+            return f"{name}: evidence {x!r} is not a valid address"
+        host = u.hostname or ""
+        if (u.scheme != "https" or u.username is not None or any(ch.isspace() for ch in raw)
+                or not HOST.match(host.rstrip("."))):
+            return f"{name}: evidence {x!r} is not an https address with a real host name and no credentials"
         return None
     ref = x.split("#", 1)[0]
     norm = os.path.normpath(ref) if ref else ""
-    if (not ref or os.path.isabs(ref) or ".." in ref.split("/") or norm != ref.rstrip("/")
-            or norm.split("/")[0] == ".git" or norm == path):
-        return f"{name}: evidence {x!r} is not a file in this repository other than the register"
-    if norm not in TRACKED:
-        return f"{name}: evidence {x!r} is not a file git tracks in this repository"
-    root = os.path.realpath(".")
+    if not ref or os.path.isabs(ref) or ".." in ref.split("/") or norm != ref:
+        return f"{name}: evidence {x!r} is not a plain repository path (no leading ./, .., // or trailing /)"
     real = os.path.realpath(norm)
-    if not os.path.isfile(real) or os.path.commonpath([root, real]) != root:
-        return f"{name}: evidence {x!r} does not resolve to a file inside this repository"
+    rel = os.path.relpath(real, ROOT)
+    if (os.path.commonpath([ROOT, real]) != ROOT or rel.split(os.sep)[0] == ".git"
+            or real == REGISTER or not os.path.isfile(real)):
+        return f"{name}: evidence {x!r} is not a file in this repository other than the register and .git"
+    if not git_ok:
+        needs_git.append(f"{name}: {x}")
+        return None
+    if norm not in COMMITTED or norm in CHANGED:
+        return f"{name}: evidence {x!r} is not a file committed in this repository, unchanged since"
     return None
 
 for i, e in enumerate(events):
@@ -296,11 +320,19 @@ if problems:
     for p in problems:
         print(f"  {p}")
     sys.exit(1)
+if needs_git:
+    # Everything else in the register was judged and is sound; only whether these cited files
+    # are committed could not be checked.
+    print(f"INCONCLUSIVE: git could not list the committed files, so {len(needs_git)} cited file(s) could not be "
+          f"confirmed as committed; everything else in the register passed:")
+    for n in needs_git[:20]:
+        print(f"  {n}")
+    sys.exit(2)
 if not events:
     print(f"PASS: {path} records no security events, reviewed {doc['reviewed_at']}")
     sys.exit(0)
 extra = f", {counts['unassessed']} new and awaiting assessment" if counts["unassessed"] else ""
-print(f"PASS: {len(events)} security event(s) in {path}: {counts['closed']} closed by an accountable human "
-      f"with evidence, {counts['open']} open within their due dates{extra}")
+print(f"PASS: {len(events)} security event(s) in {path}: {counts['closed']} closed by a recorded human in a closer "
+      f"role, with evidence, {counts['open']} open within their due dates{extra}")
 PY
 exit $?

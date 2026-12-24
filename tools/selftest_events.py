@@ -35,10 +35,17 @@ def day(days_ahead: int) -> str:
     return (dt.datetime.now(dt.timezone.utc).date() + dt.timedelta(days=days_ahead)).isoformat()
 
 
+class Link(str):
+    """A fixture entry committed as a symbolic link to this target."""
+
+
 def repo(files: dict) -> str:
     d = tempfile.mkdtemp(prefix="bl-gate17-")
     for name, body in files.items():
         os.makedirs(os.path.dirname(os.path.join(d, name)) or d, exist_ok=True)
+        if isinstance(body, Link):
+            os.symlink(str(body), os.path.join(d, name))
+            continue
         with open(os.path.join(d, name), "w", encoding="utf-8") as fh:
             fh.write(body if isinstance(body, str) else json.dumps(body))
     for a in (["init", "-q"], ["add", "-A"], ["commit", "-qm", "fixture"]):
@@ -95,9 +102,11 @@ def with_(event: dict, path: str, value) -> dict:
     return e
 
 
-def run(reg, script: str = SCRIPT, files: dict | None = None, after=None) -> subprocess.CompletedProcess:
+def run(reg, script: str = SCRIPT, files: dict | None = None, after=None, nogit=False) -> subprocess.CompletedProcess:
     content = reg if isinstance(reg, str) else json.dumps(reg)
     d = repo({**(files if files is not None else {"evidence/ev-1.txt": "run log\n"}), REG: content})
+    if nogit:
+        shutil.rmtree(os.path.join(d, ".git"))      # a zip copy: no repository at all
     if after:
         after(d)                    # change the work tree after the commit (untracked files, links)
     return subprocess.run(["bash", script], cwd=d, capture_output=True, text=True,
@@ -240,6 +249,47 @@ expect("a new, unassessed event already past a due date it was given",
        register(open_event(id="EV-3", detected_at=stamp(10), assessment=None, due=day(-1))), 1)
 expect("due that is not a date", register(open_event(due="soon")), 1)
 
+
+# --- second review: links, committed state, addresses, exact kinds, no git ------------------
+LINK_TO_REGISTER = {"evidence/ev-1.txt": "run log\n", "evidence/l.txt": Link("security-events.json")}
+expect("a committed link to the register", register(with_(C, "closure.evidence", ["evidence/l.txt"])), 1,
+       files=LINK_TO_REGISTER)
+expect("a committed link out of the repository", register(with_(C, "closure.evidence", ["evidence/out.txt"])), 1,
+       files={"evidence/ev-1.txt": "run log\n", "evidence/out.txt": Link("/etc/hostname")})
+expect("a committed link into .git", register(with_(C, "closure.evidence", ["evidence/h.txt"])), 1,
+       files={"evidence/ev-1.txt": "run log\n", "evidence/h.txt": Link("../.git/HEAD")})
+
+
+def staged_only(d):
+    with open(os.path.join(d, "evidence", "staged.txt"), "w") as fh:
+        fh.write("added, never committed\n")
+    subprocess.run(["git", "add", "evidence/staged.txt"], cwd=d, check=True, capture_output=True)
+
+
+def modified(d):
+    with open(os.path.join(d, "evidence", "ev-1.txt"), "a") as fh:
+        fh.write("changed after the commit\n")
+
+
+expect("evidence staged but never committed", register(with_(C, "closure.evidence", ["evidence/staged.txt"])), 1, after=staged_only)
+expect("evidence changed since it was committed", register(C), 1, after=modified)
+for label, ref in (("a space in the host", "https://a b"), ("a host of -", "https://-"), ("a host of .", "https://."),
+                   ("an out-of-range port", "https://example.org:99999"), ("credentials", "https://user:pw@example.org/x"),
+                   ("a trailing slash on a file", "evidence/ev-1.txt/"), ("a doubled slash", "evidence//ev-1.txt")):
+    expect(f"evidence with {label}", register(with_(C, "closure.evidence", [ref])), 1)
+expect("evidence https://example.org/path is accepted", register(with_(C, "closure.evidence", ["https://example.org/path"])), 0)
+for label, kind in (("padded", " human "), ("zero-width inside", "hu\u200bman"), ("capitalised", "Human")):
+    expect(f"a {label} 'human' kind", register(with_(C, "closure.closed_by", {"kind": kind, "role": "Maintainer"})), 1)
+expect("a register over 5 MB", json.dumps(register()) + " " * (5 * 1024 * 1024), 1)
+
+# with no git at all (a zip copy): the register is still judged; only file evidence waits
+expect("no git: an unreadable register fails", "{not json", 1, nogit=True)
+expect("no git: a closure by an agent fails", register(with_(C, "closure.closed_by", dict(AGENT_IN_ROLE))), 1, nogit=True)
+expect("no git: an empty register passes", register(), 0, nogit=True)
+expect("no git: a sound register citing a file is inconclusive", register(C), 2, nogit=True)
+expect("no git: a sound register citing only https passes",
+       register(with_(C, "closure.evidence", ["https://example.org/run/1"])), 0, nogit=True)
+
 # --- through the validator: freshness (Protocol §3.7) ----------------------------------------
 d = repo({REG: json.dumps(register(reviewed_at=stamp(24 * 40)))})
 out = os.path.join(d, ".a.json")
@@ -284,8 +334,14 @@ MUTATIONS = [
      register(with_(C, "closure.closed_by", dict(AGENT_IN_ROLE)))),
     ("evidence not required", "if not isinstance(ev, list) or not ev:",
      "if False:", register(with_(C, "closure.evidence", []))),
-    ("missing files accepted", "if not os.path.isfile(real) or os.path.commonpath([root, real]) != root:", "if False:",
-     (register(C), {"after": lambda d: os.remove(os.path.join(d, "evidence", "ev-1.txt"))})),
+    ("links to .git or the register followed", "or real == REGISTER or not os.path.isfile(real)):", "or not os.path.isfile(real)):",
+     (register(with_(C, "closure.evidence", ["evidence/l.txt"])), {"files": LINK_TO_REGISTER})),
+    ("credentials in an https address", "if (u.scheme != \"https\" or u.username is not None", "if (u.scheme != \"https\"",
+     register(with_(C, "closure.evidence", ["https://user:pw@example.org/x"]))),
+    ("near-miss kinds normalised", 'kind = who.get("kind")', 'kind = clean(who.get("kind"))',
+     register(with_(C, "closure.closed_by", {"kind": " human ", "role": "Maintainer"}))),
+    ("broken registers inconclusive without git", "git_ok=1\n", "git_ok=1\n[ -d .git ] || { echo 'INCONCLUSIVE: no git'; exit 2; }\n",
+     ("{not json", {"nogit": True})),
     ("overdue open events pass", "if due < today:", "if False:", register(open_event(due=day(-1)))),
     ("unassessed events pass", "elif now - detected > GRACE:", "elif False:",
      register(open_event(assessment=None, due=None, detected_at=stamp(80)))),
@@ -298,10 +354,11 @@ MUTATIONS = [
     ("no statement of what evidence shows", 'if not text(c.get("verified")):', "if False:",
      register(with_(C, "closure.verified", None))),
     ("symlinks followed out of the repository", "real = os.path.realpath(norm)", "real = os.path.abspath(norm)",
-     (register(C), {"after": tracked_link_out})),
-    ("untracked files accepted as evidence", "if norm not in TRACKED:", "if False:",
+     (register(with_(C, "closure.evidence", ["evidence/out.txt"])),
+      {"files": {"evidence/ev-1.txt": "run log\n", "evidence/out.txt": Link("/etc/hostname")}})),
+    ("uncommitted files accepted as evidence", "if norm not in COMMITTED or norm in CHANGED:", "if False:",
      (register(with_(C, "closure.evidence", ["evidence/late.txt"])), {"after": untracked})),
-    ("https without a host", 'if u.scheme != "https" or not u.hostname:', 'if u.scheme != "https":',
+    ("https without a real host", 'or not HOST.match(host.rstrip("."))):', "):",
      register(with_(C, "closure.evidence", ["https://"]))),
     ("late assessments pass", "elif assessed_at - detected > GRACE:", "elif False:",
      register(with_(with_(C, "detected_at", stamp(24 * 30)), "assessment.assessed_at", stamp(24 * 3)))),
@@ -311,7 +368,6 @@ MUTATIONS = [
      json.dumps(register(C)).replace('"closed_by": {"kind": "human"', '"closed_by": {"kind": "ai-agent", "kind": "human"')),
     ("reviewed_at in the future accepted", "if reviewed > now + SKEW:", "if False:", register(reviewed_at=stamp(-48))),
     ("due dates unbounded", "if due > (detected + MAX_OPEN).date():", "if False:", register(open_event(due="9999-12-31"))),
-    ("register cited as its own evidence", "or norm == path):", "):", register(with_(C, "closure.evidence", [REG]))),
 ]
 original = open(SCRIPT, encoding="utf-8").read()
 scratch = tempfile.mkdtemp(prefix="bl-gate17-mut-")

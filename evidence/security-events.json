@@ -35,9 +35,10 @@
         "actions": "Removed from every tracked file and from the published site; attestations show the attester by role with a non-public signatory record (Protocol 3.6); commits now carry a no-reply address.",
         "evidence": [
           "https://github.com/baseline-foundation/baseline/commit/24bbc699acdb2d6d0cd59206ef13570248ebb67f",
+          "https://github.com/baseline-foundation/baseline/commit/9d80bf2cd43ae7395cf591b5882e7e785d76bfc4",
           "CHANGELOG.md"
         ],
-        "verified": "The cited commit removes the details from every tracked file, and the deploy publishes only tracked files; CHANGELOG.md, under 0.7.4, records the change. The search of the live site made after the deploy on 2026-12-14 is not kept in the repository. Older commits are a separate open event (EV-2026-002).",
+        "verified": "The first cited commit removes the details from every tracked file but the published record, and the second, made seconds later, regenerates the record without them; the deploy publishes only tracked files. CHANGELOG.md, under 0.7.4, records the change. The search of the live site made after the deploy on 2026-12-14 is not kept in the repository. Older commits are a separate open event (EV-2026-002).",
         "independent": false,
         "independence_note": "Sole accountable person; no independent closer available."
       }

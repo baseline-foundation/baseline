@@ -9,11 +9,11 @@ Baseline Protocol 0.3.0 · crosswalk 0.4.0 (seed) · validator 0.8.0
 | Subject | acme-api |
 | Boundary | The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics. |
 | Repository | https://github.com/baseline-foundation/baseline |
-| Commit assessed | `ce74b98237ef587d1ff32ea0de032d6dfbedc757` |
+| Commit assessed | `f19e7870a9f4e829be7f1c58b59f3590d0308dbc` |
 | Coverage | point-in-time as at 2026-12-24 |
 | Executed by | self-hosted |
 | Verification tier | attested |
-| Run | 2026-12-24T13:34:52+00:00 → 2026-12-24T13:34:55+00:00 |
+| Run | 2026-12-24T13:54:05+00:00 → 2026-12-24T13:54:08+00:00 |
 | Finding dates carried from | --no-previous: every finding opened today, any earlier dates discarded |
 
 **Independence.** Execution and reporting were controlled by the assessed organization. This record supports the Attested tier only and carries no independence claim.
@@ -37,8 +37,7 @@ The checks also do not search binary, empty or untracked files, submodules or hi
 
 | Result | Controls |
 |---|---|
-| Exception | 6 |
-| Partially satisfied | 1 |
+| Exception | 7 |
 | Undetermined (not tested) | 7 |
 | Awaiting attestation | 3 |
 | Not applicable | 1 |
@@ -84,7 +83,7 @@ Baseline control identifiers. Each framework's own numbering follows in §4.
 | **BL-SI-01** — Flaws are remediated within a defined window | — not stated | Exception | Examine / Interview | E-030 |
 | **BL-CP-01** — Backups exist and restoration has been tested | not applicable | Not applicable | Examine / Interview | E-031 |
 | **BL-IR-01** — An incident response process exists and has been exercised | — not stated | Exception | Examine / Interview | E-021 |
-| **BL-IR-02** — Security events are assessed and closed only with evidence | — not stated | Partially satisfied | Examine / Interview / Test | E-032, E-018 |
+| **BL-IR-02** — Security events are assessed and closed only with evidence | — not stated | Exception | Examine / Interview / Test | E-032, E-018 |
 | **BL-PL-01** — Policy exists, is current, and is approved by an accountable role | implemented | Satisfied | Examine / Interview | E-028 |
 | **BL-AI-01** — AI systems and agents are inventoried | — not stated | Undetermined (not tested) | Test | E-005 |
 | **BL-AI-02** — Model, prompt and configuration changes are version controlled | — not stated | Undetermined (not tested) | Test | E-026, E-029 |
@@ -187,7 +186,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `A.5.19` | Awaiting attestation | BL-AI-06 | E-007 |
 | `A.5.21` | Awaiting attestation | BL-AI-06 | E-007 |
 | `A.5.24` | Exception | BL-AI-08, BL-IR-01 | E-004, E-021 |
-| `A.5.25` | Partially satisfied | BL-IR-02 | E-018, E-032 |
+| `A.5.25` | Exception | BL-IR-02 | E-018, E-032 |
 | `A.5.26` | Exception | BL-AI-08, BL-IR-01, BL-IR-02 | E-004, E-018, E-021, E-032 |
 | `A.5.29` | Not applicable | BL-CP-01 | E-031 |
 | `A.5.34` | Undetermined (not tested) | BL-AI-10 | E-015 |
@@ -250,7 +249,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `03.05.03` | Exception | BL-IA-01 | E-024, E-025 |
 | `03.05.07` | Satisfied | BL-IA-02 | E-006, E-027 |
 | `03.06.01` | Exception | BL-IR-01, BL-IR-02 | E-018, E-021, E-032 |
-| `03.06.02` | Partially satisfied | BL-IR-02 | E-018, E-032 |
+| `03.06.02` | Exception | BL-IR-02 | E-018, E-032 |
 | `03.06.03` | Exception | BL-IR-01 | E-021 |
 | `03.08.09` | Not applicable | BL-CP-01 | E-031 |
 | `03.11.02` | Satisfied | BL-RA-01 | E-016 |
@@ -289,7 +288,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `IA-2(2)` | Exception | BL-IA-01 | E-024, E-025 |
 | `IA-5` | Satisfied | BL-AI-03, BL-IA-02 | E-006, E-027 |
 | `IR-4` | Exception | BL-AI-08, BL-IR-01, BL-IR-02 | E-004, E-018, E-021, E-032 |
-| `IR-5` | Partially satisfied | BL-IR-02 | E-018, E-032 |
+| `IR-5` | Exception | BL-IR-02 | E-018, E-032 |
 | `IR-8` | Exception | BL-AI-08, BL-IR-01 | E-004, E-021 |
 | `PL-1` | Satisfied | BL-PL-01 | E-028 |
 | `PL-4` | Satisfied | BL-AI-09 | E-002 |
@@ -326,7 +325,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `MANAGE 2.2` | Awaiting attestation | BL-AI-04 | E-003 |
 | `MANAGE 3.1` | Satisfied | BL-AI-03 | E-006 |
 | `MANAGE 4.1` | Undetermined (not tested) | BL-AI-02, BL-AI-05 | E-019, E-026, E-029 |
-| `MANAGE 4.3` | Partially satisfied | BL-AI-08, BL-IR-02 | E-004, E-018, E-032 |
+| `MANAGE 4.3` | Exception | BL-AI-08, BL-IR-02 | E-004, E-018, E-032 |
 | `MAP 1.1` | Undetermined (not tested) | BL-AI-01 | E-005 |
 | `MAP 1.5` | Satisfied | BL-AI-07 | E-033 |
 | `MAP 2.1` | Undetermined (not tested) | BL-AI-01 | E-005 |
@@ -375,7 +374,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | **F-004** | BL-CM-02 | high | The default branch requires review before merge | E-011, E-012 | Engineering Manager (Jo Park) | 2026-12-24 | 2027-01-23 |
 | **F-005** | BL-SI-01 | moderate | Findings are remediated within the defined window | E-030 | unassigned | 2026-12-24 | 2027-03-24 |
 | **F-006** | BL-IR-01 | moderate | The incident response process has been exercised | E-021 | unassigned | 2026-12-24 | 2027-03-24 |
-| **F-007** | BL-IR-02 | moderate | Security events were recorded, assessed and closed only on evidence | E-018 | unassigned | 2026-12-24 | 2027-03-24 |
+| **F-007** | BL-IR-02 | moderate | Security events are assessed and closed with evidence on record; Security events were recorded, assessed and closed only on evidence | E-018, E-032 | unassigned | 2026-12-24 | 2027-03-24 |
 
 **F-001 — Multi-factor authentication for privileged and remote access**  
 Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.312(d); ISO/IEC 27001:2022 Annex A: A.8.5; NIST SP 800-171 Rev. 3: 03.05.03; NIST SP 800-53 Rev. 5: IA-2(1), IA-2(2); AICPA Trust Services Criteria (SOC 2): CC6.1.  
@@ -428,7 +427,6 @@ Evidence a pass rests on is dated from inside the file or its last commit (Proto
 | Check | Evidence | Dated | Age | Limit | Result |
 |---|---|---|---|---|---|
 | chk-code-analysis | `evidence/code-analysis.sarif.json` | the date at /runs/*/invocations/0/endTimeUtc (the oldest run) inside evidence/code-analysis.sarif.json (evidence/code-analysis.sarif.json has uncommitted changes, so only that date can date it) | 0 d | 30 d | pass |
-| chk-security-event-register | `evidence/security-events.json` | the date at /reviewed_at inside evidence/security-events.json (evidence/security-events.json has uncommitted changes, so only that date can date it) | 0 d | 31 d | pass |
 
 These attestations declare that they replace an earlier one (Protocol §3.8). A replacement that does not declare itself is visible only by comparing records, which `tools/baseline-diff.py` does.
 
@@ -441,40 +439,40 @@ Every status above resolves to a row here. Hashes are of the captured content at
 
 | ID | Type | Source | Collected | SHA-256 | Supports |
 |---|---|---|---|---|---|
-| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-24T13:34:52 | `440fe9e194460fca…` | chk-access-review-recorded |
-| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-24T13:34:52 | `e74c2e062e53b5da…` | chk-ai-acceptable-use |
-| E-003 | note | `validator` | 2026-12-24T13:34:52 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
-| E-004 | note | `validator` | 2026-12-24T13:34:52 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
-| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-24T13:34:52 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
-| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-24T13:34:52 | `f8cad7939fb1ae64…` | chk-ai-keys-not-in-source |
-| E-007 | note | `validator` | 2026-12-24T13:34:52 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
-| E-008 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-24T13:34:52 | `9fd7f348950514d1…` | chk-audit-logging-configured |
-| E-009 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-24T13:34:52 | `3aba5223ddd36f53…` | chk-authorization-enforced |
-| E-010 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-24T13:34:52 | `f988987932445fbb…` | chk-authorization-enforced |
-| E-011 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-24T13:34:53 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
-| E-012 | attestation | `attestations/chk-branch-protection.json` | 2026-12-24T13:34:53 | `36ad8d8e207ff923…` | chk-branch-protection |
-| E-013 | command-output | `bash tools/checks/code_analysis.sh` | 2026-12-24T13:34:53 | `0cbf612ab4c6389f…` | chk-code-analysis |
-| E-014 | command-output | `bash tools/checks/control_heartbeats.sh` | 2026-12-24T13:34:53 | `cb8483005f842601…` | chk-control-heartbeats |
-| E-015 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-24T13:34:53 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
-| E-016 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-24T13:34:53 | `a2c2cbe27228a723…` | chk-dependency-scan |
-| E-017 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-24T13:34:53 | `a92368777bb27542…` | chk-encryption-at-rest |
-| E-018 | attestation | `attestations/chk-event-closure-evidence.json` | 2026-12-24T13:34:53 | `9c82838afbe7164f…` | chk-event-closure-evidence |
-| E-019 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-24T13:34:53 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
-| E-020 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-24T13:34:53 | `ada0aa0c9ea01e86…` | chk-iac-present |
-| E-021 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-24T13:34:53 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
-| E-022 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-24T13:34:54 | `bd39132f3df26dce…` | chk-least-functionality |
-| E-023 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-24T13:34:54 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
-| E-024 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-24T13:34:54 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
-| E-025 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-24T13:34:54 | `4e644d32626fdcfe…` | chk-mfa-enforced |
-| E-026 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-24T13:34:54 | `6a75291060913038…` | chk-model-registry-versioned |
-| E-027 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-24T13:34:55 | `f2e98867f1f6ce1b…` | chk-no-secrets-in-repo |
-| E-028 | attestation | `attestations/chk-policy-approved.json` | 2026-12-24T13:34:55 | `732d262343e24bcd…` | chk-policy-approved |
-| E-029 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-24T13:34:55 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
-| E-030 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-24T13:34:55 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
-| E-031 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-24T13:34:55 | `82e0026ce2d94c52…` | chk-restore-test-evidence |
-| E-032 | command-output | `bash tools/checks/security_event_register.sh` | 2026-12-24T13:34:55 | `3efcdb06bfa2b9e3…` | chk-security-event-register |
-| E-033 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-24T13:34:55 | `15313be48acc11bc…` | chk-shadow-ai-detection |
-| E-034 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-24T13:34:55 | `0dcede5f624fb269…` | chk-tls-minimum-version |
+| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-24T13:54:05 | `440fe9e194460fca…` | chk-access-review-recorded |
+| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-24T13:54:05 | `e74c2e062e53b5da…` | chk-ai-acceptable-use |
+| E-003 | note | `validator` | 2026-12-24T13:54:05 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
+| E-004 | note | `validator` | 2026-12-24T13:54:05 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
+| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-24T13:54:05 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
+| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-24T13:54:05 | `f8cad7939fb1ae64…` | chk-ai-keys-not-in-source |
+| E-007 | note | `validator` | 2026-12-24T13:54:05 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
+| E-008 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-24T13:54:06 | `9fd7f348950514d1…` | chk-audit-logging-configured |
+| E-009 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-24T13:54:06 | `7680931788dc2c31…` | chk-authorization-enforced |
+| E-010 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-24T13:54:06 | `f988987932445fbb…` | chk-authorization-enforced |
+| E-011 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-24T13:54:06 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
+| E-012 | attestation | `attestations/chk-branch-protection.json` | 2026-12-24T13:54:06 | `36ad8d8e207ff923…` | chk-branch-protection |
+| E-013 | command-output | `bash tools/checks/code_analysis.sh` | 2026-12-24T13:54:06 | `93a25c4bf7c0f875…` | chk-code-analysis |
+| E-014 | command-output | `bash tools/checks/control_heartbeats.sh` | 2026-12-24T13:54:06 | `cb8483005f842601…` | chk-control-heartbeats |
+| E-015 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-24T13:54:06 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
+| E-016 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-24T13:54:06 | `a2c2cbe27228a723…` | chk-dependency-scan |
+| E-017 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-24T13:54:06 | `a92368777bb27542…` | chk-encryption-at-rest |
+| E-018 | attestation | `attestations/chk-event-closure-evidence.json` | 2026-12-24T13:54:06 | `9c82838afbe7164f…` | chk-event-closure-evidence |
+| E-019 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-24T13:54:06 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
+| E-020 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-24T13:54:07 | `ada0aa0c9ea01e86…` | chk-iac-present |
+| E-021 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-24T13:54:07 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
+| E-022 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-24T13:54:07 | `bd39132f3df26dce…` | chk-least-functionality |
+| E-023 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-24T13:54:07 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
+| E-024 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-24T13:54:07 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
+| E-025 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-24T13:54:07 | `4e644d32626fdcfe…` | chk-mfa-enforced |
+| E-026 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-24T13:54:07 | `6a75291060913038…` | chk-model-registry-versioned |
+| E-027 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-24T13:54:07 | `f2e98867f1f6ce1b…` | chk-no-secrets-in-repo |
+| E-028 | attestation | `attestations/chk-policy-approved.json` | 2026-12-24T13:54:07 | `732d262343e24bcd…` | chk-policy-approved |
+| E-029 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-24T13:54:08 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
+| E-030 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-24T13:54:08 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
+| E-031 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-24T13:54:08 | `82e0026ce2d94c52…` | chk-restore-test-evidence |
+| E-032 | command-output | `bash tools/checks/security_event_register.sh` | 2026-12-24T13:54:08 | `08017eb69fa18326…` | chk-security-event-register |
+| E-033 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-24T13:54:08 | `15313be48acc11bc…` | chk-shadow-ai-detection |
+| E-034 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-24T13:54:08 | `0dcede5f624fb269…` | chk-tls-minimum-version |
 
 ### 6.1 Test detail
 
@@ -559,7 +557,7 @@ authorization is enforced rather than merely mentioned.
 
 Authorization calls appear here — a reviewer can confirm in a minute whether these
 sit on the request path or are incidental:
-  examples/example-artifact.json:392:          "stdout": "INCONCLUSIVE: no policy artifact found, so this check cannot establish that\nauthorization is enforced r
+  examples/example-artifact.json:394:          "stdout": "INCONCLUSIVE: no policy artifact found, so this check cannot establish that\nauthorization is enforced r
 ```
 
 Cited: {'description': 'GitHub organization and repository permission model. The baseline-foundation organization has one owner and no other members or outside collaborators; push to the default branch requires org membership with write access, which is granted by role rather than by convention.', 'location': 'github.com/orgs/baseline-foundation/people', 'collected_on': '2026-12-11'}
@@ -583,7 +581,7 @@ Objective: An analyser is configured: a Semgrep, CodeQL, Bandit, gosec or SonarQ
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/code_analysis.sh"  (exit 0)
-PASS: code analysed by Bandit, ShellCheck; results at evidence/code-analysis.sarif.json: 0 open finding(s), 113 suppressed, each with a justification
+PASS: code analysed by Bandit, ShellCheck; results at evidence/code-analysis.sarif.json: 1 open finding(s), 115 suppressed, each with a justification
 (open findings are remediated under BL-SI-01; the report's age is checked by the validator)
 ```
 
@@ -760,12 +758,13 @@ Attested by Maintainer (name held in the Foundation's signatory record, disclose
 Cited: {'description': "On 2026-12-23 the published site was restored from its off-GitHub backup into a usable state and verified. The restore used the backup alone, with no network, into an empty document root of its own. Success was confirmed by two runs of the restore check workflow: the copy and the live site each matched GitHub's build of the same commit byte for byte (121 files), and the copy was proven to be the upload, not the live site. Steps were carried out by Claude on the maintainer's behalf; the maintainer attests the result.", 'location': 'evidence/restore-test-2026-12-23.md', 'collected_on': '2026-12-23'}, {'description': 'restore check run 1 (expect: empty, before the upload) and run 2 (expect: restored), both passed.', 'location': 'https://github.com/baseline-foundation/baseline/actions/runs/51340273727', 'collected_on': '2026-12-23'}
 
 **chk-security-event-register** — Security events are assessed and closed with evidence on record  
-Method: Test · Controls: BL-IR-02 · Result: pass · Evidence: E-032  
-Objective: evidence/security-events.json has reviewed_at (a time with a time-zone offset, not in the future), closers (the accountable roles allowed to assess and close an event), independent_closer (true or false) and an events list, which may be empty. Each event has a unique id, detected_at, summary and caused_by (ai-agent, person, external, system or unknown); an assessment by a human (kind human) in one of the closer roles, made within 72 hours of detection, with assessed_at, severity (low, moderate, high or critical), incident (true or false) and reason, required once the event is 72 hours old; and status. An open, assessed event has a due date not yet passed, no earlier than detection and no more than a year after it. A closed event has a closure by a human in one of the closer roles, with closed_at, actions, evidence (files git tracks in the repository, other than the register and anything under .git, or https addresses with a host), verified, and independent (true or false; false needs an independence_note, and true is refused when independent_closer is false). Times are in order and not in the future. Malformed input fails, never inconclusive. The validator requires reviewed_at to be no more than 31 days old (Protocol §3.7).  
+Method: Test · Controls: BL-IR-02 · Result: fail · Evidence: E-032  
+Objective: evidence/security-events.json has reviewed_at (a time with a time-zone offset, not in the future), closers (the accountable roles allowed to assess and close an event), independent_closer (true or false) and an events list, which may be empty. Each event has a unique id, detected_at, summary and caused_by (ai-agent, person, external, system or unknown); an assessment by a human (kind human) in one of the closer roles, made within 72 hours of detection, with assessed_at, severity (low, moderate, high or critical), incident (true or false) and reason, required once the event is 72 hours old; and status. An open, assessed event has a due date not yet passed, no earlier than detection and no more than a year after it. A closed event has a closure by a human in one of the closer roles, with closed_at, actions, evidence (files committed in the repository and unchanged since, other than the register and anything under .git once links are followed, or https addresses with a real host name and no credentials), verified, and independent (true or false; false needs an independence_note, and true is refused when independent_closer is false). Times are in order and not in the future. Malformed input fails, never inconclusive; where git cannot run, the register is still judged, and the result is inconclusive only if everything else passed and a cited file could not be confirmed as committed. A register over 5 MB fails. The validator requires reviewed_at to be no more than 31 days old (Protocol §3.7).  
 
 ```
-$ bash "$BASELINE_HOME/tools/checks/security_event_register.sh"  (exit 0)
-PASS: 2 security event(s) in evidence/security-events.json: 1 closed by an accountable human with evidence, 1 open within their due dates
+$ bash "$BASELINE_HOME/tools/checks/security_event_register.sh"  (exit 1)
+FAIL: 1 problem(s) in the security event register (2 event(s)):
+  EV-2026-001: evidence 'CHANGELOG.md' is not a file committed in this repository, unchanged since
 ```
 
 **chk-shadow-ai-detection** — Unsanctioned AI use is actively looked for  

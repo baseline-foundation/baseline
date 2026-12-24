@@ -165,7 +165,7 @@ change, so a reader sees that "no" became "yes" and when (Protocol §3.8).
 
 **Answering `no` is worth doing.** It produces an exception with an owner and a due date,
 which is a stronger record than leaving the control untested. Six of the Foundation's own
-twelve attestations say no.
+thirteen attestations say no.
 
 ### When an AI agent does some of the work
 
@@ -186,8 +186,8 @@ closed record and note it in the closure's evidence.
 
 **Closing means evidence, not a status change.** A closure lists what was done, the
 evidence (files in the repository, or https links to the ticket, log extract or re-run),
-and in `verified` what that evidence shows. Files must be ones git tracks, so commit an
-export or log extract before you cite it. "Fixed" is not a closure. An empty register is
+and in `verified` what that evidence shows. Files must be committed and unchanged since,
+so commit an export or log extract before you cite it. "Fixed" is not a closure. An empty register is
 a statement that nothing happened since `reviewed_at`; keep that date current (31 days at
 most), because it is what the statement rests on.
 

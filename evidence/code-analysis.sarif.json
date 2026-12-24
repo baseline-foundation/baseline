@@ -43,8 +43,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-24T13:35:32Z",
-     "endTimeUtc": "2026-12-24T13:35:33Z"
+     "startTimeUtc": "2026-12-24T13:54:00Z",
+     "endTimeUtc": "2026-12-24T13:54:01Z"
     }
    ],
    "results": [
@@ -1859,7 +1859,7 @@
          "uri": "tools/selftest_events.py"
         },
         "region": {
-         "startLine": 45
+         "startLine": 52
         }
        }
       }
@@ -1888,7 +1888,7 @@
          "uri": "tools/selftest_events.py"
         },
         "region": {
-         "startLine": 45
+         "startLine": 52
         }
        }
       }
@@ -1917,7 +1917,7 @@
          "uri": "tools/selftest_events.py"
         },
         "region": {
-         "startLine": 103
+         "startLine": 112
         }
        }
       }
@@ -1946,7 +1946,7 @@
          "uri": "tools/selftest_events.py"
         },
         "region": {
-         "startLine": 103
+         "startLine": 112
         }
        }
       }
@@ -1975,7 +1975,65 @@
          "uri": "tools/selftest_events.py"
         },
         "region": {
-         "startLine": 246
+         "startLine": 266
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "043c187da39a652ce7f85f09e4e670b6"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_events.py"
+        },
+        "region": {
+         "startLine": 266
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "ca2f246b10273f279289351fb57a1f20"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_events.py"
+        },
+        "region": {
+         "startLine": 296
         }
        }
       }
@@ -2004,7 +2062,7 @@
          "uri": "tools/selftest_events.py"
         },
         "region": {
-         "startLine": 258
+         "startLine": 308
         }
        }
       }
@@ -3211,7 +3269,7 @@
     }
    ],
    "properties": {
-    "configDigest": "4c296b80bc599e495a1088121d05cb9fce223b7c1faf653d7ebc58117940906b"
+    "configDigest": "ceb1cfefbfa423dae8db19deb276b32622c12fd99406815aeed2724e55538188"
    }
   },
   {
@@ -3235,11 +3293,33 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-24T13:35:33Z",
-     "endTimeUtc": "2026-12-24T13:35:34Z"
+     "startTimeUtc": "2026-12-24T13:54:01Z",
+     "endTimeUtc": "2026-12-24T13:54:02Z"
     }
    ],
    "results": [
+    {
+     "ruleId": "SC2015",
+     "level": "note",
+     "message": {
+      "text": "Note that A && B || C is not if-then-else. C may run when A is true."
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/checks/security_event_register.sh"
+        },
+        "region": {
+         "startLine": 61
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "626179a370d34847a2f3eb3e2e0aa4bb"
+     }
+    },
     {
      "ruleId": "SC2012",
      "level": "note",
@@ -3358,7 +3438,7 @@
     }
    ],
    "properties": {
-    "configDigest": "4c296b80bc599e495a1088121d05cb9fce223b7c1faf653d7ebc58117940906b"
+    "configDigest": "ceb1cfefbfa423dae8db19deb276b32622c12fd99406815aeed2724e55538188"
    }
   }
  ]

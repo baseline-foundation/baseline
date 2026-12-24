@@ -21,9 +21,11 @@ human? Two checks:
   event is assessed within 72 hours of detection by a human in one of the register's
   accountable roles, with a severity and a decision on whether it is an incident; is open
   within a due date (no more than a year out), or closed by a human in one of those roles
-  with the actions taken, the evidence (files git tracks, or https links with a host) and
-  what the evidence shows. Malformed input fails, never inconclusive, so an attestation
-  cannot stand in for a broken register. An empty register passes, as a statement that
+  with the actions taken, the evidence (files committed in the repository, or https links
+  to a real host) and what the evidence shows. Malformed input fails, never inconclusive,
+  so an attestation cannot stand in for a broken register; without git the register is
+  still judged, and only a cited file that cannot be confirmed as committed leaves it
+  inconclusive. An empty register passes, as a statement that
   nothing happened; `reviewed_at` must be no more than 31 days old. The roles are the
   organization's own statement: the check can tell a human was recorded, not that the
   human is real.
@@ -44,8 +46,8 @@ Where nobody independent of the work can decide, as in a one-person organization
 record says so instead of implying a separation that does not exist. ADOPTING §4 has a new section on this, and
 `evidence/README.md` documents the register with a worked example.
 
-Self-test gate 17: 75 cases, including every way an independent review found to make the
-register check pass when it should not, and 18 mutations, each removing one guard and
+Self-test gate 17: 97 cases, including every way two independent reviews found to make
+the register check pass when it should not, and 20 mutations, each removing one guard and
 proving a case notices.
 
 **The Foundation's own record.** Its register is begun, with two events reconstructed from
