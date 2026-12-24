@@ -439,9 +439,18 @@ def read_attestation(check, target, required=True):
             f"{rel} shows the attester by role but gives no signatory_record (text saying where the "
             f"record naming them is kept); under Protocol §3.6 a role with no signatory record "
             f"behind it is not an attestation")}], attester, date
+    # Protocol §3.9 (0.3.0): an AI agent may draft an attestation but never makes one. An
+    # attestation that records its attester as anything but a human is not an attestation.
+    # The field is optional, because free text cannot be read for it; where it is absent the
+    # record says the kind was not stated, rather than assuming either way.
+    kind = att.get("attester_kind")
+    if kind is not None and kind != "human":
+        return "inconclusive", [{"type": "note", "detail": (
+            f"{rel} records its attester as {kind!r}; under Protocol §3.9 an AI agent may draft an "
+            f"attestation but a human makes it, so this is not an attestation")}], attester, date
     notes = []
     evidence = [{"type": "attestation", "path": rel, "cites": cited, "collected": now(),
-                 "attester_shown_as": shown, "answer": answer}]
+                 "attester_shown_as": shown, "attester_kind": kind or "not stated", "answer": answer}]
     if shown == "role":
         evidence[0]["signatory_record"] = record
     # Protocol §3.8: an attestation that replaces an earlier one says what it replaced. Every

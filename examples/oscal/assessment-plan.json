@@ -1,9 +1,9 @@
 {
   "assessment-plan": {
-    "uuid": "30d30f16-f318-5c7d-839e-cf85c79e15b2",
+    "uuid": "092911fb-ee5e-5728-9dbc-092fe9f911ce",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-24T13:11:30+00:00",
+      "last-modified": "2026-12-24T13:34:55+00:00",
       "version": "0.4.0",
       "oscal-version": "1.2.3"
     },
@@ -1169,7 +1169,7 @@
         {
           "uuid": "adf6b8f9-6e58-57c8-9313-a68414597130",
           "title": "Security events are assessed and closed with evidence on record",
-          "description": "evidence/security-events.json has reviewed_at (a time with a time-zone offset), closers (the accountable roles allowed to close an event), independent_closer (true or false) and an events list, which may be empty. Each event has a unique id, detected_at, summary and caused_by (ai-agent, person, external, system or unknown); an assessment by a human (kind human, with a role) with assessed_at, severity (low, moderate, high or critical), incident (true or false) and reason, required once the event is 72 hours old; and status. An open, assessed event has a due date not yet passed. A closed event has a closure by a human in one of the closer roles, with closed_at, actions, evidence (repository paths that exist, or https addresses), verified, and independent (true or false; false needs an independence_note, and true is refused when independent_closer is false). Times are in order and not in the future. The validator requires reviewed_at to be no more than 31 days old (Protocol \u00a73.7).",
+          "description": "evidence/security-events.json has reviewed_at (a time with a time-zone offset, not in the future), closers (the accountable roles allowed to assess and close an event), independent_closer (true or false) and an events list, which may be empty. Each event has a unique id, detected_at, summary and caused_by (ai-agent, person, external, system or unknown); an assessment by a human (kind human) in one of the closer roles, made within 72 hours of detection, with assessed_at, severity (low, moderate, high or critical), incident (true or false) and reason, required once the event is 72 hours old; and status. An open, assessed event has a due date not yet passed, no earlier than detection and no more than a year after it. A closed event has a closure by a human in one of the closer roles, with closed_at, actions, evidence (files git tracks in the repository, other than the register and anything under .git, or https addresses with a host), verified, and independent (true or false; false needs an independence_note, and true is refused when independent_closer is false). Times are in order and not in the future. Malformed input fails, never inconclusive. The validator requires reviewed_at to be no more than 31 days old (Protocol \u00a73.7).",
           "props": [
             {
               "name": "method",

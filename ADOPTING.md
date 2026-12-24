@@ -172,8 +172,10 @@ twelve attestations say no.
 An agent may draft an attestation, gather its evidence, and be reviewed by a second agent.
 It never answers one: the attestation is the named human's (Protocol §3.9). The same goes
 for security events (BL-IR-02). Keep a register at `evidence/security-events.json`
-([format](evidence/README.md)); an event the agent caused is still assessed and closed by
-a human in a role you list as a closer, and the agent appears only as `drafted_by`.
+([format](evidence/README.md)). Every event, including one the agent caused, is assessed
+within 72 hours and closed by a human in a role you list under `closers`; the agent appears
+only as `drafted_by`. The check takes your roles as you state them: it can tell that you
+recorded a human, not that the human is real, which is the judgment check's question.
 
 **If you are one person,** you are the closer for everything, including your own mistakes
 and the agent's. There is nobody independent to hand it to, so do not pretend there is: set
@@ -184,7 +186,8 @@ closed record and note it in the closure's evidence.
 
 **Closing means evidence, not a status change.** A closure lists what was done, the
 evidence (files in the repository, or https links to the ticket, log extract or re-run),
-and in `verified` what that evidence shows. "Fixed" is not a closure. An empty register is
+and in `verified` what that evidence shows. Files must be ones git tracks, so commit an
+export or log extract before you cite it. "Fixed" is not a closure. An empty register is
 a statement that nothing happened since `reviewed_at`; keep that date current (31 days at
 most), because it is what the statement rests on.
 

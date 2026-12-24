@@ -13,7 +13,7 @@ exists only on a maintainer's machine produces a record nobody else can reproduc
 | `dependency-scan.json` | `chk-dependency-scan` | Output of your dependency scanner, as JSON. At most 30 days old. |
 | `code-analysis.sarif.json` | `chk-code-analysis` | Your code analyser's latest results as a SARIF 2.1.0 log (Semgrep `--sarif`, CodeQL, `bandit -f sarif`, `gosec -fmt sarif`, …). At most 30 days old, dated by the run's end time. Every suppressed result needs a `justification`. |
 | `control-heartbeats.json` | `chk-control-heartbeats` | Each automated control's `name`, `interval_hours` (or `interval_days`) and `last_success`, plus a top-level `generated_at`. At most 7 days old. Best written by the jobs themselves. |
-| `security-events.json` | `chk-security-event-register` | The register of security events: `reviewed_at`, `closers` (the roles allowed to close an event), `independent_closer`, and each event's assessment and closure, decided by a human (Protocol §3.9). `reviewed_at` at most 31 days old. An empty `events` list is a statement that none occurred. |
+| `security-events.json` | `chk-security-event-register` | The register of security events: `reviewed_at`, `closers` (the roles allowed to assess and close an event), `independent_closer`, and each event's assessment and closure, decided by a human (Protocol §3.9). `reviewed_at` at most 31 days old. An empty `events` list is a statement that none occurred. |
 
 **How old is too old.** A check that rests on one of these files declares its limit
 (Protocol §3.7). The validator never uses the file's modification time, which a clone

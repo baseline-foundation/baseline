@@ -118,9 +118,13 @@ tool names every changed answer and flags one that does not say what it replaced
 wording, an assessment of a security event or its closure, and gather the evidence for
 them; a separate agent MAY review the draft. The decision is a human's: an attestation is
 made by the human it names (§3.5), and a security event is assessed and closed by a human
-in an accountable role, including an event the agent itself caused. Evidence that records
-who decided MUST say whether it was a human, and a check that reads it MUST fail where it
-records an AI agent as the one who decided. Where nobody independent of the work is
+in an accountable role, including an event the agent itself caused. A security event
+register MUST record, for each assessment and closure, whether a human made it and in which
+role, and a check that reads it MUST fail where it records anyone but a human as having
+decided. An attestation MAY record `attester_kind`; one that records anything but `human`
+is not an attestation and MUST be recorded as `inconclusive` (§3.5). An implementation cannot
+tell from free text whether a named attester is a person, so this rests on the organization
+answering truthfully, as every attestation does. Where nobody independent of the work is
 available to decide, as in an organization of one accountable person, the record MUST say
 so rather than imply a separation that does not exist; a decision by someone not independent
 of the work is still a decision, and stating the limit is what keeps it honest.
@@ -391,8 +395,9 @@ An implementation conforms to Protocol 0.3.0 when it:
 17. lists every attestation that declares it replaced an earlier one (§3.8), and keeps a
     finding's first-opened date when the record is regenerated while it is still open,
     recording which previous record the date came from (§6.18); and
-18. fails any check whose evidence records an AI agent, or anyone but a human, as having
-    made a decision the check reads (§3.9).
+18. fails a check whose security event register records anyone but a human as having
+    assessed or closed an event, and records as inconclusive an attestation whose
+    `attester_kind` is anything but `human` (§3.9).
 
 ---
 

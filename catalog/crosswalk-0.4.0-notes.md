@@ -22,11 +22,13 @@ Protocol §3.9 answer both.
 | ISO/IEC 27001:2022 | A.5.25, A.5.26 | Assessment of and decision on information security events; response to information security incidents. A.5.25 is the triage this control records. |
 | SOC 2 TSC (2017) | CC7.3, CC7.4 | Security events are evaluated to decide whether they are incidents; incidents are responded to. |
 | HIPAA Security Rule | 164.308(a)(6)(ii) | Response and reporting: identify and respond to incidents, mitigate them, and document them and their outcomes. |
-| NIST AI RMF 1.0 | MANAGE 4.3 | Incidents and errors are tracked and responded to, and the processes are followed and documented. Events an AI agent causes are recorded here. |
+| NIST AI RMF 1.0 | MANAGE 4.3 | Incidents and errors are communicated to relevant AI actors, and processes for tracking, responding to and recovering from them are followed and documented. Mapped for the second half: events an AI agent causes are tracked, assessed and closed here. Communicating them is not checked. |
 
 Considered and not used, after review:
-- **ISO/IEC 42001 A.8.4** (communication of incidents): a plan for telling an AI system's
-  users about incidents, not their assessment or closure.
+- **ISO/IEC 42001 A.8.4** (communication of incidents): only a plan for telling an AI
+  system's users about incidents, with no tracking or closure part to map to.
+- **ISO/IEC 27001 A.5.27** (learning from incidents): arguable, but the register records
+  closure, not lessons; BL-IR-01's exercise check asks for lessons.
 - **IR-6 / CC7.5** (reporting to authorities; recovery): the control records the decision
   and the closure, not who was told or how service was restored.
 - **AU-6** (audit record review): already on BL-AU-02. That control is the review routine;

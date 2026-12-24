@@ -240,6 +240,13 @@
               "role"
             ]
           },
+          "attester_kind": {
+            "enum": [
+              "human",
+              "not stated"
+            ],
+            "description": "Protocol 3.9: what the attestation records about who made it. 'not stated' where the attestation has no attester_kind."
+          },
           "signatory_record": {
             "type": "string"
           },

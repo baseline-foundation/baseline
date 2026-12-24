@@ -18,11 +18,15 @@ no control answered: who closes an event an AI agent caused, when the organizati
 human? Two checks:
 
 - `chk-security-event-register` (deterministic) reads `evidence/security-events.json`. Every
-  event is assessed within 72 hours by a human in an accountable role, with a severity and a
-  decision on whether it is an incident; is open within its due date, or closed by one of
-  the listed closer roles with the actions taken, the evidence (repository files that exist,
-  or https links) and what the evidence shows. An empty register passes, as a statement that
-  nothing happened; `reviewed_at` must be no more than 31 days old.
+  event is assessed within 72 hours of detection by a human in one of the register's
+  accountable roles, with a severity and a decision on whether it is an incident; is open
+  within a due date (no more than a year out), or closed by a human in one of those roles
+  with the actions taken, the evidence (files git tracks, or https links with a host) and
+  what the evidence shows. Malformed input fails, never inconclusive, so an attestation
+  cannot stand in for a broken register. An empty register passes, as a statement that
+  nothing happened; `reviewed_at` must be no more than 31 days old. The roles are the
+  organization's own statement: the check can tell a human was recorded, not that the
+  human is real.
 - `chk-event-closure-evidence` (judgment) asks whether every event was recorded and whether
   each closure's evidence really showed it resolved: what a script cannot see.
 
@@ -33,12 +37,16 @@ A.5.26; SOC 2 CC7.3, CC7.4; HIPAA 164.308(a)(6)(ii); NIST AI RMF MANAGE 4.3. How
 **Added — Protocol §3.9, decisions an AI agent may not make,** and conformance clause 18.
 An agent may draft an attestation, an event assessment or a closure, and a second agent may
 review it; a human decides. Evidence that records who decided says whether it was a human,
-and a check fails where it records an agent. Where nobody independent of the work can
-decide, as in a one-person organization, the record says so instead of implying a
-separation that does not exist. ADOPTING §4 has a new section on this, and
+and the register check fails where it records anyone else. An attestation may now carry
+`attester_kind`; the validator records one that says anything but `human` as inconclusive,
+and the record shows the kind, or that it was not stated (free text cannot be read for it).
+Where nobody independent of the work can decide, as in a one-person organization, the
+record says so instead of implying a separation that does not exist. ADOPTING §4 has a new section on this, and
 `evidence/README.md` documents the register with a worked example.
 
-Self-test gate 17: 49 cases and 10 mutations, one for each rule the register check enforces.
+Self-test gate 17: 75 cases, including every way an independent review found to make the
+register check pass when it should not, and 18 mutations, each removing one guard and
+proving a case notices.
 
 **The Foundation's own record.** Its register is begun, with two events reconstructed from
 the commit history: the maintainer's personal details in published files (closed

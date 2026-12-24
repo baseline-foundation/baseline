@@ -9,11 +9,11 @@ Baseline Protocol 0.3.0 · crosswalk 0.4.0 (seed) · validator 0.8.0
 | Subject | acme-api |
 | Boundary | The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics. |
 | Repository | https://github.com/baseline-foundation/baseline |
-| Commit assessed | `ae8706497ed965ec64f7ade8baffb52227f5f08e` |
+| Commit assessed | `ce74b98237ef587d1ff32ea0de032d6dfbedc757` |
 | Coverage | point-in-time as at 2026-12-24 |
 | Executed by | self-hosted |
 | Verification tier | attested |
-| Run | 2026-12-24T13:11:27+00:00 → 2026-12-24T13:11:30+00:00 |
+| Run | 2026-12-24T13:34:52+00:00 → 2026-12-24T13:34:55+00:00 |
 | Finding dates carried from | --no-previous: every finding opened today, any earlier dates discarded |
 
 **Independence.** Execution and reporting were controlled by the assessed organization. This record supports the Attested tier only and carries no independence claim.
@@ -428,7 +428,7 @@ Evidence a pass rests on is dated from inside the file or its last commit (Proto
 | Check | Evidence | Dated | Age | Limit | Result |
 |---|---|---|---|---|---|
 | chk-code-analysis | `evidence/code-analysis.sarif.json` | the date at /runs/*/invocations/0/endTimeUtc (the oldest run) inside evidence/code-analysis.sarif.json (evidence/code-analysis.sarif.json has uncommitted changes, so only that date can date it) | 0 d | 30 d | pass |
-| chk-security-event-register | `evidence/security-events.json` | the date at /reviewed_at inside evidence/security-events.json (evidence/security-events.json is not committed, so only that date can date it) | 0 d | 31 d | pass |
+| chk-security-event-register | `evidence/security-events.json` | the date at /reviewed_at inside evidence/security-events.json (evidence/security-events.json has uncommitted changes, so only that date can date it) | 0 d | 31 d | pass |
 
 These attestations declare that they replace an earlier one (Protocol §3.8). A replacement that does not declare itself is visible only by comparing records, which `tools/baseline-diff.py` does.
 
@@ -441,40 +441,40 @@ Every status above resolves to a row here. Hashes are of the captured content at
 
 | ID | Type | Source | Collected | SHA-256 | Supports |
 |---|---|---|---|---|---|
-| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-24T13:11:27 | `440fe9e194460fca…` | chk-access-review-recorded |
-| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-24T13:11:27 | `e74c2e062e53b5da…` | chk-ai-acceptable-use |
-| E-003 | note | `validator` | 2026-12-24T13:11:27 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
-| E-004 | note | `validator` | 2026-12-24T13:11:27 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
-| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-24T13:11:27 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
-| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-24T13:11:27 | `a0b31ed44889c489…` | chk-ai-keys-not-in-source |
-| E-007 | note | `validator` | 2026-12-24T13:11:27 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
-| E-008 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-24T13:11:27 | `9fd7f348950514d1…` | chk-audit-logging-configured |
-| E-009 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-24T13:11:27 | `8de634cef7536f67…` | chk-authorization-enforced |
-| E-010 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-24T13:11:27 | `f988987932445fbb…` | chk-authorization-enforced |
-| E-011 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-24T13:11:28 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
-| E-012 | attestation | `attestations/chk-branch-protection.json` | 2026-12-24T13:11:28 | `36ad8d8e207ff923…` | chk-branch-protection |
-| E-013 | command-output | `bash tools/checks/code_analysis.sh` | 2026-12-24T13:11:28 | `7b2f8b8caf9cc65a…` | chk-code-analysis |
-| E-014 | command-output | `bash tools/checks/control_heartbeats.sh` | 2026-12-24T13:11:28 | `cb8483005f842601…` | chk-control-heartbeats |
-| E-015 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-24T13:11:28 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
-| E-016 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-24T13:11:28 | `a2c2cbe27228a723…` | chk-dependency-scan |
-| E-017 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-24T13:11:28 | `a92368777bb27542…` | chk-encryption-at-rest |
-| E-018 | attestation | `attestations/chk-event-closure-evidence.json` | 2026-12-24T13:11:28 | `9c82838afbe7164f…` | chk-event-closure-evidence |
-| E-019 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-24T13:11:28 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
-| E-020 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-24T13:11:29 | `ada0aa0c9ea01e86…` | chk-iac-present |
-| E-021 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-24T13:11:29 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
-| E-022 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-24T13:11:29 | `bd39132f3df26dce…` | chk-least-functionality |
-| E-023 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-24T13:11:29 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
-| E-024 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-24T13:11:29 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
-| E-025 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-24T13:11:29 | `4e644d32626fdcfe…` | chk-mfa-enforced |
-| E-026 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-24T13:11:29 | `6a75291060913038…` | chk-model-registry-versioned |
-| E-027 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-24T13:11:29 | `0337906201c8683d…` | chk-no-secrets-in-repo |
-| E-028 | attestation | `attestations/chk-policy-approved.json` | 2026-12-24T13:11:29 | `732d262343e24bcd…` | chk-policy-approved |
-| E-029 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-24T13:11:29 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
-| E-030 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-24T13:11:29 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
-| E-031 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-24T13:11:29 | `82e0026ce2d94c52…` | chk-restore-test-evidence |
-| E-032 | command-output | `bash tools/checks/security_event_register.sh` | 2026-12-24T13:11:30 | `3efcdb06bfa2b9e3…` | chk-security-event-register |
-| E-033 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-24T13:11:30 | `15313be48acc11bc…` | chk-shadow-ai-detection |
-| E-034 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-24T13:11:30 | `0dcede5f624fb269…` | chk-tls-minimum-version |
+| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-24T13:34:52 | `440fe9e194460fca…` | chk-access-review-recorded |
+| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-24T13:34:52 | `e74c2e062e53b5da…` | chk-ai-acceptable-use |
+| E-003 | note | `validator` | 2026-12-24T13:34:52 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
+| E-004 | note | `validator` | 2026-12-24T13:34:52 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
+| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-24T13:34:52 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
+| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-24T13:34:52 | `f8cad7939fb1ae64…` | chk-ai-keys-not-in-source |
+| E-007 | note | `validator` | 2026-12-24T13:34:52 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
+| E-008 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-24T13:34:52 | `9fd7f348950514d1…` | chk-audit-logging-configured |
+| E-009 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-24T13:34:52 | `3aba5223ddd36f53…` | chk-authorization-enforced |
+| E-010 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-24T13:34:52 | `f988987932445fbb…` | chk-authorization-enforced |
+| E-011 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-24T13:34:53 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
+| E-012 | attestation | `attestations/chk-branch-protection.json` | 2026-12-24T13:34:53 | `36ad8d8e207ff923…` | chk-branch-protection |
+| E-013 | command-output | `bash tools/checks/code_analysis.sh` | 2026-12-24T13:34:53 | `0cbf612ab4c6389f…` | chk-code-analysis |
+| E-014 | command-output | `bash tools/checks/control_heartbeats.sh` | 2026-12-24T13:34:53 | `cb8483005f842601…` | chk-control-heartbeats |
+| E-015 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-24T13:34:53 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
+| E-016 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-24T13:34:53 | `a2c2cbe27228a723…` | chk-dependency-scan |
+| E-017 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-24T13:34:53 | `a92368777bb27542…` | chk-encryption-at-rest |
+| E-018 | attestation | `attestations/chk-event-closure-evidence.json` | 2026-12-24T13:34:53 | `9c82838afbe7164f…` | chk-event-closure-evidence |
+| E-019 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-24T13:34:53 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
+| E-020 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-24T13:34:53 | `ada0aa0c9ea01e86…` | chk-iac-present |
+| E-021 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-24T13:34:53 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
+| E-022 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-24T13:34:54 | `bd39132f3df26dce…` | chk-least-functionality |
+| E-023 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-24T13:34:54 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
+| E-024 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-24T13:34:54 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
+| E-025 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-24T13:34:54 | `4e644d32626fdcfe…` | chk-mfa-enforced |
+| E-026 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-24T13:34:54 | `6a75291060913038…` | chk-model-registry-versioned |
+| E-027 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-24T13:34:55 | `f2e98867f1f6ce1b…` | chk-no-secrets-in-repo |
+| E-028 | attestation | `attestations/chk-policy-approved.json` | 2026-12-24T13:34:55 | `732d262343e24bcd…` | chk-policy-approved |
+| E-029 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-24T13:34:55 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
+| E-030 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-24T13:34:55 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
+| E-031 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-24T13:34:55 | `82e0026ce2d94c52…` | chk-restore-test-evidence |
+| E-032 | command-output | `bash tools/checks/security_event_register.sh` | 2026-12-24T13:34:55 | `3efcdb06bfa2b9e3…` | chk-security-event-register |
+| E-033 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-24T13:34:55 | `15313be48acc11bc…` | chk-shadow-ai-detection |
+| E-034 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-24T13:34:55 | `0dcede5f624fb269…` | chk-tls-minimum-version |
 
 ### 6.1 Test detail
 
@@ -525,7 +525,7 @@ Covers src/export-to-git.php. Declared by Dana Reyes, Head of Security on 2026-1
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh"  (exit 0)
-PASS: no AI provider credentials in 149 tracked file(s) searched; 20 binary, 1 empty, 19 skipped by rule, 0 submodule(s) not searched
+PASS: no AI provider credentials in 155 tracked file(s) searched; 20 binary, 1 empty, 21 skipped by rule, 0 submodule(s) not searched
 ```
 
 **chk-ai-supplier-terms** — AI suppliers are classified and their terms recorded  
@@ -583,7 +583,7 @@ Objective: An analyser is configured: a Semgrep, CodeQL, Bandit, gosec or SonarQ
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/code_analysis.sh"  (exit 0)
-PASS: code analysed by Bandit, ShellCheck; results at evidence/code-analysis.sarif.json: 0 open finding(s), 106 suppressed, each with a justification
+PASS: code analysed by Bandit, ShellCheck; results at evidence/code-analysis.sarif.json: 0 open finding(s), 113 suppressed, each with a justification
 (open findings are remediated under BL-SI-01; the report's age is checked by the validator)
 ```
 
@@ -725,7 +725,7 @@ Objective: No credential in tracked files: a private key header of any type, in 
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh"  (exit 0)
-PASS: no candidate secrets in 149 tracked file(s) searched; 20 binary, 1 empty, 19 skipped by rule, 0 submodule(s) not searched
+PASS: no candidate secrets in 155 tracked file(s) searched; 20 binary, 1 empty, 21 skipped by rule, 0 submodule(s) not searched
 ```
 
 **chk-policy-approved** — Policy is current and approved by the accountable role  
@@ -761,7 +761,7 @@ Cited: {'description': "On 2026-12-23 the published site was restored from its o
 
 **chk-security-event-register** — Security events are assessed and closed with evidence on record  
 Method: Test · Controls: BL-IR-02 · Result: pass · Evidence: E-032  
-Objective: evidence/security-events.json has reviewed_at (a time with a time-zone offset), closers (the accountable roles allowed to close an event), independent_closer (true or false) and an events list, which may be empty. Each event has a unique id, detected_at, summary and caused_by (ai-agent, person, external, system or unknown); an assessment by a human (kind human, with a role) with assessed_at, severity (low, moderate, high or critical), incident (true or false) and reason, required once the event is 72 hours old; and status. An open, assessed event has a due date not yet passed. A closed event has a closure by a human in one of the closer roles, with closed_at, actions, evidence (repository paths that exist, or https addresses), verified, and independent (true or false; false needs an independence_note, and true is refused when independent_closer is false). Times are in order and not in the future. The validator requires reviewed_at to be no more than 31 days old (Protocol §3.7).  
+Objective: evidence/security-events.json has reviewed_at (a time with a time-zone offset, not in the future), closers (the accountable roles allowed to assess and close an event), independent_closer (true or false) and an events list, which may be empty. Each event has a unique id, detected_at, summary and caused_by (ai-agent, person, external, system or unknown); an assessment by a human (kind human) in one of the closer roles, made within 72 hours of detection, with assessed_at, severity (low, moderate, high or critical), incident (true or false) and reason, required once the event is 72 hours old; and status. An open, assessed event has a due date not yet passed, no earlier than detection and no more than a year after it. A closed event has a closure by a human in one of the closer roles, with closed_at, actions, evidence (files git tracks in the repository, other than the register and anything under .git, or https addresses with a host), verified, and independent (true or false; false needs an independence_note, and true is refused when independent_closer is false). Times are in order and not in the future. Malformed input fails, never inconclusive. The validator requires reviewed_at to be no more than 31 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/security_event_register.sh"  (exit 0)
