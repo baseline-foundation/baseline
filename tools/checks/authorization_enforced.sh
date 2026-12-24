@@ -13,6 +13,7 @@ command -v git >/dev/null 2>&1 || { echo "INCONCLUSIVE: git not on PATH"; exit 2
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "INCONCLUSIVE: not a git work tree"; exit 2; }
 
 tracked=$(git -c core.quotePath=false ls-files | grep -vE '(^|/)(vendor|node_modules|third_party)/' || true)
+tracked=$(baseline_drop_toolkit_copies "$tracked")
 [ -z "$tracked" ] && { echo "INCONCLUSIVE: no tracked files"; exit 2; }
 
 files=""

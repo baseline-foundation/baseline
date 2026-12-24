@@ -1,0 +1,938 @@
+{
+  "$comment": "What Baseline can learn about a system before it checks anything (Protocol 0.4.0 section 3.10). Each fact is detected from the target's committed files, its git history or its scope file; derived from other facts; or, where nothing in the repository can show it, answered by a person in the scope file. Detection records where a fact was found (path, line and the detector that matched), never the text it matched. A fact that is not detected and not answered is unknown, never false; it becomes a question only if its answer would change which requirements apply. Weak signals are 'hints': shown beside the question, never decisive. catalog/applicability.json says which requirements each fact brings in.",
+  "discovery_version": "0.1.0",
+  "facts": [
+    {
+      "id": "code.present",
+      "title": "The organization writes code for the system",
+      "question": "Does the organization write or change code, scripts or configuration for this system?",
+      "absent": "ask",
+      "detect": [
+        {
+          "id": "source-files",
+          "kind": "path",
+          "patterns": [
+            "**/*.py",
+            "**/*.js",
+            "**/*.mjs",
+            "**/*.cjs",
+            "**/*.ts",
+            "**/*.tsx",
+            "**/*.jsx",
+            "**/*.go",
+            "**/*.rb",
+            "**/*.java",
+            "**/*.kt",
+            "**/*.cs",
+            "**/*.php",
+            "**/*.rs",
+            "**/*.swift",
+            "**/*.scala",
+            "**/*.c",
+            "**/*.cc",
+            "**/*.cpp",
+            "**/*.h",
+            "**/*.sh",
+            "**/*.ps1",
+            "**/*.sql",
+            "**/*.tf",
+            "**/*.dart",
+            "**/*.ex",
+            "**/*.exs",
+            "**/*.html",
+            "**/*.vue",
+            "**/*.svelte",
+            "**/*.astro",
+            "**/*.css",
+            "**/*.scss",
+            "**/*.lua",
+            "**/*.pl",
+            "**/*.pm",
+            "**/*.r",
+            "**/*.R",
+            "**/*.ipynb",
+            "**/*.groovy",
+            "**/*.gradle",
+            "**/*.kts",
+            "**/*.m",
+            "**/*.mm",
+            "**/*.hcl",
+            "**/*.bicep",
+            "**/Jenkinsfile",
+            "**/Makefile",
+            "**/Dockerfile"
+          ]
+        }
+      ],
+      "derived_from": [
+        "iac.present",
+        "ci.present"
+      ],
+      "derived_mode": "implies",
+      "derived_reason": "infrastructure code or a pipeline definition is code the organization writes"
+    },
+    {
+      "id": "deps.manifest",
+      "title": "The system uses third-party software packages",
+      "question": "Does the system include third-party libraries or packages?",
+      "absent": "ask",
+      "detect": [
+        {
+          "id": "package-manifest",
+          "kind": "path",
+          "patterns": [
+            "**/package.json",
+            "**/requirements*.txt",
+            "**/pyproject.toml",
+            "**/Pipfile",
+            "**/setup.py",
+            "**/setup.cfg",
+            "**/go.mod",
+            "**/Gemfile",
+            "**/Cargo.toml",
+            "**/pom.xml",
+            "**/build.gradle",
+            "**/build.gradle.kts",
+            "**/composer.json",
+            "**/*.csproj",
+            "**/packages.config",
+            "**/pubspec.yaml",
+            "**/mix.exs",
+            "**/Package.swift",
+            "**/Podfile",
+            "**/*requirements*.txt",
+            "**/requirements/*.txt",
+            "**/libs.versions.toml"
+          ]
+        },
+        {
+          "id": "pinned-actions",
+          "kind": "content",
+          "files": [
+            ".github/workflows/*.yml",
+            ".github/workflows/*.yaml"
+          ],
+          "regex": "^\\s*-?\\s*uses:\\s*[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"
+        }
+      ]
+    },
+    {
+      "id": "ci.present",
+      "title": "Changes are built or deployed by an automated pipeline",
+      "question": "Is the system built, tested or deployed by an automated pipeline (CI/CD)?",
+      "absent": "ask",
+      "detect": [
+        {
+          "id": "ci-config",
+          "kind": "path",
+          "patterns": [
+            ".github/workflows/*.yml",
+            ".github/workflows/*.yaml",
+            ".gitlab-ci.yml",
+            "Jenkinsfile",
+            ".circleci/config.yml",
+            "azure-pipelines.yml",
+            "bitbucket-pipelines.yml",
+            ".buildkite/**",
+            ".drone.yml",
+            "buildspec.yml",
+            "cloudbuild.yaml",
+            "cloudbuild.yml",
+            ".travis.yml"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iac.present",
+      "title": "Infrastructure is defined in code",
+      "question": "Is the system's infrastructure defined in code (Terraform, CloudFormation, CDK, Pulumi, Bicep or similar)?",
+      "absent": "ask",
+      "detect": [
+        {
+          "id": "iac-files",
+          "kind": "path",
+          "patterns": [
+            "**/*.tf",
+            "**/*.tf.json",
+            "**/cdk.json",
+            "**/Pulumi.yaml",
+            "**/*.bicep",
+            "**/serverless.yml",
+            "**/serverless.yaml",
+            "**/samconfig.toml"
+          ]
+        },
+        {
+          "id": "cloudformation",
+          "kind": "content",
+          "files": [
+            "**/*.yml",
+            "**/*.yaml",
+            "**/*.json",
+            "**/*.template"
+          ],
+          "regex": "AWSTemplateFormatVersion"
+        }
+      ]
+    },
+    {
+      "id": "containers",
+      "title": "The system runs in containers",
+      "question": "Does the system run in containers?",
+      "absent": "ask",
+      "detect": [
+        {
+          "id": "container-files",
+          "kind": "path",
+          "patterns": [
+            "**/Dockerfile",
+            "**/Dockerfile.*",
+            "**/*.dockerfile",
+            "**/Containerfile",
+            "**/docker-compose*.yml",
+            "**/docker-compose*.yaml",
+            "**/compose.yml",
+            "**/compose.yaml",
+            "**/Chart.yaml"
+          ]
+        },
+        {
+          "id": "kubernetes-manifest",
+          "kind": "content",
+          "files": [
+            "**/*.yml",
+            "**/*.yaml"
+          ],
+          "regex": "^kind:\\s*(Deployment|StatefulSet|DaemonSet|Pod|CronJob)\\s*$"
+        }
+      ]
+    },
+    {
+      "id": "hosting.provider",
+      "title": "The system runs on a provider's infrastructure or services",
+      "question": "Does the system run on infrastructure or services someone else operates (a cloud account, a hosting account, a platform such as Vercel or Heroku)?",
+      "absent": "ask",
+      "detect": [
+        {
+          "id": "iac-provider",
+          "kind": "content",
+          "files": [
+            "**/*.tf",
+            "**/*.tf.json"
+          ],
+          "regex": "provider\\s+\"(aws|azurerm|google|digitalocean|cloudflare|oci|linode|vultr|hcloud|alicloud|ibm)\""
+        },
+        {
+          "id": "cloud-sdk",
+          "kind": "dependency",
+          "names": [
+            "boto3",
+            "botocore",
+            "aws-sdk",
+            "@aws-sdk/*",
+            "aws-cdk-lib",
+            "aws-cdk",
+            "azure-*",
+            "@azure/*",
+            "google-cloud-*",
+            "@google-cloud/*",
+            "firebase-admin",
+            "github.com/aws/aws-sdk-go*",
+            "cloud.google.com/go*",
+            "github.com/Azure/azure-sdk-for-go*",
+            "aws-sdk-*",
+            "Amazon.*",
+            "Azure.*",
+            "Google.Cloud.*"
+          ]
+        },
+        {
+          "id": "platform-config",
+          "kind": "path",
+          "patterns": [
+            "vercel.json",
+            "netlify.toml",
+            "fly.toml",
+            "app.yaml",
+            "Procfile",
+            "wrangler.toml",
+            "render.yaml",
+            "amplify.yml",
+            "firebase.json",
+            "appspec.yml",
+            "**/cdk.json",
+            "**/serverless.yml"
+          ]
+        },
+        {
+          "id": "deploy-step",
+          "kind": "content",
+          "files": [
+            ".github/workflows/*.yml",
+            ".github/workflows/*.yaml",
+            ".gitlab-ci.yml",
+            "bitbucket-pipelines.yml",
+            "azure-pipelines.yml"
+          ],
+          "regex": "(aws-actions/|azure/login|google-github-actions/|amondnet/vercel|netlify|flyctl|heroku|wrangler|\\blftp\\b|ftp-deploy|SamKirkland/FTP-Deploy)"
+        }
+      ]
+    },
+    {
+      "id": "web.endpoint",
+      "title": "The system serves a website or API",
+      "question": "Does the system serve a website, web application or API that people or other systems reach over a network?",
+      "absent": "ask",
+      "detect": [
+        {
+          "id": "web-framework",
+          "kind": "dependency",
+          "names": [
+            "express",
+            "fastify",
+            "koa",
+            "@hapi/hapi",
+            "next",
+            "nuxt",
+            "@sveltejs/kit",
+            "@remix-run/*",
+            "astro",
+            "gatsby",
+            "django",
+            "flask",
+            "fastapi",
+            "starlette",
+            "aiohttp",
+            "tornado",
+            "bottle",
+            "pyramid",
+            "rails",
+            "sinatra",
+            "laravel/framework",
+            "symfony/*",
+            "slim/slim",
+            "org.springframework.boot:spring-boot-starter-web",
+            "spring-boot-starter-web",
+            "spring-boot-starter-webflux",
+            "github.com/gin-gonic/gin",
+            "github.com/labstack/echo*",
+            "github.com/gofiber/fiber*",
+            "github.com/gorilla/mux",
+            "actix-web",
+            "axum",
+            "rocket",
+            "Microsoft.AspNetCore.*",
+            "phoenix"
+          ]
+        },
+        {
+          "id": "static-site",
+          "kind": "path",
+          "patterns": [
+            "index.html",
+            "public/index.html",
+            "site/index.html",
+            "docs/index.html",
+            "www/index.html",
+            "static/index.html"
+          ]
+        },
+        {
+          "id": "scope-endpoint",
+          "kind": "scope",
+          "pointers": [
+            "/site",
+            "/endpoints",
+            "/urls"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data.store",
+      "title": "The system keeps data in a database or storage service",
+      "question": "Does the system keep data in a database, file store or storage service (beyond its own code)?",
+      "absent": "ask",
+      "detect": [
+        {
+          "id": "database-driver",
+          "kind": "dependency",
+          "names": [
+            "pg",
+            "postgres",
+            "psycopg",
+            "psycopg2",
+            "psycopg2-binary",
+            "asyncpg",
+            "mysql",
+            "mysql2",
+            "mysqlclient",
+            "pymysql",
+            "mariadb",
+            "mongodb",
+            "mongoose",
+            "pymongo",
+            "motor",
+            "redis",
+            "ioredis",
+            "sqlalchemy",
+            "prisma",
+            "@prisma/client",
+            "typeorm",
+            "sequelize",
+            "knex",
+            "drizzle-orm",
+            "better-sqlite3",
+            "sqlite3",
+            "peewee",
+            "tortoise-orm",
+            "django",
+            "activerecord",
+            "pg_query",
+            "github.com/lib/pq",
+            "github.com/jackc/pgx*",
+            "github.com/go-sql-driver/mysql",
+            "go.mongodb.org/mongo-driver*",
+            "gorm.io/*",
+            "diesel",
+            "sqlx",
+            "org.postgresql:postgresql",
+            "mysql:mysql-connector-java",
+            "com.mysql:mysql-connector-j",
+            "Npgsql*",
+            "Microsoft.EntityFrameworkCore*",
+            "@aws-sdk/client-dynamodb",
+            "@aws-sdk/client-s3",
+            "@aws-sdk/lib-dynamodb",
+            "@google-cloud/storage",
+            "@google-cloud/firestore",
+            "@azure/storage-blob",
+            "@azure/cosmos",
+            "elasticsearch",
+            "@elastic/elasticsearch",
+            "cassandra-driver",
+            "neo4j-driver",
+            "@supabase/supabase-js"
+          ]
+        },
+        {
+          "id": "storage-resource",
+          "kind": "content",
+          "files": [
+            "**/*.tf",
+            "**/*.tf.json",
+            "**/*.yml",
+            "**/*.yaml",
+            "**/*.json",
+            "**/*.ts",
+            "**/*.py"
+          ],
+          "regex": "(resource\\s+\"(aws_db_instance|aws_rds_cluster|aws_dynamodb_table|aws_s3_bucket|aws_elasticache_\\w+|aws_efs_file_system|aws_opensearch_domain|azurerm_\\w*(sql|cosmosdb|storage_account)\\w*|google_sql_database_instance|google_storage_bucket|google_firestore_\\w+)\"|AWS::(RDS|DynamoDB|S3|ElastiCache|EFS|OpenSearchService)::|new\\s+(s3\\.Bucket|dynamodb\\.Table|rds\\.DatabaseInstance|rds\\.DatabaseCluster)\\b)"
+        },
+        {
+          "id": "migrations",
+          "kind": "path",
+          "patterns": [
+            "**/migrations/*.sql",
+            "**/migrations/*.py",
+            "**/db/migrate/*.rb",
+            "**/prisma/schema.prisma",
+            "**/alembic.ini",
+            "**/flyway.conf"
+          ]
+        }
+      ],
+      "hints": [
+        {
+          "id": "maybe-storage",
+          "kind": "dependency",
+          "names": [
+            "firebase",
+            "firebase-admin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "auth.users",
+      "title": "People sign in to the system itself",
+      "question": "Do people (customers, members or staff) sign in to the system itself, with accounts it manages or an identity provider it uses? Signing in to your cloud console or code host does not count here.",
+      "absent": "ask",
+      "detect": [
+        {
+          "id": "auth-library",
+          "kind": "dependency",
+          "names": [
+            "passport",
+            "passport-*",
+            "next-auth",
+            "@auth/*",
+            "@clerk/*",
+            "@supabase/auth-helpers-*",
+            "@supabase/ssr",
+            "auth0",
+            "@auth0/*",
+            "@okta/*",
+            "keycloak-js",
+            "keycloak-connect",
+            "amazon-cognito-identity-js",
+            "@aws-sdk/client-cognito-identity-provider",
+            "aws-amplify",
+            "django-allauth",
+            "dj-rest-auth",
+            "djangorestframework-simplejwt",
+            "flask-login",
+            "flask-security*",
+            "fastapi-users",
+            "devise",
+            "omniauth*",
+            "rodauth",
+            "spring-boot-starter-security",
+            "org.springframework.boot:spring-boot-starter-security",
+            "Microsoft.AspNetCore.Identity*",
+            "Microsoft.Identity.Web"
+          ]
+        },
+        {
+          "id": "user-pool",
+          "kind": "content",
+          "files": [
+            "**/*.tf",
+            "**/*.tf.json",
+            "**/*.yml",
+            "**/*.yaml",
+            "**/*.json",
+            "**/*.ts"
+          ],
+          "regex": "(aws_cognito_user_pool|AWS::Cognito::UserPool|cognito\\.UserPool|azuread_application|auth0_client|okta_app_)"
+        }
+      ],
+      "hints": [
+        {
+          "id": "token-or-password-library",
+          "kind": "dependency",
+          "names": [
+            "firebase",
+            "firebase-admin",
+            "authlib",
+            "python-jose",
+            "pyjwt",
+            "github.com/golang-jwt/jwt*",
+            "jsonwebtoken",
+            "bcrypt",
+            "bcryptjs",
+            "argon2",
+            "argon2-cffi",
+            "passlib"
+          ]
+        },
+        {
+          "id": "django-auth",
+          "kind": "content",
+          "files": [
+            "**/settings.py",
+            "**/settings/*.py"
+          ],
+          "regex": "django\\.contrib\\.auth"
+        }
+      ]
+    },
+    {
+      "id": "data.personal",
+      "title": "The system holds personal information about people",
+      "question": "Does the system collect or keep personal information about people (names, email addresses, account details, anything that identifies someone)?",
+      "absent": "ask",
+      "derived_from": [
+        "auth.users"
+      ],
+      "derived_reason": "a system people sign in to keeps their account details, which are personal information",
+      "derived_mode": "implies"
+    },
+    {
+      "id": "privacy.commitments",
+      "title": "The organization has made privacy commitments about personal information",
+      "question": "Has the organization made commitments about how it collects, uses, keeps or discloses personal information (a privacy notice, contract terms, or a law it must meet), and should a SOC 2 report cover them?",
+      "absent": "ask"
+    },
+    {
+      "id": "ai.in_product",
+      "title": "The system itself uses an AI model",
+      "question": "Does the system itself call or include an AI model (a language model, an AI API, a trained model it runs)?",
+      "absent": "ask",
+      "detect": [
+        {
+          "id": "ai-sdk",
+          "kind": "dependency",
+          "names": [
+            "anthropic",
+            "@anthropic-ai/*",
+            "openai",
+            "@openai/*",
+            "langchain",
+            "langchain-*",
+            "@langchain/*",
+            "langgraph",
+            "llama-index",
+            "llama-index-*",
+            "llama_index",
+            "transformers",
+            "sentence-transformers",
+            "google-generativeai",
+            "@google/generative-ai",
+            "@google/genai",
+            "google-genai",
+            "vertexai",
+            "google-cloud-aiplatform",
+            "cohere",
+            "cohere-ai",
+            "mistralai",
+            "@mistralai/*",
+            "ollama",
+            "litellm",
+            "groq",
+            "together",
+            "replicate",
+            "huggingface_hub",
+            "@huggingface/*",
+            "ai",
+            "@ai-sdk/*",
+            "@aws-sdk/client-bedrock-runtime",
+            "@aws-sdk/client-bedrock-agent-runtime",
+            "@aws-sdk/client-sagemaker-runtime",
+            "azure-ai-*",
+            "@azure/openai",
+            "@azure-rest/ai-inference",
+            "github.com/anthropics/anthropic-sdk-go",
+            "github.com/sashabaranov/go-openai",
+            "github.com/openai/openai-go",
+            "Anthropic.SDK",
+            "Azure.AI.OpenAI",
+            "OpenAI",
+            "dspy",
+            "dspy-ai",
+            "crewai",
+            "autogen",
+            "pyautogen",
+            "semantic-kernel",
+            "Microsoft.SemanticKernel*",
+            "instructor",
+            "guidance",
+            "vllm"
+          ]
+        },
+        {
+          "id": "ai-api-call",
+          "kind": "content",
+          "files": [
+            "**/*.py",
+            "**/*.js",
+            "**/*.mjs",
+            "**/*.ts",
+            "**/*.tsx",
+            "**/*.go",
+            "**/*.java",
+            "**/*.rb",
+            "**/*.cs",
+            "**/*.php",
+            "**/*.tf"
+          ],
+          "regex": "(bedrock-runtime|bedrock-agent-runtime|sagemaker-runtime|api\\.anthropic\\.com|api\\.openai\\.com|generativelanguage\\.googleapis\\.com|openai\\.azure\\.com|aws_bedrock_\\w+|AWS::Bedrock::|anthropic\\.claude-|aws_sagemaker_endpoint)"
+        }
+      ],
+      "hints": [
+        {
+          "id": "ml-library",
+          "kind": "dependency",
+          "names": [
+            "torch",
+            "tensorflow",
+            "keras",
+            "scikit-learn",
+            "xgboost",
+            "lightgbm",
+            "jax"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai.agent_operations",
+      "title": "AI agents write code for, or operate, the system",
+      "question": "Do AI agents or coding assistants write code for, change, or operate the system?",
+      "absent": "ask",
+      "detect": [
+        {
+          "id": "agent-config",
+          "kind": "path",
+          "patterns": [
+            "CLAUDE.md",
+            "**/CLAUDE.md",
+            ".claude/**",
+            "AGENTS.md",
+            "**/AGENTS.md",
+            ".cursorrules",
+            ".cursor/**",
+            ".github/copilot-instructions.md",
+            ".aider.conf.yml",
+            ".windsurfrules",
+            ".clinerules",
+            "GEMINI.md",
+            ".github/workflows/*claude*",
+            ".github/workflows/*copilot*"
+          ]
+        },
+        {
+          "id": "agent-in-ci",
+          "kind": "content",
+          "files": [
+            ".github/workflows/*.yml",
+            ".github/workflows/*.yaml",
+            ".gitlab-ci.yml"
+          ],
+          "regex": "(anthropics/claude-code-action|anthropics/claude-code-base-action|@anthropic-ai/claude-code|openai/codex-action|github/copilot|aider-chat|google-github-actions/run-gemini-cli)"
+        },
+        {
+          "id": "agent-commits",
+          "kind": "git_author",
+          "regex": "(?i)(noreply@anthropic\\.com|claude@anthropic\\.com|claude\\[bot\\]|\\bcopilot\\b[^<]*<[^>]*(noreply\\.github\\.com|copilot@github\\.com)|copilot-swe-agent|devin-ai-integration|cursoragent@cursor\\.com|cursoragent\\b|chatgpt-codex-connector|codex@openai\\.com|gemini-code-assist|google-labs-jules|\\(aider\\))",
+          "max_commits": 500,
+          "note": "Bot and vendor identities only, matched against 'Name <email>'; a person who happens to be called Claude or Devin is not an agent."
+        }
+      ]
+    },
+    {
+      "id": "ai.in_use",
+      "title": "AI is part of the system or of how it is run",
+      "question": "Is AI part of the system, or of how it is built or run?",
+      "absent": "ask",
+      "derived_from": [
+        "ai.in_product",
+        "ai.agent_operations",
+        "ai.data_for_ai"
+      ],
+      "derived_reason": "the system uses an AI model, AI agents work on it, or the organization prepares data for AI",
+      "derived_mode": "or"
+    },
+    {
+      "id": "ai.data_for_ai",
+      "title": "The organization prepares data for an AI model",
+      "question": "Does the organization train, fine-tune or evaluate an AI model, or prepare a body of data an AI model retrieves from (for example a vector database)?",
+      "absent": "ask",
+      "detect": [
+        {
+          "id": "vector-or-training",
+          "kind": "dependency",
+          "names": [
+            "pinecone",
+            "pinecone-client",
+            "@pinecone-database/*",
+            "chromadb",
+            "faiss-cpu",
+            "faiss-gpu",
+            "weaviate-client",
+            "weaviate-ts-client",
+            "qdrant-client",
+            "@qdrant/*",
+            "pgvector",
+            "lancedb",
+            "@lancedb/*",
+            "milvus",
+            "pymilvus",
+            "datasets",
+            "accelerate",
+            "peft",
+            "trl",
+            "deepspeed",
+            "mlflow",
+            "wandb"
+          ]
+        },
+        {
+          "id": "fine-tune-call",
+          "kind": "content",
+          "files": [
+            "**/*.py",
+            "**/*.js",
+            "**/*.ts"
+          ],
+          "regex": "(fine_tuning\\.jobs|fine_tunes\\.create|create_model_customization_job|CreateModelCustomizationJob)"
+        }
+      ],
+      "hints": [
+        {
+          "id": "ml-library",
+          "kind": "dependency",
+          "names": [
+            "torch",
+            "tensorflow",
+            "keras",
+            "scikit-learn",
+            "xgboost",
+            "lightgbm"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data.ephi",
+      "title": "The system handles electronic protected health information",
+      "question": "Does the system create, receive, keep or send electronic protected health information for a HIPAA covered entity or business associate?",
+      "absent": "ask",
+      "hints": [
+        {
+          "id": "health-data-library",
+          "kind": "dependency",
+          "names": [
+            "fhir.resources",
+            "fhirclient",
+            "fhir-kindling",
+            "hl7",
+            "hl7apy",
+            "python-hl7",
+            "@medplum/*",
+            "fhir",
+            "fhir-kit-client",
+            "hapi-fhir-*",
+            "ca.uhn.hapi.fhir:*",
+            "Hl7.Fhir.*"
+          ]
+        },
+        {
+          "id": "health-data-resource",
+          "kind": "content",
+          "files": [
+            "**/*.tf",
+            "**/*.yml",
+            "**/*.yaml",
+            "**/*.json"
+          ],
+          "regex": "(aws_healthlake_\\w+|AWS::HealthLake::|google_healthcare_\\w+|azurerm_healthcare_\\w+)"
+        }
+      ]
+    },
+    {
+      "id": "hipaa.clearinghouse",
+      "title": "The organization is part of a health care clearinghouse",
+      "question": "Is the organization, or part of the larger organization it belongs to, a health care clearinghouse?",
+      "absent": "ask"
+    },
+    {
+      "id": "hipaa.group_health_plan",
+      "title": "The organization is or sponsors a group health plan",
+      "question": "Is the organization a group health plan, or a plan sponsor that receives protected health information from one?",
+      "absent": "ask"
+    },
+    {
+      "id": "data.confidential",
+      "title": "The system holds information committed to be kept confidential",
+      "question": "Does the system hold information the organization has committed to keep confidential (customers' business data, trade secrets, contract terms)?",
+      "absent": "ask"
+    },
+    {
+      "id": "service.availability_commitment",
+      "title": "The organization commits to the system being available",
+      "question": "Has the organization promised others that the system will be available (an uptime commitment or a service level in a contract or published terms)?",
+      "absent": "ask"
+    },
+    {
+      "id": "processing.for_others",
+      "title": "The system processes transactions or data for others",
+      "question": "Does the system process transactions or data on behalf of customers, where they rely on the processing being complete, accurate and timely?",
+      "absent": "ask",
+      "hints": [
+        {
+          "id": "payments-library",
+          "kind": "dependency",
+          "names": [
+            "stripe",
+            "@stripe/*",
+            "braintree",
+            "paypal-*",
+            "@paypal/*",
+            "square",
+            "adyen",
+            "@adyen/*",
+            "github.com/stripe/stripe-go*",
+            "com.stripe:stripe-java",
+            "Stripe.net"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "people.hired",
+      "title": "The organization brings people on and lets them go",
+      "question": "Does the organization hire, engage or let go employees or contractors who get access to the system (or plan to within a year)?",
+      "absent": "ask"
+    },
+    {
+      "id": "people.others_have_access",
+      "title": "People besides a sole owner have access to the system",
+      "question": "Does anyone besides one sole owner have access to the system: staff, contractors, partners or volunteers?",
+      "absent": "ask"
+    },
+    {
+      "id": "people.remote_work",
+      "title": "People work on the system from outside the organization's premises",
+      "question": "Do people work on or administer the system from home or other places outside the organization's premises?",
+      "absent": "ask"
+    },
+    {
+      "id": "endpoints.devices",
+      "title": "People use computers or phones to run the system",
+      "question": "Do people use computers or phones (the organization's or their own) to build or administer the system? Almost every system answers yes.",
+      "absent": "ask"
+    },
+    {
+      "id": "facility.controlled",
+      "title": "The organization runs premises that hold the system or its data",
+      "question": "Does the organization run any premises where the system's equipment or data is kept or used: a server room, a data center, or an office or clinic where people work with the system's data on site? Say no only if all of it is left to providers and people work remotely.",
+      "absent": "ask"
+    },
+    {
+      "id": "hardware.org_managed",
+      "title": "The organization buys or maintains the system's hardware",
+      "question": "Does the organization buy, keep or administer servers, virtual machines, network equipment or other hardware that is part of the system (not laptops and phones, which are asked about separately)?",
+      "absent": "ask"
+    },
+    {
+      "id": "media.physical",
+      "title": "The system's data sits on media the organization handles",
+      "question": "Does the system's data ever sit on media the organization handles itself (removable drives, backup tapes or disks, printouts)?",
+      "absent": "ask"
+    },
+    {
+      "id": "network.wireless",
+      "title": "The organization runs a wireless network the system uses",
+      "question": "Does the organization run a wireless network that the system, or the people administering it, connect through as part of the organization's own network?",
+      "absent": "ask"
+    },
+    {
+      "id": "email.org_operated",
+      "title": "The organization runs email for the system's people",
+      "question": "Does the organization run email for the people who build or run the system (its own mail server or a hosted mailbox in its domain)?",
+      "absent": "ask"
+    },
+    {
+      "id": "development.outsourced",
+      "title": "Another party develops the system for the organization",
+      "question": "Does another company or contractor develop or change the system's code for the organization?",
+      "absent": "ask"
+    },
+    {
+      "id": "vendors.handle_data",
+      "title": "Other companies handle the system or its data",
+      "question": "Does any other company handle the system or its data for the organization: a hosting or cloud provider, an IT contractor, a SaaS tool, an AI service, a backup or shredding service?",
+      "absent": "ask",
+      "derived_from": [
+        "hosting.provider",
+        "development.outsourced",
+        "ai.in_product",
+        "ai.agent_operations"
+      ],
+      "derived_mode": "implies",
+      "derived_reason": "a hosting provider, an outside developer or an AI service handles the system or its data"
+    }
+  ]
+}

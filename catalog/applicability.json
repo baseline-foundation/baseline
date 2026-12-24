@@ -1,0 +1,812 @@
+{
+ "$comment": "Which framework requirements apply to a system, worked out from the facts in catalog/discovery.json (Protocol 0.4.0 section 3.10). A framework applies when its 'when' holds; a requirement in it applies when the most specific rule matching its id holds (an exact id beats a prefix ending in *, and a longer prefix beats a shorter one). 'when' is \"always\", a fact id, or {\"any\": [...]} / {\"all\": [...]} of those. Every counted requirement, and every SOC 2 optional-category criterion, must be matched by a rule; tools/applicability.py --check fails otherwise, and also fails on a rule that matches nothing or names a fact that does not exist. A framework marked 'reference' is reported for every system as a benchmark, which the report says, rather than as a legal obligation. 'why' is said in the report when a rule decides that a requirement does not apply.",
+ "applicability_version": "0.1.0",
+ "frameworks": {
+  "nist_800_53_r5": {
+   "when": "always",
+   "note": "Reported for every system as the reference catalog. US federal systems must meet it; others use it as a benchmark.",
+   "reference": true
+  },
+  "nist_800_171_r3": {
+   "when": "always",
+   "note": "Reported for every system. It is required where a nonfederal system handles Controlled Unclassified Information for a US federal agency.",
+   "reference": true
+  },
+  "iso_27001_2022": {
+   "when": "always",
+   "reference": true,
+   "note": "Reported for every system. Certification is voluntary; organizations that seek it, or whose customers ask for it, meet Annex A."
+  },
+  "soc2_tsc": {
+   "when": "always",
+   "note": "The common criteria are reported for every system; each optional category applies when its fact holds. A SOC 2 report covers what the organization chooses to have examined.",
+   "reference": true
+  },
+  "hipaa_security_rule": {
+   "when": "data.ephi",
+   "why": "the system does not handle electronic protected health information"
+  },
+  "iso_42001": {
+   "when": "ai.in_use",
+   "why": "AI is not part of the system or of how it is built or run"
+  },
+  "nist_ai_rmf": {
+   "when": "ai.in_use",
+   "why": "AI is not part of the system or of how it is built or run"
+  }
+ },
+ "rules": [
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "*"
+   ],
+   "when": "always"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "AC-8",
+    "AC-11"
+   ],
+   "when": {
+    "any": [
+     "endpoints.devices",
+     "auth.users"
+    ]
+   },
+   "why": "nobody signs in to the system or administers it from a device"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "AC-14",
+    "SC-20",
+    "SC-22"
+   ],
+   "when": "web.endpoint",
+   "why": "the system serves no website or API"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "SC-17"
+   ],
+   "when": {
+    "any": [
+     "web.endpoint",
+     "auth.users",
+     "hosting.provider"
+    ]
+   },
+   "why": "the system serves nothing over a network and uses no hosted service"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "SC-18"
+   ],
+   "when": {
+    "any": [
+     "web.endpoint",
+     "endpoints.devices"
+    ]
+   },
+   "why": "the system serves no website and nobody uses devices to run it"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "SC-23",
+    "SC-2"
+   ],
+   "when": {
+    "any": [
+     "web.endpoint",
+     "auth.users"
+    ]
+   },
+   "why": "the system serves no website or API and nobody signs in to it"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "AC-18"
+   ],
+   "when": "network.wireless",
+   "why": "the organization runs no wireless network the system uses"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "AC-19",
+    "SC-15"
+   ],
+   "when": "endpoints.devices",
+   "why": "nobody uses computers or phones to run the system"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "IA-3",
+    "CM-11"
+   ],
+   "when": {
+    "any": [
+     "endpoints.devices",
+     "hardware.org_managed"
+    ]
+   },
+   "why": "the organization administers no devices or hardware for the system"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "IA-8"
+   ],
+   "when": "auth.users",
+   "why": "nobody signs in to the system itself"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "PE-*"
+   ],
+   "when": "facility.controlled",
+   "why": "the organization runs no premises holding the system or its data; its providers' facilities are theirs to protect"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "PE-17"
+   ],
+   "when": "people.remote_work",
+   "why": "nobody works on the system from outside the organization's premises"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "MA-*"
+   ],
+   "when": {
+    "any": [
+     "hardware.org_managed",
+     "endpoints.devices"
+    ]
+   },
+   "why": "the organization maintains no hardware, devices or servers that are part of the system; its providers maintain theirs"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "MP-*"
+   ],
+   "when": {
+    "any": [
+     "media.physical",
+     "endpoints.devices",
+     "hardware.org_managed"
+    ]
+   },
+   "why": "the system's data never sits on media, devices or hardware the organization handles"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "PS-*"
+   ],
+   "when": {
+    "any": [
+     "people.hired",
+     "people.others_have_access"
+    ]
+   },
+   "why": "nobody besides a sole owner has access to the system, and nobody is brought on or let go"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "PS-6",
+    "PS-7"
+   ],
+   "when": "always"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "SA-10",
+    "SA-11",
+    "SA-15"
+   ],
+   "when": {
+    "any": [
+     "code.present",
+     "development.outsourced"
+    ]
+   },
+   "why": "neither the organization nor a contractor develops the system's code"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "SI-8"
+   ],
+   "when": "email.org_operated",
+   "why": "the organization runs no email for the system's people"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "SR-10",
+    "SR-12"
+   ],
+   "when": {
+    "any": [
+     "hardware.org_managed",
+     "endpoints.devices"
+    ]
+   },
+   "why": "the organization acquires no hardware or devices for the system"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "SR-11"
+   ],
+   "when": {
+    "any": [
+     "deps.manifest",
+     "hardware.org_managed",
+     "endpoints.devices"
+    ]
+   },
+   "why": "the system takes in no third-party components"
+  },
+  {
+   "framework": "nist_800_171_r3",
+   "ids": [
+    "*"
+   ],
+   "when": "always"
+  },
+  {
+   "framework": "nist_800_171_r3",
+   "ids": [
+    "03.01.09",
+    "03.01.10"
+   ],
+   "when": {
+    "any": [
+     "endpoints.devices",
+     "auth.users"
+    ]
+   },
+   "why": "nobody signs in to the system or administers it from a device"
+  },
+  {
+   "framework": "nist_800_171_r3",
+   "ids": [
+    "03.13.15"
+   ],
+   "when": {
+    "any": [
+     "web.endpoint",
+     "auth.users"
+    ]
+   },
+   "why": "the system serves no website or API and nobody signs in to it"
+  },
+  {
+   "framework": "nist_800_171_r3",
+   "ids": [
+    "03.13.13"
+   ],
+   "when": {
+    "any": [
+     "web.endpoint",
+     "endpoints.devices"
+    ]
+   },
+   "why": "the system serves no website and nobody uses devices to run it"
+  },
+  {
+   "framework": "nist_800_171_r3",
+   "ids": [
+    "03.01.16"
+   ],
+   "when": "network.wireless",
+   "why": "the organization runs no wireless network the system uses"
+  },
+  {
+   "framework": "nist_800_171_r3",
+   "ids": [
+    "03.01.18",
+    "03.13.12"
+   ],
+   "when": "endpoints.devices",
+   "why": "nobody uses computers or phones to run the system"
+  },
+  {
+   "framework": "nist_800_171_r3",
+   "ids": [
+    "03.05.02"
+   ],
+   "when": {
+    "any": [
+     "endpoints.devices",
+     "hardware.org_managed"
+    ]
+   },
+   "why": "the organization administers no devices or hardware for the system"
+  },
+  {
+   "framework": "nist_800_171_r3",
+   "ids": [
+    "03.07.*"
+   ],
+   "when": {
+    "any": [
+     "hardware.org_managed",
+     "endpoints.devices"
+    ]
+   },
+   "why": "the organization maintains no hardware, devices or servers that are part of the system"
+  },
+  {
+   "framework": "nist_800_171_r3",
+   "ids": [
+    "03.08.*"
+   ],
+   "when": {
+    "any": [
+     "media.physical",
+     "endpoints.devices",
+     "hardware.org_managed"
+    ]
+   },
+   "why": "the system's data never sits on media, devices or hardware the organization handles"
+  },
+  {
+   "framework": "nist_800_171_r3",
+   "ids": [
+    "03.08.09"
+   ],
+   "when": "data.store",
+   "why": "the system keeps no data to back up beyond its own code"
+  },
+  {
+   "framework": "nist_800_171_r3",
+   "ids": [
+    "03.09.*"
+   ],
+   "when": {
+    "any": [
+     "people.hired",
+     "people.others_have_access"
+    ]
+   },
+   "why": "nobody besides a sole owner has access to the system, and nobody is brought on or let go"
+  },
+  {
+   "framework": "nist_800_171_r3",
+   "ids": [
+    "03.10.*"
+   ],
+   "when": "facility.controlled",
+   "why": "the organization runs no premises holding the system or its data; its providers' facilities are theirs to protect"
+  },
+  {
+   "framework": "nist_800_171_r3",
+   "ids": [
+    "03.10.06"
+   ],
+   "when": "people.remote_work",
+   "why": "nobody works on the system from outside the organization's premises"
+  },
+  {
+   "framework": "nist_800_171_r3",
+   "ids": [
+    "03.04.11"
+   ],
+   "when": "data.store",
+   "why": "the system keeps no data beyond its own code"
+  },
+  {
+   "framework": "iso_27001_2022",
+   "ids": [
+    "*"
+   ],
+   "when": "always"
+  },
+  {
+   "framework": "iso_27001_2022",
+   "ids": [
+    "A.6.1",
+    "A.6.2",
+    "A.6.4",
+    "A.6.5"
+   ],
+   "when": {
+    "any": [
+     "people.hired",
+     "people.others_have_access"
+    ]
+   },
+   "why": "nobody besides a sole owner has access to the system, and nobody is brought on or let go"
+  },
+  {
+   "framework": "iso_27001_2022",
+   "ids": [
+    "A.6.7"
+   ],
+   "when": "people.remote_work",
+   "why": "nobody works on the system from outside the organization's premises"
+  },
+  {
+   "framework": "iso_27001_2022",
+   "ids": [
+    "A.7.*"
+   ],
+   "when": "facility.controlled",
+   "why": "the organization runs no premises holding the system or its data; its providers' facilities are theirs to protect"
+  },
+  {
+   "framework": "iso_27001_2022",
+   "ids": [
+    "A.7.7",
+    "A.7.9"
+   ],
+   "when": "endpoints.devices",
+   "why": "nobody uses computers or phones to run the system"
+  },
+  {
+   "framework": "iso_27001_2022",
+   "ids": [
+    "A.7.10"
+   ],
+   "when": {
+    "any": [
+     "media.physical",
+     "endpoints.devices"
+    ]
+   },
+   "why": "the system's data never sits on media or devices the organization handles"
+  },
+  {
+   "framework": "iso_27001_2022",
+   "ids": [
+    "A.7.13"
+   ],
+   "when": {
+    "any": [
+     "hardware.org_managed",
+     "endpoints.devices"
+    ]
+   },
+   "why": "the organization maintains no hardware or devices that are part of the system"
+  },
+  {
+   "framework": "iso_27001_2022",
+   "ids": [
+    "A.7.14"
+   ],
+   "when": {
+    "any": [
+     "hardware.org_managed",
+     "endpoints.devices",
+     "media.physical"
+    ]
+   },
+   "why": "the organization disposes of no equipment or media that held the system's data"
+  },
+  {
+   "framework": "iso_27001_2022",
+   "ids": [
+    "A.8.1",
+    "A.8.23"
+   ],
+   "when": "endpoints.devices",
+   "why": "nobody uses computers or phones to run the system"
+  },
+  {
+   "framework": "iso_27001_2022",
+   "ids": [
+    "A.8.4",
+    "A.8.25",
+    "A.8.28",
+    "A.8.33"
+   ],
+   "when": {
+    "any": [
+     "code.present",
+     "development.outsourced"
+    ]
+   },
+   "why": "neither the organization nor a contractor develops the system's code"
+  },
+  {
+   "framework": "iso_27001_2022",
+   "ids": [
+    "A.8.30"
+   ],
+   "when": "development.outsourced",
+   "why": "nobody outside the organization develops the system"
+  },
+  {
+   "framework": "iso_27001_2022",
+   "ids": [
+    "A.8.10"
+   ],
+   "when": {
+    "any": [
+     "data.store",
+     "endpoints.devices",
+     "media.physical"
+    ]
+   },
+   "why": "the system keeps no data, and none sits on devices or media the organization handles"
+  },
+  {
+   "framework": "iso_27001_2022",
+   "ids": [
+    "A.8.11"
+   ],
+   "when": "data.store",
+   "why": "the system keeps no data beyond its own code"
+  },
+  {
+   "framework": "iso_27001_2022",
+   "ids": [
+    "A.5.23"
+   ],
+   "when": "vendors.handle_data",
+   "why": "no outside service handles the system or its data"
+  },
+  {
+   "framework": "iso_27001_2022",
+   "ids": [
+    "A.5.34"
+   ],
+   "when": "data.personal",
+   "why": "the system holds no personal information"
+  },
+  {
+   "framework": "soc2_tsc",
+   "ids": [
+    "*"
+   ],
+   "when": "always"
+  },
+  {
+   "framework": "soc2_tsc",
+   "ids": [
+    "CC6.4"
+   ],
+   "when": "facility.controlled",
+   "why": "the organization runs no premises holding the system or its data; physical access is addressed by its providers (the carve-out method) and monitored under CC9.2"
+  },
+  {
+   "framework": "soc2_tsc",
+   "ids": [
+    "CC6.5"
+   ],
+   "when": {
+    "any": [
+     "hardware.org_managed",
+     "endpoints.devices",
+     "media.physical"
+    ]
+   },
+   "why": "the organization disposes of no equipment or media that held the system's data"
+  },
+  {
+   "framework": "soc2_tsc",
+   "ids": [
+    "A1.*"
+   ],
+   "when": "service.availability_commitment",
+   "why": "the organization has made no availability commitment, so the Availability category is not in scope"
+  },
+  {
+   "framework": "soc2_tsc",
+   "ids": [
+    "C1.*"
+   ],
+   "when": "data.confidential",
+   "why": "the system holds no information committed to be kept confidential, so the Confidentiality category is not in scope"
+  },
+  {
+   "framework": "soc2_tsc",
+   "ids": [
+    "PI1.*"
+   ],
+   "when": "processing.for_others",
+   "why": "the system processes nothing on others' behalf, so the Processing Integrity category is not in scope"
+  },
+  {
+   "framework": "soc2_tsc",
+   "ids": [
+    "P*"
+   ],
+   "when": "privacy.commitments",
+   "why": "the organization has made no privacy commitments for a SOC 2 report to cover, so the Privacy category is not in scope"
+  },
+  {
+   "framework": "hipaa_security_rule",
+   "ids": [
+    "*"
+   ],
+   "when": "always"
+  },
+  {
+   "framework": "hipaa_security_rule",
+   "ids": [
+    "164.308(a)(3)(ii)(B)",
+    "164.308(a)(3)(ii)(C)"
+   ],
+   "when": {
+    "any": [
+     "people.hired",
+     "people.others_have_access"
+    ]
+   },
+   "why": "nobody besides a sole owner has access to the system, and nobody is brought on or let go"
+  },
+  {
+   "framework": "hipaa_security_rule",
+   "ids": [
+    "164.308(a)(4)(ii)(A)"
+   ],
+   "when": "hipaa.clearinghouse",
+   "why": "the organization is not part of a health care clearinghouse"
+  },
+  {
+   "framework": "hipaa_security_rule",
+   "ids": [
+    "164.308(b)(1)",
+    "164.308(b)(3)",
+    "164.314(a)(1)",
+    "164.314(a)(2)(i)",
+    "164.314(a)(2)(ii)",
+    "164.314(a)(2)(iii)"
+   ],
+   "when": "vendors.handle_data",
+   "why": "no other company creates, receives, keeps or sends the system's data, so there is no business associate"
+  },
+  {
+   "framework": "hipaa_security_rule",
+   "ids": [
+    "164.314(b)(1)",
+    "164.314(b)(2)"
+   ],
+   "when": "hipaa.group_health_plan",
+   "why": "the organization is not a group health plan or a plan sponsor"
+  },
+  {
+   "framework": "hipaa_security_rule",
+   "ids": [
+    "164.310(a)(1)",
+    "164.310(a)(2)(i)",
+    "164.310(a)(2)(ii)",
+    "164.310(a)(2)(iii)",
+    "164.310(a)(2)(iv)"
+   ],
+   "when": "facility.controlled",
+   "why": "the organization runs no premises holding the system or its data; its providers' facilities are theirs to protect"
+  },
+  {
+   "framework": "hipaa_security_rule",
+   "ids": [
+    "164.310(b)",
+    "164.310(c)"
+   ],
+   "when": "endpoints.devices",
+   "why": "nobody uses computers or phones to run the system"
+  },
+  {
+   "framework": "hipaa_security_rule",
+   "ids": [
+    "164.312(a)(2)(iii)"
+   ],
+   "when": {
+    "any": [
+     "endpoints.devices",
+     "auth.users"
+    ]
+   },
+   "why": "nobody signs in to the system or administers it from a device"
+  },
+  {
+   "framework": "hipaa_security_rule",
+   "ids": [
+    "164.310(d)(1)",
+    "164.310(d)(2)(i)",
+    "164.310(d)(2)(ii)",
+    "164.310(d)(2)(iii)",
+    "164.310(d)(2)(iv)"
+   ],
+   "when": {
+    "any": [
+     "media.physical",
+     "endpoints.devices",
+     "hardware.org_managed"
+    ]
+   },
+   "why": "the system's data never sits on media, devices or hardware the organization handles"
+  },
+  {
+   "framework": "iso_42001",
+   "ids": [
+    "*"
+   ],
+   "when": "always"
+  },
+  {
+   "framework": "iso_42001",
+   "ids": [
+    "A.5.4",
+    "A.5.5"
+   ],
+   "when": "ai.in_product",
+   "why": "the organization deploys no AI system of its own to people; AI is used only to build or run the system, so impacts on individuals and society are the AI vendor's to assess"
+  },
+  {
+   "framework": "iso_42001",
+   "ids": [
+    "A.7.*"
+   ],
+   "when": "ai.data_for_ai",
+   "why": "the organization prepares no data for training, evaluating or grounding an AI model"
+  },
+  {
+   "framework": "iso_42001",
+   "ids": [
+    "A.6.*",
+    "A.8.*",
+    "A.10.4"
+   ],
+   "when": "ai.in_product",
+   "why": "the system includes no AI of its own for others to use; AI is used only to build or run it, so the AI system life cycle and the information owed to its users are not the organization's"
+  },
+  {
+   "framework": "iso_42001",
+   "ids": [
+    "A.6.2.5",
+    "A.6.2.6",
+    "A.6.2.8"
+   ],
+   "when": {
+    "any": [
+     "ai.in_product",
+     "ai.agent_operations"
+    ]
+   },
+   "why": "the organization deploys no AI system or agent of its own"
+  },
+  {
+   "framework": "nist_ai_rmf",
+   "ids": [
+    "*"
+   ],
+   "when": "always"
+  },
+  {
+   "framework": "nist_ai_rmf",
+   "ids": [
+    "MEASURE 2.1",
+    "MEASURE 2.2",
+    "MEASURE 2.3",
+    "MEASURE 2.4",
+    "MEASURE 2.5",
+    "MEASURE 2.8",
+    "MEASURE 2.9",
+    "MEASURE 2.10",
+    "MEASURE 2.11",
+    "MEASURE 2.12",
+    "MEASURE 2.13"
+   ],
+   "when": "ai.in_product",
+   "why": "the organization deploys no AI system of its own; evaluating a model's performance, fairness, explainability and similar characteristics is the AI vendor's work, and only security and safety (MEASURE 2.6, 2.7) remain the organization's"
+  }
+ ]
+}

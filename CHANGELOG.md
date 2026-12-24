@@ -3,6 +3,113 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.11.0] — 2026-12-24
+
+**Protocol 0.4.0, validator 0.10.0.** The crosswalk's mappings are unchanged (0.5.0; only its
+`protocol_version` moves). Every run now starts by reading the system to see what is in use,
+works out which framework requirements apply to it, and lists every one of them from the first
+run. Adopters should re-run: §4a of the report is new, and it asks questions only you can
+answer.
+
+**Added — discovery (`catalog/discovery.json`, `tools/discover.py`).** 32 facts about a system.
+Each fact is either:
+- detected from the files git tracks (as they are in the working copy), from package
+  manifests (npm, PyPI including `requirements/` folders, Go, Ruby, Maven, Gradle including
+  version catalogs, NuGet, Composer, Cargo, Dart, Elixir, Swift), from git history (bot and
+  vendor identities only, so a person called Claude or Devin is not an agent), or from the
+  scope file;
+- derived from other facts; or
+- answered by a person in the scope file's new `facts`, with a reason.
+
+Weak signals, such as a JWT library for sign-in or a general ML library for AI, are *hints*:
+shown beside the question, never decisive. Nothing found means unknown, never false.
+Every detection cites the path and line, or the commit, never the text it matched.
+
+Discovery protects itself against a hostile repository:
+- It skips symbolic links, submodules, binaries, files over 2 MB and odd file names, and
+  manifests it cannot parse, and counts each kind.
+- A folder with no tracked files is read whole, and the record says so.
+- It matches path patterns without backtracking, so a hostile exclusion pattern cannot stall
+  it.
+- It executes no file from the target, and runs git there with the file-system monitor off.
+- It does not count a copy of the toolkit's own discovery files as evidence, from this or any
+  other Baseline version. The check scripts that scan for AI libraries and data stores now
+  skip those copies too.
+
+**Added — applicability (`catalog/applicability.json`, `tools/applicability.py`).** One rule
+decides each of 603 requirements, from the facts. That is every requirement the list counts
+(for SP 800-53, the moderate baseline's base controls) plus SOC 2's optional categories. A
+whole framework can turn on a fact: HIPAA on electronic protected health information, and ISO
+42001 and the AI RMF on AI being part of the system or of how it is built or run. SP 800-53,
+SP 800-171, ISO 27001 and SOC 2's common criteria are reported for every system as references,
+and the report says so.
+
+Each requirement comes out in one of five states:
+- checked;
+- scoped out (it applies, but every control that would test it is declared not applicable;
+  it is never counted as checked);
+- no check yet, naming the planned control;
+- not applicable, with the rule's reason;
+- waiting on a question.
+
+A question is asked when its answer, with every fact that follows from it worked out again,
+changes at least one requirement, and it lists those requirements. `ai.in_use` is asked
+through its sources, and a question about a framework's details waits until whether the
+framework applies is answered. Every requirement that waits on a fact has a question that can
+settle it; the self-test checks this. The record also lists:
+- controls declared not applicable although a fact that is true brings in a requirement only
+  they test;
+- requirements that newly apply, no longer apply, or are no longer listed since the previous
+  record;
+- every answer that contradicts a detection or a derivation;
+- every per-requirement override (new `requirement_overrides`, with a reason).
+
+`tools/applicability.py --check` fails when a requirement has no rule, a rule decides nothing
+or names an unknown fact, an expression is malformed, or a detector cannot compile.
+
+**Protocol 0.4.0, §3.10 and conformance item 19.** An implementation must:
+- work out from the system's facts which requirements apply;
+- never treat an unknown fact as false;
+- cite where each detected fact was found, without copying it;
+- list every requirement that applies, and say whether it is tested, scoped out or not yet
+  tested;
+- report a scoped-out control that a true fact contradicts;
+- show every contradicting answer and every override, with its reason.
+
+**Validator 0.10.0.** Writes `applicability` into the artifact and §4a into the report. §4
+notes any framework that does not apply. Text from the scope file and the target is escaped,
+so it cannot inject HTML or Markdown into the report. If applicability cannot be worked out,
+the record says it does not conform to §3.10, and the validator exits non-zero unless run with
+`--fail-on never`. The scope schema gains `facts`, `requirement_overrides` and
+`discovery_exclude`; the artifact schema gains `applicability`. OSCAL output does not carry
+applicability yet.
+
+**Self-test gate 19** (`tools/selftest_discovery.py`): 127 cases. They cover:
+- every detector and manifest format;
+- hostile targets: links, binaries, large files, deep nesting, a byte-order mark, odd file
+  names, a stalling pattern, a fake credential on a matched line, a vendored catalog from this version or another;
+- people named like agents;
+- answers and overrides without reasons, and answers that contradict a derivation;
+- three-valued logic and rule precedence;
+- scoped-out requirements and conflicts;
+- changes since the previous record;
+- report escaping;
+- that no requirement waits on a question nobody is asked.
+
+18 mutations, each removing a guard, are all caught. Two independent reviews of the first
+draft, and a third of the fixes, found the problems these cases now hold fixed.
+
+**The Foundation's own record.** Discovery finds that AI agents write the Foundation's code,
+so ISO 42001 and the AI RMF apply. The maintainer answered the Foundation's 20 questions (in
+`baseline-scope.json` → `facts`) and brought BL-AI-01 (AI inventory) and BL-AI-06 (AI
+suppliers) into scope. Their not-applicable claims said no agent was in scope and no AI
+service was a supplier, and both were wrong. BL-AI-01 is not tested yet: its check looks for AI
+client libraries in the code, and the agents work from outside it, so it cannot tell. A later
+release lets it use discovery's finding. BL-AI-06 waits on the maintainer's attestation. BL-AI-02, 04, 05, 08 and 10 stay scoped out
+and are flagged in §4a.3, until a later release decides how agent-only use is tested. Some
+general requirements (800-53 SA-9, SI-12, CM-4 and others) are mapped only through BL-AI
+controls. They show as scoped out until later releases map them to their general controls.
+
 ## [0.10.0] — 2026-12-24
 
 **Crosswalk 0.5.0, validator 0.9.0.** Protocol 0.3.0 is unchanged. Baseline now knows every

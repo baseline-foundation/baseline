@@ -1,6 +1,6 @@
 # The Baseline Protocol
 
-**Version 0.3.0 · 2026-12-24 · Status: draft for public comment**
+**Version 0.4.0 · 2026-12-24 · Status: draft for public comment**
 Published by the Baseline Foundation · <https://thebaselinefoundation.org>
 Licensed CC BY 4.0. Implementations are not required to be licensed to anyone.
 
@@ -128,6 +128,44 @@ answering truthfully, as every attestation does. Where nobody independent of the
 available to decide, as in an organization of one accountable person, the record MUST say
 so rather than imply a separation that does not exist; a decision by someone not independent
 of the work is still a decision, and stating the limit is what keeps it honest.
+
+3.10 **What applies to the system.** Before reporting results, an implementation MUST work
+out which requirements in each mapped framework apply to the system, from facts about what
+the system uses. The requirements decided are those the published requirements list counts
+(for SP 800-53, the moderate baseline's base controls), plus SOC 2's optional categories.
+
+- A fact is *detected* in the system itself, *answered* by a person in the scope file with a
+  written reason, or *derived* from other facts. Otherwise it is *unknown*. An unknown fact
+  MUST NOT be treated as false: the requirements it decides are reported as waiting on it,
+  and it is asked as a question whenever its answer, with every fact that follows from it
+  worked out again, would change at least one requirement. A fact defined as any of several
+  others MAY be asked through those others, and a question that only bears on a framework
+  whose own applicability is unknown MAY wait until that is answered; either way, every
+  requirement waiting on a fact MUST have a question asked that can settle it.
+- A detection MUST cite where it was found (a path and line, a commit, or a scope-file field)
+  and MUST NOT copy the text it matched.
+- A person's answer MAY contradict what was detected or derived. The record MUST show that
+  it does, and the reason given.
+- Each requirement then applies, does not apply (with the reason the deciding rule gives),
+  or waits on a question. A framework MAY be reported for every system as a reference, and
+  the record MUST say that it is a reference rather than an obligation.
+- The record MUST list every requirement that applies, and for each say whether a control
+  tests it, whether every control that would test it is scoped out, or whether no control
+  tests it yet. A requirement whose only controls are scoped out MUST NOT be counted as
+  tested.
+- Where a fact that is true brings in a requirement that only scoped-out controls test, the
+  record MUST say so: either the fact or the scoping claim is wrong.
+- The scope file MAY override the result for one requirement, with a written reason, and
+  the record MUST list every such override.
+- The record SHOULD say which requirements newly apply, or no longer apply, since the
+  previous record for the subject.
+
+The detectors and rules are published with the crosswalk (`catalog/discovery.json`,
+`catalog/applicability.json`). A requirement that no rule decides is a defect in the
+catalog, never a requirement that does not apply. Discovery can only see what is in the
+repository it reads; what it cannot see it asks about, and the record says what it read and
+skipped. An implementation that cannot work out applicability MUST say so in the record,
+which then does not conform to this section.
 
 ---
 
@@ -363,7 +401,7 @@ denotes Attested; the two-check mark denotes Certified.
 
 ## 9. Conformance
 
-An implementation conforms to Protocol 0.3.0 when it:
+An implementation conforms to Protocol 0.4.0 when it:
 
 1. resolves controls from a published catalog and states the crosswalk version used;
 2. distinguishes deterministic from judgment checks, and never converts one to the other;
@@ -394,10 +432,16 @@ An implementation conforms to Protocol 0.3.0 when it:
 16. records an attestation shown by role with no signatory record as inconclusive (§3.6);
 17. lists every attestation that declares it replaced an earlier one (§3.8), and keeps a
     finding's first-opened date when the record is regenerated while it is still open,
-    recording which previous record the date came from (§6.18); and
+    recording which previous record the date came from (§6.18);
 18. fails a check whose security event register records anyone but a human as having
     assessed or closed an event, and records as inconclusive an attestation whose
-    `attester_kind` is anything but `human` (§3.9).
+    `attester_kind` is anything but `human` (§3.9); and
+19. works out from the system's facts which requirements apply, never treats an unknown
+    fact as false, cites where each detected fact was found without copying it, lists every
+    requirement that applies and whether it is tested, scoped out or not yet tested, never
+    counts a requirement whose only controls are scoped out as tested, reports a scoped-out
+    control that a true fact contradicts, and shows every answer that contradicts a
+    detection or derivation and every per-requirement override, each with its reason (§3.10).
 
 ---
 
