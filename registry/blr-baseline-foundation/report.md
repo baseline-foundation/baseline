@@ -9,12 +9,12 @@ Baseline Protocol 0.3.0 · crosswalk 0.5.0 (seed) · validator 0.9.0
 | Subject | baseline |
 | Boundary | The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from. |
 | Repository | https://github.com/baseline-foundation/baseline |
-| Commit assessed | `2ac5b2d2a6d7524da617dc44e35cf21728a2c956` |
+| Commit assessed | `a353e16d41ec17a61ab3ba364c49963e0816717b` |
 | Coverage | point-in-time as at 2026-12-24 |
 | Executed by | self-hosted |
 | Verification tier | attested |
-| Run | 2026-12-24T16:27:18+00:00 → 2026-12-24T16:27:21+00:00 |
-| Finding dates carried from | `artifact.json`, run finished 2026-12-24T15:02:48, sha256 `14aab4c0d40a15b6…` |
+| Run | 2026-12-24T16:56:47+00:00 → 2026-12-24T16:56:50+00:00 |
+| Finding dates carried from | `artifact.json`, run finished 2026-12-24T16:27:21, sha256 `108a6487deead406…` |
 
 **Independence.** Execution and reporting were controlled by the assessed organization. This record supports the Attested tier only and carries no independence claim.
 
@@ -53,7 +53,7 @@ The checks also do not search binary, empty or untracked files, submodules or hi
 | HIPAA Security Rule, 45 CFR Part 164 Subpart C | 20 | 10 | 7 | 3 |
 | ISO/IEC 27001:2022 Annex A | 31 | 13 | 9 | 9 |
 | ISO/IEC 42001:2023 Annex A (AI management) | 20 | 7 | 0 | 13 |
-| NIST SP 800-171 Rev. 3 | 27 | 12 | 9 | 6 |
+| NIST SP 800-171 Rev. 3 | 27 | 11 | 10 | 6 |
 | NIST SP 800-53 Rev. 5 | 65 | 17 | 28 | 20 |
 | NIST AI Risk Management Framework 1.0 | 22 | 6 | 1 | 15 |
 | AICPA Trust Services Criteria (SOC 2) | 23 | 8 | 8 | 7 |
@@ -142,7 +142,7 @@ Not implemented. The automated controls are the self-test on every pull request,
 
 **BL-CA-02 — The system is assessed and open findings are tracked to closure**  
 Status: partial · Responsible role: Maintainer  
-Partially implemented. The Foundation is assessed by the reference validator on every change to main and weekly, and the record is published with each release; every open finding has an owner and a due date, and the check reads the last published record. No one independent of the work has reviewed the Foundation's security: the reviews of each release are by separate AI agents, which are not independent of the organization that runs them.
+Partially implemented. The reference validator assesses the Foundation on every change to main and weekly in CI, against the last published record, which is committed in the repository and regenerated with each release; every open finding in it has an owner and a due date. No one independent of the work has reviewed the Foundation's security: the reviews of each release are by separate AI agents, which are not independent of the organization that runs them.
 
 **BL-CM-01 — A baseline configuration exists and is version controlled**  
 Status: implemented · Responsible role: Maintainer · Components: reference-tooling, specification, site  
@@ -194,7 +194,7 @@ Three policies are published, version controlled and approved by the maintainer 
 
 **BL-PL-02 — A policy and procedures cover every control family**  
 Status: partial · Responsible role: Maintainer  
-Partially implemented. evidence/policy-index.json maps each of the 18 SP 800-53 control families to its policy and procedures and records the maintainer's approval. Three families are covered: incident response (SECURITY.md), configuration management (CONTRIBUTING.md) and system development (CONTRIBUTING.md and AI-USE.md). Four do not apply and say why: physical, maintenance, media and personnel. The other eleven have no policy yet; the check lists them, and that list is the work still to do.
+Partially implemented. evidence/policy-index.json maps each of the 18 control families in SP 800-53's moderate baseline to its policy and procedures, with the maintainer's approval, or says why the family does not apply. Two families have a policy: incident response (SECURITY.md, which covers reporting and the security event register but not yet containment, recovery or notification) and system development (CONTRIBUTING.md and AI-USE.md, which cover how the tooling is built but not how services are acquired). Four do not apply and say why: physical, maintenance, media and personnel. The other twelve have no policy yet; the check lists them, and that list is the work still to do.
 
 **BL-PL-03 — The system security plan states every control**  
 Status: implemented · Responsible role: Maintainer  
@@ -340,10 +340,10 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `03.12.03` | Exception | BL-CA-01 | E-015 |
 | `03.13.08` | Undetermined (not tested) | BL-SC-01, BL-SC-02 | E-018, E-038 |
 | `03.13.10` | Undetermined (not tested) | BL-SC-02 | E-018 |
-| `03.13.11` | Undetermined (not tested) | BL-SC-01 | E-038 |
+| `03.13.11` | Undetermined (not tested) | BL-SC-01, BL-SC-02 | E-018, E-038 |
 | `03.14.01` | Exception | BL-SI-01 | E-033 |
 | `03.14.06` | Exception | BL-AU-02 | E-025 |
-| `03.15.01` | Satisfied | BL-PL-01 | E-030 |
+| `03.15.01` | Exception | BL-PL-01, BL-PL-02 | E-030, E-031 |
 | `03.15.02` | Satisfied | BL-PL-01, BL-PL-03 | E-030, E-036 |
 
 ### 4.5 NIST SP 800-53 Rev. 5
@@ -513,7 +513,7 @@ Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(6)(ii); ISO/I
 Remediation due 2027-03-24 (90 days, moderate severity). Owner: Maintainer.
 
 **F-008 — A policy and procedures cover every control family**  
-Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.316(b)(2)(ii), 164.316(b)(2)(iii); NIST SP 800-53 Rev. 5: AC-1, AT-1, AU-1, CA-1, CM-1, CP-1, IA-1, IR-1, MA-1, MP-1, PE-1, PS-1, RA-1, SA-1, SC-1, SI-1, SR-1.  
+Affects HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.316(b)(2)(ii), 164.316(b)(2)(iii); NIST SP 800-171 Rev. 3: 03.15.01; NIST SP 800-53 Rev. 5: AC-1, AT-1, AU-1, CA-1, CM-1, CP-1, IA-1, IR-1, MA-1, MP-1, PE-1, PS-1, RA-1, SA-1, SC-1, SI-1, SR-1.  
 Remediation due 2027-03-24 (90 days, moderate severity). Owner: Maintainer.
 
 ## 5a. Dated evidence and replaced attestations
@@ -538,44 +538,44 @@ Every status above resolves to a row here. Hashes are of the captured content at
 
 | ID | Type | Source | Collected | SHA-256 | Supports |
 |---|---|---|---|---|---|
-| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-24T16:27:18 | `440fe9e194460fca…` | chk-access-review-recorded |
-| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-24T16:27:18 | `5223d335b8402bd7…` | chk-ai-acceptable-use |
-| E-003 | note | `validator` | 2026-12-24T16:27:18 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
-| E-004 | note | `validator` | 2026-12-24T16:27:18 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
-| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-24T16:27:18 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
-| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-24T16:27:18 | `50c8ab2788a50b5b…` | chk-ai-keys-not-in-source |
-| E-007 | note | `validator` | 2026-12-24T16:27:18 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
-| E-008 | command-output | `bash tools/checks/assessment_current.sh` | 2026-12-24T16:27:18 | `03ce75e26b6ea9a9…` | chk-assessment-current |
-| E-009 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-24T16:27:18 | `9fd7f348950514d1…` | chk-audit-logging-configured |
-| E-010 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-24T16:27:19 | `be21bb4a1be1a1cc…` | chk-authorization-enforced |
-| E-011 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-24T16:27:19 | `f988987932445fbb…` | chk-authorization-enforced |
-| E-012 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-24T16:27:19 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
-| E-013 | attestation | `attestations/chk-branch-protection.json` | 2026-12-24T16:27:19 | `36ad8d8e207ff923…` | chk-branch-protection |
-| E-014 | command-output | `bash tools/checks/code_analysis.sh` | 2026-12-24T16:27:19 | `b4739a543f37a006…` | chk-code-analysis |
-| E-015 | command-output | `bash tools/checks/control_heartbeats.sh` | 2026-12-24T16:27:19 | `cb8483005f842601…` | chk-control-heartbeats |
-| E-016 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-24T16:27:19 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
-| E-017 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-24T16:27:19 | `a2c2cbe27228a723…` | chk-dependency-scan |
-| E-018 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-24T16:27:19 | `a92368777bb27542…` | chk-encryption-at-rest |
-| E-019 | attestation | `attestations/chk-event-closure-evidence.json` | 2026-12-24T16:27:19 | `a2ce0abdf2af32a5…` | chk-event-closure-evidence |
-| E-020 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-24T16:27:19 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
-| E-021 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-24T16:27:19 | `ada0aa0c9ea01e86…` | chk-iac-present |
-| E-022 | note | `validator` | 2026-12-24T16:27:19 | `3e9c7e670bd59571…` | chk-independent-review |
-| E-023 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-24T16:27:19 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
-| E-024 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-24T16:27:20 | `bd39132f3df26dce…` | chk-least-functionality |
-| E-025 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-24T16:27:20 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
-| E-026 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-24T16:27:20 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
-| E-027 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-24T16:27:20 | `4e644d32626fdcfe…` | chk-mfa-enforced |
-| E-028 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-24T16:27:20 | `6a75291060913038…` | chk-model-registry-versioned |
-| E-029 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-24T16:27:21 | `f430bcd4b4935eb2…` | chk-no-secrets-in-repo |
-| E-030 | attestation | `attestations/chk-policy-approved.json` | 2026-12-24T16:27:21 | `6d811af3f14cf61f…` | chk-policy-approved |
-| E-031 | command-output | `bash tools/checks/policy_coverage.sh` | 2026-12-24T16:27:21 | `35d18e36d5b5b14a…` | chk-policy-coverage |
-| E-032 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-24T16:27:21 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
-| E-033 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-24T16:27:21 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
-| E-034 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-24T16:27:21 | `82e0026ce2d94c52…` | chk-restore-test-evidence |
-| E-035 | command-output | `bash tools/checks/security_event_register.sh` | 2026-12-24T16:27:21 | `2f3f5c53432d0e5f…` | chk-security-event-register |
-| E-036 | command-output | `bash tools/checks/security_plan_complete.sh` | 2026-12-24T16:27:21 | `43170c8d85abf679…` | chk-security-plan-complete |
-| E-037 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-24T16:27:21 | `15313be48acc11bc…` | chk-shadow-ai-detection |
-| E-038 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-24T16:27:21 | `0dcede5f624fb269…` | chk-tls-minimum-version |
+| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-24T16:56:47 | `440fe9e194460fca…` | chk-access-review-recorded |
+| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-24T16:56:47 | `5223d335b8402bd7…` | chk-ai-acceptable-use |
+| E-003 | note | `validator` | 2026-12-24T16:56:47 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
+| E-004 | note | `validator` | 2026-12-24T16:56:47 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
+| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-24T16:56:47 | `ed3ed9962702f3c2…` | chk-ai-inventory-present |
+| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-24T16:56:48 | `50c8ab2788a50b5b…` | chk-ai-keys-not-in-source |
+| E-007 | note | `validator` | 2026-12-24T16:56:48 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
+| E-008 | command-output | `bash tools/checks/assessment_current.sh` | 2026-12-24T16:56:48 | `a9a3d401d76c2e95…` | chk-assessment-current |
+| E-009 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-24T16:56:48 | `9fd7f348950514d1…` | chk-audit-logging-configured |
+| E-010 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-24T16:56:48 | `e8348e98a7fa09b4…` | chk-authorization-enforced |
+| E-011 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-24T16:56:48 | `f988987932445fbb…` | chk-authorization-enforced |
+| E-012 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-24T16:56:48 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
+| E-013 | attestation | `attestations/chk-branch-protection.json` | 2026-12-24T16:56:48 | `36ad8d8e207ff923…` | chk-branch-protection |
+| E-014 | command-output | `bash tools/checks/code_analysis.sh` | 2026-12-24T16:56:48 | `a46106da97b5cfbb…` | chk-code-analysis |
+| E-015 | command-output | `bash tools/checks/control_heartbeats.sh` | 2026-12-24T16:56:48 | `cb8483005f842601…` | chk-control-heartbeats |
+| E-016 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-24T16:56:48 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
+| E-017 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-24T16:56:49 | `a2c2cbe27228a723…` | chk-dependency-scan |
+| E-018 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-24T16:56:49 | `a92368777bb27542…` | chk-encryption-at-rest |
+| E-019 | attestation | `attestations/chk-event-closure-evidence.json` | 2026-12-24T16:56:49 | `a2ce0abdf2af32a5…` | chk-event-closure-evidence |
+| E-020 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-24T16:56:49 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
+| E-021 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-24T16:56:49 | `ada0aa0c9ea01e86…` | chk-iac-present |
+| E-022 | note | `validator` | 2026-12-24T16:56:49 | `3e9c7e670bd59571…` | chk-independent-review |
+| E-023 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-24T16:56:49 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
+| E-024 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-24T16:56:49 | `bd39132f3df26dce…` | chk-least-functionality |
+| E-025 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-24T16:56:49 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
+| E-026 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-24T16:56:49 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
+| E-027 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-24T16:56:49 | `4e644d32626fdcfe…` | chk-mfa-enforced |
+| E-028 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-24T16:56:49 | `6a75291060913038…` | chk-model-registry-versioned |
+| E-029 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-24T16:56:50 | `f430bcd4b4935eb2…` | chk-no-secrets-in-repo |
+| E-030 | attestation | `attestations/chk-policy-approved.json` | 2026-12-24T16:56:50 | `6d811af3f14cf61f…` | chk-policy-approved |
+| E-031 | command-output | `bash tools/checks/policy_coverage.sh` | 2026-12-24T16:56:50 | `d3d904aa2a9469b2…` | chk-policy-coverage |
+| E-032 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-24T16:56:50 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
+| E-033 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-24T16:56:50 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
+| E-034 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-24T16:56:50 | `82e0026ce2d94c52…` | chk-restore-test-evidence |
+| E-035 | command-output | `bash tools/checks/security_event_register.sh` | 2026-12-24T16:56:50 | `2f3f5c53432d0e5f…` | chk-security-event-register |
+| E-036 | command-output | `bash tools/checks/security_plan_complete.sh` | 2026-12-24T16:56:50 | `43170c8d85abf679…` | chk-security-plan-complete |
+| E-037 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-24T16:56:50 | `15313be48acc11bc…` | chk-shadow-ai-detection |
+| E-038 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-24T16:56:50 | `0dcede5f624fb269…` | chk-tls-minimum-version |
 
 ### 6.1 Test detail
 
@@ -635,11 +635,11 @@ Objective: For every third-party model or AI service in the inventory, has it be
 
 **chk-assessment-current** — The system was assessed recently and its open findings are tracked  
 Method: Test · Controls: BL-CA-02 · Result: pass · Evidence: E-008  
-Objective: A previous Baseline artifact for the same subject, finished no more than 92 days before this run and not in the future, in which every open finding has an owner (not unassigned), an opened date and a due date that has not passed, or a non-empty deviation list. Malformed input fails.  
+Objective: A previous Baseline artifact for the same subject (protocol and validator versions, checks and controls present), committed in the assessed repository and unchanged since, whose subject.commit is in the repository's history (a shallow clone leaves this undecided: inconclusive), finished no more than 92 days before this run and not in the future. Every finding's state is exactly open or closed. Every open finding names a control the record shows as an exception, has an owner (not unassigned), an opened date and a due date no earlier than it and within 366 days of it, and is not past due unless it carries a deviation with a justification, a declared_by and an expiry not yet passed. Malformed input fails.  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/assessment_current.sh"  (exit 0)
-PASS: assessed 0 day(s) ago; 7 open finding(s), each with an owner and a due date not yet passed (or an accepted deviation)
+PASS: assessed 0 day(s) ago (registry/blr-baseline-foundation/artifact.json, committed); 8 open finding(s), each with an owner and a due date not yet passed (or an unexpired, accepted deviation)
 ```
 
 **chk-audit-logging-configured** — Security-relevant events are logged with actor, action, object and time  
@@ -691,7 +691,7 @@ Objective: An analyser is configured: a Semgrep, CodeQL, Bandit, gosec or SonarQ
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/code_analysis.sh"  (exit 0)
-PASS: code analysed by Bandit, ShellCheck; results at evidence/code-analysis.sarif.json: 0 open finding(s), 126 suppressed, each with a justification
+PASS: code analysed by Bandit, ShellCheck; results at evidence/code-analysis.sarif.json: 0 open finding(s), 138 suppressed, each with a justification
 (open findings are remediated under BL-SI-01; the report's age is checked by the validator)
 ```
 
@@ -851,16 +851,16 @@ Cited: {'description': "SECURITY.md: vulnerability reporting, the project's posi
 
 **chk-policy-coverage** — A policy and procedures cover every control family  
 Method: Test · Controls: BL-PL-02 · Result: fail · Evidence: E-031  
-Objective: evidence/policy-index.json has reviewed_at (a time with a time-zone offset, not in the future), optional review_months (1 to 24, default 12), and families with exactly the 18 SP 800-53 family codes (AC AT AU CA CM CP IA IR MA MP PE PL PS RA SA SC SI SR). Each family has either a not_applicable reason of at least 20 characters, or documents (files committed in the repository and unchanged since, or https addresses with a real host name and no credentials), approved_on (a date not in the future and within review_months) and approved_by (kind exactly human, with a role that is one of the scope file's roles when it lists any). Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/policy-index.json has reviewed_at (a time with a time-zone offset, not in the future), optional review_months (1 to 24, default 12), and families with exactly the 18 SP 800-53 family codes (AC AT AU CA CM CP IA IR MA MP PE PL PS RA SA SC SI SR). Each family has either a not_applicable reason of at least 20 characters, or documents (files committed in the repository and unchanged since, or https addresses with a real host name and no credentials), approved_on (a date no later than tomorrow, UTC, and within review_months) and approved_by (kind exactly human, with a role matching the id or title of one of the scope file's roles when the scope file lists any; roles that are not a list fail). Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/policy_coverage.sh"  (exit 1)
-FAIL: 11 problem(s) in the policy index:
+FAIL: 12 problem(s) in the policy index:
   AC: missing; list its policy and procedures, or say why it does not apply
   AT: missing; list its policy and procedures, or say why it does not apply
   AU: missing; list its policy and procedures, or say why it does not apply
   CA: missing; list its policy and procedures, or say why it does not apply
-  CP: missing; list its policy and procedures, or say why it does not apply
+  CM: missing; list its policy and procedures, or say why it does not apply
 ```
 
 **chk-prompts-version-controlled** — System prompts and AI configuration are version controlled  
@@ -898,7 +898,7 @@ PASS: 2 security event(s) in evidence/security-events.json: 1 closed by a record
 
 **chk-security-plan-complete** — The system security plan states every control  
 Method: Test · Controls: BL-PL-03 · Result: pass · Evidence: E-036  
-Objective: The scope file (baseline-scope.json, or the --scope given) has a boundary of at least 20 characters; system.sensitivity of low, moderate or high, or system.impact_level giving all three security objectives; at least one component (each named) and one role (each with an id). Every control in the crosswalk has either an implementation entry (statement of at least 20 characters, a status, and a responsible_role that is one of the roles) or a not-applicable reason of at least 20 characters; both are allowed only when the statement's status is not-applicable, and that status needs the reason (Protocol §6.15). No control is stated that the crosswalk does not have. Malformed input fails.  
+Objective: The scope file (baseline-scope.json, or the --scope given, which fails if it does not exist) has a boundary of at least 20 characters; system.sensitivity of low, moderate or high, or system.impact_level giving all three security objectives; at least one component (each named) and one role (each with an id). Every control in the crosswalk has either an implementation entry (statement of at least 20 characters, a status, and a responsible_role that is one of the roles) or a not-applicable reason of at least 20 characters; both are allowed only when the statement's status is not-applicable, and that status needs the reason (Protocol §6.15). No control is stated that the crosswalk does not have. Malformed input fails.  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/security_plan_complete.sh"  (exit 0)
