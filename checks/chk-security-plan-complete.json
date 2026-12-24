@@ -1,0 +1,21 @@
+{
+  "id": "chk-security-plan-complete",
+  "title": "The system security plan states every control",
+  "kind": "deterministic",
+  "controls": [
+    "BL-PL-03"
+  ],
+  "severity": "moderate",
+  "description": "The scope file is the system security plan, and the validator emits it as an OSCAL SSP. The check reads the scope file the run uses against the crosswalk the run uses: a boundary, a categorization, components and roles, and for every control an implementation statement with an owner or a not-applicable reason. It reads what the plan says, not whether it is true; the other checks test that.",
+  "run": {
+    "command": "bash \"$BASELINE_HOME/tools/checks/security_plan_complete.sh\"",
+    "requires": [
+      "python3"
+    ],
+    "timeout_seconds": 60
+  },
+  "evidence": {
+    "expect": "The scope file (baseline-scope.json, or the --scope given, which fails if it does not exist) has a boundary of at least 20 characters; system.sensitivity of low, moderate or high, or system.impact_level giving all three security objectives; at least one component (each named) and one role (each with an id). Every control in the crosswalk has either an implementation entry (statement of at least 20 characters, a status, and a responsible_role that is one of the roles) or a not-applicable reason of at least 20 characters; both are allowed only when the statement's status is not-applicable, and that status needs the reason (Protocol §6.15). No control is stated that the crosswalk does not have. Malformed input fails.",
+    "cite": "command-output"
+  }
+}

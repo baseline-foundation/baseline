@@ -1,0 +1,18 @@
+{
+  "check": "chk-independent-review",
+  "answer": "no",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-24",
+  "evidence": [
+    {
+      "description": "The release notes for 0.9.0 and 0.10.0, which describe the reviews each release received: two review passes by AI agents separate from the one that wrote the code, with every finding fixed before release. These are the Foundation's own tools, so they are not independent of it.",
+      "location": "CHANGELOG.md",
+      "collected_on": "2026-12-24"
+    }
+  ],
+  "scope_note": "No person independent of the Foundation has reviewed its security. Reviews so far are by AI agents the Foundation runs, which Protocol 0.3.0 \u00a73.9 and this check do not count as independent. A qualified assessor's review is a 1.0 criterion.",
+  "expires": "2027-06-30",
+  "attester_kind": "human"
+}

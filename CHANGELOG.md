@@ -3,6 +3,105 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.10.0] — 2026-12-24
+
+**Crosswalk 0.5.0, validator 0.9.0.** Protocol 0.3.0 is unchanged. Baseline now knows every
+requirement in the seven frameworks it maps, and checks that it does. This release also
+ships the first three controls from that audit. Adopters should re-run: three controls are
+new, and BL-CA-02 fails on a first run until a previous record is committed.
+
+**Added — every framework requirement, and where it stands.** `catalog/requirements.json`
+lists every requirement in SP 800-53 r5 (from NIST's OSCAL catalog and moderate baseline),
+SP 800-171 r3 (from NIST's OSCAL catalog), ISO/IEC 27001 and 42001 Annex A, the SOC 2
+criteria, the HIPAA Security Rule and the AI RMF. Each one not yet mapped has a planned home:
+the control meant to take it, and whether that control can check it by script, needs a
+person's answer, or is organizational. `tools/coverage.py` writes `catalog/coverage.json`.
+The self-test fails when:
+- a mapping points at a requirement that does not exist or was withdrawn (it names what
+  replaced it, from NIST's catalogs);
+- a requirement has no mapping and no plan, or is mapped but still carries a plan;
+- a requirement is planned for a control that now exists but does not map it;
+- a framework's list, its counted requirements or its withdrawn ones do not match the
+  numbers its source has, pinned in the tool, so a deleted requirement or a changed flag is
+  caught.
+
+Coverage at this release, of the requirements counted:
+
+| Framework | Mapped |
+|---|---|
+| SP 800-53 moderate | 57 of 177 |
+| SP 800-171 r3 | 27 of 97 |
+| ISO 27001 | 31 of 93 |
+| SOC 2 common criteria | 20 of 33 |
+| HIPAA (incl. §164.314) | 20 of 65 |
+| ISO 42001 | 20 of 38 |
+| AI RMF | 22 of 72 |
+
+How it is counted, and what is still to verify: `catalog/coverage-notes.md`.
+
+**Fixed — a mapping to a withdrawn requirement.** BL-SC-02 mapped SP 800-171 r3 03.13.16,
+which r3 withdrew into 03.13.08. It now maps 03.13.08, and also 03.13.11. The new coverage
+check found it.
+
+**Added — three controls that read the organization's own record:**
+- **BL-PL-02, a policy and procedures cover every control family**
+  (`chk-policy-coverage`). It reads `evidence/policy-index.json`. Each of the 18 families in
+  SP 800-53's moderate baseline either has committed documents, approved by a human in a
+  scope-file role within the review cycle (12 months by default), or has a written reason it
+  does not apply. Maps AC-1 to SR-1, 800-171 03.15.01 and HIPAA 164.316(b)(2)(ii) and
+  (iii).
+- **BL-PL-03, the system security plan states every control**
+  (`chk-security-plan-complete`). It reads the scope file as the plan: boundary,
+  categorization, components and roles, and a statement with an owner or a reason for every
+  control in the crosswalk. Maps PL-2, PL-10, PL-11 and 800-171 03.15.02.
+- **BL-CA-02, the system is assessed and open findings are tracked to closure.**
+  `chk-assessment-current` reads the previous record. It must be a validator's record,
+  committed in the repository and unchanged, made from a commit that is an ancestor of HEAD,
+  and no more than 92 days old. It must hold an open finding for every exception it shows.
+  Every open finding must be owned and dated, due within a year of opening, and not past due
+  without an unexpired, accepted deviation. It cannot tell a hand-edited, committed record
+  from the validator's: history shows who committed it, and the Certified tier, run by an
+  independent party, rules it out.
+  `chk-independent-review` (judgment) asks whether anyone independent of the work has
+  reviewed the system in the last year; an AI agent's review does not count. Maps CA-2,
+  CA-2(1), CA-5, 800-171 03.12.01 and 03.12.02, ISO 27001 A.5.35 and A.5.36, SOC 2 CC4.2,
+  and HIPAA 164.308(a)(8).
+
+Mapping notes: `catalog/crosswalk-0.5.0-notes.md`. ADOPTING §4 and `evidence/README.md`
+cover the new files.
+
+**Changed — validator 0.9.0.**
+- It tells check scripts what the run is working from: `BASELINE_SCOPE` (the path given,
+  even if missing, so a mistyped `--scope` fails instead of falling back to another file),
+  `BASELINE_CROSSWALK`, `BASELINE_SUBJECT` and `BASELINE_PREVIOUS_ARTIFACT`.
+- It strips the runner's absolute paths (the target, the toolkit, the home folder) from
+  check output, only where it stands as a whole path (never inside a longer name or a URL),
+  before it enters the record, and records the previous record's path relative
+  to the target, so a published record never carries the machine's directory layout. Until
+  now an absolute `--previous` or `--out` was recorded as given.
+
+**Fixed — evidence checks in a subfolder.** A cited file changed since its commit could pass
+when the target was a subfolder of the repository, in this release's checks and in 0.9.0's
+security event register. Paths are now compared from the top of the repository. A
+repository with nothing committed now fails instead of being left undecided. This
+release's checks also compare a cited file's contents with the committed copy, so git's
+skip-worktree and assume-unchanged flags cannot hide an edit.
+
+**Changed — the Foundation's CI assesses itself as the record it publishes:** the same
+subject, the published record as `--previous`, and full history.
+
+Self-test gate 18: 96 cases and 13 mutations over the three checks, the coverage tool and the
+validator's new context, including every case two independent reviews found. Gate 17 gains
+the subfolder cases.
+
+**The Foundation's own record:**
+- BL-PL-02 is partial. Two families have a policy (incident response and development, both
+  with gaps the statement names) and four are scoped out; the other twelve are listed by the
+  check, as the policies still to write.
+- BL-PL-03 is implemented.
+- BL-CA-02 is partial: assessed on every change, but nobody independent of the work has
+  reviewed it.
+
 ## [0.9.0] — 2026-12-24
 
 **Protocol 0.3.0, crosswalk 0.4.0, validator 0.8.0.** One new control, BL-IR-02, and a new

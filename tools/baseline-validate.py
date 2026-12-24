@@ -41,7 +41,7 @@ import shutil
 import subprocess
 import sys
 
-VALIDATOR_VERSION = "0.8.0"
+VALIDATOR_VERSION = "0.9.0"
 OSCAL_TARGET = "1.2.3"
 
 # worst-wins ordering for check results
@@ -154,7 +154,43 @@ def natural_key(ref: str):
 
 # --------------------------------------------------------------------------- run
 
-def run_deterministic(check, target, baseline_home, output_paths=(), timeout_default=120):
+def resolve_subject(given, scope: dict, target: str) -> str:
+    """The subject this run is for, as a string; a scope subject that is not one is ignored with a
+    warning rather than crashing the run or being compared as something else."""
+    name = given or scope.get("subject")
+    if name is not None and not isinstance(name, str):
+        print(f"warning: ignoring a scope subject that is not text ({name!r})", file=sys.stderr)
+        name = None
+    return name or os.path.basename(target)
+
+
+def shown_path(path: str, target: str) -> str:
+    """A path as the record shows it: relative to the target when inside it, otherwise its file
+    name. The record must not carry the machine's directory layout."""
+    real, top = os.path.realpath(path), os.path.realpath(target)
+    if real == top or real.startswith(top + os.sep):
+        return os.path.relpath(real, top)
+    return os.path.basename(path)
+
+
+def strip_paths(text: str, target: str, baseline_home: str) -> str:
+    """Remove the runner's absolute paths from check output before it enters the record: a
+    published record must not carry the machine's directory layout (it can name a person or an
+    account). The target becomes '.', the toolkit '$BASELINE_HOME', the home folder '~'."""
+    pairs = [(os.path.realpath(target), "."), (os.path.abspath(target), "."),
+             (os.path.realpath(baseline_home), "$BASELINE_HOME"), (os.path.abspath(baseline_home), "$BASELINE_HOME"),
+             (os.path.expanduser("~"), "~")]
+    # Longest first, so a toolkit inside the home folder is named as the toolkit. A path is
+    # replaced only where it stands as a whole path: after the start, whitespace, a quote, a
+    # bracket, '=' or ':' that is not part of '://', and before the end, '/', whitespace or
+    # punctuation. /tmp/a is left alone inside /tmp/ab, and /root inside https://h.org/root.
+    for path, shown in sorted({p for p in pairs if p[0] and p[0] not in ("/", "~")}, key=lambda p: -len(p[0])):
+        pattern = r"(?:(?<=^)|(?<=[\s\"'`(\[=,])|(?<=(?<!:/):))" + re.escape(path) + r"(?=$|[/\s\"'`)\],:;.])"
+        text = re.sub(pattern, shown, text, flags=re.M)
+    return text
+
+
+def run_deterministic(check, target, baseline_home, output_paths=(), timeout_default=120, context=None):
     spec = check.get("run") or {}
     command = spec.get("command")
     if not command:
@@ -173,6 +209,10 @@ def run_deterministic(check, target, baseline_home, output_paths=(), timeout_def
         # checks skip them so a committed report does not become the next run's finding. The
         # list is printed in §1 of the report: an exclusion nobody can see is a hole.
         env["BASELINE_OUTPUT_PATHS"] = "\n".join(output_paths)
+        # What this run is working from, for checks that read the record itself (0.10.0):
+        # BASELINE_SCOPE, BASELINE_CROSSWALK, BASELINE_SUBJECT, and BASELINE_PREVIOUS_ARTIFACT
+        # (empty when there is no previous record or --no-previous was given).
+        env.update(context or {})
         proc = subprocess.run(["bash", "-c", command], cwd=target, env=env,
                               capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
@@ -180,8 +220,8 @@ def run_deterministic(check, target, baseline_home, output_paths=(), timeout_def
     except OSError as exc:
         return "inconclusive", [{"type": "note", "detail": f"could not execute: {exc}"}]
 
-    out = redact((proc.stdout or "").strip())
-    err = redact((proc.stderr or "").strip())
+    out = redact(strip_paths((proc.stdout or "").strip(), target, baseline_home))
+    err = redact(strip_paths((proc.stderr or "").strip(), target, baseline_home))
     findings = (finding_texts(out) if proc.returncode == 1 and
                 (check.get("evidence") or {}).get("findings_format") == "path:line" else None)
     evidence = [{
@@ -735,6 +775,18 @@ def main():
                 d["unmatched_paths"] = [p for p in d["paths"] if isinstance(p, str)
                                         and not any(path_covers(p, t) for t in tracked)]
 
+    # The previous record, resolved here as well as below, because a check (chk-assessment-current)
+    # reads it: whether the system was assessed before, and whether its open findings are tracked.
+    candidate = None if args.no_previous else (args.previous or args.out)
+    check_context = {
+        # The path this run was told to use, even if it does not exist: a check must not fall back
+        # to some other scope file when --scope was mistyped.
+        "BASELINE_SCOPE": os.path.abspath(scope_path),
+        "BASELINE_CROSSWALK": os.path.abspath(args.crosswalk or os.path.join(root, "catalog", "crosswalk.json")),
+        "BASELINE_SUBJECT": resolve_subject(args.subject, scope, target),
+        "BASELINE_PREVIOUS_ARTIFACT": os.path.abspath(candidate) if candidate and os.path.isfile(candidate) else "",
+    }
+
     started = now()
     results, evidence_index = [], []
     ev_seq = 0
@@ -744,7 +796,7 @@ def main():
         out_of_band = None
         freshness = None
         if check["kind"] == "deterministic":
-            status, evidence = run_deterministic(check, target, root, output_paths)
+            status, evidence = run_deterministic(check, target, root, output_paths, context=check_context)
             status, evidence, freshness = apply_freshness(check, target, status, evidence, today())
             attester = date = None
             if status == "inconclusive" and not (freshness or {}).get("stale"):
@@ -925,9 +977,9 @@ def main():
             subject_name = args.subject or scope.get("subject") or os.path.basename(target)
             prev_finished = _parse_date(((prev.get("run") or {}).get("finished")) or "")
             if (prev.get("subject") or {}).get("name") != subject_name:
-                previous_used = {"path": prev_path, "note": "for another subject; not used"}
+                previous_used = {"path": shown_path(prev_path, target), "note": "for another subject; not used"}
             else:
-                previous_used = {"path": prev_path, "sha256": hashlib.sha256(raw_prev.encode("utf-8")).hexdigest(),
+                previous_used = {"path": shown_path(prev_path, target), "sha256": hashlib.sha256(raw_prev.encode("utf-8")).hexdigest(),
                                  "run_finished": (prev.get("run") or {}).get("finished"), "note": "used"}
                 rejected = []
                 for f in prev.get("findings") or []:
@@ -948,9 +1000,9 @@ def main():
                     previous_used["rejected_dates"] = rejected
         except (OSError, ValueError, AttributeError, TypeError) as exc:
             first_opened = {}
-            previous_used = {"path": prev_path, "note": f"not read ({exc}); every finding opened today"}
+            previous_used = {"path": shown_path(prev_path, target), "note": f"not read ({exc}); every finding opened today"}
     elif args.previous:
-        previous_used = {"path": args.previous, "note": "not found; every finding opened today"}
+        previous_used = {"path": shown_path(args.previous, target), "note": "not found; every finding opened today"}
     findings, f_seq = [], 0
     for control in controls_out:
         if control["status_detail"] not in ("exception", "partial", "deviation-accepted"):

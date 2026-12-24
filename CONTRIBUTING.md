@@ -40,5 +40,6 @@ that alters what conforming implementations must do increments the minor version
 ## Tone of the documentation
 
 Say what is true, including when it is unflattering. The Foundation's own Registry entry
-shows four exceptions and nineteen untested controls because that is the honest result.
+shows its open exceptions, and the controls it has not been able to test, because that is
+the honest result.
 Documentation that oversells the tooling is a defect.

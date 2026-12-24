@@ -63,8 +63,12 @@ if ! committed=$(mktemp) || ! changed=$(mktemp); then
 fi
 trap 'rm -f "$committed" "$changed"' EXIT
 git_ok=1
+if [ "$(git rev-parse --is-inside-work-tree 2>/dev/null)" = true ] && ! git rev-parse --verify -q HEAD >/dev/null 2>&1; then
+  : # a repository with nothing committed: no cited file can be committed, which is a fail, not undecided
+else
 git -c core.quotePath=false ls-tree -r -z --name-only HEAD > "$committed" 2>/dev/null || git_ok=0
-git -c core.quotePath=false diff -z --name-only HEAD > "$changed" 2>/dev/null || git_ok=0
+git -c core.quotePath=false diff -z --relative --name-only HEAD > "$changed" 2>/dev/null || git_ok=0
+fi
 python3 -I - "$file" "$committed" "$changed" "$git_ok" <<'PY'
 import datetime as dt, json, os, re, sys, unicodedata, urllib.parse
 path, committed_list, changed_list, git_ok = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] == "1"

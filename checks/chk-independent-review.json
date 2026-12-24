@@ -1,0 +1,14 @@
+{
+  "id": "chk-independent-review",
+  "title": "Someone independent of the work has reviewed the system's security",
+  "kind": "judgment",
+  "controls": [
+    "BL-CA-02"
+  ],
+  "question": "Within the last twelve months, has someone independent of the people who build and run the system reviewed its security (an internal audit function, an external assessor, or a qualified peer outside the team), with the findings recorded and acted on?",
+  "evidence": {
+    "expect": "The review's report or record: who did it, their independence from the work, the date, the findings and what was done about them. An AI agent's review is not independent of the organization that runs it.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-independent-review.json"
+}
