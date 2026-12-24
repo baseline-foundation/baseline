@@ -58,7 +58,9 @@ fi
 # Files committed at HEAD, and files changed since: evidence must be something the
 # repository records as it is. If git cannot say, the register is still judged on
 # everything else, and only a closure that rests on a file is left undecided.
-committed=$(mktemp) && changed=$(mktemp) || { echo "INCONCLUSIVE: could not create a temporary file"; exit 2; }
+if ! committed=$(mktemp) || ! changed=$(mktemp); then
+  echo "INCONCLUSIVE: could not create a temporary file"; exit 2
+fi
 trap 'rm -f "$committed" "$changed"' EXIT
 git_ok=1
 git -c core.quotePath=false ls-tree -r -z --name-only HEAD > "$committed" 2>/dev/null || git_ok=0

@@ -43,8 +43,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-24T13:54:00Z",
-     "endTimeUtc": "2026-12-24T13:54:01Z"
+     "startTimeUtc": "2026-12-24T13:54:23Z",
+     "endTimeUtc": "2026-12-24T13:54:24Z"
     }
    ],
    "results": [
@@ -3293,33 +3293,11 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-24T13:54:01Z",
-     "endTimeUtc": "2026-12-24T13:54:02Z"
+     "startTimeUtc": "2026-12-24T13:54:24Z",
+     "endTimeUtc": "2026-12-24T13:54:25Z"
     }
    ],
    "results": [
-    {
-     "ruleId": "SC2015",
-     "level": "note",
-     "message": {
-      "text": "Note that A && B || C is not if-then-else. C may run when A is true."
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "tools/checks/security_event_register.sh"
-        },
-        "region": {
-         "startLine": 61
-        }
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "baselineLineText/v1": "626179a370d34847a2f3eb3e2e0aa4bb"
-     }
-    },
     {
      "ruleId": "SC2012",
      "level": "note",
