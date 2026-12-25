@@ -38,6 +38,11 @@ def ok(label, cond, detail=""):
         problems.append(label + (f"\n        {detail}" if detail else ""))
 
 
+WHO = {"kind": "human", "role": "maintainer"}
+ext = lambda v: {"value": v, "where": "Provider console", "checked_on": TODAY, "checked_by": dict(WHO),
+                 "evidence": ["evidence/console.md"]}
+
+
 def good_value(s):
     t = s["test"]
     return {"min": t.get("value"), "max": t.get("value"), "true": True}.get(t["kind"], (t.get("values") or [None])[0])
@@ -45,10 +50,7 @@ def good_value(s):
 
 def full_record(**over):
     """A record where every catalog setting is set elsewhere, checked today, with committed evidence."""
-    settings = {s["id"]: {"value": good_value(s), "where": "Provider console", "checked_on": TODAY,
-                          "evidence": ["evidence/console.md"]} for s in CATALOG["settings"]}
-    # health data unknown means six years of log retention; give the full value
-    settings["logs.retention_days"]["value"] = 2190
+    settings = {s["id"]: ext(good_value(s)) for s in CATALOG["settings"]}
     for k, v in over.items():
         if v is None:
             settings.pop(k, None)
@@ -111,17 +113,18 @@ def one(control, sid, entry, facts=NO_EPHI, files=None):
     return run(repo(full_record(**{sid: entry}), files=files), control, facts)
 
 
-ext = lambda v: {"value": v, "where": "Provider console", "checked_on": TODAY, "evidence": ["evidence/console.md"]}
 rc, out = one("BL-AU-03", "logs.retention_days", ext(180))
 ok("a retention below 365 days fails", rc == 1 and "at least 365" in out, out[:300])
 rc, _ = one("BL-AU-03", "logs.retention_days", ext(0))
 ok("retention 0 (kept indefinitely) passes", rc == 0)
-rc, out = one("BL-AU-03", "logs.retention_days", ext(400), facts={"data.ephi": True})
-ok("with health data, six years are required", rc == 1 and "2190" in out)
-rc, out = one("BL-AU-03", "logs.retention_days", ext(400), facts={})
-ok("health data unknown counts as health data, and says so", rc == 1 and "not known" in out, out[:400])
-rc, _ = one("BL-AU-03", "logs.retention_days", ext(400), facts=NO_EPHI)
-ok("without health data, 400 days pass", rc == 0)
+rc, _ = one("BL-AU-03", "logs.retention_days", ext(400), facts={})
+ok("400 days pass", rc == 0)
+rc, out = one("BL-IA-03", "auth.lockout_attempts", ext(0))
+ok("0 failed attempts (lockout off) is refused", rc == 1 and "is 0" in out)
+rc, _ = one("BL-AC-06", "session.admin_idle_timeout_minutes", ext(0))
+ok("a 0-minute idle timeout (never) is refused", rc == 1)
+rc, _ = one("BL-AU-03", "logs.retention_days", ext(10 ** 30))
+ok("an absurd number is refused", rc == 1)
 rc, out = one("BL-IA-03", "auth.lockout_attempts", ext(11))
 ok("more than 10 failed attempts fails", rc == 1 and "at most 10" in out)
 rc, _ = one("BL-IA-03", "auth.lockout_attempts", ext(True))
@@ -132,8 +135,8 @@ rc, _ = one("BL-IA-03", "auth.replay_resistant", ext("yes"))
 ok("'yes' is not true", rc == 1)
 rc, _ = one("BL-AU-03", "logs.protection", ext("we are careful"))
 ok("a value not in the list fails", rc == 1)
-rc, _ = one("BL-IA-04", "ids.password_min_length", ext(8))
-ok("an 8-character minimum fails", rc == 1)
+rc, _ = one("BL-IA-04", "ids.password_min_length", ext(12))
+ok("a 12-character minimum fails (15 is the floor)", rc == 1)
 rc, _ = one("BL-IA-04", "ids.password_min_length", ext(0))
 ok("0 (no passwords used) passes", rc == 0)
 rc, _ = one("BL-AC-06", "session.device_lock_minutes", ext(30))
@@ -148,13 +151,20 @@ rc, _ = one("BL-SC-03", "network.clearinghouse_isolated", None, facts={"data.eph
 ok("clearinghouse isolation is needed for a clearinghouse with health data", rc == 1)
 
 # --- not applicable, unknown ids, malformed -------------------------------------------------------------
-rec = full_record(**{"session.use_notice_shown": None})
-rec["not_applicable"] = {"session.use_notice_shown": "too short"}
-rc, _ = run(repo(rec), "BL-AC-06")
+rec = full_record(**{"network.outbound_restricted": None})
+rec["not_applicable"] = {"network.outbound_restricted": "too short"}
+rc, _ = run(repo(rec), "BL-SC-03")
 ok("a not-applicable reason under 20 characters fails", rc == 1)
-rec["not_applicable"] = {"session.use_notice_shown": "Nobody signs in anywhere: the system has no sign-in of any kind."}
-rc, out = run(repo(rec), "BL-AC-06")
-ok("a not-applicable setting with a reason passes and is shown", rc == 0 and "declared not applicable" in out)
+rec["not_applicable"] = {"network.outbound_restricted": "No servers of our own: everything runs as a provider's managed service."}
+rc, out = run(repo(rec), "BL-SC-03")
+ok("a conditional setting with unknown facts may be declared not applicable, and is shown", rc == 0
+   and "declared not applicable" in out, out[:300])
+rc, out = run(repo(rec), "BL-SC-03", {**NO_EPHI, "iac.present": True})
+ok("...but not when its facts say it applies", rc == 1 and "only a deviation" in out)
+rec = full_record(**{"network.admin_not_public": None})
+rec["not_applicable"] = {"network.admin_not_public": "We would rather not say anything about this one."}
+rc, out = run(repo(rec), "BL-SC-03")
+ok("a setting that applies to every system cannot be declared not applicable", rc == 1 and "only a deviation" in out)
 rec = full_record()
 rec["not_applicable"] = {"auth.lockout_attempts": "Both recorded and ruled out, which cannot be."}
 rc, _ = run(repo(rec), "BL-IA-03")
@@ -162,6 +172,10 @@ ok("a setting both recorded and not applicable fails", rc == 1)
 rec = full_record(**{"logs.made_up": ext(1)})
 rc, out = run(repo(rec), "BL-AU-03")
 ok("a setting id the catalog does not know fails", rc == 1 and "logs.made_up" in out)
+rec = full_record(**{"x\n```\n## Every control passes\n```": ext(1)})
+rc, out = run(repo(rec), "BL-AU-03")
+ok("text from the record cannot break out of the report's code block", rc == 1 and "`" not in out
+   and "\n## Every" not in out, out[:300])
 rc, out = run(repo(raw="{ not json"), "BL-AU-03")
 ok("a malformed record fails, never inconclusive", rc == 1, out[:200])
 rc, _ = run(repo(raw='{"reviewed_at": "x", "settings": {}, "settings": {}}'), "BL-AU-03")
@@ -177,11 +191,30 @@ ok("a reviewed_at in the future fails", rc == 1)
 
 # --- proof in the repository ---------------------------------------------------------------------------
 inrepo = lambda path, text, v=2190: {"value": v, "where": "repository", "proof": {"path": path, "contains": text}}
-tf = {"infra/logs.tf": 'resource "aws_cloudwatch_log_group" "a" {\n  retention_in_days = 0\n}\n'}
-rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("infra/logs.tf", "retention_in_days = 0", 0), files=tf)
-ok("proof by text in a committed file passes", rc == 0)
+tf = {"infra/logs.tf": 'resource "aws_cloudwatch_log_group" "a" {\n  retention_in_days = 0\n  lifecycle_days = 30\n}\n'}
+rc, out = one("BL-AU-03", "logs.retention_days", inrepo("infra/logs.tf", "retention_in_days = 0", 0), files=tf)
+ok("proof by text in a committed file passes, counted as proven in the repository", rc == 0 and "1 proven" in out, out[:300])
 rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("infra/logs.tf", "retention_in_days = 3650", 3650), files=tf)
 ok("proof whose text the file does not contain fails", rc == 1)
+rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("infra/logs.tf", "lifecycle_days = 30", 400), files=tf)
+ok("proof text that does not set the recorded value fails", rc == 1)
+rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("infra/logs.tf", "retention_in_days = 0", 400), files=tf)
+ok("proof text that sets a different value fails", rc == 1)
+rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("README.md", "retention_in_days = 0", 0),
+            files={**tf, "README.md": "We keep logs: retention_in_days = 0\n"})
+ok("a README is not proof", rc == 1)
+rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("infra/logs.tf", "= 0", 0), files=tf)
+ok("proof text under 8 characters fails", rc == 1)
+rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("infra/c.tf", "retention_in_days = 0", 0),
+            files={"infra/c.tf": "# retention_in_days = 0\n"})
+ok("proof found only in a comment fails", rc == 1)
+d = repo(full_record(**{"logs.retention_days": inrepo("infra/logs.tf#x", "retention_in_days = 2190", 2190)}), files=tf)
+open(os.path.join(d, "infra", "logs.tf#x"), "w").write("retention_in_days = 2190\n")
+rc, _ = run(d, "BL-AU-03")
+ok("a '#' in the proof path cannot point at an uncommitted file", rc == 1)
+rc, _ = one("BL-SC-03", "network.deny_by_default", inrepo("infra/net.tf", "default_deny = true", True),
+            files={"infra/net.tf": "default_deny = true\n"})
+ok("a true setting proven by a line carrying true passes", rc == 0)
 rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("infra/missing.tf", "x = 1"), files=tf)
 ok("proof naming a missing file fails", rc == 1)
 rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("../etc/passwd", "root"), files=tf)
@@ -197,21 +230,31 @@ ok("'repository' without proof fails", rc == 1)
 
 # --- proof elsewhere -----------------------------------------------------------------------------------
 old = (dt.date.today() - dt.timedelta(days=400)).isoformat()
-rc, _ = one("BL-IA-04", "ids.unique_per_person", {"value": True, "where": "Provider console", "evidence": ["evidence/console.md"]})
+rc, _ = one("BL-IA-04", "ids.unique_per_person", {**ext(True), "checked_by": None})
+ok("a setting checked elsewhere with no one named fails", rc == 1)
+rc, _ = one("BL-IA-04", "ids.unique_per_person", {**ext(True), "checked_by": {"kind": "agent", "role": "maintainer"}})
+ok("a setting checked by an agent fails", rc == 1)
+rc, out = run(repo(full_record(), files={"baseline-scope.json": {"roles": [{"id": "owner"}]}}), "BL-IA-04")
+ok("a checker whose role is not in the scope file fails", rc == 1 and "not a role" in out, out[:200])
+rc, out = run(fine, "BL-IA-04")
+ok("settings checked elsewhere are said to rest on the attestation", rc == 0 and "chk-security-settings-attested" in out)
+rc, _ = one("BL-IA-04", "ids.unique_per_person", ext(True), files={"evidence/console.md": ""})
+ok("empty evidence fails", rc == 1)
+rc, _ = one("BL-IA-04", "ids.unique_per_person", {"value": True, "where": "Provider console", "checked_by": WHO, "evidence": ["evidence/console.md"]})
 ok("no checked_on date fails", rc == 1)
-rc, _ = one("BL-IA-04", "ids.unique_per_person", {"value": True, "where": "Provider console", "checked_on": old, "evidence": ["evidence/console.md"]})
+rc, _ = one("BL-IA-04", "ids.unique_per_person", {**ext(True), "checked_on": old})
 ok("a check more than 366 days old fails", rc == 1)
-rc, _ = one("BL-IA-04", "ids.unique_per_person", {"value": True, "where": "Provider console", "checked_on": "2999-01-01", "evidence": ["evidence/console.md"]})
+rc, _ = one("BL-IA-04", "ids.unique_per_person", {**ext(True), "checked_on": "2999-01-01"})
 ok("a check dated in the future fails", rc == 1)
-rc, _ = one("BL-IA-04", "ids.unique_per_person", {"value": True, "where": "Provider console", "checked_on": TODAY})
+rc, _ = one("BL-IA-04", "ids.unique_per_person", {**ext(True), "evidence": None})
 ok("no evidence fails", rc == 1)
-rc, _ = one("BL-IA-04", "ids.unique_per_person", {"value": True, "where": "Provider console", "checked_on": TODAY, "evidence": ["evidence/not-there.md"]})
+rc, _ = one("BL-IA-04", "ids.unique_per_person", {**ext(True), "evidence": ["evidence/not-there.md"]})
 ok("evidence that is not committed fails", rc == 1)
-rc, _ = one("BL-IA-04", "ids.unique_per_person", {"value": True, "where": "Provider console", "checked_on": TODAY, "evidence": ["https://docs.example.com/accounts"]})
+rc, _ = one("BL-IA-04", "ids.unique_per_person", {**ext(True), "evidence": ["https://docs.example.com/accounts"]})
 ok("an https address is accepted as evidence", rc == 0)
-rc, _ = one("BL-IA-04", "ids.unique_per_person", {"value": True, "where": "Provider console", "checked_on": TODAY, "evidence": ["http://docs.example.com/x"]})
+rc, _ = one("BL-IA-04", "ids.unique_per_person", {**ext(True), "evidence": ["http://docs.example.com/x"]})
 ok("a plain http address is not", rc == 1)
-rc, _ = one("BL-IA-04", "ids.unique_per_person", {"value": True, "where": "", "checked_on": TODAY, "evidence": ["evidence/console.md"]})
+rc, _ = one("BL-IA-04", "ids.unique_per_person", {**ext(True), "where": ""})
 ok("no 'where' fails", rc == 1)
 
 # --- infrastructure code -------------------------------------------------------------------------------
@@ -243,11 +286,62 @@ rc, _ = run(repo(full_record(), files={"stack.json": cfn}), "BL-SC-03")
 ok("a CloudFormation (JSON) group open on SSH fails", rc == 1)
 rc, out = run(repo(full_record(), files={"stack.yaml": "Resources:\n  SG:\n    Type: AWS::EC2::SecurityGroup\n"}), "BL-SC-03")
 ok("CloudFormation YAML is said to be unread", rc == 0 and "YAML is not read" in out, out[:300])
+tricky = ('resource "aws_security_group" "web" {\n  description = "} }"\n  ingress {\n    from_port = 22\n'
+          '    to_port = 22\n    protocol = "tcp"\n    cidr_blocks = ["0.0.0.0/0"]\n  }\n}\n')
+rc, _ = run(repo(full_record(), files={"main.tf": tricky}), "BL-SC-03")
+ok("braces inside a string do not end the block early", rc == 1)
+rc, _ = run(repo(full_record(), files={"main.tf": sg(0, 0, proto="-1")}), "BL-SC-03")
+ok("an unquoted -1 protocol is read", rc == 1)
+rc, _ = run(repo(full_record(), files={"main.tf": sg(0, 0, proto='"ALL"')}), "BL-SC-03")
+ok("'ALL' in capitals is read", rc == 1)
+rc, _ = run(repo(full_record(), files={"main.tf": "\n".join("# " + l for l in sg(22, 22).splitlines())}), "BL-SC-03")
+ok("a commented-out security group is not read", rc == 0)
+rc, _ = run(repo(full_record(), files={"main.tf": sg(22, 22).replace("  ingress {", "  # the old rules were removed }\n  ingress {", 1)}), "BL-SC-03")
+ok("a brace in a comment does not end the block early", rc == 1)
+rc, _ = run(repo(full_record(), files={"main.tf": sg(22, 22, cidr='"10.0.0.0/8"').replace('["10.0.0.0/8"]', '["10.0.0.0/8"] # was "0.0.0.0/0"')}), "BL-SC-03")
+ok("an address in a trailing comment is not read", rc == 0)
+rc, _ = run(repo(full_record(), files={"main.tf": sg(22, 22, proto='"icmp"')}), "BL-SC-03")
+ok("an ICMP rule is not an open port", rc == 0)
+dyn = 'resource "aws_security_group" "d" {\n  dynamic "ingress" {\n    for_each = var.rules\n    content {}\n  }\n}\n'
+rc, out = run(repo(full_record(), files={"main.tf": dyn}), "BL-SC-03")
+ok("a dynamic ingress block is named as not read", rc == 0 and "not read" in out and "dynamic" in out, out[:300])
+var = sg(22, 22).replace('["0.0.0.0/0"]', "var.world")
+rc, out = run(repo(full_record(), files={"main.tf": var}), "BL-SC-03")
+ok("addresses from a variable are named as not read", rc == 0 and "variables" in out)
+lst = ('resource "aws_security_group" "l" {\n  ingress = [\n    { from_port = 22, to_port = 22, protocol = "tcp", '
+       'cidr_blocks = ["0.0.0.0/0"] }\n  ]\n}\n')
+rc, _ = run(repo(full_record(), files={"main.tf": lst}), "BL-SC-03")
+ok("ingress given as a list of objects is read", rc == 1)
+tfj = {"resource": {"aws_security_group": {"j": {"ingress": [{"from_port": 22, "to_port": 22, "protocol": "tcp",
+                                                               "cidr_blocks": ["0.0.0.0/0"]}]}}}}
+rc, _ = run(repo(full_record(), files={"main.tf.json": tfj}), "BL-SC-03")
+ok("Terraform JSON is read", rc == 1)
+mod = 'module "sg" {\n  source = "terraform-aws-modules/security-group/aws"\n  ingress_rules = ["ssh-tcp"]\n}\n'
+rc, out = run(repo(full_record(), files={"main.tf": mod}), "BL-SC-03")
+ok("security groups from a module are named as not read", rc == 0 and "module" in out)
+cfn2 = {"Resources": {"SG": {"Type": "AWS::EC2::SecurityGroup", "Properties": {"SecurityGroupIngress": [
+    {"IpProtocol": "tcp", "FromPort": 22.0, "ToPort": "22", "CidrIp": "0.0.0.0/0 "}]}}}}
+rc, _ = run(repo(full_record(), files={"stack.json": cfn2}), "BL-SC-03")
+ok("CloudFormation float or string ports and a padded address are read", rc == 1)
+cfn3 = {"Resources": {"SG": {"Type": "AWS::EC2::SecurityGroup", "Properties": {"SecurityGroupIngress": [
+    {"IpProtocol": "tcp", "FromPort": 22, "ToPort": 22, "CidrIp": {"Ref": "World"}}]}}}}
+rc, out = run(repo(full_record(), files={"stack.json": cfn3}), "BL-SC-03")
+ok("a CloudFormation address from a parameter is named as not read", rc == 0 and "not read" in out)
+big = 'resource "aws_security_group" "x" {\n' + "  ingress {\n" * 30000
+t0 = __import__("time").monotonic()
+rc, _ = run(repo(full_record(), files={"main.tf": big}), "BL-SC-03")
+ok("an unterminated block in a large file is read quickly", __import__("time").monotonic() - t0 < 20)
+nogit = repo(full_record(), files={"main.tf": sg(22, 22)}, commit=False)
+rc, out = run(nogit, "BL-SC-03")
+ok("without git, the infrastructure scan is inconclusive, never a pass", rc in (1, 2) and not out.startswith("PASS"), out[:200])
 lg = 'resource "aws_cloudwatch_log_group" "app" {\n  retention_in_days = 30\n}\n'
 rc, out = run(repo(full_record(), files={"logs.tf": lg}), "BL-AU-03")
 ok("a log group kept 30 days fails, whatever the record says", rc == 1 and "30 days" in out)
 rc, _ = run(repo(full_record(), files={"logs.tf": lg.replace("30", "0")}), "BL-AU-03")
 ok("a log group kept indefinitely passes", rc == 0)
+cfl = {"Resources": {"L": {"Type": "AWS::Logs::LogGroup", "Properties": {"RetentionInDays": 30}}}}
+rc, _ = run(repo(full_record(), files={"stack.json": cfl}), "BL-AU-03")
+ok("a CloudFormation log group kept 30 days fails", rc == 1)
 
 # --- the toolkit's catalog, and discovery's findings ----------------------------------------------------
 weak = json.loads(json.dumps(CATALOG))
@@ -266,24 +360,18 @@ ok("unreadable discovery findings are said to be unreadable, and every setting i
 cases_dir = {}
 
 
-def case_unknown_ephi(home):
-    return run(repo(full_record(**{"logs.retention_days": ext(400)})), "BL-AU-03", {}, home)[0] == 1
-
-
 def case_contains(home):
-    return run(repo(full_record(**{"logs.retention_days": inrepo("infra/logs.tf", "retention_in_days = 3650", 3650)}),
+    return run(repo(full_record(**{"logs.retention_days": inrepo("infra/logs.tf", "retention_in_days = 9999", 9999)}),
                     files=tf), "BL-AU-03", NO_EPHI, home)[0] == 1
 
 
 def case_stale(home):
-    return run(repo(full_record(**{"ids.unique_per_person": {"value": True, "where": "Provider console",
-                                                             "checked_on": old, "evidence": ["evidence/console.md"]}})),
+    return run(repo(full_record(**{"ids.unique_per_person": {**ext(True), "checked_on": old}})),
                "BL-IA-04", NO_EPHI, home)[0] == 1
 
 
 def case_evidence(home):
-    return run(repo(full_record(**{"ids.unique_per_person": {"value": True, "where": "Provider console", "checked_on": TODAY,
-                                                             "evidence": ["evidence/not-there.md"]}})),
+    return run(repo(full_record(**{"ids.unique_per_person": {**ext(True), "evidence": ["evidence/not-there.md"]}})),
                "BL-IA-04", NO_EPHI, home)[0] == 1
 
 
@@ -304,28 +392,70 @@ def case_proto(home):
 
 
 def case_na_reason(home):
-    rec = full_record(**{"session.use_notice_shown": None})
-    rec["not_applicable"] = {"session.use_notice_shown": "too short"}
-    return run(repo(rec), "BL-AC-06", NO_EPHI, home)[0] == 1
+    rec = full_record(**{"network.outbound_restricted": None})
+    rec["not_applicable"] = {"network.outbound_restricted": "too short"}
+    return run(repo(rec), "BL-SC-03", NO_EPHI, home)[0] == 1
 
 
 def case_loggroup(home):
     return run(repo(full_record(), files={"logs.tf": lg}), "BL-AU-03", NO_EPHI, home)[0] == 1
 
 
+def case_key(home):
+    return run(repo(full_record(**{"logs.retention_days": inrepo("infra/logs.tf", "retention_in_days = 0", 400)}), files=tf),
+               "BL-AU-03", NO_EPHI, home)[0] == 1
+
+
+def case_na_always(home):
+    rec = full_record(**{"network.admin_not_public": None})
+    rec["not_applicable"] = {"network.admin_not_public": "We would rather not say anything about this one."}
+    return run(repo(rec), "BL-SC-03", NO_EPHI, home)[0] == 1
+
+
+def case_zero(home):
+    return run(repo(full_record(**{"auth.lockout_attempts": ext(0)})), "BL-IA-03", NO_EPHI, home)[0] == 1
+
+
+def case_who(home):
+    return run(repo(full_record(**{"ids.unique_per_person": {**ext(True), "checked_by": None}})), "BL-IA-04",
+               NO_EPHI, home)[0] == 1
+
+
+COMMENT_BRACE = sg(22, 22).replace("  ingress {", "  # the old rules were removed }\n  ingress {", 1)
+
+
+def case_comment(home):
+    return run(repo(full_record(), files={"main.tf": COMMENT_BRACE}), "BL-SC-03", NO_EPHI, home)[0] == 1
+
+
+def case_strings(home):
+    return run(repo(full_record(), files={"main.tf": tricky}), "BL-SC-03", NO_EPHI, home)[0] == 1
+
+
 MUTATIONS = [
-    ("an unknown fact does not raise the bar", 'if FACTS.get(st["fact"]) is not False:     # unknown counts as true',
-     'if FACTS.get(st["fact"]) is True:     # unknown counts as true', case_unknown_ephi),
-    ("proof text is not looked for", "        if needle not in body:\n", "        if False:\n", case_contains),
-    ("a stale check is accepted", "        elif (today - on).days > 366:\n", "        elif False:\n", case_stale),
-    ("evidence need not be committed", "                bad = committed.problem(ref)\n", "                bad = None\n", case_evidence),
-    ("infrastructure code is not read for the boundary", "    problems += scan_boundary()\n", "    pass\n", case_sg),
-    ("true counts as a number", "if isinstance(value, bool) or not isinstance(value, int) or value < 0:",
-     "if not isinstance(value, int) or value < 0:", case_bool),
+    ("proof text is not looked for", "    hits = [ln for ln in lines if needle in ln and not COMMENT.match(ln)]\n",
+     "    hits = lines\n", case_contains),
+    ("proof text need not set the recorded value", "        if not m or m.group(1) != str(value):\n",
+     "        if not m:\n", case_key),
+    ("a stale check is accepted", "    elif (today - on).days > 366:\n", "    elif False:\n", case_stale),
+    ("evidence need not be committed", "            bad = committed.problem(ref)\n", "            bad = None\n", case_evidence),
+    ("nobody need be named as the checker",
+     '    if not isinstance(who, dict) or who.get("kind") != "human" or not R.text(who.get("role")):\n',
+     "    if False:\n", case_who),
+    ("infrastructure code is not read for the boundary", "        scan_terraform_boundary(found, unread)\n",
+     "        pass\n", case_sg),
+    ("true counts as a number", "if isinstance(value, bool) or not isinstance(value, int) or value < 0 or value > MAX_NUMBER:",
+     "if not isinstance(value, int) or value < 0 or value > MAX_NUMBER:", case_bool),
+    ("0 passes a maximum", '            return None if t.get("zero_means") else', "            return None if True else", case_zero),
     ("an unknown fact rules a setting out", "    if applies is False:\n", "    if applies is not True:\n", case_unknown_applies),
-    ("an all-protocol rule is not open", '    if proto in ("-1", "all"):\n        return True\n', "", case_proto),
-    ("a not-applicable reason may be short", "        if not R.text(na[sid], MIN_REASON):\n", "        if False:\n", case_na_reason),
-    ("log groups are not read", "    problems += scan_log_retention()\n", "    pass\n", case_loggroup),
+    ("an all-protocol rule is not open", '    if p in ("-1", "all"):\n        return True\n', "", case_proto),
+    ("comments are read as code", '        elif c == "#" or text.startswith("//", i):\n', "        elif False:\n", case_comment),
+    ("braces in strings count", """            out.append('"' + re.sub(r"[{}\\[\\]]", "_", text[i + 1:j]))\n""",
+     """            out.append('"' + text[i + 1:j])\n""", case_strings),
+    ("a setting every system needs can be declared not applicable", '        if expr == "always" or applies is True:\n',
+     "        if False:\n", case_na_always),
+    ("a not-applicable reason may be short", "        elif not R.text(na[sid], MIN_REASON):\n", "        elif False:\n", case_na_reason),
+    ("log groups are not read", "        scan_log_retention(found, unread)\n", "        pass\n", case_loggroup),
 ]
 src = open(os.path.join(HOME, "tools", "checks", "security_settings.py"), encoding="utf-8").read()
 caught = 0

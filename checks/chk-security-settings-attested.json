@@ -1,0 +1,18 @@
+{
+  "id": "chk-security-settings-attested",
+  "title": "Someone has checked that the settings set outside the repository are as recorded",
+  "kind": "judgment",
+  "controls": [
+    "BL-AU-03",
+    "BL-SC-03",
+    "BL-AC-06",
+    "BL-IA-03",
+    "BL-IA-04"
+  ],
+  "question": "Within the last 366 days, has a person in the role each entry names checked, in the system where it is set, that every setting evidence/security-settings.json records as set outside the repository is set as recorded, and do the cited exports, screenshots or documents show it?",
+  "evidence": {
+    "expect": "evidence/security-settings.json, with each setting set elsewhere naming where, checked_on and checked_by (a human, by role), and its evidence. The attestation is the checker's word that those entries are true: no script can see a console. An AI agent may prepare the record but not attest it (Protocol §3.9).",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-security-settings-attested.json"
+}

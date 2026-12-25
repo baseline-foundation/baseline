@@ -311,7 +311,7 @@
     },
     {
       "id": "BL-CM-03",
-      "title": "Least functionality — unused services and ports are off",
+      "title": "Least functionality \u2014 unused services and ports are off",
       "intent": "Only the services the system needs are exposed.",
       "verifiability": "deterministic",
       "maps": {
@@ -751,7 +751,7 @@
     {
       "id": "BL-AI-04",
       "title": "Adversarial and red-team testing is performed and recorded",
-      "intent": "The system has been attacked deliberately — prompt injection, jailbreak, data extraction — and the results acted on.",
+      "intent": "The system has been attacked deliberately \u2014 prompt injection, jailbreak, data extraction \u2014 and the results acted on.",
       "verifiability": "judgment",
       "maps": {
         "iso_42001": [
@@ -974,8 +974,8 @@
     {
       "id": "BL-AU-03",
       "title": "Security logs are kept long enough, protected from change and correctly timed",
-      "intent": "Logs survive long enough to investigate what happened, cannot be quietly altered or deleted, carry times from a synchronized clock, and do not run out of room.",
-      "verifiability": "deterministic",
+      "intent": "Logs survive long enough to investigate what happened, cannot be quietly read, altered or deleted, carry correct times, and do not run out of room.",
+      "verifiability": "mixed",
       "maps": {
         "nist_800_53_r5": [
           "AU-4",
@@ -988,22 +988,19 @@
           "03.03.08"
         ],
         "iso_27001_2022": [
-          "A.5.33",
           "A.8.17"
-        ],
-        "hipaa_security_rule": [
-          "164.316(b)(2)(i)"
         ]
       },
       "checks": [
-        "chk-log-protection"
+        "chk-log-protection",
+        "chk-security-settings-attested"
       ]
     },
     {
       "id": "BL-SC-03",
       "title": "No administrative interface is open to the internet, and workloads are isolated",
       "intent": "Inbound traffic is denied unless allowed, administration is reachable only through an authenticated route, administration is separate from what users reach, and the system is isolated from other workloads.",
-      "verifiability": "deterministic",
+      "verifiability": "mixed",
       "maps": {
         "nist_800_53_r5": [
           "SC-2",
@@ -1026,14 +1023,15 @@
         ]
       },
       "checks": [
-        "chk-boundary-protection"
+        "chk-boundary-protection",
+        "chk-security-settings-attested"
       ]
     },
     {
       "id": "BL-AC-06",
       "title": "Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use",
       "intent": "An unattended computer or session cannot be picked up by someone else, and people are told before signing in that the system is for authorized use and may be monitored.",
-      "verifiability": "deterministic",
+      "verifiability": "mixed",
       "maps": {
         "nist_800_53_r5": [
           "AC-8",
@@ -1052,14 +1050,15 @@
         ]
       },
       "checks": [
-        "chk-session-controls"
+        "chk-session-controls",
+        "chk-security-settings-attested"
       ]
     },
     {
       "id": "BL-IA-03",
       "title": "Sign-in resists guessing and replay, and failed sign-ins are watched",
       "intent": "Guessing passwords is slowed or stopped, a captured sign-in cannot be replayed, sign-in screens give nothing away, sensitive actions ask for sign-in again, and failed sign-ins are watched.",
-      "verifiability": "deterministic",
+      "verifiability": "mixed",
       "maps": {
         "nist_800_53_r5": [
           "AC-7",
@@ -1076,14 +1075,15 @@
         ]
       },
       "checks": [
-        "chk-auth-hardening"
+        "chk-auth-hardening",
+        "chk-security-settings-attested"
       ]
     },
     {
       "id": "BL-IA-04",
       "title": "Every person has their own account, and authenticators are managed",
       "intent": "Actions can be traced to one person: no shared accounts, unused accounts disabled, devices identified before they reach administration, and passwords and keys strong, changed from defaults and replaced when compromised.",
-      "verifiability": "deterministic",
+      "verifiability": "mixed",
       "maps": {
         "nist_800_53_r5": [
           "IA-3",
@@ -1100,7 +1100,8 @@
         ]
       },
       "checks": [
-        "chk-identifiers"
+        "chk-identifiers",
+        "chk-security-settings-attested"
       ]
     }
   ]

@@ -1880,11 +1880,11 @@
    "name": "ISO/IEC 27001:2022 Annex A",
    "counted": "all Annex A controls",
    "requirements": 93,
-   "mapped": 36,
-   "unmapped": 57,
+   "mapped": 35,
+   "unmapped": 58,
    "unmapped_by_kind": {
     "script": 12,
-    "judgment": 24,
+    "judgment": 25,
     "organizational": 21
    },
    "detail": [
@@ -2119,9 +2119,10 @@
     },
     {
      "id": "A.5.33",
-     "mapped_by": [
-      "BL-AU-03"
-     ]
+     "planned": {
+      "control": "BL-MP-01",
+      "kind": "judgment"
+     }
     },
     {
      "id": "A.5.34",
@@ -2814,11 +2815,11 @@
    "name": "HIPAA Security Rule, 45 CFR 164 Subpart C",
    "counted": "standards and implementation specifications; a crosswalk reference to a standard by its paragraph (for example 164.308(a)(3)) counts for the paragraph that holds its text, listed under aliases",
    "requirements": 65,
-   "mapped": 25,
-   "unmapped": 40,
+   "mapped": 24,
+   "unmapped": 41,
    "unmapped_by_kind": {
     "script": 4,
-    "judgment": 25,
+    "judgment": 26,
     "organizational": 11
    },
    "detail": [
@@ -3242,9 +3243,10 @@
     },
     {
      "id": "164.316(b)(2)(i)",
-     "mapped_by": [
-      "BL-AU-03"
-     ]
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "judgment"
+     }
     },
     {
      "id": "164.316(b)(2)(ii)",

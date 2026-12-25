@@ -7553,7 +7553,12 @@
     },
     {
      "id": "A.5.33",
-     "title": "Protection of records"
+     "title": "Protection of records",
+     "planned": {
+      "control": "BL-MP-01",
+      "kind": "judgment",
+      "action": "new"
+     }
     },
     {
      "id": "A.5.34",
@@ -8831,7 +8836,12 @@
     },
     {
      "id": "164.316(b)(2)(i)",
-     "title": "Time limit (retain 6 years)"
+     "title": "Time limit (retain 6 years)",
+     "planned": {
+      "control": "BL-PL-02",
+      "kind": "judgment",
+      "action": "extend"
+     }
     },
     {
      "id": "164.316(b)(2)(ii)",

@@ -6,7 +6,7 @@
     "BL-IA-03"
   ],
   "severity": "high",
-  "description": "Reads the sign-in settings in evidence/security-settings.json: lockout or slowing after at most 10 failed attempts, failed sign-ins recorded and watched, sign-in feedback obscured, re-authentication for sensitive actions, and replay-resistant sign-in.",
+  "description": "Reads the sign-in settings in evidence/security-settings.json: at most 10 failed attempts within 15 minutes before the account is locked or slowed, and what happens then; failed sign-ins watched under a written procedure; sign-in feedback obscured; re-authentication for sensitive actions; and a second factor on every account that reaches administration (replay-resistant sign-in).",
   "run": {
     "command": "bash \"$BASELINE_HOME/tools/checks/auth_hardening.sh\"",
     "requires": [
@@ -15,7 +15,7 @@
     "timeout_seconds": 120
   },
   "evidence": {
-    "expect": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test, and either where: repository with proof {path, contains} (a committed, unchanged file that contains that text), or where naming the system, checked_on (a date within 366 days, not in the future) and evidence (committed files or https addresses). A setting that does not apply is declared in not_applicable with a reason of at least 20 characters, or is ruled out by discovery's facts. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
+    "expect": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
     "cite": "command-output",
     "freshness": {
       "path": "evidence/security-settings.json",

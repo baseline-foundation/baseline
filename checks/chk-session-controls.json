@@ -6,7 +6,7 @@
     "BL-AC-06"
   ],
   "severity": "moderate",
-  "description": "Reads the session settings in evidence/security-settings.json: the device lock on computers used to administer the system (at most 15 minutes), the idle timeout of signed-in sessions (at most 60 minutes) and of administrative network connections (at most 60 minutes) and a notice of authorized use shown before sign-in (the provider's, where only its sign-in is used).",
+  "description": "Reads the session settings in evidence/security-settings.json: the device lock on computers used to administer the system (at most 15 minutes), the idle timeout of users' sessions (at most 60 minutes) and of administrative sessions (at most 15), administrative network connections dropped after at most 30 idle minutes, and a notice of authorized use shown, and acknowledged, before sign-in.",
   "run": {
     "command": "bash \"$BASELINE_HOME/tools/checks/session_controls.sh\"",
     "requires": [
@@ -15,7 +15,7 @@
     "timeout_seconds": 120
   },
   "evidence": {
-    "expect": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test, and either where: repository with proof {path, contains} (a committed, unchanged file that contains that text), or where naming the system, checked_on (a date within 366 days, not in the future) and evidence (committed files or https addresses). A setting that does not apply is declared in not_applicable with a reason of at least 20 characters, or is ruled out by discovery's facts. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
+    "expect": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
     "cite": "command-output",
     "freshness": {
       "path": "evidence/security-settings.json",
