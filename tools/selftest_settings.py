@@ -557,7 +557,7 @@ ok("a CloudFormation key written with escapes is read", rc == 1, out[:300])
 tfesc = '{"\\u0072esource": {"aws_security_group": {"j": {"ingress": [{"from_port": 22, "to_port": 22, "protocol": "tcp", "cidr_blocks": ["0.0.0.0/0"]}]}}}}'
 rc, out = run(repo(full_record(), files={"main.tf.json": tfesc}), "BL-SC-03")
 ok("a Terraform JSON key written with escapes is read", rc == 1, out[:300])
-rc, out = run(repo(full_record(), files={"main.tf": sg(10000, 20000, proto='"udp"')}), "BL-SC-03")
+rc, out = run(repo(full_record(), files={"main.tf": sg(10000, 11000, proto='"udp"')}), "BL-SC-03")
 ok("UDP media ports open to the internet are not administrative", rc == 0, out[:300])
 rc, out = run(repo(full_record(), files={"main.tf": sg(161, 161, proto='"udp"')}), "BL-SC-03")
 ok("SNMP over UDP open to the internet fails", rc == 1, out[:300])
@@ -581,9 +581,64 @@ for label, path, body, res in [
 rc, out = one("BL-AU-03", "logs.retention_days", inrepo("infra/l.tf", "aws_cloudwatch_log_group.a", 400),
               files={"infra/l.tf": LG % "400", "infra/override.tf": LG % "1"})
 ok("a resource an override file may change cannot prove a setting", rc == 1 and "override" in out, out[:300])
-rc, out = one("BL-AU-03", "logs.retention_days", inrepo("infra/l.tf", "aws_cloudwatch_log_group.a", 400),
-              files={"infra/l.tf": 'resource "aws_cloudwatch_log_group" "a" {\n  name = "x"\n}\n'})
-ok("a resource that does not set the attribute says what that means", rc == 1 and "record 0" in out, out[:300])
+NOSET = {"infra/l.tf": 'resource "aws_cloudwatch_log_group" "a" {\n  name = "x"\n}\n'}
+rc, out = one("BL-AU-03", "logs.retention_days", inrepo("infra/l.tf", "aws_cloudwatch_log_group.a", 400), files=NOSET)
+ok("a log group that sets no retention keeps logs forever, which is 0, not 400", rc == 1 and "sets it to 0" in out, out[:300])
+rc, out = one("BL-AU-03", "logs.retention_days", inrepo("infra/l.tf", "aws_cloudwatch_log_group.a", 0), files=NOSET)
+ok("...and recording 0 for it is proven", rc == 0, out[:300])
+rc, out = one("BL-IA-04", "ids.password_min_length", inrepo("iam.tf", "aws_iam_account_password_policy.p", 8),
+              files={"iam.tf": 'resource "aws_iam_account_password_policy" "p" {\n  require_symbols = true\n}\n'})
+ok("a password policy that sets no minimum says AWS's default applies", rc == 1 and "default minimum of 6" in out, out[:300])
+for label, files, path, res in [
+        ("ignore_changes naming it", {"iam.tf": 'resource "aws_iam_account_password_policy" "p" {\n  minimum_password_length = 14\n'
+                                      '  lifecycle {\n    ignore_changes = [minimum_password_length]\n  }\n}\n'}, "iam.tf", "aws_iam_account_password_policy.p"),
+        ("ignore_changes = all", {"iam.tf": 'resource "aws_iam_account_password_policy" "p" {\n  minimum_password_length = 14\n'
+                                  '  lifecycle {\n    ignore_changes = all\n  }\n}\n'}, "iam.tf", "aws_iam_account_password_policy.p"),
+        ("an OpenTofu file beside it", {"iam.tf": 'resource "aws_iam_account_password_policy" "p" {\n  minimum_password_length = 14\n}\n',
+                                        "iam.tofu": 'resource "aws_iam_account_password_policy" "p" {\n  minimum_password_length = 6\n}\n'},
+         "iam.tf", "aws_iam_account_password_policy.p")]:
+    rc, out = one("BL-IA-04", "ids.password_min_length", inrepo(path, res, 14), files=files)
+    ok(f"a resource with {label} cannot prove a setting", rc == 1, out[:300])
+rc, out = one("BL-IA-04", "ids.password_min_length", inrepo("iam.tf", "aws_iam_account_password_policy.p", 14),
+              files={"iam.tf": 'resource "aws_iam_account_password_policy" "p" {\n  minimum_password_length = 14\n'
+                               '  lifecycle {\n    ignore_changes = [tags]\n  }\n}\n'})
+ok("ignore_changes on other attributes does not stop a proof", rc == 0, out[:300])
+tfm = {"AWSTemplateFormatVersion": "2010-09-09", "Transform": "MyMacro",
+       "Resources": {"Logs": {"Type": "AWS::Logs::LogGroup", "Properties": {"RetentionInDays": 400}}}}
+rc, out = one("BL-AU-03", "logs.retention_days", inrepo("stack.json", "Logs", 400), files={"stack.json": tfm})
+ok("a template with a Transform cannot prove a setting", rc == 1 and "Transform" in out, out[:300])
+shim = tempfile.mkdtemp(prefix="bl-gate20-shim-")
+real_git = shutil.which("git")
+open(os.path.join(shim, "git"), "w").write('#!/bin/sh\nfor a in "$@"; do [ "$a" = "-l" ] && exit 128; done\nexec %s "$@"\n' % real_git)
+os.chmod(os.path.join(shim, "git"), 0o700)
+d = repo(full_record(**{"ids.password_min_length": inrepo("iam.tf", "aws_iam_account_password_policy.p", 14)}),
+         files={"iam.tf": 'resource "aws_iam_account_password_policy" "p" {\n  minimum_password_length = 14\n}\n',
+                "iam_override.tf": 'resource "aws_iam_account_password_policy" "p" {\n  minimum_password_length = 6\n}\n'})
+env = {**os.environ, "BASELINE_HOME": HOME, "BASELINE_DISCOVERY": profile(NO_EPHI), "PATH": shim + os.pathsep + os.environ["PATH"]}
+r = subprocess.run(["bash", os.path.join(HOME, "tools", "checks", "identifiers.sh")], cwd=d, capture_output=True, text=True, env=env)
+ok("when git cannot give file sizes, the override guard still holds", r.returncode == 1 and "override" in r.stdout, r.stdout[:300])
+pol = 'resource "aws_iam_policy" "p" {\n  policy = <<EOF\n{"Version": "2012-10-17"}\nEOF\n}\n'
+crlf = (pol + egress_text).replace("\n", "\r\n")
+rc, out = run(repo(full_record(), files={"main.tf": crlf}), "BL-SC-03")
+ok("a heredoc in a file with CRLF line endings does not hide what follows it", rc == 1 and "the internet" in out, out[:300])
+rc, out = run(repo(full_record(), files={"main.tf": 'locals {\n  x = <<EOF\nnever closed\n}\n' + sg(22, 22)}), "BL-SC-03")
+ok("an unterminated heredoc is named as not read", "unterminated heredoc" in out, out[:300])
+rec = full_record(); rec["reviewed_at"] = "2020-01-01T00:00:00Z"
+rc, out = run(repo(rec), "BL-AU-03")
+ok("a record last reviewed more than 366 days ago fails", rc == 1 and "366 days" in out, out[:300])
+rc, out = run(repo(full_record(), files={"main.tf": sg(22, 22).replace("from_port = 22", "from_port = " + "9" * 5000)}), "BL-SC-03")
+ok("a huge number in infrastructure code is not blamed on the record", "could not be interpreted" not in out, out[:300])
+rc, out = run(repo(full_record(), files={"main.tf": 'resource "aws_vpc_security_group_egress_rule" "e" {\n  cidr_ipv4 = "0.0.0.0/0"\n}\n'}), "BL-SC-03")
+ok("an egress rule is not named as an unread firewall", rc == 0 and "does not read" not in out, out[:300])
+rc, out = run(repo(full_record(), files={"main.tf": sg(22, 22, cidr='"2001:db8::/32"')}), "BL-SC-03")
+ok("the IPv6 documentation range is not the internet", rc == 0, out[:300])
+d = repo(full_record())
+sub = repo(None, files={"main.tf": sg(22, 22)})
+subprocess.run(["git", "-c", "protocol.file.allow=always", "-c", "user.name=t", "-c", "user.email=t@t", "submodule", "add",
+                "-q", sub, "infra"], cwd=d, check=True, capture_output=True)
+subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "sub"], cwd=d, check=True)
+rc, out = run(d, "BL-SC-03")
+ok("a submodule is named as not read", "submodule at infra" in out, out[:300])
 big = 'resource "aws_security_group" "x" {\n' + "  ingress {\n" * 30000
 t0 = __import__("time").monotonic()
 rc, _ = run(repo(full_record(), files={"main.tf": big}), "BL-SC-03")
@@ -777,13 +832,23 @@ def case_lost_blob(home):
 
 
 def case_udp(home):
-    return run(repo(full_record(), files={"main.tf": sg(10000, 20000, proto='"udp"')}), "BL-SC-03", NO_EPHI, home)[0] == 0
+    return run(repo(full_record(), files={"main.tf": sg(10000, 11000, proto='"udp"')}), "BL-SC-03", NO_EPHI, home)[0] == 0
 
 
 def case_count(home):
     body = 'resource "aws_cloudwatch_log_group" "a" {\n  count = 0\n  retention_in_days = 400\n}\n'
     return run(repo(full_record(**{"logs.retention_days": inrepo("infra/l.tf", "aws_cloudwatch_log_group.a", 400)}),
                     files={"infra/l.tf": body}), "BL-AU-03", NO_EPHI, home)[0] == 1
+
+
+def case_crlf(home):
+    body = ('resource "aws_iam_policy" "p" {\n  policy = <<EOF\n{}\nEOF\n}\n' + sg(22, 22)).replace("\n", "\r\n")
+    return run(repo(full_record(), files={"main.tf": body}), "BL-SC-03", NO_EPHI, home)[0] == 1
+
+
+def case_old(home):
+    rec = full_record(); rec["reviewed_at"] = "2020-01-01T00:00:00Z"
+    return run(repo(rec), "BL-AU-03", NO_EPHI, home)[0] == 1
 
 
 def case_split(home):
@@ -859,6 +924,9 @@ MUTATIONS = [
     ("the index is read instead of the commit", '    out = git_out("ls-tree", "-r", "-l", "-z", "HEAD")\n',
      '    out = git_out("ls-files", "-s", "-z")\n', case_staged),
     ("a variable beside a literal range hides it", '    if is_world(literal):\n', '    if is_world(literal) and not some_unread:\n', case_partial),
+    ("a CRLF heredoc end is missed", '            end = re.compile(r"^[ \\t]*" + re.escape(m.group(1)) + r"[ \\t]*\\r?$", re.M).search(text, m.end())\n',
+     '            end = re.compile(r"^[ \\t]*" + re.escape(m.group(1)) + r"[ \\t]*$", re.M).search(text, m.end())\n', case_crlf),
+    ("an old record is accepted", "elif (R.now() - reviewed).days > 366:\n", "elif False:\n", case_old),
     ("split ranges are not added up", "    return any(sum(x.num_addresses for x in ipaddress.collapse_addresses(v)) >= WORLD[k]\n",
      "    return any(any(x.prefixlen == 0 for x in v)\n", case_split),
     ("nested attributes are read", "    flat = level(body)\n    m = re.search(", "    flat = body\n    m = re.search(", case_decoy),

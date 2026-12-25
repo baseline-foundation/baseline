@@ -84,13 +84,17 @@ panel.
   can only be missed through a deviation.
 - **Infrastructure code is read too,** as committed at HEAD (a tracked symlink is followed to the
   tracked file it names; a file missing from, staged in or edited in the work tree is read as
-  committed; a committed file git cannot read makes the result inconclusive, never a pass).
+  committed; a committed file or symlink git cannot read makes the result inconclusive, never a
+  pass; a submodule is named as not read).
   Terraform and OpenTofu (HCL and JSON) and CloudFormation JSON security groups, including the
   default security group, open to the internet (a /8 of public IPv4 or a /32 of IPv6 in total,
   however split) on an administrative port fail the boundary check: over TCP, SSH, RDP, FTP and
-  FTPS, databases and hosting panels; over UDP, TFTP, SNMP and IPMI; a rule for every protocol
-  whatever its ports; ICMP never. Log groups kept too short fail the log check. Both hold
-  whatever the record says. Comments and heredocs are blanked; text inside a string can never
+  FTPS, databases and hosting panels; over UDP, TFTP, SNMP, IPMI, RDP and memcached; a rule for
+  every protocol
+  whatever its ports; ICMP never; the IPv6 documentation range is not the internet. Log groups
+  kept too short fail the log check. Both hold
+  whatever the record says. Comments and heredocs are blanked (a heredoc never closed is named; CRLF endings are read);
+  text inside a string can never
   be read as an attribute; interpolations, including after the `$${` escape, are handled;
   attributes are read at a block's own level, quoted or not, with `=` or `:`, across lines; the
   literal parts of a rule, and the literal entries of an address list, are judged even when
@@ -99,20 +103,25 @@ panel.
   parameters, intrinsic functions (including `Fn::If`), modules and dynamic blocks, references
   in an ingress list, other providers' firewalls, CloudFormation YAML and vendored code are not
   read, and the result names each place. Files are read from git in bounded chunks; files over
-  5 MB are named and not read; reading that does not finish within 60 seconds fails. If git
+  5 MB are named and not read; reading that does not finish within 60 seconds of the check's
+  start fails, and every git call ends before the validator's 120-second limit. If git
   cannot say which files are committed, the check is inconclusive, never a pass. A malformed
   record fails, never inconclusive.
 - **What a repository proof shows.** The configuration as committed, not that it is deployed. So
-  a resource with `count` or `for_each`, a CloudFormation resource with a `Condition`, one in a
-  file an override file sits beside, one not declared at the top level, a vendored file, and a
-  JSON file that is not a CloudFormation template (no `AWSTemplateFormatVersion`) cannot prove
-  a setting.
+  a resource with `count` or `for_each`, or whose `lifecycle.ignore_changes` covers the setting;
+  one an override file or an OpenTofu `.tofu` file beside it may change; one not declared at the
+  top level; a vendored file; a CloudFormation resource with a `Condition`, a template with a
+  `Transform`, and a JSON file that is not a template (no `AWSTemplateFormatVersion`) cannot
+  prove a setting. An attribute left unset means what the provider does: a log group without
+  retention keeps logs forever (record 0); a password policy without a minimum gets AWS's
+  default of 6, which proves nothing. When git cannot say which files are committed, a proof is
+  inconclusive.
 - **Report safety:** text from the record is printed without control, separator or
   bidirectional-format characters, and long problem lists are cut short with the verdict first.
 
-**Self-test gate 20** (`tools/selftest_settings.py`): 219 cases and 28 mutations, including the
+**Self-test gate 20** (`tools/selftest_settings.py`): 234 cases and 30 mutations, including the
 wiring (every settings control has one wrapper, the attestation, and only mappings its settings
-serve), every evasion two independent reviews and two verification reviews found, and the
+serve), every evasion two independent reviews and three verification reviews found, and the
 attestation binding run through the validator.
 
 **The Foundation's own record.** The 22 new controls are exceptions until the Foundation records

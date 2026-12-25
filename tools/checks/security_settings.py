@@ -21,7 +21,9 @@ Two kinds of proof, and only one of them is this check's to decide (Protocol 3.3
   - set in the repository: only for a setting the catalog gives 'proof_by'. The record names a
     committed, unchanged Terraform, OpenTofu or CloudFormation JSON file and a resource in it of
     the type the catalog names; the check reads that resource's own attribute, which must be the
-    literal recorded value. This check confirms it: a deterministic result. Any other setting
+    literal recorded value. A resource whose existence or value the committed file alone cannot
+    settle (count, for_each, ignore_changes, an override or .tofu file beside it, a Condition or
+    Transform) cannot prove. This check confirms it: a deterministic result. Any other setting
     can only be shown as set elsewhere.
   - set elsewhere (a console, an identity provider, a code host): the record names the system,
     the person who checked it (a human, by a role the scope file declares) and when (within 366
@@ -56,9 +58,10 @@ is committed, or which infrastructure files are tracked. Standard library only.
 """
 from __future__ import annotations
 
-import datetime as dt
-import ipaddress
 import time
+START = time.monotonic()     # the budget runs from the process's start
+import datetime as dt  # noqa: E402
+import ipaddress  # noqa: E402
 import unicodedata
 import json
 import os
@@ -79,6 +82,7 @@ sys.path.insert(0, os.path.join(home, "tools", "checks"))
 import _records as R  # noqa: E402
 
 R.fail_on_error(RECORD)
+R.DEADLINE = START + 100      # every git call ends before the validator's 120-second limit
 MIN_REASON = 20
 MIN_EVIDENCE = 16
 BUDGET_SECONDS = 60
@@ -165,6 +169,8 @@ if reviewed is None:
     problems.append("no reviewed_at time with a time-zone offset")
 elif reviewed > R.now() + R.SKEW:
     problems.append("reviewed_at is in the future")
+elif (R.now() - reviewed).days > 366:
+    problems.append("reviewed_at is more than 366 days ago; the record needs reviewing")
 settings = doc.get("settings")
 na = doc.get("not_applicable", {})
 if not isinstance(settings, dict):
@@ -220,9 +226,6 @@ def value_problem(s: dict, value):
     return f"has a test Baseline does not know ({say(t['kind'])})"
 
 
-START = time.monotonic()
-
-
 class OutOfTime(Exception):
     pass
 
@@ -271,7 +274,7 @@ HIDE = str.maketrans({":": "\x02", ",": "\x03", "=": "\x04", "\\": "\x05", "'": 
 SHOW = str.maketrans({"\x02": ":", "\x03": ",", "\x04": "=", "\x05": "\\", "\x06": "'"})
 
 
-def mask_hcl(text: str) -> str:
+def mask_hcl(text: str, name: str = "") -> str:
     """HCL with comments, heredocs and strings' interpolations blanked; inside a literal string,
     braces and brackets are masked and the punctuation an attribute needs (: , = \\ ') is swapped
     for control characters that _value() swaps back, so text in a string can never be read as an
@@ -302,7 +305,10 @@ def mask_hcl(text: str) -> str:
             out.append(re.sub(r"[^\n]", " ", text[i:j])); i = j
         elif c == "<" and text.startswith("<<", i) and HEREDOC.match(text, i):
             m = HEREDOC.match(text, i)
-            end = re.compile(r"^[ \t]*" + re.escape(m.group(1)) + r"[ \t]*$", re.M).search(text, m.end())
+            end = re.compile(r"^[ \t]*" + re.escape(m.group(1)) + r"[ \t]*\r?$", re.M).search(text, m.end())
+            if not end and name:
+                UNREAD.append(f"{name} line {text.count(chr(10), 0, i) + 1}: an unterminated heredoc, so the rest of "
+                              f"the file was not read")
             j = n if not end else end.end()
             out.append(re.sub(r"[^\n]", " ", text[i:j])); i = j
         else:
@@ -352,16 +358,29 @@ def repository_proof(s: dict, entry: dict):
                 if re.search(r'(?:^|\n)[ \t]*(?:count|for_each)[ \t]*=', flat):
                     return (f"{say(res)} has count or for_each, so whether it exists cannot be read; it cannot prove "
                             f"a setting")
+                for _, l0, l1, _ in blocks(masked, match, r"\blifecycle\s*\{", b0, b1):
+                    im = re.search(r"\bignore_changes\s*=\s*(\[[^\]]*\]|[\w.]+)", level(masked[l0:l1]))
+                    if im and (not im.group(1).startswith("[")
+                               or tf["attribute"] in re.findall(r"[\w]+", im.group(1))):
+                        return (f"{say(res)} tells Terraform to ignore changes to it, so the committed value may "
+                                f"not be the deployed one; it cannot prove a setting")
                 got = attr(masked[b0:b1], tf["attribute"])
                 break
         else:
             return f"{say(path)} has no {say(res)}"
-        if INDEX is not None:
-            for n in NAMES:
-                if re.search(r"(^|/)(override|[^/]*_override)\.(tf|tofu)(\.json)?$", n) and \
-                        os.path.dirname(n) == os.path.dirname(os.path.normpath(path)):
-                    return (f"{say(n)} may override {say(res)}, so its value cannot be read from {say(path)} alone; "
-                            f"record where it is set instead")
+        if INDEX is None:
+            committed.pending.append(f"{path} (git could not list the committed files, so whether an override file "
+                                     f"or an OpenTofu file changes {res} cannot be said)")
+            return "PENDING"
+        stem = re.sub(r"\.(tf|tofu)$", "", os.path.normpath(path))
+        if low.endswith(".tf") and (stem + ".tofu" in INDEX or stem + ".tofu.json" in INDEX):
+            return (f"{say(stem)}.tofu sits beside {say(path)}, and OpenTofu reads it instead, so the value cannot be "
+                    f"read from {say(path)}; record where it is set instead")
+        for n in NAMES:
+            if re.search(r"(^|/)(override|[^/]*_override)\.(tf|tofu)(\.json)?$", n) and \
+                    os.path.dirname(n) == os.path.dirname(os.path.normpath(path)):
+                return (f"{say(n)} may override {say(res)}, so its value cannot be read from {say(path)} alone; "
+                        f"record where it is set instead")
     elif low.endswith(JSON_FILES) and tf:
         typ, _, name = res.partition(".")
         try:
@@ -384,6 +403,8 @@ def repository_proof(s: dict, entry: dict):
         r = doc.get("Resources", {}).get(res) if isinstance(doc.get("Resources"), dict) else None
         if not isinstance(r, dict) or r.get("Type") != cf["resource"]:
             return f"{say(path)} has no {cf['resource']} named {say(res)}"
+        if "Transform" in doc:
+            return f"{say(path)} uses a Transform, which may rewrite {say(res)}; it cannot prove a setting"
         if "Condition" in r:
             return f"{say(res)} has a Condition, so whether it exists cannot be read; it cannot prove a setting"
         props = r.get("Properties") if isinstance(r.get("Properties"), dict) else {}
@@ -393,8 +414,11 @@ def repository_proof(s: dict, entry: dict):
         return f"this setting can be proven only by {' or '.join(kinds)}, not by {say(path)}"
     value = entry.get("value")
     if got is None:
-        zero = s["test"].get("zero_means")
-        return (f"{say(res)} does not set it" + (f" (which means {zero}; record 0)" if zero else ""))
+        part = tf if low.endswith(HCL_FILES + JSON_FILES) else cf
+        if part and "absent_value" in part:
+            got = part["absent_value"]
+        else:
+            return f"{say(res)} does not set it" + (f": {part['absent_note']}" if part and part.get("absent_note") else "")
     if got == "nonliteral":
         return f"{say(res)} sets it from a variable or expression, which the check cannot read"
     if got != value or type(got) is not type(value):
@@ -427,21 +451,32 @@ def index_entries():
     """{path: (mode, blob, size)} for every file committed at HEAD (paths from the working
     directory), or None if git cannot say. The commit, not the index or the work tree, is read."""
     out = git_out("ls-tree", "-r", "-l", "-z", "HEAD")
-    if out is None:
-        return None
+    if out is None:   # sizes may need objects a partial clone lacks; the names alone still list the files
+        plain = git_out("ls-tree", "-r", "-z", "HEAD")
+        if plain is None:
+            return None
+        out = re.sub(rb"(\d+ blob [0-9a-f]+)\t", rb"\1 BAD\t", plain)
     entries = {}
     for rec in out.decode("utf-8", "replace").split("\0"):
         m = re.match(r"(\d+) blob ([0-9a-f]+) +(\S+)\t(.*)", rec, re.S)
         if m:   # a size git cannot give (BAD: the object is missing) is read, and fails to read, below
             size = int(m.group(3)) if m.group(3).isdigit() else 0
             entries[m.group(4)] = (m.group(1), m.group(2), size)
+        else:
+            sm = re.match(r"160000 commit [0-9a-f]+ +\S+\t(.*)", rec, re.S)
+            if sm:
+                SUBMODULES.append(sm.group(1))
     return entries
 
 
+SUBMODULES: list = []
+
+
+INDEX_OUT_OF_TIME = False
 try:
     INDEX = index_entries()
 except OutOfTime:
-    INDEX = None
+    INDEX, INDEX_OUT_OF_TIME = None, True
 NAMES = None if INDEX is None else sorted(INDEX)
 skipped_vendored = 0
 CHUNK_BYTES = 64 * 1024 * 1024
@@ -492,7 +527,10 @@ def tracked(suffixes):
         mode, sha, size = INDEX[n]
         if mode == "120000":
             link = load_blobs([sha]).get(sha)
-            target = "" if link in (None, FAILED) else link
+            if link in (None, FAILED):
+                committed.pending.append(f"{n} (a symlink git could not read as committed)")
+                continue
+            target = link
             dest = os.path.normpath(os.path.join(os.path.dirname(n), target)).replace(os.sep, "/")
             if not target or target.startswith("/") or dest.startswith("../") or dest not in INDEX \
                     or INDEX[dest][0] == "120000":
@@ -595,14 +633,10 @@ def level(body: str) -> str:
 
 def _value(v: str):
     v = v.strip().rstrip(",").strip()
-    if re.fullmatch(r'"-?\d+"', v):
+    if re.fullmatch(r'"?-?\d{1,9}"?', v) and v.count('"') in (0, 2):
         return int(v.strip('"'))
     if v in ("true", "false"):
         return v == "true"
-    if re.fullmatch(r"-?\d+", v):
-        return int(v)
-    if re.fullmatch(r'"-?\d+"', v):
-        return int(v.strip('"'))
     if re.fullmatch(r'"[^"]*"', v):
         x = v[1:-1]
         return "nonliteral" if x.startswith("$") else x.translate(SHOW)
@@ -638,7 +672,8 @@ def attr(body: str, key: str):
 
 
 PRIVATE = [ipaddress.ip_network(x) for x in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10",
-                                             "127.0.0.0/8", "169.254.0.0/16", "fc00::/7", "fe80::/10", "::1/128")]
+                                             "127.0.0.0/8", "169.254.0.0/16", "fc00::/7", "fe80::/10", "::1/128",
+                                             "2001:db8::/32")]
 WORLD = {4: 2 ** 24, 6: 2 ** 96}   # a /8 of IPv4, a /32 of IPv6: the internet, for this check
 
 
@@ -657,7 +692,7 @@ def is_world(cidrs) -> bool:
                for k, v in nets.items() if v)
 
 
-UDP_ADMIN_PORTS = {69, 161, 623}   # TFTP, SNMP, IPMI
+UDP_ADMIN_PORTS = {69, 161, 623, 3389, 11211}   # TFTP, SNMP, IPMI, RDP over UDP, memcached
 
 
 def open_to_world(lo, hi, proto) -> bool:
@@ -710,8 +745,8 @@ def hcl_rule(body: str) -> dict:
 
 SG_TYPES = ("aws_security_group", "aws_default_security_group", "aws_security_group_rule",
             "aws_vpc_security_group_ingress_rule")
-OTHER_FIREWALLS = re.compile(r'\bresource\s+"?([a-z0-9]+_[\w]*(?:firewall|security_group|security_list|security_rule|'
-                             r'network_acl|nsg)[\w]*)"?\s+"?([\w-]+)"?')
+OTHER_FIREWALLS = re.compile(r'\bresource\s+"?((?![\w]*egress)[a-z0-9]+_[\w]*(?:firewall|security_group|security_list|'
+                             r'security_rule|secgroup|network_acl|nsg|public_ports|network_policy)[\w]*)"?\s+"?([\w-]+)"?')
 HCL_FILES = (".tf", ".tofu")
 JSON_FILES = (".tf.json", ".tofu.json")
 
@@ -722,7 +757,7 @@ def resource_re(types) -> str:
 
 def scan_terraform_boundary(found, unread):
     for f, raw in tracked(HCL_FILES):
-        masked = mask_hcl(raw)
+        masked = mask_hcl(raw, f)
         match = pairs(masked)
         for m, b0, b1, line in blocks(masked, match, resource_re(SG_TYPES)):
             typ, name, body = m.group(1), m.group(2), masked[b0:b1]
@@ -930,7 +965,7 @@ def scan_log_retention(found, unread):
         elif isinstance(days, int) and days != 0 and days < need:
             found.append(f"{where}: keeps logs {days} days; at least {need} are required")
     for f, raw in tracked(HCL_FILES):
-        masked = mask_hcl(raw)
+        masked = mask_hcl(raw, f)
         match = pairs(masked)
         for m, b0, b1, line in blocks(masked, match, resource_re(LOG_TYPES)):
             judge(f"{f} line {line} (log group {m.group(2)})", attr(masked[b0:b1], "retention_in_days"))
@@ -977,7 +1012,9 @@ for s in MINE:
         continue
     if where.lower() == "repository":
         bad = repository_proof(s, entry)
-        if bad:
+        if bad == "PENDING":
+            pass
+        elif bad:
             problems.append(f"{sid}: {bad}")
         elif not why:
             checked.append(sid)
@@ -1023,7 +1060,10 @@ for s in MINE:
 
 
 if control in ("BL-SC-03", "BL-AU-03"):
-    if INDEX is None:
+    if INDEX_OUT_OF_TIME:
+        problems.append(f"git could not list the committed files within {BUDGET_SECONDS} seconds, so whether the "
+                        f"infrastructure code opens the system cannot be said; that is a failure, not a pass")
+    elif INDEX is None:
         committed.pending.append("infrastructure code (git could not say which files are tracked, so none was read)")
     found, unread = [], UNREAD
     try:
@@ -1042,6 +1082,9 @@ if control in ("BL-SC-03", "BL-AU-03"):
         notes.append(f"and {len(unread) - 10} more places that could not be read")
     if skipped_vendored:
         notes.append(f"{skipped_vendored} vendored infrastructure file(s) were not read")
+    for sm in SUBMODULES[:5]:
+        notes.append(f"not read: the submodule at {sm}; its infrastructure code is another repository's, and the "
+                     f"record's settings stand for it")
     if unclosed[0]:
         notes.append(f"not read: {unclosed[0]} block(s) in infrastructure code that are never closed; the record's "
                      f"settings stand for them")

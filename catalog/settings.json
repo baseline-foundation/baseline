@@ -18,11 +18,13 @@
    "proof_by": {
     "terraform": {
      "resource": "aws_cloudwatch_log_group",
-     "attribute": "retention_in_days"
+     "attribute": "retention_in_days",
+     "absent_value": 0
     },
     "cloudformation": {
      "resource": "AWS::Logs::LogGroup",
-     "property": "RetentionInDays"
+     "property": "RetentionInDays",
+     "absent_value": 0
     }
    }
   },
@@ -525,7 +527,8 @@
    "proof_by": {
     "terraform": {
      "resource": "aws_iam_account_password_policy",
-     "attribute": "minimum_password_length"
+     "attribute": "minimum_password_length",
+     "absent_note": "AWS then applies its default minimum of 6 characters, which is not a recorded value"
     }
    }
   },

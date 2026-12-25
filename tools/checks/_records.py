@@ -16,6 +16,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import unicodedata
 import urllib.parse
 
@@ -95,6 +96,16 @@ def load(path: str, shown: str | None = None):
         print(f"FAIL: {shown} is not readable JSON ({type(e).__name__})"); sys.exit(1)
 
 
+DEADLINE = None   # a time.monotonic() value a check may set, so its git calls end within its own budget
+
+
+def git_timeout() -> float:
+    """Seconds a git call may take: 60, or what is left before DEADLINE (at least 1)."""
+    if DEADLINE is None:
+        return 60
+    return max(1.0, min(60.0, DEADLINE - time.monotonic()))
+
+
 class Committed:
     """Whether a cited file is committed in the repository and unchanged since. If git cannot
     say, cited files are collected in .pending and the caller reports inconclusive only when
@@ -108,7 +119,8 @@ class Committed:
         self.committed, self.changed, self.git, self.prefix = set(), set(), False, ""
 
         def git(*args):
-            return subprocess.run(["git", "-c", "core.quotePath=false", "-c", "core.fsmonitor=false", *args], capture_output=True, timeout=60)
+            return subprocess.run(["git", "-c", "core.quotePath=false", "-c", "core.fsmonitor=false", *args], capture_output=True,
+                                  timeout=git_timeout())
         try:
             inside = git("rev-parse", "--is-inside-work-tree")
             if inside.returncode != 0 or inside.stdout.strip() != b"true":
@@ -175,7 +187,8 @@ class Committed:
         look away (update-index --skip-worktree or --assume-unchanged); this cannot."""
         try:
             def out(*args):
-                r = subprocess.run(["git", "-c", "core.fsmonitor=false", *args], capture_output=True, timeout=60)
+                r = subprocess.run(["git", "-c", "core.fsmonitor=false", *args], capture_output=True,
+                                   timeout=git_timeout())
                 return r.stdout.strip() if r.returncode == 0 else None
             work = out("hash-object", "--", path)
             head = out("rev-parse", f"HEAD:{full}")

@@ -160,8 +160,9 @@ hosting-panel port fails the boundary check, and a log group kept too short fail
 check, whatever the record says. What the checks cannot read (values from variables,
 modules, dynamic blocks, other providers' firewalls, CloudFormation YAML, vendored code) is
 named in the result, and the record stands for it. A repository proof shows the configuration
-as committed, not that it is deployed, so a resource with `count`, `for_each` or a
-CloudFormation `Condition`, or one beside an override file, cannot prove a setting.
+as committed, not that it is deployed, so a resource with `count`, `for_each`, an
+`ignore_changes` covering the setting or a CloudFormation `Condition`, one beside an override
+or `.tofu` file, and one in a template with a `Transform` cannot prove a setting.
 
 ### The part that actually moves the numbers
 
