@@ -22,10 +22,6 @@
        "name": "hardcoded_password_string"
       },
       {
-       "id": "B110",
-       "name": "try_except_pass"
-      },
-      {
        "id": "B310",
        "name": "blacklist"
       },
@@ -47,8 +43,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-25T20:01:13Z",
-     "endTimeUtc": "2026-12-25T20:01:14Z"
+     "startTimeUtc": "2026-12-25T20:02:02Z",
+     "endTimeUtc": "2026-12-25T20:02:04Z"
     }
    ],
    "results": [
@@ -4838,28 +4834,6 @@
      ]
     },
     {
-     "ruleId": "B110",
-     "level": "note",
-     "message": {
-      "text": "Try, Except, Pass detected. (severity low, confidence high)"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "tools/selftest_registry.py"
-        },
-        "region": {
-         "startLine": 232
-        }
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "baselineLineText/v1": "c07c28e6fbdc333bd67dcaa0c06c3f70"
-     }
-    },
-    {
      "ruleId": "B404",
      "level": "note",
      "message": {
@@ -6132,8 +6106,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-25T20:01:15Z",
-     "endTimeUtc": "2026-12-25T20:01:16Z"
+     "startTimeUtc": "2026-12-25T20:02:04Z",
+     "endTimeUtc": "2026-12-25T20:02:06Z"
     }
    ],
    "results": [
