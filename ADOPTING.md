@@ -537,15 +537,43 @@ The impact report names regressions first, then mapping changes (your evidence d
 change — what it answers to did), then checks whose question changed, then the specific
 check ids to re-run. Everything else carries forward with its original citation and date.
 
-## 10. Publish an entry, if you want to be checkable
+## 10. Register, if you want to be checkable
 
 ```bash
-python3 baseline/tools/registry_entry.py artifact.json \
-    --id blr-your-system --artifact-url https://you.example/baseline/artifact.json
+python3 baseline/tools/registry_entry.py artifact.json --unlisted
 ```
 
-Host the artifact yourself; the entry carries its digest so a reader can confirm the two
-agree. An entry is a pointer to evidence, not a certification.
+Run it in a terminal on your own machine, not in CI. It writes `baseline-registry-entry.json`:
+your entry (the tier, dates, versions, result counts and your artifact's SHA-256), sealed. It
+shows two secrets once, on the terminal, and stores neither:
+
+- the **registry ID** (`blr-u-…`), which you give to whoever should look you up (an auditor,
+  an insurer, a customer). They enter it on the Registry page, which opens the entry in their
+  browser; then they hash the `artifact.json` you give them and compare. Once your entry is
+  published, the ID cannot change or withdraw it. Share it only after that, once you have
+  opened your entry on the Registry page yourself: until then, anyone holding the ID could
+  send in an entry of their own under it first. Yours would then be refused; the Foundation
+  retires that name, and you make a new entry.
+- the **owner key** (`blr-k-…`), which you keep. Only it can replace your entry
+  (`--unlisted --replaces`, with the new record) or withdraw it (`--withdraw`). Both ask for
+  the old owner key on the terminal, never on the command line. The file they write holds a
+  withdraw token, so keep it as secret as the key until it is published.
+
+Without the ID, a sealed entry is an opaque blob of fixed size, and nothing in it can be read.
+Send the file, and nothing else, to hello@thebaselinefoundation.org. Keep it private until it
+is published, and do not commit it to a public repository or fork. The Foundation sees who sent it, adds entries in a monthly batch,
+and deletes your email once the entry is published. The public page shows only how many
+sealed entries it has received; the Foundation cannot read them, so it vouches for nothing
+more.
+
+Two things stay visible. Every published entry stays in the repository's history as the same
+opaque blob, even after it is withdrawn. And a replacement removes your old entry in the same
+batch that adds the new one, so in a small batch someone reading the history could guess that
+the two are linked, though not whose they are.
+
+A full, listed entry (`--id blr-your-system --artifact-url …`, with your artifact hosted
+yourself) is still possible, but a full record names your gaps, which helps an attacker too.
+An entry is a pointer to evidence, not a certification.
 
 ## 11. Keep your copy current
 

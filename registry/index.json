@@ -1,18 +1,18 @@
 {
-  "$comment": "The Baseline Registry. Entries are self-published pointers to evidence; an entry is not a certification, and the Foundation does not vouch for anyone's system. Every claim resolves to an artifact you can fetch and hash yourself.",
+  "$comment": "The Baseline Registry. Organizations' entries are sealed: each is encrypted with keys derived from a registry ID the organization shares with whoever should look it up, and is published as an opaque, fixed-size blob in unlisted.json. Without the ID nothing can be read from it, and nothing published says whose it is. Only the organization's owner key can replace or withdraw its entry. This index gives the count of registered systems (the sealed entries the Foundation has received, which it cannot read, plus the listed ones), and the entries whose owners chose to be listed in full (the Foundation's own). An entry is not a certification, and the Foundation does not vouch for anyone's system.",
   "schema": "https://thebaselinefoundation.org/registry/schema.json",
-  "registry_version": "0.2.0",
+  "registry_version": "0.3.0",
   "status": "open for Attested entries. Certified entries additionally require an independent assessor's sign-off, and the Partner Network that would supply one does not exist yet — so none can be issued, and saying so is cheaper than explaining it later",
-  "updated": "2026-12-20",
+  "updated": "2026-12-25",
   "entries": [
     {
       "id": "blr-baseline-foundation",
       "subject": "baseline",
       "boundary": "The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from.",
       "tier": "attested",
-      "run_finished": "2026-12-25T17:14:28+00:00",
+      "run_finished": "2026-12-25T20:20:19+00:00",
       "artifact": "https://thebaselinefoundation.org/registry/blr-baseline-foundation/artifact.json",
-      "artifact_sha256": "66ff3ad15534a12795147b85ceb9d49b2ba0482451b5f77530af3db94846e9ee",
+      "artifact_sha256": "fefa00e35ab927cbe053ab107d9108a99b41dd37796b7aded6f838b4a8d10133",
       "protocol_version": "0.5.0",
       "crosswalk_version": "0.6.0",
       "crosswalk_status": "seed",
@@ -43,5 +43,8 @@
       "organization": "Baseline Foundation",
       "report": "https://thebaselinefoundation.org/registry/blr-baseline-foundation/report.md"
     }
-  ]
+  ],
+  "unlisted_schema": "https://thebaselinefoundation.org/registry/unlisted.schema.json",
+  "systems_registered": 1,
+  "unlisted_store": "https://thebaselinefoundation.org/registry/unlisted.json"
 }

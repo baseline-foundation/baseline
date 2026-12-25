@@ -24,7 +24,7 @@ a relationship with the Baseline Foundation.
 | Consume artifacts in a tool | [`schema/artifact.schema.json`](schema/artifact.schema.json) |
 | Run it today | [`ADOPTING.md`](ADOPTING.md) |
 | See the output an assessor gets | [`examples/example-report.md`](examples/example-report.md) · [`examples/oscal/`](examples/oscal/) |
-| See who has published results | [`registry/`](registry/) |
+| Look up a registered system | [`registry/`](registry/) |
 | Know what changed since last time | [`tools/baseline-diff.py`](https://github.com/baseline-foundation/baseline/blob/main/tools/baseline-diff.py) |
 | Check the OSCAL output yourself | [`tools/validate_oscal.py`](https://github.com/baseline-foundation/baseline/blob/main/tools/validate_oscal.py) |
 | Run everything at once | `bash tools/selftest.sh` |
