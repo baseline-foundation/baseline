@@ -1,9 +1,9 @@
 {
   "assessment-plan": {
-    "uuid": "a7ea31fe-376c-52fa-a599-87e8ce541a98",
+    "uuid": "4585cd48-b10e-5589-8539-8d4ab1bdaf78",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-25T22:43:36+00:00",
+      "last-modified": "2026-12-25T23:19:33+00:00",
       "version": "0.7.0",
       "oscal-version": "1.2.3"
     },
@@ -959,7 +959,7 @@
         {
           "uuid": "721d37dd-eb12-5b2e-a68d-2b21dfd070d5",
           "title": "A tested continuity plan sets the system's recovery objectives",
-          "description": "Is there a contingency plan for the system that sets its recovery time and recovery point objectives and restoration priorities, says how it keeps its essential functions running in an emergency and how it is restored after a disaster, how people get emergency access to its information, and who does what; and has it been tested within the last twelve months, with the results reviewed and acted on?",
+          "description": "Is there a contingency plan for the system that sets its recovery time and recovery point objectives and restoration priorities, says how it keeps its essential functions running in an emergency and how it is restored after a disaster, how people get emergency access to its information, how it keeps essential functions running if its primary telecommunications fail (alternate services, or the provider's), and who does what; and has it been tested within the last twelve months, with the results reviewed and acted on?",
           "props": [
             {
               "name": "method",
@@ -979,7 +979,7 @@
             {
               "uuid": "8a510cd8-2a8c-51a8-b262-9cf0989099e5",
               "title": "Obtain attestation",
-              "description": "Is there a contingency plan for the system that sets its recovery time and recovery point objectives and restoration priorities, says how it keeps its essential functions running in an emergency and how it is restored after a disaster, how people get emergency access to its information, and who does what; and has it been tested within the last twelve months, with the results reviewed and acted on?"
+              "description": "Is there a contingency plan for the system that sets its recovery time and recovery point objectives and restoration priorities, says how it keeps its essential functions running in an emergency and how it is restored after a disaster, how people get emergency access to its information, how it keeps essential functions running if its primary telecommunications fail (alternate services, or the provider's), and who does what; and has it been tested within the last twelve months, with the results reviewed and acted on?"
             }
           ],
           "related-controls": {
@@ -991,6 +991,9 @@
                   },
                   {
                     "control-id": "cp-4"
+                  },
+                  {
+                    "control-id": "cp-8"
                   }
                 ]
               }
@@ -1229,7 +1232,7 @@
         {
           "uuid": "b196546f-7efc-58fa-9036-c453722e7ecf",
           "title": "The devices people use to reach the system are managed",
-          "description": "Are the devices people use to reach the system (laptops, desktops, phones) managed: encrypted, locked when unattended, kept up to date, with software installation controlled, collaboration devices (cameras, microphones) controlled, web filtering where it is used, and measures against leaking sensitive information through devices, email, the web and cloud storage where the risk calls for them; and are the rules for wireless and mobile access to the system recorded? If people reach it only through a browser on devices the organization does not manage, say what the system does instead.",
+          "description": "Are the devices people use to reach the system (laptops, desktops, phones) managed: encrypted, locked when unattended, kept up to date, with software installation controlled, collaboration devices (cameras, microphones) controlled, web filtering (or the recorded reason it is not needed), and measures against leaking sensitive information through devices, email, the web and cloud storage where the risk calls for them; and is wireless and mobile access to the system authorized before connections are allowed, under recorded rules? If people reach it only through a browser on devices the organization does not manage, say what the system does instead.",
           "props": [
             {
               "name": "method",
@@ -1249,7 +1252,7 @@
             {
               "uuid": "43d3e7d5-cefa-5413-be91-ead2995d0372",
               "title": "Obtain attestation",
-              "description": "Are the devices people use to reach the system (laptops, desktops, phones) managed: encrypted, locked when unattended, kept up to date, with software installation controlled, collaboration devices (cameras, microphones) controlled, web filtering where it is used, and measures against leaking sensitive information through devices, email, the web and cloud storage where the risk calls for them; and are the rules for wireless and mobile access to the system recorded? If people reach it only through a browser on devices the organization does not manage, say what the system does instead."
+              "description": "Are the devices people use to reach the system (laptops, desktops, phones) managed: encrypted, locked when unattended, kept up to date, with software installation controlled, collaboration devices (cameras, microphones) controlled, web filtering (or the recorded reason it is not needed), and measures against leaking sensitive information through devices, email, the web and cloud storage where the risk calls for them; and is wireless and mobile access to the system authorized before connections are allowed, under recorded rules? If people reach it only through a browser on devices the organization does not manage, say what the system does instead."
             }
           ],
           "related-controls": {
@@ -1784,7 +1787,7 @@
         {
           "uuid": "d06a19d7-8f5b-58e0-b7f1-7c446ecf2a49",
           "title": "Every exchange of information with other organizations is recorded and authorized",
-          "description": "Is every way information passes between the system and another organization's systems (integrations, file transfers, email, shared drives) recorded with its rules, protection and agreement, and is the use of external systems to reach or hold the system's information limited to those authorized?",
+          "description": "Is every way information passes between the system and another organization's systems (integrations, file transfers, email, shared drives) recorded with its rules, protection and agreement, are decisions to share information checked against its access and use restrictions, and is the use of external systems to reach or hold the system's information limited to those authorized?",
           "props": [
             {
               "name": "method",
@@ -1804,7 +1807,7 @@
             {
               "uuid": "3768006f-b4f3-5104-a819-57ee39f0ac55",
               "title": "Obtain attestation",
-              "description": "Is every way information passes between the system and another organization's systems (integrations, file transfers, email, shared drives) recorded with its rules, protection and agreement, and is the use of external systems to reach or hold the system's information limited to those authorized?"
+              "description": "Is every way information passes between the system and another organization's systems (integrations, file transfers, email, shared drives) recorded with its rules, protection and agreement, are decisions to share information checked against its access and use restrictions, and is the use of external systems to reach or hold the system's information limited to those authorized?"
             }
           ],
           "related-controls": {
@@ -2201,7 +2204,7 @@
         {
           "uuid": "0b8bcb35-2c66-5807-a161-465501eb7975",
           "title": "Top management reviews the system's security and holds people to it",
-          "description": "Within the last twelve months, has the system's top management (the owner, where the organization is one person) reviewed the system's security results, decided what to change, and required the people who run it to follow the security policies, with oversight from someone independent of management where the organization has a board?",
+          "description": "Within the last twelve months, has the system's top management (the owner, where the organization is one person) reviewed the system's security results, using relevant, good-quality information about the system (its records and results), decided what to change, and required the people who run it to follow the security policies, with oversight from someone independent of management where the organization has a board?",
           "props": [
             {
               "name": "method",
@@ -2221,7 +2224,7 @@
             {
               "uuid": "cd36964f-0006-5642-9953-80deb361d8ae",
               "title": "Obtain attestation",
-              "description": "Within the last twelve months, has the system's top management (the owner, where the organization is one person) reviewed the system's security results, decided what to change, and required the people who run it to follow the security policies, with oversight from someone independent of management where the organization has a board?"
+              "description": "Within the last twelve months, has the system's top management (the owner, where the organization is one person) reviewed the system's security results, using relevant, good-quality information about the system (its records and results), decided what to change, and required the people who run it to follow the security policies, with oversight from someone independent of management where the organization has a board?"
             }
           ],
           "related-controls": {
@@ -2239,7 +2242,7 @@
         {
           "uuid": "c3095501-2f77-5768-a571-a1ece3a92e15",
           "title": "Information is labelled, removable media are controlled, and assets come back",
-          "description": "Is the system's information labelled by its classification where people handle it; are removable media holding it controlled when stored, carried and used (or banned); and are devices and media returned, and their information removed, when someone leaves? If the information is never put on removable media, say how that is prevented.",
+          "description": "Is the system's information labelled by its classification where people handle it; are removable media holding it controlled when stored, carried and used (or banned); is a record kept of hardware and media holding it as they are moved, and are devices and media returned, and their information removed, when someone leaves? If the information is never put on removable media, say how that is prevented.",
           "props": [
             {
               "name": "method",
@@ -2259,7 +2262,7 @@
             {
               "uuid": "36685710-97fa-58e4-ace4-ae4e25792227",
               "title": "Obtain attestation",
-              "description": "Is the system's information labelled by its classification where people handle it; are removable media holding it controlled when stored, carried and used (or banned); and are devices and media returned, and their information removed, when someone leaves? If the information is never put on removable media, say how that is prevented."
+              "description": "Is the system's information labelled by its classification where people handle it; are removable media holding it controlled when stored, carried and used (or banned); is a record kept of hardware and media holding it as they are moved, and are devices and media returned, and their information removed, when someone leaves? If the information is never put on removable media, say how that is prevented."
             }
           ],
           "related-controls": {
@@ -2424,7 +2427,7 @@
         {
           "uuid": "2d946636-437b-55b0-858f-cd8b84d970b3",
           "title": "People are screened, their terms state their security duties, and breaches have consequences",
-          "description": "Are the people who get access to the system (including maintenance personnel and contractors) screened before access in proportion to the risk of their role, with each role's risk set; do their position descriptions and terms of employment or engagement state their security responsibilities; and is there a sanctions or disciplinary process for breaching security policy?",
+          "description": "Are the people who get access to the system (including maintenance personnel and contractors) screened before access in proportion to the risk of their role, with each role's risk set, and is there a list of who is authorized to do maintenance, with anyone not on it escorted or supervised; do their position descriptions and terms of employment or engagement state their security responsibilities; and is there a sanctions or disciplinary process for breaching security policy?",
           "props": [
             {
               "name": "method",
@@ -2444,7 +2447,7 @@
             {
               "uuid": "ed65ee96-9c2b-5a0f-8f7a-59b007d6bfd0",
               "title": "Obtain attestation",
-              "description": "Are the people who get access to the system (including maintenance personnel and contractors) screened before access in proportion to the risk of their role, with each role's risk set; do their position descriptions and terms of employment or engagement state their security responsibilities; and is there a sanctions or disciplinary process for breaching security policy?"
+              "description": "Are the people who get access to the system (including maintenance personnel and contractors) screened before access in proportion to the risk of their role, with each role's risk set, and is there a list of who is authorized to do maintenance, with anyone not on it escorted or supervised; do their position descriptions and terms of employment or engagement state their security responsibilities; and is there a sanctions or disciplinary process for breaching security policy?"
             }
           ],
           "related-controls": {
@@ -2474,7 +2477,7 @@
         {
           "uuid": "a7b82b07-2879-5cee-9296-ca25a1e5ab50",
           "title": "The organization's own premises and off-site work are protected",
-          "description": "Where the system's equipment or information is in places the organization controls (offices, homes, equipment taken off-site or travelling): are entry, visitors, monitoring, equipment siting, clear desks and screens, storage media, and off-site and travelling equipment (including devices taken to high-risk places) protected in proportion to the risk? If the organization has no premises of its own that hold the system's equipment or information, say so.",
+          "description": "Where the system's equipment or information is in places the organization controls (offices, homes, equipment taken off-site or travelling): are entry, visitors, monitoring, repairs to physical security components (recorded), equipment siting, clear desks and screens, storage media, secure disposal or reuse of the organization's own equipment, and off-site and travelling equipment (including devices taken to high-risk places) protected in proportion to the risk? If the organization has no premises of its own that hold the system's equipment or information, say so.",
           "props": [
             {
               "name": "method",
@@ -2494,16 +2497,13 @@
             {
               "uuid": "2b641da7-94a1-5e5e-91b7-6c9407de6f6d",
               "title": "Obtain attestation",
-              "description": "Where the system's equipment or information is in places the organization controls (offices, homes, equipment taken off-site or travelling): are entry, visitors, monitoring, equipment siting, clear desks and screens, storage media, and off-site and travelling equipment (including devices taken to high-risk places) protected in proportion to the risk? If the organization has no premises of its own that hold the system's equipment or information, say so."
+              "description": "Where the system's equipment or information is in places the organization controls (offices, homes, equipment taken off-site or travelling): are entry, visitors, monitoring, repairs to physical security components (recorded), equipment siting, clear desks and screens, storage media, secure disposal or reuse of the organization's own equipment, and off-site and travelling equipment (including devices taken to high-risk places) protected in proportion to the risk? If the organization has no premises of its own that hold the system's equipment or information, say so."
             }
           ],
           "related-controls": {
             "control-selections": [
               {
                 "include-controls": [
-                  {
-                    "control-id": "cp-8"
-                  },
                   {
                     "control-id": "pe-2"
                   },
@@ -2584,9 +2584,6 @@
             "control-selections": [
               {
                 "include-controls": [
-                  {
-                    "control-id": "cp-8"
-                  },
                   {
                     "control-id": "pe-2"
                   },
@@ -3638,7 +3635,7 @@
         {
           "uuid": "d8b66c1f-573e-58c5-bdff-c47864f1605f",
           "title": "Every supplier that handles the system's information is under agreed security terms and reviewed",
-          "description": "For every supplier that stores, processes or transmits the system's information or provides a service it depends on (including contractors' staff): does a signed agreement state their security obligations, including for health information a business associate agreement that also binds their subcontractors; and is each supplier's security, performance and changes reviewed at least yearly?",
+          "description": "For every supplier that stores, processes or transmits the system's information or provides a service it depends on (including contractors' staff): does a signed agreement state their security obligations, including for health information a business associate agreement that also binds their subcontractors; does it require them to tell you when their staff with access transfer or leave; and is each supplier's security, performance and changes reviewed at least yearly?",
           "props": [
             {
               "name": "method",
@@ -3658,7 +3655,7 @@
             {
               "uuid": "94368159-fec2-5c5b-a85c-8528caeb2f99",
               "title": "Obtain attestation",
-              "description": "For every supplier that stores, processes or transmits the system's information or provides a service it depends on (including contractors' staff): does a signed agreement state their security obligations, including for health information a business associate agreement that also binds their subcontractors; and is each supplier's security, performance and changes reviewed at least yearly?"
+              "description": "For every supplier that stores, processes or transmits the system's information or provides a service it depends on (including contractors' staff): does a signed agreement state their security obligations, including for health information a business associate agreement that also binds their subcontractors; does it require them to tell you when their staff with access transfer or leave; and is each supplier's security, performance and changes reviewed at least yearly?"
             }
           ],
           "related-controls": {
