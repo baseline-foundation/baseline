@@ -9,11 +9,11 @@ Baseline Protocol 0.5.0 · crosswalk 0.6.0 (seed) · validator 0.12.0
 | Subject | acme-api |
 | Boundary | The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics. |
 | Repository | https://github.com/baseline-foundation/baseline |
-| Commit assessed | `e99b67fbc9dc7f17aed89f9f32e3f743b02b2910` |
+| Commit assessed | `75e010e3c00b93c091ae5318fb5cbf084360eba7` |
 | Coverage | point-in-time as at 2026-12-25 |
 | Executed by | self-hosted |
 | Verification tier | attested |
-| Run | 2026-12-25T14:25:12+00:00 → 2026-12-25T14:25:18+00:00 |
+| Run | 2026-12-25T15:05:13+00:00 → 2026-12-25T15:05:19+00:00 |
 | Finding dates carried from | --no-previous: every finding opened today, any earlier dates discarded |
 
 **Independence.** Execution and reporting were controlled by the assessed organization. This record supports the Attested tier only and carries no independence claim.
@@ -518,8 +518,8 @@ Before reporting results, Baseline reads the system to see what is in use, and f
 | Framework | Applies to this system | Checked | Scoped out | No check yet | Not applicable | Waiting on a question |
 |---|---|---|---|---|---|---|
 | NIST SP 800-53 Rev. 5 | reported for every system | 95 | 2 | 61 | 15 | 4 |
-| NIST SP 800-171 Rev. 3 | reported for every system | 52 | 1 | 38 | 4 | 2 |
-| ISO/IEC 27001:2022 Annex A | reported for every system | 41 | 2 | 38 | 9 | 3 |
+| NIST SP 800-171 Rev. 3 | reported for every system | 52 | 0 | 37 | 4 | 4 |
+| ISO/IEC 27001:2022 Annex A | reported for every system | 40 | 2 | 38 | 9 | 4 |
 | AICPA Trust Services Criteria 2017 \(2022 points of focus\) | reported for every system | 20 | 0 | 12 | 1 | 28 |
 | HIPAA Security Rule, 45 CFR 164 Subpart C | no | 0 | 0 | 0 | 65 | 0 |
 | ISO/IEC 42001:2023 Annex A | yes | 13 | 0 | 7 | 0 | 18 |
@@ -544,12 +544,12 @@ Discovery 0.1.1 read 268 files: the files git tracks, as they are in the working
 | The system runs in containers | not known yet | not known: recorded for information; no requirement turns on it here |  |
 | The system runs on a provider's infrastructure or services | yes | found in the system | `.github/workflows/deploy.yml` line 23 |
 | The system serves a website or API | yes | found in the system | `index.html` |
-| The system keeps data in a database or storage service | yes | found in the system | `tools/selftest_settings.py` line 276 |
+| The system keeps data in a database or storage service | not known yet | not known: a question below |  |
 | People sign in to the system itself | not known yet | not known: a question below |  |
 | The system holds personal information about people | not known yet | not known: a question below |  |
 | The organization has made privacy commitments about personal information | not known yet | not known: a question below |  |
 | The system itself uses an AI model | not known yet | not known: a question below |  |
-| AI agents write code for, or operate, the system | yes | found in the system | commit `e99b67f` (author); commit `6291bf2` (author); and 100 more |
+| AI agents write code for, or operate, the system | yes | found in the system | commit `75e010e` (author); commit `ea80342` (author); and 103 more |
 | AI is part of the system or of how it is run | yes | follows from other facts | the system uses an AI model, AI agents work on it, or the organization prepares data for AI |
 | The organization prepares data for an AI model | not known yet | not known: a question below |  |
 | The system handles electronic protected health information | no | answered in the scope file | acme-api handles order and account data only; no health information for anyone. (security-lead) |
@@ -578,6 +578,7 @@ Each answer goes in the scope file's `facts`, with a reason. Until then the requ
 - **Has the organization made commitments about how it collects, uses, keeps or discloses personal information \(a privacy notice, contract terms, or a law it must meet\), and should a SOC 2 report cover them?** (`privacy.commitments`; decides 18 requirement(s): SOC 2 P1.1, SOC 2 P2.1, SOC 2 P3.1, SOC 2 P3.2, SOC 2 P4.1, SOC 2 P4.2, SOC 2 P4.3, SOC 2 P5.1, SOC 2 P5.2, SOC 2 P6.1, SOC 2 P6.2, SOC 2 P6.3, SOC 2 P6.4, SOC 2 P6.5, SOC 2 P6.6, SOC 2 P6.7, SOC 2 P7.1, SOC 2 P8.1)
 - **Does the organization train, fine-tune or evaluate an AI model, or prepare a body of data an AI model retrieves from \(for example a vector database\)?** (`ai.data_for_ai`; decides 5 requirement(s): ISO 42001 A.7.2, ISO 42001 A.7.3, ISO 42001 A.7.4, ISO 42001 A.7.5, ISO 42001 A.7.6)
 - **Does the system process transactions or data on behalf of customers, where they rely on the processing being complete, accurate and timely?** (`processing.for_others`; decides 5 requirement(s): SOC 2 PI1.1, SOC 2 PI1.2, SOC 2 PI1.3, SOC 2 PI1.4, SOC 2 PI1.5)
+- **Does the system keep data in a database, file store or storage service \(beyond its own code\)?** (`data.store`; decides 3 requirement(s): 800-171 03.04.11, 800-171 03.08.09, ISO 27001 A.8.11)
 - **Do people work on or administer the system from home or other places outside the organization's premises?** (`people.remote_work`; decides 3 requirement(s): 800-53 PE-17, 800-171 03.10.06, ISO 27001 A.6.7)
 - **Has the organization promised others that the system will be available \(an uptime commitment or a service level in a contract or published terms\)?** (`service.availability_commitment`; decides 3 requirement(s): SOC 2 A1.1, SOC 2 A1.2, SOC 2 A1.3)
 - **Do people \(customers, members or staff\) sign in to the system itself, with accounts it manages or an identity provider it uses? Signing in to your cloud console or code host does not count here.** (`auth.users`; decides 2 requirement(s): 800-53 IA-8, ISO 27001 A.5.34)
@@ -589,9 +590,7 @@ Each answer goes in the scope file's `facts`, with a reason. Until then the requ
 
 ### 4a.3 Scoping claims to look at again
 
-The scope file declares these controls not applicable, but a fact that is true brings in requirements that only they test. Either the fact is wrong (answer it in `facts`) or the control's not-applicable reason needs revisiting.
-
-- **BL-CP-01** (`data.store` true): 800-171 03.08.09
+None.
 
 ### 4a.4 Requirements that apply but nothing tests yet
 
@@ -615,7 +614,7 @@ Gaps in what Baseline tests today, not findings against the system. Grouped by t
 - **BL-CA-03**: 800-53 CA-6
 - **BL-CM-01**: 800-53 CM-9
 - **BL-CM-02**: 800-53 CM-5, 800-53 SA-10, 800-171 03.04.04, 800-171 03.04.05, ISO 27001 A.8.4
-- **BL-CM-05**: 800-53 CM-12, 800-171 03.04.10, 800-171 03.04.11
+- **BL-CM-05**: 800-53 CM-12, 800-171 03.04.10
 - **BL-CP-02**: 800-53 CP-2, 800-53 CP-4, ISO 27001 A.5.30, SOC 2 CC9.1
 - **BL-GV-01**: 800-53 SA-2, ISO 27001 A.5.2, ISO 27001 A.5.4, ISO 27001 A.8.34, SOC 2 CC1.2, SOC 2 CC1.3, SOC 2 CC1.5, SOC 2 CC2.1, SOC 2 CC5.1, SOC 2 CC5.2, AI RMF GOVERN 2.3, AI RMF GOVERN 3.1, AI RMF GOVERN 3.2, AI RMF GOVERN 4.1, AI RMF GOVERN 4.2, AI RMF GOVERN 4.3
 - **BL-IA-05**: 800-53 IA-12
@@ -866,67 +865,67 @@ Every status above resolves to a row here. Hashes are of the captured content at
 
 | ID | Type | Source | Collected | SHA-256 | Supports |
 |---|---|---|---|---|---|
-| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-25T14:25:12 | `440fe9e194460fca…` | chk-access-review-recorded |
-| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-25T14:25:12 | `5223d335b8402bd7…` | chk-ai-acceptable-use |
-| E-003 | note | `validator` | 2026-12-25T14:25:12 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
-| E-004 | note | `validator` | 2026-12-25T14:25:12 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
-| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-25T14:25:12 | `8f80066545fdc661…` | chk-ai-inventory-present |
-| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-25T14:25:13 | `e76210dc56ba3a24…` | chk-ai-keys-not-in-source |
-| E-007 | note | `validator` | 2026-12-25T14:25:13 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
-| E-008 | command-output | `bash tools/checks/alternate_sites.sh` | 2026-12-25T14:25:13 | `c9534a60f16db420…` | chk-alternate-sites |
-| E-009 | command-output | `bash tools/checks/application_safety.sh` | 2026-12-25T14:25:13 | `ca76c79e14440799…` | chk-application-safety |
-| E-010 | command-output | `bash tools/checks/assessment_current.sh` | 2026-12-25T14:25:13 | `1d63010726da9081…` | chk-assessment-current |
-| E-011 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-25T14:25:13 | `32e846a117ac3525…` | chk-audit-logging-configured |
-| E-012 | command-output | `bash tools/checks/auth_hardening.sh` | 2026-12-25T14:25:13 | `0893bbd9f009b277…` | chk-auth-hardening |
-| E-013 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-25T14:25:14 | `567777390b8439ef…` | chk-authorization-enforced |
-| E-014 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-25T14:25:14 | `f988987932445fbb…` | chk-authorization-enforced |
-| E-015 | command-output | `bash tools/checks/authorized_software.sh` | 2026-12-25T14:25:14 | `aca41887ac6dab3c…` | chk-authorized-software |
-| E-016 | command-output | `bash tools/checks/boundary_protection.sh` | 2026-12-25T14:25:14 | `a39d8e61761a16c9…` | chk-boundary-protection |
-| E-017 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-25T14:25:14 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
-| E-018 | attestation | `attestations/chk-branch-protection.json` | 2026-12-25T14:25:14 | `36ad8d8e207ff923…` | chk-branch-protection |
-| E-019 | command-output | `bash tools/checks/capacity.sh` | 2026-12-25T14:25:14 | `7f3913e652708801…` | chk-capacity |
-| E-020 | command-output | `bash tools/checks/certificates_dns.sh` | 2026-12-25T14:25:14 | `bfae572b21a87a44…` | chk-certificates-dns |
-| E-021 | command-output | `bash tools/checks/code_analysis.sh` | 2026-12-25T14:25:14 | `612ccc02ceff13c2…` | chk-code-analysis |
-| E-022 | command-output | `bash tools/checks/control_heartbeats.sh` | 2026-12-25T14:25:14 | `cb8483005f842601…` | chk-control-heartbeats |
-| E-023 | command-output | `bash tools/checks/data_in_use.sh` | 2026-12-25T14:25:14 | `f75247a84fff65ac…` | chk-data-in-use |
-| E-024 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-25T14:25:14 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
-| E-025 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-25T14:25:15 | `a2c2cbe27228a723…` | chk-dependency-scan |
-| E-026 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-25T14:25:15 | `a92368777bb27542…` | chk-encryption-at-rest |
-| E-027 | command-output | `bash tools/checks/environment_separation.sh` | 2026-12-25T14:25:15 | `9dc30964fb564b78…` | chk-environment-separation |
-| E-028 | attestation | `attestations/chk-event-closure-evidence.json` | 2026-12-25T14:25:15 | `a2ce0abdf2af32a5…` | chk-event-closure-evidence |
-| E-029 | command-output | `bash tools/checks/external_users.sh` | 2026-12-25T14:25:15 | `02ff95cb118591c2…` | chk-external-users |
-| E-030 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-25T14:25:15 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
-| E-031 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-25T14:25:15 | `ada0aa0c9ea01e86…` | chk-iac-present |
-| E-032 | command-output | `bash tools/checks/identifiers.sh` | 2026-12-25T14:25:15 | `b88519ca2d84d87c…` | chk-identifiers |
-| E-033 | attestation | `attestations/chk-independent-review.json` | 2026-12-25T14:25:15 | `de216748949b1188…` | chk-independent-review |
-| E-034 | command-output | `bash tools/checks/information_flow.sh` | 2026-12-25T14:25:15 | `b6a323becc83fb7e…` | chk-information-flow |
-| E-035 | command-output | `bash tools/checks/integrity.sh` | 2026-12-25T14:25:15 | `2b90e9d2ff25327a…` | chk-integrity |
-| E-036 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-25T14:25:15 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
-| E-037 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-25T14:25:15 | `bd39132f3df26dce…` | chk-least-functionality |
-| E-038 | command-output | `bash tools/checks/log_protection.sh` | 2026-12-25T14:25:15 | `4dedea55c11298bb…` | chk-log-protection |
-| E-039 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-25T14:25:15 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
-| E-040 | command-output | `bash tools/checks/malicious_code.sh` | 2026-12-25T14:25:16 | `cd0f78999ac850c3…` | chk-malicious-code |
-| E-041 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-25T14:25:16 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
-| E-042 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-25T14:25:16 | `4e644d32626fdcfe…` | chk-mfa-enforced |
-| E-043 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-25T14:25:16 | `6a75291060913038…` | chk-model-registry-versioned |
-| E-044 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-25T14:25:17 | `ea352011048c6ab0…` | chk-no-secrets-in-repo |
-| E-045 | attestation | `attestations/chk-policy-approved.json` | 2026-12-25T14:25:17 | `6d811af3f14cf61f…` | chk-policy-approved |
-| E-046 | command-output | `bash tools/checks/policy_coverage.sh` | 2026-12-25T14:25:17 | `6c9bb7d217767d7f…` | chk-policy-coverage |
-| E-047 | command-output | `bash tools/checks/privileged_accounts.sh` | 2026-12-25T14:25:17 | `03452b5838f1334c…` | chk-privileged-accounts |
-| E-048 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-25T14:25:17 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
-| E-049 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-25T14:25:17 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
-| E-050 | command-output | `bash tools/checks/remote_access.sh` | 2026-12-25T14:25:18 | `acc16d75bd6787be…` | chk-remote-access |
-| E-051 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-25T14:25:18 | `82e0026ce2d94c52…` | chk-restore-test-evidence |
-| E-052 | command-output | `bash tools/checks/security_event_register.sh` | 2026-12-25T14:25:18 | `2f3f5c53432d0e5f…` | chk-security-event-register |
-| E-053 | command-output | `bash tools/checks/security_plan_complete.sh` | 2026-12-25T14:25:18 | `99ba4ad134bd4943…` | chk-security-plan-complete |
-| E-054 | note | `validator` | 2026-12-25T14:25:18 | `42bd14b1df601512…` | chk-security-settings-attested |
-| E-055 | command-output | `bash tools/checks/session_controls.sh` | 2026-12-25T14:25:18 | `39e49c2cad1fe48a…` | chk-session-controls |
-| E-056 | command-output | `bash tools/checks/sessions_and_code.sh` | 2026-12-25T14:25:18 | `98fc3c6550f940fa…` | chk-sessions-and-code |
-| E-057 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-25T14:25:18 | `15313be48acc11bc…` | chk-shadow-ai-detection |
-| E-058 | command-output | `bash tools/checks/spam_protection.sh` | 2026-12-25T14:25:18 | `f238e46ac48d04e7…` | chk-spam-protection |
-| E-059 | command-output | `bash tools/checks/supported_components.sh` | 2026-12-25T14:25:18 | `810489099b4b9ea9…` | chk-supported-components |
-| E-060 | command-output | `bash tools/checks/system_documentation.sh` | 2026-12-25T14:25:18 | `2b2afb1ab5a17e88…` | chk-system-documentation |
-| E-061 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-25T14:25:18 | `0dcede5f624fb269…` | chk-tls-minimum-version |
+| E-001 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-25T15:05:13 | `440fe9e194460fca…` | chk-access-review-recorded |
+| E-002 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-25T15:05:13 | `5223d335b8402bd7…` | chk-ai-acceptable-use |
+| E-003 | note | `validator` | 2026-12-25T15:05:13 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
+| E-004 | note | `validator` | 2026-12-25T15:05:13 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
+| E-005 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-25T15:05:13 | `b9f6e840e0ef594b…` | chk-ai-inventory-present |
+| E-006 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-25T15:05:14 | `e76210dc56ba3a24…` | chk-ai-keys-not-in-source |
+| E-007 | note | `validator` | 2026-12-25T15:05:14 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
+| E-008 | command-output | `bash tools/checks/alternate_sites.sh` | 2026-12-25T15:05:14 | `c9534a60f16db420…` | chk-alternate-sites |
+| E-009 | command-output | `bash tools/checks/application_safety.sh` | 2026-12-25T15:05:14 | `ca76c79e14440799…` | chk-application-safety |
+| E-010 | command-output | `bash tools/checks/assessment_current.sh` | 2026-12-25T15:05:14 | `1d63010726da9081…` | chk-assessment-current |
+| E-011 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-25T15:05:14 | `32e846a117ac3525…` | chk-audit-logging-configured |
+| E-012 | command-output | `bash tools/checks/auth_hardening.sh` | 2026-12-25T15:05:14 | `0893bbd9f009b277…` | chk-auth-hardening |
+| E-013 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-25T15:05:14 | `31b285089cb46d01…` | chk-authorization-enforced |
+| E-014 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-25T15:05:14 | `f988987932445fbb…` | chk-authorization-enforced |
+| E-015 | command-output | `bash tools/checks/authorized_software.sh` | 2026-12-25T15:05:15 | `aca41887ac6dab3c…` | chk-authorized-software |
+| E-016 | command-output | `bash tools/checks/boundary_protection.sh` | 2026-12-25T15:05:15 | `a39d8e61761a16c9…` | chk-boundary-protection |
+| E-017 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-25T15:05:15 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
+| E-018 | attestation | `attestations/chk-branch-protection.json` | 2026-12-25T15:05:15 | `36ad8d8e207ff923…` | chk-branch-protection |
+| E-019 | command-output | `bash tools/checks/capacity.sh` | 2026-12-25T15:05:15 | `7f3913e652708801…` | chk-capacity |
+| E-020 | command-output | `bash tools/checks/certificates_dns.sh` | 2026-12-25T15:05:15 | `bfae572b21a87a44…` | chk-certificates-dns |
+| E-021 | command-output | `bash tools/checks/code_analysis.sh` | 2026-12-25T15:05:15 | `fe0dbb8a31e6d7d2…` | chk-code-analysis |
+| E-022 | command-output | `bash tools/checks/control_heartbeats.sh` | 2026-12-25T15:05:15 | `cb8483005f842601…` | chk-control-heartbeats |
+| E-023 | command-output | `bash tools/checks/data_in_use.sh` | 2026-12-25T15:05:15 | `f75247a84fff65ac…` | chk-data-in-use |
+| E-024 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-25T15:05:15 | `9f21797d6dac57d5…` | chk-data-provenance-recorded |
+| E-025 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-25T15:05:15 | `a2c2cbe27228a723…` | chk-dependency-scan |
+| E-026 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-25T15:05:16 | `a92368777bb27542…` | chk-encryption-at-rest |
+| E-027 | command-output | `bash tools/checks/environment_separation.sh` | 2026-12-25T15:05:16 | `9dc30964fb564b78…` | chk-environment-separation |
+| E-028 | attestation | `attestations/chk-event-closure-evidence.json` | 2026-12-25T15:05:16 | `a2ce0abdf2af32a5…` | chk-event-closure-evidence |
+| E-029 | command-output | `bash tools/checks/external_users.sh` | 2026-12-25T15:05:16 | `02ff95cb118591c2…` | chk-external-users |
+| E-030 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-25T15:05:16 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
+| E-031 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-25T15:05:16 | `ada0aa0c9ea01e86…` | chk-iac-present |
+| E-032 | command-output | `bash tools/checks/identifiers.sh` | 2026-12-25T15:05:16 | `b88519ca2d84d87c…` | chk-identifiers |
+| E-033 | attestation | `attestations/chk-independent-review.json` | 2026-12-25T15:05:16 | `de216748949b1188…` | chk-independent-review |
+| E-034 | command-output | `bash tools/checks/information_flow.sh` | 2026-12-25T15:05:16 | `b6a323becc83fb7e…` | chk-information-flow |
+| E-035 | command-output | `bash tools/checks/integrity.sh` | 2026-12-25T15:05:16 | `2b90e9d2ff25327a…` | chk-integrity |
+| E-036 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-25T15:05:16 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
+| E-037 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-25T15:05:16 | `bd39132f3df26dce…` | chk-least-functionality |
+| E-038 | command-output | `bash tools/checks/log_protection.sh` | 2026-12-25T15:05:16 | `4dedea55c11298bb…` | chk-log-protection |
+| E-039 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-25T15:05:16 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
+| E-040 | command-output | `bash tools/checks/malicious_code.sh` | 2026-12-25T15:05:16 | `cd0f78999ac850c3…` | chk-malicious-code |
+| E-041 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-25T15:05:17 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
+| E-042 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-25T15:05:17 | `4e644d32626fdcfe…` | chk-mfa-enforced |
+| E-043 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-25T15:05:17 | `6a75291060913038…` | chk-model-registry-versioned |
+| E-044 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-25T15:05:18 | `ea352011048c6ab0…` | chk-no-secrets-in-repo |
+| E-045 | attestation | `attestations/chk-policy-approved.json` | 2026-12-25T15:05:18 | `6d811af3f14cf61f…` | chk-policy-approved |
+| E-046 | command-output | `bash tools/checks/policy_coverage.sh` | 2026-12-25T15:05:18 | `6c9bb7d217767d7f…` | chk-policy-coverage |
+| E-047 | command-output | `bash tools/checks/privileged_accounts.sh` | 2026-12-25T15:05:18 | `03452b5838f1334c…` | chk-privileged-accounts |
+| E-048 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-25T15:05:18 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
+| E-049 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-25T15:05:18 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
+| E-050 | command-output | `bash tools/checks/remote_access.sh` | 2026-12-25T15:05:18 | `acc16d75bd6787be…` | chk-remote-access |
+| E-051 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-25T15:05:18 | `82e0026ce2d94c52…` | chk-restore-test-evidence |
+| E-052 | command-output | `bash tools/checks/security_event_register.sh` | 2026-12-25T15:05:18 | `2f3f5c53432d0e5f…` | chk-security-event-register |
+| E-053 | command-output | `bash tools/checks/security_plan_complete.sh` | 2026-12-25T15:05:19 | `99ba4ad134bd4943…` | chk-security-plan-complete |
+| E-054 | note | `validator` | 2026-12-25T15:05:19 | `42bd14b1df601512…` | chk-security-settings-attested |
+| E-055 | command-output | `bash tools/checks/session_controls.sh` | 2026-12-25T15:05:19 | `39e49c2cad1fe48a…` | chk-session-controls |
+| E-056 | command-output | `bash tools/checks/sessions_and_code.sh` | 2026-12-25T15:05:19 | `98fc3c6550f940fa…` | chk-sessions-and-code |
+| E-057 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-25T15:05:19 | `15313be48acc11bc…` | chk-shadow-ai-detection |
+| E-058 | command-output | `bash tools/checks/spam_protection.sh` | 2026-12-25T15:05:19 | `f238e46ac48d04e7…` | chk-spam-protection |
+| E-059 | command-output | `bash tools/checks/supported_components.sh` | 2026-12-25T15:05:19 | `810489099b4b9ea9…` | chk-supported-components |
+| E-060 | command-output | `bash tools/checks/system_documentation.sh` | 2026-12-25T15:05:19 | `2b2afb1ab5a17e88…` | chk-system-documentation |
+| E-061 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-25T15:05:19 | `0dcede5f624fb269…` | chk-tls-minimum-version |
 
 ### 6.1 Test detail
 
@@ -965,9 +964,9 @@ $ bash "$BASELINE_HOME/tools/checks/ai_inventory_present.sh"  (exit 1)
 FAIL: this system uses AI (a client library, or what discovery found) but tracks no inventory of what
 it runs, for what purpose, and who owns it. Expected ai-inventory.json|yaml or
 ai/inventory.*. Referenced in:
-commit e99b67f (author): AI agents at work, found by discovery
-commit 6291bf2 (author): AI agents at work, found by discovery
-commit c05c4ac (author): AI agents at work, found by discovery
+commit 75e010e (author): AI agents at work, found by discovery
+commit ea80342 (author): AI agents at work, found by discovery
+commit e064899 (author): AI agents at work, found by discovery
 ```
 
 **chk-ai-keys-not-in-source** — AI provider credentials are not committed to the repository  
@@ -989,7 +988,7 @@ Objective: For every third-party model or AI service in the inventory, has it be
 
 **chk-alternate-sites** — The alternate storage and processing settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-CP-03 · Result: fail · Evidence: E-008  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/alternate_sites.sh"  (exit 1)
@@ -1003,7 +1002,7 @@ FAIL: no security settings record at evidence/security-settings.json, so nothing
 
 **chk-application-safety** — The application safety settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-SI-05 · Result: fail · Evidence: E-009  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/application_safety.sh"  (exit 1)
@@ -1037,7 +1036,7 @@ catalog/settings.json
 
 **chk-auth-hardening** — The sign-in hardening settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-IA-03 · Result: fail · Evidence: E-012  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/auth_hardening.sh"  (exit 1)
@@ -1069,7 +1068,7 @@ Cited: {'description': 'GitHub organization and repository permission model. The
 
 **chk-authorized-software** — The authorized software and licence settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-CM-04 · Result: fail · Evidence: E-015  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/authorized_software.sh"  (exit 1)
@@ -1082,7 +1081,7 @@ FAIL: no security settings record at evidence/security-settings.json, so nothing
 
 **chk-boundary-protection** — The network boundary and isolation settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-SC-03 · Result: fail · Evidence: E-016  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/boundary_protection.sh"  (exit 1)
@@ -1109,7 +1108,7 @@ Cited: {'description': 'Branch protection on main, as configured 2026-12-12: a p
 
 **chk-capacity** — The capacity and flood protection settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-SC-05 · Result: fail · Evidence: E-019  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/capacity.sh"  (exit 1)
@@ -1121,7 +1120,7 @@ FAIL: no security settings record at evidence/security-settings.json, so nothing
 
 **chk-certificates-dns** — The certificate and DNS settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-SC-06 · Result: fail · Evidence: E-020  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/certificates_dns.sh"  (exit 1)
@@ -1139,7 +1138,7 @@ Objective: An analyser is configured: a Semgrep, CodeQL, Bandit, gosec or SonarQ
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/code_analysis.sh"  (exit 0)
-PASS: code analysed by Bandit, ShellCheck; results at evidence/code-analysis.sarif.json: 0 open finding(s), 210 suppressed, each with a justification
+PASS: code analysed by Bandit, ShellCheck; results at evidence/code-analysis.sarif.json: 0 open finding(s), 209 suppressed, each with a justification
 (open findings are remediated under BL-SI-01; the report's age is checked by the validator)
 ```
 
@@ -1154,7 +1153,7 @@ FAIL: no heartbeat record at evidence/control-heartbeats.json, so nothing shows 
 
 **chk-data-in-use** — The masking and test data settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-SC-07 · Result: fail · Evidence: E-023  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/data_in_use.sh"  (exit 1)
@@ -1203,7 +1202,7 @@ the store, or attest to the encryption configuration.
 
 **chk-environment-separation** — The environment separation settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-SC-08 · Result: fail · Evidence: E-027  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/environment_separation.sh"  (exit 1)
@@ -1222,7 +1221,7 @@ Cited: {'description': 'The register, begun 2026-12-24. Its two events were reco
 
 **chk-external-users** — The outside user settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-IA-05 · Result: fail · Evidence: E-029  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/external_users.sh"  (exit 1)
@@ -1255,7 +1254,7 @@ PASS: the system's configuration is declared and version controlled:
 
 **chk-identifiers** — The account and authenticator settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-IA-04 · Result: fail · Evidence: E-032  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/identifiers.sh"  (exit 1)
@@ -1276,7 +1275,7 @@ Cited: {'description': "The release notes for 0.9.0 and 0.10.0, which describe t
 
 **chk-information-flow** — The information flow settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-AC-03 · Result: fail · Evidence: E-034  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/information_flow.sh"  (exit 1)
@@ -1288,7 +1287,7 @@ FAIL: no security settings record at evidence/security-settings.json, so nothing
 
 **chk-integrity** — The integrity settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-SI-03 · Result: fail · Evidence: E-035  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/integrity.sh"  (exit 1)
@@ -1320,7 +1319,7 @@ out in baseline-scope.json with a justification.
 
 **chk-log-protection** — The log retention, protection and time settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-AU-03 · Result: fail · Evidence: E-038  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/log_protection.sh"  (exit 1)
@@ -1341,7 +1340,7 @@ Cited: {'description': 'GitHub retains an organization audit log and the full Ac
 
 **chk-malicious-code** — The malicious-code protection settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-SI-02 · Result: fail · Evidence: E-040  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/malicious_code.sh"  (exit 1)
@@ -1414,7 +1413,7 @@ FAIL: 14 problem(s) in the policy index:
 
 **chk-privileged-accounts** — The privileged account settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-AC-05 · Result: fail · Evidence: E-047  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/privileged_accounts.sh"  (exit 1)
@@ -1445,7 +1444,7 @@ Cited: {'description': 'Three Dependabot pull requests opened and merged the sam
 
 **chk-remote-access** — The remote access settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-AC-07 · Result: fail · Evidence: E-050  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/remote_access.sh"  (exit 1)
@@ -1495,7 +1494,7 @@ Objective: Within the last 366 days, has a person in the role each entry names c
 
 **chk-session-controls** — The session and device-lock settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-AC-06 · Result: fail · Evidence: E-055  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/session_controls.sh"  (exit 1)
@@ -1509,7 +1508,7 @@ FAIL: no security settings record at evidence/security-settings.json, so nothing
 
 **chk-sessions-and-code** — The browser session and mobile code settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-SC-04 · Result: fail · Evidence: E-056  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/sessions_and_code.sh"  (exit 1)
@@ -1530,7 +1529,7 @@ Cited: {'description': "AI-USE.md version 1.1 section 1 declares the AI assistan
 
 **chk-spam-protection** — The spam filtering settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-SI-04 · Result: fail · Evidence: E-058  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/spam_protection.sh"  (exit 1)
@@ -1541,7 +1540,7 @@ FAIL: no security settings record at evidence/security-settings.json, so nothing
 
 **chk-supported-components** — The supported component settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-SA-03 · Result: fail · Evidence: E-059  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/supported_components.sh"  (exit 1)
@@ -1552,7 +1551,7 @@ FAIL: no security settings record at evidence/security-settings.json, so nothing
 
 **chk-system-documentation** — The system documentation settings are recorded, complete, and meet Baseline's floors  
 Method: Test · Controls: BL-SA-04 · Result: fail · Evidence: E-060  
-Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
+Objective: evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).  
 
 ```
 $ bash "$BASELINE_HOME/tools/checks/system_documentation.sh"  (exit 1)
