@@ -116,26 +116,43 @@ lists the requirements it brought in since your last record.
 
 ### Your security settings
 
-Five controls ask about settings that usually live outside your code:
-- **BL-AU-03, logs:** how long logs are kept, how they are protected, and where their times come from.
-- **BL-SC-03, the network:** nothing administrative open to the internet, inbound traffic denied by default, and isolation.
-- **BL-AC-06, sessions:** device lock, idle timeouts, and a notice of authorized use.
-- **BL-IA-03, sign-in:** lockout, monitoring of failed sign-ins, and replay resistance.
-- **BL-IA-04, accounts:** one account per person, inactive accounts disabled, and password length.
+Twenty-two controls ask about settings that usually live outside your code: log retention and
+protection, the network boundary, sessions, sign-in, accounts, remote access, privileged
+accounts, malware protection, supported components, certificates and DNS, environment
+separation, masking and test data, spam filtering, alternate sites, capacity, browser
+sessions and mobile code, integrity, authorized software, outside users, information flow,
+application safety, and documentation. `catalog/settings.json` lists every setting, what it
+serves, when it applies, and the value it needs.
 
-Record them in `evidence/security-settings.json` (see `evidence/README.md`). Where a setting is in your
-repository, name the file and a piece of text it contains; the check confirms it is there.
-Where it is set in a console or a provider's service, name where, the date you last checked
-it, and a committed piece of evidence such as an export, a screenshot or the provider's
-documentation. Each check lists exactly what it still needs.
+Record them in `evidence/security-settings.json` (see `evidence/README.md`). There are two
+ways to show a setting:
 
-The limits in `catalog/settings.json` are Baseline's floors: for example, logs kept 365 days,
-or six years where you handle health information; at most 10 failed sign-ins; sessions ending
-after 60 idle minutes. Your authorization or contract may ask for stricter limits; where it
-does, meet those. If you keep Terraform or CloudFormation (JSON) in the repository, the checks
-read it too. A security group open to the whole internet on SSH, RDP or a database port fails
-the boundary check, and a log group kept too short fails the log check, whatever the record
-says.
+- **In your repository:** name a committed configuration or infrastructure file and a line of
+  text in it that sets the value. The check confirms the file is committed and unchanged, that
+  the line is there and not a comment, and that it carries the value you recorded. That
+  setting is decided by the check.
+- **Set somewhere else** (a console, an identity provider, a hosting panel): name where, who
+  checked it (by role, from your scope file), the date they checked (within the last year),
+  and committed evidence such as an export or a screenshot. No script can see a console, so
+  these settings rest on that person's word. The judgment check
+  `chk-security-settings-attested` carries it, and an AI agent may prepare the record but not
+  attest it.
+
+A setting that only applies to some systems (for example, one about devices you manage) can be
+declared not applicable with a reason, unless discovery's facts say it applies. A setting every
+system needs cannot be waived that way; if you cannot meet it, record a deviation. Each check
+lists exactly what it still needs.
+
+The limits in `catalog/settings.json` are Baseline's floors: logs kept at least 365 days, at
+most 10 failed sign-ins in 15 minutes, administrative sessions ending after 15 idle minutes,
+network connections dropped after 30, passwords of at least 15 characters where passwords are
+used, accounts disabled after 90 days unused. Your authorization or contract may ask for
+stricter limits; where it does, meet those. If you keep Terraform (HCL or JSON) or
+CloudFormation JSON in the repository, the checks read it too: a security group open to the
+whole internet on SSH, RDP, a database or a hosting-panel port fails the boundary check, and a
+log group kept too short fails the log check, whatever the record says. What the checks cannot
+read (values from variables, modules, dynamic blocks, CloudFormation YAML, vendored code) is
+named in the result, and the record stands for it.
 
 ### The part that actually moves the numbers
 

@@ -84,7 +84,92 @@
       "status": "planned"
     },
     "BL-IA-04": {
-      "statement": "Planned. One maintainer account, with the AI agent and the deploy account as separate identities. GitHub accepts passwords from eight characters, short of the twelve Baseline asks for; no security settings record exists yet.",
+      "statement": "Planned. One maintainer account, with the AI agent and the deploy account as separate identities. GitHub accepts passwords from eight characters, short of the fifteen Baseline asks for; no security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-AC-07": {
+      "statement": "Planned. Remote access is through GitHub's and the hosting provider's web consoles over HTTPS, and the deploy workflow's FTPS connection; the maintainer works from home under no written remote-working rules yet. No security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-AC-05": {
+      "statement": "Planned. The maintainer holds the only administrative accounts on GitHub and the hosting account; the deploy account can only write the site's files. Whether a separate everyday account is used is not yet recorded. No security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-SI-02": {
+      "statement": "Planned. Code and content reach production only through commits on GitHub and the deploy workflow; malicious-code protection on the maintainer's computer and the hosting provider's scanning are not yet recorded. No security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-SA-03": {
+      "statement": "Planned. Components are the hosting provider's servers, GitHub's runners and the Python and shell tools the toolkit uses; their support dates are not yet tracked. No security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-SC-06": {
+      "statement": "Planned. The site's certificate is issued by Let's Encrypt and renewed automatically by the hosting provider; whether the domain is DNSSEC-signed, and the name-server arrangement, are not yet recorded. No security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-SC-08": {
+      "statement": "Planned. Changes are made on branches and in pull requests, and reach the site only through the deploy workflow on main; there is no separate test site. No security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-SC-07": {
+      "statement": "Planned. The Foundation keeps no personal or confidential data in a data store, and the self-test uses generated fixtures, not production data. No security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-SI-04": {
+      "statement": "Planned. The security mailbox is hosted by the hosting provider, whose spam filtering is not yet recorded. No security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-CP-03": {
+      "statement": "Planned. The repository is held by GitHub and every clone, and the site can be rebuilt from it on another host; where backups sit and how fast the site can move are not yet recorded. No security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-SC-05": {
+      "statement": "Planned. The site is static files on shared hosting; the provider's protection against traffic floods and its resource limits are not yet recorded. No security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-SC-04": {
+      "statement": "Planned. The site is static, with no sign-in and no session cookies; whether it sends a Content-Security-Policy, and how macros and scripts are controlled on the maintainer's computer, are not yet recorded. No security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-SI-03": {
+      "statement": "Planned. Every change is a reviewed Git commit, and the deploy workflow verifies the published files against the repository; signed releases and component verification are not yet in place. No security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-CM-04": {
+      "statement": "Planned. The toolkit uses only the Python standard library and named, pinned tools in CI; an approved-software list for the maintainer's computer and a licence record are not yet kept. No security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-IA-05": {
+      "statement": "Planned. Nobody from outside the Foundation signs in to the system: the site is static and contributions arrive as pull requests under GitHub's own sign-in. No security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-AC-03": {
+      "statement": "Planned. Information leaves the system only as the published site and the public repository; the internal connections (GitHub to the hosting account through the deploy workflow) are not yet recorded as authorized. No security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-SI-05": {
+      "statement": "Planned. The tools check their input and fail on malformed records, and are written in Python and shell; error handling and security requirements are not yet recorded as settings. No security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-SA-04": {
+      "statement": "Planned. ADOPTING.md, the evidence README and the check descriptions are the user documentation; administrator documentation for the hosting and deploy setup is in the project's private notes. No security settings record exists yet.",
       "responsible_role": "maintainer",
       "status": "planned"
     },

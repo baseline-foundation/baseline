@@ -5,44 +5,78 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
 
 ## [0.13.0] — 2026-12-25
 
-**Crosswalk 0.6.0.** Protocol 0.4.0 and validator 0.11.0 are unchanged. This is the first batch
-of tier-1 controls from the coverage audit: five controls, five checks, and 43 more mapped
-requirements. Adopters will see five new controls. Each fails until the system records its
+**Crosswalk 0.6.0.** Protocol 0.4.0 and validator 0.11.0 are unchanged. This is the tier-1
+batch from the coverage audit: 22 controls (54 in all), 23 checks, and 90 more mapped
+requirements. Adopters will see 22 new controls. Each fails until the system records its
 settings, and each failure lists exactly what is missing.
 
-**Added — five controls:**
+**Added — 22 controls:**
 - **BL-AU-03:** security logs are kept long enough, protected from change and correctly timed.
 - **BL-SC-03:** no administrative interface is open to the internet, and workloads are isolated.
 - **BL-AC-06:** idle devices lock, idle sessions end, and sign-in shows a notice of authorized use.
 - **BL-IA-03:** sign-in resists guessing and replay, and failed sign-ins are watched.
 - **BL-IA-04:** every person has their own account, and authenticators are managed.
+- **BL-AC-07:** remote access is authorized, encrypted, routed through managed points and monitored.
+- **BL-AC-05:** privileged accounts and functions are limited to the people who need them.
+- **BL-SI-02:** malicious code is detected and stopped where it can enter.
+- **BL-SA-03:** components are still supported by their makers.
+- **BL-SC-06:** certificates and DNS are trustworthy.
+- **BL-SC-08:** development, test and production are kept apart.
+- **BL-SC-07:** sensitive data is masked where it need not be seen, and test data is protected.
+- **BL-SI-04:** email that the organization runs is filtered for spam.
+- **BL-CP-03:** backups and processing can continue somewhere else.
+- **BL-SC-05:** the system withstands floods of traffic and does not run out of capacity.
+- **BL-SC-04:** browser sessions are authentic and mobile code is controlled.
+- **BL-SI-03:** software, components and protected health information are checked for tampering.
+- **BL-CM-04:** only authorized software runs, used within its licences.
+- **BL-IA-05:** users from outside the organization are identified and authenticated.
+- **BL-AC-03:** information flows only where it is allowed.
+- **BL-SI-05:** applications check their input, fail safely and protect memory.
+- **BL-SA-04:** administrators and users have documentation for using the system securely.
 
-The requirements each control takes on are in `catalog/crosswalk-0.6.0-notes.md`.
+What each control maps, and every setting behind it, is in `catalog/crosswalk-0.6.0-notes.md`.
+Three requirements the audit had planned here stay planned, because no setting answers them
+honestly: ISO 27001 A.5.33 (protection of records, now planned for a records control), HIPAA
+164.316(b)(2)(i) (six-year documentation retention, planned for BL-PL-02) and SP 800-53 IA-12
+(identity proofing, a judgment extension of BL-IA-05).
 
 **Added — the security settings record.** Most of what these controls ask for is a setting kept
 outside the repository: in a cloud console, an identity provider, the code host or a hosting
 panel.
-- **The catalog:** `catalog/settings.json` lists the 24 settings, the requirements each serves,
+- **The catalog:** `catalog/settings.json` lists 105 settings, the requirements each serves,
   when each applies (from discovery's facts, with unknown counting as applying), and the test
-  its value must pass. The tests are Baseline's floors. An authorization or framework the system
-  answers to may set stricter values, and where it does, those apply.
-- **The record:** the system records each setting in `evidence/security-settings.json`, either
-  as text in a committed file, which the check confirms, or as a dated check of the system where
-  it is set, with committed evidence.
-- **The checks:** five checks read the record (`chk-log-protection`, `chk-boundary-protection`,
-  `chk-session-controls`, `chk-auth-hardening`, `chk-identifiers`). A malformed record fails,
-  never inconclusive.
-- **Infrastructure code is read too.** A Terraform or CloudFormation (JSON) security group open
-  to the whole internet on an administrative port fails the boundary check, whatever the record
-  says. A Terraform log group kept too short fails the log check the same way. Vendored
-  Terraform is not read, and CloudFormation YAML is not read; the check says so.
+  its value must pass. The tests are Baseline's floors (logs 365 days, 10 failed sign-ins,
+  administrative sessions 15 idle minutes, network connections 30, passwords 15 characters,
+  inactive accounts 90 days). A stricter value an authorization or framework sets takes
+  precedence. A maximum of 0 (no lockout, no timeout) fails unless the catalog says what 0 means.
+- **The record:** `evidence/security-settings.json`. A setting in the repository is proven by a
+  committed, unchanged configuration or infrastructure file and a line in it, outside a comment,
+  that sets the recorded value. A setting set elsewhere names where, who checked it (a human, by
+  a role from the scope file), when (within 366 days) and committed evidence.
+- **Two kinds of check, honestly labelled.** Each control has its own deterministic check
+  (`chk-log-protection`, `chk-remote-access`, …), which decides what the repository proves. The
+  settings set elsewhere rest on a person's word, so they are carried by one judgment check,
+  `chk-security-settings-attested`, which every one of these controls lists; all 22 are `mixed`
+  (Protocol §3.3, §3.5, §3.9).
+- **Not applicable, narrowly.** Only a setting whose `applies` is conditional, and whose facts
+  are not all true, may be declared not applicable, with a reason. A setting every system needs
+  can only be missed through a deviation.
+- **Infrastructure code is read too.** Terraform (HCL and JSON) and CloudFormation JSON security
+  groups open to the whole internet on an administrative port (SSH, RDP, databases, hosting
+  panels; any protocol counts, ICMP does not) fail the boundary check, and log groups kept too
+  short fail the log check, whatever the record says. Values from variables, parameters,
+  modules and dynamic blocks, CloudFormation YAML and vendored code are not read, and the result
+  names each place. If git cannot say which files are tracked, the check is inconclusive, never
+  a pass. A malformed record fails, never inconclusive.
 
-**Self-test gate 20** (`tools/selftest_settings.py`): 65 cases and 10 mutations.
+**Self-test gate 20** (`tools/selftest_settings.py`): 137 cases and 15 mutations, including the
+wiring (every settings control has one wrapper, the attestation, and only mappings its settings
+serve).
 
-**The Foundation's own record.** The five new controls are exceptions until the Foundation
-records its settings. Several will stay exceptions after that, because they are real gaps:
+**The Foundation's own record.** The 22 new controls are exceptions until the Foundation records
+its settings. Several will stay exceptions after that, because they are real gaps:
 - GitHub keeps an organization's audit log for 180 days, short of 365.
-- GitHub accepts passwords from eight characters, short of twelve.
+- GitHub accepts passwords from eight characters, short of fifteen.
 - Sign-in is not replay-resistant until two-factor sign-in is on (finding F-001).
 
 ## [0.12.0] — 2026-12-24
