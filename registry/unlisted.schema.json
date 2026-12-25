@@ -1,11 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://thebaselinefoundation.org/registry/unlisted.schema.json",
-  "title": "Baseline Registry unlisted entry",
-  "description": "A summary of one system's Baseline record that names nothing: no organization, system, boundary or framework. It is published at /registry/unlisted/<key>.json, where key is the SHA-256 of a random ID only the organization holds and shares with whoever should look it up. Whoever has the artifact can confirm it is the one registered by comparing its SHA-256 with artifact_sha256. The entry is self-reported: the Foundation publishes it and checks its arithmetic, and vouches for nothing else.",
+  "title": "Baseline Registry sealed entry (the plaintext inside the seal)",
+  "description": "What a sealed Registry entry holds once opened with its registry ID. It names nothing: no organization, system, boundary or framework. It is sealed (format baseline-registry-sealed-v1, see tools/registry_entry.py) and published in /registry/unlisted.json under a name derived from the ID, so nothing in it is public. Whoever holds the ID and the artifact can confirm the artifact is the one registered by comparing its SHA-256 with artifact_sha256. The entry is self-reported.",
   "type": "object",
   "required": [
-    "key",
     "tier",
     "run_on",
     "registered_on",
@@ -19,11 +18,6 @@
   ],
   "additionalProperties": false,
   "properties": {
-    "key": {
-      "type": "string",
-      "pattern": "^[0-9a-f]{64}$",
-      "description": "SHA-256 of the registry ID (blr-u- and 32 hexadecimal characters); also the file name."
-    },
     "tier": {
       "enum": [
         "attested"
@@ -31,11 +25,11 @@
     },
     "run_on": {
       "type": "string",
-      "format": "date"
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
     },
     "registered_on": {
       "type": "string",
-      "format": "date"
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
     },
     "artifact_sha256": {
       "type": "string",
@@ -43,11 +37,11 @@
     },
     "protocol_version": {
       "type": "string",
-      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+      "pattern": "^\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}$"
     },
     "crosswalk_version": {
       "type": "string",
-      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+      "pattern": "^\\d{1,3}\\.\\d{1,3}\\.\\d{1,3}$"
     },
     "crosswalk_status": {
       "enum": [
@@ -56,8 +50,10 @@
       ]
     },
     "executor_type": {
-      "type": "string",
-      "pattern": "^[a-z-]{1,40}$"
+      "enum": [
+        "self-hosted",
+        "independent"
+      ]
     },
     "summary": {
       "type": "object",
@@ -109,7 +105,7 @@
     },
     "stale_after": {
       "type": "string",
-      "format": "date"
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
     }
   }
 }

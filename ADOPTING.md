@@ -540,16 +540,22 @@ check ids to re-run. Everything else carries forward with its original citation 
 ## 10. Register, if you want to be checkable
 
 ```bash
-python3 baseline/tools/registry_entry.py artifact.json --unlisted --registry registry
+python3 baseline/tools/registry_entry.py artifact.json --unlisted
 ```
 
-The entry names nothing about you: no organization, system, boundary or framework, only the
-tier, dates, versions, result counts and the SHA-256 of your artifact. It is published under
-the hash of a random ID the tool prints once. Keep the ID private and give it to whoever
-should look you up (an auditor, an insurer, a customer); they enter it on the Registry page,
-then hash the `artifact.json` you give them and compare. Send the entry file, never the ID,
-to hello@thebaselinefoundation.org; a pull request from your own account would tie the entry
-to you in public. The public page shows only how many systems are registered.
+Run it on your own machine, not in CI. It writes `baseline-registry-entry.json`: your entry
+(the tier, dates, versions, result counts and your artifact's SHA-256), sealed with a new
+random registry ID that it shows once on your terminal. Without the ID, the sealed entry is
+an opaque blob of fixed size; nothing in it can be read, and nothing links it to you. Keep
+the ID private and give it to whoever should look you up (an auditor, an insurer, a
+customer); they enter it on the Registry page, which opens the entry in their browser, then
+hash the `artifact.json` you give them and compare.
+
+Send the file, never the ID, to hello@thebaselinefoundation.org, and do not commit it to a
+public repository or fork. The Foundation adds entries in a monthly batch and deletes your
+email once the entry is published, but it does see who sent it. To replace an earlier entry,
+add `--replaces <old ID>`; the old one is withdrawn from the store, though like every published entry it stays in the repository's history as the same opaque blob. The public page shows only how many
+systems are registered.
 
 A full, listed entry (`--id blr-your-system --artifact-url …`, with your artifact hosted
 yourself) is still possible, but a full record names your gaps, which helps an attacker too.

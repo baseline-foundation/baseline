@@ -23,14 +23,3 @@ AddType image/svg+xml .svg
 <Files "VERSION">
   ForceType text/plain
 </Files>
-
-# Registry entries for organizations are unlisted: nothing links to them, and search engines
-# are asked not to index them even if they find one. The stub index.html in that folder stops
-# a directory listing on any host. Both modules are standard; the guards keep a host without
-# them from failing the whole site.
-<IfModule mod_setenvif.c>
-  SetEnvIf Request_URI "^/registry/unlisted/" BASELINE_UNLISTED
-</IfModule>
-<IfModule mod_headers.c>
-  Header set X-Robots-Tag "noindex, nofollow" env=BASELINE_UNLISTED
-</IfModule>

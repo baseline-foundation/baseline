@@ -1,5 +1,5 @@
 {
-  "$comment": "The Baseline Registry. Organizations' entries are unlisted: each is published under the SHA-256 of a private ID the organization shares with whoever should look it up, and names nothing (registry/unlisted.schema.json). This index lists only the count of registered systems and the date each unlisted entry goes stale, plus the entries whose owners chose to be listed (the Foundation's own). An entry is not a certification, and the Foundation does not vouch for anyone's system.",
+  "$comment": "The Baseline Registry. Organizations' entries are sealed: each is encrypted with a key derived from a private registry ID the organization shares with whoever should look it up, and is published as an opaque, fixed-size blob in unlisted.json. Without the ID nothing can be read from it, and nothing links it to anyone. This index gives only the count of registered systems, plus the entries whose owners chose to be listed in full (the Foundation's own). An entry is not a certification, and the Foundation does not vouch for anyone's system.",
   "schema": "https://thebaselinefoundation.org/registry/schema.json",
   "registry_version": "0.3.0",
   "status": "open for Attested entries. Certified entries additionally require an independent assessor's sign-off, and the Partner Network that would supply one does not exist yet — so none can be issued, and saying so is cheaper than explaining it later",
@@ -45,6 +45,6 @@
     }
   ],
   "unlisted_schema": "https://thebaselinefoundation.org/registry/unlisted.schema.json",
-  "unlisted": [],
-  "systems_registered": 1
+  "systems_registered": 1,
+  "unlisted_store": "https://thebaselinefoundation.org/registry/unlisted.json"
 }

@@ -54,6 +54,7 @@ REACHABLE = [
     ("pricing/", "text/html"),
     ("registry/", "text/html"),
     ("registry/unlisted.schema.json", "application/json"),
+    ("registry/unlisted.json", "application/json"),
     ("checks/", "text/html"),
     ("brand/baseline-verified-attested.svg", "image/svg+xml"),
 ]

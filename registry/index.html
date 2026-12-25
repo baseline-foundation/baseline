@@ -79,22 +79,22 @@
   <h1>Registry</h1>
   <p class="lede">
     A checkable record of systems evidenced against the Baseline crosswalk. Organizations'
-    entries are unlisted: only the count below is public. Each organization holds an ID it
-    shares with whoever should see its entry (an auditor, an insurer, a customer), and the
-    entry names nothing: no organization, system or boundary, only the results and the
-    digest of the record they came from.
+    entries are sealed: only the count below is public. Each organization holds a registry
+    ID it shares with whoever should see its entry (an auditor, an insurer, a customer).
+    Without that ID an entry is an opaque blob: nothing in it can be read, and nothing links
+    it to anyone.
   </p>
   <div class="status" id="status">Loading…</div>
 
   <div class="count">
     <div><b id="n-registered">–</b><span>systems registered</span></div>
-    <div><b id="n-current">–</b><span>current (not yet stale)</span></div>
   </div>
 
   <div class="lookup">
     <h2>Look up an entry</h2>
-    <p>Enter the registry ID you were given. It is hashed in your browser, and only the hash
-      is requested; the ID itself never leaves this page.</p>
+    <p>Enter the registry ID you were given. Your browser fetches every sealed entry and opens
+      only the one that ID belongs to, so the ID never leaves this page and the server never
+      learns which entry you looked up.</p>
     <form id="lookup"><input id="rid" autocomplete="off" spellcheck="false" placeholder="blr-u-…"
       aria-label="Registry ID"><button type="submit">Look up</button></form>
     <div id="found"></div>
@@ -146,21 +146,24 @@
     </p>
     <h2>Checking an entry</h2>
     <p>
-      An entry shows the SHA-256 of the record it summarizes. Ask the organization for that
-      record (its <code>artifact.json</code>) and hash it: <code>sha256sum artifact.json</code>.
+      An opened entry shows the SHA-256 of the record it summarizes. Ask the organization for
+      that record (its <code>artifact.json</code>) and hash it: <code>sha256sum artifact.json</code>.
       If the digests match, the record you hold is the one registered, and the counts here
-      are its counts. The entry is self-reported: the Foundation publishes it and checks its
-      arithmetic, and vouches for nothing else.
+      are its counts. The entry is self-reported. The Foundation publishes it without being
+      able to read it: it checks only that the sealed entry is well formed, and vouches for
+      nothing else.
     </p>
     <h2>Registering a system</h2>
-    <pre>python3 tools/registry_entry.py artifact.json --unlisted --registry registry</pre>
+    <pre>python3 tools/registry_entry.py artifact.json --unlisted</pre>
     <p>
-      The tool writes a summary that names nothing, under the hash of a new random ID, and
-      prints the ID once. Keep the ID private. Send the entry file (never the ID) to
+      Run it on your own machine, not in CI. It writes <code>baseline-registry-entry.json</code>,
+      your entry sealed with a new random ID, and shows the ID once on your terminal. Keep the
+      ID private; it cannot be recovered. Send the file (never the ID) to
       <a href="mailto:hello@thebaselinefoundation.org?subject=Registry%20entry">hello@thebaselinefoundation.org</a>,
-      and the Foundation publishes it. Then share the ID with whoever should look the entry
-      up. A pull request from your own account would tie the entry to you in public, so the
-      Foundation commits entries itself.
+      and do not commit it anywhere public. The Foundation adds entries in a monthly batch, so
+      the time an entry appears says nothing about when you ran Baseline, and deletes your email
+      once the entry is published. To replace an earlier entry, add <code>--replaces</code> with
+      its ID; the old one is withdrawn.
     </p>
     <p>
       To be listed in full instead, as the Foundation is, publish your artifact yourself and
@@ -172,12 +175,13 @@
 
 <footer><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;width:100%">
   <span>Baseline Registry · entries are self-reported</span>
-  <span><a href="/registry/schema.json" style="color:inherit">schema.json</a> · <a href="/registry/unlisted.schema.json" style="color:inherit">unlisted.schema.json</a></span>
+  <span><a href="/registry/schema.json" style="color:inherit">schema.json</a> · <a href="/registry/unlisted.schema.json" style="color:inherit">unlisted.schema.json</a> · <a href="/registry/unlisted.json" style="color:inherit">unlisted.json</a></span>
   <span><a href="/registry/index.json" style="color:inherit">index.json</a></span>
 </div></footer>
 
 <script>
-  var esc = function(s){ var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
+  var esc = function(s){ return (s == null ? '' : String(s)).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
   fetch('/registry/index.json').then(function(r){
     if (!r.ok) throw new Error('registry index unavailable (' + r.status + ')');
     return r.json();
@@ -185,11 +189,8 @@
     document.getElementById('status').innerHTML =
       '<b>Status:</b> ' + esc(d.status) + ' · registry ' + esc(d.registry_version) +
       ' · updated ' + esc(d.updated);
-    var today = new Date().toISOString().slice(0, 10);
-    var all = (d.entries || []).concat(d.unlisted || []);
-    document.getElementById('n-registered').textContent = String(d.systems_registered != null ? d.systems_registered : all.length);
-    document.getElementById('n-current').textContent =
-      String(all.filter(function(e){ return (e.stale_after || '') >= today; }).length);
+    document.getElementById('n-registered').textContent =
+      String(d.systems_registered != null ? d.systems_registered : (d.entries || []).length);
     var rows = (d.entries || []).map(function(e){
       var s = e.summary || {};
       return '<tr>' +
@@ -229,40 +230,7 @@
     err.style.display = 'block';
     err.textContent = String(e.message || e);
   });
-  var hex = function(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){
-    return ('0' + b.toString(16)).slice(-2); }).join(''); };
-  document.getElementById('lookup').addEventListener('submit', function(ev){
-    ev.preventDefault();
-    var out = document.getElementById('found');
-    var id = document.getElementById('rid').value.trim();
-    if (!/^blr-u-[0-9a-f]{32}$/.test(id)) {
-      out.textContent = 'A registry ID looks like blr-u- followed by 32 characters 0-9 and a-f.'; return;
-    }
-    if (!(window.crypto && crypto.subtle)) { out.textContent = 'This browser cannot hash the ID here.'; return; }
-    out.textContent = 'Looking up…';
-    crypto.subtle.digest('SHA-256', new TextEncoder().encode(id)).then(function(h){
-      return fetch('/registry/unlisted/' + hex(h) + '.json', {cache: 'no-store'});
-    }).then(function(r){
-      if (r.status === 404) throw new Error('No entry has that ID. Check it with the organization that gave it to you.');
-      if (!r.ok) throw new Error('The entry could not be fetched (' + r.status + ').');
-      return r.json();
-    }).then(function(e){
-      var s = e.summary || {};
-      var stale = (e.stale_after || '') < new Date().toISOString().slice(0, 10);
-      out.innerHTML = '<dl>' +
-        '<dt>Tier</dt><dd><span class="tier ' + esc(e.tier) + '">' + esc(e.tier) + '</span> (self-run and self-reported)</dd>' +
-        '<dt>Results</dt><dd>' + esc(s.satisfied) + ' satisfied, ' + esc(s.exceptions) + ' exception(s), ' +
-          esc(s.deviations_accepted) + ' deviation(s) accepted, ' + esc(s.not_applicable) + ' not applicable, ' +
-          esc(s.awaiting_attestation) + ' awaiting attestation, ' + esc(s.not_tested) + ' not tested, ' +
-          esc(s.no_check_defined) + ' no check defined, of ' + esc(s.controls) + ' controls</dd>' +
-        '<dt>Run</dt><dd>' + esc(e.run_on) + ', ' + esc(e.executor_type) + '; registered ' + esc(e.registered_on) + '</dd>' +
-        '<dt>Versions</dt><dd>protocol ' + esc(e.protocol_version) + ', crosswalk ' + esc(e.crosswalk_version) +
-          ' (' + esc(e.crosswalk_status) + ')</dd>' +
-        '<dt>Stale after</dt><dd>' + esc(e.stale_after) + (stale ? ' <b style="color:#A3302A">(stale)</b>' : '') + '</dd>' +
-        '<dt>Record SHA-256</dt><dd><code>' + esc(e.artifact_sha256) + '</code></dd>' +
-        '</dl>';
-    }).catch(function(err){ out.textContent = String(err.message || err); });
-  });
 </script>
+<script src="/registry/lookup.js"></script>
 </body>
 </html>
