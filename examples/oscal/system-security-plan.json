@@ -1,10 +1,10 @@
 {
   "system-security-plan": {
-    "uuid": "fb606df0-582d-595b-b6e3-bfd66362214e",
+    "uuid": "3547fa6a-1770-5569-a058-523bd23fe407",
     "metadata": {
       "title": "acme-api \u2014 system security plan (Baseline-generated)",
-      "last-modified": "2026-12-25T00:27:18+00:00",
-      "version": "0.5.0",
+      "last-modified": "2026-12-25T11:20:22+00:00",
+      "version": "0.6.0",
       "oscal-version": "1.2.3",
       "roles": [
         {
@@ -6831,6 +6831,1116 @@
             }
           ],
           "remarks": "No implementation statement recorded for BL-AI-10 (Training and fine-tuning data provenance is recorded). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "f2d56e7d-ddb6-5216-a2fb-a91156416d77",
+          "control-id": "au-4",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-AU-03"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.316(b)(2)(i)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.5.33",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.17",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.03.07",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.03.08",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AU-4",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AU-8",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AU-9",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AU-11",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-AU-03 (Security logs are kept long enough, protected from change and correctly timed). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "b6790314-1fcf-5b6e-a7e7-3eee76dce4b7",
+          "control-id": "au-8",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-AU-03"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.316(b)(2)(i)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.5.33",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.17",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.03.07",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.03.08",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AU-4",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AU-8",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AU-9",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AU-11",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-AU-03 (Security logs are kept long enough, protected from change and correctly timed). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "98ab6162-81a3-5d88-9666-c0dc9d6a3eba",
+          "control-id": "au-9",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-AU-03"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.316(b)(2)(i)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.5.33",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.17",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.03.07",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.03.08",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AU-4",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AU-8",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AU-9",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AU-11",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-AU-03 (Security logs are kept long enough, protected from change and correctly timed). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "4adcf4df-5026-5c12-95fe-b41b9f48ec06",
+          "control-id": "au-11",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-AU-03"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.316(b)(2)(i)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.5.33",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.17",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.03.07",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.03.08",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AU-4",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AU-8",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AU-9",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AU-11",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-AU-03 (Security logs are kept long enough, protected from change and correctly timed). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "8f8be0b0-32e9-5b96-8a7b-5f57df19b9a6",
+          "control-id": "sc-2",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-SC-03"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(4)(ii)(A)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.20",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.21",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.22",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.04",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.06",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-2",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-4",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-7",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-39",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-SC-03 (No administrative interface is open to the internet, and workloads are isolated). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "57aad046-d48b-5487-a294-cb7dbbc35577",
+          "control-id": "sc-4",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-SC-03"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(4)(ii)(A)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.20",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.21",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.22",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.04",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.06",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-2",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-4",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-7",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-39",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-SC-03 (No administrative interface is open to the internet, and workloads are isolated). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "7752fd7f-da24-5b0d-be51-2135e387ed38",
+          "control-id": "sc-7",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-SC-03"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(4)(ii)(A)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.20",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.21",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.22",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.04",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.06",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-2",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-4",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-7",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-39",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-SC-03 (No administrative interface is open to the internet, and workloads are isolated). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "18c3d8ae-48a7-56df-b805-ba990cc609b1",
+          "control-id": "sc-39",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-SC-03"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(4)(ii)(A)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.20",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.21",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.22",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.04",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.06",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-2",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-4",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-7",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-39",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-SC-03 (No administrative interface is open to the internet, and workloads are isolated). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "c6b918ed-6edb-5a1e-801c-80785e477ec6",
+          "control-id": "ac-8",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-AC-06"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.312(a)(2)(iii)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.01.09",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.01.10",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.01.11",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.09",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-8",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-11",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-12",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-10",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-AC-06 (Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "1381a6f9-687a-55f6-9cde-b0f0316dfe5a",
+          "control-id": "ac-11",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-AC-06"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.312(a)(2)(iii)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.01.09",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.01.10",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.01.11",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.09",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-8",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-11",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-12",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-10",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-AC-06 (Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "2e661417-20a8-5937-9361-64a432fc907c",
+          "control-id": "ac-12",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-AC-06"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.312(a)(2)(iii)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.01.09",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.01.10",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.01.11",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.09",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-8",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-11",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-12",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-10",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-AC-06 (Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "8664561f-ef55-5a16-90b2-28eb1e43755d",
+          "control-id": "sc-10",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-AC-06"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.312(a)(2)(iii)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.01.09",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.01.10",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.01.11",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.09",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-8",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-11",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-12",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-10",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-AC-06 (Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "f6351823-9c37-506b-8f74-26d25a23a781",
+          "control-id": "ac-7",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-IA-03"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(5)(ii)(C)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.01.08",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.04",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.11",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-7",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-6",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-11",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-IA-03 (Sign-in resists guessing and replay, and failed sign-ins are watched). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "caeeda74-bd6e-59e2-84c3-88a64e10fb3d",
+          "control-id": "ia-6",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-IA-03"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(5)(ii)(C)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.01.08",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.04",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.11",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-7",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-6",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-11",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-IA-03 (Sign-in resists guessing and replay, and failed sign-ins are watched). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "b454d1a8-6260-5bf2-9f17-be929c9aed92",
+          "control-id": "ia-11",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-IA-03"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(5)(ii)(C)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.01.08",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.04",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.11",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-7",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-6",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-11",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-IA-03 (Sign-in resists guessing and replay, and failed sign-ins are watched). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "6eb47cdb-06e0-50d0-b0a5-f5d3beb8e59a",
+          "control-id": "ia-3",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-IA-04"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.312(a)(2)(i)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.02",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.05",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.12",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-3",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-4",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-IA-04 (Every person has their own account, and authenticators are managed). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "3f4d2198-9535-5fdf-9f73-8077094f5795",
+          "control-id": "ia-4",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-IA-04"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.312(a)(2)(i)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.02",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.05",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.12",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-3",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-4",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-IA-04 (Every person has their own account, and authenticators are managed). The Baseline artifact records how it was tested, not how it is implemented."
         }
       ]
     }

@@ -1,10 +1,10 @@
 {
   "assessment-plan": {
-    "uuid": "f3b44760-bcba-5886-8aa8-8b699575302c",
+    "uuid": "9a839e26-56ea-5439-860d-dbdca045da82",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-25T00:27:18+00:00",
-      "version": "0.5.0",
+      "last-modified": "2026-12-25T11:20:22+00:00",
+      "version": "0.6.0",
       "oscal-version": "1.2.3"
     },
     "import-ssp": {
@@ -394,6 +394,50 @@
           }
         },
         {
+          "uuid": "0aeab024-2487-5e6f-9c2b-832f912d3b7b",
+          "title": "Sign-in resists guessing and replay, and failed sign-ins are watched",
+          "description": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test, and either where: repository with proof {path, contains} (a committed, unchanged file that contains that text), or where naming the system, checked_on (a date within 366 days, not in the future) and evidence (committed files or https addresses). A setting that does not apply is declared in not_applicable with a reason of at least 20 characters, or is ruled out by discovery's facts. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-auth-hardening"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "47b1bc14-94d1-5c6a-b3e9-157dd3653f68",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/auth_hardening.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-7"
+                  },
+                  {
+                    "control-id": "ia-6"
+                  },
+                  {
+                    "control-id": "ia-11"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "d7028534-f744-55eb-985a-157a9c089aed",
           "title": "Authorization is enforced in code, not left to convention",
           "description": "Tracked source contains an authorization layer (policy, middleware, decorator or guard) and at least one test exercising a denial path.",
@@ -428,6 +472,53 @@
                   },
                   {
                     "control-id": "ac-6"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "0c60a70b-208a-5689-ba09-d4e50ac17c45",
+          "title": "No administrative interface is open to the internet, and workloads are isolated",
+          "description": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test, and either where: repository with proof {path, contains} (a committed, unchanged file that contains that text), or where naming the system, checked_on (a date within 366 days, not in the future) and evidence (committed files or https addresses). A setting that does not apply is declared in not_applicable with a reason of at least 20 characters, or is ruled out by discovery's facts. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-boundary-protection"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "f555f135-3826-5422-8c99-0acb25b2c0d8",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/boundary_protection.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "sc-2"
+                  },
+                  {
+                    "control-id": "sc-4"
+                  },
+                  {
+                    "control-id": "sc-7"
+                  },
+                  {
+                    "control-id": "sc-39"
                   }
                 ]
               }
@@ -807,6 +898,47 @@
           }
         },
         {
+          "uuid": "d9b8e223-2755-5c96-902c-33193cdd96d4",
+          "title": "Every person has their own account, and authenticators are managed",
+          "description": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test, and either where: repository with proof {path, contains} (a committed, unchanged file that contains that text), or where naming the system, checked_on (a date within 366 days, not in the future) and evidence (committed files or https addresses). A setting that does not apply is declared in not_applicable with a reason of at least 20 characters, or is ruled out by discovery's facts. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-identifiers"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "2cc4096c-fa42-5fd5-a1cd-61b3f9d07af6",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/identifiers.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ia-3"
+                  },
+                  {
+                    "control-id": "ia-4"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "229269d4-fe3b-5281-b32e-f7a0728d5dc7",
           "title": "Someone independent of the work has reviewed the system's security",
           "description": "Within the last twelve months, has someone independent of the people who build and run the system reviewed its security (an internal audit function, an external assessor, or a qualified peer outside the team), with the findings recorded and acted on?",
@@ -923,6 +1055,53 @@
                 "include-controls": [
                   {
                     "control-id": "cm-7"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "1d1e3728-c2af-5cab-a2ce-dbd369277ef6",
+          "title": "Security logs are kept long enough, protected from change and correctly timed",
+          "description": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test, and either where: repository with proof {path, contains} (a committed, unchanged file that contains that text), or where naming the system, checked_on (a date within 366 days, not in the future) and evidence (committed files or https addresses). A setting that does not apply is declared in not_applicable with a reason of at least 20 characters, or is ruled out by discovery's facts. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-log-protection"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "342406ed-2ca0-5038-a223-9bea9a14c409",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/log_protection.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "au-4"
+                  },
+                  {
+                    "control-id": "au-8"
+                  },
+                  {
+                    "control-id": "au-9"
+                  },
+                  {
+                    "control-id": "au-11"
                   }
                 ]
               }
@@ -1426,6 +1605,53 @@
           }
         },
         {
+          "uuid": "3a3bcee4-3e23-5c10-810a-9a40a5dd3928",
+          "title": "Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use",
+          "description": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test, and either where: repository with proof {path, contains} (a committed, unchanged file that contains that text), or where naming the system, checked_on (a date within 366 days, not in the future) and evidence (committed files or https addresses). A setting that does not apply is declared in not_applicable with a reason of at least 20 characters, or is ruled out by discovery's facts. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-session-controls"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "e9913a3a-9d5e-574f-b019-abdb5f1fd526",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/session_controls.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-8"
+                  },
+                  {
+                    "control-id": "ac-11"
+                  },
+                  {
+                    "control-id": "ac-12"
+                  },
+                  {
+                    "control-id": "sc-10"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "de6e8efb-e5fd-5f34-a791-2f56b67ec94a",
           "title": "Unsanctioned AI use is actively looked for",
           "description": "In the last period, did someone actively look for AI tools in use outside the inventory \u2014 egress, SSO, expense or endpoint signals \u2014 and was anything found reconciled?",
@@ -1531,6 +1757,12 @@
               "control-id": "ac-1"
             },
             {
+              "control-id": "ac-11"
+            },
+            {
+              "control-id": "ac-12"
+            },
+            {
               "control-id": "ac-2"
             },
             {
@@ -1538,6 +1770,12 @@
             },
             {
               "control-id": "ac-6"
+            },
+            {
+              "control-id": "ac-7"
+            },
+            {
+              "control-id": "ac-8"
             },
             {
               "control-id": "at-1"
@@ -1549,13 +1787,25 @@
               "control-id": "au-1"
             },
             {
+              "control-id": "au-11"
+            },
+            {
               "control-id": "au-2"
             },
             {
               "control-id": "au-3"
             },
             {
+              "control-id": "au-4"
+            },
+            {
               "control-id": "au-6"
+            },
+            {
+              "control-id": "au-8"
+            },
+            {
+              "control-id": "au-9"
             },
             {
               "control-id": "ca-1"
@@ -1603,13 +1853,25 @@
               "control-id": "ia-1"
             },
             {
+              "control-id": "ia-11"
+            },
+            {
               "control-id": "ia-2.1"
             },
             {
               "control-id": "ia-2.2"
             },
             {
+              "control-id": "ia-3"
+            },
+            {
+              "control-id": "ia-4"
+            },
+            {
               "control-id": "ia-5"
+            },
+            {
+              "control-id": "ia-6"
             },
             {
               "control-id": "ir-1"
@@ -1681,16 +1943,31 @@
               "control-id": "sc-1"
             },
             {
+              "control-id": "sc-10"
+            },
+            {
               "control-id": "sc-12"
             },
             {
               "control-id": "sc-13"
             },
             {
+              "control-id": "sc-2"
+            },
+            {
               "control-id": "sc-28"
             },
             {
               "control-id": "sc-28.1"
+            },
+            {
+              "control-id": "sc-39"
+            },
+            {
+              "control-id": "sc-4"
+            },
+            {
+              "control-id": "sc-7"
             },
             {
               "control-id": "sc-8"
