@@ -1,0 +1,28 @@
+{
+  "id": "chk-boundary-protection",
+  "title": "No administrative interface is open to the internet, and workloads are isolated",
+  "kind": "deterministic",
+  "controls": [
+    "BL-SC-03"
+  ],
+  "severity": "high",
+  "description": "Reads the network settings in evidence/security-settings.json: no administrative interface open to the whole internet, inbound traffic denied by default, administration separate from what users reach, how the system is isolated from other workloads, and that the network services it relies on are covered by their providers' commitments, and, where the organization includes a health care clearinghouse handling health information, that clearinghouse kept apart. A Terraform or CloudFormation (JSON) security group open to the whole internet on an administrative port fails the check, whatever the record says.",
+  "run": {
+    "command": "bash \"$BASELINE_HOME/tools/checks/boundary_protection.sh\"",
+    "requires": [
+      "python3"
+    ],
+    "timeout_seconds": 120
+  },
+  "evidence": {
+    "expect": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test, and either where: repository with proof {path, contains} (a committed, unchanged file that contains that text), or where naming the system, checked_on (a date within 366 days, not in the future) and evidence (committed files or https addresses). A setting that does not apply is declared in not_applicable with a reason of at least 20 characters, or is ruled out by discovery's facts. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
+    "cite": "command-output",
+    "freshness": {
+      "path": "evidence/security-settings.json",
+      "max_age_days": 366,
+      "date_pointers": [
+        "/reviewed_at"
+      ]
+    }
+  }
+}

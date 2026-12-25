@@ -1,0 +1,28 @@
+{
+  "id": "chk-log-protection",
+  "title": "Security logs are kept long enough, protected from change and correctly timed",
+  "kind": "deterministic",
+  "controls": [
+    "BL-AU-03"
+  ],
+  "severity": "moderate",
+  "description": "Reads the logs settings in evidence/security-settings.json: retention (at least 365 days; 2190, six years, where health information is handled or that is not yet known), how log storage is kept from filling, how logs are protected from change or deletion, and where their times come from. A Terraform CloudWatch log group kept for less than the required time fails the check, whatever the record says.",
+  "run": {
+    "command": "bash \"$BASELINE_HOME/tools/checks/log_protection.sh\"",
+    "requires": [
+      "python3"
+    ],
+    "timeout_seconds": 120
+  },
+  "evidence": {
+    "expect": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test, and either where: repository with proof {path, contains} (a committed, unchanged file that contains that text), or where naming the system, checked_on (a date within 366 days, not in the future) and evidence (committed files or https addresses). A setting that does not apply is declared in not_applicable with a reason of at least 20 characters, or is ruled out by discovery's facts. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
+    "cite": "command-output",
+    "freshness": {
+      "path": "evidence/security-settings.json",
+      "max_age_days": 366,
+      "date_pointers": [
+        "/reviewed_at"
+      ]
+    }
+  }
+}

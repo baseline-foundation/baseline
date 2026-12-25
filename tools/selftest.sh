@@ -718,6 +718,9 @@ step "19. discovery reads the system safely, and every framework requirement is 
 python3 tools/applicability.py --check || fail=1
 python3 tools/selftest_discovery.py || fail=1
 
+step "20. the security settings checks need every applicable setting proven, and read infrastructure code too (BL-AU-03, BL-SC-03, BL-AC-06, BL-IA-03, BL-IA-04)"
+python3 tools/selftest_settings.py || fail=1
+
 rm -rf "$tmp"
 printf "\n%s\n" "$([ "$fail" -eq 0 ] && echo 'SELF-TEST PASSED' || echo 'SELF-TEST FAILED')"
 exit "$fail"

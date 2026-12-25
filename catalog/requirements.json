@@ -363,12 +363,7 @@
     {
      "id": "AC-7",
      "title": "Unsuccessful Logon Attempts",
-     "moderate": true,
-     "planned": {
-      "control": "BL-IA-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AC-7(1)",
@@ -393,12 +388,7 @@
     {
      "id": "AC-8",
      "title": "System Use Notification",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AC-06",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AC-9",
@@ -427,12 +417,7 @@
     {
      "id": "AC-11",
      "title": "Device Lock",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AC-06",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AC-11(1)",
@@ -442,12 +427,7 @@
     {
      "id": "AC-12",
      "title": "Session Termination",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AC-06",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AC-12(1)",
@@ -930,12 +910,7 @@
     {
      "id": "AU-4",
      "title": "Audit Log Storage Capacity",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AU-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AU-4(1)",
@@ -1052,12 +1027,7 @@
     {
      "id": "AU-8",
      "title": "Time Stamps",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AU-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AU-8(1)",
@@ -1078,12 +1048,7 @@
     {
      "id": "AU-9",
      "title": "Protection of Audit Information",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AU-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AU-9(1)",
@@ -1145,12 +1110,7 @@
     {
      "id": "AU-11",
      "title": "Audit Record Retention",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AU-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AU-11(1)",
@@ -2179,12 +2139,7 @@
     {
      "id": "IA-3",
      "title": "Device Identification and Authentication",
-     "moderate": true,
-     "planned": {
-      "control": "BL-IA-04",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "IA-3(1)",
@@ -2209,12 +2164,7 @@
     {
      "id": "IA-4",
      "title": "Identifier Management",
-     "moderate": true,
-     "planned": {
-      "control": "BL-IA-04",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "IA-4(1)",
@@ -2361,12 +2311,7 @@
     {
      "id": "IA-6",
      "title": "Authentication Feedback",
-     "moderate": true,
-     "planned": {
-      "control": "BL-IA-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "IA-7",
@@ -2446,12 +2391,7 @@
     {
      "id": "IA-11",
      "title": "Re-authentication",
-     "moderate": true,
-     "planned": {
-      "control": "BL-IA-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "IA-12",
@@ -4868,12 +4808,7 @@
     {
      "id": "SC-2",
      "title": "Separation of System and User Functionality",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SC-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SC-2(1)",
@@ -4910,12 +4845,7 @@
     {
      "id": "SC-4",
      "title": "Information in Shared System Resources",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SC-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SC-4(1)",
@@ -4958,12 +4888,7 @@
     {
      "id": "SC-7",
      "title": "Boundary Protection",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SC-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SC-7(1)",
@@ -5135,12 +5060,7 @@
     {
      "id": "SC-10",
      "title": "Network Disconnect",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AC-06",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SC-11",
@@ -5580,12 +5500,7 @@
     {
      "id": "SC-39",
      "title": "Process Isolation",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SC-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SC-39(1)",
@@ -6514,39 +6429,19 @@
     },
     {
      "id": "03.01.08",
-     "title": "Unsuccessful Logon Attempts",
-     "planned": {
-      "control": "BL-IA-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Unsuccessful Logon Attempts"
     },
     {
      "id": "03.01.09",
-     "title": "System Use Notification",
-     "planned": {
-      "control": "BL-AC-06",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "System Use Notification"
     },
     {
      "id": "03.01.10",
-     "title": "Device Lock",
-     "planned": {
-      "control": "BL-AC-06",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Device Lock"
     },
     {
      "id": "03.01.11",
-     "title": "Session Termination",
-     "planned": {
-      "control": "BL-AC-06",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Session Termination"
     },
     {
      "id": "03.01.12",
@@ -6708,21 +6603,11 @@
     },
     {
      "id": "03.03.07",
-     "title": "Time Stamps",
-     "planned": {
-      "control": "BL-AU-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Time Stamps"
     },
     {
      "id": "03.03.08",
-     "title": "Protection of Audit Information",
-     "planned": {
-      "control": "BL-AU-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Protection of Audit Information"
     },
     {
      "id": "03.03.09",
@@ -6825,21 +6710,11 @@
     },
     {
      "id": "03.05.01",
-     "title": "User Identification and Authentication",
-     "planned": {
-      "control": "BL-IA-04",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "User Identification and Authentication"
     },
     {
      "id": "03.05.02",
-     "title": "Device Identification and Authentication",
-     "planned": {
-      "control": "BL-IA-04",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Device Identification and Authentication"
     },
     {
      "id": "03.05.03",
@@ -6847,21 +6722,11 @@
     },
     {
      "id": "03.05.04",
-     "title": "Replay-Resistant Authentication",
-     "planned": {
-      "control": "BL-IA-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Replay-Resistant Authentication"
     },
     {
      "id": "03.05.05",
-     "title": "Identifier Management",
-     "planned": {
-      "control": "BL-IA-04",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Identifier Management"
     },
     {
      "id": "03.05.06",
@@ -6892,21 +6757,11 @@
     },
     {
      "id": "03.05.11",
-     "title": "Authentication Feedback",
-     "planned": {
-      "control": "BL-IA-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Authentication Feedback"
     },
     {
      "id": "03.05.12",
-     "title": "Authenticator Management",
-     "planned": {
-      "control": "BL-IA-04",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Authenticator Management"
     },
     {
      "id": "03.06.01",
@@ -7209,12 +7064,7 @@
     },
     {
      "id": "03.13.01",
-     "title": "Boundary Protection",
-     "planned": {
-      "control": "BL-SC-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Boundary Protection"
     },
     {
      "id": "03.13.02",
@@ -7237,12 +7087,7 @@
     },
     {
      "id": "03.13.04",
-     "title": "Information in Shared System Resources",
-     "planned": {
-      "control": "BL-SC-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Information in Shared System Resources"
     },
     {
      "id": "03.13.05",
@@ -7254,12 +7099,7 @@
     },
     {
      "id": "03.13.06",
-     "title": "Network Communications – Deny by Default – Allow by Exception",
-     "planned": {
-      "control": "BL-SC-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Network Communications – Deny by Default – Allow by Exception"
     },
     {
      "id": "03.13.07",
@@ -7277,12 +7117,7 @@
     },
     {
      "id": "03.13.09",
-     "title": "Network Disconnect",
-     "planned": {
-      "control": "BL-AC-06",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Network Disconnect"
     },
     {
      "id": "03.13.10",
@@ -7718,12 +7553,7 @@
     },
     {
      "id": "A.5.33",
-     "title": "Protection of records",
-     "planned": {
-      "control": "BL-AU-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Protection of records"
     },
     {
      "id": "A.5.34",
@@ -8053,12 +7883,7 @@
     },
     {
      "id": "A.8.17",
-     "title": "Clock synchronization",
-     "planned": {
-      "control": "BL-AU-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Clock synchronization"
     },
     {
      "id": "A.8.18",
@@ -8075,30 +7900,15 @@
     },
     {
      "id": "A.8.20",
-     "title": "Networks security",
-     "planned": {
-      "control": "BL-SC-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Networks security"
     },
     {
      "id": "A.8.21",
-     "title": "Security of network services",
-     "planned": {
-      "control": "BL-SC-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Security of network services"
     },
     {
      "id": "A.8.22",
-     "title": "Segregation of networks",
-     "planned": {
-      "control": "BL-SC-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Segregation of networks"
     },
     {
      "id": "A.8.23",
@@ -8652,12 +8462,7 @@
     },
     {
      "id": "164.308(a)(4)(ii)(A)",
-     "title": "Isolating health care clearinghouse functions",
-     "planned": {
-      "control": "BL-SC-03",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Isolating health care clearinghouse functions"
     },
     {
      "id": "164.308(a)(4)(ii)(B)",
@@ -8701,12 +8506,7 @@
     },
     {
      "id": "164.308(a)(5)(ii)(C)",
-     "title": "Log-in monitoring",
-     "planned": {
-      "control": "BL-IA-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Log-in monitoring"
     },
     {
      "id": "164.308(a)(5)(ii)(D)",
@@ -8905,12 +8705,7 @@
     },
     {
      "id": "164.312(a)(2)(i)",
-     "title": "Unique user identification",
-     "planned": {
-      "control": "BL-IA-04",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Unique user identification"
     },
     {
      "id": "164.312(a)(2)(ii)",
@@ -8923,12 +8718,7 @@
     },
     {
      "id": "164.312(a)(2)(iii)",
-     "title": "Automatic logoff",
-     "planned": {
-      "control": "BL-AC-06",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Automatic logoff"
     },
     {
      "id": "164.312(a)(2)(iv)",
@@ -9041,12 +8831,7 @@
     },
     {
      "id": "164.316(b)(2)(i)",
-     "title": "Time limit (retain 6 years)",
-     "planned": {
-      "control": "BL-AU-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Time limit (retain 6 years)"
     },
     {
      "id": "164.316(b)(2)(ii)",

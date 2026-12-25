@@ -1,0 +1,368 @@
+{
+ "$comment": "The security settings five tier-1 controls need (0.13.0). Most settings live outside the repository: in a cloud console, an identity provider, the code host or a hosting panel. The system records each one in evidence/security-settings.json: its value, and where it is set. For a setting in the repository, the record names a committed file and a piece of text it contains, and the check confirms it. For one set elsewhere, it names the system, when it was checked, and committed evidence. Each setting applies when its 'applies' expression over discovery's facts is not false (unknown counts as applying), and its value must pass 'test'. Kinds: max/min (a whole number), true (exactly true), one_of (a listed value). 'stricter_when' raises a minimum or lowers a maximum when a fact is true. tools/checks/security_settings.py reads this file from the toolkit, never from the target. The values in 'test' are Baseline's floors, chosen to suit most systems. SP 800-53 and SP 800-171 leave most of them organization-defined, and an authorization or framework the system answers to may set stricter ones. Where it does, the stricter value applies, and a record that meets only Baseline's floor does not meet it.",
+ "settings_version": "0.1.0",
+ "settings": [
+  {
+   "id": "logs.retention_days",
+   "control": "BL-AU-03",
+   "what": "How many days security logs are kept before they may be deleted (0 means kept indefinitely).",
+   "serves": [
+    "800-53 AU-11",
+    "ISO 27001 A.5.33",
+    "HIPAA 164.316(b)(2)(i)"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "min",
+    "value": 365,
+    "zero_means": "indefinitely"
+   },
+   "stricter_when": [
+    {
+     "fact": "data.ephi",
+     "value": 2190,
+     "why": "HIPAA keeps required documentation for six years"
+    }
+   ]
+  },
+  {
+   "id": "logs.capacity",
+   "control": "BL-AU-03",
+   "what": "How log storage is kept from running out: the provider manages it, or storage is monitored and alerts before it fills.",
+   "serves": [
+    "800-53 AU-4"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "one_of",
+    "values": [
+     "provider-managed",
+     "monitored-with-alerts"
+    ]
+   }
+  },
+  {
+   "id": "logs.protection",
+   "control": "BL-AU-03",
+   "what": "How logs are protected from being changed or deleted.",
+   "serves": [
+    "800-53 AU-9",
+    "800-171 03.03.08",
+    "ISO 27001 A.5.33"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "one_of",
+    "values": [
+     "write-once",
+     "append-only",
+     "provider-held-read-only",
+     "separate-account-restricted"
+    ]
+   }
+  },
+  {
+   "id": "logs.time_source",
+   "control": "BL-AU-03",
+   "what": "Where log times come from: a synchronized clock (NTP or the provider's), recorded in UTC or with an offset.",
+   "serves": [
+    "800-53 AU-8",
+    "800-171 03.03.07",
+    "ISO 27001 A.8.17"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "one_of",
+    "values": [
+     "ntp-synchronized",
+     "provider-synchronized"
+    ]
+   }
+  },
+  {
+   "id": "network.admin_not_public",
+   "control": "BL-SC-03",
+   "what": "No administrative interface (SSH, RDP, database or panel ports) accepts connections from the whole internet; administration goes through the provider's authenticated console, a VPN or an allow-list.",
+   "serves": [
+    "800-53 SC-7",
+    "800-171 03.13.01",
+    "ISO 27001 A.8.20"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "network.deny_by_default",
+   "control": "BL-SC-03",
+   "what": "Inbound traffic is denied unless a rule allows it.",
+   "serves": [
+    "800-171 03.13.06",
+    "800-53 SC-7",
+    "ISO 27001 A.8.22"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "network.admin_separated",
+   "control": "BL-SC-03",
+   "what": "Administration is separate from what users reach: a different interface, host or path, not reachable through the user-facing service.",
+   "serves": [
+    "800-53 SC-2"
+   ],
+   "applies": {
+    "any": [
+     "web.endpoint",
+     "auth.users"
+    ]
+   },
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "network.isolation",
+   "control": "BL-SC-03",
+   "what": "How the system is kept apart from other customers' workloads and its processes from each other.",
+   "serves": [
+    "800-53 SC-4",
+    "800-53 SC-39",
+    "800-171 03.13.04"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "one_of",
+    "values": [
+     "dedicated",
+     "provider-isolated",
+     "containers-or-vms"
+    ]
+   }
+  },
+  {
+   "id": "network.services_secured",
+   "control": "BL-SC-03",
+   "what": "The network services the system relies on (hosting, DNS, CDN) are covered by the provider's stated security commitments, and those commitments were read.",
+   "serves": [
+    "ISO 27001 A.8.21"
+   ],
+   "applies": "vendors.handle_data",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "network.clearinghouse_isolated",
+   "control": "BL-SC-03",
+   "what": "A health care clearinghouse within the organization is kept apart, with its electronic protected health information, so that the rest of the organization cannot reach that information.",
+   "serves": [
+    "HIPAA 164.308(a)(4)(ii)(A)"
+   ],
+   "applies": {
+    "all": [
+     "data.ephi",
+     "hipaa.clearinghouse"
+    ]
+   },
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "session.device_lock_minutes",
+   "control": "BL-AC-06",
+   "what": "Minutes of inactivity after which the computers used to administer the system lock.",
+   "serves": [
+    "800-53 AC-11",
+    "800-171 03.01.10"
+   ],
+   "applies": "endpoints.devices",
+   "test": {
+    "kind": "max",
+    "value": 15
+   }
+  },
+  {
+   "id": "session.idle_timeout_minutes",
+   "control": "BL-AC-06",
+   "what": "Minutes of inactivity after which a signed-in session to the system or its administration ends.",
+   "serves": [
+    "800-53 AC-12",
+    "800-171 03.01.11",
+    "HIPAA 164.312(a)(2)(iii)"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "max",
+    "value": 60
+   }
+  },
+  {
+   "id": "session.network_disconnect_minutes",
+   "control": "BL-AC-06",
+   "what": "Minutes of inactivity after which an administrative network connection (SSH, a VPN, a panel) is dropped.",
+   "serves": [
+    "800-53 SC-10",
+    "800-171 03.13.09"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "max",
+    "value": 60
+   }
+  },
+  {
+   "id": "session.use_notice_shown",
+   "control": "BL-AC-06",
+   "what": "Before people sign in to the system or its administration, a notice says it is for authorized use and may be monitored and recorded, with any privacy and legal terms that apply. Where only a provider's sign-in is used (a code host, a cloud console), the provider's notice is the one recorded.",
+   "serves": [
+    "800-53 AC-8",
+    "800-171 03.01.09"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "auth.lockout_attempts",
+   "control": "BL-IA-03",
+   "what": "Failed sign-in attempts allowed before the account is locked or slowed down.",
+   "serves": [
+    "800-53 AC-7",
+    "800-171 03.01.08"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "max",
+    "value": 10
+   }
+  },
+  {
+   "id": "auth.failed_logins_monitored",
+   "control": "BL-IA-03",
+   "what": "Failed sign-ins are recorded and someone is alerted to, or reviews, unusual patterns.",
+   "serves": [
+    "HIPAA 164.308(a)(5)(ii)(C)"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "auth.feedback_obscured",
+   "control": "BL-IA-03",
+   "what": "Sign-in screens hide what is typed in the password field and do not say which part of a failed sign-in was wrong.",
+   "serves": [
+    "800-53 IA-6",
+    "800-171 03.05.11"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "auth.reauthentication",
+   "control": "BL-IA-03",
+   "what": "People must sign in again for sensitive actions (changing security settings, deleting, granting access) or after a session ends.",
+   "serves": [
+    "800-53 IA-11"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "auth.replay_resistant",
+   "control": "BL-IA-03",
+   "what": "Sign-in cannot be replayed: credentials travel only over TLS, and second factors are one-time codes, push approvals or security keys.",
+   "serves": [
+    "800-171 03.05.04"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "ids.unique_per_person",
+   "control": "BL-IA-04",
+   "what": "Every person who reaches the system has their own account; none are shared.",
+   "serves": [
+    "800-53 IA-4",
+    "800-171 03.05.01",
+    "800-171 03.05.05",
+    "HIPAA 164.312(a)(2)(i)"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "ids.inactive_disabled_days",
+   "control": "BL-IA-04",
+   "what": "Days without use after which an account is disabled (or reviewed and disabled).",
+   "serves": [
+    "800-53 IA-4",
+    "800-171 03.05.05"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "max",
+    "value": 90
+   }
+  },
+  {
+   "id": "ids.devices_authenticated",
+   "control": "BL-IA-04",
+   "what": "Devices are identified before they connect to the system's administration (registered keys, managed devices, or a provider's device verification).",
+   "serves": [
+    "800-53 IA-3",
+    "800-171 03.05.02"
+   ],
+   "applies": {
+    "any": [
+     "endpoints.devices",
+     "hardware.org_managed"
+    ]
+   },
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "ids.password_min_length",
+   "control": "BL-IA-04",
+   "what": "The shortest password accepted where passwords are used (0 if no passwords are used: keys or single sign-on only).",
+   "serves": [
+    "800-171 03.05.12"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "min",
+    "value": 12,
+    "zero_means": "no passwords are used"
+   }
+  },
+  {
+   "id": "ids.default_credentials_changed",
+   "control": "BL-IA-04",
+   "what": "Default and initial passwords and keys are changed before use, and authenticators are replaced when compromised.",
+   "serves": [
+    "800-171 03.05.12"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  }
+ ]
+}

@@ -63,6 +63,31 @@
       "responsible_role": "maintainer",
       "status": "planned"
     },
+    "BL-AU-03": {
+      "statement": "Planned. The Foundation's logs are kept by GitHub (the organization audit log, 180 days; workflow logs, 90 days) and by the hosting provider. No security settings record exists yet, and 180 days is short of the 365 Baseline asks for; keeping a longer copy is the likely fix.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-SC-03": {
+      "statement": "Planned. The Foundation runs no network of its own: administration is through GitHub's and the hosting provider's authenticated consoles, and the site is served over HTTPS by the provider. No security settings record exists yet to show this setting by setting.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-AC-06": {
+      "statement": "Planned. Sessions are GitHub's and the hosting panel's, and administration is from the maintainer's computer. No security settings record exists yet for their idle limits or for a notice of authorized use.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-IA-03": {
+      "statement": "Planned. Sign-in is GitHub's and the hosting provider's. Two-factor sign-in is not yet on (finding F-001), so sign-in is not yet replay-resistant; no security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-IA-04": {
+      "statement": "Planned. One maintainer account, with the AI agent and the deploy account as separate identities. GitHub accepts passwords from eight characters, short of the twelve Baseline asks for; no security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
     "BL-AI-07": {
       "statement": "AI assistance used to build this project is declared in AI-USE.md section 1 and is therefore known, sanctioned and disclosed rather than shadow. With one person holding commit rights, and the only other access being the AI agent that section declares, this is self-knowledge, not a detection capability, and the attestation expires accordingly.",
       "responsible_role": "maintainer",

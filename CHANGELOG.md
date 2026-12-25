@@ -3,6 +3,48 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.13.0] — 2026-12-25
+
+**Crosswalk 0.6.0.** Protocol 0.4.0 and validator 0.11.0 are unchanged. This is the first batch
+of tier-1 controls from the coverage audit: five controls, five checks, and 43 more mapped
+requirements. Adopters will see five new controls. Each fails until the system records its
+settings, and each failure lists exactly what is missing.
+
+**Added — five controls:**
+- **BL-AU-03:** security logs are kept long enough, protected from change and correctly timed.
+- **BL-SC-03:** no administrative interface is open to the internet, and workloads are isolated.
+- **BL-AC-06:** idle devices lock, idle sessions end, and sign-in shows a notice of authorized use.
+- **BL-IA-03:** sign-in resists guessing and replay, and failed sign-ins are watched.
+- **BL-IA-04:** every person has their own account, and authenticators are managed.
+
+The requirements each control takes on are in `catalog/crosswalk-0.6.0-notes.md`.
+
+**Added — the security settings record.** Most of what these controls ask for is a setting kept
+outside the repository: in a cloud console, an identity provider, the code host or a hosting
+panel.
+- **The catalog:** `catalog/settings.json` lists the 24 settings, the requirements each serves,
+  when each applies (from discovery's facts, with unknown counting as applying), and the test
+  its value must pass. The tests are Baseline's floors. An authorization or framework the system
+  answers to may set stricter values, and where it does, those apply.
+- **The record:** the system records each setting in `evidence/security-settings.json`, either
+  as text in a committed file, which the check confirms, or as a dated check of the system where
+  it is set, with committed evidence.
+- **The checks:** five checks read the record (`chk-log-protection`, `chk-boundary-protection`,
+  `chk-session-controls`, `chk-auth-hardening`, `chk-identifiers`). A malformed record fails,
+  never inconclusive.
+- **Infrastructure code is read too.** A Terraform or CloudFormation (JSON) security group open
+  to the whole internet on an administrative port fails the boundary check, whatever the record
+  says. A Terraform log group kept too short fails the log check the same way. Vendored
+  Terraform is not read, and CloudFormation YAML is not read; the check says so.
+
+**Self-test gate 20** (`tools/selftest_settings.py`): 65 cases and 10 mutations.
+
+**The Foundation's own record.** The five new controls are exceptions until the Foundation
+records its settings. Several will stay exceptions after that, because they are real gaps:
+- GitHub keeps an organization's audit log for 180 days, short of 365.
+- GitHub accepts passwords from eight characters, short of twelve.
+- Sign-in is not replay-resistant until two-factor sign-in is on (finding F-001).
+
 ## [0.12.0] — 2026-12-24
 
 **Validator 0.11.0, discovery 0.1.1.** Protocol 0.4.0 and crosswalk 0.5.0 are unchanged. These

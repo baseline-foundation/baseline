@@ -14,6 +14,7 @@ exists only on a maintainer's machine produces a record nobody else can reproduc
 | `code-analysis.sarif.json` | `chk-code-analysis` | Your code analyser's latest results as a SARIF 2.1.0 log (Semgrep `--sarif`, CodeQL, `bandit -f sarif`, `gosec -fmt sarif`, …). At most 30 days old, dated by the run's end time. Every suppressed result needs a `justification`. |
 | `control-heartbeats.json` | `chk-control-heartbeats` | Each automated control's `name`, `interval_hours` (or `interval_days`) and `last_success`, plus a top-level `generated_at`. At most 7 days old. Best written by the jobs themselves. |
 | `policy-index.json` | `chk-policy-coverage` | For each of the 18 control families in SP 800-53's moderate baseline, the committed `documents` that are its policy and procedures with `approved_on` and `approved_by` (a human, in a role from the scope file when it lists any), or a `not_applicable` reason. `reviewed_at` at most 366 days old; approvals at most `review_months` (default 12) old. |
+| `security-settings.json` | `chk-log-protection`, `chk-boundary-protection`, `chk-session-controls`, `chk-auth-hardening`, `chk-identifiers` | How each security setting in `catalog/settings.json` is set: log retention, protection and time; network boundary and isolation; device lock, session timeouts and the notice of authorized use; lockout, replay resistance and re-authentication; one account per person, inactive accounts and password length. Each applicable setting has a `value` that passes its test, and either `where: "repository"` with `proof` (a committed file and text it contains) or `where` naming the system, `checked_on` and committed `evidence`. `reviewed_at` at most 366 days old. |
 | `security-events.json` | `chk-security-event-register` | The register of security events: `reviewed_at`, `closers` (the roles allowed to assess and close an event), `independent_closer`, and each event's assessment and closure, decided by a human (Protocol §3.9). `reviewed_at` at most 31 days old. An empty `events` list is a statement that none occurred. |
 
 **How old is too old.** A check that rests on one of these files declares its limit
@@ -110,3 +111,27 @@ apply says why:
 ```
 
 (A real index lists all 18 families: AC AT AU CA CM CP IA IR MA MP PE PL PS RA SA SC SI SR.)
+
+Example `security-settings.json`. A setting set in the repository is proven by text in a
+committed file; one set elsewhere names the system, the date it was last checked, and the
+evidence. A setting that does not apply says why:
+
+```json
+{
+  "reviewed_at": "2026-12-25T12:00:00Z",
+  "settings": {
+    "logs.retention_days": {"value": 400, "where": "repository",
+                            "proof": {"path": "infra/logging.tf", "contains": "retention_in_days = 400"}},
+    "auth.lockout_attempts": {"value": 5, "where": "Okta sign-on policy",
+                              "checked_on": "2026-12-20", "evidence": ["evidence/okta-sign-on-policy.pdf"]},
+    "ids.password_min_length": {"value": 0, "where": "Okta",
+                                "checked_on": "2026-12-20", "evidence": ["evidence/okta-sign-on-policy.pdf"],
+                                "note": "Passkeys only; no passwords are accepted."}
+  },
+  "not_applicable": {
+    "session.network_disconnect_minutes": "No administrative network connections: every change goes through the provider's console."
+  }
+}
+```
+
+(A real record covers every setting the five checks need; each check names the ones it is missing.)

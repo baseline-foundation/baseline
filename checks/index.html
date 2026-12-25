@@ -53,8 +53,12 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>The system was assessed recently and its open findings are tracked</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-CA-02</code></td></tr>
 <tr><td><a href="/checks/chk-audit-logging-configured.json"><code>chk-audit-logging-configured</code></a></td>
 <td>Security-relevant events are logged with actor, action, object and time</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AU-01</code></td></tr>
+<tr><td><a href="/checks/chk-auth-hardening.json"><code>chk-auth-hardening</code></a></td>
+<td>Sign-in resists guessing and replay, and failed sign-ins are watched</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-IA-03</code></td></tr>
 <tr><td><a href="/checks/chk-authorization-enforced.json"><code>chk-authorization-enforced</code></a></td>
 <td>Authorization is enforced in code, not left to convention</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AC-02</code></td></tr>
+<tr><td><a href="/checks/chk-boundary-protection.json"><code>chk-boundary-protection</code></a></td>
+<td>No administrative interface is open to the internet, and workloads are isolated</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-SC-03</code></td></tr>
 <tr><td><a href="/checks/chk-branch-protection.json"><code>chk-branch-protection</code></a></td>
 <td>The default branch requires review before merge</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-CM-02</code></td></tr>
 <tr><td><a href="/checks/chk-code-analysis.json"><code>chk-code-analysis</code></a></td>
@@ -73,12 +77,16 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>Guardrail and moderation decisions are logged</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AI-05</code></td></tr>
 <tr><td><a href="/checks/chk-iac-present.json"><code>chk-iac-present</code></a></td>
 <td>Infrastructure and application configuration is declared in source</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-CM-01</code></td></tr>
+<tr><td><a href="/checks/chk-identifiers.json"><code>chk-identifiers</code></a></td>
+<td>Every person has their own account, and authenticators are managed</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-IA-04</code></td></tr>
 <tr><td><a href="/checks/chk-independent-review.json"><code>chk-independent-review</code></a></td>
 <td>Someone independent of the work has reviewed the system's security</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-CA-02</code></td></tr>
 <tr><td><a href="/checks/chk-ir-exercise-evidence.json"><code>chk-ir-exercise-evidence</code></a></td>
 <td>The incident response process has been exercised</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-IR-01</code></td></tr>
 <tr><td><a href="/checks/chk-least-functionality.json"><code>chk-least-functionality</code></a></td>
 <td>No service is exposed to the world by default</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-CM-03</code></td></tr>
+<tr><td><a href="/checks/chk-log-protection.json"><code>chk-log-protection</code></a></td>
+<td>Security logs are kept long enough, protected from change and correctly timed</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AU-03</code></td></tr>
 <tr><td><a href="/checks/chk-log-review-cadence.json"><code>chk-log-review-cadence</code></a></td>
 <td>Security events are reviewed on the stated cadence</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AU-02</code></td></tr>
 <tr><td><a href="/checks/chk-mfa-enforced.json"><code>chk-mfa-enforced</code></a></td>
@@ -101,6 +109,8 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>Security events are assessed and closed with evidence on record</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-IR-02</code></td></tr>
 <tr><td><a href="/checks/chk-security-plan-complete.json"><code>chk-security-plan-complete</code></a></td>
 <td>The system security plan states every control</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-PL-03</code></td></tr>
+<tr><td><a href="/checks/chk-session-controls.json"><code>chk-session-controls</code></a></td>
+<td>Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AC-06</code></td></tr>
 <tr><td><a href="/checks/chk-shadow-ai-detection.json"><code>chk-shadow-ai-detection</code></a></td>
 <td>Unsanctioned AI use is actively looked for</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AI-07</code></td></tr>
 <tr><td><a href="/checks/chk-tls-minimum-version.json"><code>chk-tls-minimum-version</code></a></td>
@@ -111,6 +121,6 @@ id to the controls it evidences in <a href="/catalog/crosswalk.json">crosswalk.j
 <a href="/ADOPTING.md">ADOPTING.md</a>.</p>
 </div>
 <footer><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;width:100%">
-<span>35 checks · Protocol 0.4.0</span><span>Apache-2.0</span>
+<span>40 checks · Protocol 0.4.0</span><span>Apache-2.0</span>
 <span><a href="/.well-known/baseline.json">/.well-known/baseline.json</a></span></div></footer>
 </body></html>
