@@ -1,10 +1,10 @@
 {
   "system-security-plan": {
-    "uuid": "edd0035b-8138-5fad-b17d-257be7e46bb8",
+    "uuid": "bbe84910-9419-5327-a265-1ecfab8c21a8",
     "metadata": {
       "title": "acme-api \u2014 system security plan (Baseline-generated)",
-      "last-modified": "2026-12-24T23:57:03+00:00",
-      "version": "0.6.0",
+      "last-modified": "2026-12-25T00:12:14+00:00",
+      "version": "0.5.0",
       "oscal-version": "1.2.3",
       "roles": [
         {
@@ -1324,19 +1324,7 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "03.04.04",
-              "class": "nist_800_171_r3"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CM-3",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "CM-4",
               "class": "nist_800_53_r5"
             },
             {
@@ -1366,88 +1354,6 @@
             {
               "component-uuid": "27ffdc24-8da0-519d-8177-5cb3305f42f2",
               "uuid": "396b84b9-c349-5b80-8518-d3c96f99457e",
-              "description": "The default branch requires one approving review and blocks direct pushes. The approval must come from someone other than the author."
-            }
-          ]
-        },
-        {
-          "uuid": "92652243-f866-50a9-85fc-42f90f4587b2",
-          "control-id": "cm-4",
-          "props": [
-            {
-              "name": "baseline-control",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "BL-CM-02"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "164.308(a)(8)",
-              "class": "hipaa_security_rule"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "A.8.32",
-              "class": "iso_27001_2022"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "A.8.29",
-              "class": "iso_27001_2022"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "03.04.03",
-              "class": "nist_800_171_r3"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "03.04.04",
-              "class": "nist_800_171_r3"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "CM-3",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "CM-4",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "SA-11",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "CC8.1",
-              "class": "soc2_tsc"
-            },
-            {
-              "name": "implementation-status",
-              "value": "implemented"
-            }
-          ],
-          "remarks": "The default branch requires one approving review and blocks direct pushes. The approval must come from someone other than the author.",
-          "responsible-roles": [
-            {
-              "role-id": "eng-manager"
-            }
-          ],
-          "by-components": [
-            {
-              "component-uuid": "27ffdc24-8da0-519d-8177-5cb3305f42f2",
-              "uuid": "a9b816f7-d7fe-5950-a8cc-13cdba7b489d",
               "description": "The default branch requires one approving review and blocks direct pushes. The approval must come from someone other than the author."
             }
           ]
@@ -1488,19 +1394,7 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "03.04.04",
-              "class": "nist_800_171_r3"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CM-3",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "CM-4",
               "class": "nist_800_53_r5"
             },
             {

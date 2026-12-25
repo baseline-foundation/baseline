@@ -1,10 +1,10 @@
 {
   "assessment-plan": {
-    "uuid": "a834edf0-f16a-5e87-8aaa-8371fabc8613",
+    "uuid": "77f2ed12-fea8-5dd2-9bcd-2c004ff1d7e3",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-24T23:57:03+00:00",
-      "version": "0.6.0",
+      "last-modified": "2026-12-25T00:12:14+00:00",
+      "version": "0.5.0",
       "oscal-version": "1.2.3"
     },
     "import-ssp": {
@@ -466,9 +466,6 @@
                 "include-controls": [
                   {
                     "control-id": "cm-3"
-                  },
-                  {
-                    "control-id": "cm-4"
                   },
                   {
                     "control-id": "sa-11"
