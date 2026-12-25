@@ -1,17 +1,17 @@
 {
- "crosswalk_version": "0.6.0",
+ "crosswalk_version": "0.7.0",
  "generated_from": "catalog/requirements.json",
  "frameworks": {
   "nist_800_53_r5": {
    "name": "NIST SP 800-53 Rev. 5",
    "counted": "base controls in the moderate baseline; a mapping to an enhancement counts for its control",
    "requirements": 177,
-   "mapped": 100,
-   "unmapped": 77,
+   "mapped": 161,
+   "unmapped": 16,
    "unmapped_by_kind": {
-    "script": 7,
-    "judgment": 38,
-    "organizational": 32
+    "script": 4,
+    "judgment": 11,
+    "organizational": 1
    },
    "detail": [
     {
@@ -41,10 +41,9 @@
     },
     {
      "id": "AC-5",
-     "planned": {
-      "control": "BL-AC-04",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-AC-04"
+     ]
     },
     {
      "id": "AC-6",
@@ -91,31 +90,27 @@
     },
     {
      "id": "AC-18",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "AC-19",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "AC-20",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-01"
+     ]
     },
     {
      "id": "AC-21",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-01"
+     ]
     },
     {
      "id": "AC-22",
@@ -239,10 +234,9 @@
     },
     {
      "id": "CA-3",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-01"
+     ]
     },
     {
      "id": "CA-5",
@@ -300,10 +294,9 @@
     },
     {
      "id": "CM-5",
-     "planned": {
-      "control": "BL-CM-02",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-CM-02"
+     ]
     },
     {
      "id": "CM-6",
@@ -344,10 +337,9 @@
     },
     {
      "id": "CM-11",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "CM-12",
@@ -364,10 +356,9 @@
     },
     {
      "id": "CP-2",
-     "planned": {
-      "control": "BL-CP-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-CP-02"
+     ]
     },
     {
      "id": "CP-3",
@@ -378,10 +369,9 @@
     },
     {
      "id": "CP-4",
-     "planned": {
-      "control": "BL-CP-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-CP-02"
+     ]
     },
     {
      "id": "CP-6",
@@ -397,10 +387,9 @@
     },
     {
      "id": "CP-8",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "CP-9",
@@ -492,10 +481,9 @@
     },
     {
      "id": "IR-3",
-     "planned": {
-      "control": "BL-IR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-IR-01"
+     ]
     },
     {
      "id": "IR-4",
@@ -513,17 +501,15 @@
     },
     {
      "id": "IR-6",
-     "planned": {
-      "control": "BL-IR-03",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-IR-03"
+     ]
     },
     {
      "id": "IR-7",
-     "planned": {
-      "control": "BL-IR-03",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-IR-03"
+     ]
     },
     {
      "id": "IR-8",
@@ -560,10 +546,9 @@
     },
     {
      "id": "MA-5",
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PS-02"
+     ]
     },
     {
      "id": "MA-6",
@@ -580,45 +565,39 @@
     },
     {
      "id": "MP-2",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "MP-3",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "MP-4",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "MP-5",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "MP-6",
-     "planned": {
-      "control": "BL-MP-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-MP-01"
+     ]
     },
     {
      "id": "MP-7",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "PE-1",
@@ -628,108 +607,93 @@
     },
     {
      "id": "PE-2",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "PE-3",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "PE-4",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "PE-5",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "PE-6",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "PE-8",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "PE-9",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "PE-10",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "PE-11",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "PE-12",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "PE-13",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "PE-14",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "PE-15",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "PE-16",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "PE-17",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "PL-1",
@@ -745,20 +709,16 @@
     },
     {
      "id": "PL-4",
-     "general_plan": {
-      "control": "BL-PS-01",
-      "kind": "judgment"
-     },
      "mapped_by": [
-      "BL-AI-09"
+      "BL-AI-09",
+      "BL-PS-01"
      ]
     },
     {
      "id": "PL-8",
-     "planned": {
-      "control": "BL-SA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SA-02"
+     ]
     },
     {
      "id": "PL-10",
@@ -780,59 +740,51 @@
     },
     {
      "id": "PS-2",
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PS-02"
+     ]
     },
     {
      "id": "PS-3",
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PS-02"
+     ]
     },
     {
      "id": "PS-4",
-     "planned": {
-      "control": "BL-AC-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-AC-01"
+     ]
     },
     {
      "id": "PS-5",
-     "planned": {
-      "control": "BL-AC-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-AC-01"
+     ]
     },
     {
      "id": "PS-6",
-     "planned": {
-      "control": "BL-PS-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-PS-01"
+     ]
     },
     {
      "id": "PS-7",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-01"
+     ]
     },
     {
      "id": "PS-8",
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PS-02"
+     ]
     },
     {
      "id": "PS-9",
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PS-02"
+     ]
     },
     {
      "id": "RA-1",
@@ -842,17 +794,15 @@
     },
     {
      "id": "RA-2",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-RA-02"
+     ]
     },
     {
      "id": "RA-3",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-RA-02"
+     ]
     },
     {
      "id": "RA-5",
@@ -863,17 +813,15 @@
     },
     {
      "id": "RA-7",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-RA-02"
+     ]
     },
     {
      "id": "RA-9",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-RA-02"
+     ]
     },
     {
      "id": "SA-1",
@@ -883,24 +831,21 @@
     },
     {
      "id": "SA-2",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-GV-01"
+     ]
     },
     {
      "id": "SA-3",
-     "planned": {
-      "control": "BL-SA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SA-02"
+     ]
     },
     {
      "id": "SA-4",
-     "planned": {
-      "control": "BL-SR-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-02"
+     ]
     },
     {
      "id": "SA-5",
@@ -910,27 +855,22 @@
     },
     {
      "id": "SA-8",
-     "planned": {
-      "control": "BL-SA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SA-02"
+     ]
     },
     {
      "id": "SA-9",
-     "general_plan": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     },
      "mapped_by": [
-      "BL-AI-06"
+      "BL-AI-06",
+      "BL-SR-01"
      ]
     },
     {
      "id": "SA-10",
-     "planned": {
-      "control": "BL-CM-02",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-CM-02"
+     ]
     },
     {
      "id": "SA-11",
@@ -1008,10 +948,9 @@
     },
     {
      "id": "SC-15",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "SC-17",
@@ -1088,10 +1027,9 @@
     },
     {
      "id": "SI-5",
-     "planned": {
-      "control": "BL-SI-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SI-01"
+     ]
     },
     {
      "id": "SI-7",
@@ -1119,12 +1057,9 @@
     },
     {
      "id": "SI-12",
-     "general_plan": {
-      "control": "BL-MP-01",
-      "kind": "judgment"
-     },
      "mapped_by": [
-      "BL-AI-10"
+      "BL-AI-10",
+      "BL-MP-01"
      ]
     },
     {
@@ -1141,10 +1076,9 @@
     },
     {
      "id": "SR-2",
-     "planned": {
-      "control": "BL-SR-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-02"
+     ]
     },
     {
      "id": "SR-3",
@@ -1155,24 +1089,21 @@
     },
     {
      "id": "SR-5",
-     "planned": {
-      "control": "BL-SR-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-02"
+     ]
     },
     {
      "id": "SR-6",
-     "planned": {
-      "control": "BL-SR-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-02"
+     ]
     },
     {
      "id": "SR-8",
-     "planned": {
-      "control": "BL-SR-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-02"
+     ]
     },
     {
      "id": "SR-10",
@@ -1188,10 +1119,9 @@
     },
     {
      "id": "SR-12",
-     "planned": {
-      "control": "BL-MP-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-MP-01"
+     ]
     }
    ]
   },
@@ -1199,12 +1129,12 @@
    "name": "NIST SP 800-171 Rev. 3",
    "counted": "requirements not withdrawn",
    "requirements": 97,
-   "mapped": 53,
-   "unmapped": 44,
+   "mapped": 86,
+   "unmapped": 11,
    "unmapped_by_kind": {
-    "script": 5,
-    "judgment": 23,
-    "organizational": 16
+    "script": 4,
+    "judgment": 5,
+    "organizational": 2
    },
    "detail": [
     {
@@ -1227,10 +1157,9 @@
     },
     {
      "id": "03.01.04",
-     "planned": {
-      "control": "BL-AC-04",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-AC-04"
+     ]
     },
     {
      "id": "03.01.05",
@@ -1282,24 +1211,21 @@
     },
     {
      "id": "03.01.16",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "03.01.18",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "03.01.20",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-01"
+     ]
     },
     {
      "id": "03.01.22",
@@ -1393,17 +1319,15 @@
     },
     {
      "id": "03.04.04",
-     "planned": {
-      "control": "BL-CM-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-CM-02"
+     ]
     },
     {
      "id": "03.04.05",
-     "planned": {
-      "control": "BL-CM-02",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-CM-02"
+     ]
     },
     {
      "id": "03.04.06",
@@ -1433,10 +1357,9 @@
     },
     {
      "id": "03.04.12",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "03.05.01",
@@ -1516,10 +1439,9 @@
     },
     {
      "id": "03.06.05",
-     "planned": {
-      "control": "BL-IR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-IR-01"
+     ]
     },
     {
      "id": "03.07.04",
@@ -1543,45 +1465,39 @@
     },
     {
      "id": "03.08.01",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "03.08.02",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "03.08.03",
-     "planned": {
-      "control": "BL-MP-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-MP-01"
+     ]
     },
     {
      "id": "03.08.04",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "03.08.05",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "03.08.07",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "03.08.09",
@@ -1591,59 +1507,51 @@
     },
     {
      "id": "03.09.01",
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PS-02"
+     ]
     },
     {
      "id": "03.09.02",
-     "planned": {
-      "control": "BL-AC-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-AC-01"
+     ]
     },
     {
      "id": "03.10.01",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "03.10.02",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "03.10.06",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "03.10.07",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "03.10.08",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "03.11.01",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-RA-02"
+     ]
     },
     {
      "id": "03.11.02",
@@ -1653,10 +1561,9 @@
     },
     {
      "id": "03.11.04",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-RA-02"
+     ]
     },
     {
      "id": "03.12.01",
@@ -1678,10 +1585,9 @@
     },
     {
      "id": "03.12.05",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-01"
+     ]
     },
     {
      "id": "03.13.01",
@@ -1729,10 +1635,9 @@
     },
     {
      "id": "03.13.12",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "03.13.13",
@@ -1760,10 +1665,9 @@
     },
     {
      "id": "03.14.03",
-     "planned": {
-      "control": "BL-SI-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SI-01"
+     ]
     },
     {
      "id": "03.14.06",
@@ -1773,10 +1677,9 @@
     },
     {
      "id": "03.14.08",
-     "planned": {
-      "control": "BL-MP-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-MP-01"
+     ]
     },
     {
      "id": "03.15.01",
@@ -1794,17 +1697,15 @@
     },
     {
      "id": "03.15.03",
-     "planned": {
-      "control": "BL-PS-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-PS-01"
+     ]
     },
     {
      "id": "03.16.01",
-     "planned": {
-      "control": "BL-SA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SA-02"
+     ]
     },
     {
      "id": "03.16.02",
@@ -1814,31 +1715,27 @@
     },
     {
      "id": "03.16.03",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-01"
+     ]
     },
     {
      "id": "03.17.01",
-     "planned": {
-      "control": "BL-SR-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-02"
+     ]
     },
     {
      "id": "03.17.02",
-     "planned": {
-      "control": "BL-SR-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-02"
+     ]
     },
     {
      "id": "03.17.03",
-     "planned": {
-      "control": "BL-SR-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-02"
+     ]
     }
    ]
   },
@@ -1846,12 +1743,12 @@
    "name": "ISO/IEC 27001:2022 Annex A",
    "counted": "all Annex A controls",
    "requirements": 93,
-   "mapped": 45,
-   "unmapped": 48,
+   "mapped": 93,
+   "unmapped": 0,
    "unmapped_by_kind": {
-    "script": 2,
-    "judgment": 25,
-    "organizational": 21
+    "script": 0,
+    "judgment": 0,
+    "organizational": 0
    },
    "detail": [
     {
@@ -1863,52 +1760,45 @@
     },
     {
      "id": "A.5.2",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-GV-01"
+     ]
     },
     {
      "id": "A.5.3",
-     "planned": {
-      "control": "BL-AC-04",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-AC-04"
+     ]
     },
     {
      "id": "A.5.4",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-GV-01"
+     ]
     },
     {
      "id": "A.5.5",
-     "planned": {
-      "control": "BL-IR-03",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-IR-03"
+     ]
     },
     {
      "id": "A.5.6",
-     "planned": {
-      "control": "BL-SI-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SI-01"
+     ]
     },
     {
      "id": "A.5.7",
-     "planned": {
-      "control": "BL-SI-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SI-01"
+     ]
     },
     {
      "id": "A.5.8",
-     "planned": {
-      "control": "BL-SA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SA-02"
+     ]
     },
     {
      "id": "A.5.9",
@@ -1922,38 +1812,33 @@
     },
     {
      "id": "A.5.10",
-     "planned": {
-      "control": "BL-PS-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-PS-01"
+     ]
     },
     {
      "id": "A.5.11",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "A.5.12",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-RA-02"
+     ]
     },
     {
      "id": "A.5.13",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "A.5.14",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-01"
+     ]
     },
     {
      "id": "A.5.15",
@@ -1982,44 +1867,35 @@
     },
     {
      "id": "A.5.19",
-     "general_plan": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     },
      "mapped_by": [
-      "BL-AI-06"
+      "BL-AI-06",
+      "BL-SR-01"
      ]
     },
     {
      "id": "A.5.20",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-01"
+     ]
     },
     {
      "id": "A.5.21",
-     "general_plan": {
-      "control": "BL-SR-02",
-      "kind": "judgment"
-     },
      "mapped_by": [
-      "BL-AI-06"
+      "BL-AI-06",
+      "BL-SR-02"
      ]
     },
     {
      "id": "A.5.22",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-01"
+     ]
     },
     {
      "id": "A.5.23",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SR-01"
+     ]
     },
     {
      "id": "A.5.24",
@@ -2044,17 +1920,15 @@
     },
     {
      "id": "A.5.27",
-     "planned": {
-      "control": "BL-IR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-IR-01"
+     ]
     },
     {
      "id": "A.5.28",
-     "planned": {
-      "control": "BL-IR-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-IR-02"
+     ]
     },
     {
      "id": "A.5.29",
@@ -2064,17 +1938,15 @@
     },
     {
      "id": "A.5.30",
-     "planned": {
-      "control": "BL-CP-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-CP-02"
+     ]
     },
     {
      "id": "A.5.31",
-     "planned": {
-      "control": "BL-PL-04",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-PL-04"
+     ]
     },
     {
      "id": "A.5.32",
@@ -2084,10 +1956,9 @@
     },
     {
      "id": "A.5.33",
-     "planned": {
-      "control": "BL-MP-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-MP-01"
+     ]
     },
     {
      "id": "A.5.34",
@@ -2119,17 +1990,15 @@
     },
     {
      "id": "A.6.1",
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PS-02"
+     ]
     },
     {
      "id": "A.6.2",
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PS-02"
+     ]
     },
     {
      "id": "A.6.3",
@@ -2143,24 +2012,21 @@
     },
     {
      "id": "A.6.4",
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PS-02"
+     ]
     },
     {
      "id": "A.6.5",
-     "planned": {
-      "control": "BL-AC-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-AC-01"
+     ]
     },
     {
      "id": "A.6.6",
-     "planned": {
-      "control": "BL-PS-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-PS-01"
+     ]
     },
     {
      "id": "A.6.7",
@@ -2170,115 +2036,99 @@
     },
     {
      "id": "A.6.8",
-     "planned": {
-      "control": "BL-IR-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-IR-02"
+     ]
     },
     {
      "id": "A.7.1",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "A.7.2",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "A.7.3",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "A.7.4",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "A.7.5",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "A.7.6",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "A.7.7",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "A.7.8",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "A.7.9",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "A.7.10",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "A.7.11",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "A.7.12",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "A.7.13",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "A.7.14",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "A.8.1",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "A.8.2",
@@ -2294,10 +2144,9 @@
     },
     {
      "id": "A.8.4",
-     "planned": {
-      "control": "BL-CM-02",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-CM-02"
+     ]
     },
     {
      "id": "A.8.5",
@@ -2333,10 +2182,9 @@
     },
     {
      "id": "A.8.10",
-     "planned": {
-      "control": "BL-MP-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-MP-01"
+     ]
     },
     {
      "id": "A.8.11",
@@ -2346,12 +2194,9 @@
     },
     {
      "id": "A.8.12",
-     "general_plan": {
-      "control": "BL-MP-01",
-      "kind": "judgment"
-     },
      "mapped_by": [
-      "BL-AI-10"
+      "BL-AI-10",
+      "BL-MP-02"
      ]
     },
     {
@@ -2420,10 +2265,9 @@
     },
     {
      "id": "A.8.23",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "A.8.24",
@@ -2435,10 +2279,9 @@
     },
     {
      "id": "A.8.25",
-     "planned": {
-      "control": "BL-SA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SA-02"
+     ]
     },
     {
      "id": "A.8.26",
@@ -2448,10 +2291,9 @@
     },
     {
      "id": "A.8.27",
-     "planned": {
-      "control": "BL-SA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SA-02"
+     ]
     },
     {
      "id": "A.8.28",
@@ -2469,10 +2311,9 @@
     },
     {
      "id": "A.8.30",
-     "planned": {
-      "control": "BL-SR-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-02"
+     ]
     },
     {
      "id": "A.8.31",
@@ -2495,10 +2336,9 @@
     },
     {
      "id": "A.8.34",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-GV-01"
+     ]
     }
    ]
   },
@@ -2506,12 +2346,12 @@
    "name": "AICPA Trust Services Criteria 2017 (2022 points of focus)",
    "counted": "common criteria CC1-CC9; the optional categories (A, C, PI, P) are listed, and a mapping to them is checked, but they are not counted",
    "requirements": 33,
-   "mapped": 20,
-   "unmapped": 13,
+   "mapped": 33,
+   "unmapped": 0,
    "unmapped_by_kind": {
     "script": 0,
-    "judgment": 12,
-    "organizational": 1
+    "judgment": 0,
+    "organizational": 0
    },
    "detail": [
     {
@@ -2523,17 +2363,15 @@
     },
     {
      "id": "CC1.2",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-GV-01"
+     ]
     },
     {
      "id": "CC1.3",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-GV-01"
+     ]
     },
     {
      "id": "CC1.4",
@@ -2547,67 +2385,55 @@
     },
     {
      "id": "CC1.5",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-GV-01"
+     ]
     },
     {
      "id": "CC2.1",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-GV-01"
+     ]
     },
     {
      "id": "CC2.2",
-     "general_plan": {
-      "control": "BL-GV-01",
-      "kind": "judgment"
-     },
      "mapped_by": [
-      "BL-AI-09"
+      "BL-AI-09",
+      "BL-GV-01"
      ]
     },
     {
      "id": "CC2.3",
-     "planned": {
-      "control": "BL-IR-03",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-IR-03"
+     ]
     },
     {
      "id": "CC3.1",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-RA-02"
+     ]
     },
     {
      "id": "CC3.2",
-     "general_plan": {
-      "control": "BL-RA-02",
-      "kind": "judgment"
-     },
      "mapped_by": [
       "BL-AI-01",
       "BL-AI-07",
-      "BL-AI-10"
+      "BL-AI-10",
+      "BL-RA-02"
      ]
     },
     {
      "id": "CC3.3",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-RA-02"
+     ]
     },
     {
      "id": "CC3.4",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-RA-02"
+     ]
     },
     {
      "id": "CC4.1",
@@ -2624,17 +2450,15 @@
     },
     {
      "id": "CC5.1",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-RA-02"
+     ]
     },
     {
      "id": "CC5.2",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-RA-02"
+     ]
     },
     {
      "id": "CC5.3",
@@ -2669,17 +2493,15 @@
     },
     {
      "id": "CC6.4",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "CC6.5",
-     "planned": {
-      "control": "BL-MP-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-MP-01"
+     ]
     },
     {
      "id": "CC6.6",
@@ -2750,19 +2572,15 @@
     },
     {
      "id": "CC9.1",
-     "planned": {
-      "control": "BL-CP-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-CP-02"
+     ]
     },
     {
      "id": "CC9.2",
-     "general_plan": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     },
      "mapped_by": [
-      "BL-AI-06"
+      "BL-AI-06",
+      "BL-SR-01"
      ]
     }
    ]
@@ -2771,20 +2589,19 @@
    "name": "HIPAA Security Rule, 45 CFR 164 Subpart C",
    "counted": "standards and implementation specifications; a crosswalk reference to a standard by its paragraph (for example 164.308(a)(3)) counts for the paragraph that holds its text, listed under aliases",
    "requirements": 65,
-   "mapped": 27,
-   "unmapped": 38,
+   "mapped": 61,
+   "unmapped": 4,
    "unmapped_by_kind": {
     "script": 1,
-    "judgment": 26,
-    "organizational": 11
+    "judgment": 3,
+    "organizational": 0
    },
    "detail": [
     {
      "id": "164.308(a)(1)(i)",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-RA-02"
+     ]
     },
     {
      "id": "164.308(a)(1)(ii)(A)",
@@ -2794,17 +2611,15 @@
     },
     {
      "id": "164.308(a)(1)(ii)(B)",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-RA-02"
+     ]
     },
     {
      "id": "164.308(a)(1)(ii)(C)",
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PS-02"
+     ]
     },
     {
      "id": "164.308(a)(1)(ii)(D)",
@@ -2814,10 +2629,9 @@
     },
     {
      "id": "164.308(a)(2)",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-GV-01"
+     ]
     },
     {
      "id": "164.308(a)(3)(i)",
@@ -2827,24 +2641,21 @@
     },
     {
      "id": "164.308(a)(3)(ii)(A)",
-     "planned": {
-      "control": "BL-AC-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-AC-01"
+     ]
     },
     {
      "id": "164.308(a)(3)(ii)(B)",
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PS-02"
+     ]
     },
     {
      "id": "164.308(a)(3)(ii)(C)",
-     "planned": {
-      "control": "BL-AC-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-AC-01"
+     ]
     },
     {
      "id": "164.308(a)(4)(i)",
@@ -2860,17 +2671,15 @@
     },
     {
      "id": "164.308(a)(4)(ii)(B)",
-     "planned": {
-      "control": "BL-AC-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-AC-01"
+     ]
     },
     {
      "id": "164.308(a)(4)(ii)(C)",
-     "planned": {
-      "control": "BL-AC-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-AC-01"
+     ]
     },
     {
      "id": "164.308(a)(5)(i)",
@@ -2907,10 +2716,9 @@
     },
     {
      "id": "164.308(a)(6)(i)",
-     "planned": {
-      "control": "BL-IR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-IR-01"
+     ]
     },
     {
      "id": "164.308(a)(6)(ii)",
@@ -2921,10 +2729,9 @@
     },
     {
      "id": "164.308(a)(7)(i)",
-     "planned": {
-      "control": "BL-CP-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-CP-02"
+     ]
     },
     {
      "id": "164.308(a)(7)(ii)(A)",
@@ -2934,17 +2741,15 @@
     },
     {
      "id": "164.308(a)(7)(ii)(B)",
-     "planned": {
-      "control": "BL-CP-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-CP-02"
+     ]
     },
     {
      "id": "164.308(a)(7)(ii)(C)",
-     "planned": {
-      "control": "BL-CP-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-CP-02"
+     ]
     },
     {
      "id": "164.308(a)(7)(ii)(D)",
@@ -2954,10 +2759,9 @@
     },
     {
      "id": "164.308(a)(7)(ii)(E)",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-RA-02"
+     ]
     },
     {
      "id": "164.308(a)(8)",
@@ -2971,94 +2775,81 @@
     },
     {
      "id": "164.308(b)(1)",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-01"
+     ]
     },
     {
      "id": "164.308(b)(3)",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-01"
+     ]
     },
     {
      "id": "164.310(a)(1)",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "164.310(a)(2)(i)",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "164.310(a)(2)(ii)",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "164.310(a)(2)(iii)",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "164.310(a)(2)(iv)",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-PE-01"
+     ]
     },
     {
      "id": "164.310(b)",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "164.310(c)",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "164.310(d)(1)",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "164.310(d)(2)(i)",
-     "planned": {
-      "control": "BL-MP-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-MP-01"
+     ]
     },
     {
      "id": "164.310(d)(2)(ii)",
-     "planned": {
-      "control": "BL-MP-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-MP-01"
+     ]
     },
     {
      "id": "164.310(d)(2)(iii)",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational"
-     }
+     "mapped_by": [
+      "BL-MP-02"
+     ]
     },
     {
      "id": "164.310(d)(2)(iv)",
@@ -3081,10 +2872,9 @@
     },
     {
      "id": "164.312(a)(2)(ii)",
-     "planned": {
-      "control": "BL-CP-02",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-CP-02"
+     ]
     },
     {
      "id": "164.312(a)(2)(iii)",
@@ -3142,45 +2932,39 @@
     },
     {
      "id": "164.314(a)(1)",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-01"
+     ]
     },
     {
      "id": "164.314(a)(2)(i)",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-01"
+     ]
     },
     {
      "id": "164.314(a)(2)(ii)",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-01"
+     ]
     },
     {
      "id": "164.314(a)(2)(iii)",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-SR-01"
+     ]
     },
     {
      "id": "164.314(b)(1)",
-     "planned": {
-      "control": "BL-PL-04",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-PL-04"
+     ]
     },
     {
      "id": "164.314(b)(2)",
-     "planned": {
-      "control": "BL-PL-04",
-      "kind": "judgment"
-     }
+     "mapped_by": [
+      "BL-PL-04"
+     ]
     },
     {
      "id": "164.316(a)",
@@ -3551,42 +3335,42 @@
     {
      "id": "GOVERN 2.3",
      "planned": {
-      "control": "BL-GV-01",
+      "control": "BL-AI-12",
       "kind": "judgment"
      }
     },
     {
      "id": "GOVERN 3.1",
      "planned": {
-      "control": "BL-GV-01",
+      "control": "BL-AI-12",
       "kind": "judgment"
      }
     },
     {
      "id": "GOVERN 3.2",
      "planned": {
-      "control": "BL-GV-01",
+      "control": "BL-AI-12",
       "kind": "judgment"
      }
     },
     {
      "id": "GOVERN 4.1",
      "planned": {
-      "control": "BL-GV-01",
+      "control": "BL-AI-12",
       "kind": "judgment"
      }
     },
     {
      "id": "GOVERN 4.2",
      "planned": {
-      "control": "BL-GV-01",
+      "control": "BL-AI-12",
       "kind": "judgment"
      }
     },
     {
      "id": "GOVERN 4.3",
      "planned": {
-      "control": "BL-GV-01",
+      "control": "BL-AI-12",
       "kind": "judgment"
      }
     },
@@ -3890,28 +3674,28 @@
     {
      "id": "MANAGE 1.1",
      "planned": {
-      "control": "BL-RA-02",
+      "control": "BL-AI-12",
       "kind": "judgment"
      }
     },
     {
      "id": "MANAGE 1.2",
      "planned": {
-      "control": "BL-RA-02",
+      "control": "BL-AI-12",
       "kind": "judgment"
      }
     },
     {
      "id": "MANAGE 1.3",
      "planned": {
-      "control": "BL-RA-02",
+      "control": "BL-AI-12",
       "kind": "judgment"
      }
     },
     {
      "id": "MANAGE 1.4",
      "planned": {
-      "control": "BL-RA-02",
+      "control": "BL-AI-12",
       "kind": "judgment"
      }
     },

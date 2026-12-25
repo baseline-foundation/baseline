@@ -1,0 +1,14 @@
+{
+  "id": "chk-source-and-change-access",
+  "title": "Access to the source code and to make changes is limited and analysed",
+  "kind": "judgment",
+  "controls": [
+    "BL-CM-02"
+  ],
+  "question": "Is write access to the system's source code, configuration and deployment limited to named people and reviewed; are changes analysed for their security impact before they are made and checked afterwards; and does whoever develops the system (in-house or a supplier) manage its configuration and control the integrity of changes?",
+  "evidence": {
+    "expect": "The list of people with write and administrative access to the repository and deployment, with the date of its last review; and for recent changes, the security impact noted in review.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-source-and-change-access.json"
+}

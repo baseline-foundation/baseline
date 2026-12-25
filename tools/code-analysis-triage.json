@@ -88,6 +88,20 @@
       "path": "tools/selftest.sh",
       "justification": "Counts the check scripts for a message (ls tools/checks/*.sh | wc -l). The names are the repository's own, all plain ASCII without spaces or newlines, and the count decides nothing.",
       "count": 1
+    },
+    {
+      "tool": "Bandit",
+      "rule": "B405",
+      "path": "tools/selftest_auditor.py",
+      "justification": "Gate 22 imports xml.etree.ElementTree to read back the workbook that auditor_outputs.py has just written in a scratch folder, to prove its cells match. The XML is the tool's own output, never input from outside, and it has no DTD or entities to expand.",
+      "count": 1
+    },
+    {
+      "tool": "Bandit",
+      "rule": "B314",
+      "path": "tools/selftest_auditor.py",
+      "justification": "Gate 22 parses only the workbook parts that auditor_outputs.py has just written in a scratch folder (see B405 for this file). Nothing from outside the self-test is parsed.",
+      "count": 2
     }
   ]
 }

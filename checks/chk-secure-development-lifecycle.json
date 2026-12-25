@@ -1,0 +1,14 @@
+{
+  "id": "chk-secure-development-lifecycle",
+  "title": "Security is part of each stage of development and of every project",
+  "kind": "judgment",
+  "controls": [
+    "BL-SA-02"
+  ],
+  "question": "Is the system developed through a documented life cycle that addresses security at each stage (requirements, design, build, test, release), with security roles in it named, and is security considered and recorded in every project that changes the system?",
+  "evidence": {
+    "expect": "The life cycle document, and for a recent project or change, the record of its security requirements and how they were tested.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-secure-development-lifecycle.json"
+}

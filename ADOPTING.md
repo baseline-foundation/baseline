@@ -458,6 +458,41 @@ is reported inconclusive — never a pass.
 An example for a fictional system is published at
 [`examples/example-report.md`](examples/example-report.md).
 
+### Outputs for a particular auditor
+
+```bash
+python3 baseline/tools/baseline-validate.py --target . --auditor-output iso_27001
+```
+
+This writes what an ISO/IEC 27001:2022 auditor expects, beside the report, as Markdown and as
+an Excel workbook (`iso_27001-statement-of-applicability.md` and `.xlsx`):
+
+- **Statement of Applicability (clause 6.1.3 d).** It has a row for each of the 93 Annex A
+  controls. Each row says whether the control applies, why it is included or excluded, how far
+  it is implemented, which Baseline controls and evidence stand behind it, and your own
+  implementation statements. A control is excluded only for a reason the record gives. A
+  control whose applicability waits on one of your answers shows as "decision needed".
+- **Risk treatment plan (clause 6.1.3 e).** Your open findings, each with the Annex A
+  controls it treats.
+- **Management-system clauses 4 to 10.** Each clause gets one result:
+  - Met: current evidence, checked.
+  - Partial: some evidence, with the gap named.
+  - Missing: no evidence in this record.
+  - Needs a person: a judgment software cannot make, not yet made.
+  - Not applicable: only with your reason.
+
+  Inconclusive evidence is never Met. A clause only a person can judge, such as leadership
+  or management review, is Met only when a person's attested answer is behind it.
+
+These files are drafts for you to adopt. They are generated from the record, so they cannot
+disagree with it. They do not certify anything, and they never say "compliant": only an
+accredited certification body can certify. The justification for including a control is
+yours to give from your own risk assessment, which BL-RA-02 asks for. The clause evidence is
+recorded once (`catalog/management-system-clauses.json`) and judged separately for each
+standard, so that other management-system standards can be added without collecting it
+again. An example is at
+[`examples/iso_27001-statement-of-applicability.md`](examples/iso_27001-statement-of-applicability.md).
+
 ## 8. Claiming a tier
 
 Running this yourself supports **Baseline Verified — Attested**, and you may use the

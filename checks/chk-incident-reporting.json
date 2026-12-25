@@ -1,0 +1,14 @@
+{
+  "id": "chk-incident-reporting",
+  "title": "Who must be told of an incident, by whom and how fast, is recorded",
+  "kind": "judgment",
+  "controls": [
+    "BL-IR-03"
+  ],
+  "question": "Is it recorded who must be told of a security incident outside the organization (authorities, regulators, customers, insurers and others), within what time and by whom, with current contact details; do the people who use and run the system know how and how quickly to report a suspected incident inside the organization; and is there a named source of help for handling one (an internal person or a contracted service)?",
+  "evidence": {
+    "expect": "The notification list with each party, its deadline, who notifies it and when the contacts were last checked; the internal reporting route and time; and the source of incident-handling help.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-incident-reporting.json"
+}

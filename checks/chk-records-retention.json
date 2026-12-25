@@ -1,0 +1,14 @@
+{
+  "id": "chk-records-retention",
+  "title": "Records are protected and kept for their required periods",
+  "kind": "judgment",
+  "controls": [
+    "BL-MP-01"
+  ],
+  "question": "Does a retention schedule say how long each kind of record the system holds is kept and why (law, contract or need), and are those records protected from loss, destruction and unauthorized change for that time?",
+  "evidence": {
+    "expect": "The retention schedule with each record type, its period and its source, and how the records are protected.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-records-retention.json"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "chk-physical-provider",
+  "title": "Physical protection inherited from a provider is backed by its assurance",
+  "kind": "judgment",
+  "controls": [
+    "BL-PE-01"
+  ],
+  "question": "For each place the system's servers, storage and network run that the organization does not operate (a cloud or hosting provider's data centres): is it recorded that physical and environmental protection there (perimeters, entry, monitoring, power, cooling, fire and water protection, cabling, maintenance, secure disposal, telecommunications) is the provider's, and has the provider's assurance covering it been checked within the last year?",
+  "evidence": {
+    "expect": "For each provider: what physical protection is inherited, and the assurance report or certificate that covers it, with the date it was checked.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-physical-provider.json"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "chk-security-roles-assigned",
+  "title": "The system's security roles are assigned to named people with the authority and resources they need",
+  "kind": "judgment",
+  "controls": [
+    "BL-GV-01"
+  ],
+  "question": "Are the system's information-security roles and responsibilities (including one accountable owner and the person responsible for security) assigned to named people, with their authority and reporting lines recorded, the resources security needs determined and provided, each person's acceptance of the role recorded, and the system's security objectives and everyone's responsibilities communicated to the people who use and run it?",
+  "evidence": {
+    "expect": "A roles record (a RACI or similar) naming each role, its holder, its authority and reporting line, and the date each holder accepted it; where the resources security needs are set out (a budget line, a staffing or tooling decision); and how responsibilities are communicated (onboarding, a handbook, briefings).",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-security-roles-assigned.json"
+}

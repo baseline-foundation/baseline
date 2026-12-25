@@ -1,0 +1,14 @@
+{
+  "id": "chk-supply-chain-risk",
+  "title": "A supply-chain risk plan puts security into what is acquired and outsourced",
+  "kind": "judgment",
+  "controls": [
+    "BL-SR-02"
+  ],
+  "question": "Is there a plan for managing the supply chain's risks to the system that puts security requirements into the contracts for what it acquires (components, services and outsourced development), assesses suppliers before engaging them and periodically after, directs and monitors any outsourced development, and has suppliers agree to notify the organization of compromises; and has the plan been reviewed within the last twelve months?",
+  "evidence": {
+    "expect": "The plan with its review date, the security requirements used in acquisitions, the last supplier assessments, and for outsourced development the requirements given and how the work was checked.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-supply-chain-risk.json"
+}

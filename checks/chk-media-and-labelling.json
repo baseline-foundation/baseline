@@ -1,0 +1,14 @@
+{
+  "id": "chk-media-and-labelling",
+  "title": "Information is labelled, removable media are controlled, and assets come back",
+  "kind": "judgment",
+  "controls": [
+    "BL-MP-02"
+  ],
+  "question": "Is the system's information labelled by its classification where people handle it; are removable media holding it controlled when stored, carried and used (or banned); and are devices and media returned, and their information removed, when someone leaves? If the information is never put on removable media, say how that is prevented.",
+  "evidence": {
+    "expect": "The labelling scheme, the removable-media rule and how it is enforced, and the record of assets returned by the last people to leave.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-media-and-labelling.json"
+}

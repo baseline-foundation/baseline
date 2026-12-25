@@ -1,0 +1,14 @@
+{
+  "id": "chk-cloud-services",
+  "title": "The split of security responsibilities with each cloud service is known and exit is planned",
+  "kind": "judgment",
+  "controls": [
+    "BL-SR-01"
+  ],
+  "question": "For each cloud service the system runs on or uses: is the split of security responsibilities between the organization and the provider recorded, the provider's assurance (such as a SOC 2 report or ISO 27001 certificate) checked within the last year, and the exit planned, including how the system's information is returned and deleted?",
+  "evidence": {
+    "expect": "For each cloud service: the shared-responsibility record, the assurance report or certificate checked with its date, and the exit and data-return plan.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-cloud-services.json"
+}

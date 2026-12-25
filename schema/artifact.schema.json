@@ -567,6 +567,20 @@
         "error": {"type": "string"}
       }
     },
+    "auditor_outputs": {
+      "type": "array",
+      "description": "What was written for auditors of a given standard (validator --auditor-output), if anything.",
+      "items": {
+        "type": "object",
+        "required": ["standard", "directory", "documents"],
+        "properties": {
+          "standard": {"type": "string"},
+          "directory": {"type": "string"},
+          "documents": {"type": "array", "items": {"type": "string"}},
+          "error": {"type": "string"}
+        }
+      }
+    },
     "oscal_package": {
       "type": "object",
       "description": "Where the OSCAL rendering of this run was written, if one was emitted.",

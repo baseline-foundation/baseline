@@ -1,0 +1,14 @@
+{
+  "id": "chk-access-agreements",
+  "title": "Everyone with access has accepted the rules of use and a confidentiality agreement",
+  "kind": "judgment",
+  "controls": [
+    "BL-PS-01"
+  ],
+  "question": "Has everyone with access to the system acknowledged rules for acceptable use of the system and its information, and signed a confidentiality, non-disclosure or access agreement, before being given access; are the agreements reviewed on a set cadence; and do people acknowledge them again when they change?",
+  "evidence": {
+    "expect": "The rules of use and the agreement with their review dates, and the record of each person's acknowledgement and signature with dates, compared with the list of people who have access.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-access-agreements.json"
+}

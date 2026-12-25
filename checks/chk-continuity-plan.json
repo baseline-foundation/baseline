@@ -1,0 +1,14 @@
+{
+  "id": "chk-continuity-plan",
+  "title": "A tested continuity plan sets the system's recovery objectives",
+  "kind": "judgment",
+  "controls": [
+    "BL-CP-02"
+  ],
+  "question": "Is there a contingency plan for the system that sets its recovery time and recovery point objectives and restoration priorities, says how it keeps its essential functions running in an emergency and how it is restored after a disaster, how people get emergency access to its information, and who does what; and has it been tested within the last twelve months, with the results reviewed and acted on?",
+  "evidence": {
+    "expect": "The plan with its objectives and roles, and the record of the last test: its date, what was tested, the results and the actions taken.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-continuity-plan.json"
+}

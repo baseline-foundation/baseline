@@ -26,7 +26,15 @@
        "name": "blacklist"
       },
       {
+       "id": "B314",
+       "name": "blacklist"
+      },
+      {
        "id": "B404",
+       "name": "blacklist"
+      },
+      {
+       "id": "B405",
        "name": "blacklist"
       },
       {
@@ -43,8 +51,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-25T20:19:53Z",
-     "endTimeUtc": "2026-12-25T20:19:56Z"
+     "startTimeUtc": "2026-12-25T22:43:16Z",
+     "endTimeUtc": "2026-12-25T22:43:18Z"
     }
    ],
    "results": [
@@ -293,7 +301,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 835
+         "startLine": 840
         }
        }
       }
@@ -322,7 +330,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 835
+         "startLine": 840
         }
        }
       }
@@ -351,7 +359,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 838
+         "startLine": 843
         }
        }
       }
@@ -380,7 +388,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 838
+         "startLine": 843
         }
        }
       }
@@ -409,7 +417,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1050
+         "startLine": 1055
         }
        }
       }
@@ -438,7 +446,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1270
+         "startLine": 1297
         }
        }
       }
@@ -467,7 +475,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1270
+         "startLine": 1297
         }
        }
       }
@@ -496,7 +504,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1279
+         "startLine": 1306
         }
        }
       }
@@ -525,7 +533,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1279
+         "startLine": 1306
         }
        }
       }
@@ -1292,6 +1300,93 @@
        "kind": "external",
        "status": "accepted",
        "justification": "The fetch function checks that the address's scheme is https before calling urlopen (added 2026-12-22 for this finding), so file:// and custom schemes cannot be opened. Bandit flags every urlopen call and cannot see the guard."
+      }
+     ]
+    },
+    {
+     "ruleId": "B405",
+     "level": "note",
+     "message": {
+      "text": "Using xml.etree.ElementTree to parse untrusted XML data is known to be vulnerable to XML attacks. Replace xml.etree.ElementTree with the equivalent defusedxml package, or make sure defusedxml.defuse_stdlib() is called. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_auditor.py"
+        },
+        "region": {
+         "startLine": 30
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "b05e39d1e9afc88117ebc1d938e03a92"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Gate 22 imports xml.etree.ElementTree to read back the workbook that auditor_outputs.py has just written in a scratch folder, to prove its cells match. The XML is the tool's own output, never input from outside, and it has no DTD or entities to expand."
+      }
+     ]
+    },
+    {
+     "ruleId": "B314",
+     "level": "warning",
+     "message": {
+      "text": "Using xml.etree.ElementTree.fromstring to parse untrusted XML data is known to be vulnerable to XML attacks. Replace xml.etree.ElementTree.fromstring with its defusedxml equivalent function or make sure defusedxml.defuse_stdlib() is called (severity medium, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_auditor.py"
+        },
+        "region": {
+         "startLine": 78
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "625d004119dd2e6dd42510e0c05e7d27"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Gate 22 parses only the workbook parts that auditor_outputs.py has just written in a scratch folder (see B405 for this file). Nothing from outside the self-test is parsed."
+      }
+     ]
+    },
+    {
+     "ruleId": "B314",
+     "level": "warning",
+     "message": {
+      "text": "Using xml.etree.ElementTree.fromstring to parse untrusted XML data is known to be vulnerable to XML attacks. Replace xml.etree.ElementTree.fromstring with its defusedxml equivalent function or make sure defusedxml.defuse_stdlib() is called (severity medium, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_auditor.py"
+        },
+        "region": {
+         "startLine": 122
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "15e05663c99ea92e3d0c55e56f899307"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Gate 22 parses only the workbook parts that auditor_outputs.py has just written in a scratch folder (see B405 for this file). Nothing from outside the self-test is parsed."
       }
      ]
     },
@@ -6035,7 +6130,7 @@
          "uri": "tools/verify-deployment.py"
         },
         "region": {
-         "startLine": 74
+         "startLine": 76
         }
        }
       }
@@ -6064,7 +6159,7 @@
          "uri": "tools/verify-deployment.py"
         },
         "region": {
-         "startLine": 74
+         "startLine": 76
         }
        }
       }
@@ -6082,7 +6177,7 @@
     }
    ],
    "properties": {
-    "configDigest": "2566929a5753152edc132cf69915fa0e96b1636d4aea94420f71554f2d77d583"
+    "configDigest": "c052b56d24d635943c081ff3d8bb3e0139c98026c0bfb46c64f546efaefb9da5"
    }
   },
   {
@@ -6106,8 +6201,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-25T20:19:56Z",
-     "endTimeUtc": "2026-12-25T20:19:58Z"
+     "startTimeUtc": "2026-12-25T22:43:18Z",
+     "endTimeUtc": "2026-12-25T22:43:19Z"
     }
    ],
    "results": [
@@ -6229,7 +6324,7 @@
     }
    ],
    "properties": {
-    "configDigest": "2566929a5753152edc132cf69915fa0e96b1636d4aea94420f71554f2d77d583"
+    "configDigest": "c052b56d24d635943c081ff3d8bb3e0139c98026c0bfb46c64f546efaefb9da5"
    }
   }
  ]

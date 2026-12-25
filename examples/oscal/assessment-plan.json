@@ -1,10 +1,10 @@
 {
   "assessment-plan": {
-    "uuid": "8559a4e7-9e68-5dae-bb30-c3ac8dcf00ad",
+    "uuid": "b0fd1c72-14c6-5d4f-bb57-9e27534d151a",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-25T20:20:11+00:00",
-      "version": "0.6.0",
+      "last-modified": "2026-12-25T22:38:34+00:00",
+      "version": "0.7.0",
       "oscal-version": "1.2.3"
     },
     "import-ssp": {
@@ -12,6 +12,47 @@
     },
     "local-definitions": {
       "activities": [
+        {
+          "uuid": "a38309eb-e043-5436-a4e3-b3ed3c4f01ba",
+          "title": "Everyone with access has accepted the rules of use and a confidentiality agreement",
+          "description": "Has everyone with access to the system acknowledged rules for acceptable use of the system and its information, and signed a confidentiality, non-disclosure or access agreement, before being given access; are the agreements reviewed on a set cadence; and do people acknowledge them again when they change?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-access-agreements"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "89a3525c-f59c-57e0-ab62-e827ce583b65",
+              "title": "Obtain attestation",
+              "description": "Has everyone with access to the system acknowledged rules for acceptable use of the system and its information, and signed a confidentiality, non-disclosure or access agreement, before being given access; are the agreements reviewed on a set cadence; and do people acknowledge them again when they change?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "pl-4"
+                  },
+                  {
+                    "control-id": "ps-6"
+                  }
+                ]
+              }
+            ]
+          }
+        },
         {
           "uuid": "8a91d0a0-6653-5c77-8ca2-d447bc544836",
           "title": "Access was reviewed within the defined period and the outcome recorded",
@@ -44,6 +85,12 @@
                 "include-controls": [
                   {
                     "control-id": "ac-2"
+                  },
+                  {
+                    "control-id": "ps-4"
+                  },
+                  {
+                    "control-id": "ps-5"
                   }
                 ]
               }
@@ -479,6 +526,44 @@
           }
         },
         {
+          "uuid": "b378b054-8818-5a2a-9a92-58e1170e8b5b",
+          "title": "Audit tests on the live system are agreed and run so they do not disrupt it",
+          "description": "Are audits and assessments that touch the live system (scans, penetration tests, evidence collection) planned and agreed with the system's owner beforehand, limited to read-only access where possible, and run at times and in ways that do not disrupt it?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-audit-testing-protected"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "456eed9a-1805-5ca9-bb5b-3436820a64aa",
+              "title": "Obtain attestation",
+              "description": "Are audits and assessments that touch the live system (scans, penetration tests, evidence collection) planned and agreed with the system's owner beforehand, limited to read-only access where possible, and run at times and in ways that do not disrupt it?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "sa-2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "0aeab024-2487-5e6f-9c2b-832f912d3b7b",
           "title": "The sign-in hardening settings are recorded, complete, and meet Baseline's floors",
           "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
@@ -683,6 +768,12 @@
                   },
                   {
                     "control-id": "sa-11"
+                  },
+                  {
+                    "control-id": "cm-5"
+                  },
+                  {
+                    "control-id": "sa-10"
                   }
                 ]
               }
@@ -775,6 +866,56 @@
           }
         },
         {
+          "uuid": "8c1c0995-e464-5b7f-8563-fe0fb343a679",
+          "title": "The split of security responsibilities with each cloud service is known and exit is planned",
+          "description": "For each cloud service the system runs on or uses: is the split of security responsibilities between the organization and the provider recorded, the provider's assurance (such as a SOC 2 report or ISO 27001 certificate) checked within the last year, and the exit planned, including how the system's information is returned and deleted?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-cloud-services"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "550914c4-9adf-5bd1-b180-c17bc589bfd4",
+              "title": "Obtain attestation",
+              "description": "For each cloud service the system runs on or uses: is the split of security responsibilities between the organization and the provider recorded, the provider's assurance (such as a SOC 2 report or ISO 27001 certificate) checked within the last year, and the exit planned, including how the system's information is returned and deleted?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-20"
+                  },
+                  {
+                    "control-id": "ac-21"
+                  },
+                  {
+                    "control-id": "ca-3"
+                  },
+                  {
+                    "control-id": "ps-7"
+                  },
+                  {
+                    "control-id": "sa-9"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "297cd11c-62fb-575a-9c4f-7ae83f64f031",
           "title": "First-party code is analysed for security flaws",
           "description": "An analyser is configured: a Semgrep, CodeQL, Bandit, gosec or SonarQube config file at the repository root (CodeQL's may be under .github/codeql/), or a CI workflow line that invokes Semgrep, CodeQL, Bandit, gosec, Snyk Code, SonarQube, Brakeman, njsscan, Psalm or PHPStan (comment lines, step names and echo lines do not count). Its results are at evidence/code-analysis.sarif.json as a SARIF 2.1.0 log in which every run names its tool, has a results array, and does not record failed execution; every result with a suppression that was not rejected has a non-empty justification. The validator requires the report to be no more than 30 days old (Protocol \u00a73.7), dated by the oldest run's invocation time where every run records one, otherwise as for any evidence file.",
@@ -809,6 +950,47 @@
                   },
                   {
                     "control-id": "sa-11.1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "721d37dd-eb12-5b2e-a68d-2b21dfd070d5",
+          "title": "A tested continuity plan sets the system's recovery objectives",
+          "description": "Is there a contingency plan for the system that sets its recovery time and recovery point objectives and restoration priorities, says how it keeps its essential functions running in an emergency and how it is restored after a disaster, how people get emergency access to its information, and who does what; and has it been tested within the last twelve months, with the results reviewed and acted on?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-continuity-plan"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "8a510cd8-2a8c-51a8-b262-9cf0989099e5",
+              "title": "Obtain attestation",
+              "description": "Is there a contingency plan for the system that sets its recovery time and recovery point objectives and restoration priorities, says how it keeps its essential functions running in an emergency and how it is restored after a disaster, how people get emergency access to its information, and who does what; and has it been tested within the last twelve months, with the results reviewed and acted on?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cp-2"
+                  },
+                  {
+                    "control-id": "cp-4"
                   }
                 ]
               }
@@ -963,6 +1145,44 @@
           }
         },
         {
+          "uuid": "4016ad9b-224a-5cb8-93a8-ee5849abb703",
+          "title": "Conflicting duties are identified and separated, or the conflict is compensated",
+          "description": "Are the duties that must be separated identified (for example writing and approving a change, requesting and granting access, operating a system and reviewing its logs), and is access set so that one person cannot perform both; where the organization is too small to separate them, is each conflict recorded with the control that compensates for it (such as an after-the-fact review by someone else)?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-duties-separated"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "e5875faf-3e5b-527e-860a-30b4c061dc0c",
+              "title": "Obtain attestation",
+              "description": "Are the duties that must be separated identified (for example writing and approving a change, requesting and granting access, operating a system and reviewing its logs), and is access set so that one person cannot perform both; where the organization is too small to separate them, is each conflict recorded with the control that compensates for it (such as an after-the-fact review by someone else)?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "9029b186-5f72-5d9e-89d1-54fa0499763d",
           "title": "Stored data is declared encrypted",
           "description": "Every tracked datastore or bucket declaration enables encryption, and none disables it explicitly.",
@@ -1000,6 +1220,68 @@
                   },
                   {
                     "control-id": "sc-12"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "b196546f-7efc-58fa-9036-c453722e7ecf",
+          "title": "The devices people use to reach the system are managed",
+          "description": "Are the devices people use to reach the system (laptops, desktops, phones) managed: encrypted, locked when unattended, kept up to date, with software installation controlled, collaboration devices (cameras, microphones) controlled, web filtering where it is used, and measures against leaking sensitive information through devices, email, the web and cloud storage where the risk calls for them; and are the rules for wireless and mobile access to the system recorded? If people reach it only through a browser on devices the organization does not manage, say what the system does instead.",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-endpoints-managed"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "43d3e7d5-cefa-5413-be91-ead2995d0372",
+              "title": "Obtain attestation",
+              "description": "Are the devices people use to reach the system (laptops, desktops, phones) managed: encrypted, locked when unattended, kept up to date, with software installation controlled, collaboration devices (cameras, microphones) controlled, web filtering where it is used, and measures against leaking sensitive information through devices, email, the web and cloud storage where the risk calls for them; and are the rules for wireless and mobile access to the system recorded? If people reach it only through a browser on devices the organization does not manage, say what the system does instead."
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-18"
+                  },
+                  {
+                    "control-id": "ac-19"
+                  },
+                  {
+                    "control-id": "cm-11"
+                  },
+                  {
+                    "control-id": "mp-2"
+                  },
+                  {
+                    "control-id": "mp-3"
+                  },
+                  {
+                    "control-id": "mp-4"
+                  },
+                  {
+                    "control-id": "mp-5"
+                  },
+                  {
+                    "control-id": "mp-7"
+                  },
+                  {
+                    "control-id": "sc-15"
                   }
                 ]
               }
@@ -1057,6 +1339,47 @@
               "uuid": "c0dd4b5f-7497-56d2-9803-df14a9b0eac2",
               "title": "Obtain attestation",
               "description": "Over the last twelve months, was every security event recorded in the register and assessed by an accountable human, and was each closed event closed only when its cited evidence showed it was resolved, with events an AI agent caused assessed and closed by a human rather than the agent; and does the organization's incident or security policy say where events are recorded and who may close them?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ir-4"
+                  },
+                  {
+                    "control-id": "ir-5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "991d6b91-740f-5b94-8fc5-33eb346d61f0",
+          "title": "Anyone can report a security event, and evidence is kept intact",
+          "description": "Can anyone who uses or runs the system report an observed or suspected security event through a known channel, and is evidence of security events collected and preserved so that it stays intact and attributable (who collected it, when, from where, and how it was stored)?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-event-reporting-and-evidence"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "fdc33357-8349-5a49-903c-ae5f6b25ccce",
+              "title": "Obtain attestation",
+              "description": "Can anyone who uses or runs the system report an observed or suspected security event through a known channel, and is evidence of security events collected and preserved so that it stays intact and attributable (who collected it, when, from where, and how it was stored)?"
             }
           ],
           "related-controls": {
@@ -1239,6 +1562,91 @@
           }
         },
         {
+          "uuid": "c37b731a-d613-588e-a7bb-ac97cd987180",
+          "title": "Who must be told of an incident, by whom and how fast, is recorded",
+          "description": "Is it recorded who must be told of a security incident outside the organization (authorities, regulators, customers, insurers and others), within what time and by whom, with current contact details; do the people who use and run the system know how and how quickly to report a suspected incident inside the organization; and is there a named source of help for handling one (an internal person or a contracted service)?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-incident-reporting"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "446bf8b5-3b4b-50ba-927b-14268695da5a",
+              "title": "Obtain attestation",
+              "description": "Is it recorded who must be told of a security incident outside the organization (authorities, regulators, customers, insurers and others), within what time and by whom, with current contact details; do the people who use and run the system know how and how quickly to report a suspected incident inside the organization; and is there a named source of help for handling one (an internal person or a contracted service)?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ir-6"
+                  },
+                  {
+                    "control-id": "ir-7"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "2b5a6808-98d7-55c5-85d2-3305366aa611",
+          "title": "An incident response plan sets out how incidents are handled and what is learned",
+          "description": "Is there an incident response plan for the system that sets out its structure, roles, how incidents are detected, contained, eradicated and recovered from, when an event becomes an incident, how lessons from incidents and exercises are fed back into the plan and controls, and has it been reviewed within the last twelve months?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-incident-response-plan"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "f167bca7-85ed-5764-bcf3-a4ace88a70c1",
+              "title": "Obtain attestation",
+              "description": "Is there an incident response plan for the system that sets out its structure, roles, how incidents are detected, contained, eradicated and recovered from, when an event becomes an incident, how lessons from incidents and exercises are fed back into the plan and controls, and has it been reviewed within the last twelve months?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ir-4"
+                  },
+                  {
+                    "control-id": "ir-8"
+                  },
+                  {
+                    "control-id": "ir-3"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "229269d4-fe3b-5281-b32e-f7a0728d5dc7",
           "title": "Someone independent of the work has reviewed the system's security",
           "description": "Within the last twelve months, has someone independent of the people who build and run the system reviewed its security (an internal audit function, an external assessor, or a qualified peer outside the team), with the findings recorded and acted on?",
@@ -1276,6 +1684,147 @@
                   },
                   {
                     "control-id": "ca-5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "c5e69d3a-738e-52a8-824f-cdd3b1c88f67",
+          "title": "The information the system holds is classified and the system categorized",
+          "description": "Is the information the system holds classified by its sensitivity (for example public, internal, confidential, regulated), and is the system categorized by the impact its loss would have, with the result and the reasons recorded in the security plan?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-information-classified"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "9d2b7ba1-130d-562a-b296-16b81bf9c5f3",
+              "title": "Obtain attestation",
+              "description": "Is the information the system holds classified by its sensitivity (for example public, internal, confidential, regulated), and is the system categorized by the impact its loss would have, with the result and the reasons recorded in the security plan?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ra-2"
+                  },
+                  {
+                    "control-id": "ra-3"
+                  },
+                  {
+                    "control-id": "ra-7"
+                  },
+                  {
+                    "control-id": "ra-9"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "eee71b75-4ba7-5144-9369-4414a7a01e6f",
+          "title": "Information is deleted when no longer needed, and media are sanitized",
+          "description": "Is information deleted from the system, its backups and its suppliers when it is no longer needed or its period ends, and are media and components sanitized (or the provider's certified sanitization relied on) before disposal, release or reuse, with each deletion recorded?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-information-deleted"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "7868dcc0-7a86-536e-a18e-aa349b81ec1b",
+              "title": "Obtain attestation",
+              "description": "Is information deleted from the system, its backups and its suppliers when it is no longer needed or its period ends, and are media and components sanitized (or the provider's certified sanitization relied on) before disposal, release or reuse, with each deletion recorded?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "mp-6"
+                  },
+                  {
+                    "control-id": "si-12"
+                  },
+                  {
+                    "control-id": "sr-12"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "d06a19d7-8f5b-58e0-b7f1-7c446ecf2a49",
+          "title": "Every exchange of information with other organizations is recorded and authorized",
+          "description": "Is every way information passes between the system and another organization's systems (integrations, file transfers, email, shared drives) recorded with its rules, protection and agreement, and is the use of external systems to reach or hold the system's information limited to those authorized?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-information-exchange"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "3768006f-b4f3-5104-a819-57ee39f0ac55",
+              "title": "Obtain attestation",
+              "description": "Is every way information passes between the system and another organization's systems (integrations, file transfers, email, shared drives) recorded with its rules, protection and agreement, and is the use of external systems to reach or hold the system's information limited to those authorized?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-20"
+                  },
+                  {
+                    "control-id": "ac-21"
+                  },
+                  {
+                    "control-id": "ca-3"
+                  },
+                  {
+                    "control-id": "ps-7"
+                  },
+                  {
+                    "control-id": "sa-9"
                   }
                 ]
               }
@@ -1405,6 +1954,53 @@
                   },
                   {
                     "control-id": "ir-8"
+                  },
+                  {
+                    "control-id": "ir-3"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "8bad9e0a-6a9e-569f-bd4d-99920da86c74",
+          "title": "Access is authorized before it is granted and removed when people leave or move",
+          "description": "Is access to the system authorized by an accountable person before it is granted or changed; and when someone leaves or changes role, is their access removed or adjusted within a set time, their credentials revoked, the organization's property returned, and their continuing security duties (such as confidentiality) made clear to them?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-joiners-movers-leavers"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "ceef9b71-fa77-59f3-a2be-887c757ead65",
+              "title": "Obtain attestation",
+              "description": "Is access to the system authorized by an accountable person before it is granted or changed; and when someone leaves or changes role, is their access removed or adjusted within a set time, their credentials revoked, the organization's property returned, and their continuing security duties (such as confidentiality) made clear to them?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-2"
+                  },
+                  {
+                    "control-id": "ps-4"
+                  },
+                  {
+                    "control-id": "ps-5"
                   }
                 ]
               }
@@ -1448,6 +2044,33 @@
               }
             ]
           }
+        },
+        {
+          "uuid": "c1a215dc-24d7-5213-a987-7bf9d91e1e5f",
+          "title": "The legal, regulatory and contractual security requirements are recorded with how each is met",
+          "description": "Are the legal, statutory, regulatory and contractual requirements that set security obligations for the system identified and recorded, with how each is met and who is responsible, and reviewed within the last twelve months? A group health plan also records the plan-document provisions that 45 CFR 164.314(b) requires.",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-legal-requirements"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "b9230d2d-ed6c-567d-a607-d7fdb07026b9",
+              "title": "Obtain attestation",
+              "description": "Are the legal, statutory, regulatory and contractual requirements that set security obligations for the system identified and recorded, with how each is met and who is responsible, and reviewed within the last twelve months? A group health plan also records the plan-document provisions that 45 CFR 164.314(b) requires."
+            }
+          ]
         },
         {
           "uuid": "1d1e3728-c2af-5cab-a2ce-dbd369277ef6",
@@ -1576,6 +2199,106 @@
           }
         },
         {
+          "uuid": "0b8bcb35-2c66-5807-a161-465501eb7975",
+          "title": "Top management reviews the system's security and holds people to it",
+          "description": "Within the last twelve months, has the system's top management (the owner, where the organization is one person) reviewed the system's security results, decided what to change, and required the people who run it to follow the security policies, with oversight from someone independent of management where the organization has a board?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-management-review"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "cd36964f-0006-5642-9953-80deb361d8ae",
+              "title": "Obtain attestation",
+              "description": "Within the last twelve months, has the system's top management (the owner, where the organization is one person) reviewed the system's security results, decided what to change, and required the people who run it to follow the security policies, with oversight from someone independent of management where the organization has a board?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "sa-2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "c3095501-2f77-5768-a571-a1ece3a92e15",
+          "title": "Information is labelled, removable media are controlled, and assets come back",
+          "description": "Is the system's information labelled by its classification where people handle it; are removable media holding it controlled when stored, carried and used (or banned); and are devices and media returned, and their information removed, when someone leaves? If the information is never put on removable media, say how that is prevented.",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-media-and-labelling"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "36685710-97fa-58e4-ace4-ae4e25792227",
+              "title": "Obtain attestation",
+              "description": "Is the system's information labelled by its classification where people handle it; are removable media holding it controlled when stored, carried and used (or banned); and are devices and media returned, and their information removed, when someone leaves? If the information is never put on removable media, say how that is prevented."
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-18"
+                  },
+                  {
+                    "control-id": "ac-19"
+                  },
+                  {
+                    "control-id": "cm-11"
+                  },
+                  {
+                    "control-id": "mp-2"
+                  },
+                  {
+                    "control-id": "mp-3"
+                  },
+                  {
+                    "control-id": "mp-4"
+                  },
+                  {
+                    "control-id": "mp-5"
+                  },
+                  {
+                    "control-id": "mp-7"
+                  },
+                  {
+                    "control-id": "sc-15"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "2f77dffe-82b0-5697-b6fb-5444a2758eab",
           "title": "Multi-factor authentication is enforced for privileged access",
           "description": "The identity provider or code-hosting organization reports MFA required for all members. Inconclusive when the provider cannot be queried.",
@@ -1692,6 +2415,222 @@
                   },
                   {
                     "control-id": "sa-15"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "2d946636-437b-55b0-858f-cd8b84d970b3",
+          "title": "People are screened, their terms state their security duties, and breaches have consequences",
+          "description": "Are the people who get access to the system (including maintenance personnel and contractors) screened before access in proportion to the risk of their role, with each role's risk set; do their position descriptions and terms of employment or engagement state their security responsibilities; and is there a sanctions or disciplinary process for breaching security policy?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-personnel-security"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "ed65ee96-9c2b-5a0f-8f7a-59b007d6bfd0",
+              "title": "Obtain attestation",
+              "description": "Are the people who get access to the system (including maintenance personnel and contractors) screened before access in proportion to the risk of their role, with each role's risk set; do their position descriptions and terms of employment or engagement state their security responsibilities; and is there a sanctions or disciplinary process for breaching security policy?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ma-5"
+                  },
+                  {
+                    "control-id": "ps-2"
+                  },
+                  {
+                    "control-id": "ps-3"
+                  },
+                  {
+                    "control-id": "ps-8"
+                  },
+                  {
+                    "control-id": "ps-9"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "a7b82b07-2879-5cee-9296-ca25a1e5ab50",
+          "title": "The organization's own premises and off-site work are protected",
+          "description": "Where the system's equipment or information is in places the organization controls (offices, homes, equipment taken off-site or travelling): are entry, visitors, monitoring, equipment siting, clear desks and screens, storage media, and off-site and travelling equipment (including devices taken to high-risk places) protected in proportion to the risk? If the organization has no premises of its own that hold the system's equipment or information, say so.",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-physical-premises"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "2b641da7-94a1-5e5e-91b7-6c9407de6f6d",
+              "title": "Obtain attestation",
+              "description": "Where the system's equipment or information is in places the organization controls (offices, homes, equipment taken off-site or travelling): are entry, visitors, monitoring, equipment siting, clear desks and screens, storage media, and off-site and travelling equipment (including devices taken to high-risk places) protected in proportion to the risk? If the organization has no premises of its own that hold the system's equipment or information, say so."
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cp-8"
+                  },
+                  {
+                    "control-id": "pe-2"
+                  },
+                  {
+                    "control-id": "pe-3"
+                  },
+                  {
+                    "control-id": "pe-4"
+                  },
+                  {
+                    "control-id": "pe-5"
+                  },
+                  {
+                    "control-id": "pe-6"
+                  },
+                  {
+                    "control-id": "pe-8"
+                  },
+                  {
+                    "control-id": "pe-9"
+                  },
+                  {
+                    "control-id": "pe-10"
+                  },
+                  {
+                    "control-id": "pe-11"
+                  },
+                  {
+                    "control-id": "pe-12"
+                  },
+                  {
+                    "control-id": "pe-13"
+                  },
+                  {
+                    "control-id": "pe-14"
+                  },
+                  {
+                    "control-id": "pe-15"
+                  },
+                  {
+                    "control-id": "pe-16"
+                  },
+                  {
+                    "control-id": "pe-17"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "ab4c1240-d30d-5ba6-b055-2a7816e5d47a",
+          "title": "Physical protection inherited from a provider is backed by its assurance",
+          "description": "For each place the system's servers, storage and network run that the organization does not operate (a cloud or hosting provider's data centres): is it recorded that physical and environmental protection there (perimeters, entry, monitoring, power, cooling, fire and water protection, cabling, maintenance, secure disposal, telecommunications) is the provider's, and has the provider's assurance covering it been checked within the last year?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-physical-provider"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "efed2b66-56f2-5bbd-80b5-0d54e30d8334",
+              "title": "Obtain attestation",
+              "description": "For each place the system's servers, storage and network run that the organization does not operate (a cloud or hosting provider's data centres): is it recorded that physical and environmental protection there (perimeters, entry, monitoring, power, cooling, fire and water protection, cabling, maintenance, secure disposal, telecommunications) is the provider's, and has the provider's assurance covering it been checked within the last year?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cp-8"
+                  },
+                  {
+                    "control-id": "pe-2"
+                  },
+                  {
+                    "control-id": "pe-3"
+                  },
+                  {
+                    "control-id": "pe-4"
+                  },
+                  {
+                    "control-id": "pe-5"
+                  },
+                  {
+                    "control-id": "pe-6"
+                  },
+                  {
+                    "control-id": "pe-8"
+                  },
+                  {
+                    "control-id": "pe-9"
+                  },
+                  {
+                    "control-id": "pe-10"
+                  },
+                  {
+                    "control-id": "pe-11"
+                  },
+                  {
+                    "control-id": "pe-12"
+                  },
+                  {
+                    "control-id": "pe-13"
+                  },
+                  {
+                    "control-id": "pe-14"
+                  },
+                  {
+                    "control-id": "pe-15"
+                  },
+                  {
+                    "control-id": "pe-16"
+                  },
+                  {
+                    "control-id": "pe-17"
                   }
                 ]
               }
@@ -1894,6 +2833,50 @@
           }
         },
         {
+          "uuid": "3ad3399e-330e-5a55-ac50-43c540968a30",
+          "title": "Records are protected and kept for their required periods",
+          "description": "Does a retention schedule say how long each kind of record the system holds is kept and why (law, contract or need), and are those records protected from loss, destruction and unauthorized change for that time?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-records-retention"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "7778e8d6-798b-531b-a401-f84bffc21c3f",
+              "title": "Obtain attestation",
+              "description": "Does a retention schedule say how long each kind of record the system holds is kept and why (law, contract or need), and are those records protected from loss, destruction and unauthorized change for that time?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "mp-6"
+                  },
+                  {
+                    "control-id": "si-12"
+                  },
+                  {
+                    "control-id": "sr-12"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "24fc5545-fb17-5620-ada7-f888f7b77ce8",
           "title": "Findings are remediated within the defined window",
           "description": "For findings opened in the last period, were severities assigned and deadlines met \u2014 and where missed, is there a recorded, time-bounded exception approved by an accountable role?",
@@ -1925,6 +2908,9 @@
                 "include-controls": [
                   {
                     "control-id": "si-2"
+                  },
+                  {
+                    "control-id": "si-5"
                   }
                 ]
               }
@@ -2014,6 +3000,141 @@
           }
         },
         {
+          "uuid": "91523e36-258b-50cd-8b7f-2c16e0a7f018",
+          "title": "A current risk assessment has a treatment for every risk",
+          "description": "Within the last twelve months, has a risk assessment of the system, against stated objectives, identified its threats (including fraud and misuse) and vulnerabilities, rated their likelihood and impact, identified its critical components, functions and data, considered changes that affect it, and recorded a treatment for each risk (the controls chosen, or accepted with an owner, transferred or avoided); and are findings from assessments, monitoring and audits responded to through it?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-risk-assessment"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "465133fc-b6fe-5cad-b54b-dc02ce2a06f8",
+              "title": "Obtain attestation",
+              "description": "Within the last twelve months, has a risk assessment of the system, against stated objectives, identified its threats (including fraud and misuse) and vulnerabilities, rated their likelihood and impact, identified its critical components, functions and data, considered changes that affect it, and recorded a treatment for each risk (the controls chosen, or accepted with an owner, transferred or avoided); and are findings from assessments, monitoring and audits responded to through it?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ra-2"
+                  },
+                  {
+                    "control-id": "ra-3"
+                  },
+                  {
+                    "control-id": "ra-7"
+                  },
+                  {
+                    "control-id": "ra-9"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "d0181860-017f-544a-9016-ec8bb252cffb",
+          "title": "Security is part of each stage of development and of every project",
+          "description": "Is the system developed through a documented life cycle that addresses security at each stage (requirements, design, build, test, release), with security roles in it named, and is security considered and recorded in every project that changes the system?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-secure-development-lifecycle"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "3ae480c5-2ce9-5cf6-a2c7-71130948dbbf",
+              "title": "Obtain attestation",
+              "description": "Is the system developed through a documented life cycle that addresses security at each stage (requirements, design, build, test, release), with security roles in it named, and is security considered and recorded in every project that changes the system?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "pl-8"
+                  },
+                  {
+                    "control-id": "sa-3"
+                  },
+                  {
+                    "control-id": "sa-8"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "1adb1273-934a-58a0-8faa-089993738157",
+          "title": "The system's security architecture and engineering principles are written down and applied",
+          "description": "Is the system's security architecture documented (how it protects the confidentiality, integrity and availability of its information, its trust boundaries, and what it depends on), are the security engineering principles applied in its design and changes named, and is the architecture reviewed when the system changes substantially?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-security-architecture"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "645a5042-319d-5d80-be6a-88d89583d2c7",
+              "title": "Obtain attestation",
+              "description": "Is the system's security architecture documented (how it protects the confidentiality, integrity and availability of its information, its trust boundaries, and what it depends on), are the security engineering principles applied in its design and changes named, and is the architecture reviewed when the system changes substantially?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "pl-8"
+                  },
+                  {
+                    "control-id": "sa-3"
+                  },
+                  {
+                    "control-id": "sa-8"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "adf6b8f9-6e58-57c8-9313-a68414597130",
           "title": "Security events are assessed and closed with evidence on record",
           "description": "evidence/security-events.json has reviewed_at (a time with a time-zone offset, not in the future), closers (the accountable roles allowed to assess and close an event), independent_closer (true or false) and an events list, which may be empty. Each event has a unique id, detected_at, summary and caused_by (ai-agent, person, external, system or unknown); an assessment by a human (kind human) in one of the closer roles, made within 72 hours of detection, with assessed_at, severity (low, moderate, high or critical), incident (true or false) and reason, required once the event is 72 hours old; and status. An open, assessed event has a due date not yet passed, no earlier than detection and no more than a year after it. A closed event has a closure by a human in one of the closer roles, with closed_at, actions, evidence (files committed in the repository and unchanged since, other than the register and anything under .git once links are followed, or https addresses with a real host name and no credentials), verified, and independent (true or false; false needs an independence_note, and true is refused when independent_closer is false). Times are in order and not in the future. Malformed input fails, never inconclusive; where git cannot run, the register is still judged, and the result is inconclusive only if everything else passed and a cited file could not be confirmed as committed. A register over 5 MB fails. The validator requires reviewed_at to be no more than 31 days old (Protocol \u00a73.7).",
@@ -2092,6 +3213,44 @@
                   },
                   {
                     "control-id": "pl-11"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "2eb76483-4af3-5d4f-938c-aa7eb9f6b5d3",
+          "title": "The system's security roles are assigned to named people with the authority and resources they need",
+          "description": "Are the system's information-security roles and responsibilities (including one accountable owner and the person responsible for security) assigned to named people, with their authority and reporting lines recorded, the resources security needs determined and provided, each person's acceptance of the role recorded, and the system's security objectives and everyone's responsibilities communicated to the people who use and run it?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-security-roles-assigned"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "62ee060d-8112-5295-8698-a0896c47eb95",
+              "title": "Obtain attestation",
+              "description": "Are the system's information-security roles and responsibilities (including one accountable owner and the person responsible for security) assigned to named people, with their authority and reporting lines recorded, the resources security needs determined and provided, each person's acceptance of the role recorded, and the system's security objectives and everyone's responsibilities communicated to the people who use and run it?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "sa-2"
                   }
                 ]
               }
@@ -2392,6 +3551,53 @@
           }
         },
         {
+          "uuid": "9b740597-972a-50e2-8055-838bf41e78bb",
+          "title": "Access to the source code and to make changes is limited and analysed",
+          "description": "Is write access to the system's source code, configuration and deployment limited to named people and reviewed; are changes analysed for their security impact before they are made and checked afterwards; and does whoever develops the system (in-house or a supplier) manage its configuration and control the integrity of changes?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-source-and-change-access"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "cb68726b-515b-55f9-922c-9e9aab54b7bf",
+              "title": "Obtain attestation",
+              "description": "Is write access to the system's source code, configuration and deployment limited to named people and reviewed; are changes analysed for their security impact before they are made and checked afterwards; and does whoever develops the system (in-house or a supplier) manage its configuration and control the integrity of changes?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cm-3"
+                  },
+                  {
+                    "control-id": "sa-11"
+                  },
+                  {
+                    "control-id": "cm-5"
+                  },
+                  {
+                    "control-id": "sa-10"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "d94c2a07-0b9a-595c-950f-eaebd3ac5d24",
           "title": "The spam filtering settings are recorded, complete, and meet Baseline's floors",
           "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
@@ -2423,6 +3629,106 @@
                 "include-controls": [
                   {
                     "control-id": "si-8"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "d8b66c1f-573e-58c5-bdff-c47864f1605f",
+          "title": "Every supplier that handles the system's information is under agreed security terms and reviewed",
+          "description": "For every supplier that stores, processes or transmits the system's information or provides a service it depends on (including contractors' staff): does a signed agreement state their security obligations, including for health information a business associate agreement that also binds their subcontractors; and is each supplier's security, performance and changes reviewed at least yearly?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-supplier-agreements"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "94368159-fec2-5c5b-a85c-8528caeb2f99",
+              "title": "Obtain attestation",
+              "description": "For every supplier that stores, processes or transmits the system's information or provides a service it depends on (including contractors' staff): does a signed agreement state their security obligations, including for health information a business associate agreement that also binds their subcontractors; and is each supplier's security, performance and changes reviewed at least yearly?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-20"
+                  },
+                  {
+                    "control-id": "ac-21"
+                  },
+                  {
+                    "control-id": "ca-3"
+                  },
+                  {
+                    "control-id": "ps-7"
+                  },
+                  {
+                    "control-id": "sa-9"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "a74a59bf-3a3c-50da-b234-fc01d58ab53f",
+          "title": "A supply-chain risk plan puts security into what is acquired and outsourced",
+          "description": "Is there a plan for managing the supply chain's risks to the system that puts security requirements into the contracts for what it acquires (components, services and outsourced development), assesses suppliers before engaging them and periodically after, directs and monitors any outsourced development, and has suppliers agree to notify the organization of compromises; and has the plan been reviewed within the last twelve months?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-supply-chain-risk"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "e3472a06-87ba-5c03-adcb-f66025cfc010",
+              "title": "Obtain attestation",
+              "description": "Is there a plan for managing the supply chain's risks to the system that puts security requirements into the contracts for what it acquires (components, services and outsourced development), assesses suppliers before engaging them and periodically after, directs and monitors any outsourced development, and has suppliers agree to notify the organization of compromises; and has the plan been reviewed within the last twelve months?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "sa-4"
+                  },
+                  {
+                    "control-id": "sr-2"
+                  },
+                  {
+                    "control-id": "sr-5"
+                  },
+                  {
+                    "control-id": "sr-6"
+                  },
+                  {
+                    "control-id": "sr-8"
                   }
                 ]
               }
@@ -2506,6 +3812,47 @@
           }
         },
         {
+          "uuid": "dd2789ce-f596-5dc8-870f-b0af17692c80",
+          "title": "Security advisories and threat information reach someone who acts on them",
+          "description": "Does someone receive security advisories and threat information relevant to the system's technologies from external sources (vendors, national CERTs such as CISA, special-interest or sector groups), assess them, act on the relevant ones and pass them to those who need them, with a record?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-threat-intelligence"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "5efa77af-81d2-5016-80df-c1bd781fcac6",
+              "title": "Obtain attestation",
+              "description": "Does someone receive security advisories and threat information relevant to the system's technologies from external sources (vendors, national CERTs such as CISA, special-interest or sector groups), assess them, act on the relevant ones and pass them to those who need them, with a record?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "si-2"
+                  },
+                  {
+                    "control-id": "si-5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "896857e7-ea6f-5fdf-b279-93853a52d0c6",
           "title": "External interfaces negotiate TLS 1.2 or higher",
           "description": "Every host in evidence/endpoints.txt refuses TLS 1.0/1.1 and completes a TLS 1.2+ handshake.",
@@ -2582,13 +3929,28 @@
               "control-id": "ac-17"
             },
             {
+              "control-id": "ac-18"
+            },
+            {
+              "control-id": "ac-19"
+            },
+            {
               "control-id": "ac-2"
+            },
+            {
+              "control-id": "ac-20"
+            },
+            {
+              "control-id": "ac-21"
             },
             {
               "control-id": "ac-3"
             },
             {
               "control-id": "ac-4"
+            },
+            {
+              "control-id": "ac-5"
             },
             {
               "control-id": "ac-6"
@@ -2639,6 +4001,9 @@
               "control-id": "ca-2.1"
             },
             {
+              "control-id": "ca-3"
+            },
+            {
               "control-id": "ca-5"
             },
             {
@@ -2657,6 +4022,9 @@
               "control-id": "cm-10"
             },
             {
+              "control-id": "cm-11"
+            },
+            {
               "control-id": "cm-2"
             },
             {
@@ -2664,6 +4032,9 @@
             },
             {
               "control-id": "cm-4"
+            },
+            {
+              "control-id": "cm-5"
             },
             {
               "control-id": "cm-6"
@@ -2678,10 +4049,19 @@
               "control-id": "cp-1"
             },
             {
+              "control-id": "cp-2"
+            },
+            {
+              "control-id": "cp-4"
+            },
+            {
               "control-id": "cp-6"
             },
             {
               "control-id": "cp-7"
+            },
+            {
+              "control-id": "cp-8"
             },
             {
               "control-id": "ia-1"
@@ -2714,10 +4094,19 @@
               "control-id": "ir-1"
             },
             {
+              "control-id": "ir-3"
+            },
+            {
               "control-id": "ir-4"
             },
             {
               "control-id": "ir-5"
+            },
+            {
+              "control-id": "ir-6"
+            },
+            {
+              "control-id": "ir-7"
             },
             {
               "control-id": "ir-8"
@@ -2729,10 +4118,76 @@
               "control-id": "ma-4"
             },
             {
+              "control-id": "ma-5"
+            },
+            {
               "control-id": "mp-1"
             },
             {
+              "control-id": "mp-2"
+            },
+            {
+              "control-id": "mp-3"
+            },
+            {
+              "control-id": "mp-4"
+            },
+            {
+              "control-id": "mp-5"
+            },
+            {
+              "control-id": "mp-6"
+            },
+            {
+              "control-id": "mp-7"
+            },
+            {
               "control-id": "pe-1"
+            },
+            {
+              "control-id": "pe-10"
+            },
+            {
+              "control-id": "pe-11"
+            },
+            {
+              "control-id": "pe-12"
+            },
+            {
+              "control-id": "pe-13"
+            },
+            {
+              "control-id": "pe-14"
+            },
+            {
+              "control-id": "pe-15"
+            },
+            {
+              "control-id": "pe-16"
+            },
+            {
+              "control-id": "pe-17"
+            },
+            {
+              "control-id": "pe-2"
+            },
+            {
+              "control-id": "pe-3"
+            },
+            {
+              "control-id": "pe-4"
+            },
+            {
+              "control-id": "pe-5"
+            },
+            {
+              "control-id": "pe-6"
+            },
+            {
+              "control-id": "pe-8"
+            },
+            {
+              "control-id": "pe-9"
             },
             {
               "control-id": "pl-1"
@@ -2750,6 +4205,9 @@
               "control-id": "pl-4"
             },
             {
+              "control-id": "pl-8"
+            },
+            {
               "control-id": "pm-1"
             },
             {
@@ -2759,13 +4217,52 @@
               "control-id": "ps-1"
             },
             {
+              "control-id": "ps-2"
+            },
+            {
+              "control-id": "ps-3"
+            },
+            {
+              "control-id": "ps-4"
+            },
+            {
+              "control-id": "ps-5"
+            },
+            {
+              "control-id": "ps-6"
+            },
+            {
+              "control-id": "ps-7"
+            },
+            {
+              "control-id": "ps-8"
+            },
+            {
+              "control-id": "ps-9"
+            },
+            {
               "control-id": "ra-1"
+            },
+            {
+              "control-id": "ra-2"
+            },
+            {
+              "control-id": "ra-3"
             },
             {
               "control-id": "ra-5"
             },
             {
+              "control-id": "ra-7"
+            },
+            {
+              "control-id": "ra-9"
+            },
+            {
               "control-id": "sa-1"
+            },
+            {
+              "control-id": "sa-10"
             },
             {
               "control-id": "sa-11"
@@ -2777,10 +4274,22 @@
               "control-id": "sa-15"
             },
             {
+              "control-id": "sa-2"
+            },
+            {
               "control-id": "sa-22"
             },
             {
+              "control-id": "sa-3"
+            },
+            {
+              "control-id": "sa-4"
+            },
+            {
               "control-id": "sa-5"
+            },
+            {
+              "control-id": "sa-8"
             },
             {
               "control-id": "sa-9"
@@ -2796,6 +4305,9 @@
             },
             {
               "control-id": "sc-13"
+            },
+            {
+              "control-id": "sc-15"
             },
             {
               "control-id": "sc-17"
@@ -2867,6 +4379,9 @@
               "control-id": "si-4"
             },
             {
+              "control-id": "si-5"
+            },
+            {
               "control-id": "si-7"
             },
             {
@@ -2882,7 +4397,22 @@
               "control-id": "sr-11"
             },
             {
+              "control-id": "sr-12"
+            },
+            {
+              "control-id": "sr-2"
+            },
+            {
               "control-id": "sr-3"
+            },
+            {
+              "control-id": "sr-5"
+            },
+            {
+              "control-id": "sr-6"
+            },
+            {
+              "control-id": "sr-8"
             }
           ],
           "exclude-controls": [

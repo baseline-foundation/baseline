@@ -1,0 +1,14 @@
+{
+  "id": "chk-legal-requirements",
+  "title": "The legal, regulatory and contractual security requirements are recorded with how each is met",
+  "kind": "judgment",
+  "controls": [
+    "BL-PL-04"
+  ],
+  "question": "Are the legal, statutory, regulatory and contractual requirements that set security obligations for the system identified and recorded, with how each is met and who is responsible, and reviewed within the last twelve months? A group health plan also records the plan-document provisions that 45 CFR 164.314(b) requires.",
+  "evidence": {
+    "expect": "The register of requirements with each one's source, how it is met, its owner, and the date of the last review.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-legal-requirements.json"
+}

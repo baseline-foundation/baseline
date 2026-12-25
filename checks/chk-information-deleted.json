@@ -1,0 +1,14 @@
+{
+  "id": "chk-information-deleted",
+  "title": "Information is deleted when no longer needed, and media are sanitized",
+  "kind": "judgment",
+  "controls": [
+    "BL-MP-01"
+  ],
+  "question": "Is information deleted from the system, its backups and its suppliers when it is no longer needed or its period ends, and are media and components sanitized (or the provider's certified sanitization relied on) before disposal, release or reuse, with each deletion recorded?",
+  "evidence": {
+    "expect": "The deletion procedure, the record of the last deletions, and the sanitization method or the provider's statement for cloud storage.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-information-deleted.json"
+}

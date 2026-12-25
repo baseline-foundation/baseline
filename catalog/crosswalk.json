@@ -1,6 +1,6 @@
 {
   "schema": "https://thebaselinefoundation.org/schema/crosswalk.schema.json",
-  "crosswalk_version": "0.6.0",
+  "crosswalk_version": "0.7.0",
   "protocol_version": "0.5.0",
   "generated": "2026-12-24",
   "license": "CC-BY-4.0",
@@ -31,14 +31,18 @@
       "verifiability": "mixed",
       "maps": {
         "nist_800_53_r5": [
-          "AC-2"
+          "AC-2",
+          "PS-4",
+          "PS-5"
         ],
         "nist_800_171_r3": [
-          "03.01.01"
+          "03.01.01",
+          "03.09.02"
         ],
         "iso_27001_2022": [
           "A.5.16",
-          "A.5.18"
+          "A.5.18",
+          "A.6.5"
         ],
         "soc2_tsc": [
           "CC6.1",
@@ -47,11 +51,16 @@
         ],
         "hipaa_security_rule": [
           "164.308(a)(3)",
-          "164.308(a)(4)"
+          "164.308(a)(4)",
+          "164.308(a)(3)(ii)(A)",
+          "164.308(a)(3)(ii)(C)",
+          "164.308(a)(4)(ii)(B)",
+          "164.308(a)(4)(ii)(C)"
         ]
       },
       "checks": [
-        "chk-access-review-recorded"
+        "chk-access-review-recorded",
+        "chk-joiners-movers-leavers"
       ]
     },
     {
@@ -285,18 +294,23 @@
       "id": "BL-CM-02",
       "title": "Changes are reviewed before they reach production",
       "intent": "A second pair of eyes is required on changes to the protected branch.",
-      "verifiability": "deterministic",
+      "verifiability": "mixed",
       "maps": {
         "nist_800_53_r5": [
           "CM-3",
-          "SA-11"
+          "SA-11",
+          "CM-5",
+          "SA-10"
         ],
         "nist_800_171_r3": [
-          "03.04.03"
+          "03.04.03",
+          "03.04.04",
+          "03.04.05"
         ],
         "iso_27001_2022": [
           "A.8.32",
-          "A.8.29"
+          "A.8.29",
+          "A.8.4"
         ],
         "soc2_tsc": [
           "CC8.1"
@@ -306,12 +320,13 @@
         ]
       },
       "checks": [
-        "chk-branch-protection"
+        "chk-branch-protection",
+        "chk-source-and-change-access"
       ]
     },
     {
       "id": "BL-CM-03",
-      "title": "Least functionality \u2014 unused services and ports are off",
+      "title": "Least functionality — unused services and ports are off",
       "intent": "Only the services the system needs are exposed.",
       "verifiability": "deterministic",
       "maps": {
@@ -455,13 +470,17 @@
       "verifiability": "mixed",
       "maps": {
         "nist_800_53_r5": [
-          "SI-2"
+          "SI-2",
+          "SI-5"
         ],
         "nist_800_171_r3": [
-          "03.14.01"
+          "03.14.01",
+          "03.14.03"
         ],
         "iso_27001_2022": [
-          "A.8.8"
+          "A.8.8",
+          "A.5.6",
+          "A.5.7"
         ],
         "soc2_tsc": [
           "CC7.1"
@@ -471,7 +490,8 @@
         ]
       },
       "checks": [
-        "chk-remediation-sla"
+        "chk-remediation-sla",
+        "chk-threat-intelligence"
       ]
     },
     {
@@ -512,26 +532,31 @@
       "maps": {
         "nist_800_53_r5": [
           "IR-4",
-          "IR-8"
+          "IR-8",
+          "IR-3"
         ],
         "nist_800_171_r3": [
           "03.06.01",
-          "03.06.03"
+          "03.06.03",
+          "03.06.05"
         ],
         "iso_27001_2022": [
           "A.5.24",
-          "A.5.26"
+          "A.5.26",
+          "A.5.27"
         ],
         "soc2_tsc": [
           "CC7.4",
           "CC7.5"
         ],
         "hipaa_security_rule": [
-          "164.308(a)(6)(ii)"
+          "164.308(a)(6)(ii)",
+          "164.308(a)(6)(i)"
         ]
       },
       "checks": [
-        "chk-ir-exercise-evidence"
+        "chk-ir-exercise-evidence",
+        "chk-incident-response-plan"
       ]
     },
     {
@@ -550,7 +575,9 @@
         ],
         "iso_27001_2022": [
           "A.5.25",
-          "A.5.26"
+          "A.5.26",
+          "A.5.28",
+          "A.6.8"
         ],
         "soc2_tsc": [
           "CC7.3",
@@ -565,7 +592,8 @@
       },
       "checks": [
         "chk-security-event-register",
-        "chk-event-closure-evidence"
+        "chk-event-closure-evidence",
+        "chk-event-reporting-and-evidence"
       ]
     },
     {
@@ -751,7 +779,7 @@
     {
       "id": "BL-AI-04",
       "title": "Adversarial and red-team testing is performed and recorded",
-      "intent": "The system has been attacked deliberately \u2014 prompt injection, jailbreak, data extraction \u2014 and the results acted on.",
+      "intent": "The system has been attacked deliberately — prompt injection, jailbreak, data extraction — and the results acted on.",
       "verifiability": "judgment",
       "maps": {
         "iso_42001": [
@@ -1419,6 +1447,450 @@
       "checks": [
         "chk-system-documentation",
         "chk-security-settings-attested"
+      ]
+    },
+    {
+      "id": "BL-GV-01",
+      "title": "Security roles are assigned, management owns security, and audits are run safely",
+      "intent": "Named people hold the system's security roles with the authority and resources to carry them out; top management reviews security and holds people to it; and audit tests are agreed and run so they do not disrupt the system.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_800_53_r5": [
+          "SA-2"
+        ],
+        "iso_27001_2022": [
+          "A.5.2",
+          "A.5.4",
+          "A.8.34"
+        ],
+        "soc2_tsc": [
+          "CC1.2",
+          "CC1.3",
+          "CC1.5",
+          "CC2.1",
+          "CC2.2"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(2)"
+        ]
+      },
+      "checks": [
+        "chk-security-roles-assigned",
+        "chk-management-review",
+        "chk-audit-testing-protected"
+      ]
+    },
+    {
+      "id": "BL-AC-04",
+      "title": "Duties that conflict are separated",
+      "intent": "Duties that should not rest with one person are identified, and access is set so one person cannot perform both, or the conflict is recorded with a compensating control.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_800_53_r5": [
+          "AC-5"
+        ],
+        "nist_800_171_r3": [
+          "03.01.04"
+        ],
+        "iso_27001_2022": [
+          "A.5.3"
+        ]
+      },
+      "checks": [
+        "chk-duties-separated"
+      ]
+    },
+    {
+      "id": "BL-IR-03",
+      "title": "Incidents are reported inside the organization and to those who must be told",
+      "intent": "People know how and how fast to report a suspected incident; the authorities, regulators, customers and others who must be told are known with their deadlines; and help with handling an incident is available.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_800_53_r5": [
+          "IR-6",
+          "IR-7"
+        ],
+        "iso_27001_2022": [
+          "A.5.5"
+        ],
+        "soc2_tsc": [
+          "CC2.3"
+        ]
+      },
+      "checks": [
+        "chk-incident-reporting"
+      ]
+    },
+    {
+      "id": "BL-SA-02",
+      "title": "Security is built into how the system is developed and designed",
+      "intent": "The system is developed through a life cycle with security at each stage and in every project that changes it, and its security architecture and the engineering principles applied to it are written down.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_800_53_r5": [
+          "PL-8",
+          "SA-3",
+          "SA-8"
+        ],
+        "nist_800_171_r3": [
+          "03.16.01"
+        ],
+        "iso_27001_2022": [
+          "A.5.8",
+          "A.8.25",
+          "A.8.27"
+        ]
+      },
+      "checks": [
+        "chk-secure-development-lifecycle",
+        "chk-security-architecture"
+      ]
+    },
+    {
+      "id": "BL-PS-01",
+      "title": "People accept the rules of use and confidentiality before they get access",
+      "intent": "Everyone with access has acknowledged the rules for using the system and its information and signed a confidentiality or access agreement before access is granted, and does so again when the rules change.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_800_53_r5": [
+          "PL-4",
+          "PS-6"
+        ],
+        "nist_800_171_r3": [
+          "03.15.03"
+        ],
+        "iso_27001_2022": [
+          "A.5.10",
+          "A.6.6"
+        ]
+      },
+      "checks": [
+        "chk-access-agreements"
+      ]
+    },
+    {
+      "id": "BL-MP-02",
+      "title": "The devices and media that hold the system's information are controlled",
+      "intent": "The laptops, phones and removable media through which people reach or carry the system's information are managed, its information is labelled, and devices and media are returned when people leave; or it is recorded that the information never reaches them.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_800_53_r5": [
+          "AC-18",
+          "AC-19",
+          "CM-11",
+          "MP-2",
+          "MP-3",
+          "MP-4",
+          "MP-5",
+          "MP-7",
+          "SC-15"
+        ],
+        "nist_800_171_r3": [
+          "03.01.16",
+          "03.01.18",
+          "03.08.01",
+          "03.08.02",
+          "03.08.04",
+          "03.08.05",
+          "03.08.07",
+          "03.13.12"
+        ],
+        "iso_27001_2022": [
+          "A.5.11",
+          "A.5.13",
+          "A.8.1",
+          "A.8.12",
+          "A.8.23"
+        ],
+        "hipaa_security_rule": [
+          "164.310(b)",
+          "164.310(c)",
+          "164.310(d)(1)",
+          "164.310(d)(2)(iii)"
+        ]
+      },
+      "checks": [
+        "chk-endpoints-managed",
+        "chk-media-and-labelling"
+      ]
+    },
+    {
+      "id": "BL-RA-02",
+      "title": "Risks to the system are assessed and treated, and its information is classified",
+      "intent": "The system's risks are assessed at least yearly and each has a recorded treatment that chooses the controls; findings from assessments are responded to; and the information it holds is classified and the system categorized.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_800_53_r5": [
+          "RA-2",
+          "RA-3",
+          "RA-7",
+          "RA-9"
+        ],
+        "nist_800_171_r3": [
+          "03.11.01",
+          "03.11.04"
+        ],
+        "iso_27001_2022": [
+          "A.5.12"
+        ],
+        "soc2_tsc": [
+          "CC3.1",
+          "CC3.2",
+          "CC3.3",
+          "CC3.4",
+          "CC5.1",
+          "CC5.2"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(1)(i)",
+          "164.308(a)(1)(ii)(B)",
+          "164.308(a)(7)(ii)(E)"
+        ]
+      },
+      "checks": [
+        "chk-risk-assessment",
+        "chk-information-classified"
+      ]
+    },
+    {
+      "id": "BL-SR-01",
+      "title": "Suppliers, cloud services and information exchanges are under agreement",
+      "intent": "Every supplier and cloud service that handles the system's information is bound by agreed security terms and reviewed, the split of responsibilities with each cloud provider is known, and every exchange of information with other organizations' systems is recorded and authorized.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_800_53_r5": [
+          "AC-20",
+          "AC-21",
+          "CA-3",
+          "PS-7",
+          "SA-9"
+        ],
+        "nist_800_171_r3": [
+          "03.01.20",
+          "03.12.05",
+          "03.16.03"
+        ],
+        "iso_27001_2022": [
+          "A.5.14",
+          "A.5.19",
+          "A.5.20",
+          "A.5.22",
+          "A.5.23"
+        ],
+        "soc2_tsc": [
+          "CC9.2"
+        ],
+        "hipaa_security_rule": [
+          "164.308(b)(1)",
+          "164.308(b)(3)",
+          "164.314(a)(1)",
+          "164.314(a)(2)(i)",
+          "164.314(a)(2)(ii)",
+          "164.314(a)(2)(iii)"
+        ]
+      },
+      "checks": [
+        "chk-supplier-agreements",
+        "chk-cloud-services",
+        "chk-information-exchange"
+      ]
+    },
+    {
+      "id": "BL-CP-02",
+      "title": "A continuity plan keeps the system available through disruption, and it is tested",
+      "intent": "A plan sets the system's recovery objectives and priorities and how it keeps running or is restored, including in an emergency, and is tested at least yearly.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_800_53_r5": [
+          "CP-2",
+          "CP-4"
+        ],
+        "iso_27001_2022": [
+          "A.5.30"
+        ],
+        "soc2_tsc": [
+          "CC9.1"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(7)(i)",
+          "164.308(a)(7)(ii)(B)",
+          "164.308(a)(7)(ii)(C)",
+          "164.312(a)(2)(ii)"
+        ]
+      },
+      "checks": [
+        "chk-continuity-plan"
+      ]
+    },
+    {
+      "id": "BL-PL-04",
+      "title": "The legal, regulatory and contractual requirements on the system are known",
+      "intent": "The laws, regulations and contracts that set security requirements for the system are identified with how each is met, and reviewed at least yearly.",
+      "verifiability": "judgment",
+      "maps": {
+        "iso_27001_2022": [
+          "A.5.31"
+        ],
+        "hipaa_security_rule": [
+          "164.314(b)(1)",
+          "164.314(b)(2)"
+        ]
+      },
+      "checks": [
+        "chk-legal-requirements"
+      ]
+    },
+    {
+      "id": "BL-MP-01",
+      "title": "Records are kept as long as required and information is deleted when it is not",
+      "intent": "Records are protected and kept for their required periods; information is deleted when no longer needed; and media and components are sanitized before disposal or reuse.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_800_53_r5": [
+          "MP-6",
+          "SI-12",
+          "SR-12"
+        ],
+        "nist_800_171_r3": [
+          "03.08.03",
+          "03.14.08"
+        ],
+        "iso_27001_2022": [
+          "A.5.33",
+          "A.8.10"
+        ],
+        "soc2_tsc": [
+          "CC6.5"
+        ],
+        "hipaa_security_rule": [
+          "164.310(d)(2)(i)",
+          "164.310(d)(2)(ii)"
+        ]
+      },
+      "checks": [
+        "chk-records-retention",
+        "chk-information-deleted"
+      ]
+    },
+    {
+      "id": "BL-PS-02",
+      "title": "People are screened and bound to security, with sanctions for breaches",
+      "intent": "People are screened before they get access in proportion to the risk of their role, their terms of employment or engagement state their security responsibilities, and breaches have consequences.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_800_53_r5": [
+          "MA-5",
+          "PS-2",
+          "PS-3",
+          "PS-8",
+          "PS-9"
+        ],
+        "nist_800_171_r3": [
+          "03.09.01"
+        ],
+        "iso_27001_2022": [
+          "A.6.1",
+          "A.6.2",
+          "A.6.4"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(1)(ii)(C)",
+          "164.308(a)(3)(ii)(B)"
+        ]
+      },
+      "checks": [
+        "chk-personnel-security"
+      ]
+    },
+    {
+      "id": "BL-PE-01",
+      "title": "The places that hold the system's equipment and information are physically protected",
+      "intent": "The premises, equipment and supporting services that hold or carry the system's information are physically and environmentally protected, or that protection is inherited from a provider whose assurance is checked.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_800_53_r5": [
+          "CP-8",
+          "PE-2",
+          "PE-3",
+          "PE-4",
+          "PE-5",
+          "PE-6",
+          "PE-8",
+          "PE-9",
+          "PE-10",
+          "PE-11",
+          "PE-12",
+          "PE-13",
+          "PE-14",
+          "PE-15",
+          "PE-16",
+          "PE-17"
+        ],
+        "nist_800_171_r3": [
+          "03.04.12",
+          "03.10.01",
+          "03.10.02",
+          "03.10.06",
+          "03.10.07",
+          "03.10.08"
+        ],
+        "iso_27001_2022": [
+          "A.7.1",
+          "A.7.2",
+          "A.7.3",
+          "A.7.4",
+          "A.7.5",
+          "A.7.6",
+          "A.7.7",
+          "A.7.8",
+          "A.7.9",
+          "A.7.10",
+          "A.7.11",
+          "A.7.12",
+          "A.7.13",
+          "A.7.14"
+        ],
+        "soc2_tsc": [
+          "CC6.4"
+        ],
+        "hipaa_security_rule": [
+          "164.310(a)(1)",
+          "164.310(a)(2)(i)",
+          "164.310(a)(2)(ii)",
+          "164.310(a)(2)(iii)",
+          "164.310(a)(2)(iv)"
+        ]
+      },
+      "checks": [
+        "chk-physical-provider",
+        "chk-physical-premises"
+      ]
+    },
+    {
+      "id": "BL-SR-02",
+      "title": "Supply-chain risk is managed, including for outsourced development",
+      "intent": "A plan manages the supply chain's risks: security requirements go into what is acquired and outsourced, suppliers are assessed, outsourced development is directed and monitored, and suppliers agree to report compromises.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_800_53_r5": [
+          "SA-4",
+          "SR-2",
+          "SR-5",
+          "SR-6",
+          "SR-8"
+        ],
+        "nist_800_171_r3": [
+          "03.17.01",
+          "03.17.02",
+          "03.17.03"
+        ],
+        "iso_27001_2022": [
+          "A.5.21",
+          "A.8.30"
+        ]
+      },
+      "checks": [
+        "chk-supply-chain-risk"
       ]
     }
   ]

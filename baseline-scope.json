@@ -38,6 +38,76 @@
     }
   ],
   "implementation": {
+    "BL-GV-01": {
+      "statement": "Not yet evidenced. The Foundation has one accountable person, the maintainer, who holds every security role, decides what the Foundation spends on security, and approves its policies. No roles record, management review or audit-testing rules have been written down yet; chk-security-roles-assigned, chk-management-review and chk-audit-testing-protected wait on them. Baseline's own checks only read the repository.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-AC-04": {
+      "statement": "Not yet evidenced. With one maintainer, duties cannot be split between people. Branch protection on main means changes go through a pull request, and Claude drafts and pushes branches that only the maintainer merges; that separation, and what compensates for the rest, has not yet been recorded for chk-duties-separated.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-IR-03": {
+      "statement": "Not yet evidenced. SECURITY.md says how to report a vulnerability to the Foundation. Who the Foundation itself must tell of an incident (its hosting provider, GitHub, adopters), and how fast, is not yet recorded for chk-incident-reporting.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-SA-02": {
+      "statement": "Not yet evidenced. CONTRIBUTING.md and AI-USE.md set out how the tooling is built and reviewed, and every release is reviewed independently and self-tested before it ships. A written life cycle and security architecture for chk-secure-development-lifecycle and chk-security-architecture do not exist yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-PS-01": {
+      "statement": "Not yet evidenced. Only the maintainer has access to the system's accounts. No written rules of use or confidentiality agreement exist yet for chk-access-agreements.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-MP-02": {
+      "statement": "Not yet evidenced. The system's information is public: a specification, tooling and a static site, held in the repository and the hosting account. The devices the maintainer uses to reach those accounts, and the rules for them, are not yet recorded for chk-endpoints-managed and chk-media-and-labelling.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-RA-02": {
+      "statement": "Not yet evidenced. The system's information is public and it is categorized low in the scope file, but no written risk assessment or risk register exists yet for chk-risk-assessment, and the classification is not yet recorded for chk-information-classified.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-SR-01": {
+      "statement": "Not yet evidenced. The system depends on GitHub (source, CI and releases), its hosting provider (the site) and its domain registrar. Their terms, the split of responsibilities with each, and their assurance are not yet recorded for chk-supplier-agreements, chk-cloud-services and chk-information-exchange.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-CP-02": {
+      "statement": "Partially implemented. Backups and a rehearsed restore are in place (BL-CP-01, DEPLOY.md). Recovery objectives, priorities and an emergency plan are not yet written down for chk-continuity-plan.",
+      "responsible_role": "maintainer",
+      "status": "partial"
+    },
+    "BL-PL-04": {
+      "statement": "Not yet evidenced. The legal and contractual requirements on the Foundation's system (its licence terms, its providers' terms) are not yet recorded for chk-legal-requirements.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-MP-01": {
+      "statement": "Not yet evidenced. The repository keeps its full history, and the site holds no personal data. A retention schedule and deletion procedure are not yet written for chk-records-retention and chk-information-deleted.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-PS-02": {
+      "statement": "Not yet evidenced. The maintainer is the only person with access; no other staff or contractors have any. Screening, terms and a sanctions process are not yet recorded for chk-personnel-security, including whether they apply to a one-person organization.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-PE-01": {
+      "statement": "Not yet evidenced. The system runs on GitHub's and the hosting provider's infrastructure, so physical protection of servers is theirs; the provider assurance behind that is not yet checked for chk-physical-provider. The maintainer works from home, which is not yet described for chk-physical-premises.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-SR-02": {
+      "statement": "Not yet evidenced. The system's dependencies are few (the Python standard library, pinned GitHub Actions) and no development is outsourced. A supply-chain risk plan is not yet written for chk-supply-chain-risk.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
     "BL-AC-01": {
       "statement": "The access list for the repository is one organization owner, the maintainer, and one installed GitHub App, Claude, through which Claude pushes working branches (AI-USE.md section 1). Reviewed on 2026-12-13, after the app was added; the review at the organization's creation on 2026-12-11 found the owner alone, with no outside collaborators or deploy keys. The published site can also be written by the FTP account the deploy uses, which is limited to the site's folder, and by the hosting account's holder, the maintainer; neither was part of this review, which covered GitHub only. No recurring review cadence is defined yet; the attestation expires 2027-06-30 to force the next one.",
       "responsible_role": "maintainer",

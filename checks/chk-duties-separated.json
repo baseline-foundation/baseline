@@ -1,0 +1,14 @@
+{
+  "id": "chk-duties-separated",
+  "title": "Conflicting duties are identified and separated, or the conflict is compensated",
+  "kind": "judgment",
+  "controls": [
+    "BL-AC-04"
+  ],
+  "question": "Are the duties that must be separated identified (for example writing and approving a change, requesting and granting access, operating a system and reviewing its logs), and is access set so that one person cannot perform both; where the organization is too small to separate them, is each conflict recorded with the control that compensates for it (such as an after-the-fact review by someone else)?",
+  "evidence": {
+    "expect": "The list of separated duties, how access enforces each separation (for example branch protection requiring another reviewer), and any conflict that remains with its compensating control.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-duties-separated.json"
+}
