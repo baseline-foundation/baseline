@@ -267,11 +267,16 @@ def _string_end(text: str, i: int) -> tuple:
     return n, interp
 
 
+HIDE = str.maketrans({":": "\x02", ",": "\x03", "=": "\x04", "\\": "\x05", "'": "\x06"})
+SHOW = str.maketrans({"\x02": ":", "\x03": ",", "\x04": "=", "\x05": "\\", "\x06": "'"})
+
+
 def mask_hcl(text: str) -> str:
-    """HCL with comments, heredocs and strings' interpolations blanked, and braces, brackets and
-    comment markers inside strings masked, so they count for nothing. A string with an
-    interpolation becomes "$___", which attr() reads as not literal. Same length and line breaks
-    as the input."""
+    """HCL with comments, heredocs and strings' interpolations blanked; inside a literal string,
+    braces and brackets are masked and the punctuation an attribute needs (: , = \\ ') is swapped
+    for control characters that _value() swaps back, so text in a string can never be read as an
+    attribute. A string with an interpolation becomes "$___", which attr() reads as not literal.
+    Same length and line breaks as the input."""
     out, i, n = [], 0, len(text)
     while i < n:
         c = text[i]
@@ -284,7 +289,7 @@ def mask_hcl(text: str) -> str:
                 if inner and inner[0] != "\n":
                     inner = "$" + inner[1:]
             else:
-                inner = re.sub(r"[{}\[\]]", "_", body)
+                inner = re.sub(r"[{}\[\]]", "_", body).translate(HIDE)
             out.append('"' + inner + ('"' if closed else ""))
             i = j
         elif c == "#" or text.startswith("//", i):
@@ -320,6 +325,8 @@ def repository_proof(s: dict, entry: dict):
     path, res = R.clean(proof["path"]), R.clean(proof["resource"])
     if "#" in path or "\\" in path:
         return "the proof path may not contain '#' or a backslash"
+    if any(p in VENDORED for p in path.split("/")[:-1]):
+        return "a vendored file is not the system's own configuration, so it cannot prove a setting"
     bad = committed.problem(path, allow_https=False)
     if bad:
         return f"proof {say(bad)}"
@@ -335,12 +342,26 @@ def repository_proof(s: dict, entry: dict):
         if typ != tf["resource"] or not name:
             return f"the proof resource must be {tf['resource']}.<name>, not {say(res)}"
         masked = mask_hcl(text)
-        for m, b0, b1, _ in blocks(masked, pairs(masked), resource_re((typ,))):
+        match = pairs(masked)
+        tops = top_level_opens(masked)
+        for m, b0, b1, _ in blocks(masked, match, resource_re((typ,))):
             if m.group(2) == name:
+                if b0 - 1 not in tops:
+                    return f"{say(res)} is not declared at the top level of {say(path)}"
+                flat = level(masked[b0:b1])
+                if re.search(r'(?:^|\n)[ \t]*(?:count|for_each)[ \t]*=', flat):
+                    return (f"{say(res)} has count or for_each, so whether it exists cannot be read; it cannot prove "
+                            f"a setting")
                 got = attr(masked[b0:b1], tf["attribute"])
                 break
         else:
             return f"{say(path)} has no {say(res)}"
+        if INDEX is not None:
+            for n in NAMES:
+                if re.search(r"(^|/)(override|[^/]*_override)\.(tf|tofu)(\.json)?$", n) and \
+                        os.path.dirname(n) == os.path.dirname(os.path.normpath(path)):
+                    return (f"{say(n)} may override {say(res)}, so its value cannot be read from {say(path)} alone; "
+                            f"record where it is set instead")
     elif low.endswith(JSON_FILES) and tf:
         typ, _, name = res.partition(".")
         try:
@@ -350,21 +371,30 @@ def repository_proof(s: dict, entry: dict):
         found = [r for t, n, r in tf_resources(doc, (tf["resource"],)) if t == typ and n == name]
         if not found:
             return f"{say(path)} has no {say(res)} of type {tf['resource']}"
+        if "count" in found[0] or "for_each" in found[0]:
+            return f"{say(res)} has count or for_each, so whether it exists cannot be read; it cannot prove a setting"
         got = json_int(found[0].get(tf["attribute"]))
     elif low.endswith((".json", ".template")) and cf:
         try:
             doc = json.loads(text, object_pairs_hook=R._no_duplicate_keys)
         except Exception:
             return f"{say(path)} could not be parsed as JSON"
-        r = (doc.get("Resources") or {}).get(res) if isinstance(doc, dict) and isinstance(doc.get("Resources"), dict) else None
+        if not isinstance(doc, dict) or "AWSTemplateFormatVersion" not in doc:
+            return f"{say(path)} is not a CloudFormation template (it has no AWSTemplateFormatVersion)"
+        r = doc.get("Resources", {}).get(res) if isinstance(doc.get("Resources"), dict) else None
         if not isinstance(r, dict) or r.get("Type") != cf["resource"]:
             return f"{say(path)} has no {cf['resource']} named {say(res)}"
+        if "Condition" in r:
+            return f"{say(res)} has a Condition, so whether it exists cannot be read; it cannot prove a setting"
         props = r.get("Properties") if isinstance(r.get("Properties"), dict) else {}
         got = json_int(props.get(cf["property"]))
     else:
         kinds = [x for x in (tf and "Terraform or OpenTofu (HCL or JSON)", cf and "CloudFormation JSON") if x]
         return f"this setting can be proven only by {' or '.join(kinds)}, not by {say(path)}"
     value = entry.get("value")
+    if got is None:
+        zero = s["test"].get("zero_means")
+        return (f"{say(res)} does not set it" + (f" (which means {zero}; record 0)" if zero else ""))
     if got == "nonliteral":
         return f"{say(res)} sets it from a variable or expression, which the check cannot read"
     if got != value or type(got) is not type(value):
@@ -374,96 +404,135 @@ def repository_proof(s: dict, entry: dict):
 
 # ---------------------------------------------------------------- infrastructure code
 
+class GitFailed(Exception):
+    pass
+
+
 def git_out(*args, data=None):
+    """git's output, or None if it fails; a call that would outlast the time left raises OutOfTime."""
+    left = BUDGET_SECONDS - (time.monotonic() - START)
+    if left <= 0:
+        raise OutOfTime
     try:
         r = subprocess.run(["git", "-c", "core.quotePath=false", "-c", "core.fsmonitor=false", *args],
-                           input=data, capture_output=True, timeout=60)
+                           input=data, capture_output=True, timeout=max(1.0, left))
+    except subprocess.TimeoutExpired:
+        raise OutOfTime
     except (OSError, subprocess.SubprocessError):
         return None
     return r.stdout if r.returncode == 0 else None
 
 
 def index_entries():
-    """{path: (mode, blob)} for every file committed at HEAD (paths from the working directory),
-    or None if git cannot say. The commit, not the index or the work tree, is what is read."""
-    out = git_out("ls-tree", "-r", "-z", "HEAD")
+    """{path: (mode, blob, size)} for every file committed at HEAD (paths from the working
+    directory), or None if git cannot say. The commit, not the index or the work tree, is read."""
+    out = git_out("ls-tree", "-r", "-l", "-z", "HEAD")
     if out is None:
         return None
     entries = {}
     for rec in out.decode("utf-8", "replace").split("\0"):
-        m = re.match(r"(\d+) blob ([0-9a-f]+)\t(.*)", rec, re.S)
-        if m:
-            entries[m.group(3)] = (m.group(1), m.group(2))
+        m = re.match(r"(\d+) blob ([0-9a-f]+) +(\S+)\t(.*)", rec, re.S)
+        if m:   # a size git cannot give (BAD: the object is missing) is read, and fails to read, below
+            size = int(m.group(3)) if m.group(3).isdigit() else 0
+            entries[m.group(4)] = (m.group(1), m.group(2), size)
     return entries
 
 
-INDEX = index_entries()
+try:
+    INDEX = index_entries()
+except OutOfTime:
+    INDEX = None
 NAMES = None if INDEX is None else sorted(INDEX)
 skipped_vendored = 0
-_blobs: dict = {}
+CHUNK_BYTES = 64 * 1024 * 1024
+FAILED = "\0failed"
 
 
-def load_blobs(shas):
-    """Read many blobs through one git cat-file --batch."""
-    want = [x for x in dict.fromkeys(shas) if x not in _blobs]
+def load_blobs(shas: list) -> dict:
+    """{sha: text or FAILED} for blobs of at most R.MAX_BYTES, read through one git cat-file --batch.
+    A blob git cannot give is FAILED, never treated as empty."""
+    want = list(dict.fromkeys(shas))
     if not want:
-        return
+        return {}
     out = git_out("cat-file", "--batch", data=("\n".join(want) + "\n").encode())
     if out is None:
-        for x in want:
-            _blobs[x] = None
-        return
-    i = 0
+        return {x: FAILED for x in want}
+    got, i = {}, 0
     for x in want:
         nl = out.find(b"\n", i)
+        if nl < 0:
+            got[x] = FAILED
+            continue
         head = out[i:nl].split()
         if len(head) < 3 or head[1] != b"blob":
-            _blobs[x] = None
+            got[x] = FAILED
             i = nl + 1
             continue
         size = int(head[2])
-        body = out[nl + 1:nl + 1 + size]
-        _blobs[x] = None if size > R.MAX_BYTES else body.decode("utf-8-sig", "replace")
+        got[x] = out[nl + 1:nl + 1 + size].decode("utf-8-sig", "replace")
         i = nl + 1 + size + 1
-
-
-def blob(sha: str):
-    if sha not in _blobs:
-        load_blobs([sha])
-    return _blobs[sha]
+    return got
 
 
 def tracked(suffixes):
-    """Tracked infrastructure files with these suffixes, as (name, text), read from the index. A
-    tracked symlink is followed to the tracked file it names; one that leaves the repository or
-    names nothing tracked is reported as not read."""
+    """Committed infrastructure files with these suffixes, as (name, text), read from HEAD in chunks
+    so memory stays bounded. A tracked symlink is followed to the tracked file it names; one that
+    leaves the repository or names nothing tracked is reported as not read. Vendored files are
+    skipped before they are read. A file git cannot read makes the result inconclusive."""
     global skipped_vendored
     if INDEX is None:
-        return []
-    keep, cands = [], [n for n in NAMES if n.lower().endswith(suffixes)]
-    load_blobs([INDEX[n][1] for n in cands])
-    for n in cands:
-        tick()
-        parts = n.split("/")
-        if any(p in VENDORED for p in parts[:-1]):
+        return
+    plan = []
+    for n in NAMES:
+        if not n.lower().endswith(suffixes):
+            continue
+        if any(p in VENDORED for p in n.split("/")[:-1]):
             skipped_vendored += 1
             continue
-        mode, sha = INDEX[n]
+        mode, sha, size = INDEX[n]
         if mode == "120000":
-            target = blob(sha) or ""
+            link = load_blobs([sha]).get(sha)
+            target = "" if link in (None, FAILED) else link
             dest = os.path.normpath(os.path.join(os.path.dirname(n), target)).replace(os.sep, "/")
-            if target.startswith("/") or dest.startswith("../") or dest not in INDEX or INDEX[dest][0] == "120000":
+            if not target or target.startswith("/") or dest.startswith("../") or dest not in INDEX \
+                    or INDEX[dest][0] == "120000":
                 UNREAD.append(f"{n}: a symlink to something outside the tracked files")
                 continue
-            mode, sha = INDEX[dest]
+            mode, sha, size = INDEX[dest]
         if mode not in ("100644", "100755"):
             continue
-        text = blob(sha)
-        if text is None:
-            UNREAD.append(f"{n}: too large to read")
+        if size > R.MAX_BYTES:
+            UNREAD.append(f"{n}: larger than {R.MAX_BYTES // (1024 * 1024)} MB, so not read")
             continue
-        keep.append((n, text))
-    return keep
+        plan.append((n, sha, size))
+    chunk, total = [], 0
+    for item in plan + [None]:
+        if item is not None and (total + item[2] <= CHUNK_BYTES or not chunk):
+            chunk.append(item); total += item[2]
+            continue
+        texts = load_blobs([sha for _, sha, _ in chunk])
+        for n, sha, _ in chunk:
+            tick()
+            text = texts.get(sha, FAILED)
+            if text is FAILED or text == FAILED:
+                committed.pending.append(f"{n} (git could not read it as committed)")
+                continue
+            yield n, text
+        texts = None
+        chunk, total = ([item], item[2]) if item is not None else ([], 0)
+
+
+def top_level_opens(masked: str) -> set:
+    """Positions of the braces that open a top-level block."""
+    tops, depth = set(), 0
+    for i, c in enumerate(masked):
+        if c == "{":
+            if depth == 0:
+                tops.add(i)
+            depth += 1
+        elif c == "}":
+            depth = max(0, depth - 1)
+    return tops
 
 
 def pairs(masked: str) -> dict:
@@ -483,11 +552,11 @@ unclosed = [0]
 
 def line_of(masked: str, pos: int) -> int:
     import bisect
-    key = id(masked)
-    if key not in _lines_cache:
+    if _lines_cache.get("text") is not masked:
         _lines_cache.clear()
-        _lines_cache[key] = [i for i, c in enumerate(masked) if c == "\n"]
-    return bisect.bisect_right(_lines_cache[key], pos) + 1
+        _lines_cache["text"] = masked
+        _lines_cache["nl"] = [i for i, c in enumerate(masked) if c == "\n"]
+    return bisect.bisect_right(_lines_cache["nl"], pos) + 1
 
 
 def blocks(masked: str, match: dict, pattern: str, start=0, end=None):
@@ -526,6 +595,8 @@ def level(body: str) -> str:
 
 def _value(v: str):
     v = v.strip().rstrip(",").strip()
+    if re.fullmatch(r'"-?\d+"', v):
+        return int(v.strip('"'))
     if v in ("true", "false"):
         return v == "true"
     if re.fullmatch(r"-?\d+", v):
@@ -534,12 +605,10 @@ def _value(v: str):
         return int(v.strip('"'))
     if re.fullmatch(r'"[^"]*"', v):
         x = v[1:-1]
-        return "nonliteral" if x.startswith("$") else x
+        return "nonliteral" if x.startswith("$") else x.translate(SHOW)
     if v.startswith("["):
         items = [x.strip() for x in v[1:-1].replace("\n", ",").split(",") if x.strip()]
-        if all(re.fullmatch(r'"[^"$]*"', x) for x in items):
-            return [x[1:-1] for x in items]
-        return "nonliteral"
+        return [x[1:-1].translate(SHOW) if re.fullmatch(r'"[^"$]*"', x) else "nonliteral" for x in items]
     return "nonliteral"
 
 
@@ -588,13 +657,17 @@ def is_world(cidrs) -> bool:
                for k, v in nets.items() if v)
 
 
+UDP_ADMIN_PORTS = {69, 161, 623}   # TFTP, SNMP, IPMI
+
+
 def open_to_world(lo, hi, proto) -> bool:
     p = str(proto).strip().lower()
     if p in ("icmp", "1", "icmpv6", "58"):
         return False
     if not isinstance(lo, int) or not isinstance(hi, int):
         return False
-    return any(lo <= port <= hi for port in ADMIN_PORTS)
+    ports = UDP_ADMIN_PORTS if p in ("udp", "17") else ADMIN_PORTS
+    return any(lo <= port <= hi for port in ports)
 
 
 def judge_rule(rule: dict, where: str, found: list, unread: list):
@@ -635,7 +708,10 @@ def hcl_rule(body: str) -> dict:
             "protocol": "" if proto is None else proto, "cidrs": cidrs}
 
 
-SG_TYPES = ("aws_security_group", "aws_security_group_rule", "aws_vpc_security_group_ingress_rule")
+SG_TYPES = ("aws_security_group", "aws_default_security_group", "aws_security_group_rule",
+            "aws_vpc_security_group_ingress_rule")
+OTHER_FIREWALLS = re.compile(r'\bresource\s+"?([a-z0-9]+_[\w]*(?:firewall|security_group|security_list|security_rule|'
+                             r'network_acl|nsg)[\w]*)"?\s+"?([\w-]+)"?')
 HCL_FILES = (".tf", ".tofu")
 JSON_FILES = (".tf.json", ".tofu.json")
 
@@ -651,7 +727,7 @@ def scan_terraform_boundary(found, unread):
         for m, b0, b1, line in blocks(masked, match, resource_re(SG_TYPES)):
             typ, name, body = m.group(1), m.group(2), masked[b0:b1]
             where = f"{f} line {line} ({typ} {name})"
-            if typ == "aws_security_group":
+            if typ in ("aws_security_group", "aws_default_security_group"):
                 for _, s0, s1, _ in blocks(masked, match, r"\bingress\s*\{", b0, b1):
                     judge_rule(hcl_rule(masked[s0:s1]), where, found, unread)
                 for _ in blocks(masked, match, r'\bdynamic\s+"?ingress"?\s*\{', b0, b1):
@@ -661,6 +737,9 @@ def scan_terraform_boundary(found, unread):
                 if lm:
                     lo = b0 + lm.end()
                     if masked.startswith("[", lo):
+                        inner = masked[lo + 1:match.get(lo, b1)]
+                        if re.search(r"(?:^|,)\s*[A-Za-z_]", level(inner.replace("[", " ").replace("]", " "))):
+                            unread.append(f"{where}: an ingress list element that is a reference, not an object")
                         for _, s0, s1, _ in blocks(masked, match, r"\{", lo, match.get(lo, b1)):
                             r = hcl_rule(masked[s0:s1])
                             if masked[s0:s1].strip() and not r["cidrs"] and r["from_port"] is None:
@@ -678,11 +757,22 @@ def scan_terraform_boundary(found, unread):
                 judge_rule(hcl_rule(body), where, found, unread)
         if re.search(r'\bmodule\s+"?[\w-]+"?\s*\{', masked) and re.search(r"(?i)security.?group|ingress", raw):
             unread.append(f"{f}: security groups made by a module")
+        for m in OTHER_FIREWALLS.finditer(masked):
+            if m.group(1) not in SG_TYPES:
+                unread.append(f"{f} line {line_of(masked, m.start())} ({m.group(1)} {m.group(2)}): a firewall this check "
+                              f"does not read")
     for f, doc in tf_json():
+        for top in objs(doc):
+            for res in objs(top.get("resource")):
+                for typ in res:
+                    if typ not in SG_TYPES and OTHER_FIREWALLS.match(f'resource "{typ}" "x"'):
+                        unread.append(f"{f} ({typ}): a firewall this check does not read")
         for typ, name, r in tf_resources(doc, SG_TYPES):
             where = f"{f} ({typ} {name})"
-            if typ == "aws_security_group":
+            if typ in ("aws_security_group", "aws_default_security_group"):
                 rules = r.get("ingress")
+                if isinstance(rules, dict):
+                    rules = [rules]
             elif typ == "aws_security_group_rule":
                 t = r.get("type")
                 if isinstance(t, str) and "${" in t:
@@ -692,9 +782,11 @@ def scan_terraform_boundary(found, unread):
                 rules = [r]
             if isinstance(rules, str):
                 unread.append(f"{where}: ingress set from an expression"); continue
-            for rule in rules if isinstance(rules, list) else []:
+            if rules is not None and not isinstance(rules, list):
+                unread.append(f"{where}: ingress is not a list of rules"); continue
+            for rule in rules or []:
                 if not isinstance(rule, dict):
-                    continue
+                    unread.append(f"{where}: an ingress rule that is not an object"); continue
                 raw_cidrs, bad = [], False
                 for k in ("cidr_blocks", "ipv6_cidr_blocks"):
                     v = rule.get(k)
@@ -733,7 +825,7 @@ def objs(x) -> list:
 def tf_json():
     for f, raw in tracked(JSON_FILES):
         tick()
-        if '"resource"' not in raw:
+        if '"resource"' not in raw and "\\u" not in raw:
             continue
         try:
             doc = json.loads(raw, object_pairs_hook=R._no_duplicate_keys)
@@ -778,7 +870,7 @@ def cfn_documents(want: str, unread):
         if f.lower().endswith(JSON_FILES):
             continue
         tick()
-        if '"Resources"' not in raw and "AWSTemplateFormatVersion" not in raw:
+        if '"Resources"' not in raw and "AWSTemplateFormatVersion" not in raw and "\\u" not in raw:
             continue
         try:
             doc = json.loads(raw, object_pairs_hook=R._no_duplicate_keys)

@@ -43,8 +43,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-25T12:57:49Z",
-     "endTimeUtc": "2026-12-25T12:57:50Z"
+     "startTimeUtc": "2026-12-25T13:34:01Z",
+     "endTimeUtc": "2026-12-25T13:34:03Z"
     }
    ],
    "results": [
@@ -873,7 +873,7 @@
          "uri": "tools/checks/security_settings.py"
         },
         "region": {
-         "startLine": 379
+         "startLine": 417
         }
        }
       }
@@ -902,7 +902,7 @@
          "uri": "tools/checks/security_settings.py"
         },
         "region": {
-         "startLine": 379
+         "startLine": 417
         }
        }
       }
@@ -5037,6 +5037,64 @@
      ]
     },
     {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 261
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "47e93ac5509651c3bdf73fd3c571f7ce"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 261
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "ab811d4548c7afa180ec581ff0fcdb2a"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
      "ruleId": "B105",
      "level": "note",
      "message": {
@@ -5049,7 +5107,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 302
+         "startLine": 312
         }
        }
       }
@@ -5078,7 +5136,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 469
+         "startLine": 479
         }
        }
       }
@@ -5107,7 +5165,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 469
+         "startLine": 479
         }
        }
       }
@@ -5136,7 +5194,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 470
+         "startLine": 480
         }
        }
       }
@@ -5165,7 +5223,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 470
+         "startLine": 480
         }
        }
       }
@@ -5194,7 +5252,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 503
+         "startLine": 513
         }
        }
       }
@@ -5223,7 +5281,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 503
+         "startLine": 513
         }
        }
       }
@@ -5252,7 +5310,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 508
+         "startLine": 518
         }
        }
       }
@@ -5281,7 +5339,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 508
+         "startLine": 518
         }
        }
       }
@@ -5310,7 +5368,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 546
+         "startLine": 611
         }
        }
       }
@@ -5339,7 +5397,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 546
+         "startLine": 611
         }
        }
       }
@@ -5368,7 +5426,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 576
+         "startLine": 641
         }
        }
       }
@@ -5397,7 +5455,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 576
+         "startLine": 641
         }
        }
       }
@@ -5426,7 +5484,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 578
+         "startLine": 643
         }
        }
       }
@@ -5455,7 +5513,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 694
+         "startLine": 759
         }
        }
       }
@@ -5484,7 +5542,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 694
+         "startLine": 759
         }
        }
       }
@@ -5792,7 +5850,7 @@
     }
    ],
    "properties": {
-    "configDigest": "9c1c976002c91a35610d6ed3d6a1be8f1bd10d99b547944594d0e4e4d9c9ecdf"
+    "configDigest": "1f53dff81b2c05e2db23fb87811d8c889195973647ed8e83c302ac00c8c7384f"
    }
   },
   {
@@ -5816,8 +5874,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-25T12:57:50Z",
-     "endTimeUtc": "2026-12-25T12:57:51Z"
+     "startTimeUtc": "2026-12-25T13:34:03Z",
+     "endTimeUtc": "2026-12-25T13:34:04Z"
     }
    ],
    "results": [
@@ -5939,7 +5997,7 @@
     }
    ],
    "properties": {
-    "configDigest": "9c1c976002c91a35610d6ed3d6a1be8f1bd10d99b547944594d0e4e4d9c9ecdf"
+    "configDigest": "1f53dff81b2c05e2db23fb87811d8c889195973647ed8e83c302ac00c8c7384f"
    }
   }
  ]

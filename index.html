@@ -207,6 +207,14 @@
   .cell:hover::after{width:100%}
   .cell h3{font-size:21px;margin:14px 0 12px;letter-spacing:-.01em}
   .cell p{margin:0;font-size:16px;color:var(--ink-soft);line-height:1.6}
+  .cell p.status{
+    margin-top:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-mute);line-height:1.9;
+  }
+  .cell p.status b{color:var(--verify);font-weight:700}
+  .cell p.status.wip b{color:var(--bronze)}
+  .cell p.status a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+  .cell p.status a:hover{color:var(--ink);border-bottom-color:var(--ink)}
   .cell .tag{
     display:inline-block;margin-top:18px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
     text-transform:uppercase;color:var(--ink-mute);border:1px solid var(--rule);padding:4px 8px;
@@ -535,37 +543,43 @@
         <div class="cell rv">
           <span class="num">01</span>
           <h3>Baseline Foundation</h3>
-          <p>Nonprofit, neutral steward. Owns the spec, the control crosswalk, and the open-source reference tooling. Accepts donations; no fiscal requirement to use the methodology.</p>
-          <span class="tag">Nonprofit steward</span>
+          <p>Independent, neutral steward. Owns the spec, the control crosswalk, and the open-source reference tooling. Nothing is paid to use the methodology.</p>
+          <p class="status"><b>Live</b> · Questions? <a href="mailto:hello@thebaselinefoundation.org">Contact us</a></p>
+          <span class="tag">Independent steward</span>
         </div>
         <div class="cell rv">
           <span class="num">02</span>
           <h3>Baseline Protocol</h3>
-          <p>The published, open methodology — how a system's applicable controls are resolved, what qualifies as a valid artifact, and how generated policy routes to the accountable role for approval.</p>
+          <p>The published, open methodology — how a system's applicable controls are resolved, what qualifies as a valid artifact, and which accountable role must approve each decision.</p>
+          <p class="status"><b>Live</b> · <a href="/spec/baseline-protocol-v0.1.md">Read the spec</a></p>
           <span class="tag">Open spec</span>
         </div>
         <div class="cell rv">
           <span class="num">03</span>
           <h3>Baseline Core</h3>
-          <p>Free, open-source reference implementation of the Protocol — the crosswalk resolver, artifact generator, and policy workflow engine. Transparent by design; runnable by anyone.</p>
+          <p>Free, open-source reference implementation of the Protocol — the crosswalk resolver, the check registry and validator, and the artifact generator. Transparent by design; runnable by anyone.</p>
+          <p class="status"><b>Live</b> · <a href="#adopt">Get the toolkit</a></p>
           <span class="tag">Open source</span>
         </div>
         <div class="cell rv">
           <span class="num">04</span>
           <h3>Baseline Cloud</h3>
-          <p>Commercial hosted service. Executes and reports validation from infrastructure the assessed company doesn't control — the structural basis for an independence claim. Funds the Foundation.</p>
+          <p>Commercial hosted service. Executes and reports validation from infrastructure the assessed company doesn't control — the structural basis for an independence claim. Planned to fund the Foundation.</p>
+          <p class="status wip"><b>In development</b> · <a href="/pricing/#design-partner">Request early access</a></p>
           <span class="tag">Commercial</span>
         </div>
         <div class="cell rv">
           <span class="num">05</span>
           <h3>Baseline Registry</h3>
-          <p>Public, checkable record of verification status — the reference point insurers, agencies, and buyers look up instead of running their own process. <a class="site-link" href="/registry/">Open the Registry</a>.</p>
+          <p>Public, checkable record of verification status — the reference point insurers, agencies, and buyers look up instead of running their own process. </p>
+          <p class="status"><b>Live</b> · <a href="/registry/">Open the Registry</a></p>
           <span class="tag">Public record</span>
         </div>
         <div class="cell rv">
           <span class="num">06</span>
           <h3>Baseline Partner Network</h3>
           <p>Independent 3PAOs and licensed assessors, signing off on the specific subset of controls that legally still require a human opinion — narrowed over time, not eliminated by decree.</p>
+          <p class="status wip"><b>Forming</b> · Assessors: <a href="mailto:hello@thebaselinefoundation.org?subject=Partner%20Network">apply to join</a></p>
           <span class="tag">Human assessors</span>
         </div>
       </div>

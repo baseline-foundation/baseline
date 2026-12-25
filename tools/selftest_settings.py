@@ -254,6 +254,15 @@ rc, _ = run(repo(rec), "BL-AU-03")
 ok("a reviewed_at in the future fails", rc == 1)
 
 # --- proof in the repository ---------------------------------------------------------------------------
+INSTRING = ('resource "aws_cloudwatch_log_group" "a" {\n  name = "x, retention_in_days = 400, y"\n'
+            '  retention_in_days = 1\n}\n')
+def lost_blob_repo():
+    d = repo(full_record(), files={"infra/sg.tf": sg(22, 22)})
+    sha = subprocess.run(["git", "rev-parse", "HEAD:infra/sg.tf"], cwd=d, capture_output=True, text=True).stdout.strip()
+    os.remove(os.path.join(d, ".git", "objects", sha[:2], sha[2:]))
+    return d
+
+
 inrepo = lambda path, res, v=2190: {"value": v, "where": "repository", "proof": {"path": path, "resource": res}}
 LG = 'resource "aws_cloudwatch_log_group" "a" {\n  name = "app"\n  retention_in_days = %s\n}\n'
 tf = {"infra/logs.tf": LG % "0"}
@@ -290,7 +299,8 @@ for label, path, body in [
 tfj = {"resource": {"aws_cloudwatch_log_group": {"a": {"retention_in_days": 400}}}}
 rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("logs.tf.json", "aws_cloudwatch_log_group.a", 400), files={"logs.tf.json": tfj})
 ok("proof by a Terraform JSON resource passes", rc == 0)
-cfp = {"Resources": {"Logs": {"Type": "AWS::Logs::LogGroup", "Properties": {"RetentionInDays": 400}}}}
+cfp = {"AWSTemplateFormatVersion": "2010-09-09",
+       "Resources": {"Logs": {"Type": "AWS::Logs::LogGroup", "Properties": {"RetentionInDays": 400}}}}
 rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("stack.json", "Logs", 400), files={"stack.json": cfp})
 ok("proof by a CloudFormation resource passes", rc == 0)
 rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("stack.json", "Other", 400), files={"stack.json": cfp})
@@ -519,6 +529,61 @@ ok("a recovery time of 0 (no interruption) passes", rc == 0)
 rec = full_record()
 rc, out = run(repo(rec), "BL-SI-04", {**NO_EPHI, "email.org_operated": False})
 ok("a control none of whose settings applies says so", rc == 0 and "none of BL-SI-04's settings applies" in out, out[:300])
+rc, out = one("BL-AU-03", "logs.retention_days", inrepo("infra/l.tf", "aws_cloudwatch_log_group.a", 400),
+              files={"infra/l.tf": INSTRING})
+ok("an attribute written inside a string cannot prove a setting", rc == 1, out[:300])
+rc, out = run(repo(full_record(), files={"infra/l.tf": INSTRING}), "BL-AU-03")
+ok("an attribute written inside a string does not hide a short log group", rc == 1 and "1 days" in out, out[:300])
+for label, extra in [("a protocol written in a description", '    description = "SSH, protocol = icmp, legacy"\n'),
+                     ("addresses written in a description", '    description = "x, cidr_blocks = [\\"10.0.0.0/8\\"], y"\n')]:
+    body = sg(22, 22).replace("  ingress {\n", "  ingress {\n" + extra, 1)
+    rc, out = run(repo(full_record(), files={"main.tf": body}), "BL-SC-03")
+    ok(f"{label} does not hide an open rule", rc == 1 and "administrative port" in out, out[:300])
+egress_text = ('resource "aws_security_group_rule" "r" {\n  description = "a, type = egress"\n  type = "ingress"\n'
+               '  from_port = 22\n  to_port = 22\n  protocol = "tcp"\n  cidr_blocks = ["0.0.0.0/0"]\n}\n')
+rc, out = run(repo(full_record(), files={"main.tf": egress_text}), "BL-SC-03")
+ok("a direction written in a description does not hide an ingress rule", rc == 1, out[:300])
+rc, out = run(repo(full_record(), files={"main.tf": sg(22, 22, cidr='"0.0.0.0/0", var.office')}), "BL-SC-03")
+ok("one variable in an address list does not hide a literal open entry", rc == 1 and "administrative port" in out, out[:300])
+rc, out = run(repo(full_record(), files={"main.tf": sg(22, 22).replace('"aws_security_group"', '"aws_default_security_group"')}), "BL-SC-03")
+ok("the default security group is read", rc == 1 and "administrative port" in out, out[:300])
+gfw = 'resource "google_compute_firewall" "ssh" {\n  source_ranges = ["0.0.0.0/0"]\n}\n'
+rc, out = run(repo(full_record(), files={"main.tf": gfw}), "BL-SC-03")
+ok("another provider's firewall is named as not read", rc == 0 and "google_compute_firewall" in out and "does not read" in out, out[:300])
+esc2 = ('{"AWSTemplateFormatVersion": "2010-09-09", "\\u0052esources": {"SG": {"Type": "AWS::EC2::SecurityGroup", '
+        '"Properties": {"SecurityGroupIngress": [{"IpProtocol": "tcp", "FromPort": 22, "ToPort": 22, "CidrIp": "0.0.0.0/0"}]}}}}')
+rc, out = run(repo(full_record(), files={"stack.json": esc2.replace('"AWSTemplateFormatVersion": "2010-09-09", ', "")}), "BL-SC-03")
+ok("a CloudFormation key written with escapes is read", rc == 1, out[:300])
+tfesc = '{"\\u0072esource": {"aws_security_group": {"j": {"ingress": [{"from_port": 22, "to_port": 22, "protocol": "tcp", "cidr_blocks": ["0.0.0.0/0"]}]}}}}'
+rc, out = run(repo(full_record(), files={"main.tf.json": tfesc}), "BL-SC-03")
+ok("a Terraform JSON key written with escapes is read", rc == 1, out[:300])
+rc, out = run(repo(full_record(), files={"main.tf": sg(10000, 20000, proto='"udp"')}), "BL-SC-03")
+ok("UDP media ports open to the internet are not administrative", rc == 0, out[:300])
+rc, out = run(repo(full_record(), files={"main.tf": sg(161, 161, proto='"udp"')}), "BL-SC-03")
+ok("SNMP over UDP open to the internet fails", rc == 1, out[:300])
+rc, out = run(repo(full_record(), files={"main.tf": 'resource "aws_security_group" "r" {\n  ingress = [local.rule]\n}\n'}), "BL-SC-03")
+ok("an ingress list element that is a reference is named as not read", rc == 0 and "reference" in out, out[:300])
+tfd = {"resource": {"aws_security_group": {"j": {"ingress": {"from_port": 22, "to_port": 22, "protocol": "tcp",
+                                                              "cidr_blocks": ["0.0.0.0/0"]}}}}}
+rc, out = run(repo(full_record(), files={"main.tf.json": tfd}), "BL-SC-03")
+ok("Terraform JSON ingress given as one object is read", rc == 1, out[:300])
+rc, out = run(lost_blob_repo(), "BL-SC-03")
+ok("a committed file git cannot read makes the result inconclusive, never a pass", rc == 2 and "could not read" in out, out[:300])
+for label, path, body, res in [
+        ("count = 0", "infra/l.tf", 'resource "aws_cloudwatch_log_group" "a" {\n  count = 0\n  retention_in_days = 400\n}\n', "aws_cloudwatch_log_group.a"),
+        ("for_each", "infra/l.tf", 'resource "aws_cloudwatch_log_group" "a" {\n  for_each = var.x\n  retention_in_days = 400\n}\n', "aws_cloudwatch_log_group.a"),
+        ("a nested header", "infra/l.tf", 'locals {\n  resource "aws_cloudwatch_log_group" "a" {\n    retention_in_days = 400\n  }\n}\n', "aws_cloudwatch_log_group.a"),
+        ("a vendored file", "vendor/m/l.tf", LG % "400", "aws_cloudwatch_log_group.a"),
+        ("a template without AWSTemplateFormatVersion", "package.json", {"Resources": {"L": {"Type": "AWS::Logs::LogGroup", "Properties": {"RetentionInDays": 400}}}}, "L"),
+        ("a Condition", "stack.json", {"AWSTemplateFormatVersion": "2010-09-09", "Resources": {"L": {"Type": "AWS::Logs::LogGroup", "Condition": "C", "Properties": {"RetentionInDays": 400}}}}, "L")]:
+    rc, out = one("BL-AU-03", "logs.retention_days", inrepo(path, res, 400), files={path: body})
+    ok(f"a resource with {label} cannot prove a setting", rc == 1, out[:300])
+rc, out = one("BL-AU-03", "logs.retention_days", inrepo("infra/l.tf", "aws_cloudwatch_log_group.a", 400),
+              files={"infra/l.tf": LG % "400", "infra/override.tf": LG % "1"})
+ok("a resource an override file may change cannot prove a setting", rc == 1 and "override" in out, out[:300])
+rc, out = one("BL-AU-03", "logs.retention_days", inrepo("infra/l.tf", "aws_cloudwatch_log_group.a", 400),
+              files={"infra/l.tf": 'resource "aws_cloudwatch_log_group" "a" {\n  name = "x"\n}\n'})
+ok("a resource that does not set the attribute says what that means", rc == 1 and "record 0" in out, out[:300])
 big = 'resource "aws_security_group" "x" {\n' + "  ingress {\n" * 30000
 t0 = __import__("time").monotonic()
 rc, _ = run(repo(full_record(), files={"main.tf": big}), "BL-SC-03")
@@ -700,6 +765,27 @@ def case_partial(home):
     return run(repo(full_record(), files={"main.tf": body}), "BL-SC-03", NO_EPHI, home)[0] == 1
 
 
+
+
+def case_instring(home):
+    return run(repo(full_record(**{"logs.retention_days": inrepo("infra/l.tf", "aws_cloudwatch_log_group.a", 400)}),
+                    files={"infra/l.tf": INSTRING}), "BL-AU-03", NO_EPHI, home)[0] == 1
+
+
+def case_lost_blob(home):
+    return run(lost_blob_repo(), "BL-SC-03", NO_EPHI, home)[0] != 0
+
+
+def case_udp(home):
+    return run(repo(full_record(), files={"main.tf": sg(10000, 20000, proto='"udp"')}), "BL-SC-03", NO_EPHI, home)[0] == 0
+
+
+def case_count(home):
+    body = 'resource "aws_cloudwatch_log_group" "a" {\n  count = 0\n  retention_in_days = 400\n}\n'
+    return run(repo(full_record(**{"logs.retention_days": inrepo("infra/l.tf", "aws_cloudwatch_log_group.a", 400)}),
+                    files={"infra/l.tf": body}), "BL-AU-03", NO_EPHI, home)[0] == 1
+
+
 def case_split(home):
     return run(repo(full_record(), files={"main.tf": sg(22, 22, cidr='"0.0.0.0/1", "128.0.0.0/1"')}), "BL-SC-03",
                NO_EPHI, home)[0] == 1
@@ -766,17 +852,24 @@ MUTATIONS = [
     ("an unknown fact rules a setting out", "    if applies is False:\n", "    if applies is not True:\n", case_unknown_applies),
     ("an all-protocol rule is not open", '        if p in ("-1", "all"):\n            found.append(', '        if False:\n            found.append(', case_proto),
     ("comments are read as code", '        elif c == "#" or text.startswith("//", i):\n', "        elif False:\n", case_comment),
-    ("braces in strings count", '                inner = re.sub(r"[{}\\[\\]]", "_", body)\n', "                inner = body\n", case_strings),
+    ("text in strings is read as attributes", '                inner = re.sub(r"[{}\\[\\]]", "_", body).translate(HIDE)\n',
+     '                inner = re.sub(r"[{}\\[\\]]", "_", body)\n', case_instring),
     ("an escaped $${ opens an interpolation", '        if text.startswith(("$${", "%%{"), j):     # an escaped, literal ${ or %{\n',
      "        if False:\n", case_escape),
-    ("the index is read instead of the commit", '    out = git_out("ls-tree", "-r", "-z", "HEAD")\n',
+    ("the index is read instead of the commit", '    out = git_out("ls-tree", "-r", "-l", "-z", "HEAD")\n',
      '    out = git_out("ls-files", "-s", "-z")\n', case_staged),
     ("a variable beside a literal range hides it", '    if is_world(literal):\n', '    if is_world(literal) and not some_unread:\n', case_partial),
     ("split ranges are not added up", "    return any(sum(x.num_addresses for x in ipaddress.collapse_addresses(v)) >= WORLD[k]\n",
      "    return any(any(x.prefixlen == 0 for x in v)\n", case_split),
     ("nested attributes are read", "    flat = level(body)\n    m = re.search(", "    flat = body\n    m = re.search(", case_decoy),
-    ("the work tree is read instead of the index", "        text = blob(sha)\n",
-     "        text = open(n).read() if os.path.isfile(n) else None\n", case_missing),
+    ("the work tree is read instead of the commit", "            text = texts.get(sha, FAILED)\n",
+     "            text = open(n).read() if os.path.isfile(n) else FAILED\n", case_missing),
+    ("a blob git cannot read is skipped", '                committed.pending.append(f"{n} (git could not read it as committed)")\n',
+     "                pass\n", case_lost_blob),
+    ("UDP and TCP admin ports are the same", "    ports = UDP_ADMIN_PORTS if p in (\"udp\", \"17\") else ADMIN_PORTS\n",
+     "    ports = ADMIN_PORTS\n", case_udp),
+    ("a counted resource can prove", "                if re.search(r'(?:^|\\n)[ \\t]*(?:count|for_each)[ \\t]*=', flat):\n",
+     "                if False:\n", case_count),
     ("report text keeps line separators", '    t = re.sub(r"[\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]+", " ", str(x))\n',
      '    t = re.sub(r"[\\x00-\\x1f\\x7f]+", " ", str(x))\n', case_say),
     ("a setting every system needs can be declared not applicable", '        if expr == "always" or applies is True:\n',
