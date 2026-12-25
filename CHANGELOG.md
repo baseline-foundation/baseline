@@ -11,34 +11,63 @@ an attacker where to look. From this release an organization's entry is sealed, 
 count is public.
 
 - **Sealed entries.** `tools/registry_entry.py artifact.json --unlisted` writes
-  `baseline-registry-entry.json`: the entry (tier, run and registration dates, protocol and
-  crosswalk versions, executor type, result counts, the artifact's SHA-256; no organization,
-  system, boundary or framework, `registry/unlisted.schema.json`) encrypted with keys derived
-  from a new random registry ID (`blr-u-` and 32 hexadecimal characters). The tool shows the
-  ID once, on the terminal, and refuses to run in CI unless told otherwise, so it does not
-  land in a log. The seal (format `baseline-registry-sealed-v1`) uses HMAC-SHA256 only: a
-  PRF in counter mode and encrypt-then-MAC with independent keys, a fresh nonce per seal, and
-  the plaintext padded to 2048 bytes so every entry is the same size. The toolkit stays
-  standard-library only.
-- **What is public.** `registry/unlisted.json` holds the sealed blobs under names derived from
-  their IDs, and `registry/index.json` gives `systems_registered`. Without an ID nothing in a
-  blob can be read: not the results, the dates or the digest, so an entry cannot be matched
-  to a company even by someone holding its artifact.
-- **Looking an entry up.** The organization shares its ID with whoever should see the entry.
-  The Registry page (`registry/lookup.js`) derives the entry's name and keys from the ID in
-  the browser, fetches the whole store and opens the one entry locally, so the server never
-  learns which entry was read and the ID never leaves the page. The reader then hashes the
-  `artifact.json` the organization gives them and compares.
-- **Publishing.** Send the file, never the ID, to hello@thebaselinefoundation.org. The
-  Foundation checks the file's shape (`--add … --check`), publishes it with `--add` (which
-  writes the store and the count atomically), adds entries in a monthly batch so commit times
-  say nothing about when a company ran Baseline, and deletes the email once published.
-  `--replaces <old ID>` withdraws an earlier entry so the count stays one per system. A full,
-  listed entry is still possible for an owner who wants it, as the Foundation's own is.
-- **The Registry page and the home page** say the same, and the listed-entries table escapes
-  quotes too.
+  `baseline-registry-entry.json`: the entry, encrypted with keys derived from a registry ID.
+  - The entry holds the tier, the run and registration dates, the protocol and crosswalk
+    versions, the executor type, the result counts and the artifact's SHA-256.
+  - It names no organization, system, boundary or framework (`registry/unlisted.schema.json`).
+- **Two secrets.** The tool shows two secrets once, on the terminal, and stores neither:
+  - an owner key, which the organization keeps;
+  - the registry ID, derived from the owner key, which the organization shares.
 
-**Self-test gate 21** (`tools/selftest_registry.py`).
+  The ID opens the entry. Only the owner key can replace it (`--replaces`) or withdraw it
+  (`--withdraw`). Each entry is published with the SHA-256 of a withdraw token that only the
+  owner key gives. So neither a reader given the ID nor anyone else can remove or replace it.
+
+  The tool refuses to run in CI, or anywhere without a terminal, unless told otherwise, so
+  the secrets do not land in a log. Old owner keys are read from the terminal or standard
+  input, never from the command line.
+- **The seal.** The format is `baseline-registry-sealed-v1`, and it uses HMAC-SHA256 only:
+  - a PRF in counter mode, and encrypt-then-MAC with independent keys;
+  - a fresh nonce per seal;
+  - the plaintext padded to 2048 bytes, so every entry is the same size.
+
+  The toolkit stays standard-library only.
+- **What is public.** `registry/unlisted.json` holds the sealed blobs under names derived from
+  their IDs, and `registry/index.json` gives `systems_registered`.
+  - Without an ID nothing in a blob can be read: not the results, the dates or the digest.
+  - So an entry cannot be matched to a company, even by someone who holds its artifact.
+- **Looking an entry up.** The organization shares its ID with whoever should see the entry.
+  The Registry page (`registry/lookup.js`) works in the reader's browser:
+  - it derives the entry's name and keys from the ID;
+  - it fetches the whole store and opens the one entry locally;
+  - it checks the entry against the schema before showing it.
+
+  So the server never learns which entry was read, and the ID never leaves the page. The
+  reader then hashes the `artifact.json` the organization gives them and compares.
+- **Publishing.** Send the file, and nothing else, to hello@thebaselinefoundation.org.
+  - The Foundation checks the file's shape with `--add … --check` and publishes it with
+    `--add`.
+  - It adds entries in a monthly batch, so commit times say nothing about when a company ran
+    Baseline.
+  - It deletes the email once the entry is published.
+  - It cannot read entries, so the count is of the sealed entries it has received, and
+    vouches for nothing more.
+- **What stays visible.** Published entries stay in the repository's history as opaque blobs.
+  In a small batch, a replacement's removal and addition could be guessed to be linked,
+  though not to whom.
+- **Listed entries.** A full, listed entry is still possible for an owner who wants it, as the
+  Foundation's own is.
+- **The Registry page and the home page** say the same. The listed-entries table now escapes
+  quotes too, and links only https addresses.
+
+**Self-test gate 21** (`tools/selftest_registry.py`, 55 cases and 10 mutations). It checks:
+
+- that nothing readable leaks into a submission;
+- that an entry opens only with its ID and only unaltered;
+- that the Registry page's code, run under Node, opens exactly what the Python tool sealed and refuses an entry that breaks the schema;
+- that only the owner key can withdraw or replace an entry;
+- that the count matches what is published;
+- that the tool will not show its secrets in CI or without a terminal.
 
 ## [0.13.0] — 2026-12-25
 

@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
 """Self-test gate 21: the Registry keeps organizations confidential (registry 0.3.0).
 
-An organization's entry is sealed with keys derived from a private registry ID and published
-as an opaque, fixed-size blob; only the count is public. This gate makes entries with
-tools/registry_entry.py and checks that nothing readable leaks into what is written (no ID,
-no name, no result, no digest), that the seal opens only with its ID and only unaltered, that
-the browser code (registry/lookup.js, run under Node) opens exactly what Python sealed, that
-publishing keeps the count honest, and that the committed store is well formed. Then it breaks
-the tool and the browser code in scratch copies, and the checks must notice.
+An organization's entry is sealed with keys derived from a registry ID, itself derived from an
+owner key the organization keeps, and published as an opaque, fixed-size blob; only the count is
+public. This gate makes entries with tools/registry_entry.py and checks that:
+
+- nothing readable leaks into what is written (no key, ID, name, result or digest);
+- the seal opens only with its ID and only unaltered;
+- the browser code (registry/lookup.js, run under Node) opens exactly what Python sealed, and
+  refuses an entry that opens but breaks the schema;
+- only the owner key can withdraw or replace an entry (not a reader given the ID, not anyone else);
+- publishing keeps the count in step, and the committed store is well formed;
+- the tool will not show its secrets where they could be logged.
+
+Then it breaks the tool and the browser code in scratch copies, and the checks must notice.
 """
 from __future__ import annotations
 
@@ -24,6 +30,7 @@ import tempfile
 
 HOME = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NODE = shutil.which("node")
+LOOKUP = os.path.join(HOME, "registry", "lookup.js")
 problems: list[str] = []
 count = 0
 
@@ -43,11 +50,15 @@ def load_tool(home: str):
     return mod
 
 
-def run_tool(home: str, cwd: str, *args, env_extra=None):
-    env = {k: v for k, v in os.environ.items() if k != "CI"}
+T = load_tool(HOME)
+
+
+def run_tool(home: str, cwd: str, *args, env_extra=None, stdin_text=None):
+    env = {k: v for k, v in os.environ.items() if k not in T.CI_VARS}
     env.update(env_extra or {})
     return subprocess.run([sys.executable, os.path.join(home, "tools", "registry_entry.py"), *args], cwd=cwd,
-                          capture_output=True, text=True, env=env, timeout=60, stdin=subprocess.DEVNULL)
+                          capture_output=True, text=True, env=env, timeout=60,
+                          input=stdin_text if stdin_text is not None else "")
 
 
 def node_open(lookup_js: str, rid: str, store: dict):
@@ -76,92 +87,130 @@ def scratch_registry() -> str:
     return reg
 
 
-def make(home: str, artifact: str, *extra, env_extra=None):
-    """Seal an entry in a fresh folder; returns (rc, ID, written file text, folder)."""
+def make(home: str, artifact: str, *extra, env_extra=None, stdin_text=None, allow=True):
+    """Seal an entry in a fresh folder; returns (rc, owner key, ID, written file text, folder, stderr).
+    The gate has no terminal, so --allow-ci lets the tool show its secrets on standard error here."""
     cwd = tempfile.mkdtemp(prefix="bl-gate21-cwd-")
-    r = run_tool(home, cwd, artifact, "--unlisted", *extra, env_extra=env_extra)
-    m = re.search(r"Registry ID: (blr-u-[0-9a-f]{32})", r.stderr)
+    r = run_tool(home, cwd, artifact, "--unlisted", *(("--allow-ci",) if allow else ()), *extra,
+                 env_extra=env_extra, stdin_text=stdin_text)
+    k = re.search(r"Owner key:\s+(blr-k-[0-9a-f]{32})", r.stderr)
+    m = re.search(r"Registry ID:\s+(blr-u-[0-9a-f]{32})", r.stderr)
     path = os.path.join(cwd, "baseline-registry-entry.json")
-    return r.returncode, (m.group(1) if m else ""), (open(path).read() if os.path.exists(path) else ""), cwd
+    return (r.returncode, k.group(1) if k else "", m.group(1) if m else "",
+            open(path).read() if os.path.exists(path) else "", cwd, r.stderr)
 
 
-T = load_tool(HOME)
+def add(reg, path, *extra, home=HOME):
+    return run_tool(home, os.path.dirname(path), "--add", path, "--registry", reg, *extra)
+
 
 # --- the committed registry -----------------------------------------------------------------------
 store = json.load(open(os.path.join(HOME, "registry", "unlisted.json")))
 idx = json.load(open(os.path.join(HOME, "registry", "index.json")))
-ok("the committed store is a sealed store, every entry well formed",
-   store.get("format") == T.FORMAT and isinstance(store.get("entries"), dict) and all(
-       re.fullmatch(r"[0-9a-f]{64}", n) and not T.blob_problem(b) for n, b in store["entries"].items()))
+ok("the committed store is a sealed store, every entry well formed with its withdraw check",
+   set(store) <= {"$comment", "format", "entries"} and store.get("format") == T.FORMAT
+   and isinstance(store.get("entries"), dict) and all(
+       re.fullmatch(r"[0-9a-f]{64}", n) and not T.blob_problem(b, stored=True) for n, b in store["entries"].items()))
 ok("the public count is the listed entries plus the sealed ones",
    idx.get("systems_registered") == len(idx.get("entries", [])) + len(store.get("entries", {})))
-ok("the index carries nothing about sealed entries but the count",
-   not any(k in idx for k in ("unlisted",)) and all("id" in e and not str(e["id"]).startswith("blr-u-")
-                                                  for e in idx.get("entries", [])))
+allowed_idx = {"$comment", "registry_version", "status", "updated", "schema", "unlisted_schema", "unlisted_store",
+               "systems_registered", "entries"}
+ok("the index holds only its known fields, and no sealed entry's name or a registry ID",
+   set(idx) <= allowed_idx and not any(n in json.dumps(idx) for n in store.get("entries", {}))
+   and "blr-u-" not in json.dumps(idx.get("entries", [])), sorted(set(idx) - allowed_idx))
 page = open(os.path.join(HOME, "registry", "index.html")).read()
-js = open(os.path.join(HOME, "registry", "lookup.js")).read()
+js = open(LOOKUP).read()
 ok("the page opens entries with lookup.js, which fetches the whole store and nothing else",
    '<script src="/registry/lookup.js"></script>' in page and "fetch('/registry/unlisted.json'" in js
    and js.count("fetch(") == 1 and "unlisted/'" not in js)
-ok("the ID input is never part of a form submission", re.search(r'<input[^>]*id="rid"[^>]*>', page) is not None
-   and 'name=' not in re.search(r'<input[^>]*id="rid"[^>]*>', page).group(0))
+rid_input = re.search(r'<input[^>]*id="rid"[^>]*>', page)
+ok("the ID input is never part of a form submission", rid_input is not None and "name=" not in rid_input.group(0))
+ok("the listed table links only https addresses", "https(e.artifact)" in page and "https(e.report)" in page)
 
 # --- sealing ---------------------------------------------------------------------------------------
 ART = os.path.join(HOME, "examples", "example-artifact.json")
 art = json.load(open(ART))
 digest = hashlib.sha256(open(ART, "rb").read()).hexdigest()
-rc, rid, text, cwd = make(HOME, ART)
-ok("the tool seals an entry into ./baseline-registry-entry.json and shows an ID", rc == 0 and rid and text)
+rc, key, rid, text, cwd, _ = make(HOME, ART)
+ok("the tool seals an entry and shows an owner key and the registry ID derived from it",
+   rc == 0 and key and rid and text and T.registry_id(key) == rid)
 sub = json.loads(text) if text else {}
-if sub:
-    blob = sub["sealed"]
-    ok("the file is a well-formed sealed entry under the name derived from the ID",
-       sub.get("format") == T.FORMAT and sub.get("name") == T.entry_name(rid) and not T.blob_problem(blob))
-    ok("the ID appears nowhere in what is written", rid not in text and rid[6:] not in text)
+blob = sub.get("sealed", {})
+fst = {}
+rc2, key2, rid2, text2, cwd2, _ = make(HOME, ART)
+sub2 = json.loads(text2) if text2 else {}
+b2 = sub2.get("sealed", {})
+if sub and sub2:
+    ok("the file is exactly a sealed entry under the ID's name, with the owner key's withdraw check",
+       set(sub) == {"format", "name", "sealed", "wv"} and sub["name"] == T.entry_name(rid)
+       and not T.blob_problem(blob) and sub["wv"] == T.withdraw_check(key))
+    ok("neither secret, nor the withdraw token, appears in what is written",
+       not any(x in text for x in (key, key[6:], rid, rid[6:], T.withdraw_token(key))))
     names = [art["subject"].get("name", ""), art["subject"].get("boundary", ""), *art["standards"].keys()]
-    ok("nothing readable leaks: no name, framework, result or digest",
+    ok("nothing readable leaks: no name, framework, field name or digest",
        digest not in text and not any(n and len(n) > 3 and n in text for n in names)
-       and "satisfied" not in text and "run_on" not in text)
+       and not any(f in text for f in ("summary", "run_on", "artifact_sha256", "attested")))
     opened = T.unseal(rid, blob)
     ok("the seal opens with its ID to the entry, which obeys the schema and carries the record's digest",
        opened["artifact_sha256"] == digest and not T.entry_problems(opened))
-    try:
-        T.unseal("blr-u-" + "0" * 32, blob)
-        ok("a different ID does not open the entry", False)
-    except ValueError:
-        ok("a different ID does not open the entry", True)
+    for label, other in (("a different ID does not open the entry", "blr-u-" + "0" * 32),
+                         ("the owner key itself does not open the entry", key)):
+        try:
+            T.unseal(other, blob)
+            ok(label, False)
+        except ValueError:
+            ok(label, True)
     ct = bytearray(base64.b64decode(blob["ct"]))
     ct[100] ^= 1
+    altered = {**blob, "ct": base64.b64encode(bytes(ct)).decode()}
     try:
-        T.unseal(rid, {**blob, "ct": base64.b64encode(bytes(ct)).decode()})
+        T.unseal(rid, altered)
         ok("an altered entry does not open", False)
     except ValueError:
         ok("an altered entry does not open", True)
-    rc2, rid2, text2, _ = make(HOME, ART)
-    b2 = json.loads(text2)["sealed"] if text2 else {}
-    ok("two seals of the same record share nothing: different ID, name, nonce and ciphertext",
-       rc2 == 0 and rid2 != rid and json.loads(text2)["name"] != sub["name"] and b2.get("nonce") != blob["nonce"]
-       and b2.get("ct") != blob["ct"])
-    ok("every sealed entry is the same size", len(base64.b64decode(blob["ct"])) == len(base64.b64decode(b2["ct"])) == T.PAD)
-    # the browser code opens exactly what Python sealed
+    ok("two seals of the same record share nothing: different keys, ID, name, nonce, ciphertext and check",
+       rc2 == 0 and key2 != key and rid2 != rid and sub2["name"] != sub["name"]
+       and b2["nonce"] != blob["nonce"] and b2["ct"] != blob["ct"] and sub2["wv"] != sub["wv"])
+    ok("every sealed entry is the same size",
+       len(base64.b64decode(blob["ct"])) == len(base64.b64decode(b2["ct"])) == T.PAD)
+
+    # the browser code opens exactly what Python sealed, and nothing it should not
+    forged = {**opened, "tier": "certified", "executor_type": "independent assessor Acme LLP",
+              "summary": {**opened["summary"], "satisfied": 999}}
+    fst = {"entries": {sub["name"]: T.seal(rid, forged)}}
     if not NODE:
         ok("Node is available to test the Registry page's code", False, "install Node 19 or later")
     else:
-        st = {"entries": {sub["name"]: blob}}
-        good, got = node_open(os.path.join(HOME, "registry", "lookup.js"), rid, st)
+        st = {"entries": {sub["name"]: {**blob, "wv": sub["wv"]}}}
+        good, got = node_open(LOOKUP, rid, st)
         ok("the Registry page's code opens the entry Python sealed, to the same entry", good and got == opened, got)
-        good, got = node_open(os.path.join(HOME, "registry", "lookup.js"), rid2, st)
+        good, got = node_open(LOOKUP, rid2, st)
         ok("...and finds nothing for another ID", not good and "No entry" in str(got), got)
-        bad = {"entries": {sub["name"]: {**blob, "ct": base64.b64encode(bytes(ct)).decode()}}}
-        good, got = node_open(os.path.join(HOME, "registry", "lookup.js"), rid, bad)
+        good, got = node_open(LOOKUP, key, st)
+        ok("...and the owner key is not taken for the ID", not good, got)
+        good, got = node_open(LOOKUP, rid, {"entries": {sub["name"]: altered}})
         ok("...and refuses an altered entry", not good, got)
-        good, got = node_open(os.path.join(HOME, "registry", "lookup.js"), " " + rid.upper() + " ", st)
+        good, got = node_open(LOOKUP, rid, {"entries": {sub["name"]: {**blob, "tag": "0" * 64}}})
+        ok("...and refuses an entry whose tag is wrong", not good, got)
+        good, got = node_open(LOOKUP, " " + rid.upper() + " ", st)
         ok("...and accepts the ID with stray spaces or capitals", good, got)
+        # someone given the ID can seal anything under its name; the page must refuse what breaks the schema
+        good, got = node_open(LOOKUP, rid, fst)
+        ok("...and refuses an entry that opens but breaks the schema (tier, executor, counts)", not good, got)
+        for field, value in (("extra", 1), ("summary", {**opened["summary"], "controls": 3})):
+            good, got = node_open(LOOKUP, rid, {"entries": {sub["name"]: T.seal(rid, {**opened, field: value})}})
+            ok(f"...and refuses an entry with a bad {field}", not good, got)
 
-rc, _, _, _ = make(HOME, ART, env_extra={"CI": "true"})
-ok("the tool refuses to seal in CI, where the ID would land in a log", rc == 2)
-rc, _, _, _ = make(HOME, ART, "--id", "blr-u-" + "1" * 32)
-ok("a sealed entry's ID cannot be chosen", rc == 2)
+rc, _, _, t, _, err = make(HOME, ART, env_extra={"CI": "true"}, allow=False)
+ok("the tool refuses to seal in CI, where the secrets would land in a log",
+   rc == 2 and not t and "refusing to run in CI" in err)
+for var in ("TF_BUILD", "JENKINS_URL", "GITHUB_ACTIONS"):
+    rc, _, _, t, _, err = make(HOME, ART, env_extra={var: "1"}, allow=False)
+    ok(f"...including CI that sets only {var}", rc == 2 and not t and "refusing to run in CI" in err)
+rc, _, _, t, _, err = make(HOME, ART, allow=False)
+ok("with no terminal to show the secrets on, the tool refuses rather than print them", rc == 2 and not t
+   and "blr-k-" not in err and "blr-u-" not in err)
+ok("a sealed entry's ID cannot be chosen", make(HOME, ART, "--id", "blr-u-" + "1" * 32)[0] == 2)
 cert = json.loads(json.dumps(art))
 cert["baseline"]["tier"] = "certified"
 cp = os.path.join(tempfile.mkdtemp(prefix="bl-gate21-a-"), "artifact.json")
@@ -171,34 +220,93 @@ odd = json.loads(json.dumps(art))
 odd["run"]["executor"] = {"type": "acme-payments"}
 op = os.path.join(tempfile.mkdtemp(prefix="bl-gate21-a-"), "artifact.json")
 json.dump(odd, open(op, "w"))
-rc, _, text, _ = make(HOME, op)
-ok("a value outside the schema (an executor type that could carry a name) is refused", rc == 1 and not text)
+rc, _, _, t, _, _ = make(HOME, op)
+ok("a value outside the schema (an executor type that could carry a name) is refused", rc == 1 and not t)
+r = run_tool(HOME, cwd, ART, "--unlisted", "--allow-ci")
+ok("the tool will not overwrite an earlier entry file (whose secrets would be lost)", r.returncode == 2)
 
-# --- publishing ------------------------------------------------------------------------------------
+# --- publishing, replacing and withdrawing ---------------------------------------------------------
 reg = scratch_registry()
-entry_file = os.path.join(cwd, "baseline-registry-entry.json")
-r = run_tool(HOME, cwd, "--add", entry_file, "--registry", reg, "--check")
-ok("--check reads the file and writes nothing", r.returncode == 0 and not os.path.exists(os.path.join(reg, "unlisted.json")))
-r = run_tool(HOME, cwd, "--add", entry_file, "--registry", reg)
-pub = json.load(open(os.path.join(reg, "unlisted.json"))) if os.path.exists(os.path.join(reg, "unlisted.json")) else {}
-ix = json.load(open(os.path.join(reg, "index.json")))
-ok("--add publishes the entry and counts it", r.returncode == 0 and sub.get("name") in pub.get("entries", {})
-   and ix["systems_registered"] == len(ix["entries"]) + 1, r.stderr[-300:])
-r = run_tool(HOME, cwd, "--add", entry_file, "--registry", reg)
-ok("the same entry cannot be published twice", r.returncode == 1)
-rc, rid3, text3, cwd3 = make(HOME, ART, "--replaces", rid)
-r = run_tool(HOME, cwd3, "--add", os.path.join(cwd3, "baseline-registry-entry.json"), "--registry", reg)
-pub = json.load(open(os.path.join(reg, "unlisted.json")))
-ok("a replacement withdraws the entry it replaces, so the count stays one per system",
-   r.returncode == 0 and sub.get("name") not in pub["entries"] and len(pub["entries"]) == 1
-   and json.load(open(os.path.join(reg, "index.json")))["systems_registered"] == len(ix["entries"]) + 1)
-mal = os.path.join(cwd3, "bad.json")
-json.dump({"format": T.FORMAT, "name": "a" * 64, "sealed": {"nonce": "0" * 32, "ct": "AAAA", "tag": "0" * 64}}, open(mal, "w"))
-ok("a malformed entry is refused", run_tool(HOME, cwd3, "--add", mal, "--registry", reg).returncode == 1)
-json.dump({"format": T.FORMAT, "name": "b" * 64, "sealed": {**blob, "organization": "Acme"}}, open(mal, "w"))
-ok("an entry carrying anything beside the seal is refused", run_tool(HOME, cwd3, "--add", mal, "--registry", reg).returncode == 1)
-r = run_tool(HOME, cwd, ART, "--unlisted")
-ok("the tool will not overwrite an earlier entry file (whose ID would be lost)", r.returncode == 2)
+base_count = len(json.load(open(os.path.join(reg, "index.json")))["entries"])
+f1 = os.path.join(cwd, "baseline-registry-entry.json")
+
+
+def count_now():
+    return json.load(open(os.path.join(reg, "index.json")))["systems_registered"]
+
+
+def published():
+    p = os.path.join(reg, "unlisted.json")
+    return json.load(open(p))["entries"] if os.path.exists(p) else {}
+
+
+work = tempfile.mkdtemp(prefix="bl-gate21-w-")
+
+
+def submission(fname, **fields):
+    p = os.path.join(work, fname)
+    json.dump({"format": T.FORMAT, **fields}, open(p, "w"))
+    return p
+
+
+if sub and sub2:
+    r = add(reg, f1, "--check")
+    ok("--check reads the file and writes nothing", r.returncode == 0 and not published())
+    r = add(reg, f1)
+    ok("--add publishes the entry with its withdraw check, and counts it",
+       r.returncode == 0 and published().get(sub["name"], {}).get("wv") == sub["wv"]
+       and count_now() == base_count + 1, r.stderr[-300:])
+    ok("--add refreshes the index's date", bool(json.load(open(os.path.join(reg, "index.json"))).get("updated")))
+    ok("the same entry cannot be published twice", add(reg, f1).returncode == 1)
+    add(reg, os.path.join(cwd2, "baseline-registry-entry.json"))
+    before = dict(published())
+    # an attacker with no secret, a reader with the ID, and another owner key all fail to withdraw
+    ok("a withdrawal with a made-up token is refused",
+       add(reg, submission("w1.json", withdraws=sub["name"], withdraw_token="0" * 64)).returncode == 1)
+    ok("a reader holding the ID cannot withdraw the entry",
+       add(reg, submission("w2.json", withdraws=sub["name"], withdraw_token=T.withdraw_token(rid))).returncode == 1)
+    ok("another organization's owner key cannot withdraw the entry",
+       add(reg, submission("w3.json", withdraws=sub["name"], withdraw_token=T.withdraw_token(key2))).returncode == 1)
+    ok("the published check itself is not a token",
+       add(reg, submission("w4.json", withdraws=sub["name"], withdraw_token=sub["wv"])).returncode == 1)
+    evil = submission("w5.json", name="ab" * 32, sealed=b2, wv="cd" * 32, withdraws=sub["name"],
+                      withdraw_token="0" * 64)
+    ok("a replacement with a bad token is refused as a whole", add(reg, evil).returncode == 1)
+    ok("none of that changed the store", published() == before)
+    # the owner replaces, giving the old owner key on standard input
+    rc3, key3, rid3, text3, cwd3, _ = make(HOME, ART, "--replaces", stdin_text=key.upper() + "\n")
+    sub3 = json.loads(text3) if text3 else {}
+    ok("--replaces reads the old owner key from standard input (any case) and carries its token",
+       rc3 == 0 and sub3.get("withdraws") == sub["name"] and sub3.get("withdraw_token") == T.withdraw_token(key)
+       and key not in text3)
+    ok("--replaces will not take the registry ID in place of the owner key",
+       make(HOME, ART, "--replaces", stdin_text=rid + "\n")[0] == 2)
+    r = add(reg, os.path.join(cwd3, "baseline-registry-entry.json"))
+    ok("the replacement withdraws the old entry and adds the new, so the count stays one per system",
+       r.returncode == 0 and sub["name"] not in published() and sub3.get("name") in published()
+       and count_now() == base_count + 2, r.stderr[-300:])
+    ok("a withdrawal of an entry that is not published is refused",
+       add(reg, submission("w6.json", withdraws=sub["name"], withdraw_token=T.withdraw_token(key))).returncode == 1)
+    wd = tempfile.mkdtemp(prefix="bl-gate21-wd-")
+    r = run_tool(HOME, wd, "--withdraw", stdin_text=key2 + "\n")
+    wpath = os.path.join(wd, "baseline-registry-entry.json")
+    wsub = json.load(open(wpath)) if os.path.exists(wpath) else {}
+    ok("--withdraw writes a file that only withdraws", set(wsub) == {"format", "withdraws", "withdraw_token"},
+       r.stderr[-300:])
+    r = add(reg, wpath)
+    ok("...and publishing it removes the entry and lowers the count",
+       r.returncode == 0 and sub2["name"] not in published() and count_now() == base_count + 1, r.stderr[-300:])
+    ok("a malformed entry is refused",
+       add(reg, submission("m1.json", name="a" * 64, wv="b" * 64,
+                           sealed={"nonce": "0" * 32, "ct": "AAAA", "tag": "0" * 64})).returncode == 1)
+    ok("an entry carrying anything beside the seal, inside it, is refused",
+       add(reg, submission("m2.json", name="b" * 64, wv="c" * 64, sealed={**b2, "organization": "Acme"})).returncode == 1)
+    ok("a file carrying an extra field is refused",
+       add(reg, submission("m3.json", name="d" * 64, wv="e" * 64, sealed=b2, organization="Acme")).returncode == 1)
+    ok("an entry without its withdraw check is refused",
+       add(reg, submission("m4.json", name="f" * 64, sealed=b2)).returncode == 1)
+    ok("a file that neither adds nor withdraws is refused", add(reg, submission("m5.json")).returncode == 1)
+
 
 # --- the checks are load-bearing -------------------------------------------------------------------
 def mutated_tool(old, new):
@@ -211,80 +319,116 @@ def mutated_tool(old, new):
     return home
 
 
-def leaks(home) -> bool:
-    rc, rid, text, _ = make(home, ART)
-    if rc != 0 or not text:
+def seals_badly(home) -> bool:
+    rc, k, i, t, _, _ = make(home, ART)
+    if rc != 0 or not t:
         return True
-    s = json.loads(text)
+    s = json.loads(t)
+    M = load_tool(home)
     try:
-        opened = load_tool(home).unseal(rid, s["sealed"])
-    except Exception:
-        return True
-    try:
-        T.unseal(rid, s["sealed"])
+        opened, theirs = M.unseal(i, s["sealed"]), T.unseal(i, s["sealed"])
     except Exception:
         return True
     tampered = bytearray(base64.b64decode(s["sealed"]["ct"]))
     tampered[5] ^= 1
+    opens_altered = other_opens = True
     try:
-        load_tool(home).unseal(rid, {**s["sealed"], "ct": base64.b64encode(bytes(tampered)).decode()})
-        return True
+        M.unseal(i, {**s["sealed"], "ct": base64.b64encode(bytes(tampered)).decode()})
     except ValueError:
-        opened_altered = False
-    return opened_altered or (rid in text or digest in text or bool(T.blob_problem(s["sealed"])) or s["name"] != T.entry_name(rid)
-            or opened != T.unseal(rid, s["sealed"]))
+        opens_altered = False
+    try:
+        M.unseal("blr-u-" + "f" * 32, s["sealed"])
+    except ValueError:
+        other_opens = False
+    return (opens_altered or other_opens or set(s) != {"format", "name", "sealed", "wv"} or i in t
+            or digest in t or bool(T.blob_problem(s["sealed"])) or s["name"] != T.entry_name(i)
+            or opened != theirs or s["wv"] != T.withdraw_check(k) or T.registry_id(k) != i)
+
+
+def published_one(home):
+    r = scratch_registry()
+    _, _, _, t, c, _ = make(HOME, ART)
+    add(r, os.path.join(c, "baseline-registry-entry.json"), home=home)
+    return r, json.loads(t)
+
+
+def withdraws_without_key(home) -> bool:
+    r, s = published_one(home)
+    p = os.path.join(tempfile.mkdtemp(prefix="bl-gate21-m-"), "w.json")
+    json.dump({"format": T.FORMAT, "withdraws": s["name"], "withdraw_token": "0" * 64}, open(p, "w"))
+    add(r, p, home=home)
+    return s["name"] not in json.load(open(os.path.join(r, "unlisted.json")))["entries"]
+
+
+def takes_extra_field(home) -> bool:
+    r, s = published_one(home)
+    p = os.path.join(tempfile.mkdtemp(prefix="bl-gate21-m-"), "x.json")
+    json.dump({"format": T.FORMAT, "name": "9" * 64, "sealed": s["sealed"], "wv": "8" * 64, "org": "Acme"}, open(p, "w"))
+    return add(r, p, home=home).returncode == 0
+
+
+def seals_in_ci(home) -> bool:
+    """CI must be refused as CI, not only because CI usually has no terminal."""
+    c = tempfile.mkdtemp(prefix="bl-gate21-m-")
+    r = run_tool(home, c, ART, "--unlisted", env_extra={"TF_BUILD": "True"})
+    return "refusing to run in CI" not in r.stderr
 
 
 TOOL_MUTATIONS = [
-    ("the tag is not checked", "    if not hmac.compare_digest(want, str(blob[\"tag\"])):\n", "    if False:\n"),
-    ("entries are not padded", "    pt += b\" \" * (PAD - len(pt))\n", ""),
-    ("the entry is written in the clear too", '    out = {"format": FORMAT, "name": entry_name(rid), "sealed": seal(rid, entry)}\n',
-     '    out = {"format": FORMAT, "name": entry_name(rid), "sealed": seal(rid, entry), "entry": entry}\n'),
-    ("the name is the ID's plain hash", '    return _k(rid, "name").hex()\n', '    return hashlib.sha256(rid.encode()).hexdigest()\n'),
-    ("the keys do not depend on the ID", '    return hmac.new(rid.encode("utf-8"), ("baseline-registry-v1/" + label).encode(), hashlib.sha256).digest()\n',
-     '    return hmac.new(b"fixed", ("baseline-registry-v1/" + label).encode(), hashlib.sha256).digest()\n'),
+    ("the tag is not checked", "    if not hmac.compare_digest(want, str(blob[\"tag\"])):\n", "    if False:\n",
+     seals_badly),
+    ("entries are not padded", "    pt += b\" \" * (PAD - len(pt))\n", "", seals_badly),
+    ("the entry is written in the clear too",
+     '    out = {"format": FORMAT, "name": entry_name(rid), "sealed": seal(rid, entry), "wv": withdraw_check(owner_key),\n',
+     '    out = {"format": FORMAT, "name": entry_name(rid), "sealed": seal(rid, entry), "wv": withdraw_check(owner_key), "entry": entry,\n',
+     seals_badly),
+    ("the name is the ID's plain hash", '    return _k(rid, "name").hex()\n',
+     '    return hashlib.sha256(rid.encode()).hexdigest()\n', seals_badly),
+    ("the keys do not depend on the secret",
+     '    return hmac.new(rid.encode("utf-8"), ("baseline-registry-v1/" + label).encode(), hashlib.sha256).digest()\n',
+     '    return hmac.new(b"fixed", ("baseline-registry-v1/" + label).encode(), hashlib.sha256).digest()\n', seals_badly),
+    ("the withdraw token is not checked",
+     '        if not hmac.compare_digest(hashlib.sha256(token.encode()).hexdigest(), store["entries"][w]["wv"]):\n',
+     '        if False:\n', withdraws_without_key),
+    ("extra fields in a submission are accepted",
+     '    if not isinstance(sub, dict) or sub.get("format") != FORMAT or set(sub) - allowed:\n',
+     '    if not isinstance(sub, dict) or sub.get("format") != FORMAT:\n', takes_extra_field),
+    ("CI is not refused", "    return any(os.environ.get(v) for v in CI_VARS)\n", "    return False\n", seals_in_ci),
+]
+JS_MUTATIONS = [
+    ("the page does not check the tag",
+     "        if (hex(tag) !== String(blob.tag)) throw new Error('That ID does not open any entry.');\n", "",
+     lambda mj: node_open(mj, rid, {"entries": {sub["name"]: {**blob, "tag": "0" * 64}}})[0]),
+    ("the page does not check what it opened",
+     "        if (bad.length) throw new Error(", "        if (false) throw new Error(",
+     lambda mj: node_open(mj, rid, fst)[0]),
 ]
 caught = 0
-for what, old, new in TOOL_MUTATIONS:
+for what, old, new, noticed_by in TOOL_MUTATIONS:
     home = mutated_tool(old, new)
     if home is None:
-        problems.append(f"mutation '{what}': its target is not in registry_entry.py exactly once"); continue
-    noticed = leaks(home)
-    if what == "the keys do not depend on the ID":
-        # a fixed key still round-trips; what must catch it is that another ID opens the entry
-        _, _, mtext, _ = make(home, ART)
-        try:
-            load_tool(home).unseal("blr-u-" + "f" * 32, json.loads(mtext)["sealed"])
-            noticed = True
-        except Exception:
-            noticed = noticed or False
-    if noticed:
+        problems.append(f"mutation '{what}': its target is not in registry_entry.py exactly once")
+    elif noticed_by(home):
         caught += 1
     else:
         problems.append(f"mutation '{what}' went unnoticed")
 if NODE and sub:
-    jsrc = open(os.path.join(HOME, "registry", "lookup.js")).read()
-    old = "        if (hex(tag) !== String(blob.tag)) throw new Error('That ID does not open any entry.');\n"
-    if jsrc.count(old) != 1:
-        problems.append("mutation 'the page does not check the tag': its target is not in lookup.js exactly once")
-    else:
+    for what, old, new, opens in JS_MUTATIONS:
+        if js.count(old) != 1:
+            problems.append(f"mutation '{what}': its target is not in lookup.js exactly once")
+            continue
         mj = os.path.join(tempfile.mkdtemp(prefix="bl-gate21-js-"), "lookup.js")
-        open(mj, "w").write(jsrc.replace(old, ""))
-        # a wrong tag on an intact entry: refused by the real code, opened once the check is gone
-        bad = {"entries": {sub["name"]: {**blob, "tag": "0" * 64}}}
-        real, _ = node_open(os.path.join(HOME, "registry", "lookup.js"), rid, bad)
-        good, _ = node_open(mj, rid, bad)
-        ok("the Registry page's code refuses an entry whose tag is wrong", not real)
-        if good:
+        open(mj, "w").write(js.replace(old, new))
+        if opens(mj):
             caught += 1
         else:
-            problems.append("mutation 'the page does not check the tag' went unnoticed")
-total = len(TOOL_MUTATIONS) + (1 if NODE and sub else 0)
+            problems.append(f"mutation '{what}' went unnoticed")
+total = len(TOOL_MUTATIONS) + (len(JS_MUTATIONS) if NODE and sub else 0)
 
 if problems:
     for p in problems:
         print(f"  FAIL {p}")
     sys.exit(1)
-print(f"  ok   {count} cases: sealed entries hold nothing readable without their ID, open only with it and only "
-      f"unaltered, the Registry page opens exactly what the tool sealed, the count is what is published; "
-      f"{caught} of {total} mutations caught")
+print(f"  ok   {count} cases: sealed entries hold nothing readable without their ID and open only with it and "
+      f"only unaltered; the Registry page opens exactly what the tool sealed and refuses what breaks the schema; "
+      f"only the owner key withdraws or replaces; the count is what is published; {caught} of {total} mutations caught")

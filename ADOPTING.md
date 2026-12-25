@@ -543,19 +543,29 @@ check ids to re-run. Everything else carries forward with its original citation 
 python3 baseline/tools/registry_entry.py artifact.json --unlisted
 ```
 
-Run it on your own machine, not in CI. It writes `baseline-registry-entry.json`: your entry
-(the tier, dates, versions, result counts and your artifact's SHA-256), sealed with a new
-random registry ID that it shows once on your terminal. Without the ID, the sealed entry is
-an opaque blob of fixed size; nothing in it can be read, and nothing links it to you. Keep
-the ID private and give it to whoever should look you up (an auditor, an insurer, a
-customer); they enter it on the Registry page, which opens the entry in their browser, then
-hash the `artifact.json` you give them and compare.
+Run it in a terminal on your own machine, not in CI. It writes `baseline-registry-entry.json`:
+your entry (the tier, dates, versions, result counts and your artifact's SHA-256), sealed. It
+shows two secrets once, on the terminal, and stores neither:
 
-Send the file, never the ID, to hello@thebaselinefoundation.org, and do not commit it to a
-public repository or fork. The Foundation adds entries in a monthly batch and deletes your
-email once the entry is published, but it does see who sent it. To replace an earlier entry,
-add `--replaces <old ID>`; the old one is withdrawn from the store, though like every published entry it stays in the repository's history as the same opaque blob. The public page shows only how many
-systems are registered.
+- the **registry ID** (`blr-u-…`), which you give to whoever should look you up (an auditor,
+  an insurer, a customer). They enter it on the Registry page, which opens the entry in their
+  browser; then they hash the `artifact.json` you give them and compare. The ID opens your
+  entry but cannot change or withdraw it.
+- the **owner key** (`blr-k-…`), which you keep. Only it can replace your entry
+  (`--unlisted --replaces`, with the new record) or withdraw it (`--withdraw`). Both ask for
+  the old owner key on the terminal, never on the command line.
+
+Without the ID, a sealed entry is an opaque blob of fixed size, and nothing in it can be read.
+Send the file, and nothing else, to hello@thebaselinefoundation.org. Do not commit it to a
+public repository or fork. The Foundation sees who sent it, adds entries in a monthly batch,
+and deletes your email once the entry is published. The public page shows only how many
+sealed entries it has received; the Foundation cannot read them, so it vouches for nothing
+more.
+
+Two things stay visible. Every published entry stays in the repository's history as the same
+opaque blob, even after it is withdrawn. And a replacement removes your old entry in the same
+batch that adds the new one, so in a small batch someone reading the history could guess that
+the two are linked, though not whose they are.
 
 A full, listed entry (`--id blr-your-system --artifact-url …`, with your artifact hosted
 yourself) is still possible, but a full record names your gaps, which helps an attacker too.

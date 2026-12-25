@@ -55,17 +55,53 @@
     });
   }
 
+  // What is wrong with an opened entry against registry/unlisted.schema.json; the same rules as
+  // entry_problems in tools/registry_entry.py. The Foundation cannot read entries, so this is the
+  // only place their contents are checked before they are shown.
+  var SUMMARY = ['controls', 'satisfied', 'exceptions', 'deviations_accepted', 'not_applicable',
+    'awaiting_attestation', 'not_tested', 'no_check_defined'];
+  var KEYS = ['artifact_sha256', 'crosswalk_status', 'crosswalk_version', 'executor_type', 'protocol_version',
+    'registered_on', 'run_on', 'stale_after', 'summary', 'tier'];
+  var DATE = /^\d{4}-\d{2}-\d{2}$/, VERSION = /^\d{1,3}\.\d{1,3}\.\d{1,3}$/;
+  var plain = function (o) { return o !== null && typeof o === 'object' && !Array.isArray(o); };
+  var sameKeys = function (o, keys) { return Object.keys(o).sort().join(',') === keys.slice().sort().join(','); };
+  function problems(e) {
+    var out = [];
+    if (!plain(e) || !sameKeys(e, KEYS)) return ['the entry does not have exactly the fields the schema allows'];
+    if (e.tier !== 'attested') out.push('tier');
+    ['run_on', 'registered_on', 'stale_after'].forEach(function (k) {
+      if (typeof e[k] !== 'string' || !DATE.test(e[k])) out.push(k);
+    });
+    if (!out.length && !(e.run_on <= e.registered_on && e.registered_on <= e.stale_after)) out.push('dates out of order');
+    if (typeof e.artifact_sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(e.artifact_sha256)) out.push('artifact_sha256');
+    ['protocol_version', 'crosswalk_version'].forEach(function (k) {
+      if (typeof e[k] !== 'string' || !VERSION.test(e[k])) out.push(k);
+    });
+    if (e.crosswalk_status !== 'seed' && e.crosswalk_status !== 'reviewed') out.push('crosswalk_status');
+    if (e.executor_type !== 'self-hosted' && e.executor_type !== 'independent') out.push('executor_type');
+    var s = e.summary;
+    if (!plain(s) || !sameKeys(s, SUMMARY) || SUMMARY.some(function (k) {
+      return typeof s[k] !== 'number' || !Number.isInteger(s[k]) || s[k] < 0;
+    })) out.push('summary');
+    else if (SUMMARY.slice(1).reduce(function (t, k) { return t + s[k]; }, 0) !== s.controls) out.push('summary does not add up');
+    return out;
+  }
+
   function lookup(subtle, id, store) {
     id = String(id).trim().toLowerCase();
     if (!ID.test(id)) return Promise.reject(new Error('A registry ID looks like blr-u- followed by 32 characters 0-9 and a-f.'));
     return nameOf(subtle, id).then(function (name) {
       var blob = store && store.entries && Object.prototype.hasOwnProperty.call(store.entries, name) ? store.entries[name] : null;
       if (!blob) throw new Error('No entry has that ID. Check it with the organization that gave it to you.');
-      return open(subtle, id, blob);
+      return open(subtle, id, blob).then(function (e) {
+        var bad = problems(e);
+        if (bad.length) throw new Error('That entry opened but is not a valid Registry entry (' + bad.join(', ') + '), so it is not shown.');
+        return e;
+      });
     });
   }
 
-  var api = { lookup: lookup, open: open, nameOf: nameOf };
+  var api = { lookup: lookup, open: open, nameOf: nameOf, problems: problems };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
   root.BaselineRegistry = api;
 
@@ -82,7 +118,7 @@
     var dl = document.createElement('dl');
     var tier = document.createElement('span');
     tier.className = 'tier';
-    if (e.tier === 'attested' || e.tier === 'certified') tier.classList.add(e.tier);
+    tier.classList.add('attested');
     tier.textContent = String(e.tier);
     var t = document.createElement('span'); t.appendChild(tier);
     t.appendChild(document.createTextNode(' (self-run and self-reported)'));

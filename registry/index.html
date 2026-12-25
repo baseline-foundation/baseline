@@ -81,8 +81,8 @@
     A checkable record of systems evidenced against the Baseline crosswalk. Organizations'
     entries are sealed: only the count below is public. Each organization holds a registry
     ID it shares with whoever should see its entry (an auditor, an insurer, a customer).
-    Without that ID an entry is an opaque blob: nothing in it can be read, and nothing links
-    it to anyone.
+    Without that ID an entry is an opaque blob: nothing in it can be read, and nothing published
+    says whose it is.
   </p>
   <div class="status" id="status">Loading…</div>
 
@@ -157,13 +157,18 @@
     <pre>python3 tools/registry_entry.py artifact.json --unlisted</pre>
     <p>
       Run it on your own machine, not in CI. It writes <code>baseline-registry-entry.json</code>,
-      your entry sealed with a new random ID, and shows the ID once on your terminal. Keep the
-      ID private; it cannot be recovered. Send the file (never the ID) to
+      your entry, sealed, and shows its two secrets once on your terminal. Neither can be
+      recovered. Send the file (never the ID) to
       <a href="mailto:hello@thebaselinefoundation.org?subject=Registry%20entry">hello@thebaselinefoundation.org</a>,
       and do not commit it anywhere public. The Foundation adds entries in a monthly batch, so
       the time an entry appears says nothing about when you ran Baseline, and deletes your email
-      once the entry is published. To replace an earlier entry, add <code>--replaces</code> with
-      its ID; the old one is withdrawn.
+      once the entry is published.
+    </p>
+    <p>
+      The tool shows two secrets. The <b>registry ID</b> is the one you share: it opens your entry
+      but cannot change it. The <b>owner key</b> you keep: only it can replace your entry
+      (<code>--replaces</code>) or withdraw it (<code>--withdraw</code>). The Foundation cannot
+      read entries, so the count above is of the sealed entries it has received.
     </p>
     <p>
       To be listed in full instead, as the Foundation is, publish your artifact yourself and
@@ -182,6 +187,7 @@
 <script>
   var esc = function(s){ return (s == null ? '' : String(s)).replace(/[&<>"']/g, function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var https = function(u){ return typeof u === 'string' && /^https:\/\//.test(u); };
   fetch('/registry/index.json').then(function(r){
     if (!r.ok) throw new Error('registry index unavailable (' + r.status + ')');
     return r.json();
@@ -217,8 +223,8 @@
           '<br><span class="nt">crosswalk ' + esc(e.crosswalk_version) + ' (' + esc(e.crosswalk_status) + ')</span>' +
           '<br><span class="nt">stale after ' + esc(e.stale_after) + '</span></td>' +
         '<td class="links">' +
-          (e.artifact ? '<a href="' + esc(e.artifact) + '">artifact.json</a>' : '') +
-          (e.report ? '<a href="' + esc(e.report) + '">report.md</a>' : '') +
+          (https(e.artifact) ? '<a href="' + esc(e.artifact) + '">artifact.json</a>' : '') +
+          (https(e.report) ? '<a href="' + esc(e.report) + '">report.md</a>' : '') +
           '<span class="nt" style="font-family:var(--mono);font-size:10px">sha256 ' + esc((e.artifact_sha256||'').slice(0,12)) + '…</span>' +
         '</td></tr>';
     }).join('');
