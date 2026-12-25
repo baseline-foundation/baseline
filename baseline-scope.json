@@ -69,7 +69,7 @@
       "status": "planned"
     },
     "BL-SC-03": {
-      "statement": "Planned. The Foundation runs no network of its own: administration is through GitHub's and the hosting provider's authenticated consoles, and the site is served over HTTPS by the provider. No security settings record exists yet to show this setting by setting.",
+      "statement": "Planned. The Foundation runs no network of its own. Administration is through GitHub's console and the hosting account's control panel; the panel's sign-in and the FTPS deploy login are reachable from the whole internet, which counts as public administration until they are restricted or carry multi-factor sign-in. No security settings record exists yet.",
       "responsible_role": "maintainer",
       "status": "planned"
     },
@@ -84,7 +84,7 @@
       "status": "planned"
     },
     "BL-IA-04": {
-      "statement": "Planned. One maintainer account, with the AI agent and the deploy account as separate identities. GitHub accepts passwords from eight characters, short of the fifteen Baseline asks for; no security settings record exists yet.",
+      "statement": "Planned. One maintainer account, with the AI agent and the deploy account as separate identities. GitHub accepts passwords from eight characters, short of the fifteen Baseline asks for while two-factor sign-in is off (F-001); no security settings record exists yet.",
       "responsible_role": "maintainer",
       "status": "planned"
     },
@@ -109,7 +109,7 @@
       "status": "planned"
     },
     "BL-SC-06": {
-      "statement": "Planned. The site's certificate is issued by Let's Encrypt and renewed automatically by the hosting provider; whether the domain is DNSSEC-signed, and the name-server arrangement, are not yet recorded. No security settings record exists yet.",
+      "statement": "Planned. The site's certificate is renewed automatically by the hosting provider (its issuer is confirmed when the record is written); whether the domain is DNSSEC-signed, and the name-server arrangement, are not yet recorded. No security settings record exists yet.",
       "responsible_role": "maintainer",
       "status": "planned"
     },

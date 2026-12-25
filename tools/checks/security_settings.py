@@ -18,10 +18,11 @@ from the toolkit (HOME, never the target) and the target's evidence/security-set
    "not_applicable": {"network.outbound_restricted": "No servers of our own: ..."}}
 
 Two kinds of proof, and only one of them is this check's to decide (Protocol 3.3):
-  - set in the repository: the record names a committed configuration or infrastructure file and
-    text on a line of it that is not a comment, and that text carries the recorded value (for a
-    setting the catalog gives a key, the key's pattern must capture exactly that value). This
-    check confirms it: a deterministic result.
+  - set in the repository: only for a setting the catalog gives a 'key' (a pattern that ties a
+    line to that setting). The record names a committed configuration or infrastructure file and
+    the text of one of its lines; with comments, strings' insides and heredocs masked, that line
+    must be exactly the key's pattern, setting exactly the recorded value. This check confirms it:
+    a deterministic result. Any other setting can only be shown as set elsewhere.
   - set elsewhere (a console, an identity provider, a code host): the record names the system,
     the person who checked it (a human, by a role the scope file declares) and when (within 366
     days), and evidence. This check confirms the entry is complete, but whether the setting
@@ -36,13 +37,17 @@ missing, fails its test (a maximum needs at least 1 unless the catalog says what
 not proven as above; on a short not-applicable reason, an unknown setting id, or a malformed
 record.
 
-Infrastructure code is read too, as far as this check can read it. For BL-SC-03, a Terraform
-(.tf or .tf.json) or CloudFormation (JSON) security group open to the whole internet on an
-administrative port fails the check; for BL-AU-03, a Terraform or CloudFormation (JSON) log
-group kept too short fails it. Comments are ignored, braces inside strings are not counted,
-and the scan is linear in file size. What it cannot read (values from variables or modules,
-dynamic blocks, CloudFormation YAML, vendored code, other providers' firewalls) it names in a
-note, and those settings then stand on the record.
+Infrastructure code is read too, as far as this check can read it, from the committed index
+(so a file missing from or edited in the work tree is read as committed, and a tracked symlink
+is followed to the tracked file it names). For BL-SC-03, a Terraform or OpenTofu (.tf, .tofu,
+.tf.json, .tofu.json) or CloudFormation (JSON) security group open to the internet (at least
+a /8 of public IPv4, or a /32 of public IPv6, in total) on an administrative port fails the
+check; for BL-AU-03, a log group kept too short fails it. Comments, strings (with their
+interpolations) and heredocs are masked, attributes are read only at a block's own level, and
+each file is read in one pass with headers inside an already-read block skipped. What it cannot
+read (values from variables or modules, dynamic blocks, intrinsic functions, CloudFormation
+YAML, vendored code, other providers' firewalls) it names in a note, and those settings then
+stand on the record. Reading that does not finish within the time allowed is a FAIL.
 
 Malformed input is a FAIL, never inconclusive: an inconclusive result can be answered by
 attestation (Protocol 6.16). Inconclusive is only for what git cannot say: whether a cited file
@@ -52,6 +57,8 @@ from __future__ import annotations
 
 import datetime as dt
 import ipaddress
+import time
+import unicodedata
 import json
 import os
 import re
@@ -72,8 +79,10 @@ import _records as R  # noqa: E402
 
 R.fail_on_error(RECORD)
 MIN_REASON = 20
+MIN_EVIDENCE = 16
+BUDGET_SECONDS = 60
 MAX_NUMBER = 1_000_000
-ADMIN_PORTS = {22, 23, 445, 2082, 2083, 2086, 2087, 2222, 2375, 2376, 2379, 3306, 3389, 5432, 5601, 5900, 5985,
+ADMIN_PORTS = {21, 990, 2077, 2078, 22, 23, 445, 2082, 2083, 2086, 2087, 2222, 2375, 2376, 2379, 3306, 3389, 5432, 5601, 5900, 5985,
                5986, 6379, 6443, 8443, 8880, 9200, 9300, 10000, 10250, 11211, 15672, 1433, 1521, 27017}
 VENDORED = {"vendor", "node_modules", "third_party"}
 CONFIG_EXT = (".tf", ".tf.json", ".hcl", ".json", ".yaml", ".yml", ".toml", ".ini", ".conf", ".cfg", ".config",
@@ -85,9 +94,11 @@ if not MINE:
 
 
 def say(x) -> str:
-    """Text from the record or the target, safe to print into a report: no control characters, no
+    """Text from the record or the target, safe to print into a report: no control characters (C0,
+    C1, line and paragraph separators), no format characters (bidirectional overrides), no
     backticks, kept short."""
-    t = re.sub(r"[\x00-\x1f\x7f]+", " ", str(x)).replace("`", "'")
+    t = re.sub(r"[\x00-\x1f\x7f-\x9f\u2028\u2029]+", " ", str(x))
+    t = "".join(ch for ch in t if unicodedata.category(ch) != "Cf").replace("`", "'")
     return t if len(t) <= 300 else t[:297] + "..."
 
 
@@ -181,6 +192,11 @@ if os.path.isfile(scope_file):
         problems.append("the scope file could not be read, so who checked each setting cannot be confirmed")
 committed = R.Committed(exclude=(RECORD,))
 today = R.now().date()
+_rec = R.Committed().is_committed(RECORD)
+if _rec is False:
+    problems.append(f"{RECORD} is not committed, unchanged since; a record nobody committed is not the system's record")
+elif _rec is None:
+    committed.pending.append(RECORD)
 
 
 def value_problem(s: dict, value):
@@ -203,14 +219,117 @@ def value_problem(s: dict, value):
     return f"has a test Baseline does not know ({say(t['kind'])})"
 
 
+START = time.monotonic()
+
+
+class OutOfTime(Exception):
+    pass
+
+
+def tick():
+    if time.monotonic() - START > BUDGET_SECONDS:
+        raise OutOfTime
+
+
+UNREAD: list = []
+HEREDOC = re.compile(r"<<-?([A-Za-z_]\w*)")
+
+
+def _string_end(text: str, i: int) -> tuple:
+    """For a string opening at text[i] == '"': (index after its closing quote, whether it holds an
+    interpolation). Interpolations ${...} and directives %{...} nest, and may hold strings."""
+    n, j, interp = len(text), i + 1, False
+    while j < n:
+        c = text[j]
+        if c == "\\":
+            j += 2
+            continue
+        if c == '"':
+            return j + 1, interp
+        if c == "\n":
+            return j, interp
+        if c in "$%" and text.startswith("{", j + 1):
+            interp, depth, j = True, 1, j + 2
+            while j < n and depth:
+                tick() if j % 65536 == 0 else None
+                d = text[j]
+                if d == '"':
+                    j, _ = _string_end(text, j)
+                    continue
+                depth += 1 if d == "{" else -1 if d == "}" else 0
+                j += 1
+            continue
+        j += 1
+    return n, interp
+
+
+def mask_hcl(text: str) -> str:
+    """HCL with comments, heredocs and strings' interpolations blanked, and braces, brackets and
+    comment markers inside strings masked, so they count for nothing. A string with an
+    interpolation becomes "$___", which attr() reads as not literal. Same length and line breaks
+    as the input."""
+    out, i, n = [], 0, len(text)
+    while i < n:
+        c = text[i]
+        if c == '"':
+            j, interp = _string_end(text, i)
+            closed = j - 1 > i and text[j - 1] == '"'
+            body = text[i + 1:j - 1] if closed else text[i + 1:j]
+            if interp:
+                inner = re.sub(r"[^\n]", "_", body)
+                if inner and inner[0] != "\n":
+                    inner = "$" + inner[1:]
+            else:
+                inner = re.sub(r"[{}\[\]]", "_", body)
+            out.append('"' + inner + ('"' if closed else ""))
+            i = j
+        elif c == "#" or text.startswith("//", i):
+            j = text.find("\n", i)
+            j = n if j < 0 else j
+            out.append(" " * (j - i)); i = j
+        elif text.startswith("/*", i):
+            j = text.find("*/", i + 2)
+            j = n if j < 0 else j + 2
+            out.append(re.sub(r"[^\n]", " ", text[i:j])); i = j
+        elif c == "<" and text.startswith("<<", i) and HEREDOC.match(text, i):
+            m = HEREDOC.match(text, i)
+            end = re.compile(r"^[ \t]*" + re.escape(m.group(1)) + r"[ \t]*$", re.M).search(text, m.end())
+            j = n if not end else end.end()
+            out.append(re.sub(r"[^\n]", " ", text[i:j])); i = j
+        else:
+            out.append(c); i += 1
+    return "".join(out)
+
+
 COMMENT = re.compile(r"^\s*(#|//|;|--|/\*|\*|<!--|REM\b)")
+HCL_EXT = (".tf", ".tofu", ".hcl", ".tfvars")
+
+
+def masked_lines(path: str, text: str) -> list:
+    """The file's lines with what is not configuration blanked: for HCL, comments, the insides of
+    strings' interpolations and heredocs (mask_hcl); for other formats, comment lines, block
+    comments and trailing comments."""
+    if path.lower().endswith(HCL_EXT):
+        return mask_hcl(text).splitlines()
+    text = re.sub(r"(?s)/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
+    text = re.sub(r"(?s)<!--.*?-->", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
+    out = []
+    for ln in text.splitlines():
+        if COMMENT.match(ln):
+            out.append("")
+        else:
+            out.append(re.sub(r"\s(#|//|;)(\s.*)?$", "", ln))
+    return out
 
 
 def repository_proof(s: dict, entry: dict):
     """None if the committed file proves the value; otherwise what is wrong."""
+    if not s.get("key"):
+        return ("cannot be proven in the repository: nothing in the catalog ties a line of a file to this setting, "
+                "so record where it is set, who checked it and when, with evidence")
     proof = entry.get("proof")
     if not isinstance(proof, dict) or not R.text(proof.get("path")) or not isinstance(proof.get("contains"), str):
-        return "set in the repository, but no proof (a committed path and the text on one of its lines)"
+        return "set in the repository, but no proof (a committed path and the text of one of its lines)"
     path, needle = R.clean(proof["path"]), proof["contains"].strip()
     if "#" in path or "\\" in path:
         return "the proof path may not contain '#' or a backslash"
@@ -223,22 +342,20 @@ def repository_proof(s: dict, entry: dict):
         return f"proof {say(bad)}"
     try:
         with open(os.path.normpath(path), encoding="utf-8", errors="replace") as fh:
-            lines = fh.read(R.MAX_BYTES).splitlines()
+            text = fh.read(R.MAX_BYTES)
     except OSError:
         return f"proof file {say(path)} could not be read"
-    hits = [ln for ln in lines if needle in ln and not COMMENT.match(ln)]
-    if not hits:
-        return f"{say(path)} has no line (outside a comment) with the text the record names"
     value = entry.get("value")
-    if s.get("key"):
-        m = re.search(s["key"], needle)
-        if not m or m.group(1) != str(value):
-            return f"the proof text does not set {s['id']} to {say(value)} (a line matching the setting's key is needed)"
-        return None
-    want = "true" if value is True else str(value)
-    if not re.search(r"(?<![\w.-])" + re.escape(want) + r"(?![\w.-])", needle, re.I):
-        return f"the proof text does not carry the recorded value {say(want)}"
-    return None
+    key = re.compile(s["key"])
+    for ln in masked_lines(path, text):
+        line = ln.strip()
+        if needle in line and line == needle:
+            m = key.fullmatch(line)
+            if m and m.group(1) == str(value):
+                return None
+            return f"the proof line does not set {s['id']} to {say(value)} (it must match the setting's key exactly)"
+    return (f"{say(path)} has no line that is exactly the text the record names, outside comments, strings "
+            f"and heredocs")
 
 
 checked, attested = [], []
@@ -282,7 +399,9 @@ for s in MINE:
     who = entry.get("checked_by")
     if not isinstance(who, dict) or who.get("kind") != "human" or not R.text(who.get("role")):
         entry_problems.append("set elsewhere, so it needs checked_by: a human (kind 'human') and their role")
-    elif roles and R.clean(who["role"]) not in roles:
+    elif not roles:
+        entry_problems.append("the scope file declares no roles, so who checked it cannot be confirmed")
+    elif R.clean(who["role"]) not in roles:
         entry_problems.append(f"checked by {say(who['role'])}, which is not a role in the scope file")
     on = R.day(entry.get("checked_on"))
     if on is None:
@@ -303,8 +422,8 @@ for s in MINE:
             elif isinstance(ref, str) and "://" not in ref:
                 links_only = False
                 p = os.path.normpath(R.clean(ref).split("#", 1)[0])
-                if os.path.isfile(p) and os.path.getsize(p) == 0:
-                    entry_problems.append(f"evidence {say(ref)} is empty")
+                if os.path.isfile(p) and os.path.getsize(p) < MIN_EVIDENCE:
+                    entry_problems.append(f"evidence {say(ref)} is under {MIN_EVIDENCE} bytes, too small to show a setting")
         if links_only and not entry_problems:
             notes.append(f"{sid}: its evidence is only a link; a committed export or screenshot is stronger")
     if entry_problems:
@@ -316,83 +435,72 @@ for s in MINE:
 
 # ---------------------------------------------------------------- infrastructure code
 
-def listed():
-    """Tracked files, or None if git cannot say."""
+def git_out(*args, data=None):
     try:
-        out = subprocess.run(["git", "-c", "core.quotePath=false", "-c", "core.fsmonitor=false", "ls-files", "-z"],
-                             capture_output=True, timeout=60)
+        r = subprocess.run(["git", "-c", "core.quotePath=false", "-c", "core.fsmonitor=false", *args],
+                           input=data, capture_output=True, timeout=60)
     except (OSError, subprocess.SubprocessError):
         return None
-    if out.returncode != 0:
+    return r.stdout if r.returncode == 0 else None
+
+
+def index_entries():
+    """{path: (mode, blob)} for every file in the index (stage 0), or None if git cannot say."""
+    out = git_out("ls-files", "-s", "-z")
+    if out is None:
         return None
-    return [n for n in out.stdout.decode("utf-8", "replace").split("\0") if n]
+    entries = {}
+    for rec in out.decode("utf-8", "replace").split("\0"):
+        m = re.match(r"(\d+) ([0-9a-f]+) (\d)\t(.*)", rec, re.S)
+        if m and m.group(3) == "0":
+            entries[m.group(4)] = (m.group(1), m.group(2))
+    return entries
 
 
-NAMES = listed()
+INDEX = index_entries()
+NAMES = None if INDEX is None else sorted(INDEX)
 skipped_vendored = 0
+_blobs: dict = {}
+
+
+def blob(sha: str):
+    if sha not in _blobs:
+        out = git_out("cat-file", "blob", sha)
+        _blobs[sha] = None if out is None or len(out) > R.MAX_BYTES else out.decode("utf-8-sig", "replace")
+    return _blobs[sha]
 
 
 def tracked(suffixes):
+    """Tracked infrastructure files with these suffixes, as (name, text), read from the index. A
+    tracked symlink is followed to the tracked file it names; one that leaves the repository or
+    names nothing tracked is reported as not read."""
     global skipped_vendored
-    if NAMES is None:
+    if INDEX is None:
         return []
     keep = []
     for n in NAMES:
-        if not n.endswith(suffixes):
+        if not n.lower().endswith(suffixes):
             continue
         parts = n.split("/")
-        if ".." in parts or os.path.islink(n) or not os.path.isfile(n):
-            continue
         if any(p in VENDORED for p in parts[:-1]):
             skipped_vendored += 1
             continue
-        keep.append(n)
+        mode, sha = INDEX[n]
+        if mode == "120000":
+            target = blob(sha) or ""
+            dest = os.path.normpath(os.path.join(os.path.dirname(n), target)).replace(os.sep, "/")
+            if target.startswith("/") or dest.startswith("../") or dest not in INDEX or INDEX[dest][0] == "120000":
+                UNREAD.append(f"{n}: a symlink to something outside the tracked files")
+                continue
+            mode, sha = INDEX[dest]
+        if mode not in ("100644", "100755"):
+            continue
+        text = blob(sha)
+        if text is None:
+            UNREAD.append(f"{n}: too large to read")
+            continue
+        keep.append((n, text))
     return keep
-
-
-def read(f):
-    try:
-        with open(f, encoding="utf-8-sig", errors="replace") as fh:
-            return fh.read(R.MAX_BYTES)
-    except OSError:
-        return None
-
-
-HEREDOC = re.compile(r"<<-?([A-Za-z_]\w*)")
-
-
-def mask_hcl(text: str) -> str:
-    """HCL with comments blanked, heredocs blanked, and braces and brackets inside strings masked,
-    so they count for nothing ('#' and '//' inside a string are not comments either, since the
-    string is consumed first). Same length and line breaks as the input; one pass."""
-    out, i, n = [], 0, len(text)
-    while i < n:
-        c = text[i]
-        if c == '"':
-            j = i + 1
-            while j < n and text[j] != '"' and text[j] != "\n":
-                j += 2 if text[j] == "\\" else 1
-            j = min(j, n)
-            out.append('"' + re.sub(r"[{}\[\]]", "_", text[i + 1:j]))
-            if j < n and text[j] == '"':
-                out.append('"'); j += 1
-            i = j
-        elif c == "#" or text.startswith("//", i):
-            j = text.find("\n", i)
-            j = n if j < 0 else j
-            out.append(" " * (j - i)); i = j
-        elif text.startswith("/*", i):
-            j = text.find("*/", i + 2)
-            j = n if j < 0 else j + 2
-            out.append(re.sub(r"[^\n]", " ", text[i:j])); i = j
-        elif c == "<" and text.startswith("<<", i) and HEREDOC.match(text, i):
-            m = HEREDOC.match(text, i)
-            end = re.compile(r"^[ \t]*" + re.escape(m.group(1)) + r"[ \t]*$", re.M).search(text, m.end())
-            j = n if not end else end.end()
-            out.append(re.sub(r"[^\n]", " ", text[i:j])); i = j
-        else:
-            out.append(c); i += 1
-    return "".join(out)
 
 
 def pairs(masked: str) -> dict:
@@ -406,7 +514,7 @@ def pairs(masked: str) -> dict:
     return match
 
 
-_lines_cache: dict[int, list] = {}
+_lines_cache: dict = {}
 unclosed = [0]
 
 
@@ -421,39 +529,98 @@ def line_of(masked: str, pos: int) -> int:
 
 def blocks(masked: str, match: dict, pattern: str, start=0, end=None):
     """(header match, body start, body end, line) for each block whose header matches pattern and
-    ends in an opening brace. A block that is never closed is malformed: it is skipped and
-    counted, so a hostile file cannot make the scan quadratic."""
+    ends in an opening brace. A header inside a block already yielded is skipped, and a block
+    that is never closed is counted as malformed, so no file makes the scan quadratic."""
     end = len(masked) if end is None else end
+    done = start
     for m in re.compile(pattern).finditer(masked, start, end):
+        tick()
+        if m.start() < done:
+            continue
         o = m.end() - 1
         c = match.get(o)
         if c is None or c > end:
             unclosed[0] += 1
             continue
+        done = c
         yield m, o + 1, c, line_of(masked, m.start())
 
 
-def attr(body: str, key: str):
-    """The literal value of key in body: a number, a quoted string or a list of them; None if
-    absent; 'nonliteral' if set from a variable or expression."""
-    m = re.search(r"(?m)^\s*" + key + r"\s*=\s*(.+?)\s*$", body)
-    if not m:
-        return None
-    v = m.group(1).rstrip(",")
+def level(body: str) -> str:
+    """body with the insides of nested { } blanked, so only its own attributes are seen."""
+    out, depth = [], 0
+    for c in body:
+        if c == "{":
+            depth += 1
+            out.append(c if depth == 1 else " ")
+        elif c == "}":
+            out.append(c if depth == 1 else " ")
+            depth = max(0, depth - 1)
+        else:
+            out.append(c if depth == 0 or c == "\n" else " ")
+    return "".join(out)
+
+
+def _value(v: str):
+    v = v.strip().rstrip(",").strip()
     if re.fullmatch(r"-?\d+", v):
         return int(v)
+    if re.fullmatch(r'"-?\d+"', v):
+        return int(v.strip('"'))
     if re.fullmatch(r'"[^"]*"', v):
-        return v.strip('"')
+        x = v[1:-1]
+        return "nonliteral" if x.startswith("$") else x
     if v.startswith("["):
-        return re.findall(r'"([^"]*)"', v) if re.fullmatch(r'\[\s*("[^"]*"\s*,?\s*)*\]', v) else "nonliteral"
+        items = [x.strip() for x in v[1:-1].replace("\n", ",").split(",") if x.strip()]
+        if all(re.fullmatch(r'"[^"$]*"', x) for x in items):
+            return [x[1:-1] for x in items]
+        return "nonliteral"
     return "nonliteral"
 
 
-def is_world(cidr) -> bool:
-    try:
-        return ipaddress.ip_network(str(cidr).strip(), strict=False).prefixlen == 0
-    except ValueError:
-        return False
+def attr(body: str, key: str):
+    """The literal value of key at body's own level: a number (quoted or not), a string or a list of
+    strings (on one line or several); None if absent; 'nonliteral' if set from a variable or an
+    expression."""
+    flat = level(body)
+    m = re.search(r"(?:^|[\n,{])[ \t]*" + key + r"[ \t]*=[ \t]*", flat)
+    if not m:
+        return None
+    i = m.end()
+    if flat.startswith("[", i):
+        depth, j = 0, i
+        while j < len(flat):
+            depth += 1 if flat[j] == "[" else -1 if flat[j] == "]" else 0
+            j += 1
+            if depth == 0:
+                break
+        return _value(flat[i:j])
+    e = len(flat)
+    for stop in ("\n", ",", "}"):
+        k = flat.find(stop, i)
+        if k >= 0:
+            e = min(e, k)
+    return _value(flat[i:e])
+
+
+PRIVATE = [ipaddress.ip_network(x) for x in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10",
+                                             "127.0.0.0/8", "169.254.0.0/16", "fc00::/7", "fe80::/10", "::1/128")]
+WORLD = {4: 2 ** 24, 6: 2 ** 96}   # a /8 of IPv4, a /32 of IPv6: the internet, for this check
+
+
+def is_world(cidrs) -> bool:
+    """True if the addresses, taken together, open a rule to the internet: at least a /8 of public
+    IPv4 or a /32 of public IPv6, however the ranges are split."""
+    nets = {4: [], 6: []}
+    for c in cidrs:
+        try:
+            n = ipaddress.ip_network(str(c).strip(), strict=False)
+        except ValueError:
+            continue
+        if not any(n.version == p.version and n.subnet_of(p) for p in PRIVATE):
+            nets[n.version].append(n)
+    return any(sum(x.num_addresses for x in ipaddress.collapse_addresses(v)) >= WORLD[k]
+               for k, v in nets.items() if v)
 
 
 def open_to_world(lo, hi, proto) -> bool:
@@ -470,12 +637,12 @@ def open_to_world(lo, hi, proto) -> bool:
 def judge_rule(rule: dict, where: str, found: list, unread: list):
     """rule: from_port, to_port, protocol, cidrs; any may be 'nonliteral'."""
     if rule.get("cidrs") == "nonliteral" or any(rule.get(k) == "nonliteral" for k in ("from_port", "to_port", "protocol")):
-        unread.append(f"{where}: an ingress rule whose addresses, ports or protocol come from variables")
+        unread.append(f"{where}: an ingress rule whose addresses, ports or protocol are not literal values")
         return
-    if not any(is_world(c) for c in rule.get("cidrs") or []):
+    if not is_world(rule.get("cidrs") or []):
         return
     if open_to_world(rule.get("from_port"), rule.get("to_port"), rule.get("protocol", "")):
-        found.append(f"{where}: lets the whole internet reach an administrative port")
+        found.append(f"{where}: lets the internet reach an administrative port")
 
 
 def hcl_rule(body: str) -> dict:
@@ -496,28 +663,35 @@ def hcl_rule(body: str) -> dict:
 
 
 SG_TYPES = ("aws_security_group", "aws_security_group_rule", "aws_vpc_security_group_ingress_rule")
+HCL_FILES = (".tf", ".tofu")
+JSON_FILES = (".tf.json", ".tofu.json")
+
+
+def resource_re(types) -> str:
+    return r'\bresource\s+"?(' + "|".join(types) + r')"?\s+"?([\w-]+)"?\s*\{'
 
 
 def scan_terraform_boundary(found, unread):
-    for f in tracked((".tf",)):
-        raw = read(f)
-        if raw is None:
-            continue
+    for f, raw in tracked(HCL_FILES):
         masked = mask_hcl(raw)
         match = pairs(masked)
-        for m, b0, b1, line in blocks(masked, match, r'resource\s+"(' + "|".join(SG_TYPES) + r')"\s+"([\w-]+)"\s*\{'):
+        for m, b0, b1, line in blocks(masked, match, resource_re(SG_TYPES)):
             typ, name, body = m.group(1), m.group(2), masked[b0:b1]
             where = f"{f} line {line} ({typ} {name})"
             if typ == "aws_security_group":
                 for _, s0, s1, _ in blocks(masked, match, r"\bingress\s*\{", b0, b1):
                     judge_rule(hcl_rule(masked[s0:s1]), where, found, unread)
-                for _ in blocks(masked, match, r'\bdynamic\s+"ingress"\s*\{', b0, b1):
+                for _ in blocks(masked, match, r'\bdynamic\s+"?ingress"?\s*\{', b0, b1):
                     unread.append(f"{where}: a dynamic ingress block, whose rules come from a variable")
-                lm = re.compile(r"\bingress\s*=\s*\[").search(masked, b0, b1)
+                flat = level(body)
+                lm = re.compile(r"(?:^|\n)[ \t]*ingress[ \t]*=[ \t]*").search(flat)
                 if lm:
-                    lo = lm.end() - 1
-                    for _, s0, s1, _ in blocks(masked, match, r"\{", lo, match.get(lo, b1)):
-                        judge_rule(hcl_rule(masked[s0:s1].replace(",", "\n")), where, found, unread)
+                    lo = b0 + lm.end()
+                    if masked.startswith("[", lo):
+                        for _, s0, s1, _ in blocks(masked, match, r"\{", lo, match.get(lo, b1)):
+                            judge_rule(hcl_rule(masked[s0:s1]), where, found, unread)
+                    else:
+                        unread.append(f"{where}: ingress set from a variable or expression")
             elif typ == "aws_security_group_rule":
                 t = attr(body, "type")
                 if t == "nonliteral":
@@ -526,38 +700,81 @@ def scan_terraform_boundary(found, unread):
                     judge_rule(hcl_rule(body), where, found, unread)
             else:
                 judge_rule(hcl_rule(body), where, found, unread)
-        if re.search(r'\bmodule\s+"[\w-]+"\s*\{', masked) and re.search(r"(?i)security.?group|ingress", masked):
+        if re.search(r'\bmodule\s+"?[\w-]+"?\s*\{', masked) and re.search(r"(?i)security.?group|ingress", raw):
             unread.append(f"{f}: security groups made by a module")
-    for f in tracked((".tf.json",)):
-        raw = read(f)
-        try:
-            doc = json.loads(raw or "", object_pairs_hook=R._no_duplicate_keys)
-        except Exception:
-            if raw and "security_group" in raw:
-                unread.append(f"{f}: could not be parsed")
-            continue
-        for typ, items in ((doc.get("resource") or {}) if isinstance(doc, dict) else {}).items():
-            if typ not in SG_TYPES or not isinstance(items, dict):
-                continue
-            for name, r in items.items():
-                if not isinstance(r, dict):
+    for f, doc in tf_json():
+        for typ, name, r in tf_resources(doc, SG_TYPES):
+            where = f"{f} ({typ} {name})"
+            if typ == "aws_security_group":
+                rules = r.get("ingress")
+            elif typ == "aws_security_group_rule":
+                t = r.get("type")
+                if isinstance(t, str) and "${" in t:
+                    unread.append(f"{where}: a rule whose direction comes from a variable"); continue
+                rules = [r] if t == "ingress" else []
+            else:
+                rules = [r]
+            if isinstance(rules, str):
+                unread.append(f"{where}: ingress set from an expression"); continue
+            for rule in rules if isinstance(rules, list) else []:
+                if not isinstance(rule, dict):
                     continue
-                where = f"{f} ({typ} {name})"
-                if typ == "aws_security_group":
-                    rules = r.get("ingress")
-                elif typ == "aws_security_group_rule":
-                    rules = [r] if r.get("type") == "ingress" else []
-                else:
-                    rules = [r]
-                for rule in rules if isinstance(rules, list) else []:
-                    if not isinstance(rule, dict):
+                raw_cidrs, bad = [], False
+                for k in ("cidr_blocks", "ipv6_cidr_blocks"):
+                    v = rule.get(k)
+                    if v is None:
                         continue
-                    raw_cidrs = [c for k in ("cidr_blocks", "ipv6_cidr_blocks") for c in (rule.get(k) or [])] + \
-                        [rule[k] for k in ("cidr_ipv4", "cidr_ipv6") if isinstance(rule.get(k), str)]
-                    judge_rule({"from_port": json_int(rule.get("from_port")), "to_port": json_int(rule.get("to_port")),
-                                "protocol": rule.get("protocol", rule.get("ip_protocol", "")),
-                                "cidrs": "nonliteral" if any("${" in str(c) for c in raw_cidrs) else raw_cidrs},
-                               where, found, unread)
+                    if isinstance(v, list) and all(isinstance(x, str) for x in v):
+                        raw_cidrs += v
+                    else:
+                        bad = True
+                for k in ("cidr_ipv4", "cidr_ipv6"):
+                    if isinstance(rule.get(k), str):
+                        raw_cidrs.append(rule[k])
+                    elif rule.get(k) is not None:
+                        bad = True
+                bad = bad or any("${" in c for c in raw_cidrs)
+                judge_rule({"from_port": json_int(rule.get("from_port")), "to_port": json_int(rule.get("to_port")),
+                            "protocol": json_proto(rule.get("protocol", rule.get("ip_protocol", ""))),
+                            "cidrs": "nonliteral" if bad else raw_cidrs}, where, found, unread)
+
+
+def json_proto(v):
+    if isinstance(v, str):
+        return "nonliteral" if "${" in v else v
+    return json_int(v) if v is not None else ""
+
+
+def objs(x) -> list:
+    """The objects at one level of Terraform JSON: an object, or a list of objects."""
+    if isinstance(x, dict):
+        return [x]
+    if isinstance(x, list):
+        return [i for i in x if isinstance(i, dict)]
+    return []
+
+
+def tf_json():
+    for f, raw in tracked(JSON_FILES):
+        tick()
+        try:
+            doc = json.loads(raw, object_pairs_hook=R._no_duplicate_keys)
+        except Exception:
+            UNREAD.append(f"{f}: could not be parsed as JSON")
+            continue
+        yield f, doc
+
+
+def tf_resources(doc, types):
+    for top in objs(doc):
+        for res in objs(top.get("resource")):
+            for typ, by_name in res.items():
+                if typ not in types:
+                    continue
+                for named in objs(by_name):
+                    for name, items in named.items():
+                        for r in objs(items):
+                            yield typ, name, r
 
 
 def json_int(v):
@@ -576,25 +793,29 @@ def json_int(v):
     return "nonliteral" if isinstance(v, (dict, list)) else None
 
 
-def cfn_documents(type_hint: str, unread):
-    """(file, Resources) for each CloudFormation JSON template naming type_hint."""
-    for f in tracked((".json", ".template")):
-        if f.endswith(".tf.json"):
+def cfn_documents(want: str, unread):
+    """(file, Resources) for each tracked JSON template; every file is parsed, so a type name
+    written with escapes is still seen."""
+    for f, raw in tracked((".json", ".template")):
+        if f.lower().endswith(JSON_FILES):
             continue
-        raw = read(f)
-        if not raw or type_hint not in raw:
-            continue
+        tick()
         try:
             doc = json.loads(raw, object_pairs_hook=R._no_duplicate_keys)
-            res = doc.get("Resources") if isinstance(doc, dict) else None
         except Exception:
-            unread.append(f"{f}: mentions {type_hint} but could not be parsed as JSON")
+            if "AWS::" in raw:
+                unread.append(f"{f}: mentions AWS resources but could not be parsed as JSON")
             continue
+        res = doc.get("Resources") if isinstance(doc, dict) else None
         if isinstance(res, dict):
             yield f, res
-    yml = [f for f in tracked((".yml", ".yaml")) if type_hint in (read(f) or "")]
+    yml = [f for f, raw in tracked((".yml", ".yaml")) if want in raw or "AWSTemplateFormatVersion" in raw]
     if yml:
-        unread.append(f"{len(yml)} CloudFormation YAML file(s) declaring {type_hint} (YAML is not read)")
+        unread.append(f"{len(yml)} CloudFormation YAML file(s) (YAML is not read)")
+
+
+def intrinsic(x) -> bool:
+    return isinstance(x, dict) and any(str(k).startswith("Fn::") or k == "Ref" for k in x)
 
 
 def scan_cfn_boundary(found, unread):
@@ -613,7 +834,7 @@ def scan_cfn_boundary(found, unread):
                 unread.append(f"{f} ({name}): ingress rules built by an intrinsic function")
                 continue
             for rule in rules if isinstance(rules, list) else []:
-                if not isinstance(rule, dict):
+                if not isinstance(rule, dict) or intrinsic(rule):
                     unread.append(f"{f} ({name}): an ingress rule built by an intrinsic function")
                     continue
                 cidrs = [rule.get(k) for k in ("CidrIp", "CidrIpv6") if k in rule]
@@ -621,43 +842,50 @@ def scan_cfn_boundary(found, unread):
                     unread.append(f"{f} ({name}): an ingress rule whose address comes from a parameter or function")
                     continue
                 judge_rule({"from_port": json_int(rule.get("FromPort")), "to_port": json_int(rule.get("ToPort")),
-                            "protocol": rule.get("IpProtocol", ""), "cidrs": cidrs}, f"{f} ({name})", found, unread)
+                            "protocol": json_proto(rule.get("IpProtocol", "")), "cidrs": cidrs},
+                           f"{f} ({name})", found, unread)
+
+
+LOG_TYPES = ("aws_cloudwatch_log_group",)
 
 
 def scan_log_retention(found, unread):
     need = limit_of(ALL["logs.retention_days"])
-    for f in tracked((".tf",)):
-        raw = read(f)
-        if raw is None:
-            continue
+
+    def judge(where, days):
+        if days == "nonliteral":
+            unread.append(f"{where}: retention is not a literal value")
+        elif isinstance(days, int) and days != 0 and days < need:
+            found.append(f"{where}: keeps logs {days} days; at least {need} are required")
+    for f, raw in tracked(HCL_FILES):
         masked = mask_hcl(raw)
         match = pairs(masked)
-        for m, b0, b1, line in blocks(masked, match, r'resource\s+"aws_cloudwatch_log_group"\s+"([\w-]+)"\s*\{'):
-            days = attr(masked[b0:b1], "retention_in_days")
-            if days == "nonliteral":
-                unread.append(f"{f} line {line} (log group {m.group(1)}): retention comes from a variable")
-            elif isinstance(days, int) and days != 0 and days < need:
-                found.append(f"{f} line {line}: log group {m.group(1)} keeps logs {days} days; at least {need} are required")
+        for m, b0, b1, line in blocks(masked, match, resource_re(LOG_TYPES)):
+            judge(f"{f} line {line} (log group {m.group(2)})", attr(masked[b0:b1], "retention_in_days"))
+    for f, doc in tf_json():
+        for _, name, r in tf_resources(doc, LOG_TYPES):
+            judge(f"{f} (log group {name})", json_int(r.get("retention_in_days")))
     for f, res in cfn_documents("AWS::Logs::LogGroup", unread):
         for name, r in res.items():
             if isinstance(r, dict) and r.get("Type") == "AWS::Logs::LogGroup":
                 props = r.get("Properties") if isinstance(r.get("Properties"), dict) else {}
                 days = json_int(props.get("RetentionInDays"))
-                if days == "nonliteral":
-                    unread.append(f"{f} ({name}): retention comes from a parameter or function")
-                elif isinstance(days, int) and 0 < days < need:
-                    found.append(f"{f} ({name}): log group keeps logs {days} days; at least {need} are required")
+                judge(f"{f} ({name})", days if days is not None or "RetentionInDays" not in props else "nonliteral")
 
 
 if control in ("BL-SC-03", "BL-AU-03"):
-    if NAMES is None:
+    if INDEX is None:
         committed.pending.append("infrastructure code (git could not say which files are tracked, so none was read)")
-    found, unread = [], []
-    if control == "BL-SC-03":
-        scan_terraform_boundary(found, unread)
-        scan_cfn_boundary(found, unread)
-    else:
-        scan_log_retention(found, unread)
+    found, unread = [], UNREAD
+    try:
+        if control == "BL-SC-03":
+            scan_terraform_boundary(found, unread)
+            scan_cfn_boundary(found, unread)
+        else:
+            scan_log_retention(found, unread)
+    except OutOfTime:
+        problems.append(f"the infrastructure code could not be read within {BUDGET_SECONDS} seconds, so whether it "
+                        f"opens the system cannot be said; that is a failure, not a pass")
     problems += [say(x) for x in found]
     for u in unread[:10]:
         notes.append(f"not read: {u}; the record's settings stand for it")
@@ -672,10 +900,19 @@ if control in ("BL-SC-03", "BL-AU-03"):
 if attested:
     notes.append(f"{len(attested)} setting(s) are set outside the repository and rest on the word of the person who "
                  f"checked them, which chk-security-settings-attested carries: {', '.join(attested)}")
+MAX_SHOWN = 25
+if len(problems) > MAX_SHOWN:
+    problems = problems[:MAX_SHOWN] + [f"and {len(problems) - MAX_SHOWN} more problem(s)"]
+if len(notes) > 12:
+    notes = notes[:12] + [f"and {len(notes) - 12} more note(s)"]
+if checked:
+    headline = (f"{len(checked) + len(attested)} of {control}'s settings recorded and meeting Baseline's floors: "
+                f"{len(checked)} proven in the repository, {len(attested)} resting on chk-security-settings-attested")
+else:
+    headline = (f"the record of {control}'s settings is complete and meets Baseline's floors; none is proven in the "
+                f"repository, so all {len(attested)} rest on chk-security-settings-attested")
 try:
-    R.finish(problems, committed.pending, f"{RECORD} for {control}",
-             f"{len(checked) + len(attested)} of {control}'s settings recorded and meeting their tests: "
-             f"{len(checked)} proven in the repository, {len(attested)} attested elsewhere")
+    R.finish(problems, committed.pending, f"{RECORD} for {control}", headline)
 except SystemExit as done:   # the verdict first, then what the reader should also know
     for n in notes:
         print(f"  note: {say(n)}")

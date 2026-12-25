@@ -1,6 +1,6 @@
 # The Baseline Protocol
 
-**Version 0.4.0 · 2026-12-24 · Status: draft for public comment**
+**Version 0.5.0 · 2026-12-25 · Status: draft for public comment**
 Published by the Baseline Foundation · <https://thebaselinefoundation.org>
 Licensed CC BY 4.0. Implementations are not required to be licensed to anyone.
 
@@ -166,6 +166,16 @@ catalog, never a requirement that does not apply. Discovery can only see what is
 repository it reads; what it cannot see it asks about, and the record says what it read and
 skipped. An implementation that cannot work out applicability MUST say so in the record,
 which then does not conform to this section.
+
+3.11 **Attestations bound to a record.** Where a judgment check asks a person to vouch for
+the contents of a record in the repository (for example, a list of settings checked in
+consoles no script can see), the check SHOULD declare that record in `evidence.binds`, and
+its attestation MUST then carry `binds`: the SHA-256 of each bound file as it was when the
+person attested. An implementation MUST compare each with the file as it is at the run, and
+MUST record an attestation answering yes as `inconclusive` where a bound file is missing,
+has no recorded hash, or has changed since: an attestation vouches for the record its
+attester saw, not for later edits. A "no" is not changed. The record MUST show, for each
+bound file, the attested and current hashes.
 
 ---
 
@@ -401,7 +411,7 @@ denotes Attested; the two-check mark denotes Certified.
 
 ## 9. Conformance
 
-An implementation conforms to Protocol 0.4.0 when it:
+An implementation conforms to Protocol 0.5.0 when it:
 
 1. resolves controls from a published catalog and states the crosswalk version used;
 2. distinguishes deterministic from judgment checks, and never converts one to the other;
@@ -435,13 +445,16 @@ An implementation conforms to Protocol 0.4.0 when it:
     recording which previous record the date came from (§6.18);
 18. fails a check whose security event register records anyone but a human as having
     assessed or closed an event, and records as inconclusive an attestation whose
-    `attester_kind` is anything but `human` (§3.9); and
+    `attester_kind` is anything but `human` (§3.9);
 19. works out from the system's facts which requirements apply, never treats an unknown
     fact as false, cites where each detected fact was found without copying it, lists every
     requirement that applies and whether it is tested, scoped out or not yet tested, never
     counts a requirement whose only controls are scoped out as tested, reports a scoped-out
     control that a true fact contradicts, and shows every answer that contradicts a
-    detection or derivation and every per-requirement override, each with its reason (§3.10).
+    detection or derivation and every per-requirement override, each with its reason (§3.10);
+    and
+20. records as inconclusive an attestation answering yes whose bound records are missing,
+    unhashed or changed since it was made (§3.11).
 
 ---
 

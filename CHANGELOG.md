@@ -5,10 +5,18 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
 
 ## [0.13.0] — 2026-12-25
 
-**Crosswalk 0.6.0.** Protocol 0.4.0 and validator 0.11.0 are unchanged. This is the tier-1
-batch from the coverage audit: 22 controls (54 in all), 23 checks, and 90 more mapped
-requirements. Adopters will see 22 new controls. Each fails until the system records its
-settings, and each failure lists exactly what is missing.
+**Protocol 0.5.0, crosswalk 0.6.0, validator 0.12.0.** This is the tier-1 batch from the
+coverage audit: 22 controls (54 in all), 23 checks, and 90 more mapped requirements. Adopters
+will see 22 new controls. Each fails until the system records its settings, and each failure
+lists exactly what is missing.
+
+**Protocol 0.5.0 — attestations bound to a record (§3.11).** A judgment check that asks a
+person to vouch for a record in the repository declares it in `evidence.binds`. Its attestation
+carries the SHA-256 of each bound file as attested (`binds`). A yes is recorded as inconclusive
+when a bound file is missing, unhashed or changed since, so a record edited after its
+attestation is not covered by it. A no is not changed. The artifact shows both hashes. This is
+additive: an existing attestation for a check with no `binds` is read as before. The validator
+(0.12.0) implements it; the check and attestation schemas gain the field.
 
 **Added — 22 controls:**
 - **BL-AU-03:** security logs are kept long enough, protected from change and correctly timed.
@@ -40,43 +48,64 @@ honestly: ISO 27001 A.5.33 (protection of records, now planned for a records con
 164.316(b)(2)(i) (six-year documentation retention, planned for BL-PL-02) and SP 800-53 IA-12
 (identity proofing, a judgment extension of BL-IA-05).
 
+SP 800-171 03.05.07 (password management) is now mapped by BL-IA-04 as well as BL-IA-02, and
+03.05.01 by BL-IA-03 as well as BL-IA-04, because their settings answer parts of them. Device
+lock (SP 800-53 AC-11, SP 800-171 03.01.10) now applies where computers or phones reach the
+system (`endpoints.devices`), not where users sign in, since an organization cannot lock its
+customers' devices.
+
 **Added — the security settings record.** Most of what these controls ask for is a setting kept
 outside the repository: in a cloud console, an identity provider, the code host or a hosting
 panel.
-- **The catalog:** `catalog/settings.json` lists 105 settings, the requirements each serves,
+- **The catalog:** `catalog/settings.json` lists 109 settings, the requirements each serves,
   when each applies (from discovery's facts, with unknown counting as applying), and the test
-  its value must pass. The tests are Baseline's floors (logs 365 days, 10 failed sign-ins,
-  administrative sessions 15 idle minutes, network connections 30, passwords 15 characters,
-  inactive accounts 90 days). A stricter value an authorization or framework sets takes
-  precedence. A maximum of 0 (no lockout, no timeout) fails unless the catalog says what 0 means.
-- **The record:** `evidence/security-settings.json`. A setting in the repository is proven by a
-  committed, unchanged configuration or infrastructure file and a line in it, outside a comment,
-  that sets the recorded value. A setting set elsewhere names where, who checked it (a human, by
-  a role from the scope file), when (within 366 days) and committed evidence.
+  its value must pass. The tests are Baseline's floors: logs 365 days; 10 failed sign-ins in any
+  15 minutes (resting on NIST SP 800-63B-4; FedRAMP asks for 3); administrative sessions and
+  connections 15 idle minutes; passwords 8 characters with a second factor and 15 where a
+  password can be the only factor; inactive accounts 90 days. A maximum of 0 (no lockout, no
+  timeout) fails unless the catalog says what 0 means. Where a setting is set in several places,
+  the record carries the weakest value. Stricter values an authorization sets are the adopter's
+  to apply.
+- **The record:** `evidence/security-settings.json`, committed. A setting the catalog gives a
+  `key` may be proven in the repository by the exact text of a committed, unchanged file's line
+  which, with comments, strings and heredocs masked, matches the key and sets the recorded
+  value. Every other setting names where it is set, who checked it (a human, by a role the scope
+  file declares), when (within 366 days) and committed evidence.
 - **Two kinds of check, honestly labelled.** Each control has its own deterministic check
-  (`chk-log-protection`, `chk-remote-access`, …), which decides what the repository proves. The
-  settings set elsewhere rest on a person's word, so they are carried by one judgment check,
-  `chk-security-settings-attested`, which every one of these controls lists; all 22 are `mixed`
-  (Protocol §3.3, §3.5, §3.9).
+  (`chk-log-protection`, `chk-remote-access`, …), titled for what it decides: that the record is
+  complete, proven where it can be, and meets the floors. The settings set elsewhere rest on a
+  person's word, so one judgment check, `chk-security-settings-attested`, carries them, bound
+  to the record (§3.11); every one of these controls lists it and is `mixed` (Protocol §3.3,
+  §3.5, §3.9). When nothing is proven in the repository, the check's result says so.
 - **Not applicable, narrowly.** Only a setting whose `applies` is conditional, and whose facts
   are not all true, may be declared not applicable, with a reason. A setting every system needs
   can only be missed through a deviation.
-- **Infrastructure code is read too.** Terraform (HCL and JSON) and CloudFormation JSON security
-  groups open to the whole internet on an administrative port (SSH, RDP, databases, hosting
-  panels; any protocol counts, ICMP does not) fail the boundary check, and log groups kept too
-  short fail the log check, whatever the record says. Values from variables, parameters,
-  modules and dynamic blocks, CloudFormation YAML and vendored code are not read, and the result
-  names each place. If git cannot say which files are tracked, the check is inconclusive, never
-  a pass. A malformed record fails, never inconclusive.
+- **Infrastructure code is read too,** from the committed index (a tracked symlink is followed
+  to the tracked file it names; a file missing from the work tree is still read). Terraform and
+  OpenTofu (HCL and JSON) and CloudFormation JSON security groups open to the internet (a /8 of
+  public IPv4 or a /32 of IPv6 in total, however split) on an administrative port (SSH, RDP,
+  FTP and FTPS, databases, hosting panels; any protocol counts, ICMP does not) fail the boundary
+  check, and log groups kept too short fail the log check, whatever the record says.
+  Comments, strings with their interpolations and heredocs are masked; attributes are read at a
+  block's own level, quoted or not, across lines; unquoted labels and arrays in Terraform JSON
+  are read; CloudFormation type names written with escapes are read. Values from variables,
+  parameters, intrinsic functions (including `Fn::If`), modules and dynamic blocks,
+  CloudFormation YAML and vendored code are not read, and the result names each place. Reading
+  that does not finish within 60 seconds fails. If git cannot say which files are tracked, the
+  check is inconclusive, never a pass. A malformed record fails, never inconclusive.
+- **Report safety:** text from the record is printed without control, separator or
+  bidirectional-format characters, and long problem lists are cut short with the verdict first.
 
-**Self-test gate 20** (`tools/selftest_settings.py`): 137 cases and 15 mutations, including the
+**Self-test gate 20** (`tools/selftest_settings.py`): 177 cases and 21 mutations, including the
 wiring (every settings control has one wrapper, the attestation, and only mappings its settings
-serve).
+serve), every evasion two independent reviews found, and the attestation binding run through
+the validator.
 
 **The Foundation's own record.** The 22 new controls are exceptions until the Foundation records
 its settings. Several will stay exceptions after that, because they are real gaps:
 - GitHub keeps an organization's audit log for 180 days, short of 365.
-- GitHub accepts passwords from eight characters, short of fifteen.
+- GitHub accepts passwords from eight characters, short of fifteen while two-factor sign-in is
+  off (F-001).
 - Sign-in is not replay-resistant until two-factor sign-in is on (finding F-001).
 
 ## [0.12.0] — 2026-12-24

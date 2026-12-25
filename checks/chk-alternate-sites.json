@@ -1,12 +1,12 @@
 {
   "id": "chk-alternate-sites",
-  "title": "Backups and processing can continue somewhere else",
+  "title": "The alternate storage and processing settings are recorded, proven, and meet Baseline's floors",
   "kind": "deterministic",
   "controls": [
     "BL-CP-03"
   ],
   "severity": "moderate",
-  "description": "Reads BL-CP-03's settings in evidence/security-settings.json, the ones in catalog/settings.json for this control, each of which must be recorded, pass its test, and be proven: backups are kept in a separate place (another region or provider) far enough from the primary that one event does not take both, under an agreement that lets them be retrieved; the alternate storage has protections equal to the primary's; where the system can run if its primary site is lost; the system's processing has enough redundancy to meet its availability requirements, and failover is tested.",
+  "description": "Reads BL-CP-03's settings in evidence/security-settings.json (the ones catalog/settings.json lists for it). Each one that applies must be recorded, pass its test, and be proven. Only a setting the catalog gives a key can be proven in the repository, by a committed file line that sets it; the rest are shown by a dated, evidenced check that a named role made, and rest on chk-security-settings-attested, so this check decides only that the record is complete and meets the floors. The settings: backups are kept in a separate place (another region or provider) far enough from the primary that one event does not take both, under an agreement that lets them be retrieved; the alternate storage has protections equal to the primary's; where the system can run if its primary site is lost, far enough away that one event does not take both; the recovery time objective: the hours within which operations must resume at the alternate site, as the contingency plan states it. Resumption has been shown to fit it; the alternate processing site has the equipment, supplies or contracts needed to resume, and security controls equal to the primary's; the system's processing has enough redundancy to meet its availability requirements, and failover is tested.",
   "run": {
     "command": "bash \"$BASELINE_HOME/tools/checks/alternate_sites.sh\"",
     "requires": [
@@ -15,7 +15,7 @@
     "timeout_seconds": 120
   },
   "evidence": {
-    "expect": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
+    "expect": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
     "cite": "command-output",
     "freshness": {
       "path": "evidence/security-settings.json",

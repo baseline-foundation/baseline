@@ -127,16 +127,22 @@ serves, when it applies, and the value it needs.
 Record them in `evidence/security-settings.json` (see `evidence/README.md`). There are two
 ways to show a setting:
 
-- **In your repository:** name a committed configuration or infrastructure file and a line of
-  text in it that sets the value. The check confirms the file is committed and unchanged, that
-  the line is there and not a comment, and that it carries the value you recorded. That
-  setting is decided by the check.
+- **In your repository:** only for the settings `catalog/settings.json` gives a `key` (a
+  pattern that ties a line to that setting, such as log retention). Name a committed
+  configuration or infrastructure file and the exact text of the line that sets it. The check
+  confirms the file is committed and unchanged, and that the line is there, outside comments,
+  strings and heredocs, and sets exactly the value you recorded. That setting is decided by
+  the check.
 - **Set somewhere else** (a console, an identity provider, a hosting panel): name where, who
   checked it (by role, from your scope file), the date they checked (within the last year),
   and committed evidence such as an export or a screenshot. No script can see a console, so
   these settings rest on that person's word. The judgment check
-  `chk-security-settings-attested` carries it, and an AI agent may prepare the record but not
-  attest it.
+  `chk-security-settings-attested` carries it. Its attestation records the SHA-256 of the
+  record in `binds`, so any later change to the record needs a new attestation (Protocol
+  §3.11). An AI agent may prepare the record but not attest it.
+
+Where a setting is set in several places (several log stores, consoles or identity
+providers), record the weakest value among them.
 
 A setting that only applies to some systems (for example, one about devices you manage) can be
 declared not applicable with a reason, unless discovery's facts say it applies. A setting every
@@ -144,13 +150,14 @@ system needs cannot be waived that way; if you cannot meet it, record a deviatio
 lists exactly what it still needs.
 
 The limits in `catalog/settings.json` are Baseline's floors: logs kept at least 365 days, at
-most 10 failed sign-ins in 15 minutes, administrative sessions ending after 15 idle minutes,
-network connections dropped after 30, passwords of at least 15 characters where passwords are
-used, accounts disabled after 90 days unused. Your authorization or contract may ask for
-stricter limits; where it does, meet those. If you keep Terraform (HCL or JSON) or
-CloudFormation JSON in the repository, the checks read it too: a security group open to the
-whole internet on SSH, RDP, a database or a hosting-panel port fails the boundary check, and a
-log group kept too short fails the log check, whatever the record says. What the checks cannot
+most 10 failed sign-ins in any 15 minutes, administrative sessions and connections ending
+after 15 idle minutes, passwords of at least 8 characters with a second factor and 15 where a
+password can be the only factor, accounts disabled after 90 days unused. Your authorization or contract may ask for
+stricter limits; where it does, meet those (the catalog does not enforce them for you). If you
+keep Terraform or OpenTofu (HCL or JSON) or CloudFormation JSON in the repository, the checks
+read it too: a security group open to the internet on SSH, RDP, FTP, a database or a
+hosting-panel port fails the boundary check, and a log group kept too short fails the log
+check, whatever the record says. What the checks cannot
 read (values from variables, modules, dynamic blocks, CloudFormation YAML, vendored code) is
 named in the result, and the record stands for it.
 

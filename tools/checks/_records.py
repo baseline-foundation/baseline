@@ -108,7 +108,7 @@ class Committed:
         self.committed, self.changed, self.git, self.prefix = set(), set(), False, ""
 
         def git(*args):
-            return subprocess.run(["git", "-c", "core.quotePath=false", *args], capture_output=True, timeout=60)
+            return subprocess.run(["git", "-c", "core.quotePath=false", "-c", "core.fsmonitor=false", *args], capture_output=True, timeout=60)
         try:
             inside = git("rev-parse", "--is-inside-work-tree")
             if inside.returncode != 0 or inside.stdout.strip() != b"true":
@@ -175,7 +175,7 @@ class Committed:
         look away (update-index --skip-worktree or --assume-unchanged); this cannot."""
         try:
             def out(*args):
-                r = subprocess.run(["git", *args], capture_output=True, timeout=60)
+                r = subprocess.run(["git", "-c", "core.fsmonitor=false", *args], capture_output=True, timeout=60)
                 return r.stdout.strip() if r.returncode == 0 else None
             work = out("hash-object", "--", path)
             head = out("rev-parse", f"HEAD:{full}")

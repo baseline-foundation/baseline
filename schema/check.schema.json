@@ -132,6 +132,11 @@
               "description": "For a check that can pass without the file: the file counts only when the check's output has a line 'evidence: <path>'. Otherwise the file is dated whenever it exists."
             }
           }
+        },
+        "binds": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "description": "Protocol 3.11. Repository files a judgment check's attestation vouches for. The attestation must carry each one's SHA-256 in 'binds', and a yes is recorded as inconclusive if a bound file has changed since."
         }
       }
     },

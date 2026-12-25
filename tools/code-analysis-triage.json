@@ -30,14 +30,14 @@
       "rule": "B603",
       "path": "tools/*",
       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above.",
-      "count": 90
+      "count": 94
     },
     {
       "tool": "Bandit",
       "rule": "B607",
       "path": "tools/*",
       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection.",
-      "count": 62
+      "count": 65
     },
     {
       "tool": "Bandit",

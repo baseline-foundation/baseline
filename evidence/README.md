@@ -14,7 +14,7 @@ exists only on a maintainer's machine produces a record nobody else can reproduc
 | `code-analysis.sarif.json` | `chk-code-analysis` | Your code analyser's latest results as a SARIF 2.1.0 log (Semgrep `--sarif`, CodeQL, `bandit -f sarif`, `gosec -fmt sarif`, …). At most 30 days old, dated by the run's end time. Every suppressed result needs a `justification`. |
 | `control-heartbeats.json` | `chk-control-heartbeats` | Each automated control's `name`, `interval_hours` (or `interval_days`) and `last_success`, plus a top-level `generated_at`. At most 7 days old. Best written by the jobs themselves. |
 | `policy-index.json` | `chk-policy-coverage` | For each of the 18 control families in SP 800-53's moderate baseline, the committed `documents` that are its policy and procedures with `approved_on` and `approved_by` (a human, in a role from the scope file when it lists any), or a `not_applicable` reason. `reviewed_at` at most 366 days old; approvals at most `review_months` (default 12) old. |
-| `security-settings.json` | the 22 settings checks (`chk-log-protection`, `chk-remote-access`, … each control's own) and `chk-security-settings-attested` | How each security setting in `catalog/settings.json` is set. A setting in the repository is proven by a committed file and a line in it that sets the value; one set elsewhere names where, `checked_on`, `checked_by` (a human, by role) and evidence, and rests on the attestation. `reviewed_at` at most 366 days old. |
+| `security-settings.json` | the 22 settings checks (`chk-log-protection`, `chk-remote-access`, … each control's own) and `chk-security-settings-attested` | How each security setting in `catalog/settings.json` is set, with the weakest value where it is set in several places. A setting the catalog gives a `key` may be proven by a committed file line that sets exactly the value; any other names where, `checked_on`, `checked_by` (a human, by a role the scope file declares) and evidence, and rests on the attestation, which binds the record's SHA-256 (Protocol §3.11). The record itself must be committed. `reviewed_at` at most 366 days old. |
 | `security-events.json` | `chk-security-event-register` | The register of security events: `reviewed_at`, `closers` (the roles allowed to assess and close an event), `independent_closer`, and each event's assessment and closure, decided by a human (Protocol §3.9). `reviewed_at` at most 31 days old. An empty `events` list is a statement that none occurred. |
 
 **How old is too old.** A check that rests on one of these files declares its limit
@@ -112,8 +112,8 @@ apply says why:
 
 (A real index lists all 18 families: AC AT AU CA CM CP IA IR MA MP PE PL PS RA SA SC SI SR.)
 
-Example `security-settings.json`. A setting set in the repository is proven by a line of a
-committed file that sets the recorded value; one set elsewhere names the system, who checked
+Example `security-settings.json`. A setting the catalog gives a `key` can be proven by the exact
+text of a committed file's line that sets the recorded value; one set elsewhere names the system, who checked
 it (by role) and when, and the evidence. A setting that only some systems need may say why it
 does not apply:
 
@@ -127,14 +127,14 @@ does not apply:
                               "checked_on": "2026-12-20",
                               "checked_by": {"kind": "human", "role": "security-lead"},
                               "evidence": ["evidence/okta-sign-on-policy.pdf"]},
-    "ids.password_min_length": {"value": 0, "where": "Okta",
+    "ids.single_factor_password_min_length": {"value": 0, "where": "Okta",
                                 "checked_on": "2026-12-20",
                                 "checked_by": {"kind": "human", "role": "security-lead"},
                                 "evidence": ["evidence/okta-sign-on-policy.pdf"],
-                                "note": "Passkeys only; no passwords are accepted."}
+                                "note": "Every password is paired with a second factor."}
   },
   "not_applicable": {
-    "remote.maintenance_controlled": "No hardware of our own and no managed devices: every server is a provider's managed service."
+    "remote.working_rules": "Everyone works on the organization's premises; nobody works from anywhere else."
   }
 }
 ```

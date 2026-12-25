@@ -1,12 +1,12 @@
 {
   "id": "chk-authorized-software",
-  "title": "Only authorized software runs, used within its licences",
+  "title": "The authorized software and licence settings are recorded, proven, and meet Baseline's floors",
   "kind": "deterministic",
   "controls": [
     "BL-CM-04"
   ],
   "severity": "moderate",
-  "description": "Reads BL-CM-04's settings in evidence/security-settings.json, the ones in catalog/settings.json for this control, each of which must be recorded, pass its test, and be proven: only software on an approved list may run (deny all, permit by exception), and the list is reviewed; software and associated documentation are used within their contracts and copyright, with licence quantities tracked; peer-to-peer file sharing is controlled so it cannot be used to copy or distribute copyrighted work; code, images, text and other material the system uses are within their licences or ownership, including open-source licence terms.",
+  "description": "Reads BL-CM-04's settings in evidence/security-settings.json (the ones catalog/settings.json lists for it). Each one that applies must be recorded, pass its test, and be proven. Only a setting the catalog gives a key can be proven in the repository, by a committed file line that sets it; the rest are shown by a dated, evidenced check that a named role made, and rest on chk-security-settings-attested, so this check decides only that the record is complete and meets the floors. The settings: only software on an approved list may run (deny all, permit by exception), and the list is reviewed; software and associated documentation are used within their contracts and copyright, with licence quantities tracked; peer-to-peer file sharing is controlled so it cannot be used to copy or distribute copyrighted work; code, images, text and other material the system uses are within their licences or ownership, including open-source licence terms.",
   "run": {
     "command": "bash \"$BASELINE_HOME/tools/checks/authorized_software.sh\"",
     "requires": [
@@ -15,7 +15,7 @@
     "timeout_seconds": 120
   },
   "evidence": {
-    "expect": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
+    "expect": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
     "cite": "command-output",
     "freshness": {
       "path": "evidence/security-settings.json",

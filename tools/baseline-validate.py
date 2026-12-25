@@ -41,7 +41,7 @@ import shutil
 import subprocess
 import sys
 
-VALIDATOR_VERSION = "0.11.0"
+VALIDATOR_VERSION = "0.12.0"
 OSCAL_TARGET = "1.2.3"
 
 # worst-wins ordering for check results
@@ -516,9 +516,35 @@ def read_attestation(check, target, required=True):
             notes.append("out_of_band is present but incomplete, missing " + ", ".join(missing)
                          + "; it is recorded but adds nothing a reviewer can act on")
         evidence[0]["out_of_band"] = oob
+    # Protocol §3.11 (0.5.0): an attestation vouches for the record its attester saw. Each file
+    # the check binds must carry its SHA-256 in the attestation and still hash to it.
+    binds = (check.get("evidence") or {}).get("binds") or []
+    bound_ok = True
+    if binds:
+        given = att.get("binds") if isinstance(att.get("binds"), dict) else {}
+        rows = {}
+        for b in binds:
+            want = given.get(b)
+            bp = os.path.join(target, b)
+            try:
+                with open(bp, "rb") as fh:
+                    now_sha = hashlib.sha256(fh.read()).hexdigest()
+            except OSError:
+                now_sha = None
+            good = isinstance(want, str) and now_sha is not None and want.lower() == now_sha
+            rows[b] = {"attested": want if isinstance(want, str) else None, "current": now_sha, "matches": good}
+            if not good:
+                bound_ok = False
+                notes.append(f"{b} " + ("is missing" if now_sha is None else
+                                        "has no hash in the attestation" if not isinstance(want, str) else
+                                        "has changed since it was attested")
+                             + " (Protocol §3.11); the attestation does not cover it as it is now")
+        evidence[0]["binds"] = rows
     if notes:
         evidence[0]["detail"] = "; ".join(notes)
     if answer in ATTESTATION_YES:
+        if not bound_ok:
+            return "inconclusive", evidence, attester, date
         return "pass", evidence, attester, date
     if answer in ATTESTATION_NO:
         return "fail", evidence, attester, date
