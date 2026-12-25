@@ -1,0 +1,28 @@
+{
+  "id": "chk-data-in-use",
+  "title": "Sensitive data is masked where it need not be seen, and test data is protected",
+  "kind": "deterministic",
+  "controls": [
+    "BL-SC-07"
+  ],
+  "severity": "moderate",
+  "description": "Reads BL-SC-07's settings in evidence/security-settings.json, the ones in catalog/settings.json for this control, each of which must be recorded, pass its test, and be proven: personal and confidential data is masked, pseudonymised or hidden from people and tools that do not need to see it, as the access policy says; test data is chosen for the purpose; production data copied into testing is approved first, protected as in production, logged, and deleted when testing ends.",
+  "run": {
+    "command": "bash \"$BASELINE_HOME/tools/checks/data_in_use.sh\"",
+    "requires": [
+      "python3"
+    ],
+    "timeout_seconds": 120
+  },
+  "evidence": {
+    "expect": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
+    "cite": "command-output",
+    "freshness": {
+      "path": "evidence/security-settings.json",
+      "max_age_days": 366,
+      "date_pointers": [
+        "/reviewed_at"
+      ]
+    }
+  }
+}

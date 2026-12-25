@@ -3,8 +3,9 @@
 
     python3 -I security_settings.py CONTROL HOME
 
-Run from the target's top folder by the wrappers chk-log-protection, chk-boundary-protection,
-chk-session-controls, chk-auth-hardening and chk-identifiers. It reads catalog/settings.json
+Run from the target's top folder by the wrapper of each settings control's check (the checks whose
+command runs tools/checks/<name>.sh and whose control has settings in catalog/settings.json, such
+as chk-log-protection or chk-remote-access). It reads catalog/settings.json
 from the toolkit (HOME, never the target) and the target's evidence/security-settings.json:
 
   {"reviewed_at": "2026-12-25T12:00:00Z",

@@ -1,0 +1,28 @@
+{
+  "id": "chk-application-safety",
+  "title": "Applications check their input, fail safely and protect memory",
+  "kind": "deterministic",
+  "controls": [
+    "BL-SI-05"
+  ],
+  "severity": "moderate",
+  "description": "Reads BL-SI-05's settings in evidence/security-settings.json, the ones in catalog/settings.json for this control, each of which must be recorded, pass its test, and be proven: input is checked for valid syntax and meaning (types, lengths, allowed values) before it is used; error messages to users reveal nothing an attacker could use; full details go only to logs that named roles can read; memory protections are on (non-executable memory and address randomisation are not turned off), or the code runs in a memory-safe language and runtime; security requirements are identified, written and approved when applications are developed or acquired.",
+  "run": {
+    "command": "bash \"$BASELINE_HOME/tools/checks/application_safety.sh\"",
+    "requires": [
+      "python3"
+    ],
+    "timeout_seconds": 120
+  },
+  "evidence": {
+    "expect": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
+    "cite": "command-output",
+    "freshness": {
+      "path": "evidence/security-settings.json",
+      "max_age_days": 366,
+      "date_pointers": [
+        "/reviewed_at"
+      ]
+    }
+  }
+}

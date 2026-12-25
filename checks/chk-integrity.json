@@ -1,0 +1,28 @@
+{
+  "id": "chk-integrity",
+  "title": "Software, components and protected health information are checked for tampering",
+  "kind": "deterministic",
+  "controls": [
+    "BL-SI-03"
+  ],
+  "severity": "high",
+  "description": "Reads BL-SI-03's settings in evidence/security-settings.json, the ones in catalog/settings.json for this control, each of which must be recorded, pass its test, and be proven: software and firmware are checked for unauthorized change (signatures, checksums or file-integrity monitoring), and an unexpected change raises an alert; components (packages, images, devices) are verified as genuine when obtained, by signature, hash or trusted supplier, and suspected counterfeits are reported; devices are inspected for tampering when received, and after travel or time out of the organization's control; written procedures and mechanisms protect health information from improper alteration or destruction; a mechanism (checksums, database integrity controls, audit trails) shows whether health information has been altered or destroyed without authorization; health information in transit is protected against undetected modification until it is delivered.",
+  "run": {
+    "command": "bash \"$BASELINE_HOME/tools/checks/integrity.sh\"",
+    "requires": [
+      "python3"
+    ],
+    "timeout_seconds": 120
+  },
+  "evidence": {
+    "expect": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
+    "cite": "command-output",
+    "freshness": {
+      "path": "evidence/security-settings.json",
+      "max_age_days": 366,
+      "date_pointers": [
+        "/reviewed_at"
+      ]
+    }
+  }
+}

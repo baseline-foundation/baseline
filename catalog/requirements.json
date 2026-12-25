@@ -156,12 +156,7 @@
     {
      "id": "AC-4",
      "title": "Information Flow Enforcement",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AC-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AC-4(1)",
@@ -453,12 +448,7 @@
     {
      "id": "AC-14",
      "title": "Permitted Actions Without Identification or Authentication",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AC-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AC-14(1)",
@@ -523,12 +513,7 @@
     {
      "id": "AC-17",
      "title": "Remote Access",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AC-07",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AC-17(1)",
@@ -1372,12 +1357,7 @@
     {
      "id": "CA-9",
      "title": "Internal System Connections",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AC-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "CA-9(1)",
@@ -1688,12 +1668,7 @@
     {
      "id": "CM-10",
      "title": "Software Usage Restrictions",
-     "moderate": true,
-     "planned": {
-      "control": "BL-CM-04",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "CM-10(1)",
@@ -1862,12 +1837,7 @@
     {
      "id": "CP-6",
      "title": "Alternate Storage Site",
-     "moderate": true,
-     "planned": {
-      "control": "BL-CP-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "CP-6(1)",
@@ -1886,12 +1856,7 @@
     {
      "id": "CP-7",
      "title": "Alternate Processing Site",
-     "moderate": true,
-     "planned": {
-      "control": "BL-CP-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "CP-7(1)",
@@ -2326,12 +2291,7 @@
     {
      "id": "IA-8",
      "title": "Identification and Authentication (Non-organizational Users)",
-     "moderate": true,
-     "planned": {
-      "control": "BL-IA-05",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "IA-8(1)",
@@ -2400,7 +2360,7 @@
      "planned": {
       "control": "BL-IA-05",
       "kind": "judgment",
-      "action": "new"
+      "action": "extend"
      }
     },
     {
@@ -2722,12 +2682,7 @@
     {
      "id": "MA-4",
      "title": "Nonlocal Maintenance",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AC-07",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "MA-4(1)",
@@ -4100,12 +4055,7 @@
     {
      "id": "SA-5",
      "title": "System Documentation",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SA-04",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SA-5(1)",
@@ -4777,12 +4727,7 @@
     {
      "id": "SA-22",
      "title": "Unsupported System Components",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SA-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SA-22(1)",
@@ -4862,12 +4807,7 @@
     {
      "id": "SC-5",
      "title": "Denial-of-service Protection",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SC-05",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SC-5(1)",
@@ -5209,22 +5149,12 @@
     {
      "id": "SC-17",
      "title": "Public Key Infrastructure Certificates",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SC-06",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SC-18",
      "title": "Mobile Code",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SC-04",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SC-18(1)",
@@ -5254,12 +5184,7 @@
     {
      "id": "SC-20",
      "title": "Secure Name/Address Resolution Service (Authoritative Source)",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SC-06",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SC-20(1)",
@@ -5276,12 +5201,7 @@
     {
      "id": "SC-21",
      "title": "Secure Name/Address Resolution Service (Recursive or Caching Resolver)",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SC-06",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SC-21(1)",
@@ -5294,22 +5214,12 @@
     {
      "id": "SC-22",
      "title": "Architecture and Provisioning for Name/Address Resolution Service",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SC-06",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SC-23",
      "title": "Session Authenticity",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SC-04",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SC-23(1)",
@@ -5656,12 +5566,7 @@
     {
      "id": "SI-3",
      "title": "Malicious Code Protection",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SI-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SI-3(1)",
@@ -5880,12 +5785,7 @@
     {
      "id": "SI-7",
      "title": "Software, Firmware, and Information Integrity",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SI-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SI-7(1)",
@@ -5976,12 +5876,7 @@
     {
      "id": "SI-8",
      "title": "Spam Protection",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SI-04",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SI-8(1)",
@@ -6014,12 +5909,7 @@
     {
      "id": "SI-10",
      "title": "Information Input Validation",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SI-05",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SI-10(1)",
@@ -6048,12 +5938,7 @@
     {
      "id": "SI-11",
      "title": "Error Handling",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SI-05",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SI-12",
@@ -6129,12 +6014,7 @@
     {
      "id": "SI-16",
      "title": "Memory Protection",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SI-05",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SI-17",
@@ -6330,22 +6210,12 @@
     {
      "id": "SR-10",
      "title": "Inspection of Systems or Components",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SI-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SR-11",
      "title": "Component Authenticity",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SI-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SR-11(1)",
@@ -6389,12 +6259,7 @@
     },
     {
      "id": "03.01.03",
-     "title": "Information Flow Enforcement",
-     "planned": {
-      "control": "BL-AC-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Information Flow Enforcement"
     },
     {
      "id": "03.01.04",
@@ -6411,21 +6276,11 @@
     },
     {
      "id": "03.01.06",
-     "title": "Least Privilege – Privileged Accounts",
-     "planned": {
-      "control": "BL-AC-05",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Least Privilege – Privileged Accounts"
     },
     {
      "id": "03.01.07",
-     "title": "Least Privilege – Privileged Functions",
-     "planned": {
-      "control": "BL-AC-05",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Least Privilege – Privileged Functions"
     },
     {
      "id": "03.01.08",
@@ -6445,12 +6300,7 @@
     },
     {
      "id": "03.01.12",
-     "title": "Remote Access",
-     "planned": {
-      "control": "BL-AC-07",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Remote Access"
     },
     {
      "id": "03.01.13",
@@ -6662,12 +6512,7 @@
     },
     {
      "id": "03.04.08",
-     "title": "Authorized Software – Allow by Exception",
-     "planned": {
-      "control": "BL-CM-04",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Authorized Software – Allow by Exception"
     },
     {
      "id": "03.04.09",
@@ -6826,12 +6671,7 @@
     },
     {
      "id": "03.07.05",
-     "title": "Nonlocal Maintenance",
-     "planned": {
-      "control": "BL-AC-07",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Nonlocal Maintenance"
     },
     {
      "id": "03.07.06",
@@ -7138,12 +6978,7 @@
     },
     {
      "id": "03.13.13",
-     "title": "Mobile Code",
-     "planned": {
-      "control": "BL-SC-04",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Mobile Code"
     },
     {
      "id": "03.13.14",
@@ -7152,12 +6987,7 @@
     },
     {
      "id": "03.13.15",
-     "title": "Session Authenticity",
-     "planned": {
-      "control": "BL-SC-04",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Session Authenticity"
     },
     {
      "id": "03.13.16",
@@ -7173,12 +7003,7 @@
     },
     {
      "id": "03.14.02",
-     "title": "Malicious Code Protection",
-     "planned": {
-      "control": "BL-SI-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Malicious Code Protection"
     },
     {
      "id": "03.14.03",
@@ -7254,12 +7079,7 @@
     },
     {
      "id": "03.16.02",
-     "title": "Unsupported System Components",
-     "planned": {
-      "control": "BL-SA-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Unsupported System Components"
     },
     {
      "id": "03.16.03",
@@ -7544,12 +7364,7 @@
     },
     {
      "id": "A.5.32",
-     "title": "Intellectual property rights",
-     "planned": {
-      "control": "BL-CM-04",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Intellectual property rights"
     },
     {
      "id": "A.5.33",
@@ -7639,12 +7454,7 @@
     },
     {
      "id": "A.6.7",
-     "title": "Remote working",
-     "planned": {
-      "control": "BL-AC-07",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Remote working"
     },
     {
      "id": "A.6.8",
@@ -7813,21 +7623,11 @@
     },
     {
      "id": "A.8.6",
-     "title": "Capacity management",
-     "planned": {
-      "control": "BL-SC-05",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Capacity management"
     },
     {
      "id": "A.8.7",
-     "title": "Protection against malware",
-     "planned": {
-      "control": "BL-SI-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Protection against malware"
     },
     {
      "id": "A.8.8",
@@ -7848,12 +7648,7 @@
     },
     {
      "id": "A.8.11",
-     "title": "Data masking",
-     "planned": {
-      "control": "BL-SC-07",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Data masking"
     },
     {
      "id": "A.8.12",
@@ -7871,12 +7666,7 @@
     },
     {
      "id": "A.8.14",
-     "title": "Redundancy of information processing facilities",
-     "planned": {
-      "control": "BL-CP-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Redundancy of information processing facilities"
     },
     {
      "id": "A.8.15",
@@ -7892,12 +7682,7 @@
     },
     {
      "id": "A.8.18",
-     "title": "Use of privileged utility programs",
-     "planned": {
-      "control": "BL-AC-05",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Use of privileged utility programs"
     },
     {
      "id": "A.8.19",
@@ -7939,12 +7724,7 @@
     },
     {
      "id": "A.8.26",
-     "title": "Application security requirements",
-     "planned": {
-      "control": "BL-SI-05",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Application security requirements"
     },
     {
      "id": "A.8.27",
@@ -7974,12 +7754,7 @@
     },
     {
      "id": "A.8.31",
-     "title": "Separation of development, test and production environments",
-     "planned": {
-      "control": "BL-SC-08",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Separation of development, test and production environments"
     },
     {
      "id": "A.8.32",
@@ -7987,12 +7762,7 @@
     },
     {
      "id": "A.8.33",
-     "title": "Test information",
-     "planned": {
-      "control": "BL-SC-07",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Test information"
     },
     {
      "id": "A.8.34",
@@ -8735,21 +8505,11 @@
     },
     {
      "id": "164.312(c)(1)",
-     "title": "Integrity",
-     "planned": {
-      "control": "BL-SI-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Integrity"
     },
     {
      "id": "164.312(c)(2)",
-     "title": "Mechanism to authenticate ePHI",
-     "planned": {
-      "control": "BL-SI-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Mechanism to authenticate ePHI"
     },
     {
      "id": "164.312(d)",
@@ -8761,12 +8521,7 @@
     },
     {
      "id": "164.312(e)(2)(i)",
-     "title": "Integrity controls",
-     "planned": {
-      "control": "BL-SI-03",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Integrity controls"
     },
     {
      "id": "164.312(e)(2)(ii)",

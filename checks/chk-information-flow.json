@@ -1,0 +1,28 @@
+{
+  "id": "chk-information-flow",
+  "title": "Information flows only where it is allowed",
+  "kind": "deterministic",
+  "controls": [
+    "BL-AC-03"
+  ],
+  "severity": "moderate",
+  "description": "Reads BL-AC-03's settings in evidence/security-settings.json, the ones in catalog/settings.json for this control, each of which must be recorded, pass its test, and be proven: where information may flow between parts of the system and outside it is defined, and enforced by network rules, service permissions or data-loss controls; what anyone may do without signing in is listed with the reason, and nothing else is possible without signing in; each internal connection between components (services, databases, queues) is authorized, with its interface and the data it carries recorded, and reviewed.",
+  "run": {
+    "command": "bash \"$BASELINE_HOME/tools/checks/information_flow.sh\"",
+    "requires": [
+      "python3"
+    ],
+    "timeout_seconds": 120
+  },
+  "evidence": {
+    "expect": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
+    "cite": "command-output",
+    "freshness": {
+      "path": "evidence/security-settings.json",
+      "max_age_days": 366,
+      "date_pointers": [
+        "/reviewed_at"
+      ]
+    }
+  }
+}

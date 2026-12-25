@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -22,8 +23,19 @@ import sys
 import tempfile
 
 HOME = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRIPTS = {"BL-AU-03": "log_protection", "BL-SC-03": "boundary_protection", "BL-AC-06": "session_controls",
-           "BL-IA-03": "auth_hardening", "BL-IA-04": "identifiers"}
+def _scripts():
+    """Each settings control and its wrapper, read from the checks that run one."""
+    out = {}
+    for f in sorted(os.listdir(os.path.join(HOME, "checks"))):
+        c = json.load(open(os.path.join(HOME, "checks", f))) if f.endswith(".json") else {}
+        m = re.search(r"tools/checks/(\w+)\.sh", c.get("run", {}).get("command", ""))
+        if m and c.get("kind") == "deterministic" and len(c.get("controls", [])) == 1:
+            out.setdefault(c["controls"][0], []).append(m.group(1))
+    return out
+
+
+_CATALOG_CONTROLS = {s["control"] for s in json.load(open(os.path.join(HOME, "catalog", "settings.json")))["settings"]}
+SCRIPTS = {c: v[0] for c, v in _scripts().items() if c in _CATALOG_CONTROLS}
 CATALOG = json.load(open(os.path.join(HOME, "catalog", "settings.json")))
 TODAY = dt.date.today().isoformat()
 NOW = dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat()
@@ -97,6 +109,30 @@ def run(d, control, facts=NO_EPHI, home=HOME):
                        capture_output=True, text=True, env=env, timeout=120)
     return r.returncode, r.stdout
 
+
+# --- the wiring ---------------------------------------------------------------------------------------
+_wrappers = _scripts()
+_attested = json.load(open(os.path.join(HOME, "checks", "chk-security-settings-attested.json")))["controls"]
+_cw = {c["id"]: c for c in json.load(open(os.path.join(HOME, "catalog", "crosswalk.json")))["controls"]}
+ok("every control with settings has exactly one wrapper check",
+   all(len(_wrappers.get(c, [])) == 1 for c in _CATALOG_CONTROLS), sorted(c for c in _CATALOG_CONTROLS if len(_wrappers.get(c, [])) != 1))
+ok("the attestation check covers exactly the controls with settings", sorted(_attested) == sorted(_CATALOG_CONTROLS))
+ok("every control with settings lists its wrapper and the attestation, and is mixed",
+   all(c in _cw and _cw[c]["verifiability"] == "mixed" and "chk-security-settings-attested" in _cw[c]["checks"]
+       for c in _CATALOG_CONTROLS), sorted(c for c in _CATALOG_CONTROLS if c not in _cw))
+_serves = {}
+for s_ in CATALOG["settings"]:
+    for ref in s_["serves"]:
+        _serves.setdefault(s_["control"], set()).add(ref.split(" (")[0].split()[-1])
+_FW = {"nist_800_53_r5": "800-53", "nist_800_171_r3": "800-171", "iso_27001_2022": "ISO",
+       "hipaa_security_rule": "HIPAA", "soc2_tsc": "SOC 2"}
+_gaps = [f"{c} {i}" for c in _CATALOG_CONTROLS for fw, ids in _cw[c]["maps"].items() for i in ids
+         if i not in _serves.get(c, set())]
+ok("every requirement a settings control maps is served by at least one of its settings", not _gaps, _gaps)
+_extra = [f"{s_['id']} {r}" for s_ in CATALOG["settings"] for r in s_["serves"]
+          if r.split(" (")[0].split()[-1] not in {i for ids in _cw[s_["control"]]["maps"].values() for i in ids}
+          and "(informational" not in r]
+ok("every requirement a setting serves is mapped by its control", not _extra, _extra)
 
 # --- the basics -------------------------------------------------------------------------------------
 empty = repo(None)

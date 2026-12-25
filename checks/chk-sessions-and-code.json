@@ -1,0 +1,28 @@
+{
+  "id": "chk-sessions-and-code",
+  "title": "Browser sessions are authentic and mobile code is controlled",
+  "kind": "deterministic",
+  "controls": [
+    "BL-SC-04"
+  ],
+  "severity": "moderate",
+  "description": "Reads BL-SC-04's settings in evidence/security-settings.json, the ones in catalog/settings.json for this control, each of which must be recorded, pass its test, and be proven: which mobile code (browser scripts, office macros, plug-ins) may run is defined, and its use is controlled and monitored; the site sends a Content-Security-Policy that limits where scripts may come from; session identifiers are random, sent only in Secure, HttpOnly cookies with SameSite set, and changed at sign-in; sessions are invalidated on the server at sign-out and when they time out; requests that change anything are protected against cross-site request forgery.",
+  "run": {
+    "command": "bash \"$BASELINE_HOME/tools/checks/sessions_and_code.sh\"",
+    "requires": [
+      "python3"
+    ],
+    "timeout_seconds": 120
+  },
+  "evidence": {
+    "expect": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
+    "cite": "command-output",
+    "freshness": {
+      "path": "evidence/security-settings.json",
+      "max_age_days": 366,
+      "date_pointers": [
+        "/reviewed_at"
+      ]
+    }
+  }
+}

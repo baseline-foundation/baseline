@@ -6,10 +6,10 @@
    "name": "NIST SP 800-53 Rev. 5",
    "counted": "base controls in the moderate baseline; a mapping to an enhancement counts for its control",
    "requirements": 177,
-   "mapped": 74,
-   "unmapped": 103,
+   "mapped": 100,
+   "unmapped": 77,
    "unmapped_by_kind": {
-    "script": 33,
+    "script": 7,
     "judgment": 38,
     "organizational": 32
    },
@@ -35,10 +35,9 @@
     },
     {
      "id": "AC-4",
-     "planned": {
-      "control": "BL-AC-03",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-AC-03"
+     ]
     },
     {
      "id": "AC-5",
@@ -80,17 +79,15 @@
     },
     {
      "id": "AC-14",
-     "planned": {
-      "control": "BL-AC-03",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-AC-03"
+     ]
     },
     {
      "id": "AC-17",
-     "planned": {
-      "control": "BL-AC-07",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-AC-07"
+     ]
     },
     {
      "id": "AC-18",
@@ -268,10 +265,9 @@
     },
     {
      "id": "CA-9",
-     "planned": {
-      "control": "BL-AC-03",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-AC-03"
+     ]
     },
     {
      "id": "CM-1",
@@ -342,10 +338,9 @@
     },
     {
      "id": "CM-10",
-     "planned": {
-      "control": "BL-CM-04",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-CM-04"
+     ]
     },
     {
      "id": "CM-11",
@@ -390,17 +385,15 @@
     },
     {
      "id": "CP-6",
-     "planned": {
-      "control": "BL-CP-03",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-CP-03"
+     ]
     },
     {
      "id": "CP-7",
-     "planned": {
-      "control": "BL-CP-03",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-CP-03"
+     ]
     },
     {
      "id": "CP-8",
@@ -467,10 +460,9 @@
     },
     {
      "id": "IA-8",
-     "planned": {
-      "control": "BL-IA-05",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-IA-05"
+     ]
     },
     {
      "id": "IA-11",
@@ -562,10 +554,9 @@
     },
     {
      "id": "MA-4",
-     "planned": {
-      "control": "BL-AC-07",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-AC-07"
+     ]
     },
     {
      "id": "MA-5",
@@ -913,10 +904,9 @@
     },
     {
      "id": "SA-5",
-     "planned": {
-      "control": "BL-SA-04",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SA-04"
+     ]
     },
     {
      "id": "SA-8",
@@ -958,10 +948,9 @@
     },
     {
      "id": "SA-22",
-     "planned": {
-      "control": "BL-SA-03",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SA-03"
+     ]
     },
     {
      "id": "SC-1",
@@ -983,10 +972,9 @@
     },
     {
      "id": "SC-5",
-     "planned": {
-      "control": "BL-SC-05",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SC-05"
+     ]
     },
     {
      "id": "SC-7",
@@ -1027,45 +1015,39 @@
     },
     {
      "id": "SC-17",
-     "planned": {
-      "control": "BL-SC-06",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SC-06"
+     ]
     },
     {
      "id": "SC-18",
-     "planned": {
-      "control": "BL-SC-04",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SC-04"
+     ]
     },
     {
      "id": "SC-20",
-     "planned": {
-      "control": "BL-SC-06",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SC-06"
+     ]
     },
     {
      "id": "SC-21",
-     "planned": {
-      "control": "BL-SC-06",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SC-06"
+     ]
     },
     {
      "id": "SC-22",
-     "planned": {
-      "control": "BL-SC-06",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SC-06"
+     ]
     },
     {
      "id": "SC-23",
-     "planned": {
-      "control": "BL-SC-04",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SC-04"
+     ]
     },
     {
      "id": "SC-28",
@@ -1093,10 +1075,9 @@
     },
     {
      "id": "SI-3",
-     "planned": {
-      "control": "BL-SI-02",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SI-02"
+     ]
     },
     {
      "id": "SI-4",
@@ -1114,31 +1095,27 @@
     },
     {
      "id": "SI-7",
-     "planned": {
-      "control": "BL-SI-03",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SI-03"
+     ]
     },
     {
      "id": "SI-8",
-     "planned": {
-      "control": "BL-SI-04",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SI-04"
+     ]
     },
     {
      "id": "SI-10",
-     "planned": {
-      "control": "BL-SI-05",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SI-05"
+     ]
     },
     {
      "id": "SI-11",
-     "planned": {
-      "control": "BL-SI-05",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SI-05"
+     ]
     },
     {
      "id": "SI-12",
@@ -1152,10 +1129,9 @@
     },
     {
      "id": "SI-16",
-     "planned": {
-      "control": "BL-SI-05",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SI-05"
+     ]
     },
     {
      "id": "SR-1",
@@ -1200,17 +1176,15 @@
     },
     {
      "id": "SR-10",
-     "planned": {
-      "control": "BL-SI-03",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SI-03"
+     ]
     },
     {
      "id": "SR-11",
-     "planned": {
-      "control": "BL-SI-03",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SI-03"
+     ]
     },
     {
      "id": "SR-12",
@@ -1225,10 +1199,10 @@
    "name": "NIST SP 800-171 Rev. 3",
    "counted": "requirements not withdrawn",
    "requirements": 97,
-   "mapped": 43,
-   "unmapped": 54,
+   "mapped": 53,
+   "unmapped": 44,
    "unmapped_by_kind": {
-    "script": 15,
+    "script": 5,
     "judgment": 23,
     "organizational": 16
    },
@@ -1247,10 +1221,9 @@
     },
     {
      "id": "03.01.03",
-     "planned": {
-      "control": "BL-AC-03",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-AC-03"
+     ]
     },
     {
      "id": "03.01.04",
@@ -1267,17 +1240,15 @@
     },
     {
      "id": "03.01.06",
-     "planned": {
-      "control": "BL-AC-05",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-AC-05"
+     ]
     },
     {
      "id": "03.01.07",
-     "planned": {
-      "control": "BL-AC-05",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-AC-05"
+     ]
     },
     {
      "id": "03.01.08",
@@ -1305,10 +1276,9 @@
     },
     {
      "id": "03.01.12",
-     "planned": {
-      "control": "BL-AC-07",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-AC-07"
+     ]
     },
     {
      "id": "03.01.16",
@@ -1443,10 +1413,9 @@
     },
     {
      "id": "03.04.08",
-     "planned": {
-      "control": "BL-CM-04",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-CM-04"
+     ]
     },
     {
      "id": "03.04.10",
@@ -1559,10 +1528,9 @@
     },
     {
      "id": "03.07.05",
-     "planned": {
-      "control": "BL-AC-07",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-AC-07"
+     ]
     },
     {
      "id": "03.07.06",
@@ -1766,17 +1734,15 @@
     },
     {
      "id": "03.13.13",
-     "planned": {
-      "control": "BL-SC-04",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SC-04"
+     ]
     },
     {
      "id": "03.13.15",
-     "planned": {
-      "control": "BL-SC-04",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SC-04"
+     ]
     },
     {
      "id": "03.14.01",
@@ -1786,10 +1752,9 @@
     },
     {
      "id": "03.14.02",
-     "planned": {
-      "control": "BL-SI-02",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SI-02"
+     ]
     },
     {
      "id": "03.14.03",
@@ -1841,10 +1806,9 @@
     },
     {
      "id": "03.16.02",
-     "planned": {
-      "control": "BL-SA-03",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SA-03"
+     ]
     },
     {
      "id": "03.16.03",
@@ -1880,10 +1844,10 @@
    "name": "ISO/IEC 27001:2022 Annex A",
    "counted": "all Annex A controls",
    "requirements": 93,
-   "mapped": 35,
-   "unmapped": 58,
+   "mapped": 45,
+   "unmapped": 48,
    "unmapped_by_kind": {
-    "script": 12,
+    "script": 2,
     "judgment": 25,
     "organizational": 21
    },
@@ -2112,10 +2076,9 @@
     },
     {
      "id": "A.5.32",
-     "planned": {
-      "control": "BL-CM-04",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-CM-04"
+     ]
     },
     {
      "id": "A.5.33",
@@ -2199,10 +2162,9 @@
     },
     {
      "id": "A.6.7",
-     "planned": {
-      "control": "BL-AC-07",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-AC-07"
+     ]
     },
     {
      "id": "A.6.8",
@@ -2343,17 +2305,15 @@
     },
     {
      "id": "A.8.6",
-     "planned": {
-      "control": "BL-SC-05",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SC-05"
+     ]
     },
     {
      "id": "A.8.7",
-     "planned": {
-      "control": "BL-SI-02",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SI-02"
+     ]
     },
     {
      "id": "A.8.8",
@@ -2378,10 +2338,9 @@
     },
     {
      "id": "A.8.11",
-     "planned": {
-      "control": "BL-SC-07",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SC-07"
+     ]
     },
     {
      "id": "A.8.12",
@@ -2401,10 +2360,9 @@
     },
     {
      "id": "A.8.14",
-     "planned": {
-      "control": "BL-CP-03",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-CP-03"
+     ]
     },
     {
      "id": "A.8.15",
@@ -2429,10 +2387,9 @@
     },
     {
      "id": "A.8.18",
-     "planned": {
-      "control": "BL-AC-05",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-AC-05"
+     ]
     },
     {
      "id": "A.8.19",
@@ -2483,10 +2440,9 @@
     },
     {
      "id": "A.8.26",
-     "planned": {
-      "control": "BL-SI-05",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SI-05"
+     ]
     },
     {
      "id": "A.8.27",
@@ -2518,10 +2474,9 @@
     },
     {
      "id": "A.8.31",
-     "planned": {
-      "control": "BL-SC-08",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SC-08"
+     ]
     },
     {
      "id": "A.8.32",
@@ -2532,10 +2487,9 @@
     },
     {
      "id": "A.8.33",
-     "planned": {
-      "control": "BL-SC-07",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SC-07"
+     ]
     },
     {
      "id": "A.8.34",
@@ -2815,10 +2769,10 @@
    "name": "HIPAA Security Rule, 45 CFR 164 Subpart C",
    "counted": "standards and implementation specifications; a crosswalk reference to a standard by its paragraph (for example 164.308(a)(3)) counts for the paragraph that holds its text, listed under aliases",
    "requirements": 65,
-   "mapped": 24,
-   "unmapped": 41,
+   "mapped": 27,
+   "unmapped": 38,
    "unmapped_by_kind": {
-    "script": 4,
+    "script": 1,
     "judgment": 26,
     "organizational": 11
    },
@@ -3150,17 +3104,15 @@
     },
     {
      "id": "164.312(c)(1)",
-     "planned": {
-      "control": "BL-SI-03",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SI-03"
+     ]
     },
     {
      "id": "164.312(c)(2)",
-     "planned": {
-      "control": "BL-SI-03",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SI-03"
+     ]
     },
     {
      "id": "164.312(d)",
@@ -3176,10 +3128,9 @@
     },
     {
      "id": "164.312(e)(2)(i)",
-     "planned": {
-      "control": "BL-SI-03",
-      "kind": "script"
-     }
+     "mapped_by": [
+      "BL-SI-03"
+     ]
     },
     {
      "id": "164.312(e)(2)(ii)",

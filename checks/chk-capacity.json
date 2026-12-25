@@ -1,0 +1,28 @@
+{
+  "id": "chk-capacity",
+  "title": "The system withstands floods of traffic and does not run out of capacity",
+  "kind": "deterministic",
+  "controls": [
+    "BL-SC-05"
+  ],
+  "severity": "moderate",
+  "description": "Reads BL-SC-05's settings in evidence/security-settings.json, the ones in catalog/settings.json for this control, each of which must be recorded, pass its test, and be proven: what protects the system from denial-of-service floods; use of processing, storage and network is monitored, with alerts before it runs out; future capacity needs are projected from use and plans, and met before they are reached.",
+  "run": {
+    "command": "bash \"$BASELINE_HOME/tools/checks/capacity.sh\"",
+    "requires": [
+      "python3"
+    ],
+    "timeout_seconds": 120
+  },
+  "evidence": {
+    "expect": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
+    "cite": "command-output",
+    "freshness": {
+      "path": "evidence/security-settings.json",
+      "max_age_days": 366,
+      "date_pointers": [
+        "/reviewed_at"
+      ]
+    }
+  }
+}
