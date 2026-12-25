@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thebaselinefoundation.org/registry/unlisted.schema.json",
+  "title": "Baseline Registry unlisted entry",
+  "description": "A summary of one system's Baseline record that names nothing: no organization, system, boundary or framework. It is published at /registry/unlisted/<key>.json, where key is the SHA-256 of a random ID only the organization holds and shares with whoever should look it up. Whoever has the artifact can confirm it is the one registered by comparing its SHA-256 with artifact_sha256. The entry is self-reported: the Foundation publishes it and checks its arithmetic, and vouches for nothing else.",
+  "type": "object",
+  "required": [
+    "key",
+    "tier",
+    "run_on",
+    "registered_on",
+    "artifact_sha256",
+    "protocol_version",
+    "crosswalk_version",
+    "crosswalk_status",
+    "executor_type",
+    "summary",
+    "stale_after"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "key": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the registry ID (blr-u- and 32 hexadecimal characters); also the file name."
+    },
+    "tier": {
+      "enum": [
+        "attested"
+      ]
+    },
+    "run_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "registered_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "artifact_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "protocol_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "crosswalk_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "crosswalk_status": {
+      "enum": [
+        "seed",
+        "reviewed"
+      ]
+    },
+    "executor_type": {
+      "type": "string",
+      "pattern": "^[a-z-]{1,40}$"
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "controls",
+        "satisfied",
+        "exceptions",
+        "deviations_accepted",
+        "not_applicable",
+        "awaiting_attestation",
+        "not_tested",
+        "no_check_defined"
+      ],
+      "properties": {
+        "controls": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "satisfied": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "exceptions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deviations_accepted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not_applicable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "awaiting_attestation": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "not_tested": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "no_check_defined": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "stale_after": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}

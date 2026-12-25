@@ -43,8 +43,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-25T17:14:03Z",
-     "endTimeUtc": "2026-12-25T17:14:04Z"
+     "startTimeUtc": "2026-12-25T19:45:42Z",
+     "endTimeUtc": "2026-12-25T19:45:43Z"
     }
    ],
    "results": [
@@ -4756,6 +4756,64 @@
       {
        "physicalLocation": {
         "artifactLocation": {
+         "uri": "tools/selftest_registry.py"
+        },
+        "region": {
+         "startLine": 18
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "c820b56966d6f7db2ef4a5617338cd1d"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Importing subprocess is the purpose of this tooling: it runs git, the check scripts and the analysers. Each call is reviewed under B603."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_registry.py"
+        },
+        "region": {
+         "startLine": 89
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "217690d6a5215b264a27a68295c89332"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B404",
+     "level": "note",
+     "message": {
+      "text": "Consider possible security implications associated with the subprocess module. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
          "uri": "tools/selftest_restore.py"
         },
         "region": {
@@ -5948,7 +6006,7 @@
          "uri": "tools/verify-deployment.py"
         },
         "region": {
-         "startLine": 72
+         "startLine": 73
         }
        }
       }
@@ -5977,7 +6035,7 @@
          "uri": "tools/verify-deployment.py"
         },
         "region": {
-         "startLine": 72
+         "startLine": 73
         }
        }
       }
@@ -5995,7 +6053,7 @@
     }
    ],
    "properties": {
-    "configDigest": "61ed4bb87ff2ae3dcf47183c4e893ff615b3036dceca266d85ac3a70d83e5a17"
+    "configDigest": "f81949bba388b548afe6c71ed73bbca317b1129fe9c23bf5360a43f1ce446926"
    }
   },
   {
@@ -6019,8 +6077,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-25T17:14:05Z",
-     "endTimeUtc": "2026-12-25T17:14:06Z"
+     "startTimeUtc": "2026-12-25T19:45:43Z",
+     "endTimeUtc": "2026-12-25T19:45:44Z"
     }
    ],
    "results": [
@@ -6142,7 +6200,7 @@
     }
    ],
    "properties": {
-    "configDigest": "61ed4bb87ff2ae3dcf47183c4e893ff615b3036dceca266d85ac3a70d83e5a17"
+    "configDigest": "f81949bba388b548afe6c71ed73bbca317b1129fe9c23bf5360a43f1ce446926"
    }
   }
  ]

@@ -1,9 +1,9 @@
 {
-  "$comment": "The Baseline Registry. Entries are self-published pointers to evidence; an entry is not a certification, and the Foundation does not vouch for anyone's system. Every claim resolves to an artifact you can fetch and hash yourself.",
+  "$comment": "The Baseline Registry. Organizations' entries are unlisted: each is published under the SHA-256 of a private ID the organization shares with whoever should look it up, and names nothing (registry/unlisted.schema.json). This index lists only the count of registered systems and the date each unlisted entry goes stale, plus the entries whose owners chose to be listed (the Foundation's own). An entry is not a certification, and the Foundation does not vouch for anyone's system.",
   "schema": "https://thebaselinefoundation.org/registry/schema.json",
-  "registry_version": "0.2.0",
+  "registry_version": "0.3.0",
   "status": "open for Attested entries. Certified entries additionally require an independent assessor's sign-off, and the Partner Network that would supply one does not exist yet — so none can be issued, and saying so is cheaper than explaining it later",
-  "updated": "2026-12-20",
+  "updated": "2026-12-25",
   "entries": [
     {
       "id": "blr-baseline-foundation",
@@ -43,5 +43,8 @@
       "organization": "Baseline Foundation",
       "report": "https://thebaselinefoundation.org/registry/blr-baseline-foundation/report.md"
     }
-  ]
+  ],
+  "unlisted_schema": "https://thebaselinefoundation.org/registry/unlisted.schema.json",
+  "unlisted": [],
+  "systems_registered": 1
 }

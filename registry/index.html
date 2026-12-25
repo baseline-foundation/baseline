@@ -48,6 +48,21 @@
     font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);
     display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
   #err{display:none;color:#A3302A;font-family:var(--mono);font-size:13px;margin-top:20px}
+  .count{margin-top:34px;display:flex;gap:34px;flex-wrap:wrap;align-items:baseline}
+  .count b{font-size:44px;letter-spacing:-.02em;color:var(--ink)}
+  .count span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-left:8px}
+  .lookup{margin-top:40px;border:1px solid var(--rule);background:var(--paper2);padding:24px 24px 22px}
+  .lookup h2{font-size:22px;margin:0 0 8px}
+  .lookup p{margin:0 0 14px;color:var(--soft);max-width:72ch}
+  .lookup form{display:flex;gap:10px;flex-wrap:wrap}
+  .lookup input{flex:1;min-width:260px;font-family:var(--mono);font-size:14px;padding:11px 12px;border:1px solid var(--rule);background:#fff;color:var(--ink)}
+  .lookup button{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:11px 18px;border:1px solid var(--ink);background:var(--ink);color:var(--paper2);cursor:pointer}
+  .lookup button:hover{background:var(--accent);border-color:var(--accent)}
+  #found{margin-top:18px;font-size:15.5px;color:var(--soft)}
+  #found dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0}
+  #found dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+  #found dd{margin:0;color:var(--ink)}
+  #found code{word-break:break-all}
   @media(max-width:760px){td,th{padding:11px 8px;font-size:14px}nav{display:none}}
 </style>
 </head>
@@ -63,12 +78,31 @@
 <div class="wrap">
   <h1>Registry</h1>
   <p class="lede">
-    A public record of systems evidenced against the Baseline crosswalk. Every entry is a
-    pointer to evidence, not a certification: the artifact is fetchable, its digest is
-    published, and you can re-run the validator against it yourself.
+    A checkable record of systems evidenced against the Baseline crosswalk. Organizations'
+    entries are unlisted: only the count below is public. Each organization holds an ID it
+    shares with whoever should see its entry (an auditor, an insurer, a customer), and the
+    entry names nothing: no organization, system or boundary, only the results and the
+    digest of the record they came from.
   </p>
   <div class="status" id="status">Loading…</div>
 
+  <div class="count">
+    <div><b id="n-registered">–</b><span>systems registered</span></div>
+    <div><b id="n-current">–</b><span>current (not yet stale)</span></div>
+  </div>
+
+  <div class="lookup">
+    <h2>Look up an entry</h2>
+    <p>Enter the registry ID you were given. It is hashed in your browser, and only the hash
+      is requested; the ID itself never leaves this page.</p>
+    <form id="lookup"><input id="rid" autocomplete="off" spellcheck="false" placeholder="blr-u-…"
+      aria-label="Registry ID"><button type="submit">Look up</button></form>
+    <div id="found"></div>
+  </div>
+
+  <h2 style="font-size:24px;margin:52px 0 0">Listed entries</h2>
+  <p style="color:var(--soft);max-width:76ch;margin:10px 0 0">Systems whose owners chose to publish
+    everything, the Foundation's own among them.</p>
   <table>
     <thead><tr><th>System</th><th>Tier</th><th>Boundary</th><th>Results</th><th>Run</th><th>Evidence</th></tr></thead>
     <tbody id="rows"></tbody>
@@ -110,21 +144,35 @@
       Applicability naming each exclusion and why. An auditor's first question is what you
       did not look at. An entry with no visible gaps is one nobody experienced believes.
     </p>
-    <h2>Publishing an entry</h2>
-    <pre>python3 tools/registry_entry.py artifact.json \
-    --id blr-your-system --artifact-url https://you.example/baseline/artifact.json</pre>
+    <h2>Checking an entry</h2>
     <p>
-      Host the artifact yourself and open a pull request adding the entry to
-      <a href="/registry/index.json">index.json</a>. The Foundation checks that the digest
-      matches the artifact at the URL and that the entry's claims match the artifact's
-      contents — nothing more, and it says so.
+      An entry shows the SHA-256 of the record it summarizes. Ask the organization for that
+      record (its <code>artifact.json</code>) and hash it: <code>sha256sum artifact.json</code>.
+      If the digests match, the record you hold is the one registered, and the counts here
+      are its counts. The entry is self-reported: the Foundation publishes it and checks its
+      arithmetic, and vouches for nothing else.
+    </p>
+    <h2>Registering a system</h2>
+    <pre>python3 tools/registry_entry.py artifact.json --unlisted --registry registry</pre>
+    <p>
+      The tool writes a summary that names nothing, under the hash of a new random ID, and
+      prints the ID once. Keep the ID private. Send the entry file (never the ID) to
+      <a href="mailto:hello@thebaselinefoundation.org?subject=Registry%20entry">hello@thebaselinefoundation.org</a>,
+      and the Foundation publishes it. Then share the ID with whoever should look the entry
+      up. A pull request from your own account would tie the entry to you in public, so the
+      Foundation commits entries itself.
+    </p>
+    <p>
+      To be listed in full instead, as the Foundation is, publish your artifact yourself and
+      build a listed entry with <code>--id blr-your-system --artifact-url …</code>. Think
+      before you do: a full record names your gaps, and that is useful to an attacker too.
     </p>
   </div>
 </div>
 
 <footer><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;width:100%">
-  <span>Baseline Registry · entries are self-published</span>
-  <span><a href="/registry/schema.json" style="color:inherit">schema.json</a></span>
+  <span>Baseline Registry · entries are self-reported</span>
+  <span><a href="/registry/schema.json" style="color:inherit">schema.json</a> · <a href="/registry/unlisted.schema.json" style="color:inherit">unlisted.schema.json</a></span>
   <span><a href="/registry/index.json" style="color:inherit">index.json</a></span>
 </div></footer>
 
@@ -137,6 +185,11 @@
     document.getElementById('status').innerHTML =
       '<b>Status:</b> ' + esc(d.status) + ' · registry ' + esc(d.registry_version) +
       ' · updated ' + esc(d.updated);
+    var today = new Date().toISOString().slice(0, 10);
+    var all = (d.entries || []).concat(d.unlisted || []);
+    document.getElementById('n-registered').textContent = String(d.systems_registered != null ? d.systems_registered : all.length);
+    document.getElementById('n-current').textContent =
+      String(all.filter(function(e){ return (e.stale_after || '') >= today; }).length);
     var rows = (d.entries || []).map(function(e){
       var s = e.summary || {};
       return '<tr>' +
@@ -175,6 +228,40 @@
     var err = document.getElementById('err');
     err.style.display = 'block';
     err.textContent = String(e.message || e);
+  });
+  var hex = function(buf){ return Array.prototype.map.call(new Uint8Array(buf), function(b){
+    return ('0' + b.toString(16)).slice(-2); }).join(''); };
+  document.getElementById('lookup').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var out = document.getElementById('found');
+    var id = document.getElementById('rid').value.trim();
+    if (!/^blr-u-[0-9a-f]{32}$/.test(id)) {
+      out.textContent = 'A registry ID looks like blr-u- followed by 32 characters 0-9 and a-f.'; return;
+    }
+    if (!(window.crypto && crypto.subtle)) { out.textContent = 'This browser cannot hash the ID here.'; return; }
+    out.textContent = 'Looking up…';
+    crypto.subtle.digest('SHA-256', new TextEncoder().encode(id)).then(function(h){
+      return fetch('/registry/unlisted/' + hex(h) + '.json', {cache: 'no-store'});
+    }).then(function(r){
+      if (r.status === 404) throw new Error('No entry has that ID. Check it with the organization that gave it to you.');
+      if (!r.ok) throw new Error('The entry could not be fetched (' + r.status + ').');
+      return r.json();
+    }).then(function(e){
+      var s = e.summary || {};
+      var stale = (e.stale_after || '') < new Date().toISOString().slice(0, 10);
+      out.innerHTML = '<dl>' +
+        '<dt>Tier</dt><dd><span class="tier ' + esc(e.tier) + '">' + esc(e.tier) + '</span> (self-run and self-reported)</dd>' +
+        '<dt>Results</dt><dd>' + esc(s.satisfied) + ' satisfied, ' + esc(s.exceptions) + ' exception(s), ' +
+          esc(s.deviations_accepted) + ' deviation(s) accepted, ' + esc(s.not_applicable) + ' not applicable, ' +
+          esc(s.awaiting_attestation) + ' awaiting attestation, ' + esc(s.not_tested) + ' not tested, ' +
+          esc(s.no_check_defined) + ' no check defined, of ' + esc(s.controls) + ' controls</dd>' +
+        '<dt>Run</dt><dd>' + esc(e.run_on) + ', ' + esc(e.executor_type) + '; registered ' + esc(e.registered_on) + '</dd>' +
+        '<dt>Versions</dt><dd>protocol ' + esc(e.protocol_version) + ', crosswalk ' + esc(e.crosswalk_version) +
+          ' (' + esc(e.crosswalk_status) + ')</dd>' +
+        '<dt>Stale after</dt><dd>' + esc(e.stale_after) + (stale ? ' <b style="color:#A3302A">(stale)</b>' : '') + '</dd>' +
+        '<dt>Record SHA-256</dt><dd><code>' + esc(e.artifact_sha256) + '</code></dd>' +
+        '</dl>';
+    }).catch(function(err){ out.textContent = String(err.message || err); });
   });
 </script>
 </body>

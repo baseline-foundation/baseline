@@ -537,15 +537,23 @@ The impact report names regressions first, then mapping changes (your evidence d
 change — what it answers to did), then checks whose question changed, then the specific
 check ids to re-run. Everything else carries forward with its original citation and date.
 
-## 10. Publish an entry, if you want to be checkable
+## 10. Register, if you want to be checkable
 
 ```bash
-python3 baseline/tools/registry_entry.py artifact.json \
-    --id blr-your-system --artifact-url https://you.example/baseline/artifact.json
+python3 baseline/tools/registry_entry.py artifact.json --unlisted --registry registry
 ```
 
-Host the artifact yourself; the entry carries its digest so a reader can confirm the two
-agree. An entry is a pointer to evidence, not a certification.
+The entry names nothing about you: no organization, system, boundary or framework, only the
+tier, dates, versions, result counts and the SHA-256 of your artifact. It is published under
+the hash of a random ID the tool prints once. Keep the ID private and give it to whoever
+should look you up (an auditor, an insurer, a customer); they enter it on the Registry page,
+then hash the `artifact.json` you give them and compare. Send the entry file, never the ID,
+to hello@thebaselinefoundation.org; a pull request from your own account would tie the entry
+to you in public. The public page shows only how many systems are registered.
+
+A full, listed entry (`--id blr-your-system --artifact-url …`, with your artifact hosted
+yourself) is still possible, but a full record names your gaps, which helps an attacker too.
+An entry is a pointer to evidence, not a certification.
 
 ## 11. Keep your copy current
 

@@ -53,6 +53,7 @@ REACHABLE = [
     ("examples/example-report.md", "text/plain"),
     ("pricing/", "text/html"),
     ("registry/", "text/html"),
+    ("registry/unlisted.schema.json", "application/json"),
     ("checks/", "text/html"),
     ("brand/baseline-verified-attested.svg", "image/svg+xml"),
 ]

@@ -3,6 +3,36 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.14.0] — 2026-12-25
+
+**Registry 0.3.0: confidential by default.** Protocol 0.5.0, crosswalk 0.6.0 and validator
+0.12.0 are unchanged. A public list of who uses a security baseline, with each system's
+results, tells an attacker where to look. From this release an organization's entry is
+unlisted and names nothing.
+
+- **Unlisted entries.** `tools/registry_entry.py artifact.json --unlisted` writes
+  `registry/unlisted/<key>.json`: the tier, the run and registration dates, the protocol and
+  crosswalk versions, the executor type, the result counts and the artifact's SHA-256. There
+  is no organization, system, boundary or framework (`registry/unlisted.schema.json` allows
+  nothing else). The key is the SHA-256 of a random ID (`blr-u-` and 32 hexadecimal
+  characters) that the tool prints once; neither the site nor the repository ever holds it.
+- **Looking an entry up.** The organization shares its ID with whoever should see the entry.
+  The Registry page hashes the ID in the browser and fetches only the hash. The reader then
+  hashes the `artifact.json` the organization gives them and compares.
+- **What is public.** Only a count: `systems_registered` in `registry/index.json`, with each
+  unlisted entry's stale-after date and nothing else, so the page can show how many are
+  current. The tool keeps the count in step with the files. Search engines are asked not to
+  index unlisted entries (`X-Robots-Tag`), and a stub page stops the folder being listed.
+- **Registering.** Send the entry file, never the ID, to hello@thebaselinefoundation.org; a
+  pull request from your own account would tie the entry to you in public, so the Foundation
+  commits entries itself. A full, listed entry is still possible for an owner who wants it, as
+  the Foundation's own is; the page and ADOPTING say what that exposes.
+- **The home page's Registry card** says the same.
+
+**Self-test gate 21** (`tools/selftest_registry.py`): 17 cases and 4 mutations. Entries name
+nothing, the ID is never written, the count is what is published, committed entries obey the
+schema, and the page hashes before it asks.
+
 ## [0.13.0] — 2026-12-25
 
 **Protocol 0.5.0, crosswalk 0.6.0, validator 0.12.0.** This is the tier-1 batch from the
