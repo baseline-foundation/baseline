@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Self-test gate 20: the security settings checks (0.13.0).
 
-Each case builds a small repository with an evidence/security-settings.json, runs one of the
-five checks (BL-AU-03, BL-SC-03, BL-AC-06, BL-IA-03, BL-IA-04) the way the validator does, and
-checks the verdict. It covers each test kind and its edge cases; proof by committed text and by
-a dated check elsewhere; settings ruled out by discovery's facts, and unknown facts that count as
-applying; malformed records; infrastructure code that contradicts the record; and the toolkit's
-catalog being read, never the target's. Then each guard is removed in a scratch copy of the
+Each case builds a small repository with an evidence/security-settings.json, runs one of the 22
+settings checks the way the validator does, and checks the verdict. It covers each test kind and
+its edge cases; a record of dated, evidenced checks by a named role; settings ruled out by
+discovery's facts, and unknown facts that count as applying; malformed records; infrastructure
+code that contradicts the record, and what the scan names as not read; the attestation bound to
+the record through the validator; and the toolkit's catalog being read, never the target's.
+Then each guard is removed in a scratch copy of the
 toolkit, and the case that depends on it must change verdict.
 
 Standard library only; run from the repository root. Exit 1 on any unexpected result.
@@ -268,7 +269,7 @@ tf = {"infra/logs.tf": LG % "0"}
 rc, out = one("BL-AU-03", "logs.retention_days", {"value": 0, "where": "repository",
                                                   "proof": {"path": "infra/logs.tf", "resource": "aws_cloudwatch_log_group.a"}}, files=tf)
 ok("'repository' is not accepted as where a setting is set, and the result says what to record",
-   rc == 1 and "who checked it" in out, out[:300])
+   rc == 1 and "not a place a setting is set" in out, out[:300])
 rc, out = one("BL-AU-03", "logs.retention_days", {**ext(0), "where": "Terraform, infra/logs.tf", "evidence": ["infra/logs.tf"]},
               files={"infra/logs.tf": LG % "0"})
 ok("a committed Terraform file can be the evidence a person cites", rc == 0 and "rest on chk-security-settings-attested" in out, out[:300])
@@ -511,15 +512,15 @@ SHORT = {"infra/l.tf": LG % "14"}
 rc, out = run(repo(full_record(), files=SHORT), "BL-AU-03")
 ok("a short log group fails and says how to exempt one that holds no security logs",
    rc == 1 and "log_groups_without_security_logs" in out, out[:300])
-rec = full_record(); rec["log_groups_without_security_logs"] = {"aws_cloudwatch_log_group.a": "Lambda debug output only; no security events."}
+rec = full_record(); rec["log_groups_without_security_logs"] = {"infra/l.tf#aws_cloudwatch_log_group.a": "Lambda debug output only; no security events."}
 rc, out = run(repo(rec, files=SHORT), "BL-AU-03")
 ok("a short log group the record says holds no security logs is named, and rests on the attestation",
    rc == 0 and "holds no security logs" in out, out[:300])
-rec["log_groups_without_security_logs"] = {"aws_cloudwatch_log_group.a": "debug"}
+rec["log_groups_without_security_logs"] = {"infra/l.tf#aws_cloudwatch_log_group.a": "debug"}
 rc, _ = run(repo(rec, files=SHORT), "BL-AU-03")
 ok("an exemption needs a reason", rc == 1)
 cfl2 = {"AWSTemplateFormatVersion": "2010-09-09", "Resources": {"L": {"Type": "AWS::Logs::LogGroup", "Properties": {"RetentionInDays": 7}}}}
-rec = full_record(); rec["log_groups_without_security_logs"] = {"L": "Build output only; no security events."}
+rec = full_record(); rec["log_groups_without_security_logs"] = {"stack.json#L": "Build output only; no security events."}
 rc, _ = run(repo(rec, files={"stack.json": cfl2}), "BL-AU-03")
 ok("a CloudFormation log group can be exempted by its logical id", rc == 0)
 cfif = {"AWSTemplateFormatVersion": "2010-09-09", "Resources": {"L": {"Type": "AWS::Logs::LogGroup",
@@ -537,6 +538,34 @@ ok("a server whose provider may leave ports open is named", rc == 0 and "digital
 rc, out = run(repo(full_record(), files={"main.tf.json": '{"resource": {"aws_security_group": {"j": {"ingress": [{"from_port": '
                                                          + "1" + "0" * 400 + ', "to_port": 22, "protocol": "tcp", "cidr_blocks": ["0.0.0.0/0"]}]}}}}'}), "BL-SC-03")
 ok("a huge number in Terraform JSON is not blamed on the record", "could not be interpreted" not in out, out[:300])
+two = {"envs/dev/a.tf": LG.replace('"a"', '"app"') % "7", "envs/prod/a.tf": LG.replace('"a"', '"app"') % "7"}
+rec = full_record(); rec["log_groups_without_security_logs"] = {"envs/dev/a.tf#aws_cloudwatch_log_group.app": "Dev debug output only, no security events."}
+rc, out = run(repo(rec, files=two), "BL-AU-03")
+ok("an exemption covers only the log group in the file it names", rc == 1 and "envs/prod/a.tf" in out, out[:300])
+rec["log_groups_without_security_logs"] = {"aws_cloudwatch_log_group.app": "Dev debug output only, no security events."}
+rc, out = run(repo(rec, files=two), "BL-AU-03")
+ok("an exemption without its file fails", rc == 1 and "file#address" in out, out[:300])
+rec["log_groups_without_security_logs"] = {"envs/x.tf#aws_cloudwatch_log_group.gone": "Removed long ago, nothing logs here."}
+rc, out = run(repo(rec), "BL-AU-03")
+ok("an exemption that matches nothing is named", rc == 0 and "matches no short log group" in out, out[:300])
+rc, out = run(repo(full_record(), files={"main.tf": 'module "fn" {\n  source = "terraform-aws-modules/lambda/aws"\n'
+                                                     '  cloudwatch_logs_retention_in_days = 7\n}\n'}), "BL-AU-03")
+ok("log retention set through a module is named as not read", rc == 0 and "module fn" in out, out[:300])
+for label, files in [
+        ("a server in Terraform JSON", {"main.tf.json": {"resource": {"digitalocean_droplet": {"web": {"image": "x"}}}}}),
+        ("a dynamic block in Terraform JSON", {"main.tf.json": {"resource": {"aws_security_group": {"j": {"dynamic": {"ingress": {}}}}}}}),
+        ("a module in Terraform JSON", {"main.tf.json": {"module": {"sg": {"source": "terraform-aws-modules/security-group/aws"}}}}),
+        ("a GCP instance", {"main.tf": 'resource "google_compute_instance" "vm" {\n  name = "x"\n}\n'}),
+        ("any module", {"main.tf": 'module "bastion" {\n  source = "cloudposse/ec2-bastion-server/aws"\n}\n'}),
+        ("an override file", {"main.tf": sg(22, 22, cidr='"10.0.0.0/8"'), "main_override.tf": 'resource "aws_security_group" "web" {\n}\n'}),
+        ("a prefix list", {"main.tf": 'resource "aws_vpc_security_group_ingress_rule" "r" {\n  from_port = 22\n  to_port = 22\n'
+                                      '  ip_protocol = "tcp"\n  prefix_list_id = aws_ec2_managed_prefix_list.p.id\n}\n'})]:
+    rc, out = run(repo(full_record(), files=files), "BL-SC-03")
+    ok(f"{label} is named as not read", rc == 0 and "not read" in out, out[:300])
+rc, out = run(repo(full_record(), files={"main.tf": sg(22, 22, cidr='"0.0.0.0\\u002f0"')}), "BL-SC-03")
+ok("an address the check cannot parse is named", "not literal" in out, out[:300])
+rc, out = run(repo(full_record(), files={"main.tf": sg(10000, 20000, proto='"udp"')}), "BL-SC-03")
+ok("a failure names the administrative port it found", rc == 1 and "11211/udp" in out, out[:300])
 shim = tempfile.mkdtemp(prefix="bl-gate20-shim-")
 real_git = shutil.which("git")
 open(os.path.join(shim, "git"), "w").write('#!/bin/sh\nfor a in "$@"; do [ "$a" = "-l" ] && exit 128; done\nexec %s "$@"\n' % real_git)
@@ -752,7 +781,7 @@ def case_old(home):
 
 
 def case_exempt(home):
-    rec = full_record(); rec["log_groups_without_security_logs"] = {"aws_cloudwatch_log_group.a": "debug"}
+    rec = full_record(); rec["log_groups_without_security_logs"] = {"infra/l.tf#aws_cloudwatch_log_group.a": "debug"}
     return run(repo(rec, files={"infra/l.tf": LG % "14"}), "BL-AU-03", NO_EPHI, home)[0] == 1
 
 
@@ -824,7 +853,7 @@ MUTATIONS = [
     ("a variable beside a literal range hides it", '    if is_world(literal):\n', '    if is_world(literal) and not some_unread:\n', case_partial),
     ("a CRLF heredoc end is missed", '            end = re.compile(r"^[ \\t]*" + re.escape(m.group(1)) + r"[ \\t]*\\r?$", re.M).search(text, m.end())\n',
      '            end = re.compile(r"^[ \\t]*" + re.escape(m.group(1)) + r"[ \\t]*$", re.M).search(text, m.end())\n', case_crlf),
-    ("an exemption needs no reason", "        if not R.text(v, MIN_REASON):\n", "        if False:\n", case_exempt),
+    ("an exemption needs no reason", "        elif not R.text(v, MIN_REASON):\n", "        elif False:\n", case_exempt),
     ("an old record is accepted", "elif (R.now() - reviewed).days > 366:\n", "elif False:\n", case_old),
     ("split ranges are not added up", "    return any(sum(x.num_addresses for x in ipaddress.collapse_addresses(v)) >= WORLD[k]\n",
      "    return any(any(x.prefixlen == 0 for x in v)\n", case_split),
@@ -833,8 +862,9 @@ MUTATIONS = [
      "            text = open(n).read() if os.path.isfile(n) else FAILED\n", case_missing),
     ("a blob git cannot read is skipped", '                committed.pending.append(f"{n} (git could not read it as committed)")\n',
      "                pass\n", case_lost_blob),
-    ("UDP and TCP admin ports are the same", "    ports = UDP_ADMIN_PORTS if p in (\"udp\", \"17\") else ADMIN_PORTS\n",
-     "    ports = ADMIN_PORTS\n", case_udp),
+    ("UDP and TCP admin ports are the same",
+     "    ports = UDP_ADMIN_PORTS if p in (\"udp\", \"17\") else ADMIN_PORTS\n    return any(",
+     "    ports = ADMIN_PORTS\n    return any(", case_udp),
     ("report text keeps line separators", '    t = re.sub(r"[\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]+", " ", str(x))\n',
      '    t = re.sub(r"[\\x00-\\x1f\\x7f]+", " ", str(x))\n', case_say),
     ("a setting every system needs can be declared not applicable", '        if expr == "always" or applies is True:\n',

@@ -154,7 +154,8 @@ check, whatever the record says. What the checks cannot read (values from variab
 modules, dynamic blocks, other providers' firewalls, CloudFormation YAML, vendored code) is
 named in the result, and the record stands for it. A log group that holds no security logs
 (Lambda debug output, say) can be listed in the record's `log_groups_without_security_logs`
-with a reason; it is then named, not failed, and rests on the attestation.
+as `file#address` (for example `infra/logs.tf#aws_cloudwatch_log_group.debug`) with a
+reason; it is then named, not failed, and rests on the attestation.
 
 ### The part that actually moves the numbers
 

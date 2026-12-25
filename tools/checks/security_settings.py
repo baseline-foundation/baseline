@@ -10,8 +10,9 @@ from the toolkit (HOME, never the target) and the target's evidence/security-set
 
   {"reviewed_at": "2026-12-25T12:00:00Z",
    "settings": {
-     "logs.retention_days": {"value": 400, "where": "repository",
-                             "proof": {"path": "infra/logs.tf", "resource": "aws_cloudwatch_log_group.app"}},
+     "logs.retention_days": {"value": 400, "where": "Terraform, infra/logs.tf", "checked_on": "2026-12-20",
+                             "checked_by": {"kind": "human", "role": "security-lead"},
+                             "evidence": ["infra/logs.tf"]},
      "auth.lockout_attempts": {"value": 5, "where": "Okta sign-on policy", "checked_on": "2026-12-20",
                                "checked_by": {"kind": "human", "role": "security-lead"},
                                "evidence": ["evidence/okta-sign-on-policy.pdf"]}},
@@ -136,6 +137,7 @@ FACTS, FACTS_NOTE = load_facts()
 problems: list[str] = []
 notes: list[str] = []
 unread_notes: list[str] = []
+exempt_notes: list[str] = []
 if FACTS_NOTE:
     notes.append(FACTS_NOTE)
 
@@ -180,12 +182,16 @@ for sid in sorted(set(settings) | set(na), key=str):
     if sid not in ALL:
         problems.append(f"{say(sid)}: not a setting Baseline knows (catalog/settings.json)")
 NOT_SECURITY_LOGS = {}
+EXEMPT_USED: dict = {}
 _nsl = doc.get("log_groups_without_security_logs", {})
 if not isinstance(_nsl, dict):
     problems.append("log_groups_without_security_logs is not an object of log group addresses and reasons")
 else:
     for k, v in _nsl.items():
-        if not R.text(v, MIN_REASON):
+        if "#" not in k:
+            problems.append(f"log_groups_without_security_logs: {say(k)} must be written file#address (for example "
+                            f"infra/logs.tf#aws_cloudwatch_log_group.debug, or stack.json#LogicalId)")
+        elif not R.text(v, MIN_REASON):
             problems.append(f"log_groups_without_security_logs: {say(k)} needs a reason of at least {MIN_REASON} characters")
         else:
             NOT_SECURITY_LOGS[k] = R.clean(v)
@@ -441,7 +447,8 @@ def tracked(suffixes):
         if mode not in ("100644", "100755"):
             continue
         if size > R.MAX_BYTES:
-            UNREAD.append(f"{n}: larger than {R.MAX_BYTES // (1024 * 1024)} MB, so not read")
+            if n.lower().endswith(HCL_FILES + JSON_FILES):   # a CloudFormation template cannot exceed 1 MB
+                UNREAD.append(f"{n}: larger than {R.MAX_BYTES // (1024 * 1024)} MB, so not read")
             continue
         plan.append((n, sha, size))
     chunk, total = [], 0
@@ -457,7 +464,8 @@ def tracked(suffixes):
                 committed.pending.append(f"{n} (git could not read it as committed)")
                 continue
             if text == TOO_BIG:
-                UNREAD.append(f"{n}: larger than {R.MAX_BYTES // (1024 * 1024)} MB, so not read")
+                if n.lower().endswith(HCL_FILES + JSON_FILES):
+                    UNREAD.append(f"{n}: larger than {R.MAX_BYTES // (1024 * 1024)} MB, so not read")
                 continue
             yield n, text
         texts = None
@@ -589,7 +597,7 @@ def is_world(cidrs) -> bool:
         try:
             n = ipaddress.ip_network(str(c).strip(), strict=False)
         except ValueError:
-            continue
+            continue   # judge_rule names it
         if not any(n.version == p.version and n.subnet_of(p) for p in PRIVATE):
             nets[n.version].append(n)
     return any(sum(x.num_addresses for x in ipaddress.collapse_addresses(v)) >= WORLD[k]
@@ -609,12 +617,28 @@ def open_to_world(lo, hi, proto) -> bool:
     return any(lo <= port <= hi for port in ports)
 
 
+def parses(c) -> bool:
+    try:
+        ipaddress.ip_network(str(c).strip(), strict=False)
+        return True
+    except ValueError:
+        return False
+
+
+def admin_ports_in(lo, hi, proto) -> list:
+    p = str(proto).strip().lower()
+    ports = UDP_ADMIN_PORTS if p in ("udp", "17") else ADMIN_PORTS
+    return sorted(x for x in ports if lo <= x <= hi) if isinstance(lo, int) and isinstance(hi, int) else []
+
+
 def judge_rule(rule: dict, where: str, found: list, unread: list):
     """rule: from_port, to_port, protocol, cidrs (a list, with 'nonliteral' standing for any part
     not read). What is literal is judged; only what cannot be decided is reported as unread."""
     cidrs = rule.get("cidrs") or []
-    some_unread = "nonliteral" in cidrs
-    literal = [c for c in cidrs if c != "nonliteral"]
+    literal = [c for c in cidrs if c != "nonliteral" and parses(c)]
+    some_unread = len(literal) != len(cidrs)
+    if rule.get("prefix_lists"):
+        unread.append(f"{where}: an ingress rule from a prefix list, whose addresses this check does not read")
     proto = rule.get("protocol", "")
     if is_world(literal):
         p = str(proto).strip().lower()
@@ -624,7 +648,9 @@ def judge_rule(rule: dict, where: str, found: list, unread: list):
             unread.append(f"{where}: an ingress rule open to the internet whose ports or protocol are not literal values")
             return
         if open_to_world(rule.get("from_port"), rule.get("to_port"), proto):
-            found.append(f"{where}: lets the internet reach an administrative port")
+            hit = admin_ports_in(rule.get("from_port"), rule.get("to_port"), proto)
+            found.append(f"{where}: lets the internet reach an administrative port ("
+                         + ", ".join(f"{x}/{str(proto).strip().lower() or 'tcp'}" for x in hit[:6]) + ")")
         return
     if some_unread:
         unread.append(f"{where}: an ingress rule whose addresses are not literal values")
@@ -644,15 +670,19 @@ def hcl_rule(body: str) -> dict:
     if proto is None:
         proto = attr(body, "ip_protocol")
     return {"from_port": attr(body, "from_port"), "to_port": attr(body, "to_port"),
-            "protocol": "" if proto is None else proto, "cidrs": cidrs}
+            "protocol": "" if proto is None else proto, "cidrs": cidrs,
+            "prefix_lists": any(attr(body, k) is not None for k in ("prefix_list_ids", "prefix_list_id"))}
 
 
 SG_TYPES = ("aws_security_group", "aws_default_security_group", "aws_security_group_rule",
             "aws_vpc_security_group_ingress_rule")
 OTHER_FIREWALLS = re.compile(r'\bresource\s+"?((?![\w]*egress)[a-z0-9]+_[\w]*(?:firewall|security_group|security_list|'
                              r'security_rule|secgroup|network_acl|nsg|public_ports|network_policy)[\w]*)"?\s+"?([\w-]+)"?')
-DEFAULT_OPEN = re.compile(r'\bresource\s+"?(aws_lightsail_instance|digitalocean_droplet|hcloud_server|linode_instance|'
-                          r'vultr_instance)"?\s+"?([\w-]+)"?')
+DEFAULT_OPEN_TYPES = ("aws_lightsail_instance", "digitalocean_droplet", "hcloud_server", "linode_instance",
+                      "vultr_instance", "google_compute_instance", "oci_core_instance", "scaleway_instance_server",
+                      "upcloud_server", "equinix_metal_device")
+DEFAULT_OPEN = re.compile(r'\bresource\s+"?(' + "|".join(DEFAULT_OPEN_TYPES) + r')"?\s+"?([\w-]+)"?')
+OVERRIDE = re.compile(r"(^|/)(override|[^/]*_override)\.(tf|tofu)(\.json)?$")
 HCL_FILES = (".tf", ".tofu")
 JSON_FILES = (".tf.json", ".tofu.json")
 
@@ -661,7 +691,15 @@ def resource_re(types) -> str:
     return r'\bresource\s+"?(' + "|".join(types) + r')"?\s+"?([\w-]+)"?\s*\{'
 
 
+def name_overrides(unread):
+    for n in NAMES or []:
+        if OVERRIDE.search(n):
+            unread.append(f"{n}: an override file, which Terraform merges into other files' resources; this check "
+                          f"does not merge it")
+
+
 def scan_terraform_boundary(found, unread):
+    name_overrides(unread)
     for f, raw in tracked(HCL_FILES):
         masked = mask_hcl(raw, f)
         match = pairs(masked)
@@ -696,8 +734,9 @@ def scan_terraform_boundary(found, unread):
                     judge_rule(hcl_rule(body), where, found, unread)
             else:
                 judge_rule(hcl_rule(body), where, found, unread)
-        if re.search(r'\bmodule\s+"?[\w-]+"?\s*\{', masked) and re.search(r"(?i)security.?group|ingress", raw):
-            unread.append(f"{f}: security groups made by a module")
+        for m in re.finditer(r'\bmodule\s+"?([\w-]+)"?\s*\{', masked):
+            unread.append(f"{f} line {line_of(masked, m.start())} (module {m.group(1)}): a module, whose firewall rules "
+                          f"this check does not read")
         for m in DEFAULT_OPEN.finditer(masked):
             unread.append(f"{f} line {line_of(masked, m.start())} ({m.group(1)} {m.group(2)}): a server whose provider "
                           f"may leave administrative ports open unless a firewall says otherwise, which this check "
@@ -708,10 +747,22 @@ def scan_terraform_boundary(found, unread):
                               f"does not read")
     for f, doc in tf_json():
         for top in objs(doc):
+            for mods in objs(top.get("module")):
+                for mname in mods:
+                    unread.append(f"{f} (module {mname}): a module, whose firewall rules this check does not read")
             for res in objs(top.get("resource")):
                 for typ in res:
-                    if typ not in SG_TYPES and OTHER_FIREWALLS.match(f'resource "{typ}" "x"'):
+                    if typ in DEFAULT_OPEN_TYPES:
+                        unread.append(f"{f} ({typ}): a server whose provider may leave administrative ports open "
+                                      f"unless a firewall says otherwise, which this check does not read")
+                    elif typ not in SG_TYPES and OTHER_FIREWALLS.match(f'resource "{typ}" "x"'):
                         unread.append(f"{f} ({typ}): a firewall this check does not read")
+                    elif typ in SG_TYPES:
+                        for named in objs(res[typ]):
+                            for nm, items in named.items():
+                                for r in objs(items):
+                                    if "dynamic" in r:
+                                        unread.append(f"{f} ({typ} {nm}): a dynamic block, whose rules come from a variable")
         for typ, name, r in tf_resources(doc, SG_TYPES):
             where = f"{f} ({typ} {name})"
             if typ in ("aws_security_group", "aws_default_security_group"):
@@ -749,7 +800,8 @@ def scan_terraform_boundary(found, unread):
                 cidrs = [("nonliteral" if "${" in c else c) for c in raw_cidrs] + (["nonliteral"] if bad else [])
                 judge_rule({"from_port": json_int(rule.get("from_port")), "to_port": json_int(rule.get("to_port")),
                             "protocol": json_proto(rule.get("protocol", rule.get("ip_protocol", ""))),
-                            "cidrs": cidrs}, where, found, unread)
+                            "cidrs": cidrs, "prefix_lists": bool(rule.get("prefix_list_ids") or rule.get("prefix_list_id"))},
+                           where, found, unread)
 
 
 def json_proto(v):
@@ -770,7 +822,7 @@ def objs(x) -> list:
 def tf_json():
     for f, raw in tracked(JSON_FILES):
         tick()
-        if '"resource"' not in raw and "\\u" not in raw:
+        if '"resource"' not in raw and '"module"' not in raw and "\\u" not in raw:
             continue
         try:
             doc = json.loads(raw, object_pairs_hook=R._no_duplicate_keys)
@@ -794,7 +846,7 @@ def tf_resources(doc, types):
 
 def json_int(v):
     if isinstance(v, bool):
-        return None
+        return "nonliteral"
     if isinstance(v, int):
         return v if abs(v) < 10 ** 9 else "nonliteral"
     if isinstance(v, float):
@@ -846,7 +898,7 @@ def scan_cfn_boundary(found, unread):
                 continue
             typ = r.get("Type")
             if isinstance(typ, str) and CFN_UNREAD.match(typ):
-                unread.append(f"{f} ({name}): a {typ}, which this check does not read")
+                unread.append(f"{f} ({name}): {typ}, which this check does not read")
                 continue
             if typ in ("AWS::EC2::SecurityGroup", "AWS::EC2::SecurityGroupIngress") and "Properties" in r and \
                     (not isinstance(r.get("Properties"), dict) or intrinsic(r["Properties"])):
@@ -871,7 +923,8 @@ def scan_cfn_boundary(found, unread):
                     unread.append(f"{f} ({name}): an ingress rule whose address comes from a parameter or function")
                     continue
                 judge_rule({"from_port": json_int(rule.get("FromPort")), "to_port": json_int(rule.get("ToPort")),
-                            "protocol": json_proto(rule.get("IpProtocol", "")), "cidrs": cidrs},
+                            "protocol": json_proto(rule.get("IpProtocol", "")), "cidrs": cidrs,
+                            "prefix_lists": "SourcePrefixListId" in rule},
                            f"{f} ({name})", found, unread)
 
 
@@ -886,21 +939,30 @@ def scan_log_retention(found, unread):
             unread.append(f"{where}: retention is not a literal value")
         elif isinstance(days, int) and days != 0 and days < need:
             if address in NOT_SECURITY_LOGS:
-                notes.append(f"{where}: keeps logs {days} days; the record says it holds no security logs: "
-                             f"{say(NOT_SECURITY_LOGS[address])}")
+                EXEMPT_USED[address] = EXEMPT_USED.get(address, 0) + 1
+                exempt_notes.append(f"{where}: keeps logs {days} days; the record says it holds no security logs: "
+                                    f"{say(NOT_SECURITY_LOGS[address])}")
             else:
                 found.append(f"{where}: keeps logs {days} days; at least {need} are required (if it holds no "
                              f"security logs, list {address} in the record's log_groups_without_security_logs, "
                              f"with the reason)")
+    name_overrides(unread)
     for f, raw in tracked(HCL_FILES):
         masked = mask_hcl(raw, f)
         match = pairs(masked)
         for m, b0, b1, line in blocks(masked, match, resource_re(LOG_TYPES)):
             judge(f"{f} line {line} (log group {m.group(2)})", attr(masked[b0:b1], "retention_in_days"),
-                  f"aws_cloudwatch_log_group.{m.group(2)}")
+                  f"{f}#aws_cloudwatch_log_group.{m.group(2)}")
+        for m in re.finditer(r'\bmodule\s+"?([\w-]+)"?\s*\{', masked):
+            unread.append(f"{f} line {line_of(masked, m.start())} (module {m.group(1)}): a module, whose log groups "
+                          f"this check does not read")
     for f, doc in tf_json():
         for _, name, r in tf_resources(doc, LOG_TYPES):
-            judge(f"{f} (log group {name})", json_int(r.get("retention_in_days")), f"aws_cloudwatch_log_group.{name}")
+            judge(f"{f} (log group {name})", json_int(r.get("retention_in_days")), f"{f}#aws_cloudwatch_log_group.{name}")
+        for top in objs(doc):
+            for mods in objs(top.get("module")):
+                for mname in mods:
+                    unread.append(f"{f} (module {mname}): a module, whose log groups this check does not read")
     for f, res in cfn_documents("AWS::Logs::LogGroup", unread):
         for name, r in res.items():
             if isinstance(r, dict) and r.get("Type") == "AWS::Logs::LogGroup":
@@ -910,7 +972,8 @@ def scan_log_retention(found, unread):
                     continue
                 props = r.get("Properties") if isinstance(r.get("Properties"), dict) else {}
                 days = json_int(props.get("RetentionInDays"))
-                judge(f"{f} ({name})", days if days is not None or "RetentionInDays" not in props else "nonliteral", name)
+                judge(f"{f} ({name})", days if days is not None or "RetentionInDays" not in props else "nonliteral",
+                      f"{f}#{name}")
 
 
 # ---------------------------------------------------------------- the settings
@@ -944,9 +1007,9 @@ for s in MINE:
         problems.append(f"{sid}: does not say where it is set")
         continue
     if where.lower() == "repository":
-        problems.append(f"{sid}: name where it is set (for example 'Terraform, infra/logs.tf' or 'AWS console'), who "
-                        f"checked it and when, and cite evidence; a committed file can be the evidence. No setting "
-                        f"is decided from the repository alone in this release")
+        problems.append(f"{sid}: 'repository' is not a place a setting is set; name the system (for example "
+                        f"'Terraform, infra/logs.tf' or 'AWS console'). A committed file can be the evidence, but no "
+                        f"setting is decided from the repository alone")
         continue
     entry_problems = []
     if len(where) < 3:
@@ -1009,13 +1072,20 @@ if control in ("BL-SC-03", "BL-AU-03"):
         unread_notes.append(f"not read: {u}; the record's settings stand for it")
     if len(unread) > 15:
         unread_notes.append(f"and {len(unread) - 15} more places that could not be read")
+    if control == "BL-AU-03":
+        for k in sorted(NOT_SECURITY_LOGS):
+            if k not in EXEMPT_USED:
+                unread_notes.append(f"log_groups_without_security_logs names {say(k)}, which matches no short log group")
+        unread_notes.extend(exempt_notes[:20])
+        if len(exempt_notes) > 20:
+            unread_notes.append(f"and {len(exempt_notes) - 20} more log groups the record says hold no security logs")
     if skipped_vendored:
-        notes.append(f"{skipped_vendored} vendored infrastructure file(s) were not read")
+        unread_notes.append(f"{skipped_vendored} vendored infrastructure file(s) were not read")
     for sm in SUBMODULES[:5]:
-        notes.append(f"not read: the submodule at {sm}; its infrastructure code is another repository's, and the "
+        unread_notes.append(f"not read: the submodule at {sm}; its infrastructure code is another repository's, and the "
                      f"record's settings stand for it")
     if unclosed[0]:
-        notes.append(f"not read: {unclosed[0]} block(s) in infrastructure code that are never closed; the record's "
+        unread_notes.append(f"not read: {unclosed[0]} block(s) in infrastructure code that are never closed; the record's "
                      f"settings stand for them")
 
 if attested:

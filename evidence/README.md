@@ -112,10 +112,10 @@ apply says why:
 
 (A real index lists all 18 families: AC AT AU CA CM CP IA IR MA MP PE PL PS RA SA SC SI SR.)
 
-Example `security-settings.json`. Every setting names where it is set, who checked it and when,
-and evidence, which may be a committed file; one set elsewhere names the system, who checked
-it (by role) and when, and the evidence. A setting that only some systems need may say why it
-does not apply:
+Example `security-settings.json`. Every setting names where it is set (a console, an identity
+provider or a committed file), who checked it and when, and evidence, which may be a committed
+file. A setting that only some systems need may say why it does not apply, and a log group that
+holds no security logs is listed as `file#address` with the reason:
 
 ```json
 {
@@ -136,7 +136,7 @@ does not apply:
                                 "note": "Every password is paired with a second factor."}
   },
   "log_groups_without_security_logs": {
-    "aws_cloudwatch_log_group.lambda_debug": "Lambda debug output only; security events go to the audit group."
+    "infra/logging.tf#aws_cloudwatch_log_group.lambda_debug": "Lambda debug output only; security events go to the audit group."
   },
   "not_applicable": {
     "remote.working_rules": "Everyone works on the organization's premises; nobody works from anywhere else."
