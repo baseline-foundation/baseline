@@ -1,6 +1,6 @@
 {
   "baseline": {
-    "protocol_version": "0.4.0",
+    "protocol_version": "0.5.0",
     "crosswalk_version": "0.6.0",
     "crosswalk_status": "seed",
     "tier": "attested",
@@ -9,7 +9,7 @@
   "subject": {
     "name": "baseline",
     "repository": "https://github.com/baseline-foundation/baseline",
-    "commit": "3b107e4ac15654c43a5d006f4dba81d803784697",
+    "commit": "8710a68efc05ba3e537352357c0e37f063ade7c0",
     "boundary": "The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from.",
     "output_paths": [],
     "components": [
@@ -47,8 +47,8 @@
     }
   },
   "run": {
-    "started": "2026-12-25T11:52:23+00:00",
-    "finished": "2026-12-25T11:52:29+00:00",
+    "started": "2026-12-25T12:25:56+00:00",
+    "finished": "2026-12-25T12:26:01+00:00",
     "period_start": "",
     "coverage": "point-in-time",
     "previous_artifact": {
@@ -59,7 +59,7 @@
       "type": "self-hosted",
       "identifier": ""
     },
-    "validator_version": "0.11.0"
+    "validator_version": "0.12.0"
   },
   "assessor": {
     "reviewed_by": "",
@@ -99,7 +99,7 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-25T11:52:23+00:00",
+          "collected": "2026-12-25T12:25:56+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "yes",
@@ -145,7 +145,7 @@
               "collected_on": "2026-12-24"
             }
           ],
-          "collected": "2026-12-25T11:52:23+00:00",
+          "collected": "2026-12-25T12:25:56+00:00",
           "attester_shown_as": "role",
           "attester_kind": "human",
           "answer": "yes",
@@ -245,10 +245,10 @@
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/ai_inventory_present.sh\"",
           "exit_code": 1,
-          "stdout": "FAIL: this system uses AI (a client library, or what discovery found) but tracks no inventory of what\nit runs, for what purpose, and who owns it. Expected ai-inventory.json|yaml or\nai/inventory.*. Referenced in:\ncommit 3b107e4 (author): AI agents at work, found by discovery\ncommit 8ed0a3a (author): AI agents at work, found by discovery\ncommit d7716af (author): AI agents at work, found by discovery",
+          "stdout": "FAIL: this system uses AI (a client library, or what discovery found) but tracks no inventory of what\nit runs, for what purpose, and who owns it. Expected ai-inventory.json|yaml or\nai/inventory.*. Referenced in:\ncommit 8710a68 (author): AI agents at work, found by discovery\ncommit 6cd36ac (author): AI agents at work, found by discovery\ncommit 3ba89b8 (author): AI agents at work, found by discovery",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:23+00:00",
+          "collected": "2026-12-25T12:25:56+00:00",
           "id": "E-005"
         }
       ],
@@ -279,7 +279,7 @@
           "stdout": "PASS: no AI provider credentials in 227 tracked file(s) searched; 20 binary, 1 empty, 25 skipped by rule, 0 submodule(s) not searched",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:24+00:00",
+          "collected": "2026-12-25T12:25:57+00:00",
           "id": "E-006"
         }
       ],
@@ -317,7 +317,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Backups and processing can continue somewhere else",
+      "title": "The alternate storage and processing settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-CP-03"
       ],
@@ -325,16 +325,16 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/alternate_sites.sh\"",
           "exit_code": 1,
-          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-CP-03's settings are set\n  needed: backup.alternate_storage: Backups are kept in a separate place (another region or provider) far enough from the primary that one event does not take both, under an agreement that lets them be retrieved.\n  needed: backup.alternate_storage_protected: The alternate storage has protections equal to the primary's.\n  needed: processing.alternate: Where the system can run if its primary site is lost.\n  needed: processing.redundancy_sufficient: The system's processing has enough redundancy to meet its availability requirements, and failover is tested.",
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-CP-03's settings are set\n  needed: backup.alternate_storage: Backups are kept in a separate place (another region or provider) far enough from the primary that one event does not take both, under an agreement that lets them be retrieved.\n  needed: backup.alternate_storage_protected: The alternate storage has protections equal to the primary's.\n  needed: processing.alternate: Where the system can run if its primary site is lost, far enough away that one event does not take both.\n  needed: processing.recovery_time_hours: The recovery time objective: the hours within which operations must resume at the alternate site, as the contingency plan states it. Resumption has been shown to fit it.\n  needed: processing.alternate_controls_equivalent: The alternate processing site has the equipment, supplies or contracts needed to resume, and security controls equal to the primary's.\n  needed: processing.redundancy_sufficient: The system's processing has enough redundancy to meet its availability requirements, and failover is tested.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:24+00:00",
+          "collected": "2026-12-25T12:25:57+00:00",
           "id": "E-008"
         }
       ],
@@ -347,7 +347,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Applications check their input, fail safely and protect memory",
+      "title": "The application safety settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-SI-05"
       ],
@@ -355,7 +355,7 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
@@ -364,7 +364,7 @@
           "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SI-05's settings are set\n  needed: app.input_validated: Input is checked for valid syntax and meaning (types, lengths, allowed values) before it is used.\n  needed: app.errors_safe: Error messages to users reveal nothing an attacker could use; full details go only to logs that named roles can read.\n  needed: app.memory_protected: Memory protections are on (non-executable memory and address randomisation are not turned off), or the code runs in a memory-safe language and runtime.\n  needed: app.security_requirements: Security requirements are identified, written and approved when applications are developed or acquired.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:24+00:00",
+          "collected": "2026-12-25T12:25:57+00:00",
           "id": "E-009"
         }
       ],
@@ -394,7 +394,7 @@
           "stdout": "FAIL: no previous assessment record for this subject, so nothing shows the system has been assessed before; commit the artifact this run writes and pass it as --previous next time",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:24+00:00",
+          "collected": "2026-12-25T12:25:57+00:00",
           "id": "E-010"
         }
       ],
@@ -421,10 +421,10 @@
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/audit_logging_configured.sh\"",
           "exit_code": 0,
-          "stdout": "PASS: structured event fields present (actor/action/time) in:\nCHANGELOG.md\nchecks/chk-audit-logging-configured.json\ntools/checks/audit_logging_configured.sh",
+          "stdout": "PASS: structured event fields present (actor/action/time) in:\nCHANGELOG.md\ncatalog/crosswalk-0.6.0-notes.md\ncatalog/settings.json",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:24+00:00",
+          "collected": "2026-12-25T12:25:57+00:00",
           "id": "E-011"
         }
       ],
@@ -437,7 +437,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Sign-in resists guessing and replay, and failed sign-ins are watched",
+      "title": "The sign-in hardening settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-IA-03"
       ],
@@ -445,16 +445,16 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/auth_hardening.sh\"",
           "exit_code": 1,
-          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-IA-03's settings are set\n  needed: auth.lockout_attempts: Consecutive failed sign-in attempts, within at most 15 minutes, allowed before the account is locked or further attempts are slowed.\n  needed: auth.lockout_action: What happens when the limit is reached.\n  needed: auth.failed_logins_monitored: Failed sign-ins are recorded, a written procedure says who watches them and how unusual patterns are reported, and it is followed. (HIPAA marks this specification addressable.)\n  needed: auth.feedback_obscured: Sign-in screens hide what is typed in the password field and do not say which part of a failed sign-in was wrong.\n  needed: auth.reauthentication: People must sign in again for sensitive actions (changing security settings, deleting, granting access) and after a session ends.\n  needed: auth.replay_resistant: Sign-in cannot be replayed: a one-time code, push approval, security key or passkey is required for every account that reaches the system's administration, and credentials travel only over TLS.",
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-IA-03's settings are set\n  needed: auth.lockout_attempts: The most failed sign-in attempts allowed in any 15-minute period before the account is locked or further attempts are delayed; the count does not reset sooner. The floor of 10 rests on NIST SP 800-63B-4's throttling guidance; FedRAMP and many authorizations ask for 3. Where it is set in several places, record the weakest value among them.\n  needed: auth.lockout_action: What happens when the limit is reached.\n  needed: auth.failed_logins_monitored: Failed sign-ins are recorded, a written procedure says who watches them and how unusual patterns are reported, and it is followed. (HIPAA marks this specification addressable.)\n  needed: auth.feedback_obscured: Sign-in screens hide what is typed in the password field and do not say which part of a failed sign-in was wrong.\n  needed: auth.reauthentication: People must sign in again for sensitive actions (changing security settings, deleting, granting access) and after a session ends.\n  needed: auth.replay_resistant: Sign-in cannot be replayed: every account that signs in to the system, administrative or not, uses a one-time code, push approval, security key or passkey, so a captured sign-in cannot be used again.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:24+00:00",
+          "collected": "2026-12-25T12:25:57+00:00",
           "id": "E-012"
         }
       ],
@@ -481,10 +481,10 @@
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/authorization_enforced.sh\"",
           "exit_code": 2,
-          "stdout": "INCONCLUSIVE: no policy artifact found, so this check cannot establish that\nauthorization is enforced rather than merely mentioned.\n\nAuthorization calls appear here \u2014 a reviewer can confirm in a minute whether these\nsit on the request path or are incidental:\n  examples/example-artifact.json:528:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorization is enforced r\n  registry/blr-baseline-foundation/artifact.json:426:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorizati\n  registry/blr-baseline-foundation/finding-dates-restored-2026-12-20.json:333:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot es\n  tools/checks/authorization_enforced.sh:48:layer=$(baseline_search \"$files\" -rInE '\\b(require_role|has_permission|can_access|pre_?authorize|authorize!?\\(|check_p\n\nDenial paths referenced here:\n  CHANGELOG.md:821:  - probes every file git tracks under `tools/` and `.github/`, counts only HTTP 403,\n  DEPLOY.md:83:   and `DEPLOY.md`, is confirmed *absent* \u2014 only 403, 404 or 410 count, and \"could not\n  brand/baseline-verified-attested-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-attested-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\"80.0\" height=\"8\n  brand/baseline-verified-attested-on-dark-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-attested-on-dark-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\n  brand/baseline-verified-certified-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-certified-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\"80.0\" height=\n  brand/baseline-verified-certified-on-dark-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-certified-on-dark-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" widt\n  examples/example-artifact.json:528:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorization is enforced r\n  registry/blr-baseline-foundation/artifact.json:426:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorizati\n  registry/blr-baseline-foundation/finding-dates-restored-2026-12-20.json:333:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot es\n  tools/checks/authorization_enforced.sh:51:denials=$(baseline_search \"$files\" -rInE '\\b(403|forbidden|unauthoriz|permission_?denied|access_denied)\\b') \\\n  tools/selftest_deploy.py:402:        # 2e. Absence means 403/404/410 and nothing else, for every tracked tools/ file, and a\n  tools/selftest_deploy.py:455:            notes.append(\"verifier: anything but 403/404/410 is not absent; every tracked \"\n\nTo close this on the record: express authorization as policy (OPA, Casbin, Cerbos,\nOso) so it can be tested, or attest to it at attestations/chk-authorization-enforced.json\nciting the review that confirmed it.",
+          "stdout": "INCONCLUSIVE: no policy artifact found, so this check cannot establish that\nauthorization is enforced rather than merely mentioned.\n\nAuthorization calls appear here \u2014 a reviewer can confirm in a minute whether these\nsit on the request path or are incidental:\n  examples/example-artifact.json:528:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorization is enforced r\n  registry/blr-baseline-foundation/artifact.json:484:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorizati\n  registry/blr-baseline-foundation/finding-dates-restored-2026-12-20.json:333:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot es\n  tools/checks/authorization_enforced.sh:48:layer=$(baseline_search \"$files\" -rInE '\\b(require_role|has_permission|can_access|pre_?authorize|authorize!?\\(|check_p\n\nDenial paths referenced here:\n  CHANGELOG.md:850:  - probes every file git tracks under `tools/` and `.github/`, counts only HTTP 403,\n  DEPLOY.md:83:   and `DEPLOY.md`, is confirmed *absent* \u2014 only 403, 404 or 410 count, and \"could not\n  brand/baseline-verified-attested-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-attested-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\"80.0\" height=\"8\n  brand/baseline-verified-attested-on-dark-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-attested-on-dark-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\n  brand/baseline-verified-certified-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-certified-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\"80.0\" height=\n  brand/baseline-verified-certified-on-dark-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-certified-on-dark-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" widt\n  examples/example-artifact.json:528:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorization is enforced r\n  registry/blr-baseline-foundation/artifact.json:484:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorizati\n  registry/blr-baseline-foundation/finding-dates-restored-2026-12-20.json:333:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot es\n  tools/checks/authorization_enforced.sh:51:denials=$(baseline_search \"$files\" -rInE '\\b(403|forbidden|unauthoriz|permission_?denied|access_denied)\\b') \\\n  tools/selftest_deploy.py:402:        # 2e. Absence means 403/404/410 and nothing else, for every tracked tools/ file, and a\n  tools/selftest_deploy.py:455:            notes.append(\"verifier: anything but 403/404/410 is not absent; every tracked \"\n\nTo close this on the record: express authorization as policy (OPA, Casbin, Cerbos,\nOso) so it can be tested, or attest to it at attestations/chk-authorization-enforced.json\nciting the review that confirmed it.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:24+00:00",
+          "collected": "2026-12-25T12:25:57+00:00",
           "id": "E-013"
         },
         {
@@ -497,7 +497,7 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-25T11:52:24+00:00",
+          "collected": "2026-12-25T12:25:57+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "yes",
@@ -520,7 +520,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Only authorized software runs, used within its licences",
+      "title": "The authorized software and licence settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-CM-04"
       ],
@@ -528,7 +528,7 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
@@ -537,7 +537,7 @@
           "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-CM-04's settings are set\n  needed: software.allowed_by_exception: Only software on an approved list may run (deny all, permit by exception), and the list is reviewed.\n  needed: software.licences_tracked: Software and associated documentation are used within their contracts and copyright, with licence quantities tracked.\n  needed: software.file_sharing_controlled: Peer-to-peer file sharing is controlled so it cannot be used to copy or distribute copyrighted work.\n  needed: ip.rights_respected: Code, images, text and other material the system uses are within their licences or ownership, including open-source licence terms.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:24+00:00",
+          "collected": "2026-12-25T12:25:57+00:00",
           "id": "E-015"
         }
       ],
@@ -550,7 +550,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "No administrative interface is open to the internet, and workloads are isolated",
+      "title": "The network boundary and isolation settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-SC-03"
       ],
@@ -558,16 +558,16 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/boundary_protection.sh\"",
           "exit_code": 1,
-          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SC-03's settings are set\n  needed: network.admin_not_public: No administrative interface (SSH, RDP, database, hosting-panel or management ports) accepts connections from the whole internet; administration goes through the provider's authenticated console, a VPN or an allow-list.\n  needed: network.deny_by_default: Inbound traffic is denied unless a rule allows it.\n  needed: network.outbound_restricted: Outbound traffic from the system's servers is denied unless a rule allows it.\n  needed: network.boundary_monitored: Traffic at the system's boundary is logged and watched (firewall, flow or web application firewall logs, or the provider's equivalent).\n  needed: network.public_separated: What the public reaches runs apart from internal components (its own subnet, account or service), and is reached only through managed interfaces.\n  needed: network.segregated: How groups of services, people and systems are kept apart: production from development and administration, and from other customers.\n  needed: network.admin_separated: Administration is separate from what users reach: a different interface, host or path, not reachable through the user-facing service.\n  needed: network.residual_info_protected: Information left in shared resources (memory, disks, caches) cannot reach the next user or tenant: the provider clears them, or the resources are not shared.\n  needed: network.process_isolation: How the system's processes are kept apart from each other and from other workloads.\n  needed: network.services_secured: The security mechanisms and service levels of the network services the system relies on (hosting, DNS, CDN, the organization's own network) are identified, written into agreements where provided by others, and their provision is monitored.",
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SC-03's settings are set\n  needed: network.admin_not_public: No administrative interface the organization exposes (SSH, RDP, FTP or FTPS, database, hosting-panel or management ports on its own servers or hosting account) accepts connections from the whole internet; administration goes through a VPN, an allow-list, or a sign-in page the provider itself operates with multi-factor authentication. A hosting panel or FTP(S) login open to everyone counts as public administration.\n  needed: network.deny_by_default: Inbound traffic is denied unless a rule allows it.\n  needed: network.outbound_restricted: Outbound traffic from the system's servers, containers or functions is denied unless a rule allows it, or the provider restricts it; where egress cannot be controlled, record a deviation.\n  needed: network.boundary_monitored: Traffic at the system's external boundary and at its key internal interfaces is logged and watched (firewall, flow or web application firewall logs, or the provider's equivalent).\n  needed: network.public_separated: What the public reaches runs apart from internal components (its own subnet, account or service), and is reached only through managed interfaces.\n  needed: network.segregated: How production is kept apart from development, test and administration, beyond the provider's separation of customers.\n  needed: network.admin_separated: Administration is separate from what users reach: a different interface, host or path, not reachable through the user-facing service.\n  needed: network.residual_info_protected: Information left in shared resources (memory, disks, caches) cannot reach the next user or tenant: the provider clears them, or the resources are not shared.\n  needed: network.process_isolation: How the system's processes are kept apart from each other and from other workloads.\n  needed: network.services_secured: The security mechanisms and service levels of the network services the system relies on (hosting, DNS, CDN, the organization's own network) are identified, written into agreements where provided by others, and their provision is monitored.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:24+00:00",
+          "collected": "2026-12-25T12:25:57+00:00",
           "id": "E-016"
         }
       ],
@@ -597,7 +597,7 @@
           "stdout": "INCONCLUSIVE: host API unreachable",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:25+00:00",
+          "collected": "2026-12-25T12:25:58+00:00",
           "id": "E-017"
         },
         {
@@ -610,7 +610,7 @@
               "collected_on": "2026-12-12"
             }
           ],
-          "collected": "2026-12-25T11:52:25+00:00",
+          "collected": "2026-12-25T12:25:58+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "no",
@@ -633,7 +633,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "The system withstands floods of traffic and does not run out of capacity",
+      "title": "The capacity and flood protection settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-SC-05"
       ],
@@ -641,7 +641,7 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
@@ -650,7 +650,7 @@
           "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SC-05's settings are set\n  needed: dos.protection: What protects the system from denial-of-service floods.\n  needed: capacity.monitored: Use of processing, storage and network is monitored, with alerts before it runs out.\n  needed: capacity.planned: Future capacity needs are projected from use and plans, and met before they are reached.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:25+00:00",
+          "collected": "2026-12-25T12:25:58+00:00",
           "id": "E-019"
         }
       ],
@@ -663,7 +663,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Certificates and DNS are trustworthy",
+      "title": "The certificate and DNS settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-SC-06"
       ],
@@ -671,16 +671,16 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/certificates_dns.sh\"",
           "exit_code": 1,
-          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SC-06's settings are set\n  needed: certs.approved_issuer: Certificates come from certificate authorities the organization has approved, under a written certificate policy.\n  needed: certs.expiry_monitored: Certificate expiry is monitored, and renewal happens before expiry (automatically or with an alert well ahead).\n  needed: dns.signed: The system's own DNS zone is signed with DNSSEC, so answers about its names can be checked for origin and integrity.\n  needed: dns.resolvers_validate: The DNS resolvers the system relies on validate DNSSEC signatures on the answers they receive.\n  needed: dns.redundant: The system's names are served by at least two authoritative name servers in separate networks or locations, with internal and external name service kept apart.",
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SC-06's settings are set\n  needed: certs.approved_issuer: Certificates are obtained from an approved certificate authority, or issued under the organization's certificate policy.\n  needed: certs.expiry_monitored: Certificate expiry is monitored, and renewal happens before expiry (automatically or with an alert well ahead).\n  needed: certs.trust_stores_approved: Trust stores the organization manages (custom CA bundles, pinned roots, internal certificate authorities) contain only approved trust anchors.\n  needed: dns.signed: The system's own DNS zone is signed with DNSSEC, so answers about its names can be checked for origin and integrity.\n  needed: dns.resolvers_validate: The DNS resolvers the system relies on validate DNSSEC signatures on the answers they receive.\n  needed: dns.redundant: The system's names are served by at least two authoritative name servers in separate networks or locations, with internal and external name service kept apart.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:25+00:00",
+          "collected": "2026-12-25T12:25:58+00:00",
           "id": "E-020"
         }
       ],
@@ -707,10 +707,10 @@
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/code_analysis.sh\"",
           "exit_code": 0,
-          "stdout": "PASS: code analysed by Bandit, ShellCheck; results at evidence/code-analysis.sarif.json: 0 open finding(s), 186 suppressed, each with a justification\n(open findings are remediated under BL-SI-01; the report's age is checked by the validator)",
+          "stdout": "PASS: code analysed by Bandit, ShellCheck; results at evidence/code-analysis.sarif.json: 0 open finding(s), 193 suppressed, each with a justification\n(open findings are remediated under BL-SI-01; the report's age is checked by the validator)",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:25+00:00",
+          "collected": "2026-12-25T12:25:58+00:00",
           "id": "E-021"
         }
       ],
@@ -747,7 +747,7 @@
           "stdout": "FAIL: no heartbeat record at evidence/control-heartbeats.json, so nothing shows the automated controls are still running",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:25+00:00",
+          "collected": "2026-12-25T12:25:58+00:00",
           "id": "E-022"
         }
       ],
@@ -760,7 +760,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Sensitive data is masked where it need not be seen, and test data is protected",
+      "title": "The masking and test data settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-SC-07"
       ],
@@ -768,16 +768,16 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/data_in_use.sh\"",
           "exit_code": 1,
-          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SC-07's settings are set\n  needed: data.test_data_protected: Test data is chosen for the purpose; production data copied into testing is approved first, protected as in production, logged, and deleted when testing ends.",
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SC-07's settings are set\n  needed: data.masked: Personal and confidential data is masked, pseudonymised or hidden from people and tools that do not need to see it, as the access policy says.\n  needed: data.test_data_protected: Test data is chosen for the purpose; production data copied into testing is approved first, protected as in production, logged, and deleted when testing ends.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:25+00:00",
+          "collected": "2026-12-25T12:25:58+00:00",
           "id": "E-023"
         }
       ],
@@ -807,7 +807,7 @@
           "stdout": "INCONCLUSIVE: no training, fine-tuning or dataset artefacts are tracked here.\nA system that calls a hosted model, or loads data from outside the repository,\nlooks exactly like one that uses no data at all. If no data feeds a model in\nscope, record that in baseline-scope.json under not_applicable with a\njustification \u2014 this check cannot make that determination for you.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:25+00:00",
+          "collected": "2026-12-25T12:25:58+00:00",
           "id": "E-024"
         }
       ],
@@ -837,7 +837,7 @@
           "stdout": "PASS: no dependency manifest, no remotely loaded script or stylesheet, no vendored\nlibrary and no native project file. Nothing third-party enters this system, so\nthere is no component inventory to pin and no transitive surface to scan.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:25+00:00",
+          "collected": "2026-12-25T12:25:58+00:00",
           "id": "E-025"
         }
       ],
@@ -873,7 +873,7 @@
           "stdout": "INCONCLUSIVE: no datastore or bucket is declared in the tracked infrastructure.\nThat is not the same as the system holding no data at rest \u2014 a managed database\nprovisioned outside this repository looks identical from here. If the control\ngenuinely does not apply, say so in baseline-scope.json under not_applicable with\na justification; if it does, point this check at the infrastructure that declares\nthe store, or attest to the encryption configuration.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:25+00:00",
+          "collected": "2026-12-25T12:25:58+00:00",
           "id": "E-026"
         }
       ],
@@ -886,7 +886,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Development, test and production are kept apart",
+      "title": "The environment separation settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-SC-08"
       ],
@@ -894,16 +894,16 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/environment_separation.sh\"",
           "exit_code": 1,
-          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SC-08's settings are set\n  needed: env.production_separated: Production is separated from development and test (separate accounts, projects or hosts), not just separate folders.\n  needed: env.production_changes_controlled: Changes reach production only through the agreed release path; nobody develops or tests directly in production.\n  needed: env.tools_kept_out: Development tools (compilers, editors, debuggers) are not reachable from production unless needed there.",
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SC-08's settings are set\n  needed: env.production_separated: Production is separated from development and test (separate accounts, projects or hosts), and development and test environments are themselves secured.\n  needed: env.production_changes_controlled: Changes reach production only through the agreed release path; nobody develops or tests directly in production.\n  needed: env.tools_kept_out: Development tools (compilers, editors, debuggers) are not reachable from production unless needed there.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:25+00:00",
+          "collected": "2026-12-25T12:25:58+00:00",
           "id": "E-027"
         }
       ],
@@ -941,7 +941,7 @@
               "collected_on": "2026-12-24"
             }
           ],
-          "collected": "2026-12-25T11:52:25+00:00",
+          "collected": "2026-12-25T12:25:58+00:00",
           "attester_shown_as": "role",
           "attester_kind": "human",
           "answer": "no",
@@ -963,7 +963,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Users from outside the organization are identified and authenticated",
+      "title": "The outside user settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-IA-05"
       ],
@@ -971,16 +971,16 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/external_users.sh\"",
           "exit_code": 1,
-          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-IA-05's settings are set",
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-IA-05's settings are set\n  needed: external.identified: Users from outside the organization, and processes acting for them (API clients), are uniquely identified and authenticated before using protected functions.\n  needed: external.providers_approved: Outside identity providers and credentials the system accepts (social sign-in, a customer's single sign-on) are approved and listed.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:25+00:00",
+          "collected": "2026-12-25T12:25:58+00:00",
           "id": "E-029"
         }
       ],
@@ -1010,7 +1010,7 @@
           "stdout": "INCONCLUSIVE: no AI client library found in tracked source, so this check has\nnothing to inspect. If the system genuinely uses no model or AI service, scope the\ncontrol out in baseline-scope.json under not_applicable, with a justification \u2014 a\ncheck cannot make that call for you.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:26+00:00",
+          "collected": "2026-12-25T12:25:58+00:00",
           "id": "E-030"
         }
       ],
@@ -1040,7 +1040,7 @@
           "stdout": "PASS: the system's configuration is declared and version controlled:\n  .github/workflows/deploy.yml",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:26+00:00",
+          "collected": "2026-12-25T12:25:59+00:00",
           "id": "E-031"
         }
       ],
@@ -1062,7 +1062,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Every person has their own account, and authenticators are managed",
+      "title": "The account and authenticator settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-IA-04"
       ],
@@ -1070,16 +1070,16 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/identifiers.sh\"",
           "exit_code": 1,
-          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-IA-04's settings are set\n  needed: ids.unique_per_person: Every person who reaches the system has their own account; none are shared, and actions taken by tools on someone's behalf are traceable to that person.\n  needed: ids.assignment_authorized: An account or identifier is created only when someone authorized approves it.\n  needed: ids.reuse_prevented: An identifier that has been retired is not given to someone else for at least two years.\n  needed: ids.inactive_disabled_days: Days without use after which an account is disabled. (This serves account management, 800-53 AC-2(3) and 800-171 03.01.01, which BL-AC-01 maps; it is recorded here with the other account settings.)\n  needed: ids.devices_authenticated: Devices are identified and authenticated before they connect to the system's administration: device certificates, managed-device enrollment, or network access control. A person's own SSH key or an email confirmation identifies the person, not the device.\n  needed: ids.password_min_length: The shortest password accepted where passwords are used (0 if none are: passkeys, keys or single sign-on only). NIST SP 800-63B-4 asks for 15 where a password is the only factor.\n  needed: ids.breached_passwords_blocked: Passwords known to be compromised, common or expected are refused when set.\n  needed: ids.default_credentials_changed: Default and initial passwords and keys are changed before use.\n  needed: ids.authenticators_protected: Authenticators are kept safe: passwords stored only salted and hashed by the system, and by people in a password manager; keys held in protected stores.\n  needed: ids.authenticators_revoked: A lost, stolen or compromised authenticator is revoked and replaced, and a person's identity is confirmed before one is issued or reset.",
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-IA-04's settings are set\n  needed: ids.unique_per_person: Every person who reaches the system has their own account; none are shared, and actions taken by tools on someone's behalf are traceable to that person.\n  needed: ids.assignment_authorized: An account or identifier is created only when someone authorized approves it.\n  needed: ids.reuse_prevented: An identifier that has been retired is not given to someone else for at least two years.\n  needed: ids.inactive_disabled_days: Days without use after which an account is disabled. (This serves account management, 800-53 AC-2(3) and 800-171 03.01.01, which BL-AC-01 maps; it is recorded here with the other account settings.) Where it is set in several places, record the weakest value among them.\n  needed: ids.devices_authenticated: Devices are identified and authenticated before they connect to the system's administration: device certificates, managed-device enrollment, or network access control. A person's own SSH key or an email confirmation identifies the person, not the device.\n  needed: ids.password_min_length: The shortest password accepted where passwords are used together with a second factor (0 if no passwords are used: passkeys, keys or single sign-on only). NIST SP 800-63B-4 asks for at least 8 here. Where it is set in several places, record the weakest value among them.\n  needed: ids.single_factor_password_min_length: The shortest password accepted for any account that can sign in with a password alone (0 if none can: every password is paired with a second factor). NIST SP 800-63B-4 asks for at least 15 here. Where it is set in several places, record the weakest value among them.\n  needed: ids.breached_passwords_blocked: Passwords known to be compromised, common or expected are refused when set.\n  needed: ids.default_credentials_changed: Default and initial passwords and keys are changed before use.\n  needed: ids.authenticators_protected: Authenticators are kept safe: passwords sent only over protected channels and stored only salted and hashed by the system, and by people in a password manager; keys held in protected stores.\n  needed: ids.authenticators_revoked: Authenticators are issued with verified initial content, changed when compromise is suspected (a new password is required) and at the refresh points the organization sets, and a lost, stolen or compromised one is revoked and replaced; a person's identity is confirmed before one is issued or reset.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:26+00:00",
+          "collected": "2026-12-25T12:25:59+00:00",
           "id": "E-032"
         }
       ],
@@ -1112,7 +1112,7 @@
               "collected_on": "2026-12-24"
             }
           ],
-          "collected": "2026-12-25T11:52:26+00:00",
+          "collected": "2026-12-25T12:25:59+00:00",
           "attester_shown_as": "role",
           "attester_kind": "human",
           "answer": "no",
@@ -1134,7 +1134,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Information flows only where it is allowed",
+      "title": "The information flow settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-AC-03"
       ],
@@ -1142,16 +1142,16 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/information_flow.sh\"",
           "exit_code": 1,
-          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-AC-03's settings are set\n  needed: flow.enforced: Where information may flow between parts of the system and outside it is defined, and enforced by network rules, service permissions or data-loss controls.\n  needed: flow.unauthenticated_actions_listed: What anyone may do without signing in is listed with the reason, and nothing else is possible without signing in.\n  needed: flow.internal_connections_authorized: Each internal connection between components (services, databases, queues) is authorized, with its interface and the data it carries recorded, and reviewed.",
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-AC-03's settings are set\n  needed: flow.enforced: Where information may flow between parts of the system and outside it is defined, and enforced by network rules, service permissions or data-loss controls.\n  needed: flow.unauthenticated_actions_listed: What anyone may do without signing in is listed with the reason, and nothing else is possible without signing in.\n  needed: flow.internal_connections_authorized: Each internal connection between components (services, databases, queues) is authorized, with its interface, security requirements and the data it carries recorded, is reviewed, and is ended when the conditions the record sets are met.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:26+00:00",
+          "collected": "2026-12-25T12:25:59+00:00",
           "id": "E-034"
         }
       ],
@@ -1164,7 +1164,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Software, components and protected health information are checked for tampering",
+      "title": "The integrity settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-SI-03"
       ],
@@ -1172,16 +1172,16 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/integrity.sh\"",
           "exit_code": 1,
-          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SI-03's settings are set\n  needed: integrity.software_verified: Software and firmware are checked for unauthorized change (signatures, checksums or file-integrity monitoring), and an unexpected change raises an alert.\n  needed: integrity.components_genuine: Components (packages, images, devices) are verified as genuine when obtained, by signature, hash or trusted supplier, and suspected counterfeits are reported.\n  needed: integrity.hardware_inspected: Devices are inspected for tampering when received, and after travel or time out of the organization's control.",
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SI-03's settings are set\n  needed: integrity.software_verified: Software, firmware, and the information the organization names as critical (configuration, security records) are checked for unauthorized change (signatures, checksums or integrity monitoring), and an unexpected change raises an alert.\n  needed: integrity.components_genuine: An anti-counterfeit procedure is followed: components (packages, images, devices) are verified as genuine when obtained, by signature, hash or trusted supplier, and suspected counterfeits are reported.\n  needed: integrity.hardware_inspected: Devices are inspected for tampering when received, and after travel or time out of the organization's control.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:26+00:00",
+          "collected": "2026-12-25T12:25:59+00:00",
           "id": "E-035"
         }
       ],
@@ -1214,7 +1214,7 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-25T11:52:26+00:00",
+          "collected": "2026-12-25T12:25:59+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "no",
@@ -1253,7 +1253,7 @@
           "stdout": "INCONCLUSIVE: no infrastructure declarations are tracked here, so there is no\ndeclared service or port surface to inspect. A system provisioned elsewhere and a\nsystem with nothing exposed look identical from here. Point the check at the\nrepository holding the declarations, attest to the surface, or scope the control\nout in baseline-scope.json with a justification.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:26+00:00",
+          "collected": "2026-12-25T12:25:59+00:00",
           "id": "E-037"
         }
       ],
@@ -1266,7 +1266,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Security logs are kept long enough, protected from change and correctly timed",
+      "title": "The log retention, protection and time settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-AU-03"
       ],
@@ -1274,16 +1274,16 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/log_protection.sh\"",
           "exit_code": 1,
-          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-AU-03's settings are set\n  needed: logs.retention_days: How many days security logs are kept before they may be deleted (0 means kept indefinitely).\n  needed: logs.capacity: How log storage is kept from running out: the provider manages it, or storage is monitored and alerts before it fills.\n  needed: logs.protection: How logs are protected from being changed or deleted.\n  needed: logs.access_restricted: Reading the logs, and managing logging itself (turning it off, changing what is kept), is limited to a named few privileged people.\n  needed: logs.tamper_alerting: Someone is alerted when logs or logging are accessed, changed, deleted or turned off without authorization.\n  needed: logs.time_source: Where the clocks that time logs are synchronized from (NTP, or the provider's synchronized clock).\n  needed: logs.timestamps_utc_or_offset: Log time stamps are in UTC or carry their offset from UTC, to at least the second.",
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-AU-03's settings are set\n  needed: logs.retention_days: How many days security logs are kept before they may be deleted (0 means kept indefinitely). Where it is set in several places, record the weakest value among them.\n  needed: logs.capacity: How log storage is kept from running out: the provider manages it, or storage is monitored and alerts before it fills.\n  needed: logs.protection: How logs are protected from being changed or deleted.\n  needed: logs.access_restricted: Reading the logs, and managing logging itself (turning it off, changing what is kept), is limited to a named few privileged people.\n  needed: logs.tamper_alerting: Someone is alerted when logs or logging are accessed, changed, deleted or turned off without authorization.\n  needed: logs.time_source: Where the clocks that time logs are synchronized from (NTP, or the provider's synchronized clock).\n  needed: logs.timestamps_utc_or_offset: Log time stamps are in UTC or carry their offset from UTC, to at least the second.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:26+00:00",
+          "collected": "2026-12-25T12:25:59+00:00",
           "id": "E-038"
         }
       ],
@@ -1316,7 +1316,7 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-25T11:52:26+00:00",
+          "collected": "2026-12-25T12:25:59+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "no",
@@ -1338,7 +1338,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Malicious code is detected and stopped where it can enter",
+      "title": "The malicious-code protection settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-SI-02"
       ],
@@ -1346,16 +1346,16 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/malicious_code.sh\"",
           "exit_code": 1,
-          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SI-02's settings are set\n  needed: malware.protection: What looks for malicious code where it can enter: an endpoint agent on devices and servers, the provider's built-in scanning, or both.\n  needed: malware.updated_automatically: Malicious-code protection updates itself automatically when new releases are available.\n  needed: malware.scanning: Files from outside sources are scanned as they arrive or are opened, and the systems are also scanned on a schedule.\n  needed: malware.detections_handled: What is detected is blocked or quarantined, and an alert reaches a named role.\n  needed: malware.awareness: The people who use the system are told how malicious code arrives and what to do if they suspect it.",
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SI-02's settings are set\n  needed: malware.entry_points_covered: Every place malicious code can enter or leave (devices, servers or workloads, uploads, email) has named scanning: an endpoint or workload agent, a scanner on uploads or storage, or mail-gateway scanning. A provider feature counts only where it scans the system's own files.\n  needed: malware.updated_automatically: Malicious-code protection updates itself automatically when new releases are available.\n  needed: malware.scanning: Files from outside sources are scanned as they arrive or are opened, and the systems are also scanned on a schedule.\n  needed: malware.detections_handled: What is detected is blocked or quarantined, an alert reaches a named role, and false positives are handled so protection is not switched off.\n  needed: malware.awareness: The people who use the system are told how malicious code arrives and what to do if they suspect it.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:26+00:00",
+          "collected": "2026-12-25T12:25:59+00:00",
           "id": "E-040"
         }
       ],
@@ -1385,7 +1385,7 @@
           "stdout": "INCONCLUSIVE: no GitHub organization resolved for this repository.\n\nEnforcement lives at the identity provider, not in this repository. If MFA is\nrequired for everyone who can reach the system, record it at\nattestations/chk-mfa-enforced.json citing the provider's policy page or export \u2014\nit is then reported as an assertion you signed, not as something tested here.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:26+00:00",
+          "collected": "2026-12-25T12:25:59+00:00",
           "id": "E-041"
         },
         {
@@ -1398,7 +1398,7 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-25T11:52:26+00:00",
+          "collected": "2026-12-25T12:25:59+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "no",
@@ -1438,7 +1438,7 @@
           "stdout": "INCONCLUSIVE: no AI client library is referenced in tracked source, so there is no\nmodel whose version this check could expect to find pinned. If nothing in scope\ncalls a model, scope the control out in baseline-scope.json with a justification.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:26+00:00",
+          "collected": "2026-12-25T12:25:59+00:00",
           "id": "E-043"
         }
       ],
@@ -1468,7 +1468,7 @@
           "stdout": "PASS: no candidate secrets in 227 tracked file(s) searched; 20 binary, 1 empty, 25 skipped by rule, 0 submodule(s) not searched",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:27+00:00",
+          "collected": "2026-12-25T12:26:00+00:00",
           "id": "E-044"
         }
       ],
@@ -1511,7 +1511,7 @@
               "collected_on": "2026-12-24"
             }
           ],
-          "collected": "2026-12-25T11:52:27+00:00",
+          "collected": "2026-12-25T12:26:00+00:00",
           "attester_shown_as": "role",
           "attester_kind": "human",
           "answer": "yes",
@@ -1564,7 +1564,7 @@
           "stdout": "FAIL: 12 problem(s) in the policy index:\n  AC: missing; list its policy and procedures, or say why it does not apply\n  AT: missing; list its policy and procedures, or say why it does not apply\n  AU: missing; list its policy and procedures, or say why it does not apply\n  CA: missing; list its policy and procedures, or say why it does not apply\n  CM: missing; list its policy and procedures, or say why it does not apply\n  CP: missing; list its policy and procedures, or say why it does not apply\n  IA: missing; list its policy and procedures, or say why it does not apply\n  PL: missing; list its policy and procedures, or say why it does not apply\n  RA: missing; list its policy and procedures, or say why it does not apply\n  SC: missing; list its policy and procedures, or say why it does not apply\n  SI: missing; list its policy and procedures, or say why it does not apply\n  SR: missing; list its policy and procedures, or say why it does not apply",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:28+00:00",
+          "collected": "2026-12-25T12:26:00+00:00",
           "id": "E-046"
         }
       ],
@@ -1577,7 +1577,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Privileged accounts and functions are limited and recorded",
+      "title": "The privileged account settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-AC-05"
       ],
@@ -1585,7 +1585,7 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
@@ -1594,7 +1594,7 @@
           "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-AC-05's settings are set\n  needed: priv.limited_to_named_roles: Privileged accounts exist only for named people in defined roles, and the list is reviewed.\n  needed: priv.separate_daily_accounts: People with privileged accounts use a separate, non-privileged account for everything else (email, browsing, ordinary work).\n  needed: priv.functions_restricted: Privileged functions (changing security settings, managing accounts, reading logs) are restricted to defined roles.\n  needed: priv.non_privileged_prevented: Accounts without privilege cannot run privileged functions, including by turning off or getting around security protections.\n  needed: priv.functions_logged: Every use of a privileged function is logged.\n  needed: priv.utilities_restricted: Utility programs that can override system or application controls are limited to named people and their use is recorded.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:28+00:00",
+          "collected": "2026-12-25T12:26:00+00:00",
           "id": "E-047"
         }
       ],
@@ -1624,7 +1624,7 @@
           "stdout": "INCONCLUSIVE: no AI client library found in tracked source, so there is no prompt\nto find. Scope the control out in baseline-scope.json if the system uses no model.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:28+00:00",
+          "collected": "2026-12-25T12:26:00+00:00",
           "id": "E-048"
         }
       ],
@@ -1662,7 +1662,7 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-25T11:52:28+00:00",
+          "collected": "2026-12-25T12:26:00+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "no",
@@ -1684,7 +1684,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Remote access is authorized, encrypted, managed and monitored",
+      "title": "The remote access settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-AC-07"
       ],
@@ -1692,16 +1692,16 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/remote_access.sh\"",
           "exit_code": 1,
-          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-AC-07's settings are set\n  needed: remote.methods_authorized: Each way in from outside (SSH, the provider's console, a VPN, remote desktop, an API) is authorized before use, with its usage rules written down.\n  needed: remote.encrypted: Remote sessions are encrypted end to end with current protocols (SSH, TLS 1.2 or later, an IPsec or WireGuard VPN).\n  needed: remote.managed_access_points: Remote access goes through a small number of managed entry points (a bastion host, a VPN, the provider's console) rather than straight to each machine.\n  needed: remote.sessions_logged: Remote sessions are logged and the logs watched, so an unexpected session is noticed.\n  needed: remote.privileged_commands_authorized: Privileged commands over remote access are allowed only for named roles with a stated need, and are recorded.\n  needed: remote.maintenance_controlled: Remote maintenance (including by vendors) is approved beforehand, uses strong authentication, is logged, and is ended when the work is done.\n  needed: remote.working_rules: Rules for working away from the organization's premises (devices, networks, screens, storage) are written and given to the people who work that way.",
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-AC-07's settings are set\n  needed: remote.methods_authorized: Each way in from outside (SSH, the provider's console, a VPN, remote desktop, an API) is authorized before use, with its usage rules written down.\n  needed: remote.encrypted: Remote sessions are encrypted end to end with current protocols (SSH, TLS 1.2 or later, an IPsec or WireGuard VPN).\n  needed: remote.managed_access_points: Remote access goes through a small number of managed entry points (a bastion host, a VPN, the provider's console) rather than straight to each machine.\n  needed: remote.sessions_logged: Remote sessions are logged and the logs watched, so an unexpected session is noticed.\n  needed: remote.privileged_commands_authorized: Privileged commands over remote access are allowed only for named roles with a stated need, and are recorded.\n  needed: remote.maintenance_controlled: Remote maintenance and diagnostics (by staff or vendors, including administration through a provider's console) are approved beforehand, use only tools that policy allows and the security plan lists, use multi-factor, replay-resistant authentication, are logged, and are ended when the work is done.\n  needed: remote.working_rules: Security measures for working away from the organization's premises (devices, networks, screens, storage) are written, given to the people who work that way, and followed.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:28+00:00",
+          "collected": "2026-12-25T12:26:00+00:00",
           "id": "E-050"
         }
       ],
@@ -1739,7 +1739,7 @@
               "collected_on": "2026-12-23"
             }
           ],
-          "collected": "2026-12-25T11:52:28+00:00",
+          "collected": "2026-12-25T12:26:00+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "yes",
@@ -1792,7 +1792,7 @@
           "stdout": "PASS: 2 security event(s) in evidence/security-events.json: 1 closed by a recorded human in a closer role, with evidence, 1 open within their due dates",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:28+00:00",
+          "collected": "2026-12-25T12:26:01+00:00",
           "id": "E-052"
         }
       ],
@@ -1829,7 +1829,7 @@
           "stdout": "PASS: the security plan states all 54 controls: 48 with an implementation statement and an owner, 6 scoped out with a reason; boundary, categorization, components and roles are set",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:28+00:00",
+          "collected": "2026-12-25T12:26:01+00:00",
           "id": "E-053"
         }
       ],
@@ -1871,7 +1871,7 @@
       "method": "Examine / Interview",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "Within the last 366 days, has a person in the role each entry names checked, in the system where it is set, that every setting evidence/security-settings.json records as set outside the repository is set as recorded, and do the cited exports, screenshots or documents show it?",
+      "objective": "Within the last 366 days, has a person in the role each entry names checked, in the system where it is set, that every setting evidence/security-settings.json records as set outside the repository is set as recorded, and do the cited exports, screenshots or documents show it? The attestation covers the record exactly as it is now: its SHA-256 goes in the attestation's binds, and any later change to the record needs a new attestation.",
       "evidence": [
         {
           "type": "note",
@@ -1888,7 +1888,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use",
+      "title": "The session and device-lock settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-AC-06"
       ],
@@ -1896,16 +1896,16 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/session_controls.sh\"",
           "exit_code": 1,
-          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-AC-06's settings are set\n  needed: session.device_lock_minutes: Minutes of inactivity after which the computers used to administer the system lock, hiding what was on the screen.\n  needed: session.admin_idle_timeout_minutes: Minutes of inactivity after which a signed-in administrative session (the cloud console, code host or hosting panel) ends.\n  needed: session.network_disconnect_minutes: Minutes of inactivity after which an administrative network connection (SSH, a VPN, a remote desktop) is dropped.\n  needed: session.use_notice_shown: Before people sign in to the system or its administration, a notice says it is for authorized use and may be monitored and recorded, with the privacy and legal terms that apply; it stays until they acknowledge it, where the system is not public.",
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-AC-06's settings are set\n  needed: session.device_lock_minutes: Minutes of inactivity after which the computers and phones used to reach the system or its data lock, hiding what was on the screen. Where it is set in several places, record the weakest value among them.\n  needed: session.admin_idle_timeout_minutes: Minutes of inactivity after which a signed-in administrative session (the cloud console, code host or hosting panel) ends. Where it is set in several places, record the weakest value among them.\n  needed: session.network_disconnect_minutes: Minutes of inactivity after which an administrative network connection (SSH, a VPN, a remote desktop) is dropped. Where it is set in several places, record the weakest value among them.\n  needed: session.use_notice_shown: Before people sign in to an interface the organization operates (its own application, its servers' SSH or remote desktop, its devices), a notice says the system is for authorized use only, that unauthorized use is prohibited and subject to penalties, and that use means consent to monitoring and recording, with the privacy and legal terms that apply; it stays until they acknowledge it where the system is not public. Sign-in pages a provider operates are the provider's and are not counted.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:28+00:00",
+          "collected": "2026-12-25T12:26:01+00:00",
           "id": "E-055"
         }
       ],
@@ -1918,7 +1918,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Browser sessions are authentic and mobile code is controlled",
+      "title": "The browser session and mobile code settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-SC-04"
       ],
@@ -1926,16 +1926,16 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/sessions_and_code.sh\"",
           "exit_code": 1,
-          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SC-04's settings are set\n  needed: code.mobile_code_controlled: Which mobile code (browser scripts, office macros, plug-ins) may run is defined, and its use is controlled and monitored.\n  needed: web.content_security_policy: The site sends a Content-Security-Policy that limits where scripts may come from.\n  needed: web.session_cookies_protected: Session identifiers are random, sent only in Secure, HttpOnly cookies with SameSite set, and changed at sign-in.\n  needed: web.sessions_ended: Sessions are invalidated on the server at sign-out and when they time out.\n  needed: web.forgery_protected: Requests that change anything are protected against cross-site request forgery.",
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SC-04's settings are set\n  needed: code.mobile_code_controlled: Which mobile code (browser scripts, office macros, plug-ins) may run is defined, and its use is controlled and monitored.\n  needed: web.content_security_policy: The site sends a Content-Security-Policy that restricts script sources, without 'unsafe-inline', 'unsafe-eval' or wildcards unless each is justified in writing.\n  needed: web.session_cookies_protected: Session identifiers are random, sent only in Secure, HttpOnly cookies with SameSite set, and changed at sign-in.\n  needed: web.sessions_ended: Sessions are invalidated on the server at sign-out and when they time out.\n  needed: web.forgery_protected: Requests that change anything are protected against cross-site request forgery.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:28+00:00",
+          "collected": "2026-12-25T12:26:01+00:00",
           "id": "E-056"
         }
       ],
@@ -1973,7 +1973,7 @@
               "collected_on": "2026-12-13"
             }
           ],
-          "collected": "2026-12-25T11:52:28+00:00",
+          "collected": "2026-12-25T12:26:01+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "yes",
@@ -1995,7 +1995,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Email that the organization runs is filtered for spam",
+      "title": "The spam filtering settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-SI-04"
       ],
@@ -2003,7 +2003,7 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
@@ -2012,7 +2012,7 @@
           "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SI-04's settings are set\n  needed: email.spam_filtered: Spam is filtered where mail enters and leaves the organization's mail systems.\n  needed: email.filters_updated: The spam filters update themselves automatically.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:28+00:00",
+          "collected": "2026-12-25T12:26:01+00:00",
           "id": "E-058"
         }
       ],
@@ -2025,7 +2025,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Components are still supported by their makers",
+      "title": "The supported component settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-SA-03"
       ],
@@ -2033,7 +2033,7 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
@@ -2042,7 +2042,7 @@
           "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SA-03's settings are set\n  needed: components.supported: Every component (operating system, language runtime, framework, database, device firmware) still gets security fixes from its maker, or alternative support is named for it with a written justification.\n  needed: components.end_of_support_tracked: End-of-support dates for the components are recorded, and replacement is planned before they are reached.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:28+00:00",
+          "collected": "2026-12-25T12:26:01+00:00",
           "id": "E-059"
         }
       ],
@@ -2055,7 +2055,7 @@
       "kind": "deterministic",
       "status": "fail",
       "deviations": [],
-      "title": "Administrators and users have documentation for using the system securely",
+      "title": "The system documentation settings are recorded, proven, and meet Baseline's floors",
       "controls": [
         "BL-SA-04"
       ],
@@ -2063,16 +2063,16 @@
       "method": "Test",
       "evidenced_by_attestation": false,
       "out_of_band": null,
-      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, with proof {path, contains}: a committed configuration or infrastructure file, unchanged since, with a line outside a comment containing that text, which carries the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role from the scope file) and evidence (committed, non-empty files or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "objective": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
       "evidence": [
         {
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/system_documentation.sh\"",
           "exit_code": 1,
-          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SA-04's settings are set\n  needed: docs.administrators: Administrator documentation covers secure configuration, installation and operation, and the known weaknesses of privileged functions.\n  needed: docs.available: The documentation is kept where those roles can reach it and is updated when the system changes.",
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SA-04's settings are set\n  needed: docs.administrators: Administrator documentation covers secure configuration, installation and operation, effective use and maintenance of the security and privacy functions, and the known weaknesses of privileged functions.\n  needed: docs.available: The documentation is kept where those roles can reach it and updated when the system changes; where a supplier's documentation cannot be obtained, the attempts and the response are recorded.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:28+00:00",
+          "collected": "2026-12-25T12:26:01+00:00",
           "id": "E-060"
         }
       ],
@@ -2102,7 +2102,7 @@
           "stdout": "INCONCLUSIVE: thebaselinefoundation.org could not be reached from this workspace \u2014 no TLS conclusion\n  (network egress may be restricted here; run this check from a host that can\n   reach the endpoint, or record the result by attestation)\nINCONCLUSIVE: no endpoint could be tested (1 unreachable or unprobeable)",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T11:52:29+00:00",
+          "collected": "2026-12-25T12:26:01+00:00",
           "id": "E-061"
         }
       ],
@@ -3589,7 +3589,7 @@
       ],
       "justification": "",
       "implementation": {
-        "statement": "Planned. The Foundation runs no network of its own: administration is through GitHub's and the hosting provider's authenticated consoles, and the site is served over HTTPS by the provider. No security settings record exists yet to show this setting by setting.",
+        "statement": "Planned. The Foundation runs no network of its own. Administration is through GitHub's console and the hosting account's control panel; the panel's sign-in and the FTPS deploy login are reachable from the whole internet, which counts as public administration until they are restricted or carry multi-factor sign-in. No security settings record exists yet.",
         "responsible_role": "maintainer",
         "status": "planned"
       },
@@ -3691,6 +3691,7 @@
         ],
         "nist_800_171_r3": [
           "03.01.08",
+          "03.05.01",
           "03.05.04",
           "03.05.11"
         ],
@@ -3720,7 +3721,7 @@
       ],
       "justification": "",
       "implementation": {
-        "statement": "Planned. One maintainer account, with the AI agent and the deploy account as separate identities. GitHub accepts passwords from eight characters, short of the fifteen Baseline asks for; no security settings record exists yet.",
+        "statement": "Planned. One maintainer account, with the AI agent and the deploy account as separate identities. GitHub accepts passwords from eight characters, short of the fifteen Baseline asks for while two-factor sign-in is off (F-001); no security settings record exists yet.",
         "responsible_role": "maintainer",
         "status": "planned"
       },
@@ -3733,6 +3734,7 @@
           "03.05.01",
           "03.05.02",
           "03.05.05",
+          "03.05.07",
           "03.05.12"
         ],
         "hipaa_security_rule": [
@@ -3906,7 +3908,7 @@
       ],
       "justification": "",
       "implementation": {
-        "statement": "Planned. The site's certificate is issued by Let's Encrypt and renewed automatically by the hosting provider; whether the domain is DNSSEC-signed, and the name-server arrangement, are not yet recorded. No security settings record exists yet.",
+        "statement": "Planned. The site's certificate is renewed automatically by the hosting provider (its issuer is confirmed when the record is written); whether the domain is DNSSEC-signed, and the name-server arrangement, are not yet recorded. No security settings record exists yet.",
         "responsible_role": "maintainer",
         "status": "planned"
       },
@@ -3984,8 +3986,8 @@
     },
     {
       "id": "BL-SI-04",
-      "title": "Email that the organization runs is filtered for spam",
-      "intent": "Mail servers the organization operates filter spam where mail enters and leaves, and the filters keep themselves current.",
+      "title": "Email the organization runs, or has hosted in its domain, is filtered for spam",
+      "intent": "Mail the organization runs or has hosted in its domain is filtered for spam where it enters and leaves, and the filters keep themselves current.",
       "status": "fail",
       "status_detail": "exception",
       "verifiability": "mixed",
@@ -5564,14 +5566,17 @@
         },
         "03.05.07": {
           "baseline_controls": [
-            "BL-IA-02"
+            "BL-IA-02",
+            "BL-IA-04"
           ],
           "evidence_ids": [
             "E-006",
-            "E-044"
+            "E-032",
+            "E-044",
+            "E-054"
           ],
-          "status_detail": "satisfied",
-          "status": "Satisfied"
+          "status_detail": "exception",
+          "status": "Exception"
         },
         "03.03.01": {
           "baseline_controls": [
@@ -5918,6 +5923,19 @@
           "status_detail": "exception",
           "status": "Exception"
         },
+        "03.05.01": {
+          "baseline_controls": [
+            "BL-IA-03",
+            "BL-IA-04"
+          ],
+          "evidence_ids": [
+            "E-012",
+            "E-032",
+            "E-054"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
         "03.05.04": {
           "baseline_controls": [
             "BL-IA-03"
@@ -5935,17 +5953,6 @@
           ],
           "evidence_ids": [
             "E-012",
-            "E-054"
-          ],
-          "status_detail": "exception",
-          "status": "Exception"
-        },
-        "03.05.01": {
-          "baseline_controls": [
-            "BL-IA-04"
-          ],
-          "evidence_ids": [
-            "E-032",
             "E-054"
           ],
           "status_detail": "exception",
@@ -7876,6 +7883,21 @@
           "source": "detected",
           "evidence": [
             {
+              "commit": "8710a68",
+              "field": "author",
+              "detector": "agent-commits"
+            },
+            {
+              "commit": "6cd36ac",
+              "field": "author",
+              "detector": "agent-commits"
+            },
+            {
+              "commit": "3ba89b8",
+              "field": "author",
+              "detector": "agent-commits"
+            },
+            {
               "commit": "3b107e4",
               "field": "author",
               "detector": "agent-commits"
@@ -7884,24 +7906,9 @@
               "commit": "8ed0a3a",
               "field": "author",
               "detector": "agent-commits"
-            },
-            {
-              "commit": "d7716af",
-              "field": "author",
-              "detector": "agent-commits"
-            },
-            {
-              "commit": "f7f8b49",
-              "field": "author",
-              "detector": "agent-commits"
-            },
-            {
-              "commit": "cccad0f",
-              "field": "author",
-              "detector": "agent-commits"
             }
           ],
-          "evidence_count": 91
+          "evidence_count": 94
         },
         "ai.in_use": {
           "title": "AI is part of the system or of how it is run",
@@ -10484,6 +10491,10 @@
             "state": "checked",
             "controls": [
               {
+                "id": "BL-IA-03",
+                "status": "exception"
+              },
+              {
                 "id": "BL-IA-04",
                 "status": "exception"
               }
@@ -10544,6 +10555,10 @@
               {
                 "id": "BL-IA-02",
                 "status": "satisfied"
+              },
+              {
+                "id": "BL-IA-04",
+                "status": "exception"
               }
             ]
           },
@@ -15319,7 +15334,7 @@
       "control": "BL-AU-03",
       "control_title": "Security logs are kept long enough, protected from change and correctly timed",
       "severity": "moderate",
-      "condition": "Security logs are kept long enough, protected from change and correctly timed",
+      "condition": "The log retention, protection and time settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-log-protection"
       ],
@@ -15354,7 +15369,7 @@
       "control": "BL-SC-03",
       "control_title": "No administrative interface is open to the internet, and workloads are isolated",
       "severity": "high",
-      "condition": "No administrative interface is open to the internet, and workloads are isolated",
+      "condition": "The network boundary and isolation settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-boundary-protection"
       ],
@@ -15395,7 +15410,7 @@
       "control": "BL-AC-06",
       "control_title": "Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use",
       "severity": "moderate",
-      "condition": "Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use",
+      "condition": "The session and device-lock settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-session-controls"
       ],
@@ -15432,7 +15447,7 @@
       "control": "BL-IA-03",
       "control_title": "Sign-in resists guessing and replay, and failed sign-ins are watched",
       "severity": "high",
-      "condition": "Sign-in resists guessing and replay, and failed sign-ins are watched",
+      "condition": "The sign-in hardening settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-auth-hardening"
       ],
@@ -15447,6 +15462,7 @@
         ],
         "nist_800_171_r3": [
           "03.01.08",
+          "03.05.01",
           "03.05.04",
           "03.05.11"
         ],
@@ -15467,7 +15483,7 @@
       "control": "BL-IA-04",
       "control_title": "Every person has their own account, and authenticators are managed",
       "severity": "high",
-      "condition": "Every person has their own account, and authenticators are managed",
+      "condition": "The account and authenticator settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-identifiers"
       ],
@@ -15483,6 +15499,7 @@
           "03.05.01",
           "03.05.02",
           "03.05.05",
+          "03.05.07",
           "03.05.12"
         ],
         "hipaa_security_rule": [
@@ -15502,7 +15519,7 @@
       "control": "BL-AC-07",
       "control_title": "Remote access is authorized, encrypted, routed through managed points and monitored",
       "severity": "high",
-      "condition": "Remote access is authorized, encrypted, managed and monitored",
+      "condition": "The remote access settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-remote-access"
       ],
@@ -15535,7 +15552,7 @@
       "control": "BL-AC-05",
       "control_title": "Privileged accounts and functions are limited to the people who need them",
       "severity": "high",
-      "condition": "Privileged accounts and functions are limited and recorded",
+      "condition": "The privileged account settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-privileged-accounts"
       ],
@@ -15564,7 +15581,7 @@
       "control": "BL-SI-02",
       "control_title": "Malicious code is detected and stopped where it can enter",
       "severity": "high",
-      "condition": "Malicious code is detected and stopped where it can enter",
+      "condition": "The malicious-code protection settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-malicious-code"
       ],
@@ -15595,7 +15612,7 @@
       "control": "BL-SA-03",
       "control_title": "Components are still supported by their makers",
       "severity": "high",
-      "condition": "Components are still supported by their makers",
+      "condition": "The supported component settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-supported-components"
       ],
@@ -15623,7 +15640,7 @@
       "control": "BL-SC-06",
       "control_title": "Certificates and DNS are trustworthy",
       "severity": "moderate",
-      "condition": "Certificates and DNS are trustworthy",
+      "condition": "The certificate and DNS settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-certificates-dns"
       ],
@@ -15651,7 +15668,7 @@
       "control": "BL-SC-08",
       "control_title": "Development, test and production are kept apart",
       "severity": "moderate",
-      "condition": "Development, test and production are kept apart",
+      "condition": "The environment separation settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-environment-separation"
       ],
@@ -15676,7 +15693,7 @@
       "control": "BL-SC-07",
       "control_title": "Sensitive data is masked where it need not be seen, and test data is protected",
       "severity": "moderate",
-      "condition": "Sensitive data is masked where it need not be seen, and test data is protected",
+      "condition": "The masking and test data settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-data-in-use"
       ],
@@ -15700,9 +15717,9 @@
     {
       "id": "F-023",
       "control": "BL-SI-04",
-      "control_title": "Email that the organization runs is filtered for spam",
+      "control_title": "Email the organization runs, or has hosted in its domain, is filtered for spam",
       "severity": "moderate",
-      "condition": "Email that the organization runs is filtered for spam",
+      "condition": "The spam filtering settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-spam-protection"
       ],
@@ -15727,7 +15744,7 @@
       "control": "BL-CP-03",
       "control_title": "Backups and processing can continue somewhere else",
       "severity": "moderate",
-      "condition": "Backups and processing can continue somewhere else",
+      "condition": "The alternate storage and processing settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-alternate-sites"
       ],
@@ -15756,7 +15773,7 @@
       "control": "BL-SC-05",
       "control_title": "The system withstands floods of traffic and does not run out of capacity",
       "severity": "moderate",
-      "condition": "The system withstands floods of traffic and does not run out of capacity",
+      "condition": "The capacity and flood protection settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-capacity"
       ],
@@ -15784,7 +15801,7 @@
       "control": "BL-SC-04",
       "control_title": "Browser sessions are authentic and mobile code is controlled",
       "severity": "moderate",
-      "condition": "Browser sessions are authentic and mobile code is controlled",
+      "condition": "The browser session and mobile code settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-sessions-and-code"
       ],
@@ -15814,7 +15831,7 @@
       "control": "BL-SI-03",
       "control_title": "Software, components and protected health information are checked for tampering",
       "severity": "high",
-      "condition": "Software, components and protected health information are checked for tampering",
+      "condition": "The integrity settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-integrity"
       ],
@@ -15846,7 +15863,7 @@
       "control": "BL-CM-04",
       "control_title": "Only authorized software runs, used within its licences",
       "severity": "moderate",
-      "condition": "Only authorized software runs, used within its licences",
+      "condition": "The authorized software and licence settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-authorized-software"
       ],
@@ -15877,7 +15894,7 @@
       "control": "BL-IA-05",
       "control_title": "Users from outside the organization are identified and authenticated",
       "severity": "high",
-      "condition": "Users from outside the organization are identified and authenticated",
+      "condition": "The outside user settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-external-users"
       ],
@@ -15902,7 +15919,7 @@
       "control": "BL-AC-03",
       "control_title": "Information flows only where it is allowed",
       "severity": "moderate",
-      "condition": "Information flows only where it is allowed",
+      "condition": "The information flow settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-information-flow"
       ],
@@ -15932,7 +15949,7 @@
       "control": "BL-SI-05",
       "control_title": "Applications check their input, fail safely and protect memory",
       "severity": "moderate",
-      "condition": "Applications check their input, fail safely and protect memory",
+      "condition": "The application safety settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-application-safety"
       ],
@@ -15962,7 +15979,7 @@
       "control": "BL-SA-04",
       "control_title": "Administrators and users have documentation for using the system securely",
       "severity": "moderate",
-      "condition": "Administrators and users have documentation for using the system securely",
+      "condition": "The system documentation settings are recorded, proven, and meet Baseline's floors",
       "failed_checks": [
         "chk-system-documentation"
       ],
@@ -15988,7 +16005,7 @@
       "id": "E-001",
       "type": "attestation",
       "source": "attestations/chk-access-review-recorded.json",
-      "collected": "2026-12-25T11:52:23+00:00",
+      "collected": "2026-12-25T12:25:56+00:00",
       "sha256": "440fe9e194460fca9cf24d1260e4fdeb62252c0c69b8c6ec85e8977df38940f8",
       "bytes": 709,
       "supports_check": "chk-access-review-recorded",
@@ -16001,7 +16018,7 @@
       "id": "E-002",
       "type": "attestation",
       "source": "attestations/chk-ai-acceptable-use.json",
-      "collected": "2026-12-25T11:52:23+00:00",
+      "collected": "2026-12-25T12:25:56+00:00",
       "sha256": "5223d335b8402bd76120f03982059f0e5d9d3346e1cd3c364966c78130968852",
       "bytes": 993,
       "supports_check": "chk-ai-acceptable-use",
@@ -16014,7 +16031,7 @@
       "id": "E-003",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-25T11:52:23+00:00",
+      "collected": "2026-12-25T12:25:56+00:00",
       "sha256": "96dbb841d0c007000cbbd77fcf3ddbe200cbe571cdadca2ba9b9c277ab608c5c",
       "bytes": 62,
       "supports_check": "chk-ai-adversarial-testing",
@@ -16027,7 +16044,7 @@
       "id": "E-004",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-25T11:52:23+00:00",
+      "collected": "2026-12-25T12:25:56+00:00",
       "sha256": "4aa985915b4d37eabab15e52511ee3fa3fcc72d2b6707f97697d03f530be4587",
       "bytes": 60,
       "supports_check": "chk-ai-incident-exercise",
@@ -16040,8 +16057,8 @@
       "id": "E-005",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/ai_inventory_present.sh\"",
-      "collected": "2026-12-25T11:52:23+00:00",
-      "sha256": "f1348ec63ec23ae1c542df094bd586460be3fc5848e4065e8fd0bd43139a276a",
+      "collected": "2026-12-25T12:25:56+00:00",
+      "sha256": "400c9ecc08ae55e46b84cf947d2e8a4301ef7e73d7ea556ec92f02a9a280db23",
       "bytes": 469,
       "supports_check": "chk-ai-inventory-present",
       "supports_controls": [
@@ -16053,7 +16070,7 @@
       "id": "E-006",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh\"",
-      "collected": "2026-12-25T11:52:24+00:00",
+      "collected": "2026-12-25T12:25:57+00:00",
       "sha256": "e76210dc56ba3a24d6535599963c8f8193bc801028b5303a74084083d8fe0606",
       "bytes": 203,
       "supports_check": "chk-ai-keys-not-in-source",
@@ -16067,7 +16084,7 @@
       "id": "E-007",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-25T11:52:24+00:00",
+      "collected": "2026-12-25T12:25:57+00:00",
       "sha256": "c8d52fdd20dbb7529ff1cceca2472d62e823620b380b18702e374f33e6362ab1",
       "bytes": 57,
       "supports_check": "chk-ai-supplier-terms",
@@ -16080,9 +16097,9 @@
       "id": "E-008",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/alternate_sites.sh\"",
-      "collected": "2026-12-25T11:52:24+00:00",
-      "sha256": "70285fc394ba132672430fe3a4e9f227acaad630bed4d70159dde701e7ebf04a",
-      "bytes": 742,
+      "collected": "2026-12-25T12:25:57+00:00",
+      "sha256": "de46237ecb193ecf4c6f149622d01bb01f286c721fdbfdf29088b535f11aa655",
+      "bytes": 1192,
       "supports_check": "chk-alternate-sites",
       "supports_controls": [
         "BL-CP-03"
@@ -16093,7 +16110,7 @@
       "id": "E-009",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/application_safety.sh\"",
-      "collected": "2026-12-25T11:52:24+00:00",
+      "collected": "2026-12-25T12:25:57+00:00",
       "sha256": "ca76c79e14440799fee706a67ea3008b4c0c3fcb5950a9d5e817cd53cced81be",
       "bytes": 784,
       "supports_check": "chk-application-safety",
@@ -16106,7 +16123,7 @@
       "id": "E-010",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/assessment_current.sh\"",
-      "collected": "2026-12-25T11:52:24+00:00",
+      "collected": "2026-12-25T12:25:57+00:00",
       "sha256": "1d63010726da90817408a12fc9860cd68476ebcbaca60f36c455e36327491803",
       "bytes": 246,
       "supports_check": "chk-assessment-current",
@@ -16119,9 +16136,9 @@
       "id": "E-011",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/audit_logging_configured.sh\"",
-      "collected": "2026-12-25T11:52:24+00:00",
-      "sha256": "9fd7f348950514d1501de43efe596eeebdfcc67e259b85406ce2b9c6cd19e194",
-      "bytes": 229,
+      "collected": "2026-12-25T12:25:57+00:00",
+      "sha256": "32e846a117ac3525b15a65427f34034ebca8eccdb15991c42b0ea715fb70c176",
+      "bytes": 202,
       "supports_check": "chk-audit-logging-configured",
       "supports_controls": [
         "BL-AU-01"
@@ -16132,9 +16149,9 @@
       "id": "E-012",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/auth_hardening.sh\"",
-      "collected": "2026-12-25T11:52:24+00:00",
-      "sha256": "f45bd16a5d2a7c094bb587db8e5ad40bf6ecf14cf81330ea855ec44dbe3c0ade",
-      "bytes": 1173,
+      "collected": "2026-12-25T12:25:57+00:00",
+      "sha256": "0893bbd9f009b277f6ddb3b52c218066c4c92c1cc3aa27c09e4c953782916957",
+      "bytes": 1387,
       "supports_check": "chk-auth-hardening",
       "supports_controls": [
         "BL-IA-03"
@@ -16145,8 +16162,8 @@
       "id": "E-013",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/authorization_enforced.sh\"",
-      "collected": "2026-12-25T11:52:24+00:00",
-      "sha256": "0500e0c83a9c6986a5ad4bdccd9d861daf3284d29dba8babba65ccef79e39927",
+      "collected": "2026-12-25T12:25:57+00:00",
+      "sha256": "229925649899598582ddd0508a6412655631617af7f3de3ec2c9b44a81de83e0",
       "bytes": 2978,
       "supports_check": "chk-authorization-enforced",
       "supports_controls": [
@@ -16158,7 +16175,7 @@
       "id": "E-014",
       "type": "attestation",
       "source": "attestations/chk-authorization-enforced.json",
-      "collected": "2026-12-25T11:52:24+00:00",
+      "collected": "2026-12-25T12:25:57+00:00",
       "sha256": "f988987932445fbb309079c7c062b5f5ecb774f7b508b4abef4c33c21911591b",
       "bytes": 381,
       "supports_check": "chk-authorization-enforced",
@@ -16171,7 +16188,7 @@
       "id": "E-015",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/authorized_software.sh\"",
-      "collected": "2026-12-25T11:52:24+00:00",
+      "collected": "2026-12-25T12:25:57+00:00",
       "sha256": "aca41887ac6dab3cc3d719773135f70fd0c5819c8dc5cfd22957c1ba1a42f7d7",
       "bytes": 790,
       "supports_check": "chk-authorized-software",
@@ -16184,9 +16201,9 @@
       "id": "E-016",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/boundary_protection.sh\"",
-      "collected": "2026-12-25T11:52:24+00:00",
-      "sha256": "c49804284fc172940c7b0856b90c0ffb07ebb050d373cbe137cac734344a6544",
-      "bytes": 1930,
+      "collected": "2026-12-25T12:25:57+00:00",
+      "sha256": "a39d8e61761a16c9ced8f1c6cabd03dd42d5eb6855b60cdf07e09f73c8ffe43b",
+      "bytes": 2269,
       "supports_check": "chk-boundary-protection",
       "supports_controls": [
         "BL-SC-03"
@@ -16197,7 +16214,7 @@
       "id": "E-017",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/branch_protection.sh\"",
-      "collected": "2026-12-25T11:52:25+00:00",
+      "collected": "2026-12-25T12:25:58+00:00",
       "sha256": "b1f0ffa0aa5cb696cf5efecab514091b5545734a106f203848406cbf1141ad06",
       "bytes": 100,
       "supports_check": "chk-branch-protection",
@@ -16210,7 +16227,7 @@
       "id": "E-018",
       "type": "attestation",
       "source": "attestations/chk-branch-protection.json",
-      "collected": "2026-12-25T11:52:25+00:00",
+      "collected": "2026-12-25T12:25:58+00:00",
       "sha256": "36ad8d8e207ff9237248d8d2a135986da265415f19b39598cb535859e95d6b4c",
       "bytes": 356,
       "supports_check": "chk-branch-protection",
@@ -16223,7 +16240,7 @@
       "id": "E-019",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/capacity.sh\"",
-      "collected": "2026-12-25T11:52:25+00:00",
+      "collected": "2026-12-25T12:25:58+00:00",
       "sha256": "7f3913e65270880110869895cf2f2e3ebdd4526315e86561bbb852297937fedd",
       "bytes": 489,
       "supports_check": "chk-capacity",
@@ -16236,9 +16253,9 @@
       "id": "E-020",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/certificates_dns.sh\"",
-      "collected": "2026-12-25T11:52:25+00:00",
-      "sha256": "7577b27d5260743a0876bad9e000dd9e867f291a571fde192bb77cb89e321ddb",
-      "bytes": 929,
+      "collected": "2026-12-25T12:25:58+00:00",
+      "sha256": "bfae572b21a87a4474a287b7006051586df2d5c986f97222735c4f7ecaa29935",
+      "bytes": 1118,
       "supports_check": "chk-certificates-dns",
       "supports_controls": [
         "BL-SC-06"
@@ -16249,8 +16266,8 @@
       "id": "E-021",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/code_analysis.sh\"",
-      "collected": "2026-12-25T11:52:25+00:00",
-      "sha256": "7d016837573a3bd4cbf4f70aa234623862b9b7748736337e42b87a9b2bbd6871",
+      "collected": "2026-12-25T12:25:58+00:00",
+      "sha256": "fd6742b3895c96fa1d03dcc8e6fb58b10f767e742c3f64d5a01691613b7adfb9",
       "bytes": 303,
       "supports_check": "chk-code-analysis",
       "supports_controls": [
@@ -16262,7 +16279,7 @@
       "id": "E-022",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/control_heartbeats.sh\"",
-      "collected": "2026-12-25T11:52:25+00:00",
+      "collected": "2026-12-25T12:25:58+00:00",
       "sha256": "cb8483005f842601421e10ef6c2e070fd4968852be7281299b88a88743773ef9",
       "bytes": 187,
       "supports_check": "chk-control-heartbeats",
@@ -16275,9 +16292,9 @@
       "id": "E-023",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/data_in_use.sh\"",
-      "collected": "2026-12-25T11:52:25+00:00",
-      "sha256": "5941b5713fe5aa685b2f84ee6a9b7fe1e2ecf5242f8dd946546f96dabd021919",
-      "bytes": 373,
+      "collected": "2026-12-25T12:25:58+00:00",
+      "sha256": "f75247a84fff65ac3417bd0cdd14daba7fe053eba6800539b4c4a47541681448",
+      "bytes": 539,
       "supports_check": "chk-data-in-use",
       "supports_controls": [
         "BL-SC-07"
@@ -16288,7 +16305,7 @@
       "id": "E-024",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/data_provenance_recorded.sh\"",
-      "collected": "2026-12-25T11:52:25+00:00",
+      "collected": "2026-12-25T12:25:58+00:00",
       "sha256": "9f21797d6dac57d571f3ad0684c151f0ea024375de2499373f1a5a8a5736a2c8",
       "bytes": 445,
       "supports_check": "chk-data-provenance-recorded",
@@ -16301,7 +16318,7 @@
       "id": "E-025",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/dependency_scan.sh\"",
-      "collected": "2026-12-25T11:52:25+00:00",
+      "collected": "2026-12-25T12:25:58+00:00",
       "sha256": "a2c2cbe27228a7238bc9347095658be72e4c32772abe8b8ce7f5168dafe09101",
       "bytes": 299,
       "supports_check": "chk-dependency-scan",
@@ -16314,7 +16331,7 @@
       "id": "E-026",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/encryption_at_rest.sh\"",
-      "collected": "2026-12-25T11:52:25+00:00",
+      "collected": "2026-12-25T12:25:58+00:00",
       "sha256": "a92368777bb275425a8cc5c636b09a298ab6e663be059eb4d2acf0e6ed5e7e2a",
       "bytes": 524,
       "supports_check": "chk-encryption-at-rest",
@@ -16327,9 +16344,9 @@
       "id": "E-027",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/environment_separation.sh\"",
-      "collected": "2026-12-25T11:52:25+00:00",
-      "sha256": "c4fa091a91f88dcf2137fbeb0a12cda21f6580e956b6bdb5091795702784a132",
-      "bytes": 634,
+      "collected": "2026-12-25T12:25:58+00:00",
+      "sha256": "9dc30964fb564b788f90a373a1fb584c95e30bff4aa8915b26dd598db06c2b76",
+      "bytes": 669,
       "supports_check": "chk-environment-separation",
       "supports_controls": [
         "BL-SC-08"
@@ -16340,7 +16357,7 @@
       "id": "E-028",
       "type": "attestation",
       "source": "attestations/chk-event-closure-evidence.json",
-      "collected": "2026-12-25T11:52:25+00:00",
+      "collected": "2026-12-25T12:25:58+00:00",
       "sha256": "a2ce0abdf2af32a5039df34488a87f3da6cca4a80c6b323917459ec6306e8c6e",
       "bytes": 661,
       "supports_check": "chk-event-closure-evidence",
@@ -16353,9 +16370,9 @@
       "id": "E-029",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/external_users.sh\"",
-      "collected": "2026-12-25T11:52:25+00:00",
-      "sha256": "589aee5af98580a8f7b16dba2c4aab16a728053dd011ec6b148d30285cc357b2",
-      "bytes": 181,
+      "collected": "2026-12-25T12:25:58+00:00",
+      "sha256": "02ff95cb118591c252b9c3880efea6f7906781c69833a738f56f3a5cdbe745bb",
+      "bytes": 542,
       "supports_check": "chk-external-users",
       "supports_controls": [
         "BL-IA-05"
@@ -16366,7 +16383,7 @@
       "id": "E-030",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/guardrail_logging_configured.sh\"",
-      "collected": "2026-12-25T11:52:26+00:00",
+      "collected": "2026-12-25T12:25:58+00:00",
       "sha256": "39dbc28a2edcc47d8d3cb5985839325c37271eeaa1d90dda8d505dc3abf7f716",
       "bytes": 358,
       "supports_check": "chk-guardrail-logging-configured",
@@ -16379,7 +16396,7 @@
       "id": "E-031",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/iac_present.sh\"",
-      "collected": "2026-12-25T11:52:26+00:00",
+      "collected": "2026-12-25T12:25:59+00:00",
       "sha256": "ada0aa0c9ea01e866b9c42bd050ba17649cfed06e00723ad3b8bd32f3491152d",
       "bytes": 159,
       "supports_check": "chk-iac-present",
@@ -16392,9 +16409,9 @@
       "id": "E-032",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/identifiers.sh\"",
-      "collected": "2026-12-25T11:52:26+00:00",
-      "sha256": "b7ba1e931087e68cce5354cae37a7c216ea170c8631c30bf2292c937d19d5aab",
-      "bytes": 1933,
+      "collected": "2026-12-25T12:25:59+00:00",
+      "sha256": "b88519ca2d84d87c657758f2a3318f1ee2d90c685b6b058dbcb42e7ba00d0f15",
+      "bytes": 2613,
       "supports_check": "chk-identifiers",
       "supports_controls": [
         "BL-IA-04"
@@ -16405,7 +16422,7 @@
       "id": "E-033",
       "type": "attestation",
       "source": "attestations/chk-independent-review.json",
-      "collected": "2026-12-25T11:52:26+00:00",
+      "collected": "2026-12-25T12:25:59+00:00",
       "sha256": "de216748949b11880fbf7eeb597c58db5ff779fcea3b514284fb62cf45acd7bb",
       "bytes": 356,
       "supports_check": "chk-independent-review",
@@ -16418,9 +16435,9 @@
       "id": "E-034",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/information_flow.sh\"",
-      "collected": "2026-12-25T11:52:26+00:00",
-      "sha256": "71ab9dc9f9d50787885b21fd756d8001af363383f504633c64dd28c7dce18210",
-      "bytes": 729,
+      "collected": "2026-12-25T12:25:59+00:00",
+      "sha256": "b6a323becc83fb7e43e11083fb9fe0d786398378a18acbfed80ac0dac46db87e",
+      "bytes": 809,
       "supports_check": "chk-information-flow",
       "supports_controls": [
         "BL-AC-03"
@@ -16431,9 +16448,9 @@
       "id": "E-035",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/integrity.sh\"",
-      "collected": "2026-12-25T11:52:26+00:00",
-      "sha256": "81cd740cdbea427cf7c79e333a3d83818fe72005452b167919a69dd848199496",
-      "bytes": 719,
+      "collected": "2026-12-25T12:25:59+00:00",
+      "sha256": "2b90e9d2ff25327af7e34daaa186ec1bef04a7a60701af288fedcff34bea97e2",
+      "bytes": 844,
       "supports_check": "chk-integrity",
       "supports_controls": [
         "BL-SI-03"
@@ -16444,7 +16461,7 @@
       "id": "E-036",
       "type": "attestation",
       "source": "attestations/chk-ir-exercise-evidence.json",
-      "collected": "2026-12-25T11:52:26+00:00",
+      "collected": "2026-12-25T12:25:59+00:00",
       "sha256": "f2e1b3e749076b1adcfb9ee8d28937877dfe26e8cf4a6126d438fe72cc1dbc5e",
       "bytes": 274,
       "supports_check": "chk-ir-exercise-evidence",
@@ -16457,7 +16474,7 @@
       "id": "E-037",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/least_functionality.sh\"",
-      "collected": "2026-12-25T11:52:26+00:00",
+      "collected": "2026-12-25T12:25:59+00:00",
       "sha256": "bd39132f3df26dce7c71450b3bf86d5a68bc194c6eada8b9853c7f529fea3f72",
       "bytes": 434,
       "supports_check": "chk-least-functionality",
@@ -16470,9 +16487,9 @@
       "id": "E-038",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/log_protection.sh\"",
-      "collected": "2026-12-25T11:52:26+00:00",
-      "sha256": "79ab5c9aae1e0577f9804c784c34165b170a5f0ee1257275b4ba27210222ccdb",
-      "bytes": 1087,
+      "collected": "2026-12-25T12:25:59+00:00",
+      "sha256": "4dedea55c11298bb833da9eb9ad6c76141a8db43c30fac3df9d033d9758ada9c",
+      "bytes": 1159,
       "supports_check": "chk-log-protection",
       "supports_controls": [
         "BL-AU-03"
@@ -16483,7 +16500,7 @@
       "id": "E-039",
       "type": "attestation",
       "source": "attestations/chk-log-review-cadence.json",
-      "collected": "2026-12-25T11:52:26+00:00",
+      "collected": "2026-12-25T12:25:59+00:00",
       "sha256": "d5fe4336a70d57d9f96334efe4e2e6894608d17bfef03aaec40d5f6e2926645c",
       "bytes": 356,
       "supports_check": "chk-log-review-cadence",
@@ -16496,9 +16513,9 @@
       "id": "E-040",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/malicious_code.sh\"",
-      "collected": "2026-12-25T11:52:26+00:00",
-      "sha256": "2497ce0465ba0374b0bd30f6fe82c54f1aa32e8456931f76f829b79dd4e1350e",
-      "bytes": 867,
+      "collected": "2026-12-25T12:25:59+00:00",
+      "sha256": "cd0f78999ac850c35b9acb2dea38a8e75402fb67974a0f5ee0dab060059c800a",
+      "bytes": 1079,
       "supports_check": "chk-malicious-code",
       "supports_controls": [
         "BL-SI-02"
@@ -16509,7 +16526,7 @@
       "id": "E-041",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/mfa_enforced.sh\"",
-      "collected": "2026-12-25T11:52:26+00:00",
+      "collected": "2026-12-25T12:25:59+00:00",
       "sha256": "8bd3ccf6727ed3926c32f7507d3841c2f3dee7d5ee820a7ae38d58860c8353f9",
       "bytes": 428,
       "supports_check": "chk-mfa-enforced",
@@ -16522,7 +16539,7 @@
       "id": "E-042",
       "type": "attestation",
       "source": "attestations/chk-mfa-enforced.json",
-      "collected": "2026-12-25T11:52:26+00:00",
+      "collected": "2026-12-25T12:25:59+00:00",
       "sha256": "4e644d32626fdcfe0ddc5de6bf2d4b5bbc15a1d3553ad4c17d7a9a83c8dd9cc5",
       "bytes": 231,
       "supports_check": "chk-mfa-enforced",
@@ -16535,7 +16552,7 @@
       "id": "E-043",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/model_registry_versioned.sh\"",
-      "collected": "2026-12-25T11:52:26+00:00",
+      "collected": "2026-12-25T12:25:59+00:00",
       "sha256": "6a7529106091303819547d5e0df9ebb39549711fb125975bcafe8ff7b116ea77",
       "bytes": 317,
       "supports_check": "chk-model-registry-versioned",
@@ -16548,7 +16565,7 @@
       "id": "E-044",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh\"",
-      "collected": "2026-12-25T11:52:27+00:00",
+      "collected": "2026-12-25T12:26:00+00:00",
       "sha256": "ea352011048c6ab0065b47517fedfcff8b637b26e1717caa6655c3585b85727b",
       "bytes": 194,
       "supports_check": "chk-no-secrets-in-repo",
@@ -16561,7 +16578,7 @@
       "id": "E-045",
       "type": "attestation",
       "source": "attestations/chk-policy-approved.json",
-      "collected": "2026-12-25T11:52:27+00:00",
+      "collected": "2026-12-25T12:26:00+00:00",
       "sha256": "6d811af3f14cf61f31b36756a9fc73fa62283a70ba1ccd83e43f7991101f7918",
       "bytes": 958,
       "supports_check": "chk-policy-approved",
@@ -16574,7 +16591,7 @@
       "id": "E-046",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/policy_coverage.sh\"",
-      "collected": "2026-12-25T11:52:28+00:00",
+      "collected": "2026-12-25T12:26:00+00:00",
       "sha256": "d3d904aa2a9469b2fa8a115266a1f65a1b2c1412761b8ef0d0fadddce5bacf12",
       "bytes": 1016,
       "supports_check": "chk-policy-coverage",
@@ -16587,7 +16604,7 @@
       "id": "E-047",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/privileged_accounts.sh\"",
-      "collected": "2026-12-25T11:52:28+00:00",
+      "collected": "2026-12-25T12:26:00+00:00",
       "sha256": "03452b5838f1334c65b910ed83ceffdb1e6cfbe8d88748ad8bd21ad3973e3f3c",
       "bytes": 1038,
       "supports_check": "chk-privileged-accounts",
@@ -16600,7 +16617,7 @@
       "id": "E-048",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/prompts_version_controlled.sh\"",
-      "collected": "2026-12-25T11:52:28+00:00",
+      "collected": "2026-12-25T12:26:00+00:00",
       "sha256": "bb2eea120a72445c63955404d92edece0e9b0713c7ca3a3d6abce615fd67fdfa",
       "bytes": 239,
       "supports_check": "chk-prompts-version-controlled",
@@ -16613,7 +16630,7 @@
       "id": "E-049",
       "type": "attestation",
       "source": "attestations/chk-remediation-sla.json",
-      "collected": "2026-12-25T11:52:28+00:00",
+      "collected": "2026-12-25T12:26:00+00:00",
       "sha256": "bdb336ea53dc9b6c07d8e231898dcfa613b78ff86708b2d88ddff077a48a4e1d",
       "bytes": 431,
       "supports_check": "chk-remediation-sla",
@@ -16626,9 +16643,9 @@
       "id": "E-050",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/remote_access.sh\"",
-      "collected": "2026-12-25T11:52:28+00:00",
-      "sha256": "718ad7ee6781d184f7898a705721b33ced91b332b2ce0a0650d0ca721c856dc3",
-      "bytes": 1342,
+      "collected": "2026-12-25T12:26:00+00:00",
+      "sha256": "acc16d75bd6787bebcad20992b6b8eb3fbb36b459fda2588435fbb9e3e4b537d",
+      "bytes": 1524,
       "supports_check": "chk-remote-access",
       "supports_controls": [
         "BL-AC-07"
@@ -16639,7 +16656,7 @@
       "id": "E-051",
       "type": "attestation",
       "source": "attestations/chk-restore-test-evidence.json",
-      "collected": "2026-12-25T11:52:28+00:00",
+      "collected": "2026-12-25T12:26:00+00:00",
       "sha256": "82e0026ce2d94c523188834074d22dafabb69c1cefeb98986c545308fdcf83ab",
       "bytes": 859,
       "supports_check": "chk-restore-test-evidence",
@@ -16652,7 +16669,7 @@
       "id": "E-052",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/security_event_register.sh\"",
-      "collected": "2026-12-25T11:52:28+00:00",
+      "collected": "2026-12-25T12:26:01+00:00",
       "sha256": "2f3f5c53432d0e5f831e8f4a469159be480fb8bbc694a089d0ae08c28b05fb8e",
       "bytes": 223,
       "supports_check": "chk-security-event-register",
@@ -16665,7 +16682,7 @@
       "id": "E-053",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/security_plan_complete.sh\"",
-      "collected": "2026-12-25T11:52:28+00:00",
+      "collected": "2026-12-25T12:26:01+00:00",
       "sha256": "78de1edf3e326676052c580051409ef13be1c8aa27c9287a174474dd0187e4b1",
       "bytes": 251,
       "supports_check": "chk-security-plan-complete",
@@ -16678,7 +16695,7 @@
       "id": "E-054",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-25T11:52:28+00:00",
+      "collected": "2026-12-25T12:26:01+00:00",
       "sha256": "42bd14b1df601512d04af8bf01238cadd22b97412dd879ead0b5430b231eba79",
       "bytes": 66,
       "supports_check": "chk-security-settings-attested",
@@ -16712,9 +16729,9 @@
       "id": "E-055",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/session_controls.sh\"",
-      "collected": "2026-12-25T11:52:28+00:00",
-      "sha256": "2839485960249643dec0797511cb401ee22c823bb4a8055b3e9bba31557f99d4",
-      "bytes": 948,
+      "collected": "2026-12-25T12:26:01+00:00",
+      "sha256": "54cbb4579c63c6c6222ada13fd0a667d9b07c624958f0291fad69635e10224b9",
+      "bytes": 1429,
       "supports_check": "chk-session-controls",
       "supports_controls": [
         "BL-AC-06"
@@ -16725,9 +16742,9 @@
       "id": "E-056",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/sessions_and_code.sh\"",
-      "collected": "2026-12-25T11:52:28+00:00",
-      "sha256": "e54f4ca8a1db5ac82e18a03b9455ebf20bacdbbf28ce3d2ec935b46a88dc37ff",
-      "bytes": 838,
+      "collected": "2026-12-25T12:26:01+00:00",
+      "sha256": "98fc3c6550f940fa97d5b86c13a530cb5b9491e22762a12d994fef7be60f2986",
+      "bytes": 917,
       "supports_check": "chk-sessions-and-code",
       "supports_controls": [
         "BL-SC-04"
@@ -16738,7 +16755,7 @@
       "id": "E-057",
       "type": "attestation",
       "source": "attestations/chk-shadow-ai-detection.json",
-      "collected": "2026-12-25T11:52:28+00:00",
+      "collected": "2026-12-25T12:26:01+00:00",
       "sha256": "15313be48acc11bc6024c967171c75b2539d0f5f08cec3026c391a168e2284c9",
       "bytes": 583,
       "supports_check": "chk-shadow-ai-detection",
@@ -16751,7 +16768,7 @@
       "id": "E-058",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/spam_protection.sh\"",
-      "collected": "2026-12-25T11:52:28+00:00",
+      "collected": "2026-12-25T12:26:01+00:00",
       "sha256": "f238e46ac48d04e7e8e541fdd08e1ee6d9cab8e3ede9535c534fac7b95992560",
       "bytes": 375,
       "supports_check": "chk-spam-protection",
@@ -16764,7 +16781,7 @@
       "id": "E-059",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/supported_components.sh\"",
-      "collected": "2026-12-25T11:52:28+00:00",
+      "collected": "2026-12-25T12:26:01+00:00",
       "sha256": "810489099b4b9ea9d06fd13c4146507afb8af85e22ca51260a3287151d73593c",
       "bytes": 572,
       "supports_check": "chk-supported-components",
@@ -16777,9 +16794,9 @@
       "id": "E-060",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/system_documentation.sh\"",
-      "collected": "2026-12-25T11:52:28+00:00",
-      "sha256": "723616667e3b60e39c233ec9f3c7800314b3e9093fccab6462ba8bf420ada49b",
-      "bytes": 476,
+      "collected": "2026-12-25T12:26:01+00:00",
+      "sha256": "942913ce5ef7be2dbef151d8e2c42aee39a227b8a840d43a1d0cb576ada379df",
+      "bytes": 639,
       "supports_check": "chk-system-documentation",
       "supports_controls": [
         "BL-SA-04"
@@ -16790,7 +16807,7 @@
       "id": "E-061",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/tls_minimum_version.sh\"",
-      "collected": "2026-12-25T11:52:29+00:00",
+      "collected": "2026-12-25T12:26:01+00:00",
       "sha256": "0dcede5f624fb26932f7e3f25948f49c6593beaa2b0e7c3e1d56996708db2061",
       "bytes": 381,
       "supports_check": "chk-tls-minimum-version",
