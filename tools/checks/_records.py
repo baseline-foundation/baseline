@@ -194,6 +194,15 @@ class Committed:
                 and self._same_as_head(norm, full))
 
 
+def _printable(x) -> str:
+    """Text safe to print into a report: no C0 or C1 controls, line or paragraph separators, or
+    format characters (bidirectional overrides); backticks turned into apostrophes; kept short."""
+    import unicodedata
+    t = re.sub(r"[\x00-\x1f\x7f-\x9f\u2028\u2029]+", " ", str(x))
+    t = "".join(ch for ch in t if unicodedata.category(ch) != "Cf").replace("`", "'")
+    return t if len(t) <= 300 else t[:297] + "..."
+
+
 def finish(problems: list, pending: list, what: str, ok: str) -> None:
     """Print the verdict and exit: FAIL on any problem, INCONCLUSIVE only when the one thing
     left undecided is whether cited files are committed, otherwise PASS."""
@@ -206,7 +215,7 @@ def finish(problems: list, pending: list, what: str, ok: str) -> None:
         print(f"INCONCLUSIVE: git could not list the committed files, so {len(pending)} cited file(s) could not "
               f"be confirmed as committed; everything else in {what} passed:")
         for p in pending[:20]:
-            print(f"  {p}")
+            print(f"  {_printable(p)}")
         sys.exit(2)
     print(f"PASS: {ok}")
     sys.exit(0)

@@ -171,7 +171,8 @@ which then does not conform to this section.
 the contents of a record in the repository (for example, a list of settings checked in
 consoles no script can see), the check SHOULD declare that record in `evidence.binds`, and
 its attestation MUST then carry `binds`: the SHA-256 of each bound file as it was when the
-person attested. An implementation MUST compare each with the file as it is at the run, and
+person attested (in a git repository, of the bytes committed for it, which must be
+unchanged). An implementation MUST compare each with the file as it is at the run, and
 MUST record an attestation answering yes as `inconclusive` where a bound file is missing,
 has no recorded hash, or has changed since: an attestation vouches for the record its
 attester saw, not for later edits. A "no" is not changed. The record MUST show, for each

@@ -127,12 +127,12 @@ serves, when it applies, and the value it needs.
 Record them in `evidence/security-settings.json` (see `evidence/README.md`). There are two
 ways to show a setting:
 
-- **In your repository:** only for the settings `catalog/settings.json` gives a `key` (a
-  pattern that ties a line to that setting, such as log retention). Name a committed
-  configuration or infrastructure file and the exact text of the line that sets it. The check
-  confirms the file is committed and unchanged, and that the line is there, outside comments,
-  strings and heredocs, and sets exactly the value you recorded. That setting is decided by
-  the check.
+- **In your repository:** only for the settings `catalog/settings.json` gives `proof_by`
+  (such as log retention). Name a committed Terraform, OpenTofu or CloudFormation JSON file
+  and the resource in it that sets the value (`aws_cloudwatch_log_group.app`, or a
+  CloudFormation logical id). The check confirms the file is committed and unchanged, finds
+  the resource, and reads its own attribute, which must be the literal value you recorded.
+  That setting is decided by the check.
 - **Set somewhere else** (a console, an identity provider, a hosting panel): name where, who
   checked it (by role, from your scope file), the date they checked (within the last year),
   and committed evidence such as an export or a screenshot. No script can see a console, so

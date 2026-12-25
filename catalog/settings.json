@@ -1,5 +1,5 @@
 {
- "$comment": "The security settings the tier-1 settings controls need (0.13.0): 22 controls, each with its own check and all resting, for settings set outside the repository, on chk-security-settings-attested. Most settings live outside the repository: in a cloud console, an identity provider, the code host or a hosting panel. The system records each one in evidence/security-settings.json: its value, and where it is set. For a setting in the repository, the record names a committed file and a piece of text it contains, and the check confirms it. For one set elsewhere, it names the system, the person (by role) who checked it and when, and evidence; those settings rest on that person's word, which chk-security-settings-attested carries as an attestation (Protocol 3.3, 3.5). Each setting applies when its 'applies' expression over discovery's facts is not false (unknown counts as applying), and its value must pass 'test'. Where one setting is set in several places (several log stores, consoles or identity providers), the record carries the weakest value. Stricter values an authorization or framework sets are the adopter's to apply; the catalog does not enforce them. Kinds: max/min (a whole number; a max test needs at least 1 unless 'zero_means' says what 0 means), true (exactly true), one_of (a listed value). A setting with a 'key' is proven in the repository only when that pattern, found on a line that is not a comment, captures the recorded value. The values in 'test' are Baseline's floors, chosen to suit most systems. SP 800-53 and SP 800-171 leave most of them organization-defined, and an authorization or framework the system answers to may set stricter ones (for US federal systems, for example, OMB M-21-31 sets longer log retention). Where it does, the stricter value applies, and a record that meets only Baseline's floor does not meet it. tools/checks/security_settings.py reads this file from the toolkit, never from the target.",
+ "$comment": "The security settings the tier-1 settings controls need (0.13.0): 22 controls, each with its own check and all resting, for settings set outside the repository, on chk-security-settings-attested. Most settings live outside the repository: in a cloud console, an identity provider, the code host or a hosting panel. The system records each one in evidence/security-settings.json: its value, and where it is set. For one set elsewhere, it names the system, the person (by role) who checked it and when, and evidence; those settings rest on that person's word, which chk-security-settings-attested carries as an attestation (Protocol 3.3, 3.5). Each setting applies when its 'applies' expression over discovery's facts is not false (unknown counts as applying), and its value must pass 'test'. Where one setting is set in several places (several log stores, consoles or identity providers), the record carries the weakest value. Stricter values an authorization or framework sets are the adopter's to apply; the catalog does not enforce them. Kinds: max/min (a whole number; a max test needs at least 1 unless 'zero_means' says what 0 means), true (exactly true), one_of (a listed value). Only a setting with 'proof_by' can be proven in the repository: the record names a committed Terraform, OpenTofu or CloudFormation JSON file and a resource in it of the named type, and the check reads that resource's own attribute, which must be the literal recorded value. The values in 'test' are Baseline's floors, chosen to suit most systems. SP 800-53 and SP 800-171 leave most of them organization-defined, and an authorization or framework the system answers to may set stricter ones (for US federal systems, for example, OMB M-21-31 sets longer log retention). Where it does, the stricter value applies, and a record that meets only Baseline's floor does not meet it. tools/checks/security_settings.py reads this file from the toolkit, never from the target.",
  "settings_version": "0.1.0",
  "settings": [
   {
@@ -15,7 +15,16 @@
     "value": 365,
     "zero_means": "indefinitely"
    },
-   "key": "[\"']?(?:retention_in_days|RetentionInDays|retention_days)[\"']?\\s*[=:]\\s*[\"']?(\\d+)[\"']?\\s*,?"
+   "proof_by": {
+    "terraform": {
+     "resource": "aws_cloudwatch_log_group",
+     "attribute": "retention_in_days"
+    },
+    "cloudformation": {
+     "resource": "AWS::Logs::LogGroup",
+     "property": "RetentionInDays"
+    }
+   }
   },
   {
    "id": "logs.capacity",
@@ -513,7 +522,12 @@
     "value": 8,
     "zero_means": "no passwords are used"
    },
-   "key": "[\"']?(?:minimum_password_length|MinimumPasswordLength|min_length|minLength|minimum_length)[\"']?\\s*[=:]\\s*[\"']?(\\d+)[\"']?\\s*,?"
+   "proof_by": {
+    "terraform": {
+     "resource": "aws_iam_account_password_policy",
+     "attribute": "minimum_password_length"
+    }
+   }
   },
   {
    "id": "ids.single_factor_password_min_length",
@@ -1059,14 +1073,15 @@
   {
    "id": "processing.recovery_time_hours",
    "control": "BL-CP-03",
-   "what": "The recovery time objective: the hours within which operations must resume at the alternate site, as the contingency plan states it. Resumption has been shown to fit it.",
+   "what": "The recovery time objective as the contingency plan states it: the hours within which operations must resume at the alternate site (0 where operations continue without interruption), with resumption shown to fit it. Baseline sets no floor; where plans differ, record the longest.",
    "serves": [
     "800-53 CP-7"
    ],
    "applies": "always",
    "test": {
     "kind": "min",
-    "value": 1
+    "value": 0,
+    "zero_means": "operations continue without interruption"
    }
   },
   {

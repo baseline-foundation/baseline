@@ -12,7 +12,8 @@ lists exactly what is missing.
 
 **Protocol 0.5.0 — attestations bound to a record (§3.11).** A judgment check that asks a
 person to vouch for a record in the repository declares it in `evidence.binds`. Its attestation
-carries the SHA-256 of each bound file as attested (`binds`). A yes is recorded as inconclusive
+carries the SHA-256 of each bound file as committed when attested (`binds`), so a checkout's
+line endings do not matter. A yes is recorded as inconclusive
 when a bound file is missing, unhashed or changed since, so a record edited after its
 attestation is not covered by it. A no is not changed. The artifact shows both hashes. This is
 additive: an existing attestation for a check with no `binds` is read as before. The validator
@@ -66,33 +67,37 @@ panel.
   timeout) fails unless the catalog says what 0 means. Where a setting is set in several places,
   the record carries the weakest value. Stricter values an authorization sets are the adopter's
   to apply.
-- **The record:** `evidence/security-settings.json`, committed. A setting the catalog gives a
-  `key` may be proven in the repository by the exact text of a committed, unchanged file's line
-  which, with comments, strings and heredocs masked, matches the key and sets the recorded
-  value. Every other setting names where it is set, who checked it (a human, by a role the scope
-  file declares), when (within 366 days) and committed evidence.
+- **The record:** `evidence/security-settings.json`, committed. A setting the catalog gives
+  `proof_by` may be proven in the repository by naming a committed, unchanged Terraform,
+  OpenTofu or CloudFormation JSON file and the resource in it of the named type; the check reads
+  that resource's own attribute, which must be the literal recorded value. Every other setting
+  names where it is set, who checked it (a human, by a role the scope file declares), when
+  (within 366 days) and committed evidence.
 - **Two kinds of check, honestly labelled.** Each control has its own deterministic check
   (`chk-log-protection`, `chk-remote-access`, …), titled for what it decides: that the record is
-  complete, proven where it can be, and meets the floors. The settings set elsewhere rest on a
+  complete and meets the floors, with repository-set settings proven. The settings set elsewhere rest on a
   person's word, so one judgment check, `chk-security-settings-attested`, carries them, bound
   to the record (§3.11); every one of these controls lists it and is `mixed` (Protocol §3.3,
   §3.5, §3.9). When nothing is proven in the repository, the check's result says so.
 - **Not applicable, narrowly.** Only a setting whose `applies` is conditional, and whose facts
   are not all true, may be declared not applicable, with a reason. A setting every system needs
   can only be missed through a deviation.
-- **Infrastructure code is read too,** from the committed index (a tracked symlink is followed
-  to the tracked file it names; a file missing from the work tree is still read). Terraform and
-  OpenTofu (HCL and JSON) and CloudFormation JSON security groups open to the internet (a /8 of
-  public IPv4 or a /32 of IPv6 in total, however split) on an administrative port (SSH, RDP,
-  FTP and FTPS, databases, hosting panels; any protocol counts, ICMP does not) fail the boundary
-  check, and log groups kept too short fail the log check, whatever the record says.
-  Comments, strings with their interpolations and heredocs are masked; attributes are read at a
-  block's own level, quoted or not, across lines; unquoted labels and arrays in Terraform JSON
-  are read; CloudFormation type names written with escapes are read. Values from variables,
-  parameters, intrinsic functions (including `Fn::If`), modules and dynamic blocks,
-  CloudFormation YAML and vendored code are not read, and the result names each place. Reading
-  that does not finish within 60 seconds fails. If git cannot say which files are tracked, the
-  check is inconclusive, never a pass. A malformed record fails, never inconclusive.
+- **Infrastructure code is read too,** as committed at HEAD (a tracked symlink is followed to the
+  tracked file it names; a file missing from, staged in or edited in the work tree is read as
+  committed). Terraform and OpenTofu (HCL and JSON) and CloudFormation JSON security groups open
+  to the internet (a /8 of public IPv4 or a /32 of IPv6 in total, however split) on an
+  administrative port (SSH, RDP, FTP and FTPS, databases, hosting panels; any protocol counts,
+  ICMP does not) fail the boundary check, and log groups kept too short fail the log check,
+  whatever the record says. Comments and heredocs are blanked and braces inside strings
+  ignored; interpolations, including after the `$${` escape, are handled; attributes are read
+  at a block's own level, quoted or not, with `=` or `:`, across lines; the literal parts of a
+  rule are judged even when another part comes from a variable; unquoted labels and arrays in
+  Terraform JSON are read; CloudFormation type names written with escapes are read. Values from
+  variables, parameters, intrinsic functions (including `Fn::If`), modules and dynamic blocks,
+  CloudFormation YAML and vendored code are not read, and the result names each place. Files
+  are read through one git process, and reading that does not finish within 60 seconds fails.
+  If git cannot say which files are committed, the check is inconclusive, never a pass. A
+  malformed record fails, never inconclusive.
 - **Report safety:** text from the record is printed without control, separator or
   bidirectional-format characters, and long problem lists are cut short with the verdict first.
 

@@ -11,18 +11,18 @@ from the toolkit (HOME, never the target) and the target's evidence/security-set
   {"reviewed_at": "2026-12-25T12:00:00Z",
    "settings": {
      "logs.retention_days": {"value": 400, "where": "repository",
-                             "proof": {"path": "infra/logs.tf", "contains": "retention_in_days = 400"}},
+                             "proof": {"path": "infra/logs.tf", "resource": "aws_cloudwatch_log_group.app"}},
      "auth.lockout_attempts": {"value": 5, "where": "Okta sign-on policy", "checked_on": "2026-12-20",
                                "checked_by": {"kind": "human", "role": "security-lead"},
                                "evidence": ["evidence/okta-sign-on-policy.pdf"]}},
    "not_applicable": {"network.outbound_restricted": "No servers of our own: ..."}}
 
 Two kinds of proof, and only one of them is this check's to decide (Protocol 3.3):
-  - set in the repository: only for a setting the catalog gives a 'key' (a pattern that ties a
-    line to that setting). The record names a committed configuration or infrastructure file and
-    the text of one of its lines; with comments, strings' insides and heredocs masked, that line
-    must be exactly the key's pattern, setting exactly the recorded value. This check confirms it:
-    a deterministic result. Any other setting can only be shown as set elsewhere.
+  - set in the repository: only for a setting the catalog gives 'proof_by'. The record names a
+    committed, unchanged Terraform, OpenTofu or CloudFormation JSON file and a resource in it of
+    the type the catalog names; the check reads that resource's own attribute, which must be the
+    literal recorded value. This check confirms it: a deterministic result. Any other setting
+    can only be shown as set elsewhere.
   - set elsewhere (a console, an identity provider, a code host): the record names the system,
     the person who checked it (a human, by a role the scope file declares) and when (within 366
     days), and evidence. This check confirms the entry is complete, but whether the setting
@@ -37,13 +37,14 @@ missing, fails its test (a maximum needs at least 1 unless the catalog says what
 not proven as above; on a short not-applicable reason, an unknown setting id, or a malformed
 record.
 
-Infrastructure code is read too, as far as this check can read it, from the committed index
-(so a file missing from or edited in the work tree is read as committed, and a tracked symlink
-is followed to the tracked file it names). For BL-SC-03, a Terraform or OpenTofu (.tf, .tofu,
+Infrastructure code is read too, as far as this check can read it, as committed at HEAD (so a
+file missing from, staged in or edited in the work tree is read as committed, and a tracked
+symlink is followed to the tracked file it names). For BL-SC-03, a Terraform or OpenTofu (.tf, .tofu,
 .tf.json, .tofu.json) or CloudFormation (JSON) security group open to the internet (at least
 a /8 of public IPv4, or a /32 of public IPv6, in total) on an administrative port fails the
-check; for BL-AU-03, a log group kept too short fails it. Comments, strings (with their
-interpolations) and heredocs are masked, attributes are read only at a block's own level, and
+check; for BL-AU-03, a log group kept too short fails it. Comments and heredocs are blanked,
+strings' interpolations are read as not literal, braces inside strings are ignored, attributes
+are read only at a block's own level, and
 each file is read in one pass with headers inside an already-read block skipped. What it cannot
 read (values from variables or modules, dynamic blocks, intrinsic functions, CloudFormation
 YAML, vendored code, other providers' firewalls) it names in a note, and those settings then
@@ -248,6 +249,9 @@ def _string_end(text: str, i: int) -> tuple:
             return j + 1, interp
         if c == "\n":
             return j, interp
+        if text.startswith(("$${", "%%{"), j):     # an escaped, literal ${ or %{
+            j += 3
+            continue
         if c in "$%" and text.startswith("{", j + 1):
             interp, depth, j = True, 1, j + 2
             while j < n and depth:
@@ -302,135 +306,70 @@ def mask_hcl(text: str) -> str:
 
 
 COMMENT = re.compile(r"^\s*(#|//|;|--|/\*|\*|<!--|REM\b)")
-HCL_EXT = (".tf", ".tofu", ".hcl", ".tfvars")
-
-
-def masked_lines(path: str, text: str) -> list:
-    """The file's lines with what is not configuration blanked: for HCL, comments, the insides of
-    strings' interpolations and heredocs (mask_hcl); for other formats, comment lines, block
-    comments and trailing comments."""
-    if path.lower().endswith(HCL_EXT):
-        return mask_hcl(text).splitlines()
-    text = re.sub(r"(?s)/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
-    text = re.sub(r"(?s)<!--.*?-->", lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
-    out = []
-    for ln in text.splitlines():
-        if COMMENT.match(ln):
-            out.append("")
-        else:
-            out.append(re.sub(r"\s(#|//|;)(\s.*)?$", "", ln))
-    return out
-
-
 def repository_proof(s: dict, entry: dict):
-    """None if the committed file proves the value; otherwise what is wrong."""
-    if not s.get("key"):
-        return ("cannot be proven in the repository: nothing in the catalog ties a line of a file to this setting, "
+    """None if the committed file proves the value; otherwise what is wrong. The record names a
+    Terraform, OpenTofu or CloudFormation JSON file and a resource in it of a type the catalog
+    names for this setting; the resource's own attribute must be the literal recorded value."""
+    spec = s.get("proof_by")
+    if not spec:
+        return ("cannot be proven in the repository: nothing in the catalog ties a resource to this setting, "
                 "so record where it is set, who checked it and when, with evidence")
     proof = entry.get("proof")
-    if not isinstance(proof, dict) or not R.text(proof.get("path")) or not isinstance(proof.get("contains"), str):
-        return "set in the repository, but no proof (a committed path and the text of one of its lines)"
-    path, needle = R.clean(proof["path"]), proof["contains"].strip()
+    if not isinstance(proof, dict) or not R.text(proof.get("path")) or not R.text(proof.get("resource")):
+        return "set in the repository, but no proof (a committed file and the resource in it that sets it)"
+    path, res = R.clean(proof["path"]), R.clean(proof["resource"])
     if "#" in path or "\\" in path:
         return "the proof path may not contain '#' or a backslash"
-    if not path.lower().endswith(CONFIG_EXT):
-        return f"proof must be a configuration or infrastructure file, not {say(path)}"
-    if not 8 <= len(needle) <= 400 or "\n" in needle or "\r" in needle:
-        return "the proof text must be one line of 8 to 400 characters"
     bad = committed.problem(path, allow_https=False)
     if bad:
         return f"proof {say(bad)}"
     try:
-        with open(os.path.normpath(path), encoding="utf-8", errors="replace") as fh:
+        with open(os.path.normpath(path), encoding="utf-8-sig", errors="replace") as fh:
             text = fh.read(R.MAX_BYTES)
     except OSError:
         return f"proof file {say(path)} could not be read"
-    value = entry.get("value")
-    key = re.compile(s["key"])
-    for ln in masked_lines(path, text):
-        line = ln.strip()
-        if needle in line and line == needle:
-            m = key.fullmatch(line)
-            if m and m.group(1) == str(value):
-                return None
-            return f"the proof line does not set {s['id']} to {say(value)} (it must match the setting's key exactly)"
-    return (f"{say(path)} has no line that is exactly the text the record names, outside comments, strings "
-            f"and heredocs")
-
-
-checked, attested = [], []
-for s in MINE:
-    sid = s["id"]
-    expr = s.get("applies", "always")
-    applies = evaluate(expr, FACTS)
-    if applies is False:
-        notes.append(f"{sid}: does not apply to this system (from discovery's facts)")
-        continue
-    if sid in na:
-        if expr == "always" or applies is True:
-            problems.append(f"{sid}: declared not applicable, but it applies to every system (or the facts say it "
-                            f"applies here); only a deviation can waive it")
-        elif not R.text(na[sid], MIN_REASON):
-            problems.append(f"{sid}: declared not applicable without a reason of at least {MIN_REASON} characters")
+    low, got, kinds = path.lower(), None, []
+    tf, cf = spec.get("terraform"), spec.get("cloudformation")
+    if low.endswith(HCL_FILES) and tf:
+        typ, _, name = res.partition(".")
+        if typ != tf["resource"] or not name:
+            return f"the proof resource must be {tf['resource']}.<name>, not {say(res)}"
+        masked = mask_hcl(text)
+        for m, b0, b1, _ in blocks(masked, pairs(masked), resource_re((typ,))):
+            if m.group(2) == name:
+                got = attr(masked[b0:b1], tf["attribute"])
+                break
         else:
-            notes.append(f"{sid}: declared not applicable: {say(R.clean(na[sid]))}")
-        continue
-    entry = settings.get(sid)
-    if not isinstance(entry, dict):
-        problems.append(f"{sid}: not recorded ({s['what']})")
-        continue
-    why = value_problem(s, entry.get("value"))
-    if why:
-        problems.append(f"{sid}: {why}")
-    where = R.clean(entry.get("where"))
-    if where is None:
-        problems.append(f"{sid}: does not say where it is set")
-        continue
-    if where.lower() == "repository":
-        bad = repository_proof(s, entry)
-        if bad:
-            problems.append(f"{sid}: {bad}")
-        elif not why:
-            checked.append(sid)
-        continue
-    entry_problems = []
-    if len(where) < 3:
-        entry_problems.append("'where' must name the system where it is set")
-    who = entry.get("checked_by")
-    if not isinstance(who, dict) or who.get("kind") != "human" or not R.text(who.get("role")):
-        entry_problems.append("set elsewhere, so it needs checked_by: a human (kind 'human') and their role")
-    elif not roles:
-        entry_problems.append("the scope file declares no roles, so who checked it cannot be confirmed")
-    elif R.clean(who["role"]) not in roles:
-        entry_problems.append(f"checked by {say(who['role'])}, which is not a role in the scope file")
-    on = R.day(entry.get("checked_on"))
-    if on is None:
-        entry_problems.append("no checked_on date")
-    elif on > today + dt.timedelta(days=1):
-        entry_problems.append("checked_on is in the future")
-    elif (today - on).days > 366:
-        entry_problems.append(f"last checked {on}, more than 366 days ago")
-    ev = entry.get("evidence")
-    if not isinstance(ev, list) or not ev:
-        entry_problems.append("no evidence is cited")
+            return f"{say(path)} has no {say(res)}"
+    elif low.endswith(JSON_FILES) and tf:
+        typ, _, name = res.partition(".")
+        try:
+            doc = json.loads(text, object_pairs_hook=R._no_duplicate_keys)
+        except Exception:
+            return f"{say(path)} could not be parsed as JSON"
+        found = [r for t, n, r in tf_resources(doc, (tf["resource"],)) if t == typ and n == name]
+        if not found:
+            return f"{say(path)} has no {say(res)} of type {tf['resource']}"
+        got = json_int(found[0].get(tf["attribute"]))
+    elif low.endswith((".json", ".template")) and cf:
+        try:
+            doc = json.loads(text, object_pairs_hook=R._no_duplicate_keys)
+        except Exception:
+            return f"{say(path)} could not be parsed as JSON"
+        r = (doc.get("Resources") or {}).get(res) if isinstance(doc, dict) and isinstance(doc.get("Resources"), dict) else None
+        if not isinstance(r, dict) or r.get("Type") != cf["resource"]:
+            return f"{say(path)} has no {cf['resource']} named {say(res)}"
+        props = r.get("Properties") if isinstance(r.get("Properties"), dict) else {}
+        got = json_int(props.get(cf["property"]))
     else:
-        links_only = True
-        for ref in ev:
-            bad = committed.problem(ref)
-            if bad:
-                entry_problems.append(f"evidence {say(bad)}")
-            elif isinstance(ref, str) and "://" not in ref:
-                links_only = False
-                p = os.path.normpath(R.clean(ref).split("#", 1)[0])
-                if os.path.isfile(p) and os.path.getsize(p) < MIN_EVIDENCE:
-                    entry_problems.append(f"evidence {say(ref)} is under {MIN_EVIDENCE} bytes, too small to show a setting")
-        if links_only and not entry_problems:
-            notes.append(f"{sid}: its evidence is only a link; a committed export or screenshot is stronger")
-    if entry_problems:
-        problems += [f"{sid}: {p}" for p in entry_problems]
-        continue
-    if not why:
-        attested.append(sid)
+        kinds = [x for x in (tf and "Terraform or OpenTofu (HCL or JSON)", cf and "CloudFormation JSON") if x]
+        return f"this setting can be proven only by {' or '.join(kinds)}, not by {say(path)}"
+    value = entry.get("value")
+    if got == "nonliteral":
+        return f"{say(res)} sets it from a variable or expression, which the check cannot read"
+    if got != value or type(got) is not type(value):
+        return f"{say(res)} sets it to {say(got)}, not the recorded {say(value)}"
+    return None
 
 
 # ---------------------------------------------------------------- infrastructure code
@@ -445,15 +384,16 @@ def git_out(*args, data=None):
 
 
 def index_entries():
-    """{path: (mode, blob)} for every file in the index (stage 0), or None if git cannot say."""
-    out = git_out("ls-files", "-s", "-z")
+    """{path: (mode, blob)} for every file committed at HEAD (paths from the working directory),
+    or None if git cannot say. The commit, not the index or the work tree, is what is read."""
+    out = git_out("ls-tree", "-r", "-z", "HEAD")
     if out is None:
         return None
     entries = {}
     for rec in out.decode("utf-8", "replace").split("\0"):
-        m = re.match(r"(\d+) ([0-9a-f]+) (\d)\t(.*)", rec, re.S)
-        if m and m.group(3) == "0":
-            entries[m.group(4)] = (m.group(1), m.group(2))
+        m = re.match(r"(\d+) blob ([0-9a-f]+)\t(.*)", rec, re.S)
+        if m:
+            entries[m.group(3)] = (m.group(1), m.group(2))
     return entries
 
 
@@ -463,10 +403,33 @@ skipped_vendored = 0
 _blobs: dict = {}
 
 
+def load_blobs(shas):
+    """Read many blobs through one git cat-file --batch."""
+    want = [x for x in dict.fromkeys(shas) if x not in _blobs]
+    if not want:
+        return
+    out = git_out("cat-file", "--batch", data=("\n".join(want) + "\n").encode())
+    if out is None:
+        for x in want:
+            _blobs[x] = None
+        return
+    i = 0
+    for x in want:
+        nl = out.find(b"\n", i)
+        head = out[i:nl].split()
+        if len(head) < 3 or head[1] != b"blob":
+            _blobs[x] = None
+            i = nl + 1
+            continue
+        size = int(head[2])
+        body = out[nl + 1:nl + 1 + size]
+        _blobs[x] = None if size > R.MAX_BYTES else body.decode("utf-8-sig", "replace")
+        i = nl + 1 + size + 1
+
+
 def blob(sha: str):
     if sha not in _blobs:
-        out = git_out("cat-file", "blob", sha)
-        _blobs[sha] = None if out is None or len(out) > R.MAX_BYTES else out.decode("utf-8-sig", "replace")
+        load_blobs([sha])
     return _blobs[sha]
 
 
@@ -477,10 +440,10 @@ def tracked(suffixes):
     global skipped_vendored
     if INDEX is None:
         return []
-    keep = []
-    for n in NAMES:
-        if not n.lower().endswith(suffixes):
-            continue
+    keep, cands = [], [n for n in NAMES if n.lower().endswith(suffixes)]
+    load_blobs([INDEX[n][1] for n in cands])
+    for n in cands:
+        tick()
         parts = n.split("/")
         if any(p in VENDORED for p in parts[:-1]):
             skipped_vendored += 1
@@ -563,6 +526,8 @@ def level(body: str) -> str:
 
 def _value(v: str):
     v = v.strip().rstrip(",").strip()
+    if v in ("true", "false"):
+        return v == "true"
     if re.fullmatch(r"-?\d+", v):
         return int(v)
     if re.fullmatch(r'"-?\d+"', v):
@@ -583,7 +548,7 @@ def attr(body: str, key: str):
     strings (on one line or several); None if absent; 'nonliteral' if set from a variable or an
     expression."""
     flat = level(body)
-    m = re.search(r"(?:^|[\n,{])[ \t]*" + key + r"[ \t]*=[ \t]*", flat)
+    m = re.search(r'(?:^|[\n,{])[ \t]*"?' + key + r'"?[ \t]*[=:][ \t]*', flat)
     if not m:
         return None
     i = m.end()
@@ -625,8 +590,6 @@ def is_world(cidrs) -> bool:
 
 def open_to_world(lo, hi, proto) -> bool:
     p = str(proto).strip().lower()
-    if p in ("-1", "all"):
-        return True
     if p in ("icmp", "1", "icmpv6", "58"):
         return False
     if not isinstance(lo, int) or not isinstance(hi, int):
@@ -635,14 +598,24 @@ def open_to_world(lo, hi, proto) -> bool:
 
 
 def judge_rule(rule: dict, where: str, found: list, unread: list):
-    """rule: from_port, to_port, protocol, cidrs; any may be 'nonliteral'."""
-    if rule.get("cidrs") == "nonliteral" or any(rule.get(k) == "nonliteral" for k in ("from_port", "to_port", "protocol")):
-        unread.append(f"{where}: an ingress rule whose addresses, ports or protocol are not literal values")
+    """rule: from_port, to_port, protocol, cidrs (a list, with 'nonliteral' standing for any part
+    not read). What is literal is judged; only what cannot be decided is reported as unread."""
+    cidrs = rule.get("cidrs") or []
+    some_unread = "nonliteral" in cidrs
+    literal = [c for c in cidrs if c != "nonliteral"]
+    proto = rule.get("protocol", "")
+    if is_world(literal):
+        p = str(proto).strip().lower()
+        if p in ("-1", "all"):
+            found.append(f"{where}: lets the internet reach every port"); return
+        if any(rule.get(k) == "nonliteral" for k in ("from_port", "to_port", "protocol")):
+            unread.append(f"{where}: an ingress rule open to the internet whose ports or protocol are not literal values")
+            return
+        if open_to_world(rule.get("from_port"), rule.get("to_port"), proto):
+            found.append(f"{where}: lets the internet reach an administrative port")
         return
-    if not is_world(rule.get("cidrs") or []):
-        return
-    if open_to_world(rule.get("from_port"), rule.get("to_port"), rule.get("protocol", "")):
-        found.append(f"{where}: lets the internet reach an administrative port")
+    if some_unread:
+        unread.append(f"{where}: an ingress rule whose addresses are not literal values")
 
 
 def hcl_rule(body: str) -> dict:
@@ -650,8 +623,8 @@ def hcl_rule(body: str) -> dict:
     for k in ("cidr_blocks", "ipv6_cidr_blocks", "cidr_ipv4", "cidr_ipv6"):
         v = attr(body, k)
         if v == "nonliteral":
-            return {"cidrs": "nonliteral"}
-        if isinstance(v, list):
+            cidrs.append("nonliteral")
+        elif isinstance(v, list):
             cidrs += v
         elif isinstance(v, str):
             cidrs.append(v)
@@ -689,7 +662,10 @@ def scan_terraform_boundary(found, unread):
                     lo = b0 + lm.end()
                     if masked.startswith("[", lo):
                         for _, s0, s1, _ in blocks(masked, match, r"\{", lo, match.get(lo, b1)):
-                            judge_rule(hcl_rule(masked[s0:s1]), where, found, unread)
+                            r = hcl_rule(masked[s0:s1])
+                            if masked[s0:s1].strip() and not r["cidrs"] and r["from_port"] is None:
+                                unread.append(f"{where}: an ingress list element whose keys could not be read")
+                            judge_rule(r, where, found, unread)
                     else:
                         unread.append(f"{where}: ingress set from a variable or expression")
             elif typ == "aws_security_group_rule":
@@ -733,10 +709,10 @@ def scan_terraform_boundary(found, unread):
                         raw_cidrs.append(rule[k])
                     elif rule.get(k) is not None:
                         bad = True
-                bad = bad or any("${" in c for c in raw_cidrs)
+                cidrs = [("nonliteral" if "${" in c else c) for c in raw_cidrs] + (["nonliteral"] if bad else [])
                 judge_rule({"from_port": json_int(rule.get("from_port")), "to_port": json_int(rule.get("to_port")),
                             "protocol": json_proto(rule.get("protocol", rule.get("ip_protocol", ""))),
-                            "cidrs": "nonliteral" if bad else raw_cidrs}, where, found, unread)
+                            "cidrs": cidrs}, where, found, unread)
 
 
 def json_proto(v):
@@ -757,6 +733,8 @@ def objs(x) -> list:
 def tf_json():
     for f, raw in tracked(JSON_FILES):
         tick()
+        if '"resource"' not in raw:
+            continue
         try:
             doc = json.loads(raw, object_pairs_hook=R._no_duplicate_keys)
         except Exception:
@@ -800,6 +778,8 @@ def cfn_documents(want: str, unread):
         if f.lower().endswith(JSON_FILES):
             continue
         tick()
+        if '"Resources"' not in raw and "AWSTemplateFormatVersion" not in raw:
+            continue
         try:
             doc = json.loads(raw, object_pairs_hook=R._no_duplicate_keys)
         except Exception:
@@ -873,6 +853,83 @@ def scan_log_retention(found, unread):
                 judge(f"{f} ({name})", days if days is not None or "RetentionInDays" not in props else "nonliteral")
 
 
+# ---------------------------------------------------------------- the settings
+
+checked, attested = [], []
+for s in MINE:
+    sid = s["id"]
+    expr = s.get("applies", "always")
+    applies = evaluate(expr, FACTS)
+    if applies is False:
+        notes.append(f"{sid}: does not apply to this system (from discovery's facts)")
+        continue
+    if sid in na:
+        if expr == "always" or applies is True:
+            problems.append(f"{sid}: declared not applicable, but it applies to every system (or the facts say it "
+                            f"applies here); only a deviation can waive it")
+        elif not R.text(na[sid], MIN_REASON):
+            problems.append(f"{sid}: declared not applicable without a reason of at least {MIN_REASON} characters")
+        else:
+            notes.append(f"{sid}: declared not applicable: {say(R.clean(na[sid]))}")
+        continue
+    entry = settings.get(sid)
+    if not isinstance(entry, dict):
+        problems.append(f"{sid}: not recorded ({s['what']})")
+        continue
+    why = value_problem(s, entry.get("value"))
+    if why:
+        problems.append(f"{sid}: {why}")
+    where = R.clean(entry.get("where"))
+    if where is None:
+        problems.append(f"{sid}: does not say where it is set")
+        continue
+    if where.lower() == "repository":
+        bad = repository_proof(s, entry)
+        if bad:
+            problems.append(f"{sid}: {bad}")
+        elif not why:
+            checked.append(sid)
+        continue
+    entry_problems = []
+    if len(where) < 3:
+        entry_problems.append("'where' must name the system where it is set")
+    who = entry.get("checked_by")
+    if not isinstance(who, dict) or who.get("kind") != "human" or not R.text(who.get("role")):
+        entry_problems.append("set elsewhere, so it needs checked_by: a human (kind 'human') and their role")
+    elif not roles:
+        entry_problems.append("the scope file declares no roles, so who checked it cannot be confirmed")
+    elif R.clean(who["role"]) not in roles:
+        entry_problems.append(f"checked by {say(who['role'])}, which is not a role in the scope file")
+    on = R.day(entry.get("checked_on"))
+    if on is None:
+        entry_problems.append("no checked_on date")
+    elif on > today + dt.timedelta(days=1):
+        entry_problems.append("checked_on is in the future")
+    elif (today - on).days > 366:
+        entry_problems.append(f"last checked {on}, more than 366 days ago")
+    ev = entry.get("evidence")
+    if not isinstance(ev, list) or not ev:
+        entry_problems.append("no evidence is cited")
+    else:
+        links_only = True
+        for ref in ev:
+            bad = committed.problem(ref)
+            if bad:
+                entry_problems.append(f"evidence {say(bad)}")
+            elif isinstance(ref, str) and "://" not in ref:
+                links_only = False
+                p = os.path.normpath(R.clean(ref).split("#", 1)[0])
+                if os.path.isfile(p) and os.path.getsize(p) < MIN_EVIDENCE:
+                    entry_problems.append(f"evidence {say(ref)} is under {MIN_EVIDENCE} bytes, too small to show a setting")
+        if links_only and not entry_problems:
+            notes.append(f"{sid}: its evidence is only a link; a committed export or screenshot is stronger")
+    if entry_problems:
+        problems += [f"{sid}: {p}" for p in entry_problems]
+        continue
+    if not why:
+        attested.append(sid)
+
+
 if control in ("BL-SC-03", "BL-AU-03"):
     if INDEX is None:
         committed.pending.append("infrastructure code (git could not say which files are tracked, so none was read)")
@@ -905,7 +962,9 @@ if len(problems) > MAX_SHOWN:
     problems = problems[:MAX_SHOWN] + [f"and {len(problems) - MAX_SHOWN} more problem(s)"]
 if len(notes) > 12:
     notes = notes[:12] + [f"and {len(notes) - 12} more note(s)"]
-if checked:
+if not checked and not attested:
+    headline = f"none of {control}'s settings applies to this system, from discovery's facts and the record"
+elif checked:
     headline = (f"{len(checked) + len(attested)} of {control}'s settings recorded and meeting Baseline's floors: "
                 f"{len(checked)} proven in the repository, {len(attested)} resting on chk-security-settings-attested")
 else:

@@ -30,14 +30,14 @@
       "rule": "B603",
       "path": "tools/*",
       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above.",
-      "count": 94
+      "count": 98
     },
     {
       "tool": "Bandit",
       "rule": "B607",
       "path": "tools/*",
       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection.",
-      "count": 65
+      "count": 69
     },
     {
       "tool": "Bandit",
@@ -45,6 +45,14 @@
       "path": "tools/baseline-validate.py",
       "justification": "Not passwords: the flagged strings are result labels ('satisfied') and a zero used as a default count, assigned to names that happen to contain 'pass' (as in pass/fail).",
       "count": 2
+    },
+    {
+      "tool": "Bandit",
+      "rule": "B105",
+      "path": "tools/selftest_settings.py",
+      "text": "minimum_password_length",
+      "justification": "Not a password: a test fixture setting a CloudFormation property named minimum_password_length to the number 14, to show such a template cannot prove a setting that has no CloudFormation proof.",
+      "count": 1
     },
     {
       "tool": "Bandit",

@@ -1,12 +1,12 @@
 {
   "id": "chk-supported-components",
-  "title": "The supported component settings are recorded, proven, and meet Baseline's floors",
+  "title": "The supported component settings are recorded, complete, and meet Baseline's floors",
   "kind": "deterministic",
   "controls": [
     "BL-SA-03"
   ],
   "severity": "high",
-  "description": "Reads BL-SA-03's settings in evidence/security-settings.json (the ones catalog/settings.json lists for it). Each one that applies must be recorded, pass its test, and be proven. Only a setting the catalog gives a key can be proven in the repository, by a committed file line that sets it; the rest are shown by a dated, evidenced check that a named role made, and rest on chk-security-settings-attested, so this check decides only that the record is complete and meets the floors. The settings: every component (operating system, language runtime, framework, database, device firmware) still gets security fixes from its maker, or alternative support is named for it with a written justification; end-of-support dates for the components are recorded, and replacement is planned before they are reached.",
+  "description": "Reads BL-SA-03's settings in evidence/security-settings.json (the ones catalog/settings.json lists for it). Each one that applies must be recorded, pass its test, and be proven. Only a setting the catalog gives proof_by can be proven in the repository, by a committed Terraform, OpenTofu or CloudFormation JSON resource whose own attribute is the recorded value; the rest are shown by a dated, evidenced check that a named role made, and rest on chk-security-settings-attested, so this check decides only that the record is complete and meets the floors. The settings: every component (operating system, language runtime, framework, database, device firmware) still gets security fixes from its maker, or alternative support is named for it with a written justification; end-of-support dates for the components are recorded, and replacement is planned before they are reached.",
   "run": {
     "command": "bash \"$BASELINE_HOME/tools/checks/supported_components.sh\"",
     "requires": [
@@ -15,7 +15,7 @@
     "timeout_seconds": 120
   },
   "evidence": {
-    "expect": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives a key, with proof {path, contains}: a committed, unchanged configuration or infrastructure file with a line, outside comments, strings and heredocs, that is exactly that text and matches the key with the recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
+    "expect": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and is either set in the repository, for a setting the catalog gives proof_by, with proof {path, resource}: a committed, unchanged Terraform, OpenTofu or CloudFormation JSON file with a resource of the type the catalog names whose own attribute is the literal recorded value; or set elsewhere, naming where, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Settings set elsewhere rest on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
     "cite": "command-output",
     "freshness": {
       "path": "evidence/security-settings.json",

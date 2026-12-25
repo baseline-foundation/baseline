@@ -447,6 +447,32 @@ ATTESTATION_YES = ("yes", "true", "pass")
 ATTESTATION_NO = ("no", "false", "fail")
 
 
+def bound_digest(target, rel):
+    """(SHA-256 of the bytes committed for rel, None) where the target is a git repository and rel
+    is committed and unchanged; (SHA-256 of the file, None) where there is no repository; (None,
+    why) otherwise. The committed bytes are hashed so a checkout's line endings do not matter."""
+    path = os.path.join(target, rel)
+    if not os.path.isfile(path):
+        return None, "is missing"
+    def git(*a):
+        try:
+            r = subprocess.run(["git", "-C", target, "-c", "core.fsmonitor=false", *a], capture_output=True, timeout=60)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        return r.stdout if r.returncode == 0 else None
+    if git("rev-parse", "--is-inside-work-tree") is None:
+        with open(path, "rb") as fh:
+            return hashlib.sha256(fh.read()).hexdigest(), None
+    head = git("rev-parse", f"HEAD:./{rel}")
+    work = git("hash-object", "--", rel)
+    if head is None:
+        return None, "is not committed"
+    if work is None or work.strip() != head.strip():
+        return None, "has changed since its last commit"
+    data = git("cat-file", "blob", head.strip().decode())
+    return (hashlib.sha256(data).hexdigest(), None) if data is not None else (None, "could not be read from git")
+
+
 def read_attestation(check, target, required=True):
     rel = check.get("attestation_path") or f"attestations/{check['id']}.json"
     path = os.path.join(target, rel)
@@ -525,20 +551,24 @@ def read_attestation(check, target, required=True):
         rows = {}
         for b in binds:
             want = given.get(b)
-            bp = os.path.join(target, b)
-            try:
-                with open(bp, "rb") as fh:
-                    now_sha = hashlib.sha256(fh.read()).hexdigest()
-            except OSError:
-                now_sha = None
-            good = isinstance(want, str) and now_sha is not None and want.lower() == now_sha
-            rows[b] = {"attested": want if isinstance(want, str) else None, "current": now_sha, "matches": good}
-            if not good:
+            now_sha, why = bound_digest(target, b)
+            ok = (isinstance(want, str) and re.fullmatch(r"[0-9A-Fa-f]{64}", want) is not None
+                  and now_sha is not None and want.lower() == now_sha)
+            rows[b] = {"attested": want if isinstance(want, str) else None, "current": now_sha, "matches": ok}
+            if not ok:
                 bound_ok = False
-                notes.append(f"{b} " + ("is missing" if now_sha is None else
-                                        "has no hash in the attestation" if not isinstance(want, str) else
-                                        "has changed since it was attested")
-                             + " (Protocol §3.11); the attestation does not cover it as it is now")
+                if now_sha is None:
+                    what = why
+                elif want is None:
+                    what = "has no hash in the attestation"
+                elif not (isinstance(want, str) and re.fullmatch(r"[0-9A-Fa-f]{64}", want)):
+                    what = "has a hash in the attestation that is not a SHA-256 (64 hexadecimal characters)"
+                else:
+                    what = "has changed since it was attested"
+                notes.append(f"{b} {what} (Protocol §3.11); the attestation does not cover it as it is now")
+        extra = sorted(k for k in given if k not in binds)
+        if extra:
+            notes.append("binds names files the check does not bind, which are ignored: " + ", ".join(map(str, extra))[:200])
         evidence[0]["binds"] = rows
     if notes:
         evidence[0]["detail"] = "; ".join(notes)
