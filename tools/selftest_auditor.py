@@ -24,6 +24,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import zipfile
@@ -53,8 +54,11 @@ A = load(os.path.join(HOME, "tools", "auditor_outputs.py"))
 ART = json.load(open(os.path.join(HOME, "examples", "example-artifact.json"), encoding="utf-8"))
 ISO = [q["id"] for q in json.load(open(os.path.join(HOME, "catalog", "requirements.json")))
        ["frameworks"]["iso_27001_2022"]["requirements"]]
-ORDER = ["exception", "partial", "undetermined", "awaiting-attestation", "no-check-defined", "deviation-accepted",
+# Worked out here, not taken from the tool: any failing, inconclusive, unanswered or deviated control makes the
+# requirement not implemented; only satisfied controls (alongside scoped-out ones) make it implemented.
+ORDER = ["exception", "partial", "deviation-accepted", "undetermined", "awaiting-attestation", "no-check-defined",
          "satisfied", "not-applicable"]
+NOT_IMPLEMENTED = {"exception", "partial", "deviation-accepted"}
 
 
 def expected(d):
@@ -66,7 +70,9 @@ def expected(d):
         return "Yes", w
     if st == "no-check-yet":
         return "Yes", "no-check-defined"
-    if st in ("scoped-out", "not-applicable"):
+    if st == "scoped-out":
+        return "Yes", "scoped-out"
+    if st == "not-applicable":
         return "No", "not-applicable"
     if st == "question":
         return "Decision needed", "question"
@@ -104,8 +110,13 @@ def verify(mod, artifact, label="") -> list[str]:
         if r.get("applicable") != want_app or r.get("status_detail") != want_detail:
             bad.append(f"{r['id']}: says {r.get('applicable')}/{r.get('status_detail')}, the record says "
                        f"{want_app}/{want_detail}")
-        if r.get("applicable") == "No" and len(r.get("excluded_because", "")) < 20:
-            bad.append(f"{r['id']}: excluded without a reason")
+        if r.get("applicable") == "No" and (len(r.get("excluded_because", "")) < 20
+                                            or r["excluded_because"] != (detail[r["id"]].get("why") or "").strip()):
+            bad.append(f"{r['id']}: excluded without the record's own reason")
+        if r.get("status_detail") in NOT_IMPLEMENTED and not r["status"].startswith("Not fully implemented"):
+            bad.append(f"{r['id']}: a failed or deviated control does not read as not fully implemented")
+        if r.get("status_detail") != "satisfied" and r.get("status", "").startswith("Implemented"):
+            bad.append(f"{r['id']}: reads as implemented without every control satisfied")
         if r.get("applicable") == "Yes" and not r.get("included_because"):
             bad.append(f"{r['id']}: included without saying why")
         if r.get("status_detail") in A.IMPLEMENTED and r["status"] != A.IMPLEMENTED[r["status_detail"]] \
@@ -154,6 +165,10 @@ def verify(mod, artifact, label="") -> list[str]:
     if not all(k in md for k in ("**Edition:**", "**System and scope:**", "**Record:**", "**Limits:**")):
         bad.append("the first page does not state the edition, scope, record date and limits")
     table = [ln for ln in md.splitlines() if re.match(r"\| A\.\d+\.\d+ \|", ln)]
+    with zipfile.ZipFile(xlsx) as z:
+        sheet_text = " ".join(z.read(n).decode("utf-8") for n in z.namelist() if n.startswith("xl/worksheets/"))
+    if re.search(r"\bcompliant\b|\bcertified\b", sheet_text.lower()):
+        bad.append("the workbook says compliant or certified")
     if [ln.split(" | ")[0][2:] for ln in table] != ISO:
         bad.append("the Markdown table does not list every Annex A control once, in order")
     for r, ln in zip(rows, table):
@@ -195,11 +210,13 @@ ok("a satisfied control beside a failing one is not implemented", rows[0]["statu
 # --- hostile text --------------------------------------------------------------------------------
 hostile = json.loads(json.dumps(ART))
 hd = hostile["applicability"]["frameworks"]["iso_27001_2022"]["detail"]
-hd[0]["title"] = "A <b>&amp;</b> \"quoted\" ]]> \x01\x08 title"
+hd[0]["title"] = "A <b>&amp;</b> \"quoted\" ]]> \x01\x08 \ud800 \ufffe\uffff =HYPERLINK(\"x\") title"
+hd[1]["title"] = "long " * 9000
 for c in hostile["controls"]:
     c.setdefault("implementation", {})["statement"] = "Statement with <tags> & \x0b control characters"
 issues = verify(A, hostile)
-ok("titles and statements with markup, quotes and control characters keep the workbook valid", not issues,
+ok("markup, quotes, control characters, lone surrogates, U+FFFE, formulas and over-long text keep it valid",
+   not issues,
    "; ".join(issues[:3]))
 
 indep = json.loads(json.dumps(ART))
@@ -252,7 +269,50 @@ ok("a clause only a person can judge is not Met on software checks alone",
 ok("...and is Met when a person's attested answer is behind it", R([ctl("BL-X", "satisfied", "judgment")], True)[0] == "Met")
 ok("an accepted deviation is Partial, not Met", R([ctl("BL-X", "deviation-accepted")], False)[0] == "Partial")
 na = R([ctl("BL-X", "not-applicable", why="No premises of its own.")], False)
-ok("a clause is Not applicable only with the reason given", na[0] == "Not applicable" and "No premises" in na[1])
+ok("a clause may be Not applicable only where its standard allows it, and then with the reason given",
+   na[0] == "Missing" and R([ctl("BL-X", "not-applicable", why="No premises of its own.")], False, True)[0] == "Not applicable")
+try:
+    R([ctl("BL-X", "satisfied"), ctl("BL-Y", "fail")], False)
+    ok("a status the tool does not know is refused, not skipped", False)
+except ValueError:
+    ok("a status the tool does not know is refused, not skipped", True)
+weird = json.loads(json.dumps(ART))
+weird["applicability"]["frameworks"]["iso_27001_2022"]["detail"][0] = {**weird["applicability"]["frameworks"][
+    "iso_27001_2022"]["detail"][0], "state": "checked", "controls": [{"id": "BL-PL-01", "status": "satisfied"},
+                                                                       {"id": "BL-AI-09", "status": "not-run"}]}
+try:
+    A.soa_rows(weird, "iso_27001_2022")
+    ok("...in the SoA too", False)
+except ValueError:
+    ok("...in the SoA too", True)
+noreason = json.loads(json.dumps(ART))
+nd = noreason["applicability"]["frameworks"]["iso_27001_2022"]["detail"]
+nd[0] = {"id": nd[0]["id"], "title": nd[0]["title"], "state": "not-applicable", "why": ""}
+try:
+    A.soa_rows(noreason, "iso_27001_2022")
+    ok("an exclusion with no reason in the record is refused", False)
+except ValueError:
+    ok("an exclusion with no reason in the record is refused", True)
+# the clause table through the catalog: ISO 27001 allows no exclusion, and a person's clause needs a person
+allna = json.loads(json.dumps(ART))
+for c in allna["controls"]:
+    if c["id"] == "BL-GV-01":
+        c["status_detail"], c["justification"] = "not-applicable", "x"
+rows93 = {c["clause"]: c for c in A.clause_rows(allna)}
+ok("an ISO 27001 clause whose controls are all scoped out is Missing, never Not applicable",
+   rows93["9.3"]["result"] == "Missing" and "cannot be excluded" in rows93["9.3"]["gap"])
+det_only = json.loads(json.dumps(ART))
+for c in det_only["controls"]:
+    if c["id"] == "BL-CA-01":
+        c["status_detail"], c["verifiability"] = "satisfied", "deterministic"
+ok("clause 9.1 is not Met on a deterministic check alone",
+   {c["clause"]: c for c in A.clause_rows(det_only)}["9.1"]["result"] == "Needs a person")
+gone = json.loads(json.dumps(ART))
+gone["controls"] = [c for c in gone["controls"] if c["id"] != "BL-GV-01"]
+ok("a clause whose Baseline control is missing from the record is Missing",
+   {c["clause"]: c for c in A.clause_rows(gone)}["5.1"]["result"] == "Missing")
+ok("a scoped-out requirement stays applicable in the SoA",
+   all(r["applicable"] == "Yes" for r in A.soa_rows(ART, "iso_27001_2022") if r["status_detail"] == "scoped-out"))
 val = open(os.path.join(HOME, "tools", "baseline-validate.py"), encoding="utf-8").read()
 m = re.search(r'"--auditor-output".*?choices=(\[[^\]]*\])', val, re.S)
 ok("the validator offers exactly the standards the tool supports",
@@ -266,6 +326,31 @@ try:
 except ImportError:
     pass
 
+# --- end to end: the validator's flag, the artifact field and the report appendix ----------------------
+e2e = tempfile.mkdtemp(prefix="bl-gate22-e2e-")
+subprocess.run(["git", "init", "-q", e2e], check=True)
+open(os.path.join(e2e, "README.md"), "w").write("fixture\n")
+subprocess.run(["git", "-C", e2e, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "add", "-A"], check=True)
+subprocess.run(["git", "-C", e2e, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "x"],
+               check=True)
+out = os.path.join(e2e, "out")
+os.makedirs(out)
+r = subprocess.run([sys.executable, os.path.join(HOME, "tools", "baseline-validate.py"), "--target", e2e,
+                    "--no-previous", "--fail-on", "never", "--out", os.path.join(out, "a.json"),
+                    "--report", os.path.join(out, "r.md"), "--auditor-output", "iso_27001"],
+                   capture_output=True, text=True, timeout=600)
+try:
+    ea = json.load(open(os.path.join(out, "a.json")))
+    rep_md = open(os.path.join(out, "r.md")).read()
+    ok("the validator writes the auditor outputs, records them and lists them in the report",
+       r.returncode == 0 and ea.get("auditor_outputs", [{}])[0].get("documents") == [
+           "iso_27001-statement-of-applicability.md", "iso_27001-statement-of-applicability.xlsx"]
+       and all(os.path.exists(os.path.join(out, n)) for n in ea["auditor_outputs"][0]["documents"])
+       and "## Appendix B. Auditor outputs" in rep_md and "## Appendix C. Limitations" in rep_md, r.stderr[-400:])
+except (OSError, ValueError) as exc:
+    ok("the validator writes the auditor outputs, records them and lists them in the report", False, str(exc))
+shutil.rmtree(e2e, ignore_errors=True)
+
 # --- the checks are load-bearing -------------------------------------------------------------------
 SRC = open(os.path.join(HOME, "tools", "auditor_outputs.py"), encoding="utf-8").read()
 MUTATIONS = [
@@ -273,14 +358,20 @@ MUTATIONS = [
      '    "exception": "Implemented",'),
     ("the best result wins instead of the worst", 'SEVERITY = ["exception", "partial",',
      'SEVERITY = ["satisfied", "exception", "partial",'),
-    ("a scoped-out control reads as applicable", '            row.update(applicable="No", included_because="",\n'
-     '                       excluded_because="Every Baseline', '            row.update(applicable="Yes", included_because="",\n'
-     '                       excluded_because="Every Baseline'),
+    ("a scoped-out requirement reads as excluded", '            row.update(applicable="Yes", included_because=(\n'
+     '                "Applies to this system, but every', '            row.update(applicable="No", included_because=(\n'
+     '                "Applies to this system, but every'),
+    ("an accepted deviation reads as implemented",
+     '    "deviation-accepted": "Not fully implemented: the risk is accepted (a recorded deviation)",',
+     '    "deviation-accepted": "Implemented, with an accepted deviation",'),
+    ("an unknown status is skipped", '    if unknown:\n        raise ValueError(', '    if False:\n        raise ValueError('),
+    ("an ISO 27001 clause can be excluded", '        if not may_be_excluded:\n', '        if False:\n'),
+    ("surrogates are not removed", "32 <= ord(ch) < 0xD800", "32 <= ord(ch)"),
     ("a question reads as excluded", 'row.update(applicable="Decision needed"', 'row.update(applicable="No"'),
     ("a row is dropped", "        rows.append(row)\n", "        if rid != 'A.8.34':\n            rows.append(row)\n"),
     ("text is not escaped in the workbook", "f'{escape(_clean(v))}</t></is></c>'", "f'{_clean(v)}</t></is></c>'"),
-    ("control characters are not removed", '    return "".join(ch for ch in str(v) if ch in "\\t\\n\\r" or ord(ch) >= 32)',
-     '    return str(v)'),
+    ("control characters are not removed", 'if (ch in "\\t\\n\\r" or 32 <= ord(ch) < 0xD800',
+     'if (True or 32 <= ord(ch) < 0xD800'),
     ("inconclusive counts as Met", '    if w == "undetermined":\n        return "Partial",',
      '    if w == "undetermined":\n        return "Met",'),
     ("software alone can meet a clause that needs a person",
@@ -305,9 +396,16 @@ for what, old, new in MUTATIONS:
     if not noticed:
         try:
             noticed = (M.clause_result([ctl("BL-X", "satisfied"), ctl("BL-Y", "undetermined")], False)[0] == "Met"
-                       or M.clause_result([ctl("BL-X", "satisfied", "deterministic")], True)[0] == "Met")
+                       or M.clause_result([ctl("BL-X", "satisfied", "deterministic")], True)[0] == "Met"
+                       or {c["clause"]: c for c in M.clause_rows(allna)}["9.3"]["result"] == "Not applicable")
         except Exception:
             noticed = True
+    if not noticed:
+        try:
+            M.soa_rows(weird, "iso_27001_2022")
+            noticed = True
+        except ValueError:
+            pass
     if what == "the workbook carries a timestamp" and not noticed:
         import time
         time.sleep(1.1)

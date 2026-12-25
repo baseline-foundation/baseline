@@ -5,7 +5,7 @@
   "controls": [
     "BL-GV-01"
   ],
-  "question": "Within the last twelve months, has the system's top management (the owner, where the organization is one person) reviewed the system's security results, decided what to change, and required the people who run it to follow the security policies, with oversight from someone independent of management where the organization has a board?",
+  "question": "Within the last twelve months, has the system's top management (the owner, where the organization is one person) reviewed the system's security results, using relevant, good-quality information about the system (its records and results), decided what to change, and required the people who run it to follow the security policies, with oversight from someone independent of management where the organization has a board?",
   "evidence": {
     "expect": "The review's record: who reviewed, the date, the results and information they used, the decisions made, and how people are held to the policies. Say if there is no independent oversight and why.",
     "cite": "record"

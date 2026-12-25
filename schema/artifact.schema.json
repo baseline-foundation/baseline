@@ -573,6 +573,7 @@
       "items": {
         "type": "object",
         "required": ["standard", "directory", "documents"],
+        "additionalProperties": false,
         "properties": {
           "standard": {"type": "string"},
           "directory": {"type": "string"},

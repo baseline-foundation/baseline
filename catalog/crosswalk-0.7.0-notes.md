@@ -17,6 +17,7 @@ With these controls, SOC 2's common criteria are mapped in full too (33 of 33). 
 - **AI RMF requirements re-planned.** Some requirements planned for these controls fit only as an AI matter: NIST AI RMF GOVERN 2.3, 3.1, 3.2 and 4.1 to 4.3, and MANAGE 1.1 to 1.4. They are re-planned for BL-AI-12, the planned AI governance control.
 - **CC5.1 and CC5.2 moved.** SOC 2 CC5.1 and CC5.2 (selecting control activities) map to BL-RA-02, where the risk treatment chooses the controls. The first plan had them under BL-GV-01.
 - **General controls for AI-only requirements.** Nine requirements were mapped only through AI controls. They now also map to the general control planned for them, so a system without AI still has them tested.
+- **Reviewed and adjusted before release.** A separate review by another AI agent moved SP 800-53 CP-8 (alternate telecommunications) from BL-PE-01 to BL-CP-02, added A.5.29 to BL-CP-02, added A.7.10 and A.7.14 to the records and media controls, and widened several questions so that each mapped requirement's substance is asked.
 - **Data leakage moved.** ISO A.8.12 (data leakage prevention) maps to BL-MP-02, the devices and media control, not to BL-MP-01 as first planned.
 
 ## BL-GV-01 — Security roles are assigned, management owns security, and audits are run safely
@@ -123,6 +124,7 @@ Checks: `chk-endpoints-managed` (The devices people use to reach the system are 
 | ISO 27001 | A.8.1 User end point devices |
 | ISO 27001 | A.8.12 Data leakage prevention |
 | ISO 27001 | A.8.23 Web filtering |
+| ISO 27001 | A.7.10 Storage media |
 | HIPAA | 164.310(b) Workstation use |
 | HIPAA | 164.310(c) Workstation security |
 | HIPAA | 164.310(d)(1) Device and media controls |
@@ -192,7 +194,9 @@ Checks: `chk-continuity-plan` (A tested continuity plan sets the system's recove
 |---|---|
 | 800-53 | CP-2 Contingency Plan |
 | 800-53 | CP-4 Contingency Plan Testing |
+| 800-53 | CP-8 Telecommunications Services |
 | ISO 27001 | A.5.30 ICT readiness for business continuity |
+| ISO 27001 | A.5.29 Information security during disruption |
 | SOC 2 | CC9.1 Business disruption risk mitigation |
 | HIPAA | 164.308(a)(7)(i) Contingency plan |
 | HIPAA | 164.308(a)(7)(ii)(B) Disaster recovery plan |
@@ -226,6 +230,8 @@ Checks: `chk-records-retention` (Records are protected and kept for their requir
 | 800-171 | 03.14.08 Information Management and Retention |
 | ISO 27001 | A.5.33 Protection of records |
 | ISO 27001 | A.8.10 Information deletion |
+| ISO 27001 | A.7.10 Storage media |
+| ISO 27001 | A.7.14 Secure disposal or re-use of equipment |
 | SOC 2 | CC6.5 Asset disposal |
 | HIPAA | 164.310(d)(2)(i) Disposal |
 | HIPAA | 164.310(d)(2)(ii) Media re-use |
@@ -258,7 +264,6 @@ Checks: `chk-physical-provider` (Physical protection inherited from a provider i
 
 | Framework | Requirement |
 |---|---|
-| 800-53 | CP-8 Telecommunications Services |
 | 800-53 | PE-2 Physical Access Authorizations |
 | 800-53 | PE-3 Physical Access Control |
 | 800-53 | PE-4 Access Control for Transmission |

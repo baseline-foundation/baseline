@@ -5,7 +5,7 @@
   "controls": [
     "BL-PS-02"
   ],
-  "question": "Are the people who get access to the system (including maintenance personnel and contractors) screened before access in proportion to the risk of their role, with each role's risk set; do their position descriptions and terms of employment or engagement state their security responsibilities; and is there a sanctions or disciplinary process for breaching security policy?",
+  "question": "Are the people who get access to the system (including maintenance personnel and contractors) screened before access in proportion to the risk of their role, with each role's risk set, and is there a list of who is authorized to do maintenance, with anyone not on it escorted or supervised; do their position descriptions and terms of employment or engagement state their security responsibilities; and is there a sanctions or disciplinary process for breaching security policy?",
   "evidence": {
     "expect": "Role risk designations, the screening done for each person with access and its date, the security clauses in terms and position descriptions, and the sanctions process.",
     "cite": "record"

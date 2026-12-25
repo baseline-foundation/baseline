@@ -54,12 +54,12 @@
       "status": "planned"
     },
     "BL-SA-02": {
-      "statement": "Not yet evidenced. CONTRIBUTING.md and AI-USE.md set out how the tooling is built and reviewed, and every release is reviewed independently and self-tested before it ships. A written life cycle and security architecture for chk-secure-development-lifecycle and chk-security-architecture do not exist yet.",
+      "statement": "Not yet evidenced. CONTRIBUTING.md and AI-USE.md set out how the tooling is built and reviewed, and every release is reviewed by a separate AI agent and self-tested before it ships; neither is an independent review. A written life cycle and security architecture for chk-secure-development-lifecycle and chk-security-architecture do not exist yet.",
       "responsible_role": "maintainer",
       "status": "planned"
     },
     "BL-PS-01": {
-      "statement": "Not yet evidenced. Only the maintainer has access to the system's accounts. No written rules of use or confidentiality agreement exist yet for chk-access-agreements.",
+      "statement": "Not yet evidenced. The maintainer is the only person with access; besides him, the Claude GitHub App pushes working branches and the deploy uses its own FTP account (BL-AC-01). No written rules of use or confidentiality agreement exist yet for chk-access-agreements.",
       "responsible_role": "maintainer",
       "status": "planned"
     },

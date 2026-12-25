@@ -19,9 +19,9 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
 
   How they are built:
   - Every row comes from the record, so the outputs cannot disagree with the results.
-  - A control is excluded only for the reason the record gives. One waiting on an answer shows as "decision needed".
-  - Each clause gets one result: Met, Partial, Missing, Needs a person or Not applicable. Inconclusive evidence is never Met. A clause only a person can judge is Met only when a person's attested answer is behind it.
-  - The first page states the edition, the scope, the record and the limits. The outputs never say "compliant" or "certified".
+  - A control is excluded only for the reason the record gives. A control that applies but whose Baseline controls are scoped out stays applicable and shows as not tested here. One waiting on an answer shows as "decision needed". A status the tool does not know is refused, never skipped.
+  - Each clause gets one result: Met, Partial, Missing, Needs a person or Not applicable. Inconclusive evidence is never Met, an accepted deviation is never Met, and a clause only a person can judge is Met only when a person's attested answer is behind it. ISO 27001 allows no clause from 4 to 10 to be excluded, so none is ever Not applicable there.
+  - The first page states the edition, the scope, the record and the limits. Baseline's own wording never says "compliant" or "certified".
   - The workbook is built with the standard library and is the same bytes from the same record.
 - **A shared management-system layer.** `catalog/management-system-clauses.json` records the evidence for clauses 4 to 10 once, then judges it separately for each standard. ISO 27001 is judged today. Other standards that share the structure, such as ISO 9001:2026, can be added without collecting the evidence again, and a security scope or policy is never taken as answering a quality one.
 - **The Foundation's own record** gains implementation statements for the 14 new controls. Most say plainly that the control is not yet evidenced. Its new judgment checks wait on the maintainer's answers.

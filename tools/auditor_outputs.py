@@ -45,7 +45,7 @@ STANDARDS = {"iso_27001": "iso_27001_2022"}
 # Implementation status, from the worst status among the Baseline controls that map the requirement.
 IMPLEMENTED = {
     "satisfied": "Implemented",
-    "deviation-accepted": "Implemented, with an accepted deviation",
+    "deviation-accepted": "Not fully implemented: the risk is accepted (a recorded deviation)",
     "exception": "Not fully implemented: see the risk treatment plan",
     "partial": "Not fully implemented: see the risk treatment plan",
     "awaiting-attestation": "Awaiting the accountable person's attestation",
@@ -58,6 +58,11 @@ SEVERITY = ["exception", "partial", "undetermined", "awaiting-attestation", "no-
 
 
 def worst(statuses):
+    """The worst status among them. A status this tool does not know is refused, never skipped: skipping
+    it could let a failure read as implemented."""
+    unknown = sorted(set(statuses) - set(SEVERITY))
+    if unknown:
+        raise ValueError(f"the record has a status this tool does not know: {', '.join(unknown)}")
     for s in SEVERITY:
         if s in statuses:
             return s
@@ -97,15 +102,19 @@ def soa_rows(artifact: dict, std: str) -> list[dict]:
                 + "; the organization evidences it directly."),
                 excluded_because="", status=IMPLEMENTED["no-check-defined"], status_detail="no-check-defined")
         elif state == "scoped-out":
-            reasons = [(controls.get(c) or {}).get("justification", "") for c in bl]
-            reasons = [f"{c}: {r}" for c, r in zip(bl, reasons) if r]
-            row.update(applicable="No", included_because="",
-                       excluded_because="Every Baseline control that would treat it is declared not applicable. "
-                                        + " ".join(reasons),
-                       status="Excluded", status_detail="not-applicable")
+            # The requirement applies; only the Baseline controls that would test it are scoped out. That is
+            # not an exclusion from the SoA: the organization still answers for it.
+            reasons = [f"{c}: {(controls.get(c) or {}).get('justification', '').strip()}" for c in bl]
+            row.update(applicable="Yes", included_because=(
+                "Applies to this system, but every Baseline control that would test it is declared not applicable "
+                "(" + "; ".join(reasons) + "). Confirm against your risk assessment (BL-RA-02) and evidence it "
+                "directly."), excluded_because="", status="Not tested here: its Baseline controls are scoped out",
+                status_detail="scoped-out")
         elif state == "not-applicable":
-            row.update(applicable="No", included_because="",
-                       excluded_because=d.get("why") or "The applicability rules say it does not apply to this system.",
+            why = (d.get("why") or "").strip()
+            if not why:
+                raise ValueError(f"{rid}: the record says it does not apply but gives no reason")
+            row.update(applicable="No", included_because="", excluded_because=why,
                        status="Excluded", status_detail="not-applicable")
         elif state == "question":
             row.update(applicable="Decision needed", included_because="", excluded_because="",
@@ -138,14 +147,20 @@ NEXT_STEP = {
 }
 
 
-def clause_result(rows_controls: list[dict], needs_a_person: bool):
+def clause_result(rows_controls: list[dict], needs_a_person: bool, may_be_excluded: bool = False):
     """(result, gap) for one clause, from the Baseline controls whose results give its evidence. Inconclusive is
     never Met, and a clause only a person can judge is Met only when a person's attested answer is behind it."""
     if not rows_controls:
-        return "Missing", "This record holds no evidence for it."
+        return "Missing", ("This record holds no evidence for it, and only a person can judge it." if needs_a_person
+                           else "This record holds no evidence for it.")
     statuses = [c["status_detail"] for c in rows_controls]
+    worst(statuses)   # refuses a status this tool does not know
     if all(s == "not-applicable" for s in statuses):
-        return "Not applicable", " ".join(f"{c['id']}: {c.get('justification', '')}" for c in rows_controls)
+        reasons = " ".join(f"{c['id']}: {c.get('justification', '').strip()}" for c in rows_controls)
+        if not may_be_excluded:
+            return "Missing", ("This clause cannot be excluded, but every Baseline control behind it is declared "
+                               "not applicable (" + reasons + "). Evidence it directly.")
+        return "Not applicable", reasons
     live = [c for c in rows_controls if c["status_detail"] != "not-applicable"]
     w = worst([c["status_detail"] for c in live])
     named = lambda pick: ", ".join(c["id"] for c in live if c["status_detail"] in pick)
@@ -175,7 +190,8 @@ def clause_rows(artifact: dict, standard: str = "iso_27001") -> list[dict]:
         ev = c.get("evidence") or {}
         bl = ev.get("baseline", []) if judged.get("uses_shared_evidence") else []
         present = [controls[x] for x in bl if x in controls]
-        result, gap = clause_result(present, judged.get("needs_a_person", False))
+        result, gap = clause_result(present, judged.get("needs_a_person", False),
+                                    judged.get("may_be_excluded", False))
         if len(present) < len(bl):
             result, gap = "Missing", "A Baseline control it names is not in this record: " + ", ".join(
                 x for x in bl if x not in controls) + "."
@@ -189,7 +205,7 @@ def clause_rows(artifact: dict, standard: str = "iso_27001") -> list[dict]:
 
 
 def _md(s) -> str:
-    return str(s).replace("|", "\\|").replace("\n", " ")
+    return _clean(s).replace("|", "\\|").replace("\n", " ")
 
 
 def markdown(artifact, rows, plan, clauses) -> str:
@@ -254,9 +270,17 @@ def _col(i: int) -> str:
     return s
 
 
+CELL_MAX = 32767   # Excel's limit on the characters in one cell
+
+
 def _clean(v) -> str:
-    # XML 1.0 cannot carry most control characters; a cell must never break the file.
-    return "".join(ch for ch in str(v) if ch in "\t\n\r" or ord(ch) >= 32)
+    """Text XML 1.0 can carry, and Excel can hold: no control characters, lone surrogates or U+FFFE/U+FFFF,
+    and at most CELL_MAX characters. A cell must never break the file."""
+    text = "".join(ch for ch in str(v) if (ch in "\t\n\r" or 32 <= ord(ch) < 0xD800
+                                           or 0xE000 <= ord(ch) < 0xFFFE or ord(ch) >= 0x10000))
+    if len(text) > CELL_MAX:
+        text = text[:CELL_MAX - 30] + " [cut: longer than a cell]"
+    return text
 
 
 def _sheet(header, data, widths) -> str:

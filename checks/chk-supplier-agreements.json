@@ -5,7 +5,7 @@
   "controls": [
     "BL-SR-01"
   ],
-  "question": "For every supplier that stores, processes or transmits the system's information or provides a service it depends on (including contractors' staff): does a signed agreement state their security obligations, including for health information a business associate agreement that also binds their subcontractors; and is each supplier's security, performance and changes reviewed at least yearly?",
+  "question": "For every supplier that stores, processes or transmits the system's information or provides a service it depends on (including contractors' staff): does a signed agreement state their security obligations, including for health information a business associate agreement that also binds their subcontractors; does it require them to tell you when their staff with access transfer or leave; and is each supplier's security, performance and changes reviewed at least yearly?",
   "evidence": {
     "expect": "The supplier list, each agreement's security clauses (and business associate agreement where needed), and the date and outcome of each supplier's last review.",
     "cite": "record"

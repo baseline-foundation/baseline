@@ -470,8 +470,11 @@ an Excel workbook (`iso_27001-statement-of-applicability.md` and `.xlsx`):
 - **Statement of Applicability (clause 6.1.3 d).** It has a row for each of the 93 Annex A
   controls. Each row says whether the control applies, why it is included or excluded, how far
   it is implemented, which Baseline controls and evidence stand behind it, and your own
-  implementation statements. A control is excluded only for a reason the record gives. A
-  control whose applicability waits on one of your answers shows as "decision needed".
+  implementation statements.
+  - A control is excluded only for the reason the record gives.
+  - A control that applies, but whose Baseline controls you have scoped out, stays applicable
+    and shows as not tested here.
+  - A control whose applicability waits on one of your answers shows as "decision needed".
 - **Risk treatment plan (clause 6.1.3 e).** Your open findings, each with the Annex A
   controls it treats.
 - **Management-system clauses 4 to 10.** Each clause gets one result:
@@ -479,19 +482,22 @@ an Excel workbook (`iso_27001-statement-of-applicability.md` and `.xlsx`):
   - Partial: some evidence, with the gap named.
   - Missing: no evidence in this record.
   - Needs a person: a judgment software cannot make, not yet made.
-  - Not applicable: only with your reason.
+  - Not applicable: only with your reason, and never for ISO 27001, which allows no clause from
+    4 to 10 to be excluded.
 
   Inconclusive evidence is never Met. A clause only a person can judge, such as leadership
   or management review, is Met only when a person's attested answer is behind it.
 
 These files are drafts for you to adopt. They are generated from the record, so they cannot
-disagree with it. They do not certify anything, and they never say "compliant": only an
-accredited certification body can certify. The justification for including a control is
+disagree with it. They do not certify anything, and Baseline's own wording in them never says "compliant" or
+"certified": only an accredited certification body can certify. The justification for including a control is
 yours to give from your own risk assessment, which BL-RA-02 asks for. The clause evidence is
 recorded once (`catalog/management-system-clauses.json`) and judged separately for each
 standard, so that other management-system standards can be added without collecting it
 again. An example is at
 [`examples/iso_27001-statement-of-applicability.md`](examples/iso_27001-statement-of-applicability.md).
+Its workbook is not published, because the site's deploy refuses zip-format files; run the
+command above to make your own.
 
 ## 8. Claiming a tier
 
