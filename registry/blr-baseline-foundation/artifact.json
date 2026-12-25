@@ -1,7 +1,7 @@
 {
   "baseline": {
     "protocol_version": "0.4.0",
-    "crosswalk_version": "0.5.0",
+    "crosswalk_version": "0.6.0",
     "crosswalk_status": "seed",
     "tier": "attested",
     "oscal_target": "1.2.3"
@@ -9,7 +9,7 @@
   "subject": {
     "name": "baseline",
     "repository": "https://github.com/baseline-foundation/baseline",
-    "commit": "a36f65bed99c0a8799b9f242d5b8d352d8d62b78",
+    "commit": "56074af8ed306a4bb813ed65df2e19714cb658a9",
     "boundary": "The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from.",
     "output_paths": [],
     "components": [
@@ -47,14 +47,14 @@
     }
   },
   "run": {
-    "started": "2026-12-25T00:27:19+00:00",
-    "finished": "2026-12-25T00:27:23+00:00",
+    "started": "2026-12-25T11:20:34+00:00",
+    "finished": "2026-12-25T11:20:38+00:00",
     "period_start": "",
     "coverage": "point-in-time",
     "previous_artifact": {
       "path": "registry/blr-baseline-foundation/artifact.json",
-      "sha256": "687988e3c82e02ee7fc02fe828202d178ac3f8d50fccde5ea5941c21d822b2f8",
-      "run_finished": "2026-12-24T21:46:30+00:00",
+      "sha256": "e94da0f1fea2acf3bdd9e1ddd015d6a8b20ecba229ae7e2df3bd067b8df73623",
+      "run_finished": "2026-12-25T00:27:23+00:00",
       "note": "used"
     },
     "executor": {
@@ -101,7 +101,7 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-25T00:27:19+00:00",
+          "collected": "2026-12-25T11:20:34+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "yes",
@@ -147,7 +147,7 @@
               "collected_on": "2026-12-24"
             }
           ],
-          "collected": "2026-12-25T00:27:19+00:00",
+          "collected": "2026-12-25T11:20:34+00:00",
           "attester_shown_as": "role",
           "attester_kind": "human",
           "answer": "yes",
@@ -247,10 +247,10 @@
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/ai_inventory_present.sh\"",
           "exit_code": 1,
-          "stdout": "FAIL: this system uses AI (a client library, or what discovery found) but tracks no inventory of what\nit runs, for what purpose, and who owns it. Expected ai-inventory.json|yaml or\nai/inventory.*. Referenced in:\ncommit a36f65b (author): AI agents at work, found by discovery\ncommit c680955 (author): AI agents at work, found by discovery\ncommit da43557 (author): AI agents at work, found by discovery",
+          "stdout": "FAIL: this system uses AI (a client library, or what discovery found) but tracks no inventory of what\nit runs, for what purpose, and who owns it. Expected ai-inventory.json|yaml or\nai/inventory.*. Referenced in:\ncommit 56074af (author): AI agents at work, found by discovery\ncommit 31e94bf (author): AI agents at work, found by discovery\ncommit 07a68d6 (author): AI agents at work, found by discovery",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:19+00:00",
+          "collected": "2026-12-25T11:20:34+00:00",
           "id": "E-005"
         }
       ],
@@ -278,10 +278,10 @@
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh\"",
           "exit_code": 0,
-          "stdout": "PASS: no AI provider credentials in 177 tracked file(s) searched; 20 binary, 1 empty, 25 skipped by rule, 0 submodule(s) not searched",
+          "stdout": "PASS: no AI provider credentials in 192 tracked file(s) searched; 20 binary, 1 empty, 25 skipped by rule, 0 submodule(s) not searched",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:19+00:00",
+          "collected": "2026-12-25T11:20:35+00:00",
           "id": "E-006"
         }
       ],
@@ -333,10 +333,10 @@
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/assessment_current.sh\"",
           "exit_code": 0,
-          "stdout": "PASS: assessed 0 day(s) ago (registry/blr-baseline-foundation/artifact.json, committed); 9 open finding(s), each with an owner and a due date not yet passed (or an unexpired, accepted deviation)",
+          "stdout": "PASS: assessed 0 day(s) ago (registry/blr-baseline-foundation/artifact.json, committed); 10 open finding(s), each with an owner and a due date not yet passed (or an unexpired, accepted deviation)",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:20+00:00",
+          "collected": "2026-12-25T11:20:35+00:00",
           "id": "E-008"
         }
       ],
@@ -366,12 +366,42 @@
           "stdout": "PASS: structured event fields present (actor/action/time) in:\nCHANGELOG.md\nchecks/chk-audit-logging-configured.json\ntools/checks/audit_logging_configured.sh",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:20+00:00",
+          "collected": "2026-12-25T11:20:35+00:00",
           "id": "E-009"
         }
       ],
       "evidence_ids": [
         "E-009"
+      ]
+    },
+    {
+      "id": "chk-auth-hardening",
+      "kind": "deterministic",
+      "status": "fail",
+      "deviations": [],
+      "title": "Sign-in resists guessing and replay, and failed sign-ins are watched",
+      "controls": [
+        "BL-IA-03"
+      ],
+      "severity": "high",
+      "method": "Test",
+      "evidenced_by_attestation": false,
+      "out_of_band": null,
+      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test, and either where: repository with proof {path, contains} (a committed, unchanged file that contains that text), or where naming the system, checked_on (a date within 366 days, not in the future) and evidence (committed files or https addresses). A setting that does not apply is declared in not_applicable with a reason of at least 20 characters, or is ruled out by discovery's facts. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "evidence": [
+        {
+          "type": "command-output",
+          "command": "bash \"$BASELINE_HOME/tools/checks/auth_hardening.sh\"",
+          "exit_code": 1,
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-IA-03's settings are set\n  needed: auth.lockout_attempts: Failed sign-in attempts allowed before the account is locked or slowed down.\n  needed: auth.failed_logins_monitored: Failed sign-ins are recorded and someone is alerted to, or reviews, unusual patterns.\n  needed: auth.feedback_obscured: Sign-in screens hide what is typed in the password field and do not say which part of a failed sign-in was wrong.\n  needed: auth.reauthentication: People must sign in again for sensitive actions (changing security settings, deleting, granting access) or after a session ends.\n  needed: auth.replay_resistant: Sign-in cannot be replayed: credentials travel only over TLS, and second factors are one-time codes, push approvals or security keys.",
+          "stderr": "",
+          "redacted": true,
+          "collected": "2026-12-25T11:20:35+00:00",
+          "id": "E-010"
+        }
+      ],
+      "evidence_ids": [
+        "E-010"
       ]
     },
     {
@@ -393,11 +423,11 @@
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/authorization_enforced.sh\"",
           "exit_code": 2,
-          "stdout": "INCONCLUSIVE: no policy artifact found, so this check cannot establish that\nauthorization is enforced rather than merely mentioned.\n\nAuthorization calls appear here \u2014 a reviewer can confirm in a minute whether these\nsit on the request path or are incidental:\n  examples/example-artifact.json:438:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorization is enforced r\n  registry/blr-baseline-foundation/artifact.json:396:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorizati\n  registry/blr-baseline-foundation/finding-dates-restored-2026-12-20.json:333:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot es\n  tools/checks/authorization_enforced.sh:48:layer=$(baseline_search \"$files\" -rInE '\\b(require_role|has_permission|can_access|pre_?authorize|authorize!?\\(|check_p\n\nDenial paths referenced here:\n  CHANGELOG.md:745:  - probes every file git tracks under `tools/` and `.github/`, counts only HTTP 403,\n  DEPLOY.md:83:   and `DEPLOY.md`, is confirmed *absent* \u2014 only 403, 404 or 410 count, and \"could not\n  brand/baseline-verified-attested-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-attested-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\"80.0\" height=\"8\n  brand/baseline-verified-attested-on-dark-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-attested-on-dark-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\n  brand/baseline-verified-certified-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-certified-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\"80.0\" height=\n  brand/baseline-verified-certified-on-dark-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-certified-on-dark-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" widt\n  examples/example-artifact.json:438:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorization is enforced r\n  registry/blr-baseline-foundation/artifact.json:396:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorizati\n  registry/blr-baseline-foundation/finding-dates-restored-2026-12-20.json:333:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot es\n  tools/checks/authorization_enforced.sh:51:denials=$(baseline_search \"$files\" -rInE '\\b(403|forbidden|unauthoriz|permission_?denied|access_denied)\\b') \\\n  tools/selftest_deploy.py:402:        # 2e. Absence means 403/404/410 and nothing else, for every tracked tools/ file, and a\n  tools/selftest_deploy.py:455:            notes.append(\"verifier: anything but 403/404/410 is not absent; every tracked \"\n\nTo close this on the record: express authorization as policy (OPA, Casbin, Cerbos,\nOso) so it can be tested, or attest to it at attestations/chk-authorization-enforced.json\nciting the review that confirmed it.",
+          "stdout": "INCONCLUSIVE: no policy artifact found, so this check cannot establish that\nauthorization is enforced rather than merely mentioned.\n\nAuthorization calls appear here \u2014 a reviewer can confirm in a minute whether these\nsit on the request path or are incidental:\n  examples/example-artifact.json:468:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorization is enforced r\n  registry/blr-baseline-foundation/artifact.json:396:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorizati\n  registry/blr-baseline-foundation/finding-dates-restored-2026-12-20.json:333:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot es\n  tools/checks/authorization_enforced.sh:48:layer=$(baseline_search \"$files\" -rInE '\\b(require_role|has_permission|can_access|pre_?authorize|authorize!?\\(|check_p\n\nDenial paths referenced here:\n  CHANGELOG.md:787:  - probes every file git tracks under `tools/` and `.github/`, counts only HTTP 403,\n  DEPLOY.md:83:   and `DEPLOY.md`, is confirmed *absent* \u2014 only 403, 404 or 410 count, and \"could not\n  brand/baseline-verified-attested-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-attested-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\"80.0\" height=\"8\n  brand/baseline-verified-attested-on-dark-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-attested-on-dark-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\n  brand/baseline-verified-certified-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-certified-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" width=\"80.0\" height=\n  brand/baseline-verified-certified-on-dark-lockup.svg:3:  <defs><mask id=\"g-baseline-verified-certified-on-dark-lk\" maskUnits=\"userSpaceOnUse\" x=\"-4\" y=\"-4\" widt\n  examples/example-artifact.json:468:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorization is enforced r\n  registry/blr-baseline-foundation/artifact.json:396:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot establish that\\nauthorizati\n  registry/blr-baseline-foundation/finding-dates-restored-2026-12-20.json:333:          \"stdout\": \"INCONCLUSIVE: no policy artifact found, so this check cannot es\n  tools/checks/authorization_enforced.sh:51:denials=$(baseline_search \"$files\" -rInE '\\b(403|forbidden|unauthoriz|permission_?denied|access_denied)\\b') \\\n  tools/selftest_deploy.py:402:        # 2e. Absence means 403/404/410 and nothing else, for every tracked tools/ file, and a\n  tools/selftest_deploy.py:455:            notes.append(\"verifier: anything but 403/404/410 is not absent; every tracked \"\n\nTo close this on the record: express authorization as policy (OPA, Casbin, Cerbos,\nOso) so it can be tested, or attest to it at attestations/chk-authorization-enforced.json\nciting the review that confirmed it.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:20+00:00",
-          "id": "E-010"
+          "collected": "2026-12-25T11:20:36+00:00",
+          "id": "E-011"
         },
         {
           "type": "attestation",
@@ -409,23 +439,53 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-25T00:27:20+00:00",
+          "collected": "2026-12-25T11:20:36+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "yes",
           "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-          "id": "E-011"
+          "id": "E-012"
         }
       ],
       "evidence_ids": [
-        "E-010",
-        "E-011"
+        "E-011",
+        "E-012"
       ],
       "attested_answer": "yes",
       "attester_shown_as": "role",
       "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
       "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
       "attested_on": "2026-12-11"
+    },
+    {
+      "id": "chk-boundary-protection",
+      "kind": "deterministic",
+      "status": "fail",
+      "deviations": [],
+      "title": "No administrative interface is open to the internet, and workloads are isolated",
+      "controls": [
+        "BL-SC-03"
+      ],
+      "severity": "high",
+      "method": "Test",
+      "evidenced_by_attestation": false,
+      "out_of_band": null,
+      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test, and either where: repository with proof {path, contains} (a committed, unchanged file that contains that text), or where naming the system, checked_on (a date within 366 days, not in the future) and evidence (committed files or https addresses). A setting that does not apply is declared in not_applicable with a reason of at least 20 characters, or is ruled out by discovery's facts. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "evidence": [
+        {
+          "type": "command-output",
+          "command": "bash \"$BASELINE_HOME/tools/checks/boundary_protection.sh\"",
+          "exit_code": 1,
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-SC-03's settings are set\n  needed: network.admin_not_public: No administrative interface (SSH, RDP, database or panel ports) accepts connections from the whole internet; administration goes through the provider's authenticated console, a VPN or an allow-list.\n  needed: network.deny_by_default: Inbound traffic is denied unless a rule allows it.\n  needed: network.admin_separated: Administration is separate from what users reach: a different interface, host or path, not reachable through the user-facing service.\n  needed: network.isolation: How the system is kept apart from other customers' workloads and its processes from each other.\n  needed: network.services_secured: The network services the system relies on (hosting, DNS, CDN) are covered by the provider's stated security commitments, and those commitments were read.\n  needed: network.clearinghouse_isolated: A health care clearinghouse within the organization is kept apart, with its electronic protected health information, so that the rest of the organization cannot reach that information.",
+          "stderr": "",
+          "redacted": true,
+          "collected": "2026-12-25T11:20:36+00:00",
+          "id": "E-013"
+        }
+      ],
+      "evidence_ids": [
+        "E-013"
+      ]
     },
     {
       "id": "chk-branch-protection",
@@ -449,8 +509,8 @@
           "stdout": "INCONCLUSIVE: host API unreachable",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:20+00:00",
-          "id": "E-012"
+          "collected": "2026-12-25T11:20:36+00:00",
+          "id": "E-014"
         },
         {
           "type": "attestation",
@@ -462,17 +522,17 @@
               "collected_on": "2026-12-12"
             }
           ],
-          "collected": "2026-12-25T00:27:20+00:00",
+          "collected": "2026-12-25T11:20:36+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "no",
           "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-          "id": "E-013"
+          "id": "E-015"
         }
       ],
       "evidence_ids": [
-        "E-012",
-        "E-013"
+        "E-014",
+        "E-015"
       ],
       "attested_answer": "no",
       "attester_shown_as": "role",
@@ -499,15 +559,15 @@
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/code_analysis.sh\"",
           "exit_code": 0,
-          "stdout": "PASS: code analysed by Bandit, ShellCheck; results at evidence/code-analysis.sarif.json: 0 open finding(s), 176 suppressed, each with a justification\n(open findings are remediated under BL-SI-01; the report's age is checked by the validator)",
+          "stdout": "PASS: code analysed by Bandit, ShellCheck; results at evidence/code-analysis.sarif.json: 0 open finding(s), 186 suppressed, each with a justification\n(open findings are remediated under BL-SI-01; the report's age is checked by the validator)",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:20+00:00",
-          "id": "E-014"
+          "collected": "2026-12-25T11:20:36+00:00",
+          "id": "E-016"
         }
       ],
       "evidence_ids": [
-        "E-014"
+        "E-016"
       ],
       "evidence_freshness": {
         "path": "evidence/code-analysis.sarif.json",
@@ -539,12 +599,12 @@
           "stdout": "FAIL: no heartbeat record at evidence/control-heartbeats.json, so nothing shows the automated controls are still running",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:20+00:00",
-          "id": "E-015"
+          "collected": "2026-12-25T11:20:36+00:00",
+          "id": "E-017"
         }
       ],
       "evidence_ids": [
-        "E-015"
+        "E-017"
       ]
     },
     {
@@ -569,12 +629,12 @@
           "stdout": "INCONCLUSIVE: no training, fine-tuning or dataset artefacts are tracked here.\nA system that calls a hosted model, or loads data from outside the repository,\nlooks exactly like one that uses no data at all. If no data feeds a model in\nscope, record that in baseline-scope.json under not_applicable with a\njustification \u2014 this check cannot make that determination for you.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:21+00:00",
-          "id": "E-016"
+          "collected": "2026-12-25T11:20:36+00:00",
+          "id": "E-018"
         }
       ],
       "evidence_ids": [
-        "E-016"
+        "E-018"
       ]
     },
     {
@@ -599,12 +659,12 @@
           "stdout": "PASS: no dependency manifest, no remotely loaded script or stylesheet, no vendored\nlibrary and no native project file. Nothing third-party enters this system, so\nthere is no component inventory to pin and no transitive surface to scan.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:21+00:00",
-          "id": "E-017"
+          "collected": "2026-12-25T11:20:36+00:00",
+          "id": "E-019"
         }
       ],
       "evidence_ids": [
-        "E-017"
+        "E-019"
       ],
       "evidence_freshness": {
         "path": "evidence/dependency-scan.json",
@@ -635,12 +695,12 @@
           "stdout": "INCONCLUSIVE: no datastore or bucket is declared in the tracked infrastructure.\nThat is not the same as the system holding no data at rest \u2014 a managed database\nprovisioned outside this repository looks identical from here. If the control\ngenuinely does not apply, say so in baseline-scope.json under not_applicable with\na justification; if it does, point this check at the infrastructure that declares\nthe store, or attest to the encryption configuration.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:21+00:00",
-          "id": "E-018"
+          "collected": "2026-12-25T11:20:36+00:00",
+          "id": "E-020"
         }
       ],
       "evidence_ids": [
-        "E-018"
+        "E-020"
       ]
     },
     {
@@ -673,16 +733,16 @@
               "collected_on": "2026-12-24"
             }
           ],
-          "collected": "2026-12-25T00:27:21+00:00",
+          "collected": "2026-12-25T11:20:36+00:00",
           "attester_shown_as": "role",
           "attester_kind": "human",
           "answer": "no",
           "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-          "id": "E-019"
+          "id": "E-021"
         }
       ],
       "evidence_ids": [
-        "E-019"
+        "E-021"
       ],
       "attested_answer": "no",
       "attester_shown_as": "role",
@@ -712,12 +772,12 @@
           "stdout": "INCONCLUSIVE: no AI client library found in tracked source, so this check has\nnothing to inspect. If the system genuinely uses no model or AI service, scope the\ncontrol out in baseline-scope.json under not_applicable, with a justification \u2014 a\ncheck cannot make that call for you.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:21+00:00",
-          "id": "E-020"
+          "collected": "2026-12-25T11:20:36+00:00",
+          "id": "E-022"
         }
       ],
       "evidence_ids": [
-        "E-020"
+        "E-022"
       ]
     },
     {
@@ -742,12 +802,12 @@
           "stdout": "PASS: the system's configuration is declared and version controlled:\n  .github/workflows/deploy.yml",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:21+00:00",
-          "id": "E-021"
+          "collected": "2026-12-25T11:20:36+00:00",
+          "id": "E-023"
         }
       ],
       "evidence_ids": [
-        "E-021"
+        "E-023"
       ],
       "supersedes": {
         "attested_on": "2026-12-11",
@@ -758,6 +818,36 @@
         "attestation_used": false,
         "current_answer": "yes"
       }
+    },
+    {
+      "id": "chk-identifiers",
+      "kind": "deterministic",
+      "status": "fail",
+      "deviations": [],
+      "title": "Every person has their own account, and authenticators are managed",
+      "controls": [
+        "BL-IA-04"
+      ],
+      "severity": "high",
+      "method": "Test",
+      "evidenced_by_attestation": false,
+      "out_of_band": null,
+      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test, and either where: repository with proof {path, contains} (a committed, unchanged file that contains that text), or where naming the system, checked_on (a date within 366 days, not in the future) and evidence (committed files or https addresses). A setting that does not apply is declared in not_applicable with a reason of at least 20 characters, or is ruled out by discovery's facts. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "evidence": [
+        {
+          "type": "command-output",
+          "command": "bash \"$BASELINE_HOME/tools/checks/identifiers.sh\"",
+          "exit_code": 1,
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-IA-04's settings are set\n  needed: ids.unique_per_person: Every person who reaches the system has their own account; none are shared.\n  needed: ids.inactive_disabled_days: Days without use after which an account is disabled (or reviewed and disabled).\n  needed: ids.devices_authenticated: Devices are identified before they connect to the system's administration (registered keys, managed devices, or a provider's device verification).\n  needed: ids.password_min_length: The shortest password accepted where passwords are used (0 if no passwords are used: keys or single sign-on only).\n  needed: ids.default_credentials_changed: Default and initial passwords and keys are changed before use, and authenticators are replaced when compromised.",
+          "stderr": "",
+          "redacted": true,
+          "collected": "2026-12-25T11:20:37+00:00",
+          "id": "E-024"
+        }
+      ],
+      "evidence_ids": [
+        "E-024"
+      ]
     },
     {
       "id": "chk-independent-review",
@@ -784,16 +874,16 @@
               "collected_on": "2026-12-24"
             }
           ],
-          "collected": "2026-12-25T00:27:21+00:00",
+          "collected": "2026-12-25T11:20:37+00:00",
           "attester_shown_as": "role",
           "attester_kind": "human",
           "answer": "no",
           "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-          "id": "E-022"
+          "id": "E-025"
         }
       ],
       "evidence_ids": [
-        "E-022"
+        "E-025"
       ],
       "attested_answer": "no",
       "attester_shown_as": "role",
@@ -826,16 +916,16 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-25T00:27:21+00:00",
+          "collected": "2026-12-25T11:20:37+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "no",
           "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-          "id": "E-023"
+          "id": "E-026"
         }
       ],
       "evidence_ids": [
-        "E-023"
+        "E-026"
       ],
       "attested_answer": "no",
       "attester_shown_as": "role",
@@ -865,12 +955,42 @@
           "stdout": "INCONCLUSIVE: no infrastructure declarations are tracked here, so there is no\ndeclared service or port surface to inspect. A system provisioned elsewhere and a\nsystem with nothing exposed look identical from here. Point the check at the\nrepository holding the declarations, attest to the surface, or scope the control\nout in baseline-scope.json with a justification.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:21+00:00",
-          "id": "E-024"
+          "collected": "2026-12-25T11:20:37+00:00",
+          "id": "E-027"
         }
       ],
       "evidence_ids": [
-        "E-024"
+        "E-027"
+      ]
+    },
+    {
+      "id": "chk-log-protection",
+      "kind": "deterministic",
+      "status": "fail",
+      "deviations": [],
+      "title": "Security logs are kept long enough, protected from change and correctly timed",
+      "controls": [
+        "BL-AU-03"
+      ],
+      "severity": "moderate",
+      "method": "Test",
+      "evidenced_by_attestation": false,
+      "out_of_band": null,
+      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test, and either where: repository with proof {path, contains} (a committed, unchanged file that contains that text), or where naming the system, checked_on (a date within 366 days, not in the future) and evidence (committed files or https addresses). A setting that does not apply is declared in not_applicable with a reason of at least 20 characters, or is ruled out by discovery's facts. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "evidence": [
+        {
+          "type": "command-output",
+          "command": "bash \"$BASELINE_HOME/tools/checks/log_protection.sh\"",
+          "exit_code": 1,
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-AU-03's settings are set\n  needed: logs.retention_days: How many days security logs are kept before they may be deleted (0 means kept indefinitely).\n  needed: logs.capacity: How log storage is kept from running out: the provider manages it, or storage is monitored and alerts before it fills.\n  needed: logs.protection: How logs are protected from being changed or deleted.\n  needed: logs.time_source: Where log times come from: a synchronized clock (NTP or the provider's), recorded in UTC or with an offset.",
+          "stderr": "",
+          "redacted": true,
+          "collected": "2026-12-25T11:20:37+00:00",
+          "id": "E-028"
+        }
+      ],
+      "evidence_ids": [
+        "E-028"
       ]
     },
     {
@@ -898,16 +1018,16 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-25T00:27:21+00:00",
+          "collected": "2026-12-25T11:20:37+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "no",
           "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-          "id": "E-025"
+          "id": "E-029"
         }
       ],
       "evidence_ids": [
-        "E-025"
+        "E-029"
       ],
       "attested_answer": "no",
       "attester_shown_as": "role",
@@ -937,8 +1057,8 @@
           "stdout": "INCONCLUSIVE: no GitHub organization resolved for this repository.\n\nEnforcement lives at the identity provider, not in this repository. If MFA is\nrequired for everyone who can reach the system, record it at\nattestations/chk-mfa-enforced.json citing the provider's policy page or export \u2014\nit is then reported as an assertion you signed, not as something tested here.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:21+00:00",
-          "id": "E-026"
+          "collected": "2026-12-25T11:20:37+00:00",
+          "id": "E-030"
         },
         {
           "type": "attestation",
@@ -950,17 +1070,17 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-25T00:27:21+00:00",
+          "collected": "2026-12-25T11:20:37+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "no",
           "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-          "id": "E-027"
+          "id": "E-031"
         }
       ],
       "evidence_ids": [
-        "E-026",
-        "E-027"
+        "E-030",
+        "E-031"
       ],
       "attested_answer": "no",
       "attester_shown_as": "role",
@@ -990,12 +1110,12 @@
           "stdout": "INCONCLUSIVE: no AI client library is referenced in tracked source, so there is no\nmodel whose version this check could expect to find pinned. If nothing in scope\ncalls a model, scope the control out in baseline-scope.json with a justification.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:22+00:00",
-          "id": "E-028"
+          "collected": "2026-12-25T11:20:37+00:00",
+          "id": "E-032"
         }
       ],
       "evidence_ids": [
-        "E-028"
+        "E-032"
       ]
     },
     {
@@ -1017,15 +1137,15 @@
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh\"",
           "exit_code": 0,
-          "stdout": "PASS: no candidate secrets in 177 tracked file(s) searched; 20 binary, 1 empty, 25 skipped by rule, 0 submodule(s) not searched",
+          "stdout": "PASS: no candidate secrets in 192 tracked file(s) searched; 20 binary, 1 empty, 25 skipped by rule, 0 submodule(s) not searched",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:22+00:00",
-          "id": "E-029"
+          "collected": "2026-12-25T11:20:38+00:00",
+          "id": "E-033"
         }
       ],
       "evidence_ids": [
-        "E-029"
+        "E-033"
       ]
     },
     {
@@ -1063,7 +1183,7 @@
               "collected_on": "2026-12-24"
             }
           ],
-          "collected": "2026-12-25T00:27:22+00:00",
+          "collected": "2026-12-25T11:20:38+00:00",
           "attester_shown_as": "role",
           "attester_kind": "human",
           "answer": "yes",
@@ -1075,11 +1195,11 @@
             "reason": "SECURITY.md now states how security events are recorded and closed, and AI-USE.md is version 1.2. Both cited policies changed, so the attestation is renewed against their current text.",
             "kept_at_found": true
           },
-          "id": "E-030"
+          "id": "E-034"
         }
       ],
       "evidence_ids": [
-        "E-030"
+        "E-034"
       ],
       "attested_answer": "yes",
       "supersedes": {
@@ -1116,12 +1236,12 @@
           "stdout": "FAIL: 12 problem(s) in the policy index:\n  AC: missing; list its policy and procedures, or say why it does not apply\n  AT: missing; list its policy and procedures, or say why it does not apply\n  AU: missing; list its policy and procedures, or say why it does not apply\n  CA: missing; list its policy and procedures, or say why it does not apply\n  CM: missing; list its policy and procedures, or say why it does not apply\n  CP: missing; list its policy and procedures, or say why it does not apply\n  IA: missing; list its policy and procedures, or say why it does not apply\n  PL: missing; list its policy and procedures, or say why it does not apply\n  RA: missing; list its policy and procedures, or say why it does not apply\n  SC: missing; list its policy and procedures, or say why it does not apply\n  SI: missing; list its policy and procedures, or say why it does not apply\n  SR: missing; list its policy and procedures, or say why it does not apply",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:22+00:00",
-          "id": "E-031"
+          "collected": "2026-12-25T11:20:38+00:00",
+          "id": "E-035"
         }
       ],
       "evidence_ids": [
-        "E-031"
+        "E-035"
       ]
     },
     {
@@ -1146,12 +1266,12 @@
           "stdout": "INCONCLUSIVE: no AI client library found in tracked source, so there is no prompt\nto find. Scope the control out in baseline-scope.json if the system uses no model.",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:23+00:00",
-          "id": "E-032"
+          "collected": "2026-12-25T11:20:38+00:00",
+          "id": "E-036"
         }
       ],
       "evidence_ids": [
-        "E-032"
+        "E-036"
       ]
     },
     {
@@ -1184,16 +1304,16 @@
               "collected_on": "2026-12-11"
             }
           ],
-          "collected": "2026-12-25T00:27:23+00:00",
+          "collected": "2026-12-25T11:20:38+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "no",
           "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-          "id": "E-033"
+          "id": "E-037"
         }
       ],
       "evidence_ids": [
-        "E-033"
+        "E-037"
       ],
       "attested_answer": "no",
       "attester_shown_as": "role",
@@ -1231,7 +1351,7 @@
               "collected_on": "2026-12-23"
             }
           ],
-          "collected": "2026-12-25T00:27:23+00:00",
+          "collected": "2026-12-25T11:20:38+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "yes",
@@ -1243,11 +1363,11 @@
             "reason": "The restore procedure was written, tested (self-test gate 16) and rehearsed on 2026-12-23; the rehearsal passed.",
             "kept_at_found": true
           },
-          "id": "E-034"
+          "id": "E-038"
         }
       ],
       "evidence_ids": [
-        "E-034"
+        "E-038"
       ],
       "attested_answer": "yes",
       "supersedes": {
@@ -1284,12 +1404,12 @@
           "stdout": "PASS: 2 security event(s) in evidence/security-events.json: 1 closed by a recorded human in a closer role, with evidence, 1 open within their due dates",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:23+00:00",
-          "id": "E-035"
+          "collected": "2026-12-25T11:20:38+00:00",
+          "id": "E-039"
         }
       ],
       "evidence_ids": [
-        "E-035"
+        "E-039"
       ],
       "evidence_freshness": {
         "path": "evidence/security-events.json",
@@ -1318,15 +1438,45 @@
           "type": "command-output",
           "command": "bash \"$BASELINE_HOME/tools/checks/security_plan_complete.sh\"",
           "exit_code": 0,
-          "stdout": "PASS: the security plan states all 32 controls: 26 with an implementation statement and an owner, 6 scoped out with a reason; boundary, categorization, components and roles are set",
+          "stdout": "PASS: the security plan states all 37 controls: 31 with an implementation statement and an owner, 6 scoped out with a reason; boundary, categorization, components and roles are set",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:23+00:00",
-          "id": "E-036"
+          "collected": "2026-12-25T11:20:38+00:00",
+          "id": "E-040"
         }
       ],
       "evidence_ids": [
-        "E-036"
+        "E-040"
+      ]
+    },
+    {
+      "id": "chk-session-controls",
+      "kind": "deterministic",
+      "status": "fail",
+      "deviations": [],
+      "title": "Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use",
+      "controls": [
+        "BL-AC-06"
+      ],
+      "severity": "moderate",
+      "method": "Test",
+      "evidenced_by_attestation": false,
+      "out_of_band": null,
+      "objective": "evidence/security-settings.json has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test, and either where: repository with proof {path, contains} (a committed, unchanged file that contains that text), or where naming the system, checked_on (a date within 366 days, not in the future) and evidence (committed files or https addresses). A setting that does not apply is declared in not_applicable with a reason of at least 20 characters, or is ruled out by discovery's facts. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+      "evidence": [
+        {
+          "type": "command-output",
+          "command": "bash \"$BASELINE_HOME/tools/checks/session_controls.sh\"",
+          "exit_code": 1,
+          "stdout": "FAIL: no security settings record at evidence/security-settings.json, so nothing shows how BL-AC-06's settings are set\n  needed: session.device_lock_minutes: Minutes of inactivity after which the computers used to administer the system lock.\n  needed: session.idle_timeout_minutes: Minutes of inactivity after which a signed-in session to the system or its administration ends.\n  needed: session.network_disconnect_minutes: Minutes of inactivity after which an administrative network connection (SSH, a VPN, a panel) is dropped.\n  needed: session.use_notice_shown: Before people sign in to the system or its administration, a notice says it is for authorized use and may be monitored and recorded, with any privacy and legal terms that apply. Where only a provider's sign-in is used (a code host, a cloud console), the provider's notice is the one recorded.",
+          "stderr": "",
+          "redacted": true,
+          "collected": "2026-12-25T11:20:38+00:00",
+          "id": "E-041"
+        }
+      ],
+      "evidence_ids": [
+        "E-041"
       ]
     },
     {
@@ -1359,16 +1509,16 @@
               "collected_on": "2026-12-13"
             }
           ],
-          "collected": "2026-12-25T00:27:23+00:00",
+          "collected": "2026-12-25T11:20:38+00:00",
           "attester_shown_as": "role",
           "attester_kind": "not stated",
           "answer": "yes",
           "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-          "id": "E-037"
+          "id": "E-042"
         }
       ],
       "evidence_ids": [
-        "E-037"
+        "E-042"
       ],
       "attested_answer": "yes",
       "attester_shown_as": "role",
@@ -1398,12 +1548,12 @@
           "stdout": "INCONCLUSIVE: thebaselinefoundation.org could not be reached from this workspace \u2014 no TLS conclusion\n  (network egress may be restricted here; run this check from a host that can\n   reach the endpoint, or record the result by attestation)\nINCONCLUSIVE: no endpoint could be tested (1 unreachable or unprobeable)",
           "stderr": "",
           "redacted": true,
-          "collected": "2026-12-25T00:27:23+00:00",
-          "id": "E-038"
+          "collected": "2026-12-25T11:20:38+00:00",
+          "id": "E-043"
         }
       ],
       "evidence_ids": [
-        "E-038"
+        "E-043"
       ]
     }
   ],
@@ -1466,8 +1616,8 @@
         "Examine / Interview (test not executable)"
       ],
       "evidence_ids": [
-        "E-010",
-        "E-011"
+        "E-011",
+        "E-012"
       ],
       "justification": "",
       "implementation": {
@@ -1512,8 +1662,8 @@
         "Examine / Interview (test not executable)"
       ],
       "evidence_ids": [
-        "E-026",
-        "E-027"
+        "E-030",
+        "E-031"
       ],
       "justification": "",
       "implementation": {
@@ -1555,7 +1705,7 @@
         "Test"
       ],
       "evidence_ids": [
-        "E-029",
+        "E-033",
         "E-006"
       ],
       "justification": "",
@@ -1646,7 +1796,7 @@
         "Examine / Interview"
       ],
       "evidence_ids": [
-        "E-025"
+        "E-029"
       ],
       "justification": "",
       "implementation": {
@@ -1690,7 +1840,7 @@
         "Test"
       ],
       "evidence_ids": [
-        "E-015"
+        "E-017"
       ],
       "justification": "",
       "implementation": {
@@ -1730,7 +1880,7 @@
       ],
       "evidence_ids": [
         "E-008",
-        "E-022"
+        "E-025"
       ],
       "justification": "",
       "implementation": {
@@ -1774,7 +1924,7 @@
         "Test"
       ],
       "evidence_ids": [
-        "E-021"
+        "E-023"
       ],
       "justification": "",
       "implementation": {
@@ -1821,8 +1971,8 @@
         "Examine / Interview (test not executable)"
       ],
       "evidence_ids": [
-        "E-012",
-        "E-013"
+        "E-014",
+        "E-015"
       ],
       "justification": "",
       "implementation": {
@@ -1868,7 +2018,7 @@
         "Test"
       ],
       "evidence_ids": [
-        "E-024"
+        "E-027"
       ],
       "justification": "The boundary excludes the hosting account the site is served from, and that account is where this control's subject lives: the services running on the server and the ports it listens on are administered by the hosting provider, not by this project. What is inside the boundary \u2014 static files with no server-side execution and tooling with no third-party runtime dependency \u2014 has no service surface to reduce. Note what this exclusion does not claim: that the server is minimally configured. Nobody here can see that, and saying so would be asserting something we cannot check.",
       "implementation": {
@@ -1913,7 +2063,7 @@
         "Test"
       ],
       "evidence_ids": [
-        "E-038"
+        "E-043"
       ],
       "justification": "",
       "implementation": {
@@ -1960,7 +2110,7 @@
         "Test"
       ],
       "evidence_ids": [
-        "E-018"
+        "E-020"
       ],
       "justification": "",
       "implementation": {
@@ -2007,7 +2157,7 @@
         "Test"
       ],
       "evidence_ids": [
-        "E-017"
+        "E-019"
       ],
       "justification": "",
       "implementation": {
@@ -2051,7 +2201,7 @@
         "Test"
       ],
       "evidence_ids": [
-        "E-014"
+        "E-016"
       ],
       "justification": "",
       "implementation": {
@@ -2093,7 +2243,7 @@
         "Examine / Interview"
       ],
       "evidence_ids": [
-        "E-033"
+        "E-037"
       ],
       "justification": "",
       "implementation": {
@@ -2133,7 +2283,7 @@
         "Examine / Interview"
       ],
       "evidence_ids": [
-        "E-034"
+        "E-038"
       ],
       "justification": "",
       "implementation": {
@@ -2177,7 +2327,7 @@
         "Examine / Interview"
       ],
       "evidence_ids": [
-        "E-023"
+        "E-026"
       ],
       "justification": "",
       "implementation": {
@@ -2223,8 +2373,8 @@
         "Test"
       ],
       "evidence_ids": [
-        "E-035",
-        "E-019"
+        "E-039",
+        "E-021"
       ],
       "justification": "",
       "implementation": {
@@ -2271,7 +2421,7 @@
         "Examine / Interview"
       ],
       "evidence_ids": [
-        "E-030"
+        "E-034"
       ],
       "justification": "",
       "implementation": {
@@ -2316,7 +2466,7 @@
         "Test"
       ],
       "evidence_ids": [
-        "E-031"
+        "E-035"
       ],
       "justification": "",
       "implementation": {
@@ -2367,7 +2517,7 @@
         "Test"
       ],
       "evidence_ids": [
-        "E-036"
+        "E-040"
       ],
       "justification": "",
       "implementation": {
@@ -2446,8 +2596,8 @@
         "Test"
       ],
       "evidence_ids": [
-        "E-028",
-        "E-032"
+        "E-032",
+        "E-036"
       ],
       "justification": "No model, prompt or inference configuration exists in the boundary. The reference tooling is deterministic Python and shell with no model call anywhere in it \u2014 deliberately, so that an adopter can read every line that produces their evidence.",
       "implementation": {},
@@ -2573,7 +2723,7 @@
         "Test"
       ],
       "evidence_ids": [
-        "E-020"
+        "E-022"
       ],
       "justification": "No guardrail exists because no model output is accepted or refused anywhere in the system. Declaring one to satisfy the control would be inventing a control point that does not exist.",
       "implementation": {},
@@ -2659,7 +2809,7 @@
         "Examine / Interview"
       ],
       "evidence_ids": [
-        "E-037"
+        "E-042"
       ],
       "justification": "",
       "implementation": {
@@ -2793,7 +2943,7 @@
         "Test"
       ],
       "evidence_ids": [
-        "E-016"
+        "E-018"
       ],
       "justification": "No training or fine-tuning data exists. Nothing in the boundary trains, tunes or embeds anything.",
       "implementation": {},
@@ -2822,14 +2972,216 @@
           "A.8.12"
         ]
       }
+    },
+    {
+      "id": "BL-AU-03",
+      "title": "Security logs are kept long enough, protected from change and correctly timed",
+      "intent": "Logs survive long enough to investigate what happened, cannot be quietly altered or deleted, carry times from a synchronized clock, and do not run out of room.",
+      "status": "fail",
+      "status_detail": "exception",
+      "verifiability": "deterministic",
+      "checks": [
+        "chk-log-protection"
+      ],
+      "methods": [
+        "Test"
+      ],
+      "evidence_ids": [
+        "E-028"
+      ],
+      "justification": "",
+      "implementation": {
+        "statement": "Planned. The Foundation's logs are kept by GitHub (the organization audit log, 180 days; workflow logs, 90 days) and by the hosting provider. No security settings record exists yet, and 180 days is short of the 365 Baseline asks for; keeping a longer copy is the likely fix.",
+        "responsible_role": "maintainer",
+        "status": "planned"
+      },
+      "maps": {
+        "nist_800_53_r5": [
+          "AU-4",
+          "AU-8",
+          "AU-9",
+          "AU-11"
+        ],
+        "nist_800_171_r3": [
+          "03.03.07",
+          "03.03.08"
+        ],
+        "iso_27001_2022": [
+          "A.5.33",
+          "A.8.17"
+        ],
+        "hipaa_security_rule": [
+          "164.316(b)(2)(i)"
+        ]
+      }
+    },
+    {
+      "id": "BL-SC-03",
+      "title": "No administrative interface is open to the internet, and workloads are isolated",
+      "intent": "Inbound traffic is denied unless allowed, administration is reachable only through an authenticated route, administration is separate from what users reach, and the system is isolated from other workloads.",
+      "status": "fail",
+      "status_detail": "exception",
+      "verifiability": "deterministic",
+      "checks": [
+        "chk-boundary-protection"
+      ],
+      "methods": [
+        "Test"
+      ],
+      "evidence_ids": [
+        "E-013"
+      ],
+      "justification": "",
+      "implementation": {
+        "statement": "Planned. The Foundation runs no network of its own: administration is through GitHub's and the hosting provider's authenticated consoles, and the site is served over HTTPS by the provider. No security settings record exists yet to show this setting by setting.",
+        "responsible_role": "maintainer",
+        "status": "planned"
+      },
+      "maps": {
+        "nist_800_53_r5": [
+          "SC-2",
+          "SC-4",
+          "SC-7",
+          "SC-39"
+        ],
+        "nist_800_171_r3": [
+          "03.13.01",
+          "03.13.04",
+          "03.13.06"
+        ],
+        "iso_27001_2022": [
+          "A.8.20",
+          "A.8.21",
+          "A.8.22"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(4)(ii)(A)"
+        ]
+      }
+    },
+    {
+      "id": "BL-AC-06",
+      "title": "Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use",
+      "intent": "An unattended computer or session cannot be picked up by someone else, and people are told before signing in that the system is for authorized use and may be monitored.",
+      "status": "fail",
+      "status_detail": "exception",
+      "verifiability": "deterministic",
+      "checks": [
+        "chk-session-controls"
+      ],
+      "methods": [
+        "Test"
+      ],
+      "evidence_ids": [
+        "E-041"
+      ],
+      "justification": "",
+      "implementation": {
+        "statement": "Planned. Sessions are GitHub's and the hosting panel's, and administration is from the maintainer's computer. No security settings record exists yet for their idle limits or for a notice of authorized use.",
+        "responsible_role": "maintainer",
+        "status": "planned"
+      },
+      "maps": {
+        "nist_800_53_r5": [
+          "AC-8",
+          "AC-11",
+          "AC-12",
+          "SC-10"
+        ],
+        "nist_800_171_r3": [
+          "03.01.09",
+          "03.01.10",
+          "03.01.11",
+          "03.13.09"
+        ],
+        "hipaa_security_rule": [
+          "164.312(a)(2)(iii)"
+        ]
+      }
+    },
+    {
+      "id": "BL-IA-03",
+      "title": "Sign-in resists guessing and replay, and failed sign-ins are watched",
+      "intent": "Guessing passwords is slowed or stopped, a captured sign-in cannot be replayed, sign-in screens give nothing away, sensitive actions ask for sign-in again, and failed sign-ins are watched.",
+      "status": "fail",
+      "status_detail": "exception",
+      "verifiability": "deterministic",
+      "checks": [
+        "chk-auth-hardening"
+      ],
+      "methods": [
+        "Test"
+      ],
+      "evidence_ids": [
+        "E-010"
+      ],
+      "justification": "",
+      "implementation": {
+        "statement": "Planned. Sign-in is GitHub's and the hosting provider's. Two-factor sign-in is not yet on (finding F-001), so sign-in is not yet replay-resistant; no security settings record exists yet.",
+        "responsible_role": "maintainer",
+        "status": "planned"
+      },
+      "maps": {
+        "nist_800_53_r5": [
+          "AC-7",
+          "IA-6",
+          "IA-11"
+        ],
+        "nist_800_171_r3": [
+          "03.01.08",
+          "03.05.04",
+          "03.05.11"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(5)(ii)(C)"
+        ]
+      }
+    },
+    {
+      "id": "BL-IA-04",
+      "title": "Every person has their own account, and authenticators are managed",
+      "intent": "Actions can be traced to one person: no shared accounts, unused accounts disabled, devices identified before they reach administration, and passwords and keys strong, changed from defaults and replaced when compromised.",
+      "status": "fail",
+      "status_detail": "exception",
+      "verifiability": "deterministic",
+      "checks": [
+        "chk-identifiers"
+      ],
+      "methods": [
+        "Test"
+      ],
+      "evidence_ids": [
+        "E-024"
+      ],
+      "justification": "",
+      "implementation": {
+        "statement": "Planned. One maintainer account, with the AI agent and the deploy account as separate identities. GitHub accepts passwords from eight characters, short of the twelve Baseline asks for; no security settings record exists yet.",
+        "responsible_role": "maintainer",
+        "status": "planned"
+      },
+      "maps": {
+        "nist_800_53_r5": [
+          "IA-3",
+          "IA-4"
+        ],
+        "nist_800_171_r3": [
+          "03.05.01",
+          "03.05.02",
+          "03.05.05",
+          "03.05.12"
+        ],
+        "hipaa_security_rule": [
+          "164.312(a)(2)(i)"
+        ]
+      }
     }
   ],
   "deviations": {},
   "standards": {
     "nist_800_53_r5": {
-      "controls_touched": 32,
+      "controls_touched": 37,
       "pass": 13,
-      "fail": 8,
+      "fail": 13,
       "partial": 2,
       "inconclusive": 2,
       "not_evidenced": 7,
@@ -2851,8 +3203,8 @@
             "BL-AC-02"
           ],
           "evidence_ids": [
-            "E-010",
-            "E-011"
+            "E-011",
+            "E-012"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -2864,8 +3216,8 @@
           ],
           "evidence_ids": [
             "E-006",
-            "E-010",
-            "E-011"
+            "E-011",
+            "E-012"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -2875,8 +3227,8 @@
             "BL-IA-01"
           ],
           "evidence_ids": [
-            "E-026",
-            "E-027"
+            "E-030",
+            "E-031"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -2886,8 +3238,8 @@
             "BL-IA-01"
           ],
           "evidence_ids": [
-            "E-026",
-            "E-027"
+            "E-030",
+            "E-031"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -2899,7 +3251,7 @@
           ],
           "evidence_ids": [
             "E-006",
-            "E-029"
+            "E-033"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -2910,7 +3262,7 @@
           ],
           "evidence_ids": [
             "E-006",
-            "E-029"
+            "E-033"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -2922,7 +3274,7 @@
           ],
           "evidence_ids": [
             "E-009",
-            "E-020"
+            "E-022"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -2934,7 +3286,7 @@
           ],
           "evidence_ids": [
             "E-009",
-            "E-020"
+            "E-022"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -2944,7 +3296,7 @@
             "BL-AU-02"
           ],
           "evidence_ids": [
-            "E-025"
+            "E-029"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -2955,8 +3307,8 @@
             "BL-AI-05"
           ],
           "evidence_ids": [
-            "E-020",
-            "E-025"
+            "E-022",
+            "E-029"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -2966,7 +3318,7 @@
             "BL-CA-01"
           ],
           "evidence_ids": [
-            "E-015"
+            "E-017"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -2977,7 +3329,7 @@
           ],
           "evidence_ids": [
             "E-008",
-            "E-022"
+            "E-025"
           ],
           "status_detail": "partial",
           "status": "Partially satisfied"
@@ -2988,7 +3340,7 @@
           ],
           "evidence_ids": [
             "E-008",
-            "E-022"
+            "E-025"
           ],
           "status_detail": "partial",
           "status": "Partially satisfied"
@@ -2999,7 +3351,7 @@
           ],
           "evidence_ids": [
             "E-008",
-            "E-022"
+            "E-025"
           ],
           "status_detail": "partial",
           "status": "Partially satisfied"
@@ -3009,7 +3361,7 @@
             "BL-CM-01"
           ],
           "evidence_ids": [
-            "E-021"
+            "E-023"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3019,7 +3371,7 @@
             "BL-CM-01"
           ],
           "evidence_ids": [
-            "E-021"
+            "E-023"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3030,10 +3382,10 @@
             "BL-AI-02"
           ],
           "evidence_ids": [
-            "E-012",
-            "E-013",
-            "E-028",
-            "E-032"
+            "E-014",
+            "E-015",
+            "E-032",
+            "E-036"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3046,9 +3398,9 @@
           ],
           "evidence_ids": [
             "E-003",
-            "E-012",
-            "E-013",
-            "E-014"
+            "E-014",
+            "E-015",
+            "E-016"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3059,8 +3411,8 @@
             "BL-AI-07"
           ],
           "evidence_ids": [
-            "E-024",
-            "E-037"
+            "E-027",
+            "E-042"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -3070,7 +3422,7 @@
             "BL-SC-01"
           ],
           "evidence_ids": [
-            "E-038"
+            "E-043"
           ],
           "status_detail": "undetermined",
           "status": "Undetermined (not tested)"
@@ -3080,7 +3432,7 @@
             "BL-SC-01"
           ],
           "evidence_ids": [
-            "E-038"
+            "E-043"
           ],
           "status_detail": "undetermined",
           "status": "Undetermined (not tested)"
@@ -3090,7 +3442,7 @@
             "BL-SC-01"
           ],
           "evidence_ids": [
-            "E-038"
+            "E-043"
           ],
           "status_detail": "undetermined",
           "status": "Undetermined (not tested)"
@@ -3100,7 +3452,7 @@
             "BL-SC-02"
           ],
           "evidence_ids": [
-            "E-018"
+            "E-020"
           ],
           "status_detail": "undetermined",
           "status": "Undetermined (not tested)"
@@ -3110,7 +3462,7 @@
             "BL-SC-02"
           ],
           "evidence_ids": [
-            "E-018"
+            "E-020"
           ],
           "status_detail": "undetermined",
           "status": "Undetermined (not tested)"
@@ -3120,7 +3472,7 @@
             "BL-SC-02"
           ],
           "evidence_ids": [
-            "E-018"
+            "E-020"
           ],
           "status_detail": "undetermined",
           "status": "Undetermined (not tested)"
@@ -3132,7 +3484,7 @@
           ],
           "evidence_ids": [
             "E-003",
-            "E-017"
+            "E-019"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -3144,7 +3496,7 @@
           ],
           "evidence_ids": [
             "E-007",
-            "E-017"
+            "E-019"
           ],
           "status_detail": "awaiting-attestation",
           "status": "Awaiting attestation"
@@ -3154,7 +3506,7 @@
             "BL-SA-01"
           ],
           "evidence_ids": [
-            "E-014"
+            "E-016"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3164,7 +3516,7 @@
             "BL-SI-01"
           ],
           "evidence_ids": [
-            "E-033"
+            "E-037"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3174,7 +3526,7 @@
             "BL-CP-01"
           ],
           "evidence_ids": [
-            "E-034"
+            "E-038"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3184,7 +3536,7 @@
             "BL-CP-01"
           ],
           "evidence_ids": [
-            "E-034"
+            "E-038"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3197,9 +3549,9 @@
           ],
           "evidence_ids": [
             "E-004",
-            "E-019",
-            "E-023",
-            "E-035"
+            "E-021",
+            "E-026",
+            "E-039"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3211,7 +3563,7 @@
           ],
           "evidence_ids": [
             "E-004",
-            "E-023"
+            "E-026"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3221,8 +3573,8 @@
             "BL-IR-02"
           ],
           "evidence_ids": [
-            "E-019",
-            "E-035"
+            "E-021",
+            "E-039"
           ],
           "status_detail": "partial",
           "status": "Partially satisfied"
@@ -3232,7 +3584,7 @@
             "BL-PL-01"
           ],
           "evidence_ids": [
-            "E-030"
+            "E-034"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3242,7 +3594,7 @@
             "BL-PL-01"
           ],
           "evidence_ids": [
-            "E-030"
+            "E-034"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3252,7 +3604,7 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3262,7 +3614,7 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3272,7 +3624,7 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3282,7 +3634,7 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3292,7 +3644,7 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3302,7 +3654,7 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3312,7 +3664,7 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3322,7 +3674,7 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3332,7 +3684,7 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3342,7 +3694,7 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3352,7 +3704,7 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3362,7 +3714,7 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3372,7 +3724,7 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3382,7 +3734,7 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3392,7 +3744,7 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3402,7 +3754,7 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3412,7 +3764,7 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3422,7 +3774,7 @@
             "BL-PL-03"
           ],
           "evidence_ids": [
-            "E-036"
+            "E-040"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3432,7 +3784,7 @@
             "BL-PL-03"
           ],
           "evidence_ids": [
-            "E-036"
+            "E-040"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3442,7 +3794,7 @@
             "BL-PL-03"
           ],
           "evidence_ids": [
-            "E-036"
+            "E-040"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3454,7 +3806,7 @@
           ],
           "evidence_ids": [
             "E-005",
-            "E-037"
+            "E-042"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3466,7 +3818,7 @@
           ],
           "evidence_ids": [
             "E-005",
-            "E-016"
+            "E-018"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3476,8 +3828,8 @@
             "BL-AI-02"
           ],
           "evidence_ids": [
-            "E-028",
-            "E-032"
+            "E-032",
+            "E-036"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -3527,17 +3879,187 @@
             "BL-AI-10"
           ],
           "evidence_ids": [
-            "E-016"
+            "E-018"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
+        },
+        "AU-4": {
+          "baseline_controls": [
+            "BL-AU-03"
+          ],
+          "evidence_ids": [
+            "E-028"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "AU-8": {
+          "baseline_controls": [
+            "BL-AU-03"
+          ],
+          "evidence_ids": [
+            "E-028"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "AU-9": {
+          "baseline_controls": [
+            "BL-AU-03"
+          ],
+          "evidence_ids": [
+            "E-028"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "AU-11": {
+          "baseline_controls": [
+            "BL-AU-03"
+          ],
+          "evidence_ids": [
+            "E-028"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "SC-2": {
+          "baseline_controls": [
+            "BL-SC-03"
+          ],
+          "evidence_ids": [
+            "E-013"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "SC-4": {
+          "baseline_controls": [
+            "BL-SC-03"
+          ],
+          "evidence_ids": [
+            "E-013"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "SC-7": {
+          "baseline_controls": [
+            "BL-SC-03"
+          ],
+          "evidence_ids": [
+            "E-013"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "SC-39": {
+          "baseline_controls": [
+            "BL-SC-03"
+          ],
+          "evidence_ids": [
+            "E-013"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "AC-8": {
+          "baseline_controls": [
+            "BL-AC-06"
+          ],
+          "evidence_ids": [
+            "E-041"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "AC-11": {
+          "baseline_controls": [
+            "BL-AC-06"
+          ],
+          "evidence_ids": [
+            "E-041"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "AC-12": {
+          "baseline_controls": [
+            "BL-AC-06"
+          ],
+          "evidence_ids": [
+            "E-041"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "SC-10": {
+          "baseline_controls": [
+            "BL-AC-06"
+          ],
+          "evidence_ids": [
+            "E-041"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "AC-7": {
+          "baseline_controls": [
+            "BL-IA-03"
+          ],
+          "evidence_ids": [
+            "E-010"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "IA-6": {
+          "baseline_controls": [
+            "BL-IA-03"
+          ],
+          "evidence_ids": [
+            "E-010"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "IA-11": {
+          "baseline_controls": [
+            "BL-IA-03"
+          ],
+          "evidence_ids": [
+            "E-010"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "IA-3": {
+          "baseline_controls": [
+            "BL-IA-04"
+          ],
+          "evidence_ids": [
+            "E-024"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "IA-4": {
+          "baseline_controls": [
+            "BL-IA-04"
+          ],
+          "evidence_ids": [
+            "E-024"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
         }
       }
     },
     "nist_800_171_r3": {
-      "controls_touched": 21,
+      "controls_touched": 26,
       "pass": 9,
-      "fail": 7,
+      "fail": 12,
       "partial": 2,
       "inconclusive": 2,
       "not_evidenced": 1,
@@ -3557,8 +4079,8 @@
             "BL-AC-02"
           ],
           "evidence_ids": [
-            "E-010",
-            "E-011"
+            "E-011",
+            "E-012"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3568,8 +4090,8 @@
             "BL-AC-02"
           ],
           "evidence_ids": [
-            "E-010",
-            "E-011"
+            "E-011",
+            "E-012"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3579,8 +4101,8 @@
             "BL-IA-01"
           ],
           "evidence_ids": [
-            "E-026",
-            "E-027"
+            "E-030",
+            "E-031"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3591,7 +4113,7 @@
           ],
           "evidence_ids": [
             "E-006",
-            "E-029"
+            "E-033"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3621,7 +4143,7 @@
             "BL-AU-02"
           ],
           "evidence_ids": [
-            "E-025"
+            "E-029"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3631,7 +4153,7 @@
             "BL-AU-02"
           ],
           "evidence_ids": [
-            "E-025"
+            "E-029"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3641,7 +4163,7 @@
             "BL-CA-01"
           ],
           "evidence_ids": [
-            "E-015"
+            "E-017"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3652,7 +4174,7 @@
           ],
           "evidence_ids": [
             "E-008",
-            "E-022"
+            "E-025"
           ],
           "status_detail": "partial",
           "status": "Partially satisfied"
@@ -3663,7 +4185,7 @@
           ],
           "evidence_ids": [
             "E-008",
-            "E-022"
+            "E-025"
           ],
           "status_detail": "partial",
           "status": "Partially satisfied"
@@ -3673,7 +4195,7 @@
             "BL-CM-01"
           ],
           "evidence_ids": [
-            "E-021"
+            "E-023"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3683,7 +4205,7 @@
             "BL-CM-01"
           ],
           "evidence_ids": [
-            "E-021"
+            "E-023"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3693,8 +4215,8 @@
             "BL-CM-02"
           ],
           "evidence_ids": [
-            "E-012",
-            "E-013"
+            "E-014",
+            "E-015"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3704,7 +4226,7 @@
             "BL-CM-03"
           ],
           "evidence_ids": [
-            "E-024"
+            "E-027"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -3715,8 +4237,8 @@
             "BL-SC-02"
           ],
           "evidence_ids": [
-            "E-018",
-            "E-038"
+            "E-020",
+            "E-043"
           ],
           "status_detail": "undetermined",
           "status": "Undetermined (not tested)"
@@ -3727,8 +4249,8 @@
             "BL-SC-02"
           ],
           "evidence_ids": [
-            "E-018",
-            "E-038"
+            "E-020",
+            "E-043"
           ],
           "status_detail": "undetermined",
           "status": "Undetermined (not tested)"
@@ -3738,7 +4260,7 @@
             "BL-SC-02"
           ],
           "evidence_ids": [
-            "E-018"
+            "E-020"
           ],
           "status_detail": "undetermined",
           "status": "Undetermined (not tested)"
@@ -3748,7 +4270,7 @@
             "BL-RA-01"
           ],
           "evidence_ids": [
-            "E-017"
+            "E-019"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3758,7 +4280,7 @@
             "BL-SI-01"
           ],
           "evidence_ids": [
-            "E-033"
+            "E-037"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3768,7 +4290,7 @@
             "BL-CP-01"
           ],
           "evidence_ids": [
-            "E-034"
+            "E-038"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3779,9 +4301,9 @@
             "BL-IR-02"
           ],
           "evidence_ids": [
-            "E-019",
-            "E-023",
-            "E-035"
+            "E-021",
+            "E-026",
+            "E-039"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3791,7 +4313,7 @@
             "BL-IR-01"
           ],
           "evidence_ids": [
-            "E-023"
+            "E-026"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3801,8 +4323,8 @@
             "BL-IR-02"
           ],
           "evidence_ids": [
-            "E-019",
-            "E-035"
+            "E-021",
+            "E-039"
           ],
           "status_detail": "partial",
           "status": "Partially satisfied"
@@ -3813,8 +4335,8 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-030",
-            "E-031"
+            "E-034",
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3825,18 +4347,178 @@
             "BL-PL-03"
           ],
           "evidence_ids": [
-            "E-030",
-            "E-036"
+            "E-034",
+            "E-040"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
+        },
+        "03.03.07": {
+          "baseline_controls": [
+            "BL-AU-03"
+          ],
+          "evidence_ids": [
+            "E-028"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "03.03.08": {
+          "baseline_controls": [
+            "BL-AU-03"
+          ],
+          "evidence_ids": [
+            "E-028"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "03.13.01": {
+          "baseline_controls": [
+            "BL-SC-03"
+          ],
+          "evidence_ids": [
+            "E-013"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "03.13.04": {
+          "baseline_controls": [
+            "BL-SC-03"
+          ],
+          "evidence_ids": [
+            "E-013"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "03.13.06": {
+          "baseline_controls": [
+            "BL-SC-03"
+          ],
+          "evidence_ids": [
+            "E-013"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "03.01.09": {
+          "baseline_controls": [
+            "BL-AC-06"
+          ],
+          "evidence_ids": [
+            "E-041"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "03.01.10": {
+          "baseline_controls": [
+            "BL-AC-06"
+          ],
+          "evidence_ids": [
+            "E-041"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "03.01.11": {
+          "baseline_controls": [
+            "BL-AC-06"
+          ],
+          "evidence_ids": [
+            "E-041"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "03.13.09": {
+          "baseline_controls": [
+            "BL-AC-06"
+          ],
+          "evidence_ids": [
+            "E-041"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "03.01.08": {
+          "baseline_controls": [
+            "BL-IA-03"
+          ],
+          "evidence_ids": [
+            "E-010"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "03.05.04": {
+          "baseline_controls": [
+            "BL-IA-03"
+          ],
+          "evidence_ids": [
+            "E-010"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "03.05.11": {
+          "baseline_controls": [
+            "BL-IA-03"
+          ],
+          "evidence_ids": [
+            "E-010"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "03.05.01": {
+          "baseline_controls": [
+            "BL-IA-04"
+          ],
+          "evidence_ids": [
+            "E-024"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "03.05.02": {
+          "baseline_controls": [
+            "BL-IA-04"
+          ],
+          "evidence_ids": [
+            "E-024"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "03.05.05": {
+          "baseline_controls": [
+            "BL-IA-04"
+          ],
+          "evidence_ids": [
+            "E-024"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "03.05.12": {
+          "baseline_controls": [
+            "BL-IA-04"
+          ],
+          "evidence_ids": [
+            "E-024"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
         }
       }
     },
     "iso_27001_2022": {
-      "controls_touched": 29,
+      "controls_touched": 31,
       "pass": 12,
-      "fail": 6,
+      "fail": 8,
       "partial": 2,
       "inconclusive": 2,
       "not_evidenced": 7,
@@ -3866,8 +4548,8 @@
             "BL-AC-02"
           ],
           "evidence_ids": [
-            "E-010",
-            "E-011"
+            "E-011",
+            "E-012"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3877,8 +4559,8 @@
             "BL-AC-02"
           ],
           "evidence_ids": [
-            "E-010",
-            "E-011"
+            "E-011",
+            "E-012"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3888,8 +4570,8 @@
             "BL-AC-02"
           ],
           "evidence_ids": [
-            "E-010",
-            "E-011"
+            "E-011",
+            "E-012"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3899,8 +4581,8 @@
             "BL-IA-01"
           ],
           "evidence_ids": [
-            "E-026",
-            "E-027"
+            "E-030",
+            "E-031"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3912,7 +4594,7 @@
           ],
           "evidence_ids": [
             "E-006",
-            "E-029"
+            "E-033"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3925,9 +4607,9 @@
           ],
           "evidence_ids": [
             "E-006",
-            "E-018",
-            "E-029",
-            "E-038"
+            "E-020",
+            "E-033",
+            "E-043"
           ],
           "status_detail": "undetermined",
           "status": "Undetermined (not tested)"
@@ -3940,8 +4622,8 @@
           ],
           "evidence_ids": [
             "E-009",
-            "E-020",
-            "E-025"
+            "E-022",
+            "E-029"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3952,8 +4634,8 @@
             "BL-AI-05"
           ],
           "evidence_ids": [
-            "E-020",
-            "E-025"
+            "E-022",
+            "E-029"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -3964,7 +4646,7 @@
           ],
           "evidence_ids": [
             "E-008",
-            "E-022"
+            "E-025"
           ],
           "status_detail": "partial",
           "status": "Partially satisfied"
@@ -3975,7 +4657,7 @@
           ],
           "evidence_ids": [
             "E-008",
-            "E-022"
+            "E-025"
           ],
           "status_detail": "partial",
           "status": "Partially satisfied"
@@ -3985,7 +4667,7 @@
             "BL-CM-01"
           ],
           "evidence_ids": [
-            "E-021"
+            "E-023"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -3996,10 +4678,10 @@
             "BL-AI-02"
           ],
           "evidence_ids": [
-            "E-012",
-            "E-013",
-            "E-028",
-            "E-032"
+            "E-014",
+            "E-015",
+            "E-032",
+            "E-036"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4012,9 +4694,9 @@
           ],
           "evidence_ids": [
             "E-003",
-            "E-012",
-            "E-013",
-            "E-014"
+            "E-014",
+            "E-015",
+            "E-016"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4025,8 +4707,8 @@
             "BL-AI-07"
           ],
           "evidence_ids": [
-            "E-024",
-            "E-037"
+            "E-027",
+            "E-042"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -4039,8 +4721,8 @@
           ],
           "evidence_ids": [
             "E-003",
-            "E-017",
-            "E-033"
+            "E-019",
+            "E-037"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4050,7 +4732,7 @@
             "BL-SA-01"
           ],
           "evidence_ids": [
-            "E-014"
+            "E-016"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4060,7 +4742,7 @@
             "BL-CP-01"
           ],
           "evidence_ids": [
-            "E-034"
+            "E-038"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4070,7 +4752,7 @@
             "BL-CP-01"
           ],
           "evidence_ids": [
-            "E-034"
+            "E-038"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4082,7 +4764,7 @@
           ],
           "evidence_ids": [
             "E-004",
-            "E-023"
+            "E-026"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4095,9 +4777,9 @@
           ],
           "evidence_ids": [
             "E-004",
-            "E-019",
-            "E-023",
-            "E-035"
+            "E-021",
+            "E-026",
+            "E-039"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4107,8 +4789,8 @@
             "BL-IR-02"
           ],
           "evidence_ids": [
-            "E-019",
-            "E-035"
+            "E-021",
+            "E-039"
           ],
           "status_detail": "partial",
           "status": "Partially satisfied"
@@ -4120,7 +4802,7 @@
           ],
           "evidence_ids": [
             "E-002",
-            "E-030"
+            "E-034"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4130,7 +4812,7 @@
             "BL-PL-01"
           ],
           "evidence_ids": [
-            "E-030"
+            "E-034"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4180,7 +4862,7 @@
             "BL-AI-10"
           ],
           "evidence_ids": [
-            "E-016"
+            "E-018"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -4190,10 +4872,60 @@
             "BL-AI-10"
           ],
           "evidence_ids": [
-            "E-016"
+            "E-018"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
+        },
+        "A.5.33": {
+          "baseline_controls": [
+            "BL-AU-03"
+          ],
+          "evidence_ids": [
+            "E-028"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "A.8.17": {
+          "baseline_controls": [
+            "BL-AU-03"
+          ],
+          "evidence_ids": [
+            "E-028"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "A.8.20": {
+          "baseline_controls": [
+            "BL-SC-03"
+          ],
+          "evidence_ids": [
+            "E-013"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "A.8.21": {
+          "baseline_controls": [
+            "BL-SC-03"
+          ],
+          "evidence_ids": [
+            "E-013"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "A.8.22": {
+          "baseline_controls": [
+            "BL-SC-03"
+          ],
+          "evidence_ids": [
+            "E-013"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
         }
       }
     },
@@ -4218,11 +4950,11 @@
             "E-001",
             "E-005",
             "E-006",
-            "E-010",
             "E-011",
-            "E-026",
-            "E-027",
-            "E-029"
+            "E-012",
+            "E-030",
+            "E-031",
+            "E-033"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4246,8 +4978,8 @@
           "evidence_ids": [
             "E-001",
             "E-006",
-            "E-010",
-            "E-011"
+            "E-011",
+            "E-012"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4260,8 +4992,8 @@
           ],
           "evidence_ids": [
             "E-009",
-            "E-020",
-            "E-025"
+            "E-022",
+            "E-029"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4272,9 +5004,9 @@
             "BL-IR-02"
           ],
           "evidence_ids": [
-            "E-019",
-            "E-025",
-            "E-035"
+            "E-021",
+            "E-029",
+            "E-039"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4286,7 +5018,7 @@
           ],
           "evidence_ids": [
             "E-003",
-            "E-015"
+            "E-017"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4297,7 +5029,7 @@
           ],
           "evidence_ids": [
             "E-008",
-            "E-022"
+            "E-025"
           ],
           "status_detail": "partial",
           "status": "Partially satisfied"
@@ -4310,12 +5042,12 @@
             "BL-AI-02"
           ],
           "evidence_ids": [
-            "E-012",
-            "E-013",
             "E-014",
-            "E-021",
-            "E-028",
-            "E-032"
+            "E-015",
+            "E-016",
+            "E-023",
+            "E-032",
+            "E-036"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4325,7 +5057,7 @@
             "BL-CM-03"
           ],
           "evidence_ids": [
-            "E-024"
+            "E-027"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -4336,8 +5068,8 @@
             "BL-AI-07"
           ],
           "evidence_ids": [
-            "E-024",
-            "E-037"
+            "E-027",
+            "E-042"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -4348,8 +5080,8 @@
             "BL-SC-02"
           ],
           "evidence_ids": [
-            "E-018",
-            "E-038"
+            "E-020",
+            "E-043"
           ],
           "status_detail": "undetermined",
           "status": "Undetermined (not tested)"
@@ -4362,8 +5094,8 @@
           ],
           "evidence_ids": [
             "E-003",
-            "E-017",
-            "E-033"
+            "E-019",
+            "E-037"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4373,7 +5105,7 @@
             "BL-CP-01"
           ],
           "evidence_ids": [
-            "E-034"
+            "E-038"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4383,7 +5115,7 @@
             "BL-CP-01"
           ],
           "evidence_ids": [
-            "E-034"
+            "E-038"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4396,9 +5128,9 @@
           ],
           "evidence_ids": [
             "E-004",
-            "E-019",
-            "E-023",
-            "E-035"
+            "E-021",
+            "E-026",
+            "E-039"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4410,7 +5142,7 @@
           ],
           "evidence_ids": [
             "E-004",
-            "E-023"
+            "E-026"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4422,7 +5154,7 @@
           ],
           "evidence_ids": [
             "E-002",
-            "E-030"
+            "E-034"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4432,7 +5164,7 @@
             "BL-PL-01"
           ],
           "evidence_ids": [
-            "E-030"
+            "E-034"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4445,8 +5177,8 @@
           ],
           "evidence_ids": [
             "E-005",
-            "E-016",
-            "E-037"
+            "E-018",
+            "E-042"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4486,7 +5218,7 @@
             "BL-AI-10"
           ],
           "evidence_ids": [
-            "E-016"
+            "E-018"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -4494,9 +5226,9 @@
       }
     },
     "hipaa_security_rule": {
-      "controls_touched": 21,
+      "controls_touched": 26,
       "pass": 9,
-      "fail": 7,
+      "fail": 12,
       "partial": 2,
       "inconclusive": 2,
       "not_evidenced": 1,
@@ -4526,8 +5258,8 @@
             "BL-AC-02"
           ],
           "evidence_ids": [
-            "E-010",
-            "E-011"
+            "E-011",
+            "E-012"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4537,8 +5269,8 @@
             "BL-IA-01"
           ],
           "evidence_ids": [
-            "E-026",
-            "E-027"
+            "E-030",
+            "E-031"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4549,7 +5281,7 @@
           ],
           "evidence_ids": [
             "E-006",
-            "E-029"
+            "E-033"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4569,7 +5301,7 @@
             "BL-AU-02"
           ],
           "evidence_ids": [
-            "E-025"
+            "E-029"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4584,12 +5316,12 @@
           ],
           "evidence_ids": [
             "E-008",
-            "E-012",
-            "E-013",
             "E-014",
             "E-015",
-            "E-021",
-            "E-022"
+            "E-016",
+            "E-017",
+            "E-023",
+            "E-025"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4600,8 +5332,8 @@
             "BL-SI-01"
           ],
           "evidence_ids": [
-            "E-024",
-            "E-033"
+            "E-027",
+            "E-037"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4611,7 +5343,7 @@
             "BL-SC-01"
           ],
           "evidence_ids": [
-            "E-038"
+            "E-043"
           ],
           "status_detail": "undetermined",
           "status": "Undetermined (not tested)"
@@ -4621,7 +5353,7 @@
             "BL-SC-01"
           ],
           "evidence_ids": [
-            "E-038"
+            "E-043"
           ],
           "status_detail": "undetermined",
           "status": "Undetermined (not tested)"
@@ -4631,7 +5363,7 @@
             "BL-SC-02"
           ],
           "evidence_ids": [
-            "E-018"
+            "E-020"
           ],
           "status_detail": "undetermined",
           "status": "Undetermined (not tested)"
@@ -4641,7 +5373,7 @@
             "BL-RA-01"
           ],
           "evidence_ids": [
-            "E-017"
+            "E-019"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4651,7 +5383,7 @@
             "BL-CP-01"
           ],
           "evidence_ids": [
-            "E-034"
+            "E-038"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4661,7 +5393,7 @@
             "BL-CP-01"
           ],
           "evidence_ids": [
-            "E-034"
+            "E-038"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4672,9 +5404,9 @@
             "BL-IR-02"
           ],
           "evidence_ids": [
-            "E-019",
-            "E-023",
-            "E-035"
+            "E-021",
+            "E-026",
+            "E-039"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4684,7 +5416,7 @@
             "BL-PL-01"
           ],
           "evidence_ids": [
-            "E-030"
+            "E-034"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4694,7 +5426,7 @@
             "BL-PL-01"
           ],
           "evidence_ids": [
-            "E-030"
+            "E-034"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4704,7 +5436,7 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4714,7 +5446,57 @@
             "BL-PL-02"
           ],
           "evidence_ids": [
-            "E-031"
+            "E-035"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "164.316(b)(2)(i)": {
+          "baseline_controls": [
+            "BL-AU-03"
+          ],
+          "evidence_ids": [
+            "E-028"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "164.308(a)(4)(ii)(A)": {
+          "baseline_controls": [
+            "BL-SC-03"
+          ],
+          "evidence_ids": [
+            "E-013"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "164.312(a)(2)(iii)": {
+          "baseline_controls": [
+            "BL-AC-06"
+          ],
+          "evidence_ids": [
+            "E-041"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "164.308(a)(5)(ii)(C)": {
+          "baseline_controls": [
+            "BL-IA-03"
+          ],
+          "evidence_ids": [
+            "E-010"
+          ],
+          "status_detail": "exception",
+          "status": "Exception"
+        },
+        "164.312(a)(2)(i)": {
+          "baseline_controls": [
+            "BL-IA-04"
+          ],
+          "evidence_ids": [
+            "E-024"
           ],
           "status_detail": "exception",
           "status": "Exception"
@@ -4736,8 +5518,8 @@
           ],
           "evidence_ids": [
             "E-004",
-            "E-019",
-            "E-035"
+            "E-021",
+            "E-039"
           ],
           "status_detail": "partial",
           "status": "Partially satisfied"
@@ -4778,9 +5560,9 @@
             "BL-AI-05"
           ],
           "evidence_ids": [
-            "E-020",
-            "E-028",
-            "E-032"
+            "E-022",
+            "E-032",
+            "E-036"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -4790,8 +5572,8 @@
             "BL-AI-02"
           ],
           "evidence_ids": [
-            "E-028",
-            "E-032"
+            "E-032",
+            "E-036"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -4843,7 +5625,7 @@
             "BL-AI-05"
           ],
           "evidence_ids": [
-            "E-020"
+            "E-022"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -4873,7 +5655,7 @@
             "BL-AI-07"
           ],
           "evidence_ids": [
-            "E-037"
+            "E-042"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4883,7 +5665,7 @@
             "BL-AI-07"
           ],
           "evidence_ids": [
-            "E-037"
+            "E-042"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -4933,7 +5715,7 @@
             "BL-AI-10"
           ],
           "evidence_ids": [
-            "E-016"
+            "E-018"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -4943,7 +5725,7 @@
             "BL-AI-10"
           ],
           "evidence_ids": [
-            "E-016"
+            "E-018"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -4953,7 +5735,7 @@
             "BL-AI-10"
           ],
           "evidence_ids": [
-            "E-016"
+            "E-018"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -4993,8 +5775,8 @@
             "BL-AI-02"
           ],
           "evidence_ids": [
-            "E-028",
-            "E-032"
+            "E-032",
+            "E-036"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -5004,8 +5786,8 @@
             "BL-AI-02"
           ],
           "evidence_ids": [
-            "E-028",
-            "E-032"
+            "E-032",
+            "E-036"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -5018,9 +5800,9 @@
           ],
           "evidence_ids": [
             "E-004",
-            "E-020",
-            "E-028",
-            "E-032"
+            "E-022",
+            "E-032",
+            "E-036"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -5064,7 +5846,7 @@
           ],
           "evidence_ids": [
             "E-004",
-            "E-020"
+            "E-022"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -5084,7 +5866,7 @@
             "BL-AI-07"
           ],
           "evidence_ids": [
-            "E-037"
+            "E-042"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -5094,7 +5876,7 @@
             "BL-AI-07"
           ],
           "evidence_ids": [
-            "E-037"
+            "E-042"
           ],
           "status_detail": "satisfied",
           "status": "Satisfied"
@@ -5144,7 +5926,7 @@
             "BL-AI-10"
           ],
           "evidence_ids": [
-            "E-016"
+            "E-018"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -5154,7 +5936,7 @@
             "BL-AI-10"
           ],
           "evidence_ids": [
-            "E-016"
+            "E-018"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -5164,7 +5946,7 @@
             "BL-AI-10"
           ],
           "evidence_ids": [
-            "E-016"
+            "E-018"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -5174,7 +5956,7 @@
             "BL-AI-10"
           ],
           "evidence_ids": [
-            "E-016"
+            "E-018"
           ],
           "status_detail": "not-applicable",
           "status": "Not applicable"
@@ -5189,7 +5971,7 @@
     "profile": {
       "discovery_version": "0.1.1",
       "file_source": "git",
-      "files_examined": 218,
+      "files_examined": 233,
       "history": "full",
       "skipped": {
         "toolkit_copy": 5
@@ -5226,7 +6008,7 @@
               "detector": "source-files"
             }
           ],
-          "evidence_count": 54
+          "evidence_count": 61
         },
         "deps.manifest": {
           "title": "The system uses third-party software packages",
@@ -5382,6 +6164,21 @@
           "source": "detected",
           "evidence": [
             {
+              "commit": "56074af",
+              "field": "author",
+              "detector": "agent-commits"
+            },
+            {
+              "commit": "31e94bf",
+              "field": "author",
+              "detector": "agent-commits"
+            },
+            {
+              "commit": "07a68d6",
+              "field": "author",
+              "detector": "agent-commits"
+            },
+            {
               "commit": "a36f65b",
               "field": "author",
               "detector": "agent-commits"
@@ -5390,24 +6187,9 @@
               "commit": "c680955",
               "field": "author",
               "detector": "agent-commits"
-            },
-            {
-              "commit": "da43557",
-              "field": "author",
-              "detector": "agent-commits"
-            },
-            {
-              "commit": "5f1cf9d",
-              "field": "author",
-              "detector": "agent-commits"
-            },
-            {
-              "commit": "2ac676d",
-              "field": "author",
-              "detector": "agent-commits"
             }
           ],
-          "evidence_count": 83
+          "evidence_count": 86
         },
         "ai.in_use": {
           "title": "AI is part of the system or of how it is run",
@@ -5601,9 +6383,9 @@
         "reference": true,
         "evaluated": 177,
         "applicable": 160,
-        "checked": 54,
+        "checked": 71,
         "scoped_out": 2,
-        "no_check_yet": 104,
+        "no_check_yet": 87,
         "not_applicable": 17,
         "question": 0,
         "detail": [
@@ -5680,20 +6462,24 @@
           {
             "id": "AC-7",
             "title": "Unsuccessful Logon Attempts",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-IA-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-IA-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "AC-8",
             "title": "System Use Notification",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-AC-06",
-              "kind": "judgment"
-            },
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-AC-06",
+                "status": "exception"
+              }
+            ],
             "facts": [
               "endpoints.devices"
             ]
@@ -5701,11 +6487,13 @@
           {
             "id": "AC-11",
             "title": "Device Lock",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-AC-06",
-              "kind": "script"
-            },
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-AC-06",
+                "status": "exception"
+              }
+            ],
             "facts": [
               "endpoints.devices"
             ]
@@ -5713,11 +6501,13 @@
           {
             "id": "AC-12",
             "title": "Session Termination",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-AC-06",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-AC-06",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "AC-14",
@@ -5872,11 +6662,13 @@
           {
             "id": "AU-4",
             "title": "Audit Log Storage Capacity",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-AU-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-AU-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "AU-5",
@@ -5910,29 +6702,35 @@
           {
             "id": "AU-8",
             "title": "Time Stamps",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-AU-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-AU-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "AU-9",
             "title": "Protection of Audit Information",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-AU-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-AU-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "AU-11",
             "title": "Audit Record Retention",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-AU-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-AU-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "AU-12",
@@ -6267,11 +7065,13 @@
           {
             "id": "IA-3",
             "title": "Device Identification and Authentication",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-IA-04",
-              "kind": "script"
-            },
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-IA-04",
+                "status": "exception"
+              }
+            ],
             "facts": [
               "endpoints.devices"
             ]
@@ -6279,11 +7079,13 @@
           {
             "id": "IA-4",
             "title": "Identifier Management",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-IA-04",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-IA-04",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "IA-5",
@@ -6303,11 +7105,13 @@
           {
             "id": "IA-6",
             "title": "Authentication Feedback",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-IA-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-IA-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "IA-7",
@@ -6330,11 +7134,13 @@
           {
             "id": "IA-11",
             "title": "Re-authentication",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-IA-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-IA-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "IA-12",
@@ -7112,11 +7918,13 @@
           {
             "id": "SC-2",
             "title": "Separation of System and User Functionality",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-SC-03",
-              "kind": "script"
-            },
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-SC-03",
+                "status": "exception"
+              }
+            ],
             "facts": [
               "web.endpoint"
             ]
@@ -7124,11 +7932,13 @@
           {
             "id": "SC-4",
             "title": "Information in Shared System Resources",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-SC-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-SC-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "SC-5",
@@ -7142,11 +7952,13 @@
           {
             "id": "SC-7",
             "title": "Boundary Protection",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-SC-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-SC-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "SC-8",
@@ -7162,11 +7974,13 @@
           {
             "id": "SC-10",
             "title": "Network Disconnect",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-AC-06",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-AC-06",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "SC-12",
@@ -7287,11 +8101,13 @@
           {
             "id": "SC-39",
             "title": "Process Isolation",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-SC-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-SC-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "SI-1",
@@ -7519,9 +8335,9 @@
         "reference": true,
         "evaluated": 97,
         "applicable": 90,
-        "checked": 25,
+        "checked": 41,
         "scoped_out": 1,
-        "no_check_yet": 64,
+        "no_check_yet": 48,
         "not_applicable": 7,
         "question": 0,
         "detail": [
@@ -7597,20 +8413,24 @@
           {
             "id": "03.01.08",
             "title": "Unsuccessful Logon Attempts",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-IA-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-IA-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "03.01.09",
             "title": "System Use Notification",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-AC-06",
-              "kind": "judgment"
-            },
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-AC-06",
+                "status": "exception"
+              }
+            ],
             "facts": [
               "endpoints.devices"
             ]
@@ -7618,11 +8438,13 @@
           {
             "id": "03.01.10",
             "title": "Device Lock",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-AC-06",
-              "kind": "script"
-            },
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-AC-06",
+                "status": "exception"
+              }
+            ],
             "facts": [
               "endpoints.devices"
             ]
@@ -7630,11 +8452,13 @@
           {
             "id": "03.01.11",
             "title": "Session Termination",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-AC-06",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-AC-06",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "03.01.12",
@@ -7765,20 +8589,24 @@
           {
             "id": "03.03.07",
             "title": "Time Stamps",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-AU-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-AU-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "03.03.08",
             "title": "Protection of Audit Information",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-AU-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-AU-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "03.04.01",
@@ -7881,20 +8709,24 @@
           {
             "id": "03.05.01",
             "title": "User Identification and Authentication",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-IA-04",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-IA-04",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "03.05.02",
             "title": "Device Identification and Authentication",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-IA-04",
-              "kind": "script"
-            },
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-IA-04",
+                "status": "exception"
+              }
+            ],
             "facts": [
               "endpoints.devices"
             ]
@@ -7913,20 +8745,24 @@
           {
             "id": "03.05.04",
             "title": "Replay-Resistant Authentication",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-IA-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-IA-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "03.05.05",
             "title": "Identifier Management",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-IA-04",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-IA-04",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "03.05.07",
@@ -7942,20 +8778,24 @@
           {
             "id": "03.05.11",
             "title": "Authentication Feedback",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-IA-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-IA-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "03.05.12",
             "title": "Authenticator Management",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-IA-04",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-IA-04",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "03.06.01",
@@ -8275,29 +9115,35 @@
           {
             "id": "03.13.01",
             "title": "Boundary Protection",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-SC-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-SC-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "03.13.04",
             "title": "Information in Shared System Resources",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-SC-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-SC-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "03.13.06",
             "title": "Network Communications \u2013 Deny by Default \u2013 Allow by Exception",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-SC-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-SC-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "03.13.08",
@@ -8317,11 +9163,13 @@
           {
             "id": "03.13.09",
             "title": "Network Disconnect",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-AC-06",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-AC-06",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "03.13.10",
@@ -8537,9 +9385,9 @@
         "reference": true,
         "evaluated": 93,
         "applicable": 81,
-        "checked": 29,
+        "checked": 34,
         "scoped_out": 1,
-        "no_check_yet": 51,
+        "no_check_yet": 46,
         "not_applicable": 12,
         "question": 0,
         "detail": [
@@ -8881,11 +9729,13 @@
           {
             "id": "A.5.33",
             "title": "Protection of records",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-AU-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-AU-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "A.5.34",
@@ -9357,11 +10207,13 @@
           {
             "id": "A.8.17",
             "title": "Clock synchronization",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-AU-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-AU-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "A.8.18",
@@ -9390,29 +10242,35 @@
           {
             "id": "A.8.20",
             "title": "Networks security",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-SC-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-SC-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "A.8.21",
             "title": "Security of network services",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-SC-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-SC-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "A.8.22",
             "title": "Segregation of networks",
-            "state": "no-check-yet",
-            "planned": {
-              "control": "BL-SC-03",
-              "kind": "script"
-            }
+            "state": "checked",
+            "controls": [
+              {
+                "id": "BL-SC-03",
+                "status": "exception"
+              }
+            ]
           },
           {
             "id": "A.8.23",
@@ -12264,8 +13122,8 @@
         "chk-mfa-enforced"
       ],
       "evidence_ids": [
-        "E-026",
-        "E-027"
+        "E-030",
+        "E-031"
       ],
       "affects": {
         "nist_800_53_r5": [
@@ -12303,7 +13161,7 @@
         "chk-log-review-cadence"
       ],
       "evidence_ids": [
-        "E-025"
+        "E-029"
       ],
       "affects": {
         "nist_800_53_r5": [
@@ -12344,7 +13202,7 @@
         "chk-control-heartbeats"
       ],
       "evidence_ids": [
-        "E-015"
+        "E-017"
       ],
       "affects": {
         "nist_800_53_r5": [
@@ -12378,7 +13236,7 @@
         "chk-independent-review"
       ],
       "evidence_ids": [
-        "E-022"
+        "E-025"
       ],
       "affects": {
         "nist_800_53_r5": [
@@ -12419,8 +13277,8 @@
         "chk-branch-protection"
       ],
       "evidence_ids": [
-        "E-012",
-        "E-013"
+        "E-014",
+        "E-015"
       ],
       "affects": {
         "nist_800_53_r5": [
@@ -12459,7 +13317,7 @@
         "chk-remediation-sla"
       ],
       "evidence_ids": [
-        "E-033"
+        "E-037"
       ],
       "affects": {
         "nist_800_53_r5": [
@@ -12496,7 +13354,7 @@
         "chk-ir-exercise-evidence"
       ],
       "evidence_ids": [
-        "E-023"
+        "E-026"
       ],
       "affects": {
         "nist_800_53_r5": [
@@ -12537,7 +13395,7 @@
         "chk-event-closure-evidence"
       ],
       "evidence_ids": [
-        "E-019"
+        "E-021"
       ],
       "affects": {
         "nist_800_53_r5": [
@@ -12581,7 +13439,7 @@
         "chk-policy-coverage"
       ],
       "evidence_ids": [
-        "E-031"
+        "E-035"
       ],
       "affects": {
         "nist_800_53_r5": [
@@ -12660,6 +13518,193 @@
       "due": "2027-01-24",
       "state": "open",
       "deviation": []
+    },
+    {
+      "id": "F-011",
+      "control": "BL-AU-03",
+      "control_title": "Security logs are kept long enough, protected from change and correctly timed",
+      "severity": "moderate",
+      "condition": "Security logs are kept long enough, protected from change and correctly timed",
+      "failed_checks": [
+        "chk-log-protection"
+      ],
+      "evidence_ids": [
+        "E-028"
+      ],
+      "affects": {
+        "nist_800_53_r5": [
+          "AU-4",
+          "AU-8",
+          "AU-9",
+          "AU-11"
+        ],
+        "nist_800_171_r3": [
+          "03.03.07",
+          "03.03.08"
+        ],
+        "iso_27001_2022": [
+          "A.5.33",
+          "A.8.17"
+        ],
+        "hipaa_security_rule": [
+          "164.316(b)(2)(i)"
+        ]
+      },
+      "owner": "Maintainer",
+      "owner_role": "maintainer",
+      "owner_party": "",
+      "opened": "2026-12-25",
+      "due": "2027-03-25",
+      "state": "open",
+      "deviation": []
+    },
+    {
+      "id": "F-012",
+      "control": "BL-SC-03",
+      "control_title": "No administrative interface is open to the internet, and workloads are isolated",
+      "severity": "high",
+      "condition": "No administrative interface is open to the internet, and workloads are isolated",
+      "failed_checks": [
+        "chk-boundary-protection"
+      ],
+      "evidence_ids": [
+        "E-013"
+      ],
+      "affects": {
+        "nist_800_53_r5": [
+          "SC-2",
+          "SC-4",
+          "SC-7",
+          "SC-39"
+        ],
+        "nist_800_171_r3": [
+          "03.13.01",
+          "03.13.04",
+          "03.13.06"
+        ],
+        "iso_27001_2022": [
+          "A.8.20",
+          "A.8.21",
+          "A.8.22"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(4)(ii)(A)"
+        ]
+      },
+      "owner": "Maintainer",
+      "owner_role": "maintainer",
+      "owner_party": "",
+      "opened": "2026-12-25",
+      "due": "2027-01-24",
+      "state": "open",
+      "deviation": []
+    },
+    {
+      "id": "F-013",
+      "control": "BL-AC-06",
+      "control_title": "Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use",
+      "severity": "moderate",
+      "condition": "Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use",
+      "failed_checks": [
+        "chk-session-controls"
+      ],
+      "evidence_ids": [
+        "E-041"
+      ],
+      "affects": {
+        "nist_800_53_r5": [
+          "AC-8",
+          "AC-11",
+          "AC-12",
+          "SC-10"
+        ],
+        "nist_800_171_r3": [
+          "03.01.09",
+          "03.01.10",
+          "03.01.11",
+          "03.13.09"
+        ],
+        "hipaa_security_rule": [
+          "164.312(a)(2)(iii)"
+        ]
+      },
+      "owner": "Maintainer",
+      "owner_role": "maintainer",
+      "owner_party": "",
+      "opened": "2026-12-25",
+      "due": "2027-03-25",
+      "state": "open",
+      "deviation": []
+    },
+    {
+      "id": "F-014",
+      "control": "BL-IA-03",
+      "control_title": "Sign-in resists guessing and replay, and failed sign-ins are watched",
+      "severity": "high",
+      "condition": "Sign-in resists guessing and replay, and failed sign-ins are watched",
+      "failed_checks": [
+        "chk-auth-hardening"
+      ],
+      "evidence_ids": [
+        "E-010"
+      ],
+      "affects": {
+        "nist_800_53_r5": [
+          "AC-7",
+          "IA-6",
+          "IA-11"
+        ],
+        "nist_800_171_r3": [
+          "03.01.08",
+          "03.05.04",
+          "03.05.11"
+        ],
+        "hipaa_security_rule": [
+          "164.308(a)(5)(ii)(C)"
+        ]
+      },
+      "owner": "Maintainer",
+      "owner_role": "maintainer",
+      "owner_party": "",
+      "opened": "2026-12-25",
+      "due": "2027-01-24",
+      "state": "open",
+      "deviation": []
+    },
+    {
+      "id": "F-015",
+      "control": "BL-IA-04",
+      "control_title": "Every person has their own account, and authenticators are managed",
+      "severity": "high",
+      "condition": "Every person has their own account, and authenticators are managed",
+      "failed_checks": [
+        "chk-identifiers"
+      ],
+      "evidence_ids": [
+        "E-024"
+      ],
+      "affects": {
+        "nist_800_53_r5": [
+          "IA-3",
+          "IA-4"
+        ],
+        "nist_800_171_r3": [
+          "03.05.01",
+          "03.05.02",
+          "03.05.05",
+          "03.05.12"
+        ],
+        "hipaa_security_rule": [
+          "164.312(a)(2)(i)"
+        ]
+      },
+      "owner": "Maintainer",
+      "owner_role": "maintainer",
+      "owner_party": "",
+      "opened": "2026-12-25",
+      "due": "2027-01-24",
+      "state": "open",
+      "deviation": []
     }
   ],
   "evidence_index": [
@@ -12667,7 +13712,7 @@
       "id": "E-001",
       "type": "attestation",
       "source": "attestations/chk-access-review-recorded.json",
-      "collected": "2026-12-25T00:27:19+00:00",
+      "collected": "2026-12-25T11:20:34+00:00",
       "sha256": "440fe9e194460fca9cf24d1260e4fdeb62252c0c69b8c6ec85e8977df38940f8",
       "bytes": 709,
       "supports_check": "chk-access-review-recorded",
@@ -12680,7 +13725,7 @@
       "id": "E-002",
       "type": "attestation",
       "source": "attestations/chk-ai-acceptable-use.json",
-      "collected": "2026-12-25T00:27:19+00:00",
+      "collected": "2026-12-25T11:20:34+00:00",
       "sha256": "5223d335b8402bd76120f03982059f0e5d9d3346e1cd3c364966c78130968852",
       "bytes": 993,
       "supports_check": "chk-ai-acceptable-use",
@@ -12693,7 +13738,7 @@
       "id": "E-003",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-25T00:27:19+00:00",
+      "collected": "2026-12-25T11:20:34+00:00",
       "sha256": "96dbb841d0c007000cbbd77fcf3ddbe200cbe571cdadca2ba9b9c277ab608c5c",
       "bytes": 62,
       "supports_check": "chk-ai-adversarial-testing",
@@ -12706,7 +13751,7 @@
       "id": "E-004",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-25T00:27:19+00:00",
+      "collected": "2026-12-25T11:20:34+00:00",
       "sha256": "4aa985915b4d37eabab15e52511ee3fa3fcc72d2b6707f97697d03f530be4587",
       "bytes": 60,
       "supports_check": "chk-ai-incident-exercise",
@@ -12719,8 +13764,8 @@
       "id": "E-005",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/ai_inventory_present.sh\"",
-      "collected": "2026-12-25T00:27:19+00:00",
-      "sha256": "2f0b6bb9fccc5b67545e55d255cd4c31d0afd3950f0a22b13dd940d4e3ec4e95",
+      "collected": "2026-12-25T11:20:34+00:00",
+      "sha256": "4a70758107598ff3e6e67162c37693c00368d4c983f79020e06bf55ac292f4ae",
       "bytes": 469,
       "supports_check": "chk-ai-inventory-present",
       "supports_controls": [
@@ -12732,8 +13777,8 @@
       "id": "E-006",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/ai_keys_not_in_source.sh\"",
-      "collected": "2026-12-25T00:27:19+00:00",
-      "sha256": "84c797e3ff29571341af82cf3b49262c99306c03e8076740b46eca713d069351",
+      "collected": "2026-12-25T11:20:35+00:00",
+      "sha256": "719ab8b402ca85ed2d9db875a23c9d8226f4a1deb79b13bb6192b29607c84d30",
       "bytes": 203,
       "supports_check": "chk-ai-keys-not-in-source",
       "supports_controls": [
@@ -12746,7 +13791,7 @@
       "id": "E-007",
       "type": "note",
       "source": "validator",
-      "collected": "2026-12-25T00:27:19+00:00",
+      "collected": "2026-12-25T11:20:35+00:00",
       "sha256": "c8d52fdd20dbb7529ff1cceca2472d62e823620b380b18702e374f33e6362ab1",
       "bytes": 57,
       "supports_check": "chk-ai-supplier-terms",
@@ -12759,9 +13804,9 @@
       "id": "E-008",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/assessment_current.sh\"",
-      "collected": "2026-12-25T00:27:20+00:00",
-      "sha256": "64ffa79e07c12c98028b6641916d9dd533aecabf53d95dbf2ff062f5883968a7",
-      "bytes": 261,
+      "collected": "2026-12-25T11:20:35+00:00",
+      "sha256": "f89dbf287552723cfac7fd3a16202fa525be02c5f4e59744759023a37d87c0e5",
+      "bytes": 262,
       "supports_check": "chk-assessment-current",
       "supports_controls": [
         "BL-CA-02"
@@ -12772,7 +13817,7 @@
       "id": "E-009",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/audit_logging_configured.sh\"",
-      "collected": "2026-12-25T00:27:20+00:00",
+      "collected": "2026-12-25T11:20:35+00:00",
       "sha256": "9fd7f348950514d1501de43efe596eeebdfcc67e259b85406ce2b9c6cd19e194",
       "bytes": 229,
       "supports_check": "chk-audit-logging-configured",
@@ -12784,9 +13829,22 @@
     {
       "id": "E-010",
       "type": "command-output",
+      "source": "bash \"$BASELINE_HOME/tools/checks/auth_hardening.sh\"",
+      "collected": "2026-12-25T11:20:35+00:00",
+      "sha256": "b35c2c1c2f4127685a4c6de760a712a0db52f42bcaee1d5ece51c9ba83c51df4",
+      "bytes": 894,
+      "supports_check": "chk-auth-hardening",
+      "supports_controls": [
+        "BL-IA-03"
+      ],
+      "retention_days": 400
+    },
+    {
+      "id": "E-011",
+      "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/authorization_enforced.sh\"",
-      "collected": "2026-12-25T00:27:20+00:00",
-      "sha256": "8a4cdd5e34b95748582880d7998fe5e0a438dde167539a95d10e50a76340a0c9",
+      "collected": "2026-12-25T11:20:36+00:00",
+      "sha256": "7d22d04611b88f364d82d33500f1929ed1f3965202371be9ffc8d47cc2511056",
       "bytes": 2978,
       "supports_check": "chk-authorization-enforced",
       "supports_controls": [
@@ -12795,10 +13853,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-011",
+      "id": "E-012",
       "type": "attestation",
       "source": "attestations/chk-authorization-enforced.json",
-      "collected": "2026-12-25T00:27:20+00:00",
+      "collected": "2026-12-25T11:20:36+00:00",
       "sha256": "f988987932445fbb309079c7c062b5f5ecb774f7b508b4abef4c33c21911591b",
       "bytes": 381,
       "supports_check": "chk-authorization-enforced",
@@ -12808,10 +13866,23 @@
       "retention_days": 400
     },
     {
-      "id": "E-012",
+      "id": "E-013",
+      "type": "command-output",
+      "source": "bash \"$BASELINE_HOME/tools/checks/boundary_protection.sh\"",
+      "collected": "2026-12-25T11:20:36+00:00",
+      "sha256": "a2287be8c5d46a64e4605f183f4ec734a05c34bb265c5ab0816d2f5e6c453032",
+      "bytes": 1218,
+      "supports_check": "chk-boundary-protection",
+      "supports_controls": [
+        "BL-SC-03"
+      ],
+      "retention_days": 400
+    },
+    {
+      "id": "E-014",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/branch_protection.sh\"",
-      "collected": "2026-12-25T00:27:20+00:00",
+      "collected": "2026-12-25T11:20:36+00:00",
       "sha256": "b1f0ffa0aa5cb696cf5efecab514091b5545734a106f203848406cbf1141ad06",
       "bytes": 100,
       "supports_check": "chk-branch-protection",
@@ -12821,10 +13892,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-013",
+      "id": "E-015",
       "type": "attestation",
       "source": "attestations/chk-branch-protection.json",
-      "collected": "2026-12-25T00:27:20+00:00",
+      "collected": "2026-12-25T11:20:36+00:00",
       "sha256": "36ad8d8e207ff9237248d8d2a135986da265415f19b39598cb535859e95d6b4c",
       "bytes": 356,
       "supports_check": "chk-branch-protection",
@@ -12834,11 +13905,11 @@
       "retention_days": 400
     },
     {
-      "id": "E-014",
+      "id": "E-016",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/code_analysis.sh\"",
-      "collected": "2026-12-25T00:27:20+00:00",
-      "sha256": "86a0c9f78de97bbd6e415930a41bc2ee9ff78a851e95ac7985598a875ba699c3",
+      "collected": "2026-12-25T11:20:36+00:00",
+      "sha256": "7d016837573a3bd4cbf4f70aa234623862b9b7748736337e42b87a9b2bbd6871",
       "bytes": 303,
       "supports_check": "chk-code-analysis",
       "supports_controls": [
@@ -12847,10 +13918,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-015",
+      "id": "E-017",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/control_heartbeats.sh\"",
-      "collected": "2026-12-25T00:27:20+00:00",
+      "collected": "2026-12-25T11:20:36+00:00",
       "sha256": "cb8483005f842601421e10ef6c2e070fd4968852be7281299b88a88743773ef9",
       "bytes": 187,
       "supports_check": "chk-control-heartbeats",
@@ -12860,10 +13931,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-016",
+      "id": "E-018",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/data_provenance_recorded.sh\"",
-      "collected": "2026-12-25T00:27:21+00:00",
+      "collected": "2026-12-25T11:20:36+00:00",
       "sha256": "9f21797d6dac57d571f3ad0684c151f0ea024375de2499373f1a5a8a5736a2c8",
       "bytes": 445,
       "supports_check": "chk-data-provenance-recorded",
@@ -12873,10 +13944,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-017",
+      "id": "E-019",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/dependency_scan.sh\"",
-      "collected": "2026-12-25T00:27:21+00:00",
+      "collected": "2026-12-25T11:20:36+00:00",
       "sha256": "a2c2cbe27228a7238bc9347095658be72e4c32772abe8b8ce7f5168dafe09101",
       "bytes": 299,
       "supports_check": "chk-dependency-scan",
@@ -12886,10 +13957,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-018",
+      "id": "E-020",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/encryption_at_rest.sh\"",
-      "collected": "2026-12-25T00:27:21+00:00",
+      "collected": "2026-12-25T11:20:36+00:00",
       "sha256": "a92368777bb275425a8cc5c636b09a298ab6e663be059eb4d2acf0e6ed5e7e2a",
       "bytes": 524,
       "supports_check": "chk-encryption-at-rest",
@@ -12899,10 +13970,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-019",
+      "id": "E-021",
       "type": "attestation",
       "source": "attestations/chk-event-closure-evidence.json",
-      "collected": "2026-12-25T00:27:21+00:00",
+      "collected": "2026-12-25T11:20:36+00:00",
       "sha256": "a2ce0abdf2af32a5039df34488a87f3da6cca4a80c6b323917459ec6306e8c6e",
       "bytes": 661,
       "supports_check": "chk-event-closure-evidence",
@@ -12912,10 +13983,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-020",
+      "id": "E-022",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/guardrail_logging_configured.sh\"",
-      "collected": "2026-12-25T00:27:21+00:00",
+      "collected": "2026-12-25T11:20:36+00:00",
       "sha256": "39dbc28a2edcc47d8d3cb5985839325c37271eeaa1d90dda8d505dc3abf7f716",
       "bytes": 358,
       "supports_check": "chk-guardrail-logging-configured",
@@ -12925,10 +13996,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-021",
+      "id": "E-023",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/iac_present.sh\"",
-      "collected": "2026-12-25T00:27:21+00:00",
+      "collected": "2026-12-25T11:20:36+00:00",
       "sha256": "ada0aa0c9ea01e866b9c42bd050ba17649cfed06e00723ad3b8bd32f3491152d",
       "bytes": 159,
       "supports_check": "chk-iac-present",
@@ -12938,10 +14009,23 @@
       "retention_days": 400
     },
     {
-      "id": "E-022",
+      "id": "E-024",
+      "type": "command-output",
+      "source": "bash \"$BASELINE_HOME/tools/checks/identifiers.sh\"",
+      "collected": "2026-12-25T11:20:37+00:00",
+      "sha256": "39b1e5a74e377897c0bf9d383d57d891a372d998d724806273a0bb3ecbc90642",
+      "bytes": 895,
+      "supports_check": "chk-identifiers",
+      "supports_controls": [
+        "BL-IA-04"
+      ],
+      "retention_days": 400
+    },
+    {
+      "id": "E-025",
       "type": "attestation",
       "source": "attestations/chk-independent-review.json",
-      "collected": "2026-12-25T00:27:21+00:00",
+      "collected": "2026-12-25T11:20:37+00:00",
       "sha256": "de216748949b11880fbf7eeb597c58db5ff779fcea3b514284fb62cf45acd7bb",
       "bytes": 356,
       "supports_check": "chk-independent-review",
@@ -12951,10 +14035,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-023",
+      "id": "E-026",
       "type": "attestation",
       "source": "attestations/chk-ir-exercise-evidence.json",
-      "collected": "2026-12-25T00:27:21+00:00",
+      "collected": "2026-12-25T11:20:37+00:00",
       "sha256": "f2e1b3e749076b1adcfb9ee8d28937877dfe26e8cf4a6126d438fe72cc1dbc5e",
       "bytes": 274,
       "supports_check": "chk-ir-exercise-evidence",
@@ -12964,10 +14048,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-024",
+      "id": "E-027",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/least_functionality.sh\"",
-      "collected": "2026-12-25T00:27:21+00:00",
+      "collected": "2026-12-25T11:20:37+00:00",
       "sha256": "bd39132f3df26dce7c71450b3bf86d5a68bc194c6eada8b9853c7f529fea3f72",
       "bytes": 434,
       "supports_check": "chk-least-functionality",
@@ -12977,10 +14061,23 @@
       "retention_days": 400
     },
     {
-      "id": "E-025",
+      "id": "E-028",
+      "type": "command-output",
+      "source": "bash \"$BASELINE_HOME/tools/checks/log_protection.sh\"",
+      "collected": "2026-12-25T11:20:37+00:00",
+      "sha256": "34c8409e47b7ad6b5ad51d7ab89a59c329468802255bd8065724f6039521d68e",
+      "bytes": 666,
+      "supports_check": "chk-log-protection",
+      "supports_controls": [
+        "BL-AU-03"
+      ],
+      "retention_days": 400
+    },
+    {
+      "id": "E-029",
       "type": "attestation",
       "source": "attestations/chk-log-review-cadence.json",
-      "collected": "2026-12-25T00:27:21+00:00",
+      "collected": "2026-12-25T11:20:37+00:00",
       "sha256": "d5fe4336a70d57d9f96334efe4e2e6894608d17bfef03aaec40d5f6e2926645c",
       "bytes": 356,
       "supports_check": "chk-log-review-cadence",
@@ -12990,10 +14087,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-026",
+      "id": "E-030",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/mfa_enforced.sh\"",
-      "collected": "2026-12-25T00:27:21+00:00",
+      "collected": "2026-12-25T11:20:37+00:00",
       "sha256": "8bd3ccf6727ed3926c32f7507d3841c2f3dee7d5ee820a7ae38d58860c8353f9",
       "bytes": 428,
       "supports_check": "chk-mfa-enforced",
@@ -13003,10 +14100,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-027",
+      "id": "E-031",
       "type": "attestation",
       "source": "attestations/chk-mfa-enforced.json",
-      "collected": "2026-12-25T00:27:21+00:00",
+      "collected": "2026-12-25T11:20:37+00:00",
       "sha256": "4e644d32626fdcfe0ddc5de6bf2d4b5bbc15a1d3553ad4c17d7a9a83c8dd9cc5",
       "bytes": 231,
       "supports_check": "chk-mfa-enforced",
@@ -13016,10 +14113,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-028",
+      "id": "E-032",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/model_registry_versioned.sh\"",
-      "collected": "2026-12-25T00:27:22+00:00",
+      "collected": "2026-12-25T11:20:37+00:00",
       "sha256": "6a7529106091303819547d5e0df9ebb39549711fb125975bcafe8ff7b116ea77",
       "bytes": 317,
       "supports_check": "chk-model-registry-versioned",
@@ -13029,11 +14126,11 @@
       "retention_days": 400
     },
     {
-      "id": "E-029",
+      "id": "E-033",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/no_secrets_in_repo.sh\"",
-      "collected": "2026-12-25T00:27:22+00:00",
-      "sha256": "046dfc5cce43acea1445b9ee591af2085813d019b3cfcdac7ab9ca47e1ace786",
+      "collected": "2026-12-25T11:20:38+00:00",
+      "sha256": "f22292363b78ffb64d6c673fda692875966699b3731f44657e7f2ccd30637124",
       "bytes": 194,
       "supports_check": "chk-no-secrets-in-repo",
       "supports_controls": [
@@ -13042,10 +14139,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-030",
+      "id": "E-034",
       "type": "attestation",
       "source": "attestations/chk-policy-approved.json",
-      "collected": "2026-12-25T00:27:22+00:00",
+      "collected": "2026-12-25T11:20:38+00:00",
       "sha256": "6d811af3f14cf61f31b36756a9fc73fa62283a70ba1ccd83e43f7991101f7918",
       "bytes": 958,
       "supports_check": "chk-policy-approved",
@@ -13055,10 +14152,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-031",
+      "id": "E-035",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/policy_coverage.sh\"",
-      "collected": "2026-12-25T00:27:22+00:00",
+      "collected": "2026-12-25T11:20:38+00:00",
       "sha256": "d3d904aa2a9469b2fa8a115266a1f65a1b2c1412761b8ef0d0fadddce5bacf12",
       "bytes": 1016,
       "supports_check": "chk-policy-coverage",
@@ -13068,10 +14165,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-032",
+      "id": "E-036",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/prompts_version_controlled.sh\"",
-      "collected": "2026-12-25T00:27:23+00:00",
+      "collected": "2026-12-25T11:20:38+00:00",
       "sha256": "bb2eea120a72445c63955404d92edece0e9b0713c7ca3a3d6abce615fd67fdfa",
       "bytes": 239,
       "supports_check": "chk-prompts-version-controlled",
@@ -13081,10 +14178,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-033",
+      "id": "E-037",
       "type": "attestation",
       "source": "attestations/chk-remediation-sla.json",
-      "collected": "2026-12-25T00:27:23+00:00",
+      "collected": "2026-12-25T11:20:38+00:00",
       "sha256": "bdb336ea53dc9b6c07d8e231898dcfa613b78ff86708b2d88ddff077a48a4e1d",
       "bytes": 431,
       "supports_check": "chk-remediation-sla",
@@ -13094,10 +14191,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-034",
+      "id": "E-038",
       "type": "attestation",
       "source": "attestations/chk-restore-test-evidence.json",
-      "collected": "2026-12-25T00:27:23+00:00",
+      "collected": "2026-12-25T11:20:38+00:00",
       "sha256": "82e0026ce2d94c523188834074d22dafabb69c1cefeb98986c545308fdcf83ab",
       "bytes": 859,
       "supports_check": "chk-restore-test-evidence",
@@ -13107,10 +14204,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-035",
+      "id": "E-039",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/security_event_register.sh\"",
-      "collected": "2026-12-25T00:27:23+00:00",
+      "collected": "2026-12-25T11:20:38+00:00",
       "sha256": "2f3f5c53432d0e5f831e8f4a469159be480fb8bbc694a089d0ae08c28b05fb8e",
       "bytes": 223,
       "supports_check": "chk-security-event-register",
@@ -13120,11 +14217,11 @@
       "retention_days": 400
     },
     {
-      "id": "E-036",
+      "id": "E-040",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/security_plan_complete.sh\"",
-      "collected": "2026-12-25T00:27:23+00:00",
-      "sha256": "514eabbe319b8c16f6f799da40bf44d191936c01acc1113e96f22a97b1529639",
+      "collected": "2026-12-25T11:20:38+00:00",
+      "sha256": "4a5e3997fdcbbfe54e049b86754f00589d28418a489c4e8ed7c287ce48441ae0",
       "bytes": 251,
       "supports_check": "chk-security-plan-complete",
       "supports_controls": [
@@ -13133,10 +14230,23 @@
       "retention_days": 400
     },
     {
-      "id": "E-037",
+      "id": "E-041",
+      "type": "command-output",
+      "source": "bash \"$BASELINE_HOME/tools/checks/session_controls.sh\"",
+      "collected": "2026-12-25T11:20:38+00:00",
+      "sha256": "70a233fabd184042c48b540cf3a0b160313624fb748eaa996616cd8fea051842",
+      "bytes": 922,
+      "supports_check": "chk-session-controls",
+      "supports_controls": [
+        "BL-AC-06"
+      ],
+      "retention_days": 400
+    },
+    {
+      "id": "E-042",
       "type": "attestation",
       "source": "attestations/chk-shadow-ai-detection.json",
-      "collected": "2026-12-25T00:27:23+00:00",
+      "collected": "2026-12-25T11:20:38+00:00",
       "sha256": "15313be48acc11bc6024c967171c75b2539d0f5f08cec3026c391a168e2284c9",
       "bytes": 583,
       "supports_check": "chk-shadow-ai-detection",
@@ -13146,10 +14256,10 @@
       "retention_days": 400
     },
     {
-      "id": "E-038",
+      "id": "E-043",
       "type": "command-output",
       "source": "bash \"$BASELINE_HOME/tools/checks/tls_minimum_version.sh\"",
-      "collected": "2026-12-25T00:27:23+00:00",
+      "collected": "2026-12-25T11:20:38+00:00",
       "sha256": "0dcede5f624fb26932f7e3f25948f49c6593beaa2b0e7c3e1d56996708db2061",
       "bytes": 381,
       "supports_check": "chk-tls-minimum-version",
