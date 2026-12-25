@@ -1,5 +1,6 @@
 {
- "$comment": "Sealed Registry entries (format baseline-registry-sealed-v1; see tools/registry_entry.py). Each opens only with the registry ID its organization holds; without it an entry is an opaque, fixed-size blob. The Registry page fetches this whole file and opens the one entry locally.",
+ "$comment": "Sealed Registry entries (format baseline-registry-sealed-v1; see tools/registry_entry.py). Each opens only with the registry ID its organization holds; without it an entry is an opaque, fixed-size blob. The Registry page fetches this whole file and opens the one entry locally. 'withdrawn' keeps the names of withdrawn entries, with their withdraw checks, so a name is never used again.",
  "format": "baseline-registry-sealed-v1",
- "entries": {}
+ "entries": {},
+ "withdrawn": {}
 }

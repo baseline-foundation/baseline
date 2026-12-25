@@ -108,9 +108,10 @@ def add(reg, path, *extra, home=HOME):
 store = json.load(open(os.path.join(HOME, "registry", "unlisted.json")))
 idx = json.load(open(os.path.join(HOME, "registry", "index.json")))
 ok("the committed store is a sealed store, every entry well formed with its withdraw check",
-   set(store) <= {"$comment", "format", "entries"} and store.get("format") == T.FORMAT
+   set(store) <= {"$comment", "format", "entries", "withdrawn"} and store.get("format") == T.FORMAT
    and isinstance(store.get("entries"), dict) and all(
-       re.fullmatch(r"[0-9a-f]{64}", n) and not T.blob_problem(b, stored=True) for n, b in store["entries"].items()))
+       re.fullmatch(r"[0-9a-f]{64}", n) and not T.blob_problem(b, stored=True) for n, b in store["entries"].items())
+   and not set(store["entries"]) & set(store.get("withdrawn", {})))
 ok("the public count is the listed entries plus the sealed ones",
    idx.get("systems_registered") == len(idx.get("entries", [])) + len(store.get("entries", {})))
 allowed_idx = {"$comment", "registry_version", "status", "updated", "schema", "unlisted_schema", "unlisted_store",
@@ -150,13 +151,13 @@ if sub and sub2:
     ok("nothing readable leaks: no name, framework, field name or digest",
        digest not in text and not any(n and len(n) > 3 and n in text for n in names)
        and not any(f in text for f in ("summary", "run_on", "artifact_sha256", "attested")))
-    opened = T.unseal(rid, blob)
+    opened = T.unseal(rid, blob, sub["wv"])
     ok("the seal opens with its ID to the entry, which obeys the schema and carries the record's digest",
        opened["artifact_sha256"] == digest and not T.entry_problems(opened))
     for label, other in (("a different ID does not open the entry", "blr-u-" + "0" * 32),
                          ("the owner key itself does not open the entry", key)):
         try:
-            T.unseal(other, blob)
+            T.unseal(other, blob, sub["wv"])
             ok(label, False)
         except ValueError:
             ok(label, True)
@@ -164,10 +165,15 @@ if sub and sub2:
     ct[100] ^= 1
     altered = {**blob, "ct": base64.b64encode(bytes(ct)).decode()}
     try:
-        T.unseal(rid, altered)
+        T.unseal(rid, altered, sub["wv"])
         ok("an altered entry does not open", False)
     except ValueError:
         ok("an altered entry does not open", True)
+    try:
+        T.unseal(rid, blob, "cd" * 32)
+        ok("an entry whose withdraw check was swapped does not open", False)
+    except ValueError:
+        ok("an entry whose withdraw check was swapped does not open", True)
     ok("two seals of the same record share nothing: different keys, ID, name, nonce, ciphertext and check",
        rc2 == 0 and key2 != key and rid2 != rid and sub2["name"] != sub["name"]
        and b2["nonce"] != blob["nonce"] and b2["ct"] != blob["ct"] and sub2["wv"] != sub["wv"])
@@ -177,7 +183,7 @@ if sub and sub2:
     # the browser code opens exactly what Python sealed, and nothing it should not
     forged = {**opened, "tier": "certified", "executor_type": "independent assessor Acme LLP",
               "summary": {**opened["summary"], "satisfied": 999}}
-    fst = {"entries": {sub["name"]: T.seal(rid, forged)}}
+    fst = {"entries": {sub["name"]: {**T.seal(rid, forged, "ee" * 32), "wv": "ee" * 32}}}
     if not NODE:
         ok("Node is available to test the Registry page's code", False, "install Node 19 or later")
     else:
@@ -190,15 +196,18 @@ if sub and sub2:
         ok("...and the owner key is not taken for the ID", not good, got)
         good, got = node_open(LOOKUP, rid, {"entries": {sub["name"]: altered}})
         ok("...and refuses an altered entry", not good, got)
-        good, got = node_open(LOOKUP, rid, {"entries": {sub["name"]: {**blob, "tag": "0" * 64}}})
+        good, got = node_open(LOOKUP, rid, {"entries": {sub["name"]: {**blob, "tag": "0" * 64, "wv": sub["wv"]}}})
         ok("...and refuses an entry whose tag is wrong", not good, got)
+        good, got = node_open(LOOKUP, rid, {"entries": {sub["name"]: {**blob, "wv": "cd" * 32}}})
+        ok("...and refuses an entry whose withdraw check was swapped after sealing", not good, got)
         good, got = node_open(LOOKUP, " " + rid.upper() + " ", st)
         ok("...and accepts the ID with stray spaces or capitals", good, got)
         # someone given the ID can seal anything under its name; the page must refuse what breaks the schema
         good, got = node_open(LOOKUP, rid, fst)
         ok("...and refuses an entry that opens but breaks the schema (tier, executor, counts)", not good, got)
         for field, value in (("extra", 1), ("summary", {**opened["summary"], "controls": 3})):
-            good, got = node_open(LOOKUP, rid, {"entries": {sub["name"]: T.seal(rid, {**opened, field: value})}})
+            good, got = node_open(LOOKUP, rid, {"entries": {sub["name"]: {
+                **T.seal(rid, {**opened, field: value}, "ee" * 32), "wv": "ee" * 32}}})
             ok(f"...and refuses an entry with a bad {field}", not good, got)
 
 rc, _, _, t, _, err = make(HOME, ART, env_extra={"CI": "true"}, allow=False)
@@ -296,6 +305,29 @@ if sub and sub2:
     r = add(reg, wpath)
     ok("...and publishing it removes the entry and lowers the count",
        r.returncode == 0 and sub2["name"] not in published() and count_now() == base_count + 1, r.stderr[-300:])
+    # a former reader of a withdrawn entry cannot put a forgery back under its name
+    revived = submission("r1.json", name=sub2["name"], wv="ee" * 32, sealed=T.seal(rid2, T.unseal(rid2, b2, sub2["wv"]), "ee" * 32))
+    ok("a withdrawn entry's name is never used again", add(reg, revived).returncode == 1
+       and sub2["name"] not in published())
+    # someone given an ID before publication can take the name first; the real entry is then refused loudly
+    rc4, key4, rid4, text4, cwd4, _ = make(HOME, ART)
+    sub4 = json.loads(text4)
+    early = submission("e1.json", name=sub4["name"], wv="ee" * 32,
+                       sealed=T.seal(rid4, T.unseal(rid4, sub4["sealed"], sub4["wv"]), "ee" * 32))
+    add(reg, early)
+    r = add(reg, os.path.join(cwd4, "baseline-registry-entry.json"))
+    ok("a name already taken is refused, saying the ID was given out before publication",
+       r.returncode == 1 and "before this entry was published" in r.stderr, r.stderr[-300:])
+    # the token in a replacement file, replayed as a bare withdrawal, cannot block the replacement
+    rc5, key5, rid5, text5, cwd5, _ = make(HOME, ART)
+    add(reg, os.path.join(cwd5, "baseline-registry-entry.json"))
+    rc6, _, _, text6, cwd6, _ = make(HOME, ART, "--replaces", stdin_text=key5 + "\n")
+    sub6 = json.loads(text6)
+    replay = submission("p1.json", withdraws=sub6["withdraws"], withdraw_token=sub6["withdraw_token"])
+    add(reg, replay)
+    r = add(reg, os.path.join(cwd6, "baseline-registry-entry.json"))
+    ok("a replacement still goes through after its token was replayed as a bare withdrawal",
+       r.returncode == 0 and sub6["name"] in published(), r.stderr[-300:])
     ok("a malformed entry is refused",
        add(reg, submission("m1.json", name="a" * 64, wv="b" * 64,
                            sealed={"nonce": "0" * 32, "ct": "AAAA", "tag": "0" * 64})).returncode == 1)
@@ -326,18 +358,18 @@ def seals_badly(home) -> bool:
     s = json.loads(t)
     M = load_tool(home)
     try:
-        opened, theirs = M.unseal(i, s["sealed"]), T.unseal(i, s["sealed"])
+        opened, theirs = M.unseal(i, s["sealed"], s["wv"]), T.unseal(i, s["sealed"], s["wv"])
     except Exception:
         return True
     tampered = bytearray(base64.b64decode(s["sealed"]["ct"]))
     tampered[5] ^= 1
     opens_altered = other_opens = True
     try:
-        M.unseal(i, {**s["sealed"], "ct": base64.b64encode(bytes(tampered)).decode()})
+        M.unseal(i, {**s["sealed"], "ct": base64.b64encode(bytes(tampered)).decode()}, s["wv"])
     except ValueError:
         opens_altered = False
     try:
-        M.unseal("blr-u-" + "f" * 32, s["sealed"])
+        M.unseal("blr-u-" + "f" * 32, s["sealed"], s["wv"])
     except ValueError:
         other_opens = False
     return (opens_altered or other_opens or set(s) != {"format", "name", "sealed", "wv"} or i in t
@@ -374,13 +406,41 @@ def seals_in_ci(home) -> bool:
     return "refusing to run in CI" not in r.stderr
 
 
+def reuses_withdrawn_name(home) -> bool:
+    r, s = published_one(home)
+    k = None
+    # withdraw it with a token we hold: publish our own entry, withdraw it, then re-add under its name
+    rc, key, rid, t, c, _ = make(HOME, ART)
+    sb = json.loads(t)
+    add(r, os.path.join(c, "baseline-registry-entry.json"), home=home)
+    wdir = tempfile.mkdtemp(prefix="bl-gate21-m-")
+    p = os.path.join(wdir, "w.json")
+    json.dump({"format": T.FORMAT, "withdraws": sb["name"], "withdraw_token": T.withdraw_token(key)}, open(p, "w"))
+    add(r, p, home=home)
+    q = os.path.join(wdir, "again.json")
+    json.dump({"format": T.FORMAT, "name": sb["name"], "wv": "ee" * 32,
+               "sealed": T.seal(rid, T.unseal(rid, sb["sealed"], sb["wv"]), "ee" * 32)}, open(q, "w"))
+    return add(r, q, home=home).returncode == 0
+
+
+def wv_swappable(home) -> bool:
+    M = load_tool(home)
+    rc, key, rid, t, c, _ = make(home, ART)
+    s = json.loads(t)
+    try:
+        M.unseal(rid, s["sealed"], "cd" * 32)
+        return True
+    except ValueError:
+        return False
+
+
 TOOL_MUTATIONS = [
     ("the tag is not checked", "    if not hmac.compare_digest(want, str(blob[\"tag\"])):\n", "    if False:\n",
      seals_badly),
     ("entries are not padded", "    pt += b\" \" * (PAD - len(pt))\n", "", seals_badly),
     ("the entry is written in the clear too",
-     '    out = {"format": FORMAT, "name": entry_name(rid), "sealed": seal(rid, entry), "wv": withdraw_check(owner_key),\n',
-     '    out = {"format": FORMAT, "name": entry_name(rid), "sealed": seal(rid, entry), "wv": withdraw_check(owner_key), "entry": entry,\n',
+     '    out = {"format": FORMAT, "name": entry_name(rid), "sealed": seal(rid, entry, wv), "wv": wv,\n',
+     '    out = {"format": FORMAT, "name": entry_name(rid), "sealed": seal(rid, entry, wv), "wv": wv, "entry": entry,\n',
      seals_badly),
     ("the name is the ID's plain hash", '    return _k(rid, "name").hex()\n',
      '    return hashlib.sha256(rid.encode()).hexdigest()\n', seals_badly),
@@ -388,17 +448,23 @@ TOOL_MUTATIONS = [
      '    return hmac.new(rid.encode("utf-8"), ("baseline-registry-v1/" + label).encode(), hashlib.sha256).digest()\n',
      '    return hmac.new(b"fixed", ("baseline-registry-v1/" + label).encode(), hashlib.sha256).digest()\n', seals_badly),
     ("the withdraw token is not checked",
-     '        if not hmac.compare_digest(hashlib.sha256(token.encode()).hexdigest(), store["entries"][w]["wv"]):\n',
+     '        if not hmac.compare_digest(hashlib.sha256(token.encode()).hexdigest(), want):\n',
      '        if False:\n', withdraws_without_key),
     ("extra fields in a submission are accepted",
      '    if not isinstance(sub, dict) or sub.get("format") != FORMAT or set(sub) - allowed:\n',
      '    if not isinstance(sub, dict) or sub.get("format") != FORMAT:\n', takes_extra_field),
+    ("withdrawn names can be used again",
+     '        if name in store["entries"] or name in store["withdrawn"]:\n',
+     '        if name in store["entries"]:\n', reuses_withdrawn_name),
+    ("the MAC does not cover the withdraw check",
+     '    return hmac.new(_k(rid, "mac"), b"baseline-registry-v1/tag" + nonce + ct + str(wv).encode("ascii"),\n',
+     '    return hmac.new(_k(rid, "mac"), b"baseline-registry-v1/tag" + nonce + ct + b"",\n', wv_swappable),
     ("CI is not refused", "    return any(os.environ.get(v) for v in CI_VARS)\n", "    return False\n", seals_in_ci),
 ]
 JS_MUTATIONS = [
     ("the page does not check the tag",
      "        if (hex(tag) !== String(blob.tag)) throw new Error('That ID does not open any entry.');\n", "",
-     lambda mj: node_open(mj, rid, {"entries": {sub["name"]: {**blob, "tag": "0" * 64}}})[0]),
+     lambda mj: node_open(mj, rid, {"entries": {sub["name"]: {**blob, "tag": "0" * 64, "wv": sub["wv"]}}})[0]),
     ("the page does not check what it opened",
      "        if (bad.length) throw new Error(", "        if (false) throw new Error(",
      lambda mj: node_open(mj, rid, fst)[0]),

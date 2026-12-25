@@ -38,7 +38,7 @@
     var nonce = unhex(blob.nonce);
     var ct = Uint8Array.from(atob(blob.ct), function (c) { return c.charCodeAt(0); });
     return Promise.all([derive(subtle, id, 'enc'), derive(subtle, id, 'mac')]).then(function (keys) {
-      return hmac(subtle, keys[1], concat(enc(PREFIX + 'tag'), nonce, ct)).then(function (tag) {
+      return hmac(subtle, keys[1], concat(enc(PREFIX + 'tag'), nonce, ct, enc(String(blob.wv || '')))).then(function (tag) {
         if (hex(tag) !== String(blob.tag)) throw new Error('That ID does not open any entry.');
         var blocks = [], i;
         for (i = 0; i * 32 < ct.length; i++) {

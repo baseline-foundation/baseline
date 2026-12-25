@@ -12,7 +12,9 @@ writes ./baseline-registry-entry.json and shows two secrets once, on the termina
     the entry.
   - the registry ID (blr-u-...), derived from the owner key, which the organization gives to
     whoever should look the entry up (an auditor, an insurer, a customer). It opens the entry
-    but cannot change or withdraw it.
+    but, once the entry is published, cannot change or withdraw it. Share it only after that:
+    the seal is symmetric, so until then anyone holding the ID could send in an entry under it
+    first (--add refuses the second one and says so).
 
 Without the ID the entry is an opaque, fixed-size blob: no result, date or digest can be read
 from it. Send the file, and nothing else, to the Foundation, and do not commit it anywhere
@@ -47,8 +49,9 @@ nothing beyond the Python standard library and the browser needs only Web Crypto
   name      = hex(K(ID, "name"));  ke = K(ID, "enc");  km = K(ID, "mac")
   keystream = HMAC-SHA256(ke, nonce || uint32-be(i)) for i = 0, 1, ... (a PRF in counter mode)
   ct        = (plaintext JSON, padded with spaces to 2048 bytes) XOR keystream
-  tag       = HMAC-SHA256(km, "baseline-registry-v1/tag" || nonce || ct)   (encrypt-then-MAC)
+  tag       = HMAC-SHA256(km, "baseline-registry-v1/tag" || nonce || ct || wv)   (encrypt-then-MAC)
   withdraw token = hex(K(owner key, "withdraw"));  wv = SHA-256 of the token, published with the entry
+The store keeps withdrawn entries' names ("withdrawn"), so a name is never used again.
 Each owner key is used for one entry only, and every seal also has a fresh random 16-byte nonce.
 """
 from __future__ import annotations
@@ -86,7 +89,7 @@ def _k(rid: str, label: str) -> bytes:
 
 def registry_id(owner_key: str) -> str:
     """The ID an organization shares, derived from the owner key it keeps. The ID opens the entry; only the
-    owner key can withdraw or replace it, so a reader given the ID cannot change what is published."""
+    owner key can withdraw or replace it, so a reader given the ID cannot change a published entry."""
     return "blr-u-" + _k(owner_key, "read").hex()[:32]
 
 
@@ -113,21 +116,29 @@ def _keystream(ke: bytes, nonce: bytes, n: int) -> bytes:
     return bytes(out[:n])
 
 
-def seal(rid: str, entry: dict) -> dict:
+def _tag(rid: str, nonce: bytes, ct: bytes, wv: str) -> str:
+    """The MAC covers the withdraw check too, so nobody without the ID (in transit, or at the Foundation)
+    can swap in a withdraw check of their own."""
+    return hmac.new(_k(rid, "mac"), b"baseline-registry-v1/tag" + nonce + ct + str(wv).encode("ascii"),
+                    hashlib.sha256).hexdigest()
+
+
+def seal(rid: str, entry: dict, wv: str) -> dict:
     pt = json.dumps(entry, separators=(",", ":"), sort_keys=True).encode("utf-8")
     if len(pt) > PAD:
         raise ValueError(f"the entry is {len(pt)} bytes; at most {PAD} can be sealed")
     pt += b" " * (PAD - len(pt))
     nonce = secrets.token_bytes(16)
     ct = bytes(a ^ b for a, b in zip(pt, _keystream(_k(rid, "enc"), nonce, PAD)))
-    tag = hmac.new(_k(rid, "mac"), b"baseline-registry-v1/tag" + nonce + ct, hashlib.sha256).hexdigest()
+    tag = _tag(rid, nonce, ct, wv)
     return {"nonce": nonce.hex(), "ct": base64.b64encode(ct).decode(), "tag": tag}
 
 
-def unseal(rid: str, blob: dict) -> dict:
-    """The entry, if the blob was sealed with this ID and has not been altered; ValueError otherwise."""
+def unseal(rid: str, blob: dict, wv: str | None = None) -> dict:
+    """The entry, if the blob was sealed with this ID and this withdraw check (the stored blob's own, unless
+    given) and has not been altered; ValueError otherwise."""
     nonce, ct = bytes.fromhex(blob["nonce"]), base64.b64decode(blob["ct"], validate=True)
-    want = hmac.new(_k(rid, "mac"), b"baseline-registry-v1/tag" + nonce + ct, hashlib.sha256).hexdigest()
+    want = _tag(rid, nonce, ct, wv if wv is not None else blob.get("wv", ""))
     if not hmac.compare_digest(want, str(blob["tag"])):
         raise ValueError("the entry does not open with this ID, or it has been altered")
     pt = bytes(a ^ b for a, b in zip(ct, _keystream(_k(rid, "enc"), nonce, len(ct))))
@@ -217,11 +228,16 @@ def write_atomic(path: str, text: str):
 def load_store(registry: str) -> dict:
     path = os.path.join(registry, STORE)
     if not os.path.exists(path):
-        return {"format": FORMAT, "entries": {}}
+        return {"format": FORMAT, "entries": {}, "withdrawn": {}}
     with open(path, encoding="utf-8") as fh:
         store = json.load(fh)
-    if store.get("format") != FORMAT or not isinstance(store.get("entries"), dict):
+    store.setdefault("withdrawn", {})
+    if store.get("format") != FORMAT or not isinstance(store.get("entries"), dict) \
+            or not isinstance(store["withdrawn"], dict):
         raise ValueError(f"{path} is not a {FORMAT} store")
+    for name, wv in store["withdrawn"].items():
+        if not re.fullmatch(r"[0-9a-f]{64}", name) or not re.fullmatch(r"[0-9a-f]{64}", str(wv)):
+            raise ValueError(f"{path}: withdrawn name {name[:16]}… is malformed")
     for name, blob in store["entries"].items():
         if not re.fullmatch(r"[0-9a-f]{64}", name) or blob_problem(blob, stored=True):
             raise ValueError(f"{path}: entry {name[:16]}… is malformed: {blob_problem(blob, stored=True) or 'bad name'}")
@@ -230,14 +246,17 @@ def load_store(registry: str) -> dict:
 
 STORE_COMMENT = ("Sealed Registry entries (format baseline-registry-sealed-v1; see tools/registry_entry.py). Each "
                  "opens only with the registry ID its organization holds; without it an entry is an opaque, "
-                 "fixed-size blob. The Registry page fetches this whole file and opens the one entry locally.")
+                 "fixed-size blob. The Registry page fetches this whole file and opens the one entry locally. "
+                 "'withdrawn' keeps the names of withdrawn entries, with their withdraw checks, so a name is never "
+                 "used again.")
 
 
 def save(registry: str, store: dict):
     """Write the store, then the index's count and date, each atomically. If the second write fails, the
     count is out of step until the next --add; the self-test (gate 21) fails on a committed mismatch."""
     store = {"$comment": STORE_COMMENT, "format": FORMAT,
-             "entries": dict(sorted(store["entries"].items()))}
+             "entries": dict(sorted(store["entries"].items())),
+             "withdrawn": dict(sorted(store.get("withdrawn", {}).items()))}
     write_atomic(os.path.join(registry, STORE), json.dumps(store, indent=1) + "\n")
     ipath = os.path.join(registry, "index.json")
     with open(ipath, encoding="utf-8") as fh:
@@ -262,7 +281,8 @@ def tty_writer():
 def show_secrets(out, owner_key: str, rid: str):
     out.write(f"\nOwner key:   {owner_key}\n  Keep it secret. It is needed only to replace or withdraw this entry, "
               f"and it opens it too.\nRegistry ID: {rid}\n  Give it only to whoever should look the entry up. "
-              f"It opens the entry, but cannot change or withdraw it.\nNeither is stored anywhere, and neither can "
+              f"It opens the entry. Share it only once the entry is published and you have opened it on the "
+              f"Registry page.\nNeither is stored anywhere, and neither can "
               f"be recovered.\n\n")
     out.flush()
 
@@ -347,7 +367,8 @@ def make_unlisted(args, a, raw, counts) -> int:
             return 2
     owner_key = "blr-k-" + secrets.token_hex(16)
     rid = registry_id(owner_key)
-    out = {"format": FORMAT, "name": entry_name(rid), "sealed": seal(rid, entry), "wv": withdraw_check(owner_key),
+    wv = withdraw_check(owner_key)
+    out = {"format": FORMAT, "name": entry_name(rid), "sealed": seal(rid, entry, wv), "wv": wv,
            **extra}
     rc = write_submission(args, out)
     if rc == 0:
@@ -387,19 +408,26 @@ def add(args) -> int:
             print(f"error: malformed sealed entry: {blob_problem(blob) or 'bad name or withdraw check'}",
                   file=sys.stderr)
             return 1
-        if name in store["entries"]:
-            print("error: an entry with that name is already published", file=sys.stderr)
+        if name in store["entries"] or name in store["withdrawn"]:
+            print("error: an entry has already been published under that name. Only someone holding its registry "
+                  "ID can make an entry under it, so the ID has been given out or leaked before this entry was "
+                  "published. Do not publish it: ask the sender to make a new entry, and to share the new ID only "
+                  "once the entry is published and they have opened it on the Registry page.", file=sys.stderr)
             return 1
     if withdraws:
         w, token = sub.get("withdraws"), sub.get("withdraw_token")
         if not hexes(w) or not hexes(token):
             print("error: a withdrawal names the entry and carries its withdraw token", file=sys.stderr)
             return 1
-        if w not in store["entries"]:
+        if w in store["entries"]:
+            want = store["entries"][w]["wv"]
+        elif w in store["withdrawn"] and adds:
+            want = store["withdrawn"][w]   # a replacement whose old entry was already withdrawn
+        else:
             print("error: the entry to withdraw is not published (if it is in this same batch, add it first)",
                   file=sys.stderr)
             return 1
-        if not hmac.compare_digest(hashlib.sha256(token.encode()).hexdigest(), store["entries"][w]["wv"]):
+        if not hmac.compare_digest(hashlib.sha256(token.encode()).hexdigest(), want):
             print("error: the withdraw token does not match that entry; only its owner key can withdraw it",
                   file=sys.stderr)
             return 1
@@ -407,8 +435,8 @@ def add(args) -> int:
         print("ok: a well-formed " + ("replacement" if adds and withdraws else "entry" if adds else "withdrawal"),
               file=sys.stderr)
         return 0
-    if withdraws:
-        del store["entries"][sub["withdraws"]]
+    if withdraws and sub["withdraws"] in store["entries"]:
+        store["withdrawn"][sub["withdraws"]] = store["entries"].pop(sub["withdraws"])["wv"]
     if adds:
         store["entries"][sub["name"]] = {**sub["sealed"], "wv": sub["wv"]}
     save(args.registry, store)

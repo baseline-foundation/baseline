@@ -156,17 +156,19 @@
     <h2>Registering a system</h2>
     <pre>python3 tools/registry_entry.py artifact.json --unlisted</pre>
     <p>
-      Run it on your own machine, not in CI. It writes <code>baseline-registry-entry.json</code>,
+      Run it in a terminal on your own machine, not in CI. It writes <code>baseline-registry-entry.json</code>,
       your entry, sealed, and shows its two secrets once on your terminal. Neither can be
-      recovered. Send the file (never the ID) to
+      recovered. Send the file, and nothing else, to
       <a href="mailto:hello@thebaselinefoundation.org?subject=Registry%20entry">hello@thebaselinefoundation.org</a>,
       and do not commit it anywhere public. The Foundation adds entries in a monthly batch, so
       the time an entry appears says nothing about when you ran Baseline, and deletes your email
       once the entry is published.
     </p>
     <p>
-      The tool shows two secrets. The <b>registry ID</b> is the one you share: it opens your entry
-      but cannot change it. The <b>owner key</b> you keep: only it can replace your entry
+      The tool shows two secrets. The <b>registry ID</b> is the one you share: it opens your entry,
+      and once the entry is published it cannot change it. Share it only after that, once you have
+      opened your entry here yourself; until then, someone holding it could send in an entry
+      under it first. The <b>owner key</b> you keep: only it can replace your entry
       (<code>--replaces</code>) or withdraw it (<code>--withdraw</code>). The Foundation cannot
       read entries, so the count above is of the sealed entries it has received.
     </p>

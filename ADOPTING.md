@@ -549,11 +549,15 @@ shows two secrets once, on the terminal, and stores neither:
 
 - the **registry ID** (`blr-u-…`), which you give to whoever should look you up (an auditor,
   an insurer, a customer). They enter it on the Registry page, which opens the entry in their
-  browser; then they hash the `artifact.json` you give them and compare. The ID opens your
-  entry but cannot change or withdraw it.
+  browser; then they hash the `artifact.json` you give them and compare. Once your entry is
+  published, the ID cannot change or withdraw it. Share it only after that, once you have
+  opened your entry on the Registry page yourself: until then, anyone holding the ID could
+  send in an entry of their own under it first. Yours would then be refused, and you would
+  make a new one.
 - the **owner key** (`blr-k-…`), which you keep. Only it can replace your entry
   (`--unlisted --replaces`, with the new record) or withdraw it (`--withdraw`). Both ask for
-  the old owner key on the terminal, never on the command line.
+  the old owner key on the terminal, never on the command line. The file they write holds a
+  withdraw token, so keep it as secret as the key until it is published.
 
 Without the ID, a sealed entry is an opaque blob of fixed size, and nothing in it can be read.
 Send the file, and nothing else, to hello@thebaselinefoundation.org. Do not commit it to a

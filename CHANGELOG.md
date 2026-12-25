@@ -20,8 +20,16 @@ count is public.
   - the registry ID, derived from the owner key, which the organization shares.
 
   The ID opens the entry. Only the owner key can replace it (`--replaces`) or withdraw it
-  (`--withdraw`). Each entry is published with the SHA-256 of a withdraw token that only the
-  owner key gives. So neither a reader given the ID nor anyone else can remove or replace it.
+  (`--withdraw`):
+  - each entry is published with the SHA-256 of a withdraw token that only the owner key
+    gives, and the entry's MAC covers that check, so it cannot be swapped in transit;
+  - a withdrawn entry's name is kept, so it is never used again.
+
+  One gap remains, because the seal is symmetric: anyone holding the ID could make an entry
+  under it before the real one is published. `--add` refuses the second entry and says the ID
+  was given out early. So the docs ask owners to share the ID only once their entry is
+  published and they have opened it themselves. Replacement and withdrawal files carry the
+  withdraw token, so they are secret until published.
 
   The tool refuses to run in CI, or anywhere without a terminal, unless told otherwise, so
   the secrets do not land in a log. Old owner keys are read from the terminal or standard
