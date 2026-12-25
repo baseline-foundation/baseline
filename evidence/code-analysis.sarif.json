@@ -43,8 +43,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-25T00:26:59Z",
-     "endTimeUtc": "2026-12-25T00:27:00Z"
+     "startTimeUtc": "2026-12-25T17:14:03Z",
+     "endTimeUtc": "2026-12-25T17:14:04Z"
     }
    ],
    "results": [
@@ -235,7 +235,65 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 766
+         "startLine": 459
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "5e4557e3d8142d521d54d97aee9da541"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/baseline-validate.py"
+        },
+        "region": {
+         "startLine": 459
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "0ae8f779851c46817179d8815c390f05"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/baseline-validate.py"
+        },
+        "region": {
+         "startLine": 835
         }
        }
       }
@@ -264,7 +322,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 766
+         "startLine": 835
         }
        }
       }
@@ -293,7 +351,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 769
+         "startLine": 838
         }
        }
       }
@@ -322,7 +380,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 769
+         "startLine": 838
         }
        }
       }
@@ -351,7 +409,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 981
+         "startLine": 1050
         }
        }
       }
@@ -380,7 +438,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1201
+         "startLine": 1270
         }
        }
       }
@@ -409,7 +467,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1201
+         "startLine": 1270
         }
        }
       }
@@ -438,7 +496,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1210
+         "startLine": 1279
         }
        }
       }
@@ -467,7 +525,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1210
+         "startLine": 1279
         }
        }
       }
@@ -554,13 +612,13 @@
          "uri": "tools/checks/_records.py"
         },
         "region": {
-         "startLine": 111
+         "startLine": 122
         }
        }
       }
      ],
      "partialFingerprints": {
-      "baselineLineText/v1": "edfdbc90be3a39b9ef887e54a4361b67"
+      "baselineLineText/v1": "23763aba4ae8d7698c42ee486007cfc2"
      },
      "suppressions": [
       {
@@ -583,13 +641,13 @@
          "uri": "tools/checks/_records.py"
         },
         "region": {
-         "startLine": 111
+         "startLine": 122
         }
        }
       }
      ],
      "partialFingerprints": {
-      "baselineLineText/v1": "2947b4ab1d00a17f579490b6564390bf"
+      "baselineLineText/v1": "4af2c126a41780919f6cb915227cf9a4"
      },
      "suppressions": [
       {
@@ -612,13 +670,13 @@
          "uri": "tools/checks/_records.py"
         },
         "region": {
-         "startLine": 178
+         "startLine": 190
         }
        }
       }
      ],
      "partialFingerprints": {
-      "baselineLineText/v1": "f419582c7376588a3aa3c73bc9e2992b"
+      "baselineLineText/v1": "bad1f3a1b3a41d4d014bdf297f146df7"
      },
      "suppressions": [
       {
@@ -641,13 +699,13 @@
          "uri": "tools/checks/_records.py"
         },
         "region": {
-         "startLine": 178
+         "startLine": 190
         }
        }
       }
      ],
      "partialFingerprints": {
-      "baselineLineText/v1": "acbedf1845d054472cbc6e583992b742"
+      "baselineLineText/v1": "a2ef04c4409f40aa2fb513cab9adb99f"
      },
      "suppressions": [
       {
@@ -764,6 +822,93 @@
      ],
      "partialFingerprints": {
       "baselineLineText/v1": "2d5b5d8eaf90dc8ecd3fcd9ccd37b802"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B404",
+     "level": "note",
+     "message": {
+      "text": "Consider possible security implications associated with the subprocess module. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/checks/security_settings.py"
+        },
+        "region": {
+         "startLine": 68
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "974c4a81e9a8c40645bbdd925bea70b4"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Importing subprocess is the purpose of this tooling: it runs git, the check scripts and the analysers. Each call is reviewed under B603."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/checks/security_settings.py"
+        },
+        "region": {
+         "startLine": 348
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "aaa5b36d6d848a6a2d2de39e728f28ab"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/checks/security_settings.py"
+        },
+        "region": {
+         "startLine": 348
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "5da5a6435b716f71e1e1053b1f6a302c"
      },
      "suppressions": [
       {
@@ -4756,6 +4901,818 @@
       {
        "physicalLocation": {
         "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 22
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "779aabf251ccdb42141a62d561266282"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Importing subprocess is the purpose of this tooling: it runs git, the check scripts and the analysers. Each call is reviewed under B603."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 91
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "74b1f2814f7bf32bd232c731f2e2739d"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 91
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "4a72b8c21a225dde36a257d65b6ce57c"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 110
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "1b8937855e0de866a0987f15054626e9"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 110
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "5d8ad9c8229909d21c94067493366c98"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 261
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "47e93ac5509651c3bdf73fd3c571f7ce"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 261
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "ab811d4548c7afa180ec581ff0fcdb2a"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 418
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "083911e179369f50b45be819e4e575e9"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 418
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "8030d6522e7ad1b73235e8856267e248"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 419
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "49a719ddb329795f659544a9f3e208d7"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 419
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "ad4aa078f0b308abc76ae73789139595"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 452
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "c8cc6a598ddd45deb12476a30d6224a2"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 452
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "e3514eb2b588a2a760254f685d8fd7f6"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 457
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "055e4103a83583c2c12fa205dcf9a625"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 457
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "b0101a77ed51c52b4e3c8b01faf8362c"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 600
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "064349a8f55dc6fabd05c5b7ef210ecc"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 600
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "bffb2cd87a9b7814d8d196e8d52c4b94"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 619
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "6d92383af5e47e9cbc74e75948372d1d"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 619
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "29a12bc36a08e9a6d3e2b9fb5557014f"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 621
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "f90e2bf7f554eeed0b6ed2dfe7038925"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 621
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "61ae2a7c364109c5822bb65835429b7a"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 648
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "538e35b0a73df9813ca7234cda41631d"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 648
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "2dd45591e12f68f981a7717d6ce83e67"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 681
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "a12f144f7a6c737221cb928c33aa535f"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 681
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "89f60ac74a748e819b61e4738bc589b7"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 683
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "ab9475a6bd36fdd29783ad97414c6a3b"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 780
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "c8cc6a598ddd45deb12476a30d6224a2"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_settings.py"
+        },
+        "region": {
+         "startLine": 780
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "e3514eb2b588a2a760254f685d8fd7f6"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B404",
+     "level": "note",
+     "message": {
+      "text": "Consider possible security implications associated with the subprocess module. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
          "uri": "tools/validate_oscal.py"
         },
         "region": {
@@ -5038,7 +5995,7 @@
     }
    ],
    "properties": {
-    "configDigest": "0cbe4419c824fb0f191879fe054c48245c59eacb0d71e910871b849aee62fedc"
+    "configDigest": "61ed4bb87ff2ae3dcf47183c4e893ff615b3036dceca266d85ac3a70d83e5a17"
    }
   },
   {
@@ -5062,8 +6019,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-25T00:27:00Z",
-     "endTimeUtc": "2026-12-25T00:27:01Z"
+     "startTimeUtc": "2026-12-25T17:14:05Z",
+     "endTimeUtc": "2026-12-25T17:14:06Z"
     }
    ],
    "results": [
@@ -5185,7 +6142,7 @@
     }
    ],
    "properties": {
-    "configDigest": "0cbe4419c824fb0f191879fe054c48245c59eacb0d71e910871b849aee62fedc"
+    "configDigest": "61ed4bb87ff2ae3dcf47183c4e893ff615b3036dceca266d85ac3a70d83e5a17"
    }
   }
  ]

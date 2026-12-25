@@ -1,0 +1,28 @@
+{
+  "id": "chk-log-protection",
+  "title": "The log retention, protection and time settings are recorded, complete, and meet Baseline's floors",
+  "kind": "deterministic",
+  "controls": [
+    "BL-AU-03"
+  ],
+  "severity": "moderate",
+  "description": "Reads BL-AU-03's settings in evidence/security-settings.json (the ones catalog/settings.json lists for it). Each one that applies must be recorded, pass its test, and name where it is set, who checked it (a human, by role) and when, with evidence; this check decides only that the record is complete, committed and meets the floors, and every setting rests on chk-security-settings-attested. Infrastructure code is read too: a log group kept too short fails it whatever the record says, unless the record lists it as holding no security logs, with a reason. The settings: how many days security logs are kept before they may be deleted (0 means kept indefinitely). Where it is set in several places, record the weakest value among them; how log storage is kept from running out: the provider manages it, or storage is monitored and alerts before it fills; how logs are protected from being changed or deleted; reading the logs, and managing logging itself (turning it off, changing what is kept), is limited to a named few privileged people; someone is alerted when logs or logging are accessed, changed, deleted or turned off without authorization; where the clocks that time logs are synchronized from (NTP, or the provider's synchronized clock); log time stamps are in UTC or carry their offset from UTC, to at least the second.",
+  "run": {
+    "command": "bash \"$BASELINE_HOME/tools/checks/log_protection.sh\"",
+    "requires": [
+      "python3"
+    ],
+    "timeout_seconds": 120
+  },
+  "evidence": {
+    "expect": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
+    "cite": "command-output",
+    "freshness": {
+      "path": "evidence/security-settings.json",
+      "max_age_days": 366,
+      "date_pointers": [
+        "/reviewed_at"
+      ]
+    }
+  }
+}

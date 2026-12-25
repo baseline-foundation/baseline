@@ -1,0 +1,28 @@
+{
+  "id": "chk-application-safety",
+  "title": "The application safety settings are recorded, complete, and meet Baseline's floors",
+  "kind": "deterministic",
+  "controls": [
+    "BL-SI-05"
+  ],
+  "severity": "moderate",
+  "description": "Reads BL-SI-05's settings in evidence/security-settings.json (the ones catalog/settings.json lists for it). Each one that applies must be recorded, pass its test, and name where it is set, who checked it (a human, by role) and when, with evidence; this check decides only that the record is complete, committed and meets the floors, and every setting rests on chk-security-settings-attested. The settings: input is checked for valid syntax and meaning (types, lengths, allowed values) before it is used; error messages to users reveal nothing an attacker could use; full details go only to logs that named roles can read; memory protections are on (non-executable memory and address randomisation are not turned off), or the code runs in a memory-safe language and runtime; security requirements are identified, written and approved when applications are developed or acquired.",
+  "run": {
+    "command": "bash \"$BASELINE_HOME/tools/checks/application_safety.sh\"",
+    "requires": [
+      "python3"
+    ],
+    "timeout_seconds": 120
+  },
+  "evidence": {
+    "expect": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
+    "cite": "command-output",
+    "freshness": {
+      "path": "evidence/security-settings.json",
+      "max_age_days": 366,
+      "date_pointers": [
+        "/reviewed_at"
+      ]
+    }
+  }
+}

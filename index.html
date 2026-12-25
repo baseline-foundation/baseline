@@ -207,6 +207,14 @@
   .cell:hover::after{width:100%}
   .cell h3{font-size:21px;margin:14px 0 12px;letter-spacing:-.01em}
   .cell p{margin:0;font-size:16px;color:var(--ink-soft);line-height:1.6}
+  .cell p.status{
+    margin-top:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-mute);line-height:1.9;
+  }
+  .cell p.status b{color:var(--verify);font-weight:700}
+  .cell p.status.wip b{color:var(--bronze)}
+  .cell p.status a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
+  .cell p.status a:hover{color:var(--ink);border-bottom-color:var(--ink)}
   .cell .tag{
     display:inline-block;margin-top:18px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
     text-transform:uppercase;color:var(--ink-mute);border:1px solid var(--rule);padding:4px 8px;
@@ -459,7 +467,7 @@
         <a class="btn" href="#adopt">Get the files</a>
         <a class="btn btn--ghost" href="#implementation">Read the approach</a>
       </div>
-      <p class="note-line">Protocol 0.4.0 · Crosswalk 0.5.0 · Free to take and run — no account, no license fee.</p>
+      <p class="note-line">Protocol 0.5.0 · Crosswalk 0.6.0 · Free to take and run — no account, no license fee.</p>
 
       <div class="standards">
         <div class="std-head">
@@ -535,37 +543,43 @@
         <div class="cell rv">
           <span class="num">01</span>
           <h3>Baseline Foundation</h3>
-          <p>Nonprofit, neutral steward. Owns the spec, the control crosswalk, and the open-source reference tooling. Accepts donations; no fiscal requirement to use the methodology.</p>
-          <span class="tag">Nonprofit steward</span>
+          <p>Independent, neutral steward. Owns the spec, the control crosswalk, and the open-source reference tooling. Nothing is paid to use the methodology.</p>
+          <p class="status"><b>Active</b> · Questions? <a href="mailto:hello@thebaselinefoundation.org">Contact us</a></p>
+          <span class="tag">Independent steward</span>
         </div>
         <div class="cell rv">
           <span class="num">02</span>
           <h3>Baseline Protocol</h3>
-          <p>The published, open methodology — how a system's applicable controls are resolved, what qualifies as a valid artifact, and how generated policy routes to the accountable role for approval.</p>
+          <p>The published, open methodology — how a system's applicable controls are resolved, what qualifies as a valid artifact, and which accountable role must approve each decision.</p>
+          <p class="status"><b>Live</b> · <a href="/spec/baseline-protocol-v0.1.md">Read the spec</a></p>
           <span class="tag">Open spec</span>
         </div>
         <div class="cell rv">
           <span class="num">03</span>
           <h3>Baseline Core</h3>
-          <p>Free, open-source reference implementation of the Protocol — the crosswalk resolver, artifact generator, and policy workflow engine. Transparent by design; runnable by anyone.</p>
+          <p>Free, open-source reference implementation of the Protocol — the crosswalk resolver, the check registry and validator, and the artifact generator. Transparent by design; runnable by anyone.</p>
+          <p class="status"><b>Live</b> · <a href="#adopt">Get the toolkit</a></p>
           <span class="tag">Open source</span>
         </div>
         <div class="cell rv">
           <span class="num">04</span>
           <h3>Baseline Cloud</h3>
-          <p>Commercial hosted service. Executes and reports validation from infrastructure the assessed company doesn't control — the structural basis for an independence claim. Funds the Foundation.</p>
+          <p>Commercial hosted service. Executes and reports validation from infrastructure the assessed company doesn't control — the structural basis for an independence claim. Planned to fund the Foundation.</p>
+          <p class="status wip"><b>In development</b> · <a href="/pricing/#design-partner">Request early access</a></p>
           <span class="tag">Commercial</span>
         </div>
         <div class="cell rv">
           <span class="num">05</span>
           <h3>Baseline Registry</h3>
-          <p>Public, checkable record of verification status — the reference point insurers, agencies, and buyers look up instead of running their own process. <a class="site-link" href="/registry/">Open the Registry</a>.</p>
+          <p>Public, checkable record of verification status — the reference point insurers, agencies, and buyers look up instead of running their own process. </p>
+          <p class="status"><b>Live</b> · <a href="/registry/">Open the Registry</a></p>
           <span class="tag">Public record</span>
         </div>
         <div class="cell rv">
           <span class="num">06</span>
           <h3>Baseline Partner Network</h3>
           <p>Independent 3PAOs and licensed assessors, signing off on the specific subset of controls that legally still require a human opinion — narrowed over time, not eliminated by decree.</p>
+          <p class="status wip"><b>Forming</b> · Assessors: <a href="mailto:hello@thebaselinefoundation.org?subject=Partner%20Network">apply to join</a></p>
           <span class="tag">Human assessors</span>
         </div>
       </div>
@@ -818,14 +832,14 @@
       <div class="res-grid">
         <a class="res rv" href="/spec/baseline-protocol-v0.1.md">
           <span class="kind">Specification · CC BY 4.0</span>
-          <h3>Baseline Protocol 0.4.0</h3>
+          <h3>Baseline Protocol 0.5.0</h3>
           <p>How controls are resolved, what counts as evidence, what each tier may claim, and the conformance rules an implementation has to meet.</p>
           <span class="path">/spec/baseline-protocol-v0.1.md</span>
         </a>
         <a class="res rv" href="/catalog/crosswalk.json">
           <span class="kind">Data · seed, review required</span>
           <h3>Control crosswalk</h3>
-          <p>32 Baseline controls — including a ten-control AI family — mapped across seven frameworks: SP 800-53 r5, SP 800-171 r3, ISO 27001:2022, SOC 2, HIPAA, ISO 42001 and the NIST AI RMF.</p>
+          <p>54 Baseline controls — including a ten-control AI family — mapped across seven frameworks: SP 800-53 r5, SP 800-171 r3, ISO 27001:2022, SOC 2, HIPAA, ISO 42001 and the NIST AI RMF.</p>
           <span class="path">/catalog/crosswalk.json</span>
         </a>
         <a class="res rv" href="/catalog/applicability.json">
@@ -841,9 +855,9 @@
           <span class="path">github.com/baseline-foundation/baseline → tools/baseline-validate.py</span>
         </a>
         <a class="res rv" href="/checks/">
-          <span class="kind">Registry · 35 checks</span>
+          <span class="kind">Registry · 58 checks</span>
           <h3>Check registry</h3>
-          <p>Twenty-two deterministic checks and thirteen judgment checks, each tagged with the controls it evidences. Fork it, extend it, send the general ones back.</p>
+          <p>Forty-four deterministic checks and fourteen judgment checks, each tagged with the controls it evidences. Fork it, extend it, send the general ones back.</p>
           <span class="path">/checks/chk-*.json</span>
         </a>
         <a class="res rv" href="/schema/artifact.schema.json">
@@ -981,7 +995,7 @@
       <span>Built on OSCAL &amp; the Secure Controls Framework</span>
     </div>
     <div class="frow">
-      <span>Protocol 0.4.0 · Crosswalk 0.5.0 (seed) · Upstream standards verified 2026-12-11</span>
+      <span>Protocol 0.5.0 · Crosswalk 0.6.0 (seed) · Upstream standards verified 2026-12-11</span>
       <span>Spec CC BY 4.0 · Code Apache-2.0 · Marks reserved</span>
       <span><a class="site-link" href="/.well-known/baseline.json">/.well-known/baseline.json</a></span>
     </div>

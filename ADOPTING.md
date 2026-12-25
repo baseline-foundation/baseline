@@ -114,6 +114,52 @@ you declared not applicable tests, §4a.3 says so: either the fact or the scopin
 another look. When something new appears in the repository, such as an AI library, §4a.7
 lists the requirements it brought in since your last record.
 
+### Your security settings
+
+Twenty-two controls ask about settings that usually live outside your code: log retention and
+protection, the network boundary, sessions, sign-in, accounts, remote access, privileged
+accounts, malware protection, supported components, certificates and DNS, environment
+separation, masking and test data, spam filtering, alternate sites, capacity, browser
+sessions and mobile code, integrity, authorized software, outside users, information flow,
+application safety, and documentation. `catalog/settings.json` lists every setting, what it
+serves, when it applies, and the value it needs.
+
+Record them in `evidence/security-settings.json` (see `evidence/README.md`). For each setting,
+name where it is set (a console, an identity provider, a hosting panel, or a Terraform file),
+who checked it (by role, from your scope file), the date they checked (within the last year),
+and evidence such as an export, a screenshot or the committed Terraform file itself. No script
+can see a console, and a committed configuration file does not prove what is deployed, so every
+setting rests on that person's word. The judgment check `chk-security-settings-attested`
+carries it. Its attestation records the SHA-256 of the record in `binds`, so any later change to
+the record needs a new attestation (Protocol §3.11). Commit the record first, then take the
+hash of the committed bytes: `git cat-file blob HEAD:evidence/security-settings.json | sha256sum`
+(`examples/attestation-bound.example.json` shows the whole file). The attestation also covers
+the record's `not_applicable` reasons and its log-group exemptions. An AI agent may prepare the
+record but not attest it.
+
+Where a setting is set in several places (several log stores, consoles or identity
+providers), record the weakest value among them.
+
+A setting that only applies to some systems (for example, one about devices you manage) can be
+declared not applicable with a reason, unless discovery's facts say it applies. A setting every
+system needs cannot be waived that way; if you cannot meet it, record a deviation. Each check
+lists exactly what it still needs.
+
+The limits in `catalog/settings.json` are Baseline's floors: logs kept at least 365 days, at
+most 10 failed sign-ins in any 15 minutes, administrative sessions and connections ending
+after 15 idle minutes, passwords of at least 8 characters with a second factor and 15 where a
+password can be the only factor, accounts disabled after 90 days unused. Your authorization or contract may ask for
+stricter limits; where it does, meet those (the catalog does not enforce them for you). If you
+keep Terraform or OpenTofu (HCL or JSON) or CloudFormation JSON in the repository, the checks
+read it too: a security group open to the internet on SSH, RDP, FTP, a database or a
+hosting-panel port fails the boundary check, and a log group kept too short fails the log
+check, whatever the record says. What the checks cannot read (values from variables,
+modules, dynamic blocks, other providers' firewalls, CloudFormation YAML, vendored code) is
+named in the result, and the record stands for it. A log group that holds no security logs
+(Lambda debug output, say) can be listed in the record's `log_groups_without_security_logs`
+as `file#address` (for example `infra/logs.tf#aws_cloudwatch_log_group.debug`) with a
+reason; it is then named, not failed, and rests on the attestation.
+
 ### The part that actually moves the numbers
 
 Most of what reads as "not tested" on a first run is not a tooling gap. It is scope work

@@ -1,10 +1,10 @@
 {
   "assessment-plan": {
-    "uuid": "f3b44760-bcba-5886-8aa8-8b699575302c",
+    "uuid": "c187c00d-6a41-5dd0-b15e-bc6815b80655",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-25T00:27:18+00:00",
-      "version": "0.5.0",
+      "last-modified": "2026-12-25T16:10:03+00:00",
+      "version": "0.6.0",
       "oscal-version": "1.2.3"
     },
     "import-ssp": {
@@ -309,6 +309,91 @@
           }
         },
         {
+          "uuid": "74ecae95-03b2-50f7-a795-66cef8ae9e5e",
+          "title": "The alternate storage and processing settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-alternate-sites"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "5be671de-098d-5686-a1e5-fd5b290a6461",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/alternate_sites.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cp-6"
+                  },
+                  {
+                    "control-id": "cp-7"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "7bbecfcd-d16c-571f-bba0-abc4059f6f20",
+          "title": "The application safety settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-application-safety"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "def25975-e15c-53c5-be4a-a3c09ab843bf",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/application_safety.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "si-10"
+                  },
+                  {
+                    "control-id": "si-11"
+                  },
+                  {
+                    "control-id": "si-16"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "849472b3-3585-58eb-bd86-24ba8171d7d7",
           "title": "The system was assessed recently and its open findings are tracked",
           "description": "A previous Baseline artifact for the same subject (protocol and validator versions, checks and controls present), committed in the assessed repository and unchanged since (compared by content with the committed copy), whose subject.commit is a full commit id and an ancestor of HEAD (a shallow clone leaves this undecided: inconclusive), finished no more than 92 days before this run and not in the future. Every finding's state is exactly open. Each control the record shows as an exception, partial or deviation-accepted has an open finding, and each open finding names such a control, has an owner (not unassigned), an opened date and a due date no earlier than it and within 366 days of it, and is not past due unless it carries a deviation with a justification, a declared_by and an expiry not yet passed (as the record carries it; the current scope file is not consulted). Malformed input fails.",
@@ -394,6 +479,50 @@
           }
         },
         {
+          "uuid": "0aeab024-2487-5e6f-9c2b-832f912d3b7b",
+          "title": "The sign-in hardening settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-auth-hardening"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "47b1bc14-94d1-5c6a-b3e9-157dd3653f68",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/auth_hardening.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-7"
+                  },
+                  {
+                    "control-id": "ia-6"
+                  },
+                  {
+                    "control-id": "ia-11"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "d7028534-f744-55eb-985a-157a9c089aed",
           "title": "Authorization is enforced in code, not left to convention",
           "description": "Tracked source contains an authorization layer (policy, middleware, decorator or guard) and at least one test exercising a denial path.",
@@ -435,6 +564,91 @@
           }
         },
         {
+          "uuid": "5c6f86d4-8296-51a3-9101-b032f390ab06",
+          "title": "The authorized software and licence settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-authorized-software"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "c405960d-0002-5bb6-bd58-6e22763411c8",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/authorized_software.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cm-10"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "0c60a70b-208a-5689-ba09-d4e50ac17c45",
+          "title": "The network boundary and isolation settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-boundary-protection"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "f555f135-3826-5422-8c99-0acb25b2c0d8",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/boundary_protection.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "sc-2"
+                  },
+                  {
+                    "control-id": "sc-4"
+                  },
+                  {
+                    "control-id": "sc-7"
+                  },
+                  {
+                    "control-id": "sc-39"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "6fa068bd-818f-569a-9b32-334466884efb",
           "title": "The default branch requires review before merge",
           "description": "Default branch requires at least one approving review and blocks direct pushes. Reports inconclusive when the host API is unreachable.",
@@ -469,6 +683,91 @@
                   },
                   {
                     "control-id": "sa-11"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "64570e56-eefb-5424-b75a-939152fe5113",
+          "title": "The capacity and flood protection settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-capacity"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "a8de4d06-b158-5dfe-b701-ace2c8dc87b4",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/capacity.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "sc-5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "61829cfe-e0ed-51b9-9105-ea75a16a85c8",
+          "title": "The certificate and DNS settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-certificates-dns"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "7f20f74e-d448-5dda-9223-586422a91d6c",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/certificates_dns.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "sc-17"
+                  },
+                  {
+                    "control-id": "sc-20"
+                  },
+                  {
+                    "control-id": "sc-21"
+                  },
+                  {
+                    "control-id": "sc-22"
                   }
                 ]
               }
@@ -553,6 +852,33 @@
               }
             ]
           }
+        },
+        {
+          "uuid": "4f822092-f1d2-5f63-8100-e56125b463d1",
+          "title": "The masking and test data settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-data-in-use"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "eacfe46d-6f51-54c5-a492-ce961ee97cd1",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/data_in_use.sh\""
+            }
+          ]
         },
         {
           "uuid": "9c626d4d-ef8b-544c-b5b3-0ba460121ca9",
@@ -681,6 +1007,33 @@
           }
         },
         {
+          "uuid": "6442f7d4-9e73-5e94-951b-a0832767589a",
+          "title": "The environment separation settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-environment-separation"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "2bb059c0-129f-5e90-9f7f-64c5643a8e6e",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/environment_separation.sh\""
+            }
+          ]
+        },
+        {
           "uuid": "a0e6f655-e36a-5ec7-993d-97ab7d94e6e2",
           "title": "Security events were recorded, assessed and closed only on evidence",
           "description": "Over the last twelve months, was every security event recorded in the register and assessed by an accountable human, and was each closed event closed only when its cited evidence showed it was resolved, with events an AI agent caused assessed and closed by a human rather than the agent; and does the organization's incident or security policy say where events are recorded and who may close them?",
@@ -715,6 +1068,44 @@
                   },
                   {
                     "control-id": "ir-5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "5916a5c4-7611-5801-9e28-0d6eb531b77a",
+          "title": "The outside user settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-external-users"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "dab47617-cdd9-5c6e-b0b2-ac1a5ed62dca",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/external_users.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ia-8"
                   }
                 ]
               }
@@ -807,6 +1198,47 @@
           }
         },
         {
+          "uuid": "d9b8e223-2755-5c96-902c-33193cdd96d4",
+          "title": "The account and authenticator settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-identifiers"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "2cc4096c-fa42-5fd5-a1cd-61b3f9d07af6",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/identifiers.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ia-3"
+                  },
+                  {
+                    "control-id": "ia-4"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "229269d4-fe3b-5281-b32e-f7a0728d5dc7",
           "title": "Someone independent of the work has reviewed the system's security",
           "description": "Within the last twelve months, has someone independent of the people who build and run the system reviewed its security (an internal audit function, an external assessor, or a qualified peer outside the team), with the findings recorded and acted on?",
@@ -844,6 +1276,94 @@
                   },
                   {
                     "control-id": "ca-5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "af4bcd74-a7bf-513c-939d-9e92dadf56e0",
+          "title": "The information flow settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-information-flow"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "3be05a83-75aa-508f-b815-2123cfbffa33",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/information_flow.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-4"
+                  },
+                  {
+                    "control-id": "ac-14"
+                  },
+                  {
+                    "control-id": "ca-9"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "bbbaf8a3-000e-5111-9fe3-a2bc926b4908",
+          "title": "The integrity settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-integrity"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "2261438e-0e66-5d0c-8c7e-1db523719ecd",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/integrity.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "si-7"
+                  },
+                  {
+                    "control-id": "sr-10"
+                  },
+                  {
+                    "control-id": "sr-11"
                   }
                 ]
               }
@@ -930,6 +1450,53 @@
           }
         },
         {
+          "uuid": "1d1e3728-c2af-5cab-a2ce-dbd369277ef6",
+          "title": "The log retention, protection and time settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-log-protection"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "342406ed-2ca0-5038-a223-9bea9a14c409",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/log_protection.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "au-4"
+                  },
+                  {
+                    "control-id": "au-8"
+                  },
+                  {
+                    "control-id": "au-9"
+                  },
+                  {
+                    "control-id": "au-11"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "119c1372-112b-54a8-a8bd-e0d69864d2ab",
           "title": "Security events are reviewed on the stated cadence",
           "description": "Over the last three cadence periods, was the security event review performed on time, and were anomalies either actioned or explicitly dismissed with a reason?",
@@ -964,6 +1531,44 @@
                   },
                   {
                     "control-id": "si-4"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "ec6918ca-71f0-5b97-963b-95d42cc50be9",
+          "title": "The malicious-code protection settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-malicious-code"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "04b78386-d3b4-50ce-bd2b-88bb7096ce81",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/malicious_code.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "si-3"
                   }
                 ]
               }
@@ -1221,6 +1826,33 @@
           }
         },
         {
+          "uuid": "542f7b9e-058a-57c1-bb23-75cc103eaac5",
+          "title": "The privileged account settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-privileged-accounts"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "50815090-c9f5-51c6-8dd2-dbf48359aff5",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/privileged_accounts.sh\""
+            }
+          ]
+        },
+        {
           "uuid": "31a09dc1-31f1-5789-82db-aea83402b8fa",
           "title": "System prompts and AI configuration are version controlled",
           "description": "Prompts and model parameters live in tracked files rather than being assembled from untracked configuration at runtime.",
@@ -1293,6 +1925,47 @@
                 "include-controls": [
                   {
                     "control-id": "si-2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "2a23599a-0bba-5e00-81e2-9acf8b043900",
+          "title": "The remote access settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-remote-access"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "18008d52-c5f7-5d0a-afd0-bfd60db6b2f3",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/remote_access.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-17"
+                  },
+                  {
+                    "control-id": "ma-4"
                   }
                 ]
               }
@@ -1426,6 +2099,258 @@
           }
         },
         {
+          "uuid": "d11d7128-77e8-570a-a76d-169341ec82bd",
+          "title": "Someone has checked that every security setting is set as recorded",
+          "description": "Within the last 366 days, has a person in the role each entry names checked, in the system where it is set, that every setting in evidence/security-settings.json is set as recorded (whether it is set in a console, an identity provider, a hosting panel or a committed configuration file), that every log group listed under log_groups_without_security_logs holds no security logs, that every setting listed under not_applicable does not apply for the reason given, and do the cited exports, screenshots, files or documents show it? The attestation covers the record exactly as it is now: its SHA-256 goes in the attestation's binds, and any later change to the record needs a new attestation.",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-security-settings-attested"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "32b5967d-98a5-55bd-8b95-39582c33cb48",
+              "title": "Obtain attestation",
+              "description": "Within the last 366 days, has a person in the role each entry names checked, in the system where it is set, that every setting in evidence/security-settings.json is set as recorded (whether it is set in a console, an identity provider, a hosting panel or a committed configuration file), that every log group listed under log_groups_without_security_logs holds no security logs, that every setting listed under not_applicable does not apply for the reason given, and do the cited exports, screenshots, files or documents show it? The attestation covers the record exactly as it is now: its SHA-256 goes in the attestation's binds, and any later change to the record needs a new attestation."
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "au-4"
+                  },
+                  {
+                    "control-id": "au-8"
+                  },
+                  {
+                    "control-id": "au-9"
+                  },
+                  {
+                    "control-id": "au-11"
+                  },
+                  {
+                    "control-id": "sc-2"
+                  },
+                  {
+                    "control-id": "sc-4"
+                  },
+                  {
+                    "control-id": "sc-7"
+                  },
+                  {
+                    "control-id": "sc-39"
+                  },
+                  {
+                    "control-id": "ac-8"
+                  },
+                  {
+                    "control-id": "ac-11"
+                  },
+                  {
+                    "control-id": "ac-12"
+                  },
+                  {
+                    "control-id": "sc-10"
+                  },
+                  {
+                    "control-id": "ac-7"
+                  },
+                  {
+                    "control-id": "ia-6"
+                  },
+                  {
+                    "control-id": "ia-11"
+                  },
+                  {
+                    "control-id": "ia-3"
+                  },
+                  {
+                    "control-id": "ia-4"
+                  },
+                  {
+                    "control-id": "ac-17"
+                  },
+                  {
+                    "control-id": "ma-4"
+                  },
+                  {
+                    "control-id": "si-3"
+                  },
+                  {
+                    "control-id": "sa-22"
+                  },
+                  {
+                    "control-id": "sc-17"
+                  },
+                  {
+                    "control-id": "sc-20"
+                  },
+                  {
+                    "control-id": "sc-21"
+                  },
+                  {
+                    "control-id": "sc-22"
+                  },
+                  {
+                    "control-id": "si-8"
+                  },
+                  {
+                    "control-id": "cp-6"
+                  },
+                  {
+                    "control-id": "cp-7"
+                  },
+                  {
+                    "control-id": "sc-5"
+                  },
+                  {
+                    "control-id": "sc-18"
+                  },
+                  {
+                    "control-id": "sc-23"
+                  },
+                  {
+                    "control-id": "si-7"
+                  },
+                  {
+                    "control-id": "sr-10"
+                  },
+                  {
+                    "control-id": "sr-11"
+                  },
+                  {
+                    "control-id": "cm-10"
+                  },
+                  {
+                    "control-id": "ia-8"
+                  },
+                  {
+                    "control-id": "ac-4"
+                  },
+                  {
+                    "control-id": "ac-14"
+                  },
+                  {
+                    "control-id": "ca-9"
+                  },
+                  {
+                    "control-id": "si-10"
+                  },
+                  {
+                    "control-id": "si-11"
+                  },
+                  {
+                    "control-id": "si-16"
+                  },
+                  {
+                    "control-id": "sa-5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "3a3bcee4-3e23-5c10-810a-9a40a5dd3928",
+          "title": "The session and device-lock settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-session-controls"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "e9913a3a-9d5e-574f-b019-abdb5f1fd526",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/session_controls.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-8"
+                  },
+                  {
+                    "control-id": "ac-11"
+                  },
+                  {
+                    "control-id": "ac-12"
+                  },
+                  {
+                    "control-id": "sc-10"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "014da6b1-7893-579b-8f5b-46f2cf7ccba2",
+          "title": "The browser session and mobile code settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-sessions-and-code"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "8fec7917-6ca9-5e65-8992-6905d9ff0932",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/sessions_and_code.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "sc-18"
+                  },
+                  {
+                    "control-id": "sc-23"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "de6e8efb-e5fd-5f34-a791-2f56b67ec94a",
           "title": "Unsanctioned AI use is actively looked for",
           "description": "In the last period, did someone actively look for AI tools in use outside the inventory \u2014 egress, SSO, expense or endpoint signals \u2014 and was anything found reconciled?",
@@ -1460,6 +2385,120 @@
                   },
                   {
                     "control-id": "cm-8"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "d94c2a07-0b9a-595c-950f-eaebd3ac5d24",
+          "title": "The spam filtering settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-spam-protection"
+            },
+            {
+              "name": "severity",
+              "value": "low"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "7c8b01ea-5dd4-596f-9be7-3d5ffff6c244",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/spam_protection.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "si-8"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "57de653f-46a2-577c-87d4-7740fce38f4a",
+          "title": "The supported component settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-supported-components"
+            },
+            {
+              "name": "severity",
+              "value": "high"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "931d9ffc-309f-547d-9231-966cfbaef997",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/supported_components.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "sa-22"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "df9b41fb-8fd6-5a24-891e-c26e7a7c4a4b",
+          "title": "The system documentation settings are recorded, complete, and meet Baseline's floors",
+          "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
+          "props": [
+            {
+              "name": "method",
+              "value": "TEST"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-system-documentation"
+            },
+            {
+              "name": "severity",
+              "value": "low"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "707023c8-3eed-50b4-b9fe-3e82dc981455",
+              "title": "Execute",
+              "description": "bash \"$BASELINE_HOME/tools/checks/system_documentation.sh\""
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "sa-5"
                   }
                 ]
               }
@@ -1531,13 +2570,34 @@
               "control-id": "ac-1"
             },
             {
+              "control-id": "ac-11"
+            },
+            {
+              "control-id": "ac-12"
+            },
+            {
+              "control-id": "ac-14"
+            },
+            {
+              "control-id": "ac-17"
+            },
+            {
               "control-id": "ac-2"
             },
             {
               "control-id": "ac-3"
             },
             {
+              "control-id": "ac-4"
+            },
+            {
               "control-id": "ac-6"
+            },
+            {
+              "control-id": "ac-7"
+            },
+            {
+              "control-id": "ac-8"
             },
             {
               "control-id": "at-1"
@@ -1549,13 +2609,25 @@
               "control-id": "au-1"
             },
             {
+              "control-id": "au-11"
+            },
+            {
               "control-id": "au-2"
             },
             {
               "control-id": "au-3"
             },
             {
+              "control-id": "au-4"
+            },
+            {
               "control-id": "au-6"
+            },
+            {
+              "control-id": "au-8"
+            },
+            {
+              "control-id": "au-9"
             },
             {
               "control-id": "ca-1"
@@ -1576,7 +2648,13 @@
               "control-id": "ca-8"
             },
             {
+              "control-id": "ca-9"
+            },
+            {
               "control-id": "cm-1"
+            },
+            {
+              "control-id": "cm-10"
             },
             {
               "control-id": "cm-2"
@@ -1600,7 +2678,16 @@
               "control-id": "cp-1"
             },
             {
+              "control-id": "cp-6"
+            },
+            {
+              "control-id": "cp-7"
+            },
+            {
               "control-id": "ia-1"
+            },
+            {
+              "control-id": "ia-11"
             },
             {
               "control-id": "ia-2.1"
@@ -1609,7 +2696,19 @@
               "control-id": "ia-2.2"
             },
             {
+              "control-id": "ia-3"
+            },
+            {
+              "control-id": "ia-4"
+            },
+            {
               "control-id": "ia-5"
+            },
+            {
+              "control-id": "ia-6"
+            },
+            {
+              "control-id": "ia-8"
             },
             {
               "control-id": "ir-1"
@@ -1625,6 +2724,9 @@
             },
             {
               "control-id": "ma-1"
+            },
+            {
+              "control-id": "ma-4"
             },
             {
               "control-id": "mp-1"
@@ -1675,10 +2777,19 @@
               "control-id": "sa-15"
             },
             {
+              "control-id": "sa-22"
+            },
+            {
+              "control-id": "sa-5"
+            },
+            {
               "control-id": "sa-9"
             },
             {
               "control-id": "sc-1"
+            },
+            {
+              "control-id": "sc-10"
             },
             {
               "control-id": "sc-12"
@@ -1687,10 +2798,43 @@
               "control-id": "sc-13"
             },
             {
+              "control-id": "sc-17"
+            },
+            {
+              "control-id": "sc-18"
+            },
+            {
+              "control-id": "sc-2"
+            },
+            {
+              "control-id": "sc-20"
+            },
+            {
+              "control-id": "sc-21"
+            },
+            {
+              "control-id": "sc-22"
+            },
+            {
+              "control-id": "sc-23"
+            },
+            {
               "control-id": "sc-28"
             },
             {
               "control-id": "sc-28.1"
+            },
+            {
+              "control-id": "sc-39"
+            },
+            {
+              "control-id": "sc-4"
+            },
+            {
+              "control-id": "sc-5"
+            },
+            {
+              "control-id": "sc-7"
             },
             {
               "control-id": "sc-8"
@@ -1702,16 +2846,40 @@
               "control-id": "si-1"
             },
             {
+              "control-id": "si-10"
+            },
+            {
+              "control-id": "si-11"
+            },
+            {
               "control-id": "si-12"
+            },
+            {
+              "control-id": "si-16"
             },
             {
               "control-id": "si-2"
             },
             {
+              "control-id": "si-3"
+            },
+            {
               "control-id": "si-4"
             },
             {
+              "control-id": "si-7"
+            },
+            {
+              "control-id": "si-8"
+            },
+            {
               "control-id": "sr-1"
+            },
+            {
+              "control-id": "sr-10"
+            },
+            {
+              "control-id": "sr-11"
             },
             {
               "control-id": "sr-3"

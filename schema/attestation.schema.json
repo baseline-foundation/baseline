@@ -100,6 +100,11 @@
       "format": "date",
       "description": "Optional but worth setting. An attestation describes a state of affairs on a date; an undated belief about an unchanging system is how a control quietly stops being one."
     },
+    "binds": {
+      "type": "object",
+      "description": "Protocol 3.11. The SHA-256 (hexadecimal) of each file the check binds, as committed when the attester answered.",
+      "additionalProperties": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"}
+    },
     "supersedes": {
       "type": "object",
       "required": ["attested_on", "answer"],

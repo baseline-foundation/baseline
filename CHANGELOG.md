@@ -3,6 +3,138 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.13.0] — 2026-12-25
+
+**Protocol 0.5.0, crosswalk 0.6.0, validator 0.12.0.** This is the tier-1 batch from the
+coverage audit: 22 controls (54 in all), 23 checks, and 90 more mapped requirements. Adopters
+will see 22 new controls. Each fails until the system records its settings, and each failure
+lists exactly what is missing.
+
+**Protocol 0.5.0 — attestations bound to a record (§3.11).** A judgment check that asks a
+person to vouch for a record in the repository declares it in `evidence.binds`. Its attestation
+carries the SHA-256 of each bound file as committed when attested (`binds`), so a checkout's
+line endings do not matter. A yes is recorded as inconclusive
+when a bound file is missing, unhashed or changed since, so a record edited after its
+attestation is not covered by it. A no is not changed. The artifact shows both hashes. This is
+additive: an existing attestation for a check with no `binds` is read as before. The validator
+(0.12.0) implements it; the check and attestation schemas gain the field.
+
+**Added — 22 controls:**
+- **BL-AU-03:** security logs are kept long enough, protected from change and correctly timed.
+- **BL-SC-03:** no administrative interface is open to the internet, and workloads are isolated.
+- **BL-AC-06:** idle devices lock, idle sessions end, and sign-in shows a notice of authorized use.
+- **BL-IA-03:** sign-in resists guessing and replay, and failed sign-ins are watched.
+- **BL-IA-04:** every person has their own account, and authenticators are managed.
+- **BL-AC-07:** remote access is authorized, encrypted, routed through managed points and monitored.
+- **BL-AC-05:** privileged accounts and functions are limited to the people who need them.
+- **BL-SI-02:** malicious code is detected and stopped where it can enter.
+- **BL-SA-03:** components are still supported by their makers.
+- **BL-SC-06:** certificates and DNS are trustworthy.
+- **BL-SC-08:** development, test and production are kept apart.
+- **BL-SC-07:** sensitive data is masked where it need not be seen, and test data is protected.
+- **BL-SI-04:** email the organization runs, or has hosted in its domain, is filtered for spam.
+- **BL-CP-03:** backups and processing can continue somewhere else.
+- **BL-SC-05:** the system withstands floods of traffic and does not run out of capacity.
+- **BL-SC-04:** browser sessions are authentic and mobile code is controlled.
+- **BL-SI-03:** software, components and protected health information are checked for tampering.
+- **BL-CM-04:** only authorized software runs, used within its licences.
+- **BL-IA-05:** users from outside the organization are identified and authenticated.
+- **BL-AC-03:** information flows only where it is allowed.
+- **BL-SI-05:** applications check their input, fail safely and protect memory.
+- **BL-SA-04:** administrators and users have documentation for using the system securely.
+
+What each control maps, and every setting behind it, is in `catalog/crosswalk-0.6.0-notes.md`.
+Three requirements the audit had planned here stay planned, because no setting answers them
+honestly: ISO 27001 A.5.33 (protection of records, now planned for a records control), HIPAA
+164.316(b)(2)(i) (six-year documentation retention, planned for BL-PL-02) and SP 800-53 IA-12
+(identity proofing, a judgment extension of BL-IA-05).
+
+SP 800-171 03.05.07 (password management) is now mapped by BL-IA-04 as well as BL-IA-02, and
+03.05.01 by BL-IA-03 as well as BL-IA-04, because their settings answer parts of them. Device
+lock (SP 800-53 AC-11, SP 800-171 03.01.10) now applies where computers or phones reach the
+system (`endpoints.devices`), not where users sign in, since an organization cannot lock its
+customers' devices.
+
+**Added — the security settings record.** Most of what these controls ask for is a setting kept
+outside the repository: in a cloud console, an identity provider, the code host or a hosting
+panel.
+- **The catalog:** `catalog/settings.json` lists 109 settings, the requirements each serves,
+  when each applies (from discovery's facts, with unknown counting as applying), and the test
+  its value must pass. The tests are Baseline's floors: logs 365 days; 10 failed sign-ins in any
+  15 minutes (resting on NIST SP 800-63B-4; FedRAMP asks for 3); administrative sessions and
+  connections 15 idle minutes; passwords 8 characters with a second factor and 15 where a
+  password can be the only factor; inactive accounts 90 days. A maximum of 0 (no lockout, no
+  timeout) fails unless the catalog says what 0 means. Where a setting is set in several places,
+  the record carries the weakest value. Stricter values an authorization sets are the adopter's
+  to apply.
+- **The record:** `evidence/security-settings.json`, committed and reviewed within 366 days.
+  Every setting names where it is set (a console, an identity provider, a hosting panel or a
+  Terraform file), who checked it (a human, by a role the scope file declares), when (within
+  366 days) and evidence, which may be a committed file such as the Terraform file itself. A log
+  group that holds no security logs can be listed in `log_groups_without_security_logs` as
+  `file#address`, with a reason; the attestation covers those reasons and the record's
+  `not_applicable` reasons too. `examples/attestation-bound.example.json` shows a bound
+  attestation and how to hash the committed record.
+- **Two kinds of check, honestly labelled.** Each control has its own deterministic check
+  (`chk-log-protection`, `chk-remote-access`, …), titled for what it decides: that the record is
+  complete, committed and meets the floors, and, for the boundary and logs, that the committed
+  infrastructure code does not contradict it. Whether each setting really is as recorded rests
+  on a person's word, so one judgment check, `chk-security-settings-attested`, carries all of
+  them, bound to the record (§3.11); every one of these controls lists it and is `mixed`
+  (Protocol §3.3, §3.5, §3.9). No setting is decided from the repository alone: a committed file
+  shows what is configured, not what is deployed. (A repository-proof path for two settings was
+  built and taken out before release; four verification rounds showed it could not be made
+  reliable in this form.)
+- **Not applicable, narrowly.** Only a setting whose `applies` is conditional, and whose facts
+  are not all true, may be declared not applicable, with a reason. A setting every system needs
+  can only be missed through a deviation.
+- **Infrastructure code is read too,** as committed at HEAD (a tracked symlink is followed to the
+  tracked file it names; a file missing from, staged in or edited in the work tree is read as
+  committed; a committed file or symlink git cannot read makes the result inconclusive, never a
+  pass; a submodule is named as not read).
+  Terraform and OpenTofu (HCL and JSON) and CloudFormation JSON security groups, including the
+  default security group, open to the internet (a /8 of public IPv4 or a /32 of IPv6 in total,
+  however split) on an administrative port fail the boundary check: over TCP, SSH, RDP, FTP and
+  FTPS, databases and hosting panels; over UDP, TFTP, SNMP, IPMI, RDP and memcached; a rule for
+  every protocol
+  whatever its ports; ICMP never; the IPv6 documentation range is not the internet. Log groups
+  kept too short fail the log check. Both hold
+  whatever the record says (a log group the record lists as holding no security logs is named
+  instead). Lightsail, network ACLs, prefix lists, modules, override files, managed Kubernetes
+  clusters and servers whose provider may leave ports open are named. A failure names the administrative ports it found.
+  Comments and heredocs are blanked (a heredoc never closed is named; CRLF endings are read);
+  text inside a string can never
+  be read as an attribute; interpolations, including after the `$${` escape, are handled;
+  attributes are read at a block's own level, quoted or not, with `=` or `:`, across lines; the
+  literal parts of a rule, and the literal entries of an address list, are judged even when
+  another part comes from a variable; unquoted labels, arrays and single objects in Terraform
+  JSON are read; keys and type names written with escapes are read. Values from variables,
+  parameters, intrinsic functions (including `Fn::If`), modules and dynamic blocks, references
+  in an ingress list, other providers' firewalls, CloudFormation YAML and vendored code are not
+  read, and the result names each place. Files are read from git in bounded chunks; files over
+  5 MB are named and not read; reading that does not finish within 60 seconds of the check's
+  start fails, and every git call ends before the validator's 120-second limit. If git
+  cannot say which files are committed, the work tree is read instead, so an open port still
+  fails; otherwise the result is inconclusive, never a pass. A malformed
+  record fails, never inconclusive.
+- **What the scan is, and is not.** It is a backstop that catches the common ways committed
+  infrastructure code contradicts the record. It cannot list every provider's resource types, so
+  passing it never shows that nothing is open; the record and its attestation carry that.
+- **Report safety:** text from the record is printed without control, separator or
+  bidirectional-format characters, and long problem lists are cut short with the verdict first.
+
+**Self-test gate 20** (`tools/selftest_settings.py`): 226 cases and 27 mutations, including the
+wiring (every settings control has one wrapper, the attestation, and only mappings its settings
+serve), every evasion two independent reviews and six verification reviews found, and the
+attestation binding run through the validator.
+
+**The Foundation's own record.** The 22 new controls are exceptions until the Foundation records
+its settings. Several will stay exceptions after that, because they are real gaps:
+- GitHub keeps an organization's audit log for 180 days, short of 365.
+- GitHub accepts passwords from eight characters, short of fifteen while two-factor sign-in is
+  off (F-001).
+- Sign-in is not replay-resistant until two-factor sign-in is on (finding F-001).
+
 ## [0.12.0] — 2026-12-24
 
 **Validator 0.11.0, discovery 0.1.1.** Protocol 0.4.0 and crosswalk 0.5.0 are unchanged. These

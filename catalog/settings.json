@@ -1,0 +1,1509 @@
+{
+ "$comment": "The security settings the tier-1 settings controls need (0.13.0): 22 controls, each with its own check, and every setting resting on chk-security-settings-attested. Most settings live outside the repository: in a cloud console, an identity provider, the code host or a hosting panel. The system records each one in evidence/security-settings.json: its value, where it is set (which may be a committed file), the person (by role) who checked it and when, and evidence; every setting rests on that person's word, which chk-security-settings-attested carries as an attestation (Protocol 3.3, 3.5). Each setting applies when its 'applies' expression over discovery's facts is not false (unknown counts as applying), and its value must pass 'test'. Where one setting is set in several places (several log stores, consoles or identity providers), the record carries the weakest value. Stricter values an authorization or framework sets are the adopter's to apply; the catalog does not enforce them. Kinds: max/min (a whole number; a max test needs at least 1 unless 'zero_means' says what 0 means), true (exactly true), one_of (a listed value). No setting is decided from the repository alone in this release: a committed file (a Terraform file, say) can be the evidence a person cites, and tools/checks/security_settings.py also reads committed infrastructure code, which can only add failures. The values in 'test' are Baseline's floors, chosen to suit most systems. SP 800-53 and SP 800-171 leave most of them organization-defined, and an authorization or framework the system answers to may set stricter ones (for US federal systems, for example, OMB M-21-31 sets longer log retention). Where it does, the stricter value applies, and a record that meets only Baseline's floor does not meet it. tools/checks/security_settings.py reads this file from the toolkit, never from the target.",
+ "settings_version": "0.1.0",
+ "settings": [
+  {
+   "id": "logs.retention_days",
+   "control": "BL-AU-03",
+   "what": "How many days security logs are kept before they may be deleted (0 means kept indefinitely). Where it is set in several places, record the weakest value among them.",
+   "serves": [
+    "800-53 AU-11"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "min",
+    "value": 365,
+    "zero_means": "indefinitely"
+   }
+  },
+  {
+   "id": "logs.capacity",
+   "control": "BL-AU-03",
+   "what": "How log storage is kept from running out: the provider manages it, or storage is monitored and alerts before it fills.",
+   "serves": [
+    "800-53 AU-4"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "one_of",
+    "values": [
+     "provider-managed",
+     "monitored-with-alerts"
+    ]
+   }
+  },
+  {
+   "id": "logs.protection",
+   "control": "BL-AU-03",
+   "what": "How logs are protected from being changed or deleted.",
+   "serves": [
+    "800-53 AU-9",
+    "800-171 03.03.08"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "one_of",
+    "values": [
+     "write-once",
+     "append-only",
+     "provider-held-read-only",
+     "separate-account-restricted"
+    ]
+   }
+  },
+  {
+   "id": "logs.access_restricted",
+   "control": "BL-AU-03",
+   "what": "Reading the logs, and managing logging itself (turning it off, changing what is kept), is limited to a named few privileged people.",
+   "serves": [
+    "800-53 AU-9",
+    "800-171 03.03.08"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "logs.tamper_alerting",
+   "control": "BL-AU-03",
+   "what": "Someone is alerted when logs or logging are accessed, changed, deleted or turned off without authorization.",
+   "serves": [
+    "800-53 AU-9"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "logs.time_source",
+   "control": "BL-AU-03",
+   "what": "Where the clocks that time logs are synchronized from (NTP, or the provider's synchronized clock).",
+   "serves": [
+    "ISO 27001 A.8.17"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "one_of",
+    "values": [
+     "ntp-synchronized",
+     "provider-synchronized"
+    ]
+   }
+  },
+  {
+   "id": "logs.timestamps_utc_or_offset",
+   "control": "BL-AU-03",
+   "what": "Log time stamps are in UTC or carry their offset from UTC, to at least the second.",
+   "serves": [
+    "800-53 AU-8",
+    "800-171 03.03.07"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "network.admin_not_public",
+   "control": "BL-SC-03",
+   "what": "No administrative interface the organization exposes (SSH, RDP, FTP or FTPS, database, hosting-panel or management ports on its own servers or hosting account) accepts connections from the whole internet; administration goes through a VPN, an allow-list, or a sign-in page the provider itself operates with multi-factor authentication. A hosting panel or FTP(S) login open to everyone counts as public administration.",
+   "serves": [
+    "800-53 SC-7",
+    "800-171 03.13.01",
+    "ISO 27001 A.8.20"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "network.deny_by_default",
+   "control": "BL-SC-03",
+   "what": "Inbound traffic is denied unless a rule allows it.",
+   "serves": [
+    "800-171 03.13.06",
+    "800-53 SC-7",
+    "ISO 27001 A.8.20"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "network.outbound_restricted",
+   "control": "BL-SC-03",
+   "what": "Outbound traffic from the system's servers, containers or functions is denied unless a rule allows it, or the provider restricts it; where egress cannot be controlled, record a deviation.",
+   "serves": [
+    "800-171 03.13.06"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "network.boundary_monitored",
+   "control": "BL-SC-03",
+   "what": "Traffic at the system's external boundary and at its key internal interfaces is logged and watched (firewall, flow or web application firewall logs, or the provider's equivalent).",
+   "serves": [
+    "800-53 SC-7",
+    "800-171 03.13.01",
+    "ISO 27001 A.8.20"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "network.public_separated",
+   "control": "BL-SC-03",
+   "what": "What the public reaches runs apart from internal components (its own subnet, account or service), and is reached only through managed interfaces.",
+   "serves": [
+    "800-53 SC-7",
+    "800-171 03.13.01"
+   ],
+   "applies": "web.endpoint",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "network.segregated",
+   "control": "BL-SC-03",
+   "what": "How production is kept apart from development, test and administration, beyond the provider's separation of customers.",
+   "serves": [
+    "ISO 27001 A.8.22"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "one_of",
+    "values": [
+     "separate-networks",
+     "separate-accounts"
+    ]
+   }
+  },
+  {
+   "id": "network.admin_separated",
+   "control": "BL-SC-03",
+   "what": "Administration is separate from what users reach: a different interface, host or path, not reachable through the user-facing service.",
+   "serves": [
+    "800-53 SC-2"
+   ],
+   "applies": {
+    "any": [
+     "web.endpoint",
+     "auth.users"
+    ]
+   },
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "network.residual_info_protected",
+   "control": "BL-SC-03",
+   "what": "Information left in shared resources (memory, disks, caches) cannot reach the next user or tenant: the provider clears them, or the resources are not shared.",
+   "serves": [
+    "800-53 SC-4",
+    "800-171 03.13.04"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "network.process_isolation",
+   "control": "BL-SC-03",
+   "what": "How the system's processes are kept apart from each other and from other workloads.",
+   "serves": [
+    "800-53 SC-39"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "one_of",
+    "values": [
+     "separate-vms",
+     "containers",
+     "provider-isolated"
+    ]
+   }
+  },
+  {
+   "id": "network.services_secured",
+   "control": "BL-SC-03",
+   "what": "The security mechanisms and service levels of the network services the system relies on (hosting, DNS, CDN, the organization's own network) are identified, written into agreements where provided by others, and their provision is monitored.",
+   "serves": [
+    "ISO 27001 A.8.21"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "network.clearinghouse_isolated",
+   "control": "BL-SC-03",
+   "what": "Where a health care clearinghouse is part of a larger organization, written policies and procedures keep it and its electronic protected health information apart so the rest of the organization cannot reach that information; a clearinghouse that is not part of a larger organization says so.",
+   "serves": [
+    "HIPAA 164.308(a)(4)(ii)(A)"
+   ],
+   "applies": {
+    "all": [
+     "data.ephi",
+     "hipaa.clearinghouse"
+    ]
+   },
+   "test": {
+    "kind": "one_of",
+    "values": [
+     "isolated-by-written-policies-and-procedures",
+     "standalone-clearinghouse"
+    ]
+   }
+  },
+  {
+   "id": "session.device_lock_minutes",
+   "control": "BL-AC-06",
+   "what": "Minutes of inactivity after which the computers and phones used to reach the system or its data lock, hiding what was on the screen. Where it is set in several places, record the weakest value among them.",
+   "serves": [
+    "800-53 AC-11",
+    "800-171 03.01.10"
+   ],
+   "applies": "endpoints.devices",
+   "test": {
+    "kind": "max",
+    "value": 15
+   }
+  },
+  {
+   "id": "session.idle_timeout_minutes",
+   "control": "BL-AC-06",
+   "what": "Minutes of inactivity after which a user's signed-in session to the system ends. Where it is set in several places, record the weakest value among them.",
+   "serves": [
+    "800-53 AC-12",
+    "800-171 03.01.11",
+    "HIPAA 164.312(a)(2)(iii)"
+   ],
+   "applies": "auth.users",
+   "test": {
+    "kind": "max",
+    "value": 60
+   }
+  },
+  {
+   "id": "session.admin_idle_timeout_minutes",
+   "control": "BL-AC-06",
+   "what": "Minutes of inactivity after which a signed-in administrative session (the cloud console, code host or hosting panel) ends. Where it is set in several places, record the weakest value among them.",
+   "serves": [
+    "800-53 AC-12",
+    "800-171 03.01.11",
+    "HIPAA 164.312(a)(2)(iii)"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "max",
+    "value": 15
+   }
+  },
+  {
+   "id": "session.network_disconnect_minutes",
+   "control": "BL-AC-06",
+   "what": "Minutes of inactivity after which an administrative network connection (SSH, a VPN, a remote desktop) is dropped. Where it is set in several places, record the weakest value among them.",
+   "serves": [
+    "800-53 SC-10",
+    "800-171 03.13.09"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "max",
+    "value": 15
+   }
+  },
+  {
+   "id": "session.use_notice_shown",
+   "control": "BL-AC-06",
+   "what": "Before people sign in to an interface the organization operates (its own application, its servers' SSH or remote desktop, its devices), a notice says the system is for authorized use only, that unauthorized use is prohibited and subject to penalties, and that use means consent to monitoring and recording, with the privacy and legal terms that apply; it stays until they acknowledge it where the system is not public. Sign-in pages a provider operates are the provider's and are not counted.",
+   "serves": [
+    "800-53 AC-8",
+    "800-171 03.01.09"
+   ],
+   "applies": {
+    "any": [
+     "endpoints.devices",
+     "auth.users"
+    ]
+   },
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "auth.lockout_attempts",
+   "control": "BL-IA-03",
+   "what": "The most failed sign-in attempts allowed in any 15-minute period before the account is locked or further attempts are delayed; the count does not reset sooner. The floor of 10 rests on NIST SP 800-63B-4's throttling guidance; FedRAMP and many authorizations ask for 3. Where it is set in several places, record the weakest value among them.",
+   "serves": [
+    "800-53 AC-7",
+    "800-171 03.01.08"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "max",
+    "value": 10
+   }
+  },
+  {
+   "id": "auth.lockout_action",
+   "control": "BL-IA-03",
+   "what": "What happens when the limit is reached.",
+   "serves": [
+    "800-53 AC-7",
+    "800-171 03.01.08"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "one_of",
+    "values": [
+     "locked-15-minutes-or-more",
+     "locked-until-released",
+     "delayed-so-the-limit-holds-per-15-minutes"
+    ]
+   }
+  },
+  {
+   "id": "auth.failed_logins_monitored",
+   "control": "BL-IA-03",
+   "what": "Failed sign-ins are recorded, a written procedure says who watches them and how unusual patterns are reported, and it is followed. (HIPAA marks this specification addressable.)",
+   "serves": [
+    "HIPAA 164.308(a)(5)(ii)(C)"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "auth.feedback_obscured",
+   "control": "BL-IA-03",
+   "what": "Sign-in screens hide what is typed in the password field and do not say which part of a failed sign-in was wrong.",
+   "serves": [
+    "800-53 IA-6",
+    "800-171 03.05.11"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "auth.reauthentication",
+   "control": "BL-IA-03",
+   "what": "People must sign in again for sensitive actions (changing security settings, deleting, granting access) and after a session ends.",
+   "serves": [
+    "800-53 IA-11",
+    "800-171 03.05.01"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "auth.replay_resistant",
+   "control": "BL-IA-03",
+   "what": "Sign-in cannot be replayed: every account that signs in to the system, administrative or not, uses a one-time code, push approval, security key or passkey, so a captured sign-in cannot be used again.",
+   "serves": [
+    "800-171 03.05.04"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "ids.unique_per_person",
+   "control": "BL-IA-04",
+   "what": "Every person who reaches the system has their own account; none are shared, and actions taken by tools on someone's behalf are traceable to that person.",
+   "serves": [
+    "800-53 IA-4",
+    "800-171 03.05.01",
+    "800-171 03.05.05",
+    "HIPAA 164.312(a)(2)(i)"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "ids.assignment_authorized",
+   "control": "BL-IA-04",
+   "what": "An account or identifier is created only when someone authorized approves it.",
+   "serves": [
+    "800-53 IA-4",
+    "800-171 03.05.05"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "ids.reuse_prevented",
+   "control": "BL-IA-04",
+   "what": "An identifier that has been retired is not given to someone else for at least two years.",
+   "serves": [
+    "800-53 IA-4",
+    "800-171 03.05.05"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "ids.inactive_disabled_days",
+   "control": "BL-IA-04",
+   "what": "Days without use after which an account is disabled. (This serves account management, 800-53 AC-2(3) and 800-171 03.01.01, which BL-AC-01 maps; it is recorded here with the other account settings.) Where it is set in several places, record the weakest value among them.",
+   "serves": [
+    "800-53 AC-2(3) (informational; BL-AC-01 is the account-management control)",
+    "800-171 03.01.01 (informational; BL-AC-01 maps it)"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "max",
+    "value": 90
+   }
+  },
+  {
+   "id": "ids.devices_authenticated",
+   "control": "BL-IA-04",
+   "what": "Devices are identified and authenticated before they connect to the system's administration: device certificates, managed-device enrollment, or network access control. A person's own SSH key or an email confirmation identifies the person, not the device.",
+   "serves": [
+    "800-53 IA-3",
+    "800-171 03.05.02"
+   ],
+   "applies": {
+    "any": [
+     "endpoints.devices",
+     "hardware.org_managed"
+    ]
+   },
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "ids.password_min_length",
+   "control": "BL-IA-04",
+   "what": "The shortest password accepted where passwords are used together with a second factor (0 if no passwords are used: passkeys, keys or single sign-on only). NIST SP 800-63B-4 asks for at least 8 here. Where it is set in several places, record the weakest value among them.",
+   "serves": [
+    "800-171 03.05.07"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "min",
+    "value": 8,
+    "zero_means": "no passwords are used"
+   }
+  },
+  {
+   "id": "ids.single_factor_password_min_length",
+   "control": "BL-IA-04",
+   "what": "The shortest password accepted for any account that can sign in with a password alone (0 if none can: every password is paired with a second factor). NIST SP 800-63B-4 asks for at least 15 here. Where it is set in several places, record the weakest value among them.",
+   "serves": [
+    "800-171 03.05.07"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "min",
+    "value": 15,
+    "zero_means": "no account signs in with a password alone"
+   }
+  },
+  {
+   "id": "ids.breached_passwords_blocked",
+   "control": "BL-IA-04",
+   "what": "Passwords known to be compromised, common or expected are refused when set.",
+   "serves": [
+    "800-171 03.05.07"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "ids.default_credentials_changed",
+   "control": "BL-IA-04",
+   "what": "Default and initial passwords and keys are changed before use.",
+   "serves": [
+    "800-171 03.05.12"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "ids.authenticators_protected",
+   "control": "BL-IA-04",
+   "what": "Authenticators are kept safe: passwords sent only over protected channels and stored only salted and hashed by the system, and by people in a password manager; keys held in protected stores.",
+   "serves": [
+    "800-171 03.05.12",
+    "800-171 03.05.07"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "ids.authenticators_revoked",
+   "control": "BL-IA-04",
+   "what": "Authenticators are issued with verified initial content, changed when compromise is suspected (a new password is required) and at the refresh points the organization sets, and a lost, stolen or compromised one is revoked and replaced; a person's identity is confirmed before one is issued or reset.",
+   "serves": [
+    "800-171 03.05.12",
+    "800-171 03.05.07"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "remote.methods_authorized",
+   "control": "BL-AC-07",
+   "what": "Each way in from outside (SSH, the provider's console, a VPN, remote desktop, an API) is authorized before use, with its usage rules written down.",
+   "serves": [
+    "800-53 AC-17",
+    "800-171 03.01.12"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "remote.encrypted",
+   "control": "BL-AC-07",
+   "what": "Remote sessions are encrypted end to end with current protocols (SSH, TLS 1.2 or later, an IPsec or WireGuard VPN).",
+   "serves": [
+    "800-53 AC-17",
+    "800-171 03.01.12"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "remote.managed_access_points",
+   "control": "BL-AC-07",
+   "what": "Remote access goes through a small number of managed entry points (a bastion host, a VPN, the provider's console) rather than straight to each machine.",
+   "serves": [
+    "800-53 AC-17",
+    "800-171 03.01.12"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "remote.sessions_logged",
+   "control": "BL-AC-07",
+   "what": "Remote sessions are logged and the logs watched, so an unexpected session is noticed.",
+   "serves": [
+    "800-53 AC-17",
+    "800-171 03.01.12"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "remote.privileged_commands_authorized",
+   "control": "BL-AC-07",
+   "what": "Privileged commands over remote access are allowed only for named roles with a stated need, and are recorded.",
+   "serves": [
+    "800-53 AC-17",
+    "800-171 03.01.12"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "remote.maintenance_controlled",
+   "control": "BL-AC-07",
+   "what": "Remote maintenance and diagnostics (by staff or vendors, including administration through a provider's console) are approved beforehand, use only tools that policy allows and the security plan lists, use multi-factor, replay-resistant authentication, are logged, and are ended when the work is done.",
+   "serves": [
+    "800-53 MA-4",
+    "800-171 03.07.05"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "remote.working_rules",
+   "control": "BL-AC-07",
+   "what": "Security measures for working away from the organization's premises (devices, networks, screens, storage) are written, given to the people who work that way, and followed.",
+   "serves": [
+    "ISO 27001 A.6.7"
+   ],
+   "applies": "people.remote_work",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "priv.limited_to_named_roles",
+   "control": "BL-AC-05",
+   "what": "Privileged accounts exist only for named people in defined roles, and the list is reviewed.",
+   "serves": [
+    "800-171 03.01.06"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "priv.separate_daily_accounts",
+   "control": "BL-AC-05",
+   "what": "People with privileged accounts use a separate, non-privileged account for everything else (email, browsing, ordinary work).",
+   "serves": [
+    "800-171 03.01.06"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "priv.functions_restricted",
+   "control": "BL-AC-05",
+   "what": "Privileged functions (changing security settings, managing accounts, reading logs) are restricted to defined roles.",
+   "serves": [
+    "800-171 03.01.07"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "priv.non_privileged_prevented",
+   "control": "BL-AC-05",
+   "what": "Accounts without privilege cannot run privileged functions, including by turning off or getting around security protections.",
+   "serves": [
+    "800-171 03.01.07"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "priv.functions_logged",
+   "control": "BL-AC-05",
+   "what": "Every use of a privileged function is logged.",
+   "serves": [
+    "800-171 03.01.07"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "priv.utilities_restricted",
+   "control": "BL-AC-05",
+   "what": "Utility programs that can override system or application controls are limited to named people and their use is recorded.",
+   "serves": [
+    "ISO 27001 A.8.18"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "malware.entry_points_covered",
+   "control": "BL-SI-02",
+   "what": "Every place malicious code can enter or leave (devices, servers or workloads, uploads, email) has named scanning: an endpoint or workload agent, a scanner on uploads or storage, or mail-gateway scanning. A provider feature counts only where it scans the system's own files.",
+   "serves": [
+    "800-53 SI-3",
+    "800-171 03.14.02",
+    "ISO 27001 A.8.7"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "malware.updated_automatically",
+   "control": "BL-SI-02",
+   "what": "Malicious-code protection updates itself automatically when new releases are available.",
+   "serves": [
+    "800-53 SI-3",
+    "800-171 03.14.02",
+    "ISO 27001 A.8.7"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "malware.scanning",
+   "control": "BL-SI-02",
+   "what": "Files from outside sources are scanned as they arrive or are opened, and the systems are also scanned on a schedule.",
+   "serves": [
+    "800-53 SI-3",
+    "800-171 03.14.02",
+    "ISO 27001 A.8.7"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "malware.detections_handled",
+   "control": "BL-SI-02",
+   "what": "What is detected is blocked or quarantined, an alert reaches a named role, and false positives are handled so protection is not switched off.",
+   "serves": [
+    "800-53 SI-3",
+    "800-171 03.14.02",
+    "ISO 27001 A.8.7"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "malware.awareness",
+   "control": "BL-SI-02",
+   "what": "The people who use the system are told how malicious code arrives and what to do if they suspect it.",
+   "serves": [
+    "ISO 27001 A.8.7"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "components.supported",
+   "control": "BL-SA-03",
+   "what": "Every component (operating system, language runtime, framework, database, device firmware) still gets security fixes from its maker, or alternative support is named for it with a written justification.",
+   "serves": [
+    "800-53 SA-22",
+    "800-171 03.16.02"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "components.end_of_support_tracked",
+   "control": "BL-SA-03",
+   "what": "End-of-support dates for the components are recorded, and replacement is planned before they are reached.",
+   "serves": [
+    "800-53 SA-22",
+    "800-171 03.16.02"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "certs.approved_issuer",
+   "control": "BL-SC-06",
+   "what": "Certificates are obtained from an approved certificate authority, or issued under the organization's certificate policy.",
+   "serves": [
+    "800-53 SC-17"
+   ],
+   "applies": {
+    "any": [
+     "web.endpoint",
+     "auth.users",
+     "hosting.provider"
+    ]
+   },
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "certs.expiry_monitored",
+   "control": "BL-SC-06",
+   "what": "Certificate expiry is monitored, and renewal happens before expiry (automatically or with an alert well ahead).",
+   "serves": [
+    "800-53 SC-17"
+   ],
+   "applies": {
+    "any": [
+     "web.endpoint",
+     "auth.users",
+     "hosting.provider"
+    ]
+   },
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "certs.trust_stores_approved",
+   "control": "BL-SC-06",
+   "what": "Trust stores the organization manages (custom CA bundles, pinned roots, internal certificate authorities) contain only approved trust anchors.",
+   "serves": [
+    "800-53 SC-17"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "dns.signed",
+   "control": "BL-SC-06",
+   "what": "The system's own DNS zone is signed with DNSSEC, so answers about its names can be checked for origin and integrity.",
+   "serves": [
+    "800-53 SC-20"
+   ],
+   "applies": "web.endpoint",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "dns.resolvers_validate",
+   "control": "BL-SC-06",
+   "what": "The DNS resolvers the system relies on validate DNSSEC signatures on the answers they receive.",
+   "serves": [
+    "800-53 SC-21"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "dns.redundant",
+   "control": "BL-SC-06",
+   "what": "The system's names are served by at least two authoritative name servers in separate networks or locations, with internal and external name service kept apart.",
+   "serves": [
+    "800-53 SC-22"
+   ],
+   "applies": "web.endpoint",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "env.production_separated",
+   "control": "BL-SC-08",
+   "what": "Production is separated from development and test (separate accounts, projects or hosts), and development and test environments are themselves secured.",
+   "serves": [
+    "ISO 27001 A.8.31"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "env.production_changes_controlled",
+   "control": "BL-SC-08",
+   "what": "Changes reach production only through the agreed release path; nobody develops or tests directly in production.",
+   "serves": [
+    "ISO 27001 A.8.31"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "env.tools_kept_out",
+   "control": "BL-SC-08",
+   "what": "Development tools (compilers, editors, debuggers) are not reachable from production unless needed there.",
+   "serves": [
+    "ISO 27001 A.8.31"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "data.masked",
+   "control": "BL-SC-07",
+   "what": "Personal and confidential data is masked, pseudonymised or hidden from people and tools that do not need to see it, as the access policy says.",
+   "serves": [
+    "ISO 27001 A.8.11"
+   ],
+   "applies": {
+    "any": [
+     "data.store",
+     "data.personal",
+     "data.confidential",
+     "data.ephi"
+    ]
+   },
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "data.test_data_protected",
+   "control": "BL-SC-07",
+   "what": "Test data is chosen for the purpose; production data copied into testing is approved first, protected as in production, logged, and deleted when testing ends.",
+   "serves": [
+    "ISO 27001 A.8.33"
+   ],
+   "applies": {
+    "any": [
+     "code.present",
+     "development.outsourced"
+    ]
+   },
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "email.spam_filtered",
+   "control": "BL-SI-04",
+   "what": "Spam is filtered where mail enters and leaves the organization's mail systems.",
+   "serves": [
+    "800-53 SI-8"
+   ],
+   "applies": "email.org_operated",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "email.filters_updated",
+   "control": "BL-SI-04",
+   "what": "The spam filters update themselves automatically.",
+   "serves": [
+    "800-53 SI-8"
+   ],
+   "applies": "email.org_operated",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "backup.alternate_storage",
+   "control": "BL-CP-03",
+   "what": "Backups are kept in a separate place (another region or provider) far enough from the primary that one event does not take both, under an agreement that lets them be retrieved.",
+   "serves": [
+    "800-53 CP-6"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "backup.alternate_storage_protected",
+   "control": "BL-CP-03",
+   "what": "The alternate storage has protections equal to the primary's.",
+   "serves": [
+    "800-53 CP-6"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "processing.alternate",
+   "control": "BL-CP-03",
+   "what": "Where the system can run if its primary site is lost, far enough away that one event does not take both.",
+   "serves": [
+    "800-53 CP-7"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "one_of",
+    "values": [
+     "standby-site-in-another-region",
+     "active-in-several-regions",
+     "rebuilt-in-another-region-in-a-tested-rehearsal"
+    ]
+   }
+  },
+  {
+   "id": "processing.recovery_time_hours",
+   "control": "BL-CP-03",
+   "what": "The recovery time objective as the contingency plan states it: the hours within which operations must resume at the alternate site (0 where operations continue without interruption), with resumption shown to fit it. Baseline sets no floor; where plans differ, record the longest.",
+   "serves": [
+    "800-53 CP-7"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "min",
+    "value": 0,
+    "zero_means": "operations continue without interruption"
+   }
+  },
+  {
+   "id": "processing.alternate_controls_equivalent",
+   "control": "BL-CP-03",
+   "what": "The alternate processing site has the equipment, supplies or contracts needed to resume, and security controls equal to the primary's.",
+   "serves": [
+    "800-53 CP-7"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "processing.redundancy_sufficient",
+   "control": "BL-CP-03",
+   "what": "The system's processing has enough redundancy to meet its availability requirements, and failover is tested.",
+   "serves": [
+    "ISO 27001 A.8.14"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "dos.protection",
+   "control": "BL-SC-05",
+   "what": "What protects the system from denial-of-service floods.",
+   "serves": [
+    "800-53 SC-5"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "one_of",
+    "values": [
+     "provider-edge-protection",
+     "cdn-or-waf",
+     "rate-limiting-and-autoscaling"
+    ]
+   }
+  },
+  {
+   "id": "capacity.monitored",
+   "control": "BL-SC-05",
+   "what": "Use of processing, storage and network is monitored, with alerts before it runs out.",
+   "serves": [
+    "ISO 27001 A.8.6"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "capacity.planned",
+   "control": "BL-SC-05",
+   "what": "Future capacity needs are projected from use and plans, and met before they are reached.",
+   "serves": [
+    "ISO 27001 A.8.6"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "code.mobile_code_controlled",
+   "control": "BL-SC-04",
+   "what": "Which mobile code (browser scripts, office macros, plug-ins) may run is defined, and its use is controlled and monitored.",
+   "serves": [
+    "800-53 SC-18",
+    "800-171 03.13.13"
+   ],
+   "applies": {
+    "any": [
+     "web.endpoint",
+     "endpoints.devices"
+    ]
+   },
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "web.content_security_policy",
+   "control": "BL-SC-04",
+   "what": "The site sends a Content-Security-Policy that restricts script sources, without 'unsafe-inline', 'unsafe-eval' or wildcards unless each is justified in writing.",
+   "serves": [
+    "800-53 SC-18",
+    "800-171 03.13.13"
+   ],
+   "applies": "web.endpoint",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "web.session_cookies_protected",
+   "control": "BL-SC-04",
+   "what": "Session identifiers are random, sent only in Secure, HttpOnly cookies with SameSite set, and changed at sign-in.",
+   "serves": [
+    "800-53 SC-23",
+    "800-171 03.13.15"
+   ],
+   "applies": {
+    "any": [
+     "web.endpoint",
+     "auth.users"
+    ]
+   },
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "web.sessions_ended",
+   "control": "BL-SC-04",
+   "what": "Sessions are invalidated on the server at sign-out and when they time out.",
+   "serves": [
+    "800-53 SC-23",
+    "800-171 03.13.15"
+   ],
+   "applies": {
+    "any": [
+     "web.endpoint",
+     "auth.users"
+    ]
+   },
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "web.forgery_protected",
+   "control": "BL-SC-04",
+   "what": "Requests that change anything are protected against cross-site request forgery.",
+   "serves": [
+    "800-53 SC-23",
+    "800-171 03.13.15"
+   ],
+   "applies": {
+    "any": [
+     "web.endpoint",
+     "auth.users"
+    ]
+   },
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "integrity.software_verified",
+   "control": "BL-SI-03",
+   "what": "Software, firmware, and the information the organization names as critical (configuration, security records) are checked for unauthorized change (signatures, checksums or integrity monitoring), and an unexpected change raises an alert.",
+   "serves": [
+    "800-53 SI-7"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "integrity.components_genuine",
+   "control": "BL-SI-03",
+   "what": "An anti-counterfeit procedure is followed: components (packages, images, devices) are verified as genuine when obtained, by signature, hash or trusted supplier, and suspected counterfeits are reported.",
+   "serves": [
+    "800-53 SR-11"
+   ],
+   "applies": {
+    "any": [
+     "deps.manifest",
+     "hardware.org_managed",
+     "endpoints.devices"
+    ]
+   },
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "integrity.hardware_inspected",
+   "control": "BL-SI-03",
+   "what": "Devices are inspected for tampering when received, and after travel or time out of the organization's control.",
+   "serves": [
+    "800-53 SR-10"
+   ],
+   "applies": {
+    "any": [
+     "hardware.org_managed",
+     "endpoints.devices"
+    ]
+   },
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "integrity.ephi_protected",
+   "control": "BL-SI-03",
+   "what": "Written procedures and mechanisms protect health information from improper alteration or destruction.",
+   "serves": [
+    "HIPAA 164.312(c)(1)"
+   ],
+   "applies": "data.ephi",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "integrity.ephi_alteration_detectable",
+   "control": "BL-SI-03",
+   "what": "A mechanism (checksums, database integrity controls, audit trails) shows whether health information has been altered or destroyed without authorization.",
+   "serves": [
+    "HIPAA 164.312(c)(2)"
+   ],
+   "applies": "data.ephi",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "integrity.ephi_transmission",
+   "control": "BL-SI-03",
+   "what": "Health information in transit is protected so it is not improperly modified without detection until disposed of.",
+   "serves": [
+    "HIPAA 164.312(e)(2)(i)"
+   ],
+   "applies": "data.ephi",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "software.allowed_by_exception",
+   "control": "BL-CM-04",
+   "what": "Only software on an approved list may run (deny all, permit by exception), and the list is reviewed.",
+   "serves": [
+    "800-171 03.04.08"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "software.licences_tracked",
+   "control": "BL-CM-04",
+   "what": "Software and associated documentation are used within their contracts and copyright, with licence quantities tracked.",
+   "serves": [
+    "800-53 CM-10",
+    "ISO 27001 A.5.32"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "software.file_sharing_controlled",
+   "control": "BL-CM-04",
+   "what": "Peer-to-peer file sharing is controlled so it cannot be used to copy or distribute copyrighted work.",
+   "serves": [
+    "800-53 CM-10"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "ip.rights_respected",
+   "control": "BL-CM-04",
+   "what": "Code, images, text and other material the system uses are within their licences or ownership, including open-source licence terms.",
+   "serves": [
+    "ISO 27001 A.5.32"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "external.identified",
+   "control": "BL-IA-05",
+   "what": "Users from outside the organization, and processes acting for them (API clients), are uniquely identified and authenticated before using protected functions.",
+   "serves": [
+    "800-53 IA-8"
+   ],
+   "applies": {
+    "any": [
+     "auth.users",
+     "web.endpoint"
+    ]
+   },
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "external.providers_approved",
+   "control": "BL-IA-05",
+   "what": "Outside identity providers and credentials the system accepts (social sign-in, a customer's single sign-on) are approved and listed.",
+   "serves": [
+    "800-53 IA-8"
+   ],
+   "applies": {
+    "any": [
+     "auth.users",
+     "web.endpoint"
+    ]
+   },
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "flow.enforced",
+   "control": "BL-AC-03",
+   "what": "Where information may flow between parts of the system and outside it is defined, and enforced by network rules, service permissions or data-loss controls.",
+   "serves": [
+    "800-53 AC-4",
+    "800-171 03.01.03"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "flow.unauthenticated_actions_listed",
+   "control": "BL-AC-03",
+   "what": "What anyone may do without signing in is listed with the reason, and nothing else is possible without signing in.",
+   "serves": [
+    "800-53 AC-14"
+   ],
+   "applies": "web.endpoint",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "flow.internal_connections_authorized",
+   "control": "BL-AC-03",
+   "what": "Each internal connection between components (services, databases, queues) is authorized, with its interface, security requirements and the data it carries recorded, is reviewed, and is ended when the conditions the record sets are met.",
+   "serves": [
+    "800-53 CA-9"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "app.input_validated",
+   "control": "BL-SI-05",
+   "what": "Input is checked for valid syntax and meaning (types, lengths, allowed values) before it is used.",
+   "serves": [
+    "800-53 SI-10"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "app.errors_safe",
+   "control": "BL-SI-05",
+   "what": "Error messages to users reveal nothing an attacker could use; full details go only to logs that named roles can read.",
+   "serves": [
+    "800-53 SI-11"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "app.memory_protected",
+   "control": "BL-SI-05",
+   "what": "Memory protections are on (non-executable memory and address randomisation are not turned off), or the code runs in a memory-safe language and runtime.",
+   "serves": [
+    "800-53 SI-16"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "app.security_requirements",
+   "control": "BL-SI-05",
+   "what": "Security requirements are identified, written and approved when applications are developed or acquired.",
+   "serves": [
+    "ISO 27001 A.8.26"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "docs.administrators",
+   "control": "BL-SA-04",
+   "what": "Administrator documentation covers secure configuration, installation and operation, effective use and maintenance of the security and privacy functions, and the known weaknesses of privileged functions.",
+   "serves": [
+    "800-53 SA-5"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "docs.users",
+   "control": "BL-SA-04",
+   "what": "User documentation covers the security and privacy functions users have, how to use the system securely, and users' responsibilities.",
+   "serves": [
+    "800-53 SA-5"
+   ],
+   "applies": "auth.users",
+   "test": {
+    "kind": "true"
+   }
+  },
+  {
+   "id": "docs.available",
+   "control": "BL-SA-04",
+   "what": "The documentation is kept where those roles can reach it and updated when the system changes; where a supplier's documentation cannot be obtained, the attempts and the response are recorded.",
+   "serves": [
+    "800-53 SA-5"
+   ],
+   "applies": "always",
+   "test": {
+    "kind": "true"
+   }
+  }
+ ]
+}

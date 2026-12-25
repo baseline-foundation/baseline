@@ -16,6 +16,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import unicodedata
 import urllib.parse
 
@@ -95,6 +96,16 @@ def load(path: str, shown: str | None = None):
         print(f"FAIL: {shown} is not readable JSON ({type(e).__name__})"); sys.exit(1)
 
 
+DEADLINE = None   # a time.monotonic() value a check may set, so its git calls end within its own budget
+
+
+def git_timeout() -> float:
+    """Seconds a git call may take: 60, or what is left before DEADLINE (at least 1)."""
+    if DEADLINE is None:
+        return 60
+    return max(1.0, min(60.0, DEADLINE - time.monotonic()))
+
+
 class Committed:
     """Whether a cited file is committed in the repository and unchanged since. If git cannot
     say, cited files are collected in .pending and the caller reports inconclusive only when
@@ -108,7 +119,8 @@ class Committed:
         self.committed, self.changed, self.git, self.prefix = set(), set(), False, ""
 
         def git(*args):
-            return subprocess.run(["git", "-c", "core.quotePath=false", *args], capture_output=True, timeout=60)
+            return subprocess.run(["git", "-c", "core.quotePath=false", "-c", "core.fsmonitor=false", *args], capture_output=True,
+                                  timeout=git_timeout())
         try:
             inside = git("rev-parse", "--is-inside-work-tree")
             if inside.returncode != 0 or inside.stdout.strip() != b"true":
@@ -175,7 +187,8 @@ class Committed:
         look away (update-index --skip-worktree or --assume-unchanged); this cannot."""
         try:
             def out(*args):
-                r = subprocess.run(["git", *args], capture_output=True, timeout=60)
+                r = subprocess.run(["git", "-c", "core.fsmonitor=false", *args], capture_output=True,
+                                   timeout=git_timeout())
                 return r.stdout.strip() if r.returncode == 0 else None
             work = out("hash-object", "--", path)
             head = out("rev-parse", f"HEAD:{full}")
@@ -194,6 +207,15 @@ class Committed:
                 and self._same_as_head(norm, full))
 
 
+def _printable(x) -> str:
+    """Text safe to print into a report: no C0 or C1 controls, line or paragraph separators, or
+    format characters (bidirectional overrides); backticks turned into apostrophes; kept short."""
+    import unicodedata
+    t = re.sub(r"[\x00-\x1f\x7f-\x9f\u2028\u2029]+", " ", str(x))
+    t = "".join(ch for ch in t if unicodedata.category(ch) != "Cf").replace("`", "'")
+    return t if len(t) <= 300 else t[:297] + "..."
+
+
 def finish(problems: list, pending: list, what: str, ok: str) -> None:
     """Print the verdict and exit: FAIL on any problem, INCONCLUSIVE only when the one thing
     left undecided is whether cited files are committed, otherwise PASS."""
@@ -203,10 +225,10 @@ def finish(problems: list, pending: list, what: str, ok: str) -> None:
             print(f"  {p}")
         sys.exit(1)
     if pending:
-        print(f"INCONCLUSIVE: git could not list the committed files, so {len(pending)} cited file(s) could not "
-              f"be confirmed as committed; everything else in {what} passed:")
+        print(f"INCONCLUSIVE: git could not list the committed files, so {len(pending)} item(s) could not be "
+              f"confirmed as committed; nothing else in {what} failed:")
         for p in pending[:20]:
-            print(f"  {p}")
+            print(f"  {_printable(p)}")
         sys.exit(2)
     print(f"PASS: {ok}")
     sys.exit(0)

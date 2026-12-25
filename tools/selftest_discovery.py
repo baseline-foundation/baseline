@@ -320,7 +320,7 @@ ok("an unknown fact is never treated as false (PE-3 waits on a question)",
    state(res, "nist_800_53_r5", "PE-3")["state"] == "question")
 ok("a requirement with a mapped control is checked and carries its status",
    state(decided(control_status={"BL-AC-01": "satisfied"}), "nist_800_53_r5", "AC-2")["controls"][0]["status"] in ("satisfied", "not-run"))
-r = state(res, "nist_800_53_r5", "AU-4")
+r = state(res, "nist_800_53_r5", "AU-5")
 ok("an applicable requirement with no control names its planned control", r["state"] == "no-check-yet"
    and r.get("planned", {}).get("control"))
 ok("a fact whose answer changes nothing is not asked (containers)", not any(q["fact"] == "containers" for q in res["questions"]))
@@ -328,13 +328,13 @@ every = all(len({x["id"] for x in f["detail"]}) == len(f["detail"]) == f["evalua
 ok("every requirement is listed exactly once", every and sum(f["evaluated"] for f in res["frameworks"].values()) == 603)
 ok("the counts add up", all(f["checked"] + f["no_check_yet"] + f["not_applicable"] + f["question"] == f["evaluated"]
                             and f["applicable"] == f["checked"] + f["no_check_yet"] for f in res["frameworks"].values()))
-ov = {"requirement_overrides": [{"framework": "nist_800_53_r5", "id": "AU-4", "applies": False,
+ov = {"requirement_overrides": [{"framework": "nist_800_53_r5", "id": "AU-5", "applies": False,
                                  "reason": "log storage is entirely the provider's, under its own SOC 2 report"}]}
-r = state(decided(ov), "nist_800_53_r5", "AU-4")
+r = state(decided(ov), "nist_800_53_r5", "AU-5")
 ok("an override with a reason changes the result and is recorded", r["state"] == "not-applicable" and r.get("override"))
-bad = {"requirement_overrides": [{"framework": "nist_800_53_r5", "id": "AU-4", "applies": False, "reason": "short"}]}
+bad = {"requirement_overrides": [{"framework": "nist_800_53_r5", "id": "AU-5", "applies": False, "reason": "short"}]}
 res = decided(bad)
-ok("an override with a short reason is ignored and reported", state(res, "nist_800_53_r5", "AU-4")["state"] == "no-check-yet"
+ok("an override with a short reason is ignored and reported", state(res, "nist_800_53_r5", "AU-5")["state"] == "no-check-yet"
    and any("requirement_overrides" in x for x in res["problems"]))
 res = decided({"requirement_overrides": [{"framework": "nist_800_53_r5", "id": "XX-1", "applies": False,
                                           "reason": "a reason that is long enough here"}]})
@@ -360,9 +360,9 @@ res = decided({"site": "https://example.org"}, previous={"applicability": prev2}
 ok("a requirement that now applies is listed", "nist_800_53_r5 SC-5" in res["changes_since_previous"]["now_apply"])
 ok("with no previous record there are no changes, not an empty list", decided()["changes_since_previous"] is None)
 prev3 = copy.deepcopy(prev)
-prev3["frameworks"]["nist_800_53_r5"]["detail"] = [x for x in prev3["frameworks"]["nist_800_53_r5"]["detail"] if x["id"] != "AU-4"]
+prev3["frameworks"]["nist_800_53_r5"]["detail"] = [x for x in prev3["frameworks"]["nist_800_53_r5"]["detail"] if x["id"] != "AU-5"]
 res = decided(previous={"applicability": prev3})
-ok("a requirement missing from the previous record that applies now is listed", "nist_800_53_r5 AU-4" in res["changes_since_previous"]["now_apply"])
+ok("a requirement missing from the previous record that applies now is listed", "nist_800_53_r5 AU-5" in res["changes_since_previous"]["now_apply"])
 res = decided(previous={"applicability": {"error": "boom"}})
 ok("a previous record without applicability says so", "note" in (res["changes_since_previous"] or {}))
 lib = repo({"lib/x/catalog/discovery.json": open(os.path.join(HOME, "catalog", "discovery.json")).read()})
@@ -534,14 +534,14 @@ ok("neither record nor report copies the secret on a matched line", CANARY not i
    and CANARY not in rep.split("## 4a.", 1)[-1].split("## 5.", 1)[0])
 ok("the console says what applies", "applies to this system:" in r.stderr)
 esc = repo({"requirements.txt": "flask\n", "baseline-scope.json": {"requirement_overrides": [{"framework": "nist_800_53_r5",
-      "id": "AU-4", "applies": False, "reason": "<script>alert(1)</script>\n\n# Fake heading | x"}]}})
+      "id": "AU-5", "applies": False, "reason": "<script>alert(1)</script>\n\n# Fake heading | x"}]}})
 r = subprocess.run([sys.executable, VALIDATOR, "--target", esc, "--no-previous", "--fail-on", "never",
                     "--out", os.path.join(out, "e.json"), "--report", os.path.join(out, "e.md")], capture_output=True, text=True)
 rep_e = open(os.path.join(out, "e.md")).read() if os.path.exists(os.path.join(out, "e.md")) else ""
 ok("a scope file's text cannot inject HTML or headings into the report", "<script>" not in rep_e
    and "\n# Fake heading" not in rep_e and "&lt;script&gt;" in rep_e)
 esc2 = repo({"requirements.txt": "flask\n", "baseline-scope.json": {"requirement_overrides": [{"framework": "nist_800_53_r5",
-       "id": "AU-4", "applies": False, "reason": "a \\| b ![t](https://x.example/p.png) [l](https://x.example) *e*"}]}})
+       "id": "AU-5", "applies": False, "reason": "a \\| b ![t](https://x.example/p.png) [l](https://x.example) *e*"}]}})
 subprocess.run([sys.executable, VALIDATOR, "--target", esc2, "--no-previous", "--fail-on", "never",
                 "--out", os.path.join(out, "f.json"), "--report", os.path.join(out, "f.md")], capture_output=True, text=True)
 line = next((l for l in open(os.path.join(out, "f.md")).read().splitlines() if "x.example" in l), "")
@@ -638,7 +638,7 @@ MUTATIONS = [
     ("overrides need no reason", "applicability.py",
      "        if not isinstance(reason, str) or len(reason.strip()) < MIN_REASON:\n            problems.append(f\"{where}",
      "        if False:\n            problems.append(f\"{where}",
-     lambda m: next(x for x in dec(m, bad)["frameworks"]["nist_800_53_r5"]["detail"] if x["id"] == "AU-4")["state"] == "no-check-yet"),
+     lambda m: next(x for x in dec(m, bad)["frameworks"]["nist_800_53_r5"]["detail"] if x["id"] == "AU-5")["state"] == "no-check-yet"),
     ("conflicts go unreported", "applicability.py", '                    if facts and not e.get("general_plan"):\n                        for c in na:',
      '                    if False:\n                        for c in na:',
      lambda m: any(c["control"] == "BL-AI-01" for c in dec(m, declared_na={"BL-AI-01": "x"}, d=agents)["conflicts"])),

@@ -1,0 +1,38 @@
+{
+  "id": "chk-security-settings-attested",
+  "title": "Someone has checked that every security setting is set as recorded",
+  "kind": "judgment",
+  "controls": [
+    "BL-AU-03",
+    "BL-SC-03",
+    "BL-AC-06",
+    "BL-IA-03",
+    "BL-IA-04",
+    "BL-AC-07",
+    "BL-AC-05",
+    "BL-SI-02",
+    "BL-SA-03",
+    "BL-SC-06",
+    "BL-SC-08",
+    "BL-SC-07",
+    "BL-SI-04",
+    "BL-CP-03",
+    "BL-SC-05",
+    "BL-SC-04",
+    "BL-SI-03",
+    "BL-CM-04",
+    "BL-IA-05",
+    "BL-AC-03",
+    "BL-SI-05",
+    "BL-SA-04"
+  ],
+  "question": "Within the last 366 days, has a person in the role each entry names checked, in the system where it is set, that every setting in evidence/security-settings.json is set as recorded (whether it is set in a console, an identity provider, a hosting panel or a committed configuration file), that every log group listed under log_groups_without_security_logs holds no security logs, that every setting listed under not_applicable does not apply for the reason given, and do the cited exports, screenshots, files or documents show it? The attestation covers the record exactly as it is now: its SHA-256 goes in the attestation's binds, and any later change to the record needs a new attestation.",
+  "evidence": {
+    "expect": "evidence/security-settings.json, with every setting naming where it is set, checked_on and checked_by (a human, by role), and its evidence, every listed log group's reason, and every not_applicable reason; and an attestation whose binds carry the record's SHA-256 as committed when attested (Protocol §3.11). The attestation is the checker's word that those entries are true: no script can see a console, and a committed file does not show what is deployed. An AI agent may prepare the record but not attest it (Protocol §3.9).",
+    "cite": "record",
+    "binds": [
+      "evidence/security-settings.json"
+    ]
+  },
+  "attestation_path": "attestations/chk-security-settings-attested.json"
+}

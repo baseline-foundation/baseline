@@ -1,0 +1,28 @@
+{
+  "id": "chk-session-controls",
+  "title": "The session and device-lock settings are recorded, complete, and meet Baseline's floors",
+  "kind": "deterministic",
+  "controls": [
+    "BL-AC-06"
+  ],
+  "severity": "moderate",
+  "description": "Reads BL-AC-06's settings in evidence/security-settings.json (the ones catalog/settings.json lists for it). Each one that applies must be recorded, pass its test, and name where it is set, who checked it (a human, by role) and when, with evidence; this check decides only that the record is complete, committed and meets the floors, and every setting rests on chk-security-settings-attested. The settings: minutes of inactivity after which the computers and phones used to reach the system or its data lock, hiding what was on the screen. Where it is set in several places, record the weakest value among them; minutes of inactivity after which a user's signed-in session to the system ends. Where it is set in several places, record the weakest value among them; minutes of inactivity after which a signed-in administrative session (the cloud console, code host or hosting panel) ends. Where it is set in several places, record the weakest value among them; minutes of inactivity after which an administrative network connection (SSH, a VPN, a remote desktop) is dropped. Where it is set in several places, record the weakest value among them; before people sign in to an interface the organization operates (its own application, its servers' SSH or remote desktop, its devices), a notice says the system is for authorized use only, that unauthorized use is prohibited and subject to penalties, and that use means consent to monitoring and recording, with the privacy and legal terms that apply; it stays until they acknowledge it where the system is not public. Sign-in pages a provider operates are the provider's and are not counted.",
+  "run": {
+    "command": "bash \"$BASELINE_HOME/tools/checks/session_controls.sh\"",
+    "requires": [
+      "python3"
+    ],
+    "timeout_seconds": 120
+  },
+  "evidence": {
+    "expect": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol §3.7).",
+    "cite": "command-output",
+    "freshness": {
+      "path": "evidence/security-settings.json",
+      "max_age_days": 366,
+      "date_pointers": [
+        "/reviewed_at"
+      ]
+    }
+  }
+}

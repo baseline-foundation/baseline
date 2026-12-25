@@ -46,8 +46,7 @@
   {
    "framework": "nist_800_53_r5",
    "ids": [
-    "AC-8",
-    "AC-11"
+    "AC-8"
    ],
    "when": {
     "any": [
@@ -56,6 +55,14 @@
     ]
    },
    "why": "nobody signs in to the system or administers it from a device"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
+    "AC-11"
+   ],
+   "when": "endpoints.devices",
+   "why": "no computers or phones are used to reach the system or its data"
   },
   {
    "framework": "nist_800_53_r5",
@@ -272,8 +279,7 @@
   {
    "framework": "nist_800_171_r3",
    "ids": [
-    "03.01.09",
-    "03.01.10"
+    "03.01.09"
    ],
    "when": {
     "any": [
@@ -282,6 +288,14 @@
     ]
    },
    "why": "nobody signs in to the system or administers it from a device"
+  },
+  {
+   "framework": "nist_800_171_r3",
+   "ids": [
+    "03.01.10"
+   ],
+   "when": "endpoints.devices",
+   "why": "no computers or phones are used to reach the system or its data"
   },
   {
    "framework": "nist_800_171_r3",
