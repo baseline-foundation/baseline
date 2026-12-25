@@ -20,7 +20,7 @@ import json, sys
 try:
     facts = json.load(open(sys.argv[1], encoding="utf-8"))["facts"]
 except Exception:
-    sys.exit(0)
+    sys.exit(3)   # unreadable: said so, never read as "no AI"
 out = []
 for fid, what in (("ai.in_product", "AI in the product"), ("ai.agent_operations", "AI agents at work")):
     r = facts.get(fid) or {}
@@ -29,13 +29,15 @@ for fid, what in (("ai.in_product", "AI in the product"), ("ai.agent_operations"
     for e in (r.get("evidence") or [])[:3]:
         if "commit" in e:
             out.append(f"commit {e['commit']} ({e.get('field', 'author')}): {what}, found by discovery")
-        elif "path" in e:
+        elif "path" in e and not any(s in ("vendor", "node_modules", "third_party") for s in e["path"].split("/")[:-1]):
             out.append(f"{e['path']}: {what}, found by discovery")
-    if not r.get("evidence"):
-        out.append(f"{what}: {r.get('source', 'stated')} in the discovery profile")
+    if not r.get("evidence") and r.get("source") == "answered":
+        out.append(f"{what}: answered in the scope file's facts")
 print("\n".join(out[:5]))
 PY
-) || uses_ai=""
+) || { uses_ai=""; discovery_note="discovery's findings could not be read, so only the code was searched."; }
+  elif [ -z "$uses_ai" ]; then
+    discovery_note="no discovery findings were given to this check, so only the code was searched."
   fi
   if [ -z "$uses_ai" ]; then
     echo "INCONCLUSIVE: no AI inventory is tracked, and no AI client library is referenced"
@@ -43,6 +45,7 @@ PY
     echo "that reaches a model over plain HTTP. If nothing in scope uses a model, scope the"
     echo "control out in baseline-scope.json with a justification; chk-shadow-ai-detection"
     echo "is the judgment check that asks a human the same question."
+    [ -n "${discovery_note:-}" ] && echo "Note: $discovery_note"
     exit 2
   fi
   echo "FAIL: this system uses AI (a client library, or what discovery found) but tracks no inventory of what"

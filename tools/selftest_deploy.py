@@ -743,6 +743,15 @@ if leaky:
 else:
     notes.append("no checkout persists the job token")
 
+# 11b. A workflow that runs the validator checks out the full history: discovery reads who made
+#      the commits (AI agents included) and evidence is dated by its last commit, and a shallow
+#      clone shows neither.
+shallow = [n for n, wf in workflows.items() if "baseline-validate.py" in wf and not re.search(r"fetch-depth:\s*0\b", wf)]
+if shallow:
+    problems.append("workflows that run the validator on a shallow clone: " + ", ".join(shallow))
+else:
+    notes.append("every workflow that runs the validator checks out the full history")
+
 # 12. self-validation and every other workflow say what they need, so none inherits the
 #     repository default — which can include write.
 unscoped = [n for n, wf in workflows.items() if not re.search(r"^permissions:", wf, re.M)]

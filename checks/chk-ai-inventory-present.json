@@ -8,9 +8,7 @@
   "severity": "high",
   "run": {
     "command": "bash \"$BASELINE_HOME/tools/checks/ai_inventory_present.sh\"",
-    "requires": [
-      "git"
-    ],
+    "requires": ["git", "python3"],
     "timeout_seconds": 60
   },
   "evidence": {

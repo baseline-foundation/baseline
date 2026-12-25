@@ -43,8 +43,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-24T23:56:54Z",
-     "endTimeUtc": "2026-12-24T23:56:55Z"
+     "startTimeUtc": "2026-12-25T00:12:04Z",
+     "endTimeUtc": "2026-12-25T00:12:05Z"
     }
    ],
    "results": [
@@ -119,7 +119,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 216
+         "startLine": 217
         }
        }
       }
@@ -148,7 +148,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 216
+         "startLine": 217
         }
        }
       }
@@ -177,7 +177,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 318
+         "startLine": 319
         }
        }
       }
@@ -206,7 +206,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 318
+         "startLine": 319
         }
        }
       }
@@ -235,7 +235,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 765
+         "startLine": 766
         }
        }
       }
@@ -264,7 +264,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 765
+         "startLine": 766
         }
        }
       }
@@ -293,7 +293,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 768
+         "startLine": 769
         }
        }
       }
@@ -322,7 +322,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 768
+         "startLine": 769
         }
        }
       }
@@ -351,7 +351,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 964
+         "startLine": 980
         }
        }
       }
@@ -380,7 +380,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1184
+         "startLine": 1200
         }
        }
       }
@@ -409,7 +409,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1184
+         "startLine": 1200
         }
        }
       }
@@ -438,7 +438,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1193
+         "startLine": 1209
         }
        }
       }
@@ -467,7 +467,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1193
+         "startLine": 1209
         }
        }
       }
@@ -989,7 +989,7 @@
          "uri": "tools/discover.py"
         },
         "region": {
-         "startLine": 192
+         "startLine": 199
         }
        }
       }
@@ -1018,7 +1018,7 @@
          "uri": "tools/discover.py"
         },
         "region": {
-         "startLine": 193
+         "startLine": 200
         }
        }
       }
@@ -1047,7 +1047,7 @@
          "uri": "tools/discover.py"
         },
         "region": {
-         "startLine": 389
+         "startLine": 396
         }
        }
       }
@@ -1076,7 +1076,7 @@
          "uri": "tools/discover.py"
         },
         "region": {
-         "startLine": 392
+         "startLine": 399
         }
        }
       }
@@ -1105,7 +1105,7 @@
          "uri": "tools/discover.py"
         },
         "region": {
-         "startLine": 570
+         "startLine": 577
         }
        }
       }
@@ -2236,7 +2236,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 871
+         "startLine": 880
         }
        }
       }
@@ -2265,7 +2265,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 888
+         "startLine": 897
         }
        }
       }
@@ -2294,7 +2294,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 888
+         "startLine": 897
         }
        }
       }
@@ -2323,7 +2323,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 931
+         "startLine": 940
         }
        }
       }
@@ -2352,7 +2352,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 960
+         "startLine": 969
         }
        }
       }
@@ -2381,7 +2381,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 1061
+         "startLine": 1070
         }
        }
       }
@@ -2410,7 +2410,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 1065
+         "startLine": 1074
         }
        }
       }
@@ -2845,7 +2845,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 22
+         "startLine": 23
         }
        }
       }
@@ -2874,7 +2874,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 54
+         "startLine": 55
         }
        }
       }
@@ -2903,7 +2903,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 54
+         "startLine": 55
         }
        }
       }
@@ -2932,7 +2932,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 368
+         "startLine": 369
         }
        }
       }
@@ -2961,7 +2961,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 368
+         "startLine": 369
         }
        }
       }
@@ -2990,7 +2990,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 414
+         "startLine": 415
         }
        }
       }
@@ -3019,7 +3019,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 414
+         "startLine": 415
         }
        }
       }
@@ -3048,7 +3048,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 426
+         "startLine": 427
         }
        }
       }
@@ -3077,7 +3077,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 426
+         "startLine": 427
         }
        }
       }
@@ -3106,7 +3106,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 434
+         "startLine": 435
         }
        }
       }
@@ -3135,7 +3135,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 434
+         "startLine": 435
         }
        }
       }
@@ -3164,7 +3164,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 457
+         "startLine": 458
         }
        }
       }
@@ -3193,7 +3193,94 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 467
+         "startLine": 472
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "0241ac712735620d467235337c4b121a"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_discovery.py"
+        },
+        "region": {
+         "startLine": 472
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "76f1940492dbf152676d2b5d57756533"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_discovery.py"
+        },
+        "region": {
+         "startLine": 510
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "2d953be6ce0ff2917f4147751ab86314"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_discovery.py"
+        },
+        "region": {
+         "startLine": 521
         }
        }
       }
@@ -3222,7 +3309,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 481
+         "startLine": 535
         }
        }
       }
@@ -3251,7 +3338,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 488
+         "startLine": 542
         }
        }
       }
@@ -3280,7 +3367,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 497
+         "startLine": 551
         }
        }
       }
@@ -3309,7 +3396,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 508
+         "startLine": 562
         }
        }
       }
@@ -4951,7 +5038,7 @@
     }
    ],
    "properties": {
-    "configDigest": "f9daf00963dd272a9aef638058b04e43521c5d5004a52d78191065a97b0c6b00"
+    "configDigest": "0cbe4419c824fb0f191879fe054c48245c59eacb0d71e910871b849aee62fedc"
    }
   },
   {
@@ -4975,8 +5062,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-24T23:56:55Z",
-     "endTimeUtc": "2026-12-24T23:56:56Z"
+     "startTimeUtc": "2026-12-25T00:12:05Z",
+     "endTimeUtc": "2026-12-25T00:12:06Z"
     }
    ],
    "results": [
@@ -5098,7 +5185,7 @@
     }
    ],
    "properties": {
-    "configDigest": "f9daf00963dd272a9aef638058b04e43521c5d5004a52d78191065a97b0c6b00"
+    "configDigest": "0cbe4419c824fb0f191879fe054c48245c59eacb0d71e910871b849aee62fedc"
    }
   }
  ]

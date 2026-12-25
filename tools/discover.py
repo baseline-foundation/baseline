@@ -54,6 +54,10 @@ SAFE_NAME = re.compile(r"^[\w@./:+~-]{1,200}$")
 GIT = ["git", "-c", "core.fsmonitor=false", "-c", "core.quotePath=false"]
 MIN_REASON = 20
 WALK_SKIP = {".git", "node_modules", ".venv", "venv", "__pycache__", ".tox", "vendor", "dist", "build", ".terraform"}
+# Third-party code copied into the repository: what it contains (an AGENTS.md, an SDK's API
+# host) says nothing about the system itself, so it is skipped and counted, as the check scripts
+# skip it. The system's own manifests outside these folders still name its dependencies.
+VENDORED = {"vendor", "node_modules", "third_party"}
 # The toolkit's own files that spell out every detector; a target holding an identical copy is
 # not using any of what they name.
 SELF_FILES = ("catalog/discovery.json", "catalog/applicability.json", "tools/discover.py",
@@ -124,7 +128,7 @@ class Files:
         self.target = os.path.realpath(target)
         self.skipped = {"symlink": 0, "submodule": 0, "large": 0, "binary": 0, "outside": 0, "unreadable": 0,
                         "odd_name": 0, "excluded": 0, "toolkit_copy": 0, "over_limit": 0, "manifest_unread": 0,
-                        "toml_unread": 0, "generated_folder": 0}
+                        "toml_unread": 0, "generated_folder": 0, "vendored": 0}
         self.note = ""
         self.exclude = [e for e in (exclude or []) if isinstance(e, str) and e]
         self._text: dict[str, list[str] | None] = {}
@@ -143,6 +147,9 @@ class Files:
                 continue
             if any(ord(ch) < 32 or ch == "\x7f" for ch in p) or "`" in p or "|" in p:
                 self.skipped["odd_name"] += 1
+                continue
+            if any(seg in VENDORED for seg in p.split("/")[:-1]):
+                self.skipped["vendored"] += 1
                 continue
             if self._excluded(p):
                 self.skipped["excluded"] += 1
@@ -640,7 +647,12 @@ def discover(target: str, scope: dict | None = None, catalog: dict | None = None
         "history": history,
         **({"history_note": "the repository is a shallow clone, so most of its history was not read and "
                             "commits by AI agents may not be seen; fetch the full history (for example "
-                            "fetch-depth: 0 in actions/checkout) before running"} if history == "shallow" else {}),
+                            "fetch-depth: 0 in actions/checkout) before running"} if history == "shallow" else
+           {"history_note": "no git history could be read (not a repository, or git refused it), so commits "
+                            "by AI agents cannot be seen; answer ai.agent_operations in the scope file"}
+           if history == "none" else
+           {"history_note": "these files are not yet committed, so none of their history can be read; commits "
+                            "by AI agents will be seen once there are some"} if files.source == "walk" else {}),
         "skipped": {k: v for k, v in files.skipped.items() if v},
         "excluded_paths": sorted(set(files.exclude)),
         "facts": ordered,

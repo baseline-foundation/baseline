@@ -211,7 +211,8 @@ def run_deterministic(check, target, baseline_home, output_paths=(), timeout_def
         env["BASELINE_OUTPUT_PATHS"] = "\n".join(output_paths)
         # What this run is working from, for checks that read the record itself (0.10.0):
         # BASELINE_SCOPE, BASELINE_CROSSWALK, BASELINE_SUBJECT, and BASELINE_PREVIOUS_ARTIFACT
-        # (empty when there is no previous record or --no-previous was given).
+        # (empty when there is no previous record or --no-previous was given); and, from 0.11.0,
+        # BASELINE_DISCOVERY, a file holding discovery's profile (empty if discovery failed).
         env.update(context or {})
         proc = subprocess.run(["bash", "-c", command], cwd=target, env=env,
                               capture_output=True, text=True, timeout=timeout)
@@ -798,7 +799,22 @@ def main():
             raise ValueError("the toolkit's applicability catalogs are incomplete: " + "; ".join(_problems[:3]))
         _profile = _applicability.discover.discover(target, scope, _cat["discovery"], toolkit_root=root)
         import tempfile as _tempfile
+        import atexit as _atexit
+        import signal as _signal
         _fd, _profile_file = _tempfile.mkstemp(prefix="baseline-discovery-", suffix=".json")
+
+        def _drop_profile(path=_profile_file):
+            try:
+                os.unlink(path)
+            except OSError:
+                pass
+        # Removed however the run ends: normally, on an exception or Ctrl-C (atexit), or on
+        # SIGTERM (turned into a normal exit so atexit runs).
+        _atexit.register(_drop_profile)
+        try:
+            _signal.signal(_signal.SIGTERM, lambda *_: sys.exit(143))
+        except (ValueError, OSError):
+            pass
         with os.fdopen(_fd, "w", encoding="utf-8") as _fh:
             json.dump(_profile, _fh)
     except Exception as exc:  # recorded below, never hidden

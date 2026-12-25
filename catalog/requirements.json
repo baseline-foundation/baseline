@@ -777,7 +777,8 @@
      "general_plan": {
       "control": "BL-AT-01",
       "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out"
+      "why": "mapped today only through an AI control, which a system without AI scopes out",
+      "action": "new"
      }
     },
     {
@@ -1517,7 +1518,13 @@
     {
      "id": "CM-4",
      "title": "Impact Analyses",
-     "moderate": true
+     "moderate": true,
+     "general_plan": {
+      "control": "BL-CM-02",
+      "kind": "judgment",
+      "action": "extend",
+      "why": "mapped today only through an AI control, which a system without AI scopes out; a review alone does not show impact was analysed, so BL-CM-02 is to add a judgment check that each change records its security impact"
+     }
     },
     {
      "id": "CM-4(1)",
@@ -1658,7 +1665,8 @@
      "general_plan": {
       "control": "BL-CM-05",
       "kind": "script",
-      "why": "mapped today only through an AI control, which a system without AI scopes out"
+      "why": "mapped today only through an AI control, which a system without AI scopes out",
+      "action": "new"
      }
     },
     {
@@ -3478,7 +3486,8 @@
      "general_plan": {
       "control": "BL-PS-01",
       "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out"
+      "why": "mapped today only through an AI control, which a system without AI scopes out",
+      "action": "new"
      }
     },
     {
@@ -4365,7 +4374,8 @@
      "general_plan": {
       "control": "BL-SR-01",
       "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out"
+      "why": "mapped today only through an AI control, which a system without AI scopes out",
+      "action": "new"
      }
     },
     {
@@ -6137,7 +6147,8 @@
      "general_plan": {
       "control": "BL-MP-01",
       "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out"
+      "why": "mapped today only through an AI control, which a system without AI scopes out",
+      "action": "new"
      }
     },
     {
@@ -6735,7 +6746,12 @@
     },
     {
      "id": "03.04.04",
-     "title": "Impact Analyses"
+     "title": "Impact Analyses",
+     "planned": {
+      "control": "BL-CM-02",
+      "kind": "judgment",
+      "action": "extend"
+     }
     },
     {
      "id": "03.04.05",
@@ -7387,9 +7403,9 @@
      "id": "03.15.03",
      "title": "Rules of Behavior",
      "planned": {
-      "control": "BL-AI-09",
+      "control": "BL-PS-01",
       "kind": "judgment",
-      "action": "extend"
+      "action": "new"
      }
     },
     {
@@ -7527,7 +7543,8 @@
      "general_plan": {
       "control": "BL-CM-05",
       "kind": "script",
-      "why": "mapped today only through an AI control, which a system without AI scopes out"
+      "why": "mapped today only through an AI control, which a system without AI scopes out",
+      "action": "new"
      }
     },
     {
@@ -7597,7 +7614,8 @@
      "general_plan": {
       "control": "BL-SR-01",
       "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out"
+      "why": "mapped today only through an AI control, which a system without AI scopes out",
+      "action": "new"
      }
     },
     {
@@ -7615,7 +7633,8 @@
      "general_plan": {
       "control": "BL-SR-02",
       "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out"
+      "why": "mapped today only through an AI control, which a system without AI scopes out",
+      "action": "new"
      }
     },
     {
@@ -7712,7 +7731,8 @@
      "general_plan": {
       "control": "BL-PT-01",
       "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out"
+      "why": "mapped today only through an AI control, which a system without AI scopes out",
+      "action": "new"
      }
     },
     {
@@ -7751,7 +7771,8 @@
      "general_plan": {
       "control": "BL-AT-01",
       "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out"
+      "why": "mapped today only through an AI control, which a system without AI scopes out",
+      "action": "new"
      }
     },
     {
@@ -8005,7 +8026,8 @@
      "general_plan": {
       "control": "BL-MP-01",
       "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out"
+      "why": "mapped today only through an AI control, which a system without AI scopes out",
+      "action": "new"
      }
     },
     {
@@ -8202,7 +8224,8 @@
      "general_plan": {
       "control": "BL-AT-01",
       "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out"
+      "why": "mapped today only through an AI control, which a system without AI scopes out",
+      "action": "new"
      }
     },
     {
@@ -8229,7 +8252,8 @@
      "general_plan": {
       "control": "BL-GV-01",
       "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out"
+      "why": "mapped today only through an AI control, which a system without AI scopes out",
+      "action": "new"
      }
     },
     {
@@ -8256,7 +8280,8 @@
      "general_plan": {
       "control": "BL-RA-02",
       "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out"
+      "why": "mapped today only through an AI control, which a system without AI scopes out",
+      "action": "new"
      }
     },
     {
@@ -8388,7 +8413,8 @@
      "general_plan": {
       "control": "BL-SR-01",
       "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out"
+      "why": "mapped today only through an AI control, which a system without AI scopes out",
+      "action": "new"
      }
     },
     {
@@ -8464,7 +8490,13 @@
     {
      "id": "P4.1",
      "title": "Use of personal information limited",
-     "optional_category": true
+     "optional_category": true,
+     "general_plan": {
+      "control": "BL-PT-01",
+      "kind": "judgment",
+      "action": "new",
+      "why": "mapped today only through an AI control, which a system without AI scopes out"
+     }
     },
     {
      "id": "P4.2",
