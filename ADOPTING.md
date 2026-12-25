@@ -131,8 +131,11 @@ and evidence such as an export, a screenshot or the committed Terraform file its
 can see a console, and a committed configuration file does not prove what is deployed, so every
 setting rests on that person's word. The judgment check `chk-security-settings-attested`
 carries it. Its attestation records the SHA-256 of the record in `binds`, so any later change to
-the record needs a new attestation (Protocol §3.11). An AI agent may prepare the record but not
-attest it.
+the record needs a new attestation (Protocol §3.11). Commit the record first, then take the
+hash of the committed bytes: `git cat-file blob HEAD:evidence/security-settings.json | sha256sum`
+(`examples/attestation-bound.example.json` shows the whole file). The attestation also covers
+the record's `not_applicable` reasons and its log-group exemptions. An AI agent may prepare the
+record but not attest it.
 
 Where a setting is set in several places (several log stores, consoles or identity
 providers), record the weakest value among them.

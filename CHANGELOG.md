@@ -72,7 +72,9 @@ panel.
   Terraform file), who checked it (a human, by a role the scope file declares), when (within
   366 days) and evidence, which may be a committed file such as the Terraform file itself. A log
   group that holds no security logs can be listed in `log_groups_without_security_logs` as
-  `file#address`, with a reason; the attestation covers that reason too.
+  `file#address`, with a reason; the attestation covers those reasons and the record's
+  `not_applicable` reasons too. `examples/attestation-bound.example.json` shows a bound
+  attestation and how to hash the committed record.
 - **Two kinds of check, honestly labelled.** Each control has its own deterministic check
   (`chk-log-protection`, `chk-remote-access`, …), titled for what it decides: that the record is
   complete, committed and meets the floors, and, for the boundary and logs, that the committed
@@ -98,8 +100,8 @@ panel.
   whatever its ports; ICMP never; the IPv6 documentation range is not the internet. Log groups
   kept too short fail the log check. Both hold
   whatever the record says (a log group the record lists as holding no security logs is named
-  instead). Lightsail, network ACLs, prefix lists, modules, override files and servers whose
-  provider may leave ports open are named. A failure names the administrative ports it found.
+  instead). Lightsail, network ACLs, prefix lists, modules, override files, managed Kubernetes
+  clusters and servers whose provider may leave ports open are named. A failure names the administrative ports it found.
   Comments and heredocs are blanked (a heredoc never closed is named; CRLF endings are read);
   text inside a string can never
   be read as an attribute; interpolations, including after the `$${` escape, are handled;
@@ -112,7 +114,8 @@ panel.
   read, and the result names each place. Files are read from git in bounded chunks; files over
   5 MB are named and not read; reading that does not finish within 60 seconds of the check's
   start fails, and every git call ends before the validator's 120-second limit. If git
-  cannot say which files are committed, the check is inconclusive, never a pass. A malformed
+  cannot say which files are committed, the work tree is read instead, so an open port still
+  fails; otherwise the result is inconclusive, never a pass. A malformed
   record fails, never inconclusive.
 - **What the scan is, and is not.** It is a backstop that catches the common ways committed
   infrastructure code contradicts the record. It cannot list every provider's resource types, so
@@ -120,9 +123,9 @@ panel.
 - **Report safety:** text from the record is printed without control, separator or
   bidirectional-format characters, and long problem lists are cut short with the verdict first.
 
-**Self-test gate 20** (`tools/selftest_settings.py`): 216 cases and 26 mutations, including the
+**Self-test gate 20** (`tools/selftest_settings.py`): 226 cases and 27 mutations, including the
 wiring (every settings control has one wrapper, the attestation, and only mappings its settings
-serve), every evasion two independent reviews and five verification reviews found, and the
+serve), every evasion two independent reviews and six verification reviews found, and the
 attestation binding run through the validator.
 
 **The Foundation's own record.** The 22 new controls are exceptions until the Foundation records

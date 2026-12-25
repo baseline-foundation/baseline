@@ -566,6 +566,31 @@ rc, out = run(repo(full_record(), files={"main.tf": sg(22, 22, cidr='"0.0.0.0\\u
 ok("an address the check cannot parse is named", "not literal" in out, out[:300])
 rc, out = run(repo(full_record(), files={"main.tf": sg(10000, 20000, proto='"udp"')}), "BL-SC-03")
 ok("a failure names the administrative port it found", rc == 1 and "11211/udp" in out, out[:300])
+rc, out = run(repo(full_record(), files={"infra/sg.tf": sg(22, 22)}, commit=False), "BL-SC-03")
+ok("without git, the work tree is read and an open port still fails", rc == 1 and "administrative port" in out, out[:300])
+rc, out = run(repo(full_record(), files={"infra/sg.tf": sg(443, 443)}, commit=False), "BL-SC-03")
+ok("without git and nothing open, the result is inconclusive, never a pass", rc == 2, out[:300])
+rec = full_record(**{"email.spam_filtered": None, "email.filters_updated": None})
+rec["not_applicable"] = {"email.spam_filtered": "We do not run or host email for our domain at all.",
+                         "email.filters_updated": "We do not run or host email for our domain at all."}
+rc, out = run(repo(rec), "BL-SI-04", {**NO_EPHI})
+ok("a control passing only on not-applicable reasons says they rest on the attestation", rc == 0
+   and "rest on chk-security-settings-attested" in out, out[:300])
+rc, out = run(repo(full_record(), files={"main.tf": 'resource "aws_security_group" "l" {\n  ingress = [{\n    from_port = 443\n'
+                                                     '    to_port = 443\n    protocol = "tcp"\n    cidr_blocks = ["0.0.0.0/0"]\n'
+                                                     '    prefix_list_ids = []\n  }]\n}\n'}), "BL-SC-03")
+ok("an empty prefix list is not named", rc == 0 and "prefix list" not in out, out[:300])
+rc, out = run(repo(full_record(), files={"main.tf": sg(8443, 8443)}), "BL-SC-03")
+ok("an application on 8443 open to the internet is not an administrative port", rc == 0, out[:300])
+rc, out = run(repo(full_record(), files={"main.tf": sg(22, 22, proto='"6"')}), "BL-SC-03")
+ok("protocol 6 is named tcp", rc == 1 and "22/tcp" in out, out[:300])
+rec = full_record(); rec["log_groups_without_security_logs"] = {"aws_cloudwatch_log_group.debug": "Lambda debug output, no security events."}
+rc, _ = run(repo(rec), "BL-SI-05")
+ok("a malformed log-group exemption fails only the log control", rc == 0)
+rc, _ = run(repo(rec), "BL-AU-03")
+ok("...and does fail the log control", rc == 1)
+rc, out = run(repo(full_record(), files={"main.tf": 'resource "aws_eks_cluster" "c" {\n  name = "c"\n}\n'}), "BL-SC-03")
+ok("a managed Kubernetes cluster is named", rc == 0 and "managed Kubernetes" in out, out[:300])
 shim = tempfile.mkdtemp(prefix="bl-gate20-shim-")
 real_git = shutil.which("git")
 open(os.path.join(shim, "git"), "w").write('#!/bin/sh\nfor a in "$@"; do [ "$a" = "-l" ] && exit 128; done\nexec %s "$@"\n' % real_git)
@@ -642,6 +667,9 @@ def attested(binds, answer="yes", change_after=False):
         att["binds"] = {"evidence/security-settings.json": "0" * 64}
     elif binds == "malformed":
         att["binds"] = {"evidence/security-settings.json": "sha256:" + sha}
+    elif binds == "rejected":
+        att["binds"] = {"evidence/security-settings.json": sha}
+        att.pop("evidence")
     elif binds == "upper":
         att["binds"] = {"evidence/security-settings.json": sha.upper(), "elsewhere.json": sha}
     d = repo(raw=body, files={"attestations/chk-security-settings-attested.json": att})
@@ -669,6 +697,8 @@ st, row = attested("malformed")
 ok("a hash that is not a SHA-256 is named as malformed", st == "inconclusive" and "not a SHA-256" in row, row[:400])
 st, row = attested("upper")
 ok("an upper-case hash matches, and a file the check does not bind is noted", st == "pass" and "ignored" in row, row[:400])
+st, row = attested("rejected")
+ok("an attestation rejected for another reason still shows the hashes", st == "inconclusive" and '"current"' in row, row[:400])
 st, row = attested("right", change_after="uncommitted")
 ok("a bound record edited since its last commit is not covered", st == "inconclusive" and "last commit" in row, row[:400])
 st, _ = attested("wrong", answer="no")
@@ -785,6 +815,10 @@ def case_exempt(home):
     return run(repo(rec, files={"infra/l.tf": LG % "14"}), "BL-AU-03", NO_EPHI, home)[0] == 1
 
 
+def case_nogit(home):
+    return run(repo(full_record(), files={"infra/sg.tf": sg(22, 22)}, commit=False), "BL-SC-03", NO_EPHI, home)[0] == 1
+
+
 def case_split(home):
     return run(repo(full_record(), files={"main.tf": sg(22, 22, cidr='"0.0.0.0/1", "128.0.0.0/1"')}), "BL-SC-03",
                NO_EPHI, home)[0] == 1
@@ -854,6 +888,7 @@ MUTATIONS = [
     ("a CRLF heredoc end is missed", '            end = re.compile(r"^[ \\t]*" + re.escape(m.group(1)) + r"[ \\t]*\\r?$", re.M).search(text, m.end())\n',
      '            end = re.compile(r"^[ \\t]*" + re.escape(m.group(1)) + r"[ \\t]*$", re.M).search(text, m.end())\n', case_crlf),
     ("an exemption needs no reason", "        elif not R.text(v, MIN_REASON):\n", "        elif False:\n", case_exempt),
+    ("without git nothing is read", "        yield from worktree(suffixes)\n", "        pass\n", case_nogit),
     ("an old record is accepted", "elif (R.now() - reviewed).days > 366:\n", "elif False:\n", case_old),
     ("split ranges are not added up", "    return any(sum(x.num_addresses for x in ipaddress.collapse_addresses(v)) >= WORLD[k]\n",
      "    return any(any(x.prefixlen == 0 for x in v)\n", case_split),

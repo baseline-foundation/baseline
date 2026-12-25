@@ -473,6 +473,43 @@ def bound_digest(target, rel):
     return (hashlib.sha256(data).hexdigest(), None) if data is not None else (None, "could not be read from git")
 
 
+def check_binds(check, att, target):
+    """Protocol §3.11 (0.5.0): an attestation vouches for the record its attester saw. Each file the
+    check binds must carry its SHA-256 in the attestation and still hash to it. Returns the rows
+    (attested and current hash for each bound file) and notes for those that do not match."""
+    binds = (check.get("evidence") or {}).get("binds") or []
+    rows, notes = {}, []
+    if not binds:
+        return rows, notes
+    given = att.get("binds") if isinstance(att, dict) and isinstance(att.get("binds"), dict) else {}
+    for b in binds:
+        want = given.get(b)
+        now_sha, why = bound_digest(target, b)
+        ok = (isinstance(want, str) and re.fullmatch(r"[0-9A-Fa-f]{64}", want) is not None
+              and now_sha is not None and want.lower() == now_sha)
+        rows[b] = {"attested": want if isinstance(want, str) else None, "current": now_sha, "matches": ok}
+        if not ok:
+            if now_sha is None:
+                what = why
+            elif want is None:
+                what = "has no hash in the attestation"
+            elif not (isinstance(want, str) and re.fullmatch(r"[0-9A-Fa-f]{64}", want)):
+                what = "has a hash in the attestation that is not a SHA-256 (64 hexadecimal characters)"
+            else:
+                what = "has changed since it was attested"
+            notes.append(f"{b} {what} (Protocol §3.11); the attestation does not cover it as it is now")
+    extra = sorted(k for k in given if k not in binds)
+    if extra:
+        notes.append("binds names files the check does not bind, which are ignored: " + ", ".join(map(str, extra))[:200])
+    return rows, notes
+
+
+def with_binds(rows):
+    """The binding rows, as a fragment to merge into an evidence item, so a rejected attestation
+    still shows the attested and current hashes (Protocol §3.11)."""
+    return {"binds": rows} if rows else {}
+
+
 def read_attestation(check, target, required=True):
     rel = check.get("attestation_path") or f"attestations/{check['id']}.json"
     path = os.path.join(target, rel)
@@ -485,24 +522,25 @@ def read_attestation(check, target, required=True):
     except (OSError, json.JSONDecodeError) as exc:
         return "inconclusive", [{"type": "note", "detail": f"unreadable attestation {rel}: {exc}"}], None, None
 
+    bind_rows, bind_notes = check_binds(check, att, target)
     answer = str(att.get("answer", "")).lower()
     attester = att.get("attested_by")
     date = att.get("attested_on")
     cited = att.get("evidence") or []
     if not attester or not date:
-        return "inconclusive", [{"type": "note", "detail": f"{rel} lacks attested_by/attested_on"}], attester, date
+        return "inconclusive", [with_binds(bind_rows) | {"type": "note", "detail": f"{rel} lacks attested_by/attested_on"}], attester, date
     if not cited:
-        return "inconclusive", [{"type": "note", "detail": f"{rel} cites no evidence"}], attester, date
+        return "inconclusive", [with_binds(bind_rows) | {"type": "note", "detail": f"{rel} cites no evidence"}], attester, date
     # Protocol §3.6: an attester shown by role must point to the non-public signatory record
     # naming the human. Until 0.8.0 this was only in prose and the validator could not tell a
     # role from a name; attester_shown_as makes it a field it can check.
     shown = att.get("attester_shown_as", "name")
     if shown not in ("name", "role"):
-        return "inconclusive", [{"type": "note", "detail": (
+        return "inconclusive", [with_binds(bind_rows) | {"type": "note", "detail": (
             f"{rel}: attester_shown_as must be \"name\" or \"role\", not {shown!r}")}], attester, date
     record = att.get("signatory_record")
     if shown == "role" and not (isinstance(record, str) and len(record.strip()) >= 3):
-        return "inconclusive", [{"type": "note", "detail": (
+        return "inconclusive", [with_binds(bind_rows) | {"type": "note", "detail": (
             f"{rel} shows the attester by role but gives no signatory_record (text saying where the "
             f"record naming them is kept); under Protocol §3.6 a role with no signatory record "
             f"behind it is not an attestation")}], attester, date
@@ -512,7 +550,7 @@ def read_attestation(check, target, required=True):
     # record says the kind was not stated, rather than assuming either way.
     kind = att.get("attester_kind")
     if kind is not None and kind != "human":
-        return "inconclusive", [{"type": "note", "detail": (
+        return "inconclusive", [with_binds(bind_rows) | {"type": "note", "detail": (
             f"{rel} records its attester as {kind!r}; under Protocol §3.9 an AI agent may draft an "
             f"attestation but a human makes it, so this is not an attestation")}], attester, date
     notes = []
@@ -542,38 +580,13 @@ def read_attestation(check, target, required=True):
             notes.append("out_of_band is present but incomplete, missing " + ", ".join(missing)
                          + "; it is recorded but adds nothing a reviewer can act on")
         evidence[0]["out_of_band"] = oob
-    # Protocol §3.11 (0.5.0): an attestation vouches for the record its attester saw. Each file
-    # the check binds must carry its SHA-256 in the attestation and still hash to it.
-    binds = (check.get("evidence") or {}).get("binds") or []
-    bound_ok = True
-    if binds:
-        given = att.get("binds") if isinstance(att.get("binds"), dict) else {}
-        rows = {}
-        for b in binds:
-            want = given.get(b)
-            now_sha, why = bound_digest(target, b)
-            ok = (isinstance(want, str) and re.fullmatch(r"[0-9A-Fa-f]{64}", want) is not None
-                  and now_sha is not None and want.lower() == now_sha)
-            rows[b] = {"attested": want if isinstance(want, str) else None, "current": now_sha, "matches": ok}
-            if not ok:
-                bound_ok = False
-                if now_sha is None:
-                    what = why
-                elif want is None:
-                    what = "has no hash in the attestation"
-                elif not (isinstance(want, str) and re.fullmatch(r"[0-9A-Fa-f]{64}", want)):
-                    what = "has a hash in the attestation that is not a SHA-256 (64 hexadecimal characters)"
-                else:
-                    what = "has changed since it was attested"
-                notes.append(f"{b} {what} (Protocol §3.11); the attestation does not cover it as it is now")
-        extra = sorted(k for k in given if k not in binds)
-        if extra:
-            notes.append("binds names files the check does not bind, which are ignored: " + ", ".join(map(str, extra))[:200])
-        evidence[0]["binds"] = rows
+    if bind_rows:
+        evidence[0]["binds"] = bind_rows
+        notes.extend(bind_notes)
     if notes:
         evidence[0]["detail"] = "; ".join(notes)
     if answer in ATTESTATION_YES:
-        if not bound_ok:
+        if bind_rows and not all(r["matches"] for r in bind_rows.values()):
             return "inconclusive", evidence, attester, date
         return "pass", evidence, attester, date
     if answer in ATTESTATION_NO:

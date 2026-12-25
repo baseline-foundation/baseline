@@ -1,0 +1,15 @@
+{
+  "check": "chk-security-settings-attested",
+  "answer": "yes",
+  "attested_by": "Example Owner, Head of Security",
+  "attester_kind": "human",
+  "attested_on": "2026-12-20",
+  "evidence": [
+    "evidence/security-settings.json",
+    "evidence/okta-sign-on-policy.pdf"
+  ],
+  "binds": {
+    "evidence/security-settings.json": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "note": "Example only. Copy to attestations/chk-security-settings-attested.json in YOUR repository and replace every field. Commit evidence/security-settings.json first, then put its SHA-256 as committed in binds (Protocol 0.5.0 section 3.11): git cat-file blob HEAD:evidence/security-settings.json | sha256sum. Hash the committed bytes, not the file on disk, so a checkout's line endings do not matter. Any later change to the record needs a new attestation; until then a yes is recorded as inconclusive."
+}

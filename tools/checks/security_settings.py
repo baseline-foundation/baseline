@@ -87,7 +87,7 @@ MIN_EVIDENCE = 16
 BUDGET_SECONDS = 60
 MAX_NUMBER = 1_000_000
 ADMIN_PORTS = {111, 135, 139, 2049, 2181, 4848, 5984, 7001, 8006, 9042, 9090, 21, 990, 2077, 2078, 22, 23, 445, 2082, 2083, 2086, 2087, 2222, 2375, 2376, 2379, 3306, 3389, 5432, 5601, 5900, 5985,
-               5986, 6379, 6443, 8443, 8880, 9200, 9300, 10000, 10250, 11211, 15672, 1433, 1521, 27017}
+               5986, 6379, 6443, 9200, 9300, 10000, 10250, 11211, 15672, 1433, 1521, 27017}
 VENDORED = {"vendor", "node_modules", "third_party"}
 CONFIG_EXT = (".tf", ".tf.json", ".hcl", ".json", ".yaml", ".yml", ".toml", ".ini", ".conf", ".cfg", ".config",
               ".properties", ".xml", ".template", ".bicep", ".tfvars")
@@ -184,15 +184,16 @@ for sid in sorted(set(settings) | set(na), key=str):
 NOT_SECURITY_LOGS = {}
 EXEMPT_USED: dict = {}
 _nsl = doc.get("log_groups_without_security_logs", {})
+_nsl_problems = problems if control == "BL-AU-03" else []
 if not isinstance(_nsl, dict):
-    problems.append("log_groups_without_security_logs is not an object of log group addresses and reasons")
+    _nsl_problems.append("log_groups_without_security_logs is not an object of log group addresses and reasons")
 else:
     for k, v in _nsl.items():
         if "#" not in k:
-            problems.append(f"log_groups_without_security_logs: {say(k)} must be written file#address (for example "
+            _nsl_problems.append(f"log_groups_without_security_logs: {say(k)} must be written file#address (for example "
                             f"infra/logs.tf#aws_cloudwatch_log_group.debug, or stack.json#LogicalId)")
         elif not R.text(v, MIN_REASON):
-            problems.append(f"log_groups_without_security_logs: {say(k)} needs a reason of at least {MIN_REASON} characters")
+            _nsl_problems.append(f"log_groups_without_security_logs: {say(k)} needs a reason of at least {MIN_REASON} characters")
         else:
             NOT_SECURITY_LOGS[k] = R.clean(v)
 for sid in sorted(set(settings) & set(na), key=str):
@@ -416,6 +417,38 @@ def load_blobs(shas: list) -> dict:
     return got
 
 
+def worktree(suffixes):
+    """Where git cannot list committed files (no repository, or git unusable), read the work tree
+    instead, so an open port still fails; whether those files are committed stays undecided."""
+    global skipped_vendored
+    for root, dirs, files in os.walk("."):
+        tick()
+        rel = os.path.relpath(root, ".")
+        parts = [] if rel == "." else rel.replace(os.sep, "/").split("/")
+        if ".git" in dirs:
+            dirs.remove(".git")
+        if any(p in VENDORED for p in parts):
+            skipped_vendored += sum(1 for f in files if f.lower().endswith(suffixes))
+            dirs[:] = []
+            continue
+        for fn in sorted(files):
+            if not fn.lower().endswith(suffixes):
+                continue
+            path = os.path.join(root, fn)
+            n = "/".join(parts + [fn])
+            if os.path.islink(path) or not os.path.isfile(path):
+                continue
+            if os.path.getsize(path) > R.MAX_BYTES:
+                if n.lower().endswith(HCL_FILES + JSON_FILES):
+                    UNREAD.append(f"{n}: larger than {R.MAX_BYTES // (1024 * 1024)} MB, so not read")
+                continue
+            try:
+                with open(path, encoding="utf-8-sig", errors="replace") as fh:
+                    yield n, fh.read()
+            except OSError:
+                UNREAD.append(f"{n}: could not be read")
+
+
 def tracked(suffixes):
     """Committed infrastructure files with these suffixes, as (name, text), read from HEAD in chunks
     so memory stays bounded. A tracked symlink is followed to the tracked file it names; one that
@@ -423,6 +456,7 @@ def tracked(suffixes):
     skipped before they are read. A file git cannot read makes the result inconclusive."""
     global skipped_vendored
     if INDEX is None:
+        yield from worktree(suffixes)
         return
     plan = []
     for n in NAMES:
@@ -617,6 +651,9 @@ def open_to_world(lo, hi, proto) -> bool:
     return any(lo <= port <= hi for port in ports)
 
 
+PROTO_NAME = {"6": "tcp", "17": "udp"}
+
+
 def parses(c) -> bool:
     try:
         ipaddress.ip_network(str(c).strip(), strict=False)
@@ -650,7 +687,8 @@ def judge_rule(rule: dict, where: str, found: list, unread: list):
         if open_to_world(rule.get("from_port"), rule.get("to_port"), proto):
             hit = admin_ports_in(rule.get("from_port"), rule.get("to_port"), proto)
             found.append(f"{where}: lets the internet reach an administrative port ("
-                         + ", ".join(f"{x}/{str(proto).strip().lower() or 'tcp'}" for x in hit[:6]) + ")")
+                         + ", ".join(f"{x}/{PROTO_NAME.get(str(proto).strip().lower(), str(proto).strip().lower() or 'tcp')}"
+                                     for x in hit[:6]) + ")")
         return
     if some_unread:
         unread.append(f"{where}: an ingress rule whose addresses are not literal values")
@@ -671,7 +709,7 @@ def hcl_rule(body: str) -> dict:
         proto = attr(body, "ip_protocol")
     return {"from_port": attr(body, "from_port"), "to_port": attr(body, "to_port"),
             "protocol": "" if proto is None else proto, "cidrs": cidrs,
-            "prefix_lists": any(attr(body, k) is not None for k in ("prefix_list_ids", "prefix_list_id"))}
+            "prefix_lists": any(attr(body, k) not in (None, []) for k in ("prefix_list_ids", "prefix_list_id"))}
 
 
 SG_TYPES = ("aws_security_group", "aws_default_security_group", "aws_security_group_rule",
@@ -737,6 +775,10 @@ def scan_terraform_boundary(found, unread):
         for m in re.finditer(r'\bmodule\s+"?([\w-]+)"?\s*\{', masked):
             unread.append(f"{f} line {line_of(masked, m.start())} (module {m.group(1)}): a module, whose firewall rules "
                           f"this check does not read")
+        for m in re.finditer(r'\bresource\s+"?(aws_eks_cluster|google_container_cluster|azurerm_kubernetes_cluster)"?'
+                             r'\s+"?([\w-]+)"?', masked):
+            unread.append(f"{f} line {line_of(masked, m.start())} ({m.group(1)} {m.group(2)}): a managed Kubernetes "
+                          f"cluster, whose API endpoint may be public by default; this check does not read it")
         for m in DEFAULT_OPEN.finditer(masked):
             unread.append(f"{f} line {line_of(masked, m.start())} ({m.group(1)} {m.group(2)}): a server whose provider "
                           f"may leave administrative ports open unless a firewall says otherwise, which this check "
@@ -1056,7 +1098,8 @@ if control in ("BL-SC-03", "BL-AU-03"):
         problems.append(f"git could not list the committed files within {BUDGET_SECONDS} seconds, so whether the "
                         f"infrastructure code opens the system cannot be said; that is a failure, not a pass")
     elif INDEX is None:
-        committed.pending.append("infrastructure code (git could not say which files are tracked, so none was read)")
+        committed.pending.append("infrastructure code (git could not say which files are committed, so the work tree "
+                                 "was read instead)")
     found, unread = [], UNREAD
     try:
         if control == "BL-SC-03":
@@ -1098,7 +1141,8 @@ if len(notes) > 12:
     notes = notes[:12] + [f"and {len(notes) - 12} more note(s)"]
 notes = unread_notes + notes
 if not attested:
-    headline = f"none of {control}'s settings applies to this system, from discovery's facts and the record"
+    headline = (f"none of {control}'s settings applies to this system, from discovery's facts and the record's "
+                f"not_applicable reasons, which rest on chk-security-settings-attested")
 else:
     headline = (f"the record of {control}'s settings is complete and meets Baseline's floors; all {len(attested)} "
                 f"rest on chk-security-settings-attested"

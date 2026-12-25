@@ -225,8 +225,8 @@ def finish(problems: list, pending: list, what: str, ok: str) -> None:
             print(f"  {p}")
         sys.exit(1)
     if pending:
-        print(f"INCONCLUSIVE: git could not list the committed files, so {len(pending)} cited file(s) could not "
-              f"be confirmed as committed; everything else in {what} passed:")
+        print(f"INCONCLUSIVE: git could not list the committed files, so {len(pending)} item(s) could not be "
+              f"confirmed as committed; nothing else in {what} failed:")
         for p in pending[:20]:
             print(f"  {_printable(p)}")
         sys.exit(2)
