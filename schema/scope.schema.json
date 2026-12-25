@@ -81,6 +81,11 @@
       "description": "Paths discovery does not read (test fixtures that imitate other systems, for example). Listed in the report: an exclusion nobody can see is a hole. Never use it to hide what the system uses.",
       "items": {"type": "string"}
     },
+    "discovery_include": {
+      "type": "array",
+      "description": "Folders under vendor/, node_modules/ or third_party/ that hold this system's own code, which discovery then reads instead of skipping as vendored. Listed in the report.",
+      "items": {"type": "string"}
+    },
     "deviations": {
       "type": "object",
       "description": "Keyed by check id. A deviation records that a human accepted a failing result — it never removes the result or its evidence, and never makes the control satisfied.",

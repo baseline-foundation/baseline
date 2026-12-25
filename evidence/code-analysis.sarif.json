@@ -43,8 +43,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-25T00:12:04Z",
-     "endTimeUtc": "2026-12-25T00:12:05Z"
+     "startTimeUtc": "2026-12-25T00:26:59Z",
+     "endTimeUtc": "2026-12-25T00:27:00Z"
     }
    ],
    "results": [
@@ -351,7 +351,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 980
+         "startLine": 981
         }
        }
       }
@@ -380,7 +380,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1200
+         "startLine": 1201
         }
        }
       }
@@ -409,7 +409,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1200
+         "startLine": 1201
         }
        }
       }
@@ -438,7 +438,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1209
+         "startLine": 1210
         }
        }
       }
@@ -467,7 +467,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1209
+         "startLine": 1210
         }
        }
       }
@@ -989,7 +989,7 @@
          "uri": "tools/discover.py"
         },
         "region": {
-         "startLine": 199
+         "startLine": 205
         }
        }
       }
@@ -1018,7 +1018,7 @@
          "uri": "tools/discover.py"
         },
         "region": {
-         "startLine": 200
+         "startLine": 206
         }
        }
       }
@@ -1047,7 +1047,7 @@
          "uri": "tools/discover.py"
         },
         "region": {
-         "startLine": 396
+         "startLine": 412
         }
        }
       }
@@ -1076,7 +1076,7 @@
          "uri": "tools/discover.py"
         },
         "region": {
-         "startLine": 399
+         "startLine": 415
         }
        }
       }
@@ -1105,7 +1105,7 @@
          "uri": "tools/discover.py"
         },
         "region": {
-         "startLine": 577
+         "startLine": 593
         }
        }
       }
@@ -2236,7 +2236,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 880
+         "startLine": 892
         }
        }
       }
@@ -2265,7 +2265,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 897
+         "startLine": 909
         }
        }
       }
@@ -2294,7 +2294,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 897
+         "startLine": 909
         }
        }
       }
@@ -2323,7 +2323,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 940
+         "startLine": 952
         }
        }
       }
@@ -2352,7 +2352,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 969
+         "startLine": 981
         }
        }
       }
@@ -2381,7 +2381,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 1070
+         "startLine": 1082
         }
        }
       }
@@ -2410,7 +2410,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 1074
+         "startLine": 1086
         }
        }
       }
@@ -3193,7 +3193,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 472
+         "startLine": 475
         }
        }
       }
@@ -3222,7 +3222,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 472
+         "startLine": 475
         }
        }
       }
@@ -3251,7 +3251,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 510
+         "startLine": 513
         }
        }
       }
@@ -3280,7 +3280,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 521
+         "startLine": 524
         }
        }
       }
@@ -3309,7 +3309,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 535
+         "startLine": 538
         }
        }
       }
@@ -3338,7 +3338,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 542
+         "startLine": 545
         }
        }
       }
@@ -3367,7 +3367,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 551
+         "startLine": 554
         }
        }
       }
@@ -3396,7 +3396,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 562
+         "startLine": 565
         }
        }
       }
@@ -5062,8 +5062,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-25T00:12:05Z",
-     "endTimeUtc": "2026-12-25T00:12:06Z"
+     "startTimeUtc": "2026-12-25T00:27:00Z",
+     "endTimeUtc": "2026-12-25T00:27:01Z"
     }
    ],
    "results": [

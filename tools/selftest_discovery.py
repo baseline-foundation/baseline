@@ -467,6 +467,9 @@ vend = repo({"main.go": "package main\n", "vendor/github.com/foo/bar/AGENTS.md":
 p = facts(vend)
 ok("vendored third-party code is not the system's own evidence", p["facts"]["ai.agent_operations"]["value"] is None
    and p["facts"]["ai.in_product"]["value"] is None and p["skipped"].get("vendored") == 2, json.dumps(p["skipped"]))
+p = facts(vend, {"discovery_include": ["vendor/github.com/foo/bar"]})
+ok("a vendored folder the scope file names as its own is read, and listed", p["facts"]["ai.in_product"]["value"] is True
+   and p.get("included_paths") == ["vendor/github.com/foo/bar"])
 corrupt = os.path.join(tempfile.mkdtemp(prefix="bl-gate19-cp-"), "p.json")
 open(corrupt, "w").write("{ nope")
 r = subprocess.run(["bash", os.path.join(HOME, "tools", "checks", "ai_inventory_present.sh")], cwd=empty,

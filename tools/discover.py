@@ -53,7 +53,7 @@ MAX_LINE = 20000
 SAFE_NAME = re.compile(r"^[\w@./:+~-]{1,200}$")
 GIT = ["git", "-c", "core.fsmonitor=false", "-c", "core.quotePath=false"]
 MIN_REASON = 20
-WALK_SKIP = {".git", "node_modules", ".venv", "venv", "__pycache__", ".tox", "vendor", "dist", "build", ".terraform"}
+WALK_SKIP = {".git", ".venv", "venv", "__pycache__", ".tox", "dist", "build", ".terraform"}
 # Third-party code copied into the repository: what it contains (an AGENTS.md, an SDK's API
 # host) says nothing about the system itself, so it is skipped and counted, as the check scripts
 # skip it. The system's own manifests outside these folders still name its dependencies.
@@ -124,8 +124,9 @@ def name_matches(name: str, patterns) -> bool:
 class Files:
     """The target's files, read once, safely."""
 
-    def __init__(self, target: str, exclude, toolkit_root: str):
+    def __init__(self, target: str, exclude, toolkit_root: str, include=()):
         self.target = os.path.realpath(target)
+        self.include = [i.strip("/") for i in include if isinstance(i, str) and i.strip("/")]
         self.skipped = {"symlink": 0, "submodule": 0, "large": 0, "binary": 0, "outside": 0, "unreadable": 0,
                         "odd_name": 0, "excluded": 0, "toolkit_copy": 0, "over_limit": 0, "manifest_unread": 0,
                         "toml_unread": 0, "generated_folder": 0, "vendored": 0}
@@ -148,7 +149,7 @@ class Files:
             if any(ord(ch) < 32 or ch == "\x7f" for ch in p) or "`" in p or "|" in p:
                 self.skipped["odd_name"] += 1
                 continue
-            if any(seg in VENDORED for seg in p.split("/")[:-1]):
+            if self._vendored(p):
                 self.skipped["vendored"] += 1
                 continue
             if self._excluded(p):
@@ -187,6 +188,11 @@ class Files:
                     continue
             self.paths.append(p)
 
+    def _vendored(self, p: str) -> bool:
+        if not any(seg in VENDORED for seg in p.split("/")[:-1]):
+            return False
+        return not any(p == i or p.startswith(i + "/") for i in self.include)
+
     def _excluded(self, p: str) -> bool:
         for e in self.exclude:
             e = e.strip("/")
@@ -212,8 +218,18 @@ class Files:
             pass
         found = []
         for dirpath, dirnames, filenames in os.walk(self.target, followlinks=False):
-            kept = sorted(d for d in dirnames if d not in WALK_SKIP)
-            self.skipped["generated_folder"] += sum(1 for d in dirnames if d in WALK_SKIP and d != ".git")
+            rel = os.path.relpath(dirpath, self.target).replace(os.sep, "/")
+            rel = "" if rel == "." else rel + "/"
+            kept = []
+            for d in sorted(dirnames):
+                if d in WALK_SKIP:
+                    if d != ".git":
+                        self.skipped["generated_folder"] += 1
+                elif d in VENDORED and not any((rel + d) == i or (rel + d).startswith(i + "/") or i.startswith(rel + d + "/")
+                                               for i in self.include):
+                    self.skipped["vendored"] += 1   # a whole folder, counted once
+                else:
+                    kept.append(d)
             dirnames[:] = kept
             for f in filenames:
                 found.append(os.path.relpath(os.path.join(dirpath, f), self.target).replace(os.sep, "/"))
@@ -592,7 +608,9 @@ def discover(target: str, scope: dict | None = None, catalog: dict | None = None
         v = scope.get(key)
         if isinstance(v, list):
             exclude += [x for x in v if isinstance(x, str)]
-    files = Files(target, exclude, toolkit_root)
+    include = [x for x in (scope.get("discovery_include") or []) if isinstance(x, str)] \
+        if isinstance(scope.get("discovery_include"), list) else []
+    files = Files(target, exclude, toolkit_root, include)
     det = Detector(files, scope, os.path.realpath(target))
     facts = order_facts(catalog["facts"])
     answers, problems = read_answers(scope, {f["id"] for f in facts})
@@ -649,12 +667,14 @@ def discover(target: str, scope: dict | None = None, catalog: dict | None = None
                             "commits by AI agents may not be seen; fetch the full history (for example "
                             "fetch-depth: 0 in actions/checkout) before running"} if history == "shallow" else
            {"history_note": "no git history could be read (not a repository, or git refused it), so commits "
-                            "by AI agents cannot be seen; answer ai.agent_operations in the scope file"}
+                            "by AI agents cannot be seen" + ("" if "ai.agent_operations" in answers else
+                                                             "; answer ai.agent_operations in the scope file")}
            if history == "none" else
            {"history_note": "these files are not yet committed, so none of their history can be read; commits "
                             "by AI agents will be seen once there are some"} if files.source == "walk" else {}),
         "skipped": {k: v for k, v in files.skipped.items() if v},
         "excluded_paths": sorted(set(files.exclude)),
+        **({"included_paths": sorted(set(files.include))} if files.include else {}),
         "facts": ordered,
         "problems": problems,
     }

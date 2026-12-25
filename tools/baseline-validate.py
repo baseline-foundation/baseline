@@ -811,10 +811,11 @@ def main():
         # Removed however the run ends: normally, on an exception or Ctrl-C (atexit), or on
         # SIGTERM (turned into a normal exit so atexit runs).
         _atexit.register(_drop_profile)
-        try:
-            _signal.signal(_signal.SIGTERM, lambda *_: sys.exit(143))
-        except (ValueError, OSError):
-            pass
+        for _sig, _code in (("SIGTERM", 143), ("SIGHUP", 129)):
+            try:
+                _signal.signal(getattr(_signal, _sig), lambda *_a, _c=_code: sys.exit(_c))
+            except (ValueError, OSError, AttributeError):
+                pass
         with os.fdopen(_fd, "w", encoding="utf-8") as _fh:
             json.dump(_profile, _fh)
     except Exception as exc:  # recorded below, never hidden
@@ -1310,12 +1311,17 @@ def render_applicability(ap) -> list[str]:
              "outside": "paths outside the target", "unreadable": "unreadable files", "odd_name": "odd file names",
              "excluded": "files excluded by the scope file", "over_limit": "files past the limit",
              "manifest_unread": "manifests that could not be parsed", "toml_unread": "TOML manifests (needs Python 3.11)",
-             "generated_folder": "build, vendor and similar folders"}
+             "generated_folder": "build, dist and similar generated folders",
+             "vendored": "vendored third-party folders or files (vendor/, node_modules/, third_party/; "
+                         "a scope file can name its own in discovery_include)"}
     if isinstance(skipped, dict) and skipped:
         para += " Skipped: " + ", ".join(f"{n} {label.get(k, _md(str(k).replace('_', ' ')))}"
                                          for k, n in sorted(skipped.items(), key=lambda kv: str(kv[0]))) + "."
     if prof.get("excluded_paths"):
         para += " Excluded by the scope file: " + ", ".join(_code(x) for x in prof["excluded_paths"]) + "."
+    if prof.get("included_paths"):
+        para += (" Read although vendored, as the scope file asks: "
+                 + ", ".join(_code(x) for x in prof["included_paths"]) + ".")
     if not prof.get("files_examined"):
         para += " **No files were read, so nothing below was found in the system itself.**"
     L.append(para + "\n")
@@ -1401,11 +1407,18 @@ def render_applicability(ap) -> list[str]:
                  "to test them:\n")
         for ctl in sorted(gaps):
             L.append(f"- **{_md(ctl)}**: " + ", ".join(_ref(r) for r in gaps[ctl]))
-        if scoped:
-            L.append("\nThese apply, but the only Baseline controls that map them are scoped out here, so nothing tests "
+        gap = {k: v for k, v in scoped.items() if "planned general control" in k}
+        own = {k: v for k, v in scoped.items() if k not in gap}
+        if gap:
+            L.append("\nThese apply, but only AI controls map them, and those are scoped out here, so nothing tests "
                      "them. Each is a gap in the crosswalk until the general control planned for it ships:\n")
-            for ctl in sorted(scoped):
-                L.append(f"- **{_md(ctl)}**: " + ", ".join(_ref(r) for r in scoped[ctl]))
+            for ctl in sorted(gap):
+                L.append(f"- **{_md(ctl)}**: " + ", ".join(_ref(r) for r in gap[ctl]))
+        if own:
+            L.append("\nThese apply, but the scope file declares the only controls that test them not applicable, so "
+                     "nothing tests them here. That is this system's scoping choice, shown so it stays visible:\n")
+            for ctl in sorted(own):
+                L.append(f"- **{_md(ctl)}**: " + ", ".join(_ref(r) for r in own[ctl]))
         L.append("")
 
     ruled: dict[str, list[str]] = {}

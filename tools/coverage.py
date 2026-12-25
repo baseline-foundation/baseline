@@ -146,7 +146,9 @@ def compute(crosswalk: dict, req: dict) -> tuple[dict, list[str]]:
                 problems.append(f"{fw} {e['id']}: carries a general_plan but is not a decided requirement mapped only "
                                 f"through AI controls; remove it")
             plan = e.get("planned")
-            if fw not in AI_FRAMEWORKS and isinstance(plan, dict) and str(plan.get("control", "")).startswith("BL-AI-"):
+            if isinstance(plan, dict) and not CONTROL_ID.match(str(plan.get("control", ""))):
+                problems.append(f"{fw} {e['id']}: planned for {plan.get('control')!r}, which is not a Baseline control id")
+            elif fw not in AI_FRAMEWORKS and isinstance(plan, dict) and str(plan.get("control", "")).startswith("BL-AI-"):
                 problems.append(f"{fw} {e['id']}: planned for {plan['control']}, an AI control a system without AI "
                                 f"scopes out; plan it for a general control")
             if not counted(fw, e):
