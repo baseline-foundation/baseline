@@ -1,9 +1,9 @@
 {
   "assessment-plan": {
-    "uuid": "581eecd9-d6c2-5487-a6ab-7d335efcdf9d",
+    "uuid": "c9357080-8dd9-5121-8b5c-400bd31c5e95",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-25T15:05:19+00:00",
+      "last-modified": "2026-12-25T15:35:21+00:00",
       "version": "0.6.0",
       "oscal-version": "1.2.3"
     },
@@ -2100,8 +2100,8 @@
         },
         {
           "uuid": "d11d7128-77e8-570a-a76d-169341ec82bd",
-          "title": "Someone has checked that the settings set outside the repository are as recorded",
-          "description": "Within the last 366 days, has a person in the role each entry names checked, in the system where it is set, that every setting evidence/security-settings.json records as set outside the repository is set as recorded, and do the cited exports, screenshots or documents show it? The attestation covers the record exactly as it is now: its SHA-256 goes in the attestation's binds, and any later change to the record needs a new attestation.",
+          "title": "Someone has checked that every security setting is set as recorded",
+          "description": "Within the last 366 days, has a person in the role each entry names checked, in the system where it is set, that every setting in evidence/security-settings.json is set as recorded (whether it is set in a console, an identity provider, a hosting panel or a committed configuration file), that every log group listed under log_groups_without_security_logs holds no security logs, and do the cited exports, screenshots, files or documents show it? The attestation covers the record exactly as it is now: its SHA-256 goes in the attestation's binds, and any later change to the record needs a new attestation.",
           "props": [
             {
               "name": "method",
@@ -2121,7 +2121,7 @@
             {
               "uuid": "32b5967d-98a5-55bd-8b95-39582c33cb48",
               "title": "Obtain attestation",
-              "description": "Within the last 366 days, has a person in the role each entry names checked, in the system where it is set, that every setting evidence/security-settings.json records as set outside the repository is set as recorded, and do the cited exports, screenshots or documents show it? The attestation covers the record exactly as it is now: its SHA-256 goes in the attestation's binds, and any later change to the record needs a new attestation."
+              "description": "Within the last 366 days, has a person in the role each entry names checked, in the system where it is set, that every setting in evidence/security-settings.json is set as recorded (whether it is set in a console, an identity provider, a hosting panel or a committed configuration file), that every log group listed under log_groups_without_security_logs holds no security logs, and do the cited exports, screenshots, files or documents show it? The attestation covers the record exactly as it is now: its SHA-256 goes in the attestation's binds, and any later change to the record needs a new attestation."
             }
           ],
           "related-controls": {
