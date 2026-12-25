@@ -3,9 +3,8 @@
 #
 # Reads evidence/security-settings.json, the system's record of how its security settings are
 # set, for BL-CP-03's settings in catalog/settings.json. Each applicable setting must pass its test
-# and be shown: for a setting the catalog gives proof_by, by a committed infrastructure resource
-# that sets it; otherwise by a dated check of the system where it is set, with committed evidence,
-# which rests on chk-security-settings-attested. See tools/checks/security_settings.py for every rule.
+# and name where it is set, who checked it and when, with evidence (a committed file can be the
+# evidence); every setting rests on chk-security-settings-attested. See tools/checks/security_settings.py for every rule.
 set -uo pipefail
 command -v python3 >/dev/null 2>&1 || { echo "INCONCLUSIVE: python3 not on PATH"; exit 2; }
 home="${BASELINE_HOME:-}"

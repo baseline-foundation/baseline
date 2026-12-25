@@ -67,18 +67,22 @@ panel.
   timeout) fails unless the catalog says what 0 means. Where a setting is set in several places,
   the record carries the weakest value. Stricter values an authorization sets are the adopter's
   to apply.
-- **The record:** `evidence/security-settings.json`, committed. A setting the catalog gives
-  `proof_by` may be proven in the repository by naming a committed, unchanged Terraform,
-  OpenTofu or CloudFormation JSON file and the resource in it of the named type; the check reads
-  that resource's own attribute, which must be the literal recorded value. Every other setting
-  names where it is set, who checked it (a human, by a role the scope file declares), when
-  (within 366 days) and committed evidence.
+- **The record:** `evidence/security-settings.json`, committed and reviewed within 366 days.
+  Every setting names where it is set (a console, an identity provider, a hosting panel or a
+  Terraform file), who checked it (a human, by a role the scope file declares), when (within
+  366 days) and evidence, which may be a committed file such as the Terraform file itself. A log
+  group that holds no security logs can be listed in `log_groups_without_security_logs`, with a
+  reason.
 - **Two kinds of check, honestly labelled.** Each control has its own deterministic check
   (`chk-log-protection`, `chk-remote-access`, …), titled for what it decides: that the record is
-  complete and meets the floors, with repository-set settings proven. The settings set elsewhere rest on a
-  person's word, so one judgment check, `chk-security-settings-attested`, carries them, bound
-  to the record (§3.11); every one of these controls lists it and is `mixed` (Protocol §3.3,
-  §3.5, §3.9). When nothing is proven in the repository, the check's result says so.
+  complete, committed and meets the floors, and, for the boundary and logs, that the committed
+  infrastructure code does not contradict it. Whether each setting really is as recorded rests
+  on a person's word, so one judgment check, `chk-security-settings-attested`, carries all of
+  them, bound to the record (§3.11); every one of these controls lists it and is `mixed`
+  (Protocol §3.3, §3.5, §3.9). No setting is decided from the repository alone: a committed file
+  shows what is configured, not what is deployed. (A repository-proof path for two settings was
+  built and taken out before release; four verification rounds showed it could not be made
+  reliable in this form.)
 - **Not applicable, narrowly.** Only a setting whose `applies` is conditional, and whose facts
   are not all true, may be declared not applicable, with a reason. A setting every system needs
   can only be missed through a deviation.
@@ -93,7 +97,9 @@ panel.
   every protocol
   whatever its ports; ICMP never; the IPv6 documentation range is not the internet. Log groups
   kept too short fail the log check. Both hold
-  whatever the record says. Comments and heredocs are blanked (a heredoc never closed is named; CRLF endings are read);
+  whatever the record says (a log group the record lists as holding no security logs is named
+  instead). Lightsail, network ACLs and servers whose provider may leave ports open are named.
+  Comments and heredocs are blanked (a heredoc never closed is named; CRLF endings are read);
   text inside a string can never
   be read as an attribute; interpolations, including after the `$${` escape, are handled;
   attributes are read at a block's own level, quoted or not, with `=` or `:`, across lines; the
@@ -107,21 +113,12 @@ panel.
   start fails, and every git call ends before the validator's 120-second limit. If git
   cannot say which files are committed, the check is inconclusive, never a pass. A malformed
   record fails, never inconclusive.
-- **What a repository proof shows.** The configuration as committed, not that it is deployed. So
-  a resource with `count` or `for_each`, or whose `lifecycle.ignore_changes` covers the setting;
-  one an override file or an OpenTofu `.tofu` file beside it may change; one not declared at the
-  top level; a vendored file; a CloudFormation resource with a `Condition`, a template with a
-  `Transform`, and a JSON file that is not a template (no `AWSTemplateFormatVersion`) cannot
-  prove a setting. An attribute left unset means what the provider does: a log group without
-  retention keeps logs forever (record 0); a password policy without a minimum gets AWS's
-  default of 6, which proves nothing. When git cannot say which files are committed, a proof is
-  inconclusive.
 - **Report safety:** text from the record is printed without control, separator or
   bidirectional-format characters, and long problem lists are cut short with the verdict first.
 
-**Self-test gate 20** (`tools/selftest_settings.py`): 234 cases and 30 mutations, including the
+**Self-test gate 20** (`tools/selftest_settings.py`): 203 cases and 26 mutations, including the
 wiring (every settings control has one wrapper, the attestation, and only mappings its settings
-serve), every evasion two independent reviews and three verification reviews found, and the
+serve), every evasion two independent reviews and four verification reviews found, and the
 attestation binding run through the validator.
 
 **The Foundation's own record.** The 22 new controls are exceptions until the Foundation records

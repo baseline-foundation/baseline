@@ -49,14 +49,6 @@
     {
       "tool": "Bandit",
       "rule": "B105",
-      "path": "tools/selftest_settings.py",
-      "text": "minimum_password_length",
-      "justification": "Not a password: a test fixture setting a CloudFormation property named minimum_password_length to the number 14, to show such a template cannot prove a setting that has no CloudFormation proof.",
-      "count": 1
-    },
-    {
-      "tool": "Bandit",
-      "rule": "B105",
       "path": "tools/selftest_deploy.py",
       "justification": "Test fixtures for the deploy gate: empty strings and the literal GitHub expression '${{ secrets.CPANEL_FTP_PASSWORD }}', which names a secret without containing it. The gate's purpose is to prove that such a reference is accepted and a real value is not.",
       "count": 4

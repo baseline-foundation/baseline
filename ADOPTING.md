@@ -124,22 +124,15 @@ sessions and mobile code, integrity, authorized software, outside users, informa
 application safety, and documentation. `catalog/settings.json` lists every setting, what it
 serves, when it applies, and the value it needs.
 
-Record them in `evidence/security-settings.json` (see `evidence/README.md`). There are two
-ways to show a setting:
-
-- **In your repository:** only for the settings `catalog/settings.json` gives `proof_by`
-  (such as log retention). Name a committed Terraform, OpenTofu or CloudFormation JSON file
-  and the resource in it that sets the value (`aws_cloudwatch_log_group.app`, or a
-  CloudFormation logical id). The check confirms the file is committed and unchanged, finds
-  the resource, and reads its own attribute, which must be the literal value you recorded.
-  That setting is decided by the check.
-- **Set somewhere else** (a console, an identity provider, a hosting panel): name where, who
-  checked it (by role, from your scope file), the date they checked (within the last year),
-  and committed evidence such as an export or a screenshot. No script can see a console, so
-  these settings rest on that person's word. The judgment check
-  `chk-security-settings-attested` carries it. Its attestation records the SHA-256 of the
-  record in `binds`, so any later change to the record needs a new attestation (Protocol
-  §3.11). An AI agent may prepare the record but not attest it.
+Record them in `evidence/security-settings.json` (see `evidence/README.md`). For each setting,
+name where it is set (a console, an identity provider, a hosting panel, or a Terraform file),
+who checked it (by role, from your scope file), the date they checked (within the last year),
+and evidence such as an export, a screenshot or the committed Terraform file itself. No script
+can see a console, and a committed configuration file does not prove what is deployed, so every
+setting rests on that person's word. The judgment check `chk-security-settings-attested`
+carries it. Its attestation records the SHA-256 of the record in `binds`, so any later change to
+the record needs a new attestation (Protocol §3.11). An AI agent may prepare the record but not
+attest it.
 
 Where a setting is set in several places (several log stores, consoles or identity
 providers), record the weakest value among them.
@@ -159,10 +152,9 @@ read it too: a security group open to the internet on SSH, RDP, FTP, a database 
 hosting-panel port fails the boundary check, and a log group kept too short fails the log
 check, whatever the record says. What the checks cannot read (values from variables,
 modules, dynamic blocks, other providers' firewalls, CloudFormation YAML, vendored code) is
-named in the result, and the record stands for it. A repository proof shows the configuration
-as committed, not that it is deployed, so a resource with `count`, `for_each`, an
-`ignore_changes` covering the setting or a CloudFormation `Condition`, one beside an override
-or `.tofu` file, and one in a template with a `Transform` cannot prove a setting.
+named in the result, and the record stands for it. A log group that holds no security logs
+(Lambda debug output, say) can be listed in the record's `log_groups_without_security_logs`
+with a reason; it is then named, not failed, and rests on the attestation.
 
 ### The part that actually moves the numbers
 

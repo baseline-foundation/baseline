@@ -43,8 +43,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-25T14:20:55Z",
-     "endTimeUtc": "2026-12-25T14:20:57Z"
+     "startTimeUtc": "2026-12-25T15:04:58Z",
+     "endTimeUtc": "2026-12-25T15:05:00Z"
     }
    ],
    "results": [
@@ -844,7 +844,7 @@
          "uri": "tools/checks/security_settings.py"
         },
         "region": {
-         "startLine": 69
+         "startLine": 67
         }
        }
       }
@@ -873,7 +873,7 @@
          "uri": "tools/checks/security_settings.py"
         },
         "region": {
-         "startLine": 441
+         "startLine": 341
         }
        }
       }
@@ -902,7 +902,7 @@
          "uri": "tools/checks/security_settings.py"
         },
         "region": {
-         "startLine": 441
+         "startLine": 341
         }
        }
       }
@@ -5049,7 +5049,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 261
+         "startLine": 260
         }
        }
       }
@@ -5078,7 +5078,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 261
+         "startLine": 260
         }
        }
       }
@@ -5095,35 +5095,6 @@
      ]
     },
     {
-     "ruleId": "B105",
-     "level": "note",
-     "message": {
-      "text": "Possible hardcoded password: '14' (severity low, confidence medium)"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "tools/selftest_settings.py"
-        },
-        "region": {
-         "startLine": 312
-        }
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "baselineLineText/v1": "dea676ce14ecc821b1b324aec13687cc"
-     },
-     "suppressions": [
-      {
-       "kind": "external",
-       "status": "accepted",
-       "justification": "Not a password: a test fixture setting a CloudFormation property named minimum_password_length to the number 14, to show such a template cannot prove a setting that has no CloudFormation proof."
-      }
-     ]
-    },
-    {
      "ruleId": "B603",
      "level": "note",
      "message": {
@@ -5136,7 +5107,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 479
+         "startLine": 417
         }
        }
       }
@@ -5165,7 +5136,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 479
+         "startLine": 417
         }
        }
       }
@@ -5194,7 +5165,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 480
+         "startLine": 418
         }
        }
       }
@@ -5223,7 +5194,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 480
+         "startLine": 418
         }
        }
       }
@@ -5252,7 +5223,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 513
+         "startLine": 451
         }
        }
       }
@@ -5281,7 +5252,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 513
+         "startLine": 451
         }
        }
       }
@@ -5310,7 +5281,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 518
+         "startLine": 456
         }
        }
       }
@@ -5339,7 +5310,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 518
+         "startLine": 456
         }
        }
       }
@@ -5368,13 +5339,13 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 618
+         "startLine": 546
         }
        }
       }
      ],
      "partialFingerprints": {
-      "baselineLineText/v1": "eae55f6715066dd56f6a323f998ef3a2"
+      "baselineLineText/v1": "064349a8f55dc6fabd05c5b7ef210ecc"
      },
      "suppressions": [
       {
@@ -5397,13 +5368,13 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 618
+         "startLine": 546
         }
        }
       }
      ],
      "partialFingerprints": {
-      "baselineLineText/v1": "fe30b483256ee9bf428dffa317c75bc8"
+      "baselineLineText/v1": "bffb2cd87a9b7814d8d196e8d52c4b94"
      },
      "suppressions": [
       {
@@ -5426,7 +5397,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 637
+         "startLine": 565
         }
        }
       }
@@ -5455,7 +5426,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 637
+         "startLine": 565
         }
        }
       }
@@ -5484,7 +5455,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 639
+         "startLine": 567
         }
        }
       }
@@ -5513,7 +5484,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 639
+         "startLine": 567
         }
        }
       }
@@ -5542,7 +5513,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 666
+         "startLine": 594
         }
        }
       }
@@ -5571,7 +5542,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 666
+         "startLine": 594
         }
        }
       }
@@ -5600,7 +5571,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 696
+         "startLine": 624
         }
        }
       }
@@ -5629,7 +5600,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 696
+         "startLine": 624
         }
        }
       }
@@ -5658,7 +5629,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 698
+         "startLine": 626
         }
        }
       }
@@ -5687,7 +5658,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 814
+         "startLine": 721
         }
        }
       }
@@ -5716,7 +5687,7 @@
          "uri": "tools/selftest_settings.py"
         },
         "region": {
-         "startLine": 814
+         "startLine": 721
         }
        }
       }
@@ -6024,7 +5995,7 @@
     }
    ],
    "properties": {
-    "configDigest": "7bcc83566aa098c0691a0159536d9ec1792ad94a5330e2c246a7a7b94d6e6a73"
+    "configDigest": "61ed4bb87ff2ae3dcf47183c4e893ff615b3036dceca266d85ac3a70d83e5a17"
    }
   },
   {
@@ -6048,8 +6019,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-25T14:20:57Z",
-     "endTimeUtc": "2026-12-25T14:20:58Z"
+     "startTimeUtc": "2026-12-25T15:05:00Z",
+     "endTimeUtc": "2026-12-25T15:05:02Z"
     }
    ],
    "results": [
@@ -6171,7 +6142,7 @@
     }
    ],
    "properties": {
-    "configDigest": "7bcc83566aa098c0691a0159536d9ec1792ad94a5330e2c246a7a7b94d6e6a73"
+    "configDigest": "61ed4bb87ff2ae3dcf47183c4e893ff615b3036dceca266d85ac3a70d83e5a17"
    }
   }
  ]

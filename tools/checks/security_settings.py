@@ -17,26 +17,21 @@ from the toolkit (HOME, never the target) and the target's evidence/security-set
                                "evidence": ["evidence/okta-sign-on-policy.pdf"]}},
    "not_applicable": {"network.outbound_restricted": "No servers of our own: ..."}}
 
-Two kinds of proof, and only one of them is this check's to decide (Protocol 3.3):
-  - set in the repository: only for a setting the catalog gives 'proof_by'. The record names a
-    committed, unchanged Terraform, OpenTofu or CloudFormation JSON file and a resource in it of
-    the type the catalog names; the check reads that resource's own attribute, which must be the
-    literal recorded value. A resource whose existence or value the committed file alone cannot
-    settle (count, for_each, ignore_changes, an override or .tofu file beside it, a Condition or
-    Transform) cannot prove. This check confirms it: a deterministic result. Any other setting
-    can only be shown as set elsewhere.
-  - set elsewhere (a console, an identity provider, a code host): the record names the system,
-    the person who checked it (a human, by a role the scope file declares) and when (within 366
-    days), and evidence. This check confirms the entry is complete, but whether the setting
-    really is as recorded rests on that person's word, which chk-security-settings-attested
-    carries as an attestation (Protocol 3.5, 3.9). The output says how many settings rest on it.
+What this check decides, and what it does not (Protocol 3.3): every setting names where it is
+set (a console, an identity provider, a code host, or a committed Terraform file), the person who
+checked it (a human, by a role the scope file declares) and when (within 366 days), and evidence,
+which may be a committed file. This check confirms the record is complete, committed and meets
+the floors, but whether each setting really is as recorded rests on that person's word, which
+chk-security-settings-attested carries as an attestation bound to the record (Protocol 3.5, 3.9,
+3.11). No setting is decided from the repository alone in this release; the infrastructure scans
+below can only add failures, never prove a setting.
 
 A setting applies when its 'applies' expression over discovery's facts (BASELINE_DISCOVERY) is
 not false; an unknown fact counts as applying (Protocol 3.10). It may be declared not
 applicable only when its expression is not "always" and its facts are not all true; a setting
 that does apply is waived only by a deviation. The check fails when an applicable setting is
-missing, fails its test (a maximum needs at least 1 unless the catalog says what 0 means) or is
-not proven as above; on a short not-applicable reason, an unknown setting id, or a malformed
+missing, fails its test (a maximum needs at least 1 unless the catalog says what 0 means) or its
+entry is incomplete; on a short not-applicable reason, an unknown setting id, or a malformed
 record.
 
 Infrastructure code is read too, as far as this check can read it, as committed at HEAD (so a
@@ -44,12 +39,14 @@ file missing from, staged in or edited in the work tree is read as committed, an
 symlink is followed to the tracked file it names). For BL-SC-03, a Terraform or OpenTofu (.tf, .tofu,
 .tf.json, .tofu.json) or CloudFormation (JSON) security group open to the internet (at least
 a /8 of public IPv4, or a /32 of public IPv6, in total) on an administrative port fails the
-check; for BL-AU-03, a log group kept too short fails it. Comments and heredocs are blanked,
+check; for BL-AU-03, a log group kept too short fails it, unless the record lists it under
+log_groups_without_security_logs with a reason (it then rests on the attestation). Comments and heredocs are blanked,
 strings' interpolations are read as not literal, braces inside strings are ignored, attributes
 are read only at a block's own level, and
 each file is read in one pass with headers inside an already-read block skipped. What it cannot
 read (values from variables or modules, dynamic blocks, intrinsic functions, CloudFormation
-YAML, vendored code, other providers' firewalls) it names in a note, and those settings then
+YAML, vendored code, other providers' firewalls, servers whose provider may leave ports open)
+it names in a note; Terragrunt inputs, CDK and Pulumi programs are not read at all, and those settings then
 stand on the record. Reading that does not finish within the time allowed is a FAIL.
 
 Malformed input is a FAIL, never inconclusive: an inconclusive result can be answered by
@@ -62,6 +59,7 @@ import time
 START = time.monotonic()     # the budget runs from the process's start
 import datetime as dt  # noqa: E402
 import ipaddress  # noqa: E402
+import math  # noqa: E402
 import unicodedata
 import json
 import os
@@ -87,7 +85,7 @@ MIN_REASON = 20
 MIN_EVIDENCE = 16
 BUDGET_SECONDS = 60
 MAX_NUMBER = 1_000_000
-ADMIN_PORTS = {21, 990, 2077, 2078, 22, 23, 445, 2082, 2083, 2086, 2087, 2222, 2375, 2376, 2379, 3306, 3389, 5432, 5601, 5900, 5985,
+ADMIN_PORTS = {111, 135, 139, 2049, 2181, 4848, 5984, 7001, 8006, 9042, 9090, 21, 990, 2077, 2078, 22, 23, 445, 2082, 2083, 2086, 2087, 2222, 2375, 2376, 2379, 3306, 3389, 5432, 5601, 5900, 5985,
                5986, 6379, 6443, 8443, 8880, 9200, 9300, 10000, 10250, 11211, 15672, 1433, 1521, 27017}
 VENDORED = {"vendor", "node_modules", "third_party"}
 CONFIG_EXT = (".tf", ".tf.json", ".hcl", ".json", ".yaml", ".yml", ".toml", ".ini", ".conf", ".cfg", ".config",
@@ -137,6 +135,7 @@ def evaluate(expr, values):
 FACTS, FACTS_NOTE = load_facts()
 problems: list[str] = []
 notes: list[str] = []
+unread_notes: list[str] = []
 if FACTS_NOTE:
     notes.append(FACTS_NOTE)
 
@@ -180,6 +179,16 @@ if not isinstance(na, dict):
 for sid in sorted(set(settings) | set(na), key=str):
     if sid not in ALL:
         problems.append(f"{say(sid)}: not a setting Baseline knows (catalog/settings.json)")
+NOT_SECURITY_LOGS = {}
+_nsl = doc.get("log_groups_without_security_logs", {})
+if not isinstance(_nsl, dict):
+    problems.append("log_groups_without_security_logs is not an object of log group addresses and reasons")
+else:
+    for k, v in _nsl.items():
+        if not R.text(v, MIN_REASON):
+            problems.append(f"log_groups_without_security_logs: {say(k)} needs a reason of at least {MIN_REASON} characters")
+        else:
+            NOT_SECURITY_LOGS[k] = R.clean(v)
 for sid in sorted(set(settings) & set(na), key=str):
     problems.append(f"{say(sid)}: both recorded and declared not applicable")
 
@@ -317,115 +326,6 @@ def mask_hcl(text: str, name: str = "") -> str:
 
 
 COMMENT = re.compile(r"^\s*(#|//|;|--|/\*|\*|<!--|REM\b)")
-def repository_proof(s: dict, entry: dict):
-    """None if the committed file proves the value; otherwise what is wrong. The record names a
-    Terraform, OpenTofu or CloudFormation JSON file and a resource in it of a type the catalog
-    names for this setting; the resource's own attribute must be the literal recorded value."""
-    spec = s.get("proof_by")
-    if not spec:
-        return ("cannot be proven in the repository: nothing in the catalog ties a resource to this setting, "
-                "so record where it is set, who checked it and when, with evidence")
-    proof = entry.get("proof")
-    if not isinstance(proof, dict) or not R.text(proof.get("path")) or not R.text(proof.get("resource")):
-        return "set in the repository, but no proof (a committed file and the resource in it that sets it)"
-    path, res = R.clean(proof["path"]), R.clean(proof["resource"])
-    if "#" in path or "\\" in path:
-        return "the proof path may not contain '#' or a backslash"
-    if any(p in VENDORED for p in path.split("/")[:-1]):
-        return "a vendored file is not the system's own configuration, so it cannot prove a setting"
-    bad = committed.problem(path, allow_https=False)
-    if bad:
-        return f"proof {say(bad)}"
-    try:
-        with open(os.path.normpath(path), encoding="utf-8-sig", errors="replace") as fh:
-            text = fh.read(R.MAX_BYTES)
-    except OSError:
-        return f"proof file {say(path)} could not be read"
-    low, got, kinds = path.lower(), None, []
-    tf, cf = spec.get("terraform"), spec.get("cloudformation")
-    if low.endswith(HCL_FILES) and tf:
-        typ, _, name = res.partition(".")
-        if typ != tf["resource"] or not name:
-            return f"the proof resource must be {tf['resource']}.<name>, not {say(res)}"
-        masked = mask_hcl(text)
-        match = pairs(masked)
-        tops = top_level_opens(masked)
-        for m, b0, b1, _ in blocks(masked, match, resource_re((typ,))):
-            if m.group(2) == name:
-                if b0 - 1 not in tops:
-                    return f"{say(res)} is not declared at the top level of {say(path)}"
-                flat = level(masked[b0:b1])
-                if re.search(r'(?:^|\n)[ \t]*(?:count|for_each)[ \t]*=', flat):
-                    return (f"{say(res)} has count or for_each, so whether it exists cannot be read; it cannot prove "
-                            f"a setting")
-                for _, l0, l1, _ in blocks(masked, match, r"\blifecycle\s*\{", b0, b1):
-                    im = re.search(r"\bignore_changes\s*=\s*(\[[^\]]*\]|[\w.]+)", level(masked[l0:l1]))
-                    if im and (not im.group(1).startswith("[")
-                               or tf["attribute"] in re.findall(r"[\w]+", im.group(1))):
-                        return (f"{say(res)} tells Terraform to ignore changes to it, so the committed value may "
-                                f"not be the deployed one; it cannot prove a setting")
-                got = attr(masked[b0:b1], tf["attribute"])
-                break
-        else:
-            return f"{say(path)} has no {say(res)}"
-        if INDEX is None:
-            committed.pending.append(f"{path} (git could not list the committed files, so whether an override file "
-                                     f"or an OpenTofu file changes {res} cannot be said)")
-            return "PENDING"
-        stem = re.sub(r"\.(tf|tofu)$", "", os.path.normpath(path))
-        if low.endswith(".tf") and (stem + ".tofu" in INDEX or stem + ".tofu.json" in INDEX):
-            return (f"{say(stem)}.tofu sits beside {say(path)}, and OpenTofu reads it instead, so the value cannot be "
-                    f"read from {say(path)}; record where it is set instead")
-        for n in NAMES:
-            if re.search(r"(^|/)(override|[^/]*_override)\.(tf|tofu)(\.json)?$", n) and \
-                    os.path.dirname(n) == os.path.dirname(os.path.normpath(path)):
-                return (f"{say(n)} may override {say(res)}, so its value cannot be read from {say(path)} alone; "
-                        f"record where it is set instead")
-    elif low.endswith(JSON_FILES) and tf:
-        typ, _, name = res.partition(".")
-        try:
-            doc = json.loads(text, object_pairs_hook=R._no_duplicate_keys)
-        except Exception:
-            return f"{say(path)} could not be parsed as JSON"
-        found = [r for t, n, r in tf_resources(doc, (tf["resource"],)) if t == typ and n == name]
-        if not found:
-            return f"{say(path)} has no {say(res)} of type {tf['resource']}"
-        if "count" in found[0] or "for_each" in found[0]:
-            return f"{say(res)} has count or for_each, so whether it exists cannot be read; it cannot prove a setting"
-        got = json_int(found[0].get(tf["attribute"]))
-    elif low.endswith((".json", ".template")) and cf:
-        try:
-            doc = json.loads(text, object_pairs_hook=R._no_duplicate_keys)
-        except Exception:
-            return f"{say(path)} could not be parsed as JSON"
-        if not isinstance(doc, dict) or "AWSTemplateFormatVersion" not in doc:
-            return f"{say(path)} is not a CloudFormation template (it has no AWSTemplateFormatVersion)"
-        r = doc.get("Resources", {}).get(res) if isinstance(doc.get("Resources"), dict) else None
-        if not isinstance(r, dict) or r.get("Type") != cf["resource"]:
-            return f"{say(path)} has no {cf['resource']} named {say(res)}"
-        if "Transform" in doc:
-            return f"{say(path)} uses a Transform, which may rewrite {say(res)}; it cannot prove a setting"
-        if "Condition" in r:
-            return f"{say(res)} has a Condition, so whether it exists cannot be read; it cannot prove a setting"
-        props = r.get("Properties") if isinstance(r.get("Properties"), dict) else {}
-        got = json_int(props.get(cf["property"]))
-    else:
-        kinds = [x for x in (tf and "Terraform or OpenTofu (HCL or JSON)", cf and "CloudFormation JSON") if x]
-        return f"this setting can be proven only by {' or '.join(kinds)}, not by {say(path)}"
-    value = entry.get("value")
-    if got is None:
-        part = tf if low.endswith(HCL_FILES + JSON_FILES) else cf
-        if part and "absent_value" in part:
-            got = part["absent_value"]
-        else:
-            return f"{say(res)} does not set it" + (f": {part['absent_note']}" if part and part.get("absent_note") else "")
-    if got == "nonliteral":
-        return f"{say(res)} sets it from a variable or expression, which the check cannot read"
-    if got != value or type(got) is not type(value):
-        return f"{say(res)} sets it to {say(got)}, not the recorded {say(value)}"
-    return None
-
-
 # ---------------------------------------------------------------- infrastructure code
 
 class GitFailed(Exception):
@@ -455,15 +355,15 @@ def index_entries():
         plain = git_out("ls-tree", "-r", "-z", "HEAD")
         if plain is None:
             return None
-        out = re.sub(rb"(\d+ blob [0-9a-f]+)\t", rb"\1 BAD\t", plain)
+        out = plain
     entries = {}
     for rec in out.decode("utf-8", "replace").split("\0"):
-        m = re.match(r"(\d+) blob ([0-9a-f]+) +(\S+)\t(.*)", rec, re.S)
-        if m:   # a size git cannot give (BAD: the object is missing) is read, and fails to read, below
-            size = int(m.group(3)) if m.group(3).isdigit() else 0
+        m = re.match(r"(\d+) blob ([0-9a-f]+)(?: +(\S+))?\t(.*)", rec, re.S)
+        if m:   # a size git cannot give (BAD, or none listed) is read, and fails to read if missing, below
+            size = int(m.group(3)) if (m.group(3) or "").isdigit() else R.MAX_BYTES   # unknown: chunk as the largest
             entries[m.group(4)] = (m.group(1), m.group(2), size)
         else:
-            sm = re.match(r"160000 commit [0-9a-f]+ +\S+\t(.*)", rec, re.S)
+            sm = re.match(r"160000 commit [0-9a-f]+(?: +\S+)?\t(.*)", rec, re.S)
             if sm:
                 SUBMODULES.append(sm.group(1))
     return entries
@@ -481,6 +381,7 @@ NAMES = None if INDEX is None else sorted(INDEX)
 skipped_vendored = 0
 CHUNK_BYTES = 64 * 1024 * 1024
 FAILED = "\0failed"
+TOO_BIG = "\0too-big"
 
 
 def load_blobs(shas: list) -> dict:
@@ -504,7 +405,7 @@ def load_blobs(shas: list) -> dict:
             i = nl + 1
             continue
         size = int(head[2])
-        got[x] = out[nl + 1:nl + 1 + size].decode("utf-8-sig", "replace")
+        got[x] = TOO_BIG if size > R.MAX_BYTES else out[nl + 1:nl + 1 + size].decode("utf-8-sig", "replace")
         i = nl + 1 + size + 1
     return got
 
@@ -552,8 +453,11 @@ def tracked(suffixes):
         for n, sha, _ in chunk:
             tick()
             text = texts.get(sha, FAILED)
-            if text is FAILED or text == FAILED:
+            if text == FAILED:
                 committed.pending.append(f"{n} (git could not read it as committed)")
+                continue
+            if text == TOO_BIG:
+                UNREAD.append(f"{n}: larger than {R.MAX_BYTES // (1024 * 1024)} MB, so not read")
                 continue
             yield n, text
         texts = None
@@ -747,6 +651,8 @@ SG_TYPES = ("aws_security_group", "aws_default_security_group", "aws_security_gr
             "aws_vpc_security_group_ingress_rule")
 OTHER_FIREWALLS = re.compile(r'\bresource\s+"?((?![\w]*egress)[a-z0-9]+_[\w]*(?:firewall|security_group|security_list|'
                              r'security_rule|secgroup|network_acl|nsg|public_ports|network_policy)[\w]*)"?\s+"?([\w-]+)"?')
+DEFAULT_OPEN = re.compile(r'\bresource\s+"?(aws_lightsail_instance|digitalocean_droplet|hcloud_server|linode_instance|'
+                          r'vultr_instance)"?\s+"?([\w-]+)"?')
 HCL_FILES = (".tf", ".tofu")
 JSON_FILES = (".tf.json", ".tofu.json")
 
@@ -792,6 +698,10 @@ def scan_terraform_boundary(found, unread):
                 judge_rule(hcl_rule(body), where, found, unread)
         if re.search(r'\bmodule\s+"?[\w-]+"?\s*\{', masked) and re.search(r"(?i)security.?group|ingress", raw):
             unread.append(f"{f}: security groups made by a module")
+        for m in DEFAULT_OPEN.finditer(masked):
+            unread.append(f"{f} line {line_of(masked, m.start())} ({m.group(1)} {m.group(2)}): a server whose provider "
+                          f"may leave administrative ports open unless a firewall says otherwise, which this check "
+                          f"does not read")
         for m in OTHER_FIREWALLS.finditer(masked):
             if m.group(1) not in SG_TYPES:
                 unread.append(f"{f} line {line_of(masked, m.start())} ({m.group(1)} {m.group(2)}): a firewall this check "
@@ -885,16 +795,17 @@ def tf_resources(doc, types):
 def json_int(v):
     if isinstance(v, bool):
         return None
-    if isinstance(v, (int, float)) and float(v).is_integer():
-        return int(v)
+    if isinstance(v, int):
+        return v if abs(v) < 10 ** 9 else "nonliteral"
+    if isinstance(v, float):
+        return int(v) if math.isfinite(v) and v.is_integer() and abs(v) < 1e9 else "nonliteral"
     if isinstance(v, str):
         if "${" in v:
             return "nonliteral"
-        try:
-            x = float(v.strip())
-            return int(x) if x.is_integer() else None
-        except ValueError:
-            return None
+        t = v.strip()
+        if re.fullmatch(r"-?\d{1,9}(\.0+)?", t):
+            return int(float(t))
+        return "nonliteral" if t else None
     return "nonliteral" if isinstance(v, (dict, list)) else None
 
 
@@ -925,10 +836,21 @@ def intrinsic(x) -> bool:
     return isinstance(x, dict) and any(str(k).startswith("Fn::") or k == "Ref" for k in x)
 
 
+CFN_UNREAD = re.compile(r"^AWS::(Lightsail::|NetworkFirewall::|EC2::NetworkAcl|RDS::DBSecurityGroup|WAFv2::)")
+
+
 def scan_cfn_boundary(found, unread):
     for f, res in cfn_documents("AWS::EC2::SecurityGroup", unread):
         for name, r in res.items():
             if not isinstance(r, dict):
+                continue
+            typ = r.get("Type")
+            if isinstance(typ, str) and CFN_UNREAD.match(typ):
+                unread.append(f"{f} ({name}): a {typ}, which this check does not read")
+                continue
+            if typ in ("AWS::EC2::SecurityGroup", "AWS::EC2::SecurityGroupIngress") and "Properties" in r and \
+                    (not isinstance(r.get("Properties"), dict) or intrinsic(r["Properties"])):
+                unread.append(f"{f} ({name}): properties built by an intrinsic function")
                 continue
             props = r.get("Properties") or {}
             if r.get("Type") == "AWS::EC2::SecurityGroup":
@@ -959,30 +881,41 @@ LOG_TYPES = ("aws_cloudwatch_log_group",)
 def scan_log_retention(found, unread):
     need = limit_of(ALL["logs.retention_days"])
 
-    def judge(where, days):
+    def judge(where, days, address):
         if days == "nonliteral":
             unread.append(f"{where}: retention is not a literal value")
         elif isinstance(days, int) and days != 0 and days < need:
-            found.append(f"{where}: keeps logs {days} days; at least {need} are required")
+            if address in NOT_SECURITY_LOGS:
+                notes.append(f"{where}: keeps logs {days} days; the record says it holds no security logs: "
+                             f"{say(NOT_SECURITY_LOGS[address])}")
+            else:
+                found.append(f"{where}: keeps logs {days} days; at least {need} are required (if it holds no "
+                             f"security logs, list {address} in the record's log_groups_without_security_logs, "
+                             f"with the reason)")
     for f, raw in tracked(HCL_FILES):
         masked = mask_hcl(raw, f)
         match = pairs(masked)
         for m, b0, b1, line in blocks(masked, match, resource_re(LOG_TYPES)):
-            judge(f"{f} line {line} (log group {m.group(2)})", attr(masked[b0:b1], "retention_in_days"))
+            judge(f"{f} line {line} (log group {m.group(2)})", attr(masked[b0:b1], "retention_in_days"),
+                  f"aws_cloudwatch_log_group.{m.group(2)}")
     for f, doc in tf_json():
         for _, name, r in tf_resources(doc, LOG_TYPES):
-            judge(f"{f} (log group {name})", json_int(r.get("retention_in_days")))
+            judge(f"{f} (log group {name})", json_int(r.get("retention_in_days")), f"aws_cloudwatch_log_group.{name}")
     for f, res in cfn_documents("AWS::Logs::LogGroup", unread):
         for name, r in res.items():
             if isinstance(r, dict) and r.get("Type") == "AWS::Logs::LogGroup":
+                if ("Properties" in r and (not isinstance(r.get("Properties"), dict) or intrinsic(r["Properties"]))) \
+                        or "Fn::Transform" in json.dumps(r):
+                    unread.append(f"{f} ({name}): a log group whose properties are built by a function")
+                    continue
                 props = r.get("Properties") if isinstance(r.get("Properties"), dict) else {}
                 days = json_int(props.get("RetentionInDays"))
-                judge(f"{f} ({name})", days if days is not None or "RetentionInDays" not in props else "nonliteral")
+                judge(f"{f} ({name})", days if days is not None or "RetentionInDays" not in props else "nonliteral", name)
 
 
 # ---------------------------------------------------------------- the settings
 
-checked, attested = [], []
+attested = []
 for s in MINE:
     sid = s["id"]
     expr = s.get("applies", "always")
@@ -1011,13 +944,9 @@ for s in MINE:
         problems.append(f"{sid}: does not say where it is set")
         continue
     if where.lower() == "repository":
-        bad = repository_proof(s, entry)
-        if bad == "PENDING":
-            pass
-        elif bad:
-            problems.append(f"{sid}: {bad}")
-        elif not why:
-            checked.append(sid)
+        problems.append(f"{sid}: name where it is set (for example 'Terraform, infra/logs.tf' or 'AWS console'), who "
+                        f"checked it and when, and cite evidence; a committed file can be the evidence. No setting "
+                        f"is decided from the repository alone in this release")
         continue
     entry_problems = []
     if len(where) < 3:
@@ -1076,10 +1005,10 @@ if control in ("BL-SC-03", "BL-AU-03"):
         problems.append(f"the infrastructure code could not be read within {BUDGET_SECONDS} seconds, so whether it "
                         f"opens the system cannot be said; that is a failure, not a pass")
     problems += [say(x) for x in found]
-    for u in unread[:10]:
-        notes.append(f"not read: {u}; the record's settings stand for it")
-    if len(unread) > 10:
-        notes.append(f"and {len(unread) - 10} more places that could not be read")
+    for u in unread[:15]:
+        unread_notes.append(f"not read: {u}; the record's settings stand for it")
+    if len(unread) > 15:
+        unread_notes.append(f"and {len(unread) - 15} more places that could not be read")
     if skipped_vendored:
         notes.append(f"{skipped_vendored} vendored infrastructure file(s) were not read")
     for sm in SUBMODULES[:5]:
@@ -1090,21 +1019,20 @@ if control in ("BL-SC-03", "BL-AU-03"):
                      f"settings stand for them")
 
 if attested:
-    notes.append(f"{len(attested)} setting(s) are set outside the repository and rest on the word of the person who "
-                 f"checked them, which chk-security-settings-attested carries: {', '.join(attested)}")
+    notes.append(f"{len(attested)} setting(s) rest on the word of the person who checked them, which "
+                 f"chk-security-settings-attested carries: {', '.join(attested)}")
 MAX_SHOWN = 25
 if len(problems) > MAX_SHOWN:
     problems = problems[:MAX_SHOWN] + [f"and {len(problems) - MAX_SHOWN} more problem(s)"]
 if len(notes) > 12:
     notes = notes[:12] + [f"and {len(notes) - 12} more note(s)"]
-if not checked and not attested:
+notes = unread_notes + notes
+if not attested:
     headline = f"none of {control}'s settings applies to this system, from discovery's facts and the record"
-elif checked:
-    headline = (f"{len(checked) + len(attested)} of {control}'s settings recorded and meeting Baseline's floors: "
-                f"{len(checked)} proven in the repository, {len(attested)} resting on chk-security-settings-attested")
 else:
-    headline = (f"the record of {control}'s settings is complete and meets Baseline's floors; none is proven in the "
-                f"repository, so all {len(attested)} rest on chk-security-settings-attested")
+    headline = (f"the record of {control}'s settings is complete and meets Baseline's floors; all {len(attested)} "
+                f"rest on chk-security-settings-attested"
+                + (", and the infrastructure code read does not contradict it" if control in ("BL-SC-03", "BL-AU-03") else ""))
 try:
     R.finish(problems, committed.pending, f"{RECORD} for {control}", headline)
 except SystemExit as done:   # the verdict first, then what the reader should also know

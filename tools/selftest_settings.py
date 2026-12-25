@@ -253,9 +253,8 @@ rec = full_record(); rec["reviewed_at"] = "2999-01-01T00:00:00Z"
 rc, _ = run(repo(rec), "BL-AU-03")
 ok("a reviewed_at in the future fails", rc == 1)
 
-# --- proof in the repository ---------------------------------------------------------------------------
-INSTRING = ('resource "aws_cloudwatch_log_group" "a" {\n  name = "x, retention_in_days = 400, y"\n'
-            '  retention_in_days = 1\n}\n')
+# --- no setting is decided from the repository alone -------------------------------------------------
+LG = 'resource "aws_cloudwatch_log_group" "a" {\n  name = "app"\n  retention_in_days = %s\n}\n'
 def lost_blob_repo():
     d = repo(full_record(), files={"infra/sg.tf": sg(22, 22)})
     sha = subprocess.run(["git", "rev-parse", "HEAD:infra/sg.tf"], cwd=d, capture_output=True, text=True).stdout.strip()
@@ -263,77 +262,16 @@ def lost_blob_repo():
     return d
 
 
-inrepo = lambda path, res, v=2190: {"value": v, "where": "repository", "proof": {"path": path, "resource": res}}
-LG = 'resource "aws_cloudwatch_log_group" "a" {\n  name = "app"\n  retention_in_days = %s\n}\n'
+INSTRING = ('resource "aws_cloudwatch_log_group" "a" {\n  name = "x, retention_in_days = 400, y"\n'
+            '  retention_in_days = 1\n}\n')
 tf = {"infra/logs.tf": LG % "0"}
-rc, out = one("BL-AU-03", "logs.retention_days", inrepo("infra/logs.tf", "aws_cloudwatch_log_group.a", 0), files=tf)
-ok("proof by a committed resource passes, counted as proven in the repository", rc == 0 and "1 proven" in out, out[:300])
-rc, out = one("BL-AU-03", "logs.retention_days", inrepo("infra/logs.tf", "aws_cloudwatch_log_group.a", 400), files=tf)
-ok("a resource that sets a different value fails", rc == 1 and "not the recorded" in out, out[:300])
-rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("infra/logs.tf", "aws_cloudwatch_log_group.b", 0), files=tf)
-ok("a resource the file does not have fails", rc == 1)
-rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("infra/logs.tf", "aws_s3_bucket.a", 0),
-            files={"infra/logs.tf": 'resource "aws_s3_bucket" "a" {\n  retention_in_days = 0\n}\n'})
-ok("a resource of another type fails", rc == 1)
-rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("infra/logs.tf", "aws_cloudwatch_log_group.a", 400),
-            files={"infra/logs.tf": LG % "var.days"})
-ok("a value from a variable cannot prove", rc == 1)
-rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("infra/logs.tf", "aws_cloudwatch_log_group.a", 400),
-            files={"infra/logs.tf": LG % "400 - 399"})
-ok("an expression cannot prove", rc == 1)
-rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("infra/logs.tf", "aws_cloudwatch_log_group.a", 400),
-            files={"infra/logs.tf": 'resource "aws_cloudwatch_log_group" "a" {\n  tags = { retention_in_days = 400 }\n'
-                                    '  retention_in_days = 30\n}\n'})
-ok("a decoy in a nested map cannot prove", rc == 1)
-rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("infra/logs.tf", "aws_cloudwatch_log_group.a", 400),
-            files={"infra/logs.tf": '# resource "aws_cloudwatch_log_group" "a" {\n#  retention_in_days = 400\n# }\n'})
-ok("a commented-out resource cannot prove", rc == 1)
-for label, path, body in [
-        ("a list element in locals", "infra/x.tf", 'locals {\n  notes = [\n    "retention_in_days = 400",\n  ]\n}\n'),
-        ("a YAML block scalar", "ci/backup.yml", "description: |\n  retention_days: 400\n"),
-        ("a JSON string", "x.json", '["retention_days: 400"]'),
-        ("a tfvars line", "prod.tfvars", "retention_days = 400\n"),
-        ("a JSON schema", "schema/user.schema.json", '{"minLength": 8}')]:
-    rc, out = one("BL-AU-03", "logs.retention_days", inrepo(path, "aws_cloudwatch_log_group.a", 400), files={path: body})
-    ok(f"{label} cannot prove a setting", rc == 1, out[:200])
-tfj = {"resource": {"aws_cloudwatch_log_group": {"a": {"retention_in_days": 400}}}}
-rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("logs.tf.json", "aws_cloudwatch_log_group.a", 400), files={"logs.tf.json": tfj})
-ok("proof by a Terraform JSON resource passes", rc == 0)
-cfp = {"AWSTemplateFormatVersion": "2010-09-09",
-       "Resources": {"Logs": {"Type": "AWS::Logs::LogGroup", "Properties": {"RetentionInDays": 400}}}}
-rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("stack.json", "Logs", 400), files={"stack.json": cfp})
-ok("proof by a CloudFormation resource passes", rc == 0)
-rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("stack.json", "Other", 400), files={"stack.json": cfp})
-ok("a CloudFormation logical id the template lacks fails", rc == 1)
-iam_policy = 'resource "aws_iam_account_password_policy" "p" {\n  minimum_password_length = 14\n}\n'
-rc, _ = one("BL-IA-04", "ids.password_min_length", inrepo("iam.tf", "aws_iam_account_password_policy.p", 14), files={"iam.tf": iam_policy})
-ok("proof by an IAM password policy passes", rc == 0)
-rc, _ = one("BL-IA-04", "ids.password_min_length", inrepo("iam.json", "P", 14),
-            files={"iam.json": {"Resources": {"P": {"Type": "AWS::IAM::User", "Properties": {"minimum_password_length": 14}}}}})
-ok("a setting with no CloudFormation proof cannot be proven by a template", rc == 1)
-rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("README.md", "aws_cloudwatch_log_group.a", 0),
-            files={**tf, "README.md": "We keep logs: retention_in_days = 0\n"})
-ok("a README is not proof", rc == 1)
-d = repo(full_record(**{"logs.retention_days": inrepo("infra/logs.tf#.tf", "aws_cloudwatch_log_group.a", 2190)}), files=tf)
-open(os.path.join(d, "infra", "logs.tf#.tf"), "w").write(LG % "2190")
-rc, out = run(d, "BL-AU-03")
-ok("a '#' in the proof path cannot point at an uncommitted file", rc == 1 and "'#'" in out, out[:300])
-rc, out = one("BL-SC-03", "network.deny_by_default", inrepo("infra/net.tf", "aws_vpc.main", True),
-              files={"infra/net.tf": 'resource "aws_vpc" "main" {\n  enable_dns_support = true\n}\n'})
-ok("a setting the catalog gives no proof_by cannot be proven in the repository", rc == 1
-   and "cannot be proven in the repository" in out, out[:300])
-rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("infra/missing.tf", "aws_cloudwatch_log_group.a"), files=tf)
-ok("proof naming a missing file fails", rc == 1)
-rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("../etc/passwd", "aws_cloudwatch_log_group.a"), files=tf)
-ok("proof outside the repository fails", rc == 1)
-rc, _ = one("BL-AU-03", "logs.retention_days", inrepo("/etc/hostname", "aws_cloudwatch_log_group.a"), files=tf)
-ok("proof by an absolute path fails", rc == 1)
-d = repo(full_record(**{"logs.retention_days": inrepo("infra/logs.tf", "aws_cloudwatch_log_group.a", 0)}), files=tf)
-open(os.path.join(d, "infra", "logs.tf"), "a").write("# changed after the commit\n")
-rc, _ = run(d, "BL-AU-03")
-ok("proof in a file changed since its commit fails", rc == 1)
-rc, _ = one("BL-AU-03", "logs.retention_days", {"value": 2190, "where": "repository"})
-ok("'repository' without proof fails", rc == 1)
+rc, out = one("BL-AU-03", "logs.retention_days", {"value": 0, "where": "repository",
+                                                  "proof": {"path": "infra/logs.tf", "resource": "aws_cloudwatch_log_group.a"}}, files=tf)
+ok("'repository' is not accepted as where a setting is set, and the result says what to record",
+   rc == 1 and "who checked it" in out, out[:300])
+rc, out = one("BL-AU-03", "logs.retention_days", {**ext(0), "where": "Terraform, infra/logs.tf", "evidence": ["infra/logs.tf"]},
+              files={"infra/logs.tf": LG % "0"})
+ok("a committed Terraform file can be the evidence a person cites", rc == 0 and "rest on chk-security-settings-attested" in out, out[:300])
 
 # --- proof elsewhere -----------------------------------------------------------------------------------
 old = (dt.date.today() - dt.timedelta(days=400)).isoformat()
@@ -346,8 +284,8 @@ ok("a checker whose role is not in the scope file fails", rc == 1 and "not a rol
 rc, out = run(repo(full_record(), files={"baseline-scope.json": {"system": "x"}}), "BL-IA-04")
 ok("with no roles in the scope file, the checker cannot be confirmed", rc == 1 and "no roles" in out, out[:200])
 rc, out = run(fine, "BL-IA-04")
-ok("settings checked elsewhere are said to rest on the attestation, and none is called proven",
-   rc == 0 and "chk-security-settings-attested" in out and "none is proven" in out, out[:300])
+ok("settings checked elsewhere are said to rest on the attestation",
+   rc == 0 and "rest on chk-security-settings-attested" in out, out[:300])
 rc, _ = one("BL-IA-04", "ids.unique_per_person", ext(True), files={"evidence/console.md": "x\n"})
 ok("evidence of a few bytes fails", rc == 1)
 rc, _ = one("BL-IA-04", "ids.unique_per_person", ext(True), files={"evidence/console.md": ""})
@@ -529,9 +467,6 @@ ok("a recovery time of 0 (no interruption) passes", rc == 0)
 rec = full_record()
 rc, out = run(repo(rec), "BL-SI-04", {**NO_EPHI, "email.org_operated": False})
 ok("a control none of whose settings applies says so", rc == 0 and "none of BL-SI-04's settings applies" in out, out[:300])
-rc, out = one("BL-AU-03", "logs.retention_days", inrepo("infra/l.tf", "aws_cloudwatch_log_group.a", 400),
-              files={"infra/l.tf": INSTRING})
-ok("an attribute written inside a string cannot prove a setting", rc == 1, out[:300])
 rc, out = run(repo(full_record(), files={"infra/l.tf": INSTRING}), "BL-AU-03")
 ok("an attribute written inside a string does not hide a short log group", rc == 1 and "1 days" in out, out[:300])
 for label, extra in [("a protocol written in a description", '    description = "SSH, protocol = icmp, legacy"\n'),
@@ -569,54 +504,47 @@ rc, out = run(repo(full_record(), files={"main.tf.json": tfd}), "BL-SC-03")
 ok("Terraform JSON ingress given as one object is read", rc == 1, out[:300])
 rc, out = run(lost_blob_repo(), "BL-SC-03")
 ok("a committed file git cannot read makes the result inconclusive, never a pass", rc == 2 and "could not read" in out, out[:300])
-for label, path, body, res in [
-        ("count = 0", "infra/l.tf", 'resource "aws_cloudwatch_log_group" "a" {\n  count = 0\n  retention_in_days = 400\n}\n', "aws_cloudwatch_log_group.a"),
-        ("for_each", "infra/l.tf", 'resource "aws_cloudwatch_log_group" "a" {\n  for_each = var.x\n  retention_in_days = 400\n}\n', "aws_cloudwatch_log_group.a"),
-        ("a nested header", "infra/l.tf", 'locals {\n  resource "aws_cloudwatch_log_group" "a" {\n    retention_in_days = 400\n  }\n}\n', "aws_cloudwatch_log_group.a"),
-        ("a vendored file", "vendor/m/l.tf", LG % "400", "aws_cloudwatch_log_group.a"),
-        ("a template without AWSTemplateFormatVersion", "package.json", {"Resources": {"L": {"Type": "AWS::Logs::LogGroup", "Properties": {"RetentionInDays": 400}}}}, "L"),
-        ("a Condition", "stack.json", {"AWSTemplateFormatVersion": "2010-09-09", "Resources": {"L": {"Type": "AWS::Logs::LogGroup", "Condition": "C", "Properties": {"RetentionInDays": 400}}}}, "L")]:
-    rc, out = one("BL-AU-03", "logs.retention_days", inrepo(path, res, 400), files={path: body})
-    ok(f"a resource with {label} cannot prove a setting", rc == 1, out[:300])
-rc, out = one("BL-AU-03", "logs.retention_days", inrepo("infra/l.tf", "aws_cloudwatch_log_group.a", 400),
-              files={"infra/l.tf": LG % "400", "infra/override.tf": LG % "1"})
-ok("a resource an override file may change cannot prove a setting", rc == 1 and "override" in out, out[:300])
-NOSET = {"infra/l.tf": 'resource "aws_cloudwatch_log_group" "a" {\n  name = "x"\n}\n'}
-rc, out = one("BL-AU-03", "logs.retention_days", inrepo("infra/l.tf", "aws_cloudwatch_log_group.a", 400), files=NOSET)
-ok("a log group that sets no retention keeps logs forever, which is 0, not 400", rc == 1 and "sets it to 0" in out, out[:300])
-rc, out = one("BL-AU-03", "logs.retention_days", inrepo("infra/l.tf", "aws_cloudwatch_log_group.a", 0), files=NOSET)
-ok("...and recording 0 for it is proven", rc == 0, out[:300])
-rc, out = one("BL-IA-04", "ids.password_min_length", inrepo("iam.tf", "aws_iam_account_password_policy.p", 8),
-              files={"iam.tf": 'resource "aws_iam_account_password_policy" "p" {\n  require_symbols = true\n}\n'})
-ok("a password policy that sets no minimum says AWS's default applies", rc == 1 and "default minimum of 6" in out, out[:300])
-for label, files, path, res in [
-        ("ignore_changes naming it", {"iam.tf": 'resource "aws_iam_account_password_policy" "p" {\n  minimum_password_length = 14\n'
-                                      '  lifecycle {\n    ignore_changes = [minimum_password_length]\n  }\n}\n'}, "iam.tf", "aws_iam_account_password_policy.p"),
-        ("ignore_changes = all", {"iam.tf": 'resource "aws_iam_account_password_policy" "p" {\n  minimum_password_length = 14\n'
-                                  '  lifecycle {\n    ignore_changes = all\n  }\n}\n'}, "iam.tf", "aws_iam_account_password_policy.p"),
-        ("an OpenTofu file beside it", {"iam.tf": 'resource "aws_iam_account_password_policy" "p" {\n  minimum_password_length = 14\n}\n',
-                                        "iam.tofu": 'resource "aws_iam_account_password_policy" "p" {\n  minimum_password_length = 6\n}\n'},
-         "iam.tf", "aws_iam_account_password_policy.p")]:
-    rc, out = one("BL-IA-04", "ids.password_min_length", inrepo(path, res, 14), files=files)
-    ok(f"a resource with {label} cannot prove a setting", rc == 1, out[:300])
-rc, out = one("BL-IA-04", "ids.password_min_length", inrepo("iam.tf", "aws_iam_account_password_policy.p", 14),
-              files={"iam.tf": 'resource "aws_iam_account_password_policy" "p" {\n  minimum_password_length = 14\n'
-                               '  lifecycle {\n    ignore_changes = [tags]\n  }\n}\n'})
-ok("ignore_changes on other attributes does not stop a proof", rc == 0, out[:300])
-tfm = {"AWSTemplateFormatVersion": "2010-09-09", "Transform": "MyMacro",
-       "Resources": {"Logs": {"Type": "AWS::Logs::LogGroup", "Properties": {"RetentionInDays": 400}}}}
-rc, out = one("BL-AU-03", "logs.retention_days", inrepo("stack.json", "Logs", 400), files={"stack.json": tfm})
-ok("a template with a Transform cannot prove a setting", rc == 1 and "Transform" in out, out[:300])
+NOSETTING = {"infra/l.tf": 'resource "aws_cloudwatch_log_group" "a" {\n  name = "x"\n}\n'}
+rc, out = run(repo(full_record(), files=NOSETTING), "BL-AU-03")
+ok("a log group that sets no retention keeps logs forever, and passes", rc == 0, out[:300])
+SHORT = {"infra/l.tf": LG % "14"}
+rc, out = run(repo(full_record(), files=SHORT), "BL-AU-03")
+ok("a short log group fails and says how to exempt one that holds no security logs",
+   rc == 1 and "log_groups_without_security_logs" in out, out[:300])
+rec = full_record(); rec["log_groups_without_security_logs"] = {"aws_cloudwatch_log_group.a": "Lambda debug output only; no security events."}
+rc, out = run(repo(rec, files=SHORT), "BL-AU-03")
+ok("a short log group the record says holds no security logs is named, and rests on the attestation",
+   rc == 0 and "holds no security logs" in out, out[:300])
+rec["log_groups_without_security_logs"] = {"aws_cloudwatch_log_group.a": "debug"}
+rc, _ = run(repo(rec, files=SHORT), "BL-AU-03")
+ok("an exemption needs a reason", rc == 1)
+cfl2 = {"AWSTemplateFormatVersion": "2010-09-09", "Resources": {"L": {"Type": "AWS::Logs::LogGroup", "Properties": {"RetentionInDays": 7}}}}
+rec = full_record(); rec["log_groups_without_security_logs"] = {"L": "Build output only; no security events."}
+rc, _ = run(repo(rec, files={"stack.json": cfl2}), "BL-AU-03")
+ok("a CloudFormation log group can be exempted by its logical id", rc == 0)
+cfif = {"AWSTemplateFormatVersion": "2010-09-09", "Resources": {"L": {"Type": "AWS::Logs::LogGroup",
+        "Properties": {"Fn::If": ["C", {"RetentionInDays": 1}, {"RetentionInDays": 400}]}}}}
+rc, out = run(repo(full_record(), files={"stack.json": cfif}), "BL-AU-03")
+ok("a CloudFormation log group built by a function is named as not read", rc == 0 and "built by a function" in out, out[:300])
+lsl = {"AWSTemplateFormatVersion": "2010-09-09", "Resources": {
+    "I": {"Type": "AWS::Lightsail::Instance", "Properties": {"Networking": {"Ports": [{"FromPort": 22, "ToPort": 22, "Cidrs": ["0.0.0.0/0"]}]}}},
+    "A": {"Type": "AWS::EC2::NetworkAclEntry", "Properties": {"CidrBlock": "0.0.0.0/0"}}}}
+rc, out = run(repo(full_record(), files={"stack.json": lsl}), "BL-SC-03")
+ok("CloudFormation Lightsail and network ACLs are named as not read", rc == 0 and "AWS::Lightsail::Instance" in out
+   and "NetworkAclEntry" in out, out[:300])
+rc, out = run(repo(full_record(), files={"main.tf": 'resource "digitalocean_droplet" "web" {\n  image = "ubuntu"\n}\n'}), "BL-SC-03")
+ok("a server whose provider may leave ports open is named", rc == 0 and "digitalocean_droplet" in out, out[:300])
+rc, out = run(repo(full_record(), files={"main.tf.json": '{"resource": {"aws_security_group": {"j": {"ingress": [{"from_port": '
+                                                         + "1" + "0" * 400 + ', "to_port": 22, "protocol": "tcp", "cidr_blocks": ["0.0.0.0/0"]}]}}}}'}), "BL-SC-03")
+ok("a huge number in Terraform JSON is not blamed on the record", "could not be interpreted" not in out, out[:300])
 shim = tempfile.mkdtemp(prefix="bl-gate20-shim-")
 real_git = shutil.which("git")
 open(os.path.join(shim, "git"), "w").write('#!/bin/sh\nfor a in "$@"; do [ "$a" = "-l" ] && exit 128; done\nexec %s "$@"\n' % real_git)
 os.chmod(os.path.join(shim, "git"), 0o700)
-d = repo(full_record(**{"ids.password_min_length": inrepo("iam.tf", "aws_iam_account_password_policy.p", 14)}),
-         files={"iam.tf": 'resource "aws_iam_account_password_policy" "p" {\n  minimum_password_length = 14\n}\n',
-                "iam_override.tf": 'resource "aws_iam_account_password_policy" "p" {\n  minimum_password_length = 6\n}\n'})
+d = repo(full_record(), files={"infra/sg.tf": sg(22, 22)})
 env = {**os.environ, "BASELINE_HOME": HOME, "BASELINE_DISCOVERY": profile(NO_EPHI), "PATH": shim + os.pathsep + os.environ["PATH"]}
-r = subprocess.run(["bash", os.path.join(HOME, "tools", "checks", "identifiers.sh")], cwd=d, capture_output=True, text=True, env=env)
-ok("when git cannot give file sizes, the override guard still holds", r.returncode == 1 and "override" in r.stdout, r.stdout[:300])
+r = subprocess.run(["bash", os.path.join(HOME, "tools", "checks", "boundary_protection.sh")], cwd=d, capture_output=True, text=True, env=env)
+ok("when git cannot give file sizes, files are still read", r.returncode == 1 and "administrative port" in r.stdout, r.stdout[:300])
 pol = 'resource "aws_iam_policy" "p" {\n  policy = <<EOF\n{"Version": "2012-10-17"}\nEOF\n}\n'
 crlf = (pol + egress_text).replace("\n", "\r\n")
 rc, out = run(repo(full_record(), files={"main.tf": crlf}), "BL-SC-03")
@@ -721,11 +649,6 @@ ok("a 'no' is not changed by a stale binding", st == "fail")
 cases_dir = {}
 
 
-def case_contains(home):
-    return run(repo(full_record(**{"logs.retention_days": inrepo("infra/logs.tf", "aws_cloudwatch_log_group.b", 0)}),
-                    files=tf), "BL-AU-03", NO_EPHI, home)[0] == 1
-
-
 def case_stale(home):
     return run(repo(full_record(**{"ids.unique_per_person": {**ext(True), "checked_on": old}})),
                "BL-IA-04", NO_EPHI, home)[0] == 1
@@ -762,11 +685,6 @@ def case_loggroup(home):
     return run(repo(full_record(), files={"logs.tf": lg}), "BL-AU-03", NO_EPHI, home)[0] == 1
 
 
-def case_key(home):
-    return run(repo(full_record(**{"logs.retention_days": inrepo("infra/logs.tf", "aws_cloudwatch_log_group.a", 400)}), files=tf),
-               "BL-AU-03", NO_EPHI, home)[0] == 1
-
-
 def case_na_always(home):
     rec = full_record(**{"network.admin_not_public": None})
     rec["not_applicable"] = {"network.admin_not_public": "We would rather not say anything about this one."}
@@ -793,17 +711,6 @@ def case_strings(home):
     return run(repo(full_record(), files={"main.tf": tricky}), "BL-SC-03", NO_EPHI, home)[0] == 1
 
 
-def case_nokey(home):
-    return run(repo(full_record(**{"network.deny_by_default": inrepo("infra/net.tf", "aws_vpc.main", True)}),
-                    files={"infra/net.tf": 'resource "aws_vpc" "main" {\n  enable_dns_support = true\n}\n'}), "BL-SC-03", NO_EPHI, home)[0] == 1
-
-
-def case_hash(home):
-    d = repo(full_record(**{"logs.retention_days": inrepo("infra/logs.tf#.tf", "aws_cloudwatch_log_group.a", 2190)}), files=tf)
-    open(os.path.join(d, "infra", "logs.tf#.tf"), "w").write(LG % "2190")
-    return run(d, "BL-AU-03", NO_EPHI, home)[0] == 1
-
-
 def case_escape(home):
     return run(repo(full_record(), files={"main.tf": 'locals { a = "$${" }\n' + sg(22, 22)}), "BL-SC-03",
                NO_EPHI, home)[0] == 1
@@ -823,8 +730,7 @@ def case_partial(home):
 
 
 def case_instring(home):
-    return run(repo(full_record(**{"logs.retention_days": inrepo("infra/l.tf", "aws_cloudwatch_log_group.a", 400)}),
-                    files={"infra/l.tf": INSTRING}), "BL-AU-03", NO_EPHI, home)[0] == 1
+    return run(repo(full_record(), files={"infra/l.tf": INSTRING}), "BL-AU-03", NO_EPHI, home)[0] == 1
 
 
 def case_lost_blob(home):
@@ -835,12 +741,6 @@ def case_udp(home):
     return run(repo(full_record(), files={"main.tf": sg(10000, 11000, proto='"udp"')}), "BL-SC-03", NO_EPHI, home)[0] == 0
 
 
-def case_count(home):
-    body = 'resource "aws_cloudwatch_log_group" "a" {\n  count = 0\n  retention_in_days = 400\n}\n'
-    return run(repo(full_record(**{"logs.retention_days": inrepo("infra/l.tf", "aws_cloudwatch_log_group.a", 400)}),
-                    files={"infra/l.tf": body}), "BL-AU-03", NO_EPHI, home)[0] == 1
-
-
 def case_crlf(home):
     body = ('resource "aws_iam_policy" "p" {\n  policy = <<EOF\n{}\nEOF\n}\n' + sg(22, 22)).replace("\n", "\r\n")
     return run(repo(full_record(), files={"main.tf": body}), "BL-SC-03", NO_EPHI, home)[0] == 1
@@ -849,6 +749,11 @@ def case_crlf(home):
 def case_old(home):
     rec = full_record(); rec["reviewed_at"] = "2020-01-01T00:00:00Z"
     return run(repo(rec), "BL-AU-03", NO_EPHI, home)[0] == 1
+
+
+def case_exempt(home):
+    rec = full_record(); rec["log_groups_without_security_logs"] = {"aws_cloudwatch_log_group.a": "debug"}
+    return run(repo(rec, files={"infra/l.tf": LG % "14"}), "BL-AU-03", NO_EPHI, home)[0] == 1
 
 
 def case_split(home):
@@ -896,13 +801,6 @@ def case_missing(home):
 
 
 MUTATIONS = [
-    ("the named resource is not looked for", "        else:\n            return f\"{say(path)} has no {say(res)}\"\n",
-     "        else:\n            got = entry.get('value')\n", case_contains),
-    ("the resource's value need not be the recorded one", "    if got != value or type(got) is not type(value):\n",
-     "    if False:\n", case_key),
-    ("a setting with no proof_by can be proven", '    spec = s.get("proof_by")\n    if not spec:\n',
-     '    spec = s.get("proof_by") or {"terraform": {"resource": "aws_vpc", "attribute": "enable_dns_support"}}\n    if not spec:\n', case_nokey),
-    ("a '#' in the proof path is allowed", '    if "#" in path or "\\\\" in path:\n', "    if False:\n", case_hash),
     ("a stale check is accepted", "    elif (today - on).days > 366:\n", "    elif False:\n", case_stale),
     ("evidence need not be committed", "            bad = committed.problem(ref)\n", "            bad = None\n", case_evidence),
     ("an agent may be the checker",
@@ -926,6 +824,7 @@ MUTATIONS = [
     ("a variable beside a literal range hides it", '    if is_world(literal):\n', '    if is_world(literal) and not some_unread:\n', case_partial),
     ("a CRLF heredoc end is missed", '            end = re.compile(r"^[ \\t]*" + re.escape(m.group(1)) + r"[ \\t]*\\r?$", re.M).search(text, m.end())\n',
      '            end = re.compile(r"^[ \\t]*" + re.escape(m.group(1)) + r"[ \\t]*$", re.M).search(text, m.end())\n', case_crlf),
+    ("an exemption needs no reason", "        if not R.text(v, MIN_REASON):\n", "        if False:\n", case_exempt),
     ("an old record is accepted", "elif (R.now() - reviewed).days > 366:\n", "elif False:\n", case_old),
     ("split ranges are not added up", "    return any(sum(x.num_addresses for x in ipaddress.collapse_addresses(v)) >= WORLD[k]\n",
      "    return any(any(x.prefixlen == 0 for x in v)\n", case_split),
@@ -936,8 +835,6 @@ MUTATIONS = [
      "                pass\n", case_lost_blob),
     ("UDP and TCP admin ports are the same", "    ports = UDP_ADMIN_PORTS if p in (\"udp\", \"17\") else ADMIN_PORTS\n",
      "    ports = ADMIN_PORTS\n", case_udp),
-    ("a counted resource can prove", "                if re.search(r'(?:^|\\n)[ \\t]*(?:count|for_each)[ \\t]*=', flat):\n",
-     "                if False:\n", case_count),
     ("report text keeps line separators", '    t = re.sub(r"[\\x00-\\x1f\\x7f-\\x9f\\u2028\\u2029]+", " ", str(x))\n',
      '    t = re.sub(r"[\\x00-\\x1f\\x7f]+", " ", str(x))\n', case_say),
     ("a setting every system needs can be declared not applicable", '        if expr == "always" or applies is True:\n',
@@ -968,7 +865,7 @@ if problems:
     for p in problems:
         print(f"  FAIL {p}")
     sys.exit(1)
-print(f"  ok   {count} cases: each control fails without a record and passes with a proven one; every test kind and its "
-      f"edges; proof by a committed resource and by a dated, evidenced check; facts rule settings out and unknown facts do not; "
+print(f"  ok   {count} cases: each control fails without a record and passes with a complete one; every test kind and its "
+      f"edges; every setting shown by a dated, evidenced check a named role made; facts rule settings out and unknown facts do not; "
       f"malformed records fail; open admin ports and short log retention in infrastructure code fail whatever the record "
       f"says; the target's own catalog is never read; {caught} of {len(MUTATIONS)} mutations caught")
