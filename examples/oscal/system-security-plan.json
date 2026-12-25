@@ -1,9 +1,9 @@
 {
   "system-security-plan": {
-    "uuid": "091eb340-766b-5ead-b25d-8cda7c9cd7d9",
+    "uuid": "85e370a4-1acf-529f-8205-22b587df4b22",
     "metadata": {
       "title": "acme-api \u2014 system security plan (Baseline-generated)",
-      "last-modified": "2026-12-25T11:52:18+00:00",
+      "last-modified": "2026-12-25T12:25:55+00:00",
       "version": "0.6.0",
       "oscal-version": "1.2.3",
       "roles": [
@@ -7648,6 +7648,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "03.05.04",
               "class": "nist_800_171_r3"
             },
@@ -7702,6 +7708,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "03.05.04",
               "class": "nist_800_171_r3"
             },
@@ -7751,6 +7763,12 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "03.01.08",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.01",
               "class": "nist_800_171_r3"
             },
             {
@@ -7822,6 +7840,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.07",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "03.05.12",
               "class": "nist_800_171_r3"
             },
@@ -7871,6 +7895,12 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "03.05.05",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.07",
               "class": "nist_800_171_r3"
             },
             {
@@ -8192,7 +8222,7 @@
               "class": "nist_800_53_r5"
             }
           ],
-          "remarks": "No implementation statement recorded for BL-SI-04 (Email that the organization runs is filtered for spam). The Baseline artifact records how it was tested, not how it is implemented."
+          "remarks": "No implementation statement recorded for BL-SI-04 (Email the organization runs, or has hosted in its domain, is filtered for spam). The Baseline artifact records how it was tested, not how it is implemented."
         },
         {
           "uuid": "8ea62bc9-8ab0-563a-846f-96266d0e0c4d",
