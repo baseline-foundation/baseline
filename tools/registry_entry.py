@@ -231,10 +231,11 @@ def load_store(registry: str) -> dict:
         return {"format": FORMAT, "entries": {}, "withdrawn": {}}
     with open(path, encoding="utf-8") as fh:
         store = json.load(fh)
-    store.setdefault("withdrawn", {})
-    if store.get("format") != FORMAT or not isinstance(store.get("entries"), dict) \
-            or not isinstance(store["withdrawn"], dict):
+    if not isinstance(store, dict) or store.get("format") != FORMAT or not isinstance(store.get("entries"), dict) \
+            or not isinstance(store.setdefault("withdrawn", {}), dict):
         raise ValueError(f"{path} is not a {FORMAT} store")
+    if set(store["entries"]) & set(store["withdrawn"]):
+        raise ValueError(f"{path}: a name is both published and withdrawn")
     for name, wv in store["withdrawn"].items():
         if not re.fullmatch(r"[0-9a-f]{64}", name) or not re.fullmatch(r"[0-9a-f]{64}", str(wv)):
             raise ValueError(f"{path}: withdrawn name {name[:16]}… is malformed")
@@ -249,6 +250,9 @@ STORE_COMMENT = ("Sealed Registry entries (format baseline-registry-sealed-v1; s
                  "fixed-size blob. The Registry page fetches this whole file and opens the one entry locally. "
                  "'withdrawn' keeps the names of withdrawn entries, with their withdraw checks, so a name is never "
                  "used again.")
+
+
+CONSUMED = "0" * 64   # a withdrawn entry already replaced: no SHA-256 equals it, so no token matches again
 
 
 def save(registry: str, store: dict):
@@ -411,8 +415,10 @@ def add(args) -> int:
         if name in store["entries"] or name in store["withdrawn"]:
             print("error: an entry has already been published under that name. Only someone holding its registry "
                   "ID can make an entry under it, so the ID has been given out or leaked before this entry was "
-                  "published. Do not publish it: ask the sender to make a new entry, and to share the new ID only "
-                  "once the entry is published and they have opened it on the Registry page.", file=sys.stderr)
+                  "published. Do not publish it. Ask the sender to make a new entry, and to share the new ID only "
+                  "once the entry is published and they have opened it on the Registry page. Anyone holding the "
+                  "old ID now sees the other entry, so retire it: --retire " + name + " --registry "
+                  + args.registry, file=sys.stderr)
             return 1
     if withdraws:
         w, token = sub.get("withdraws"), sub.get("withdraw_token")
@@ -435,13 +441,33 @@ def add(args) -> int:
         print("ok: a well-formed " + ("replacement" if adds and withdraws else "entry" if adds else "withdrawal"),
               file=sys.stderr)
         return 0
-    if withdraws and sub["withdraws"] in store["entries"]:
-        store["withdrawn"][sub["withdraws"]] = store["entries"].pop(sub["withdraws"])["wv"]
+    if withdraws:
+        w = sub["withdraws"]
+        old = store["entries"].pop(w)["wv"] if w in store["entries"] else store["withdrawn"][w]
+        # a bare withdrawal leaves the token usable once more, for the replacement it was taken from;
+        # a replacement uses it up, so one old entry is replaced at most once
+        store["withdrawn"][w] = CONSUMED if adds else old
     if adds:
         store["entries"][sub["name"]] = {**sub["sealed"], "wv": sub["wv"]}
     save(args.registry, store)
     n = len(store["entries"])
     print(f"published; {n} sealed entr{'y' if n == 1 else 'ies'}", file=sys.stderr)
+    return 0
+
+
+def retire(args) -> int:
+    """The Foundation's side: withdraw a published entry without its token, when its name was taken by
+    someone else before the real entry arrived (the real sender reports it). Readers of that ID would
+    otherwise keep seeing the other entry."""
+    store = load_store(args.registry)
+    name = args.retire.strip().lower()
+    if name not in store["entries"]:
+        print("error: no published entry has that name", file=sys.stderr)
+        return 1
+    store["withdrawn"][name] = CONSUMED
+    del store["entries"][name]
+    save(args.registry, store)
+    print("retired; the name is never used again", file=sys.stderr)
     return 0
 
 
@@ -463,10 +489,17 @@ def main():
     ap.add_argument("--add", default="", help="the Foundation: publish a sealed entry file")
     ap.add_argument("--check", action="store_true", help="with --add: only check the file")
     ap.add_argument("--registry", default="registry")
+    ap.add_argument("--retire", default="", help="the Foundation: withdraw an entry whose name was taken early")
     args = ap.parse_args()
 
-    if args.add:
-        return add(args)
+    try:
+        if args.add:
+            return add(args)
+        if args.retire:
+            return retire(args)
+    except (ValueError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
     if args.withdraw:
         return make_withdrawal(args)
     if not args.artifact:

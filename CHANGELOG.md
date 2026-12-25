@@ -22,14 +22,17 @@ count is public.
   The ID opens the entry. Only the owner key can replace it (`--replaces`) or withdraw it
   (`--withdraw`):
   - each entry is published with the SHA-256 of a withdraw token that only the owner key
-    gives, and the entry's MAC covers that check, so it cannot be swapped in transit;
-  - a withdrawn entry's name is kept, so it is never used again.
+    gives. The entry's MAC covers that check, so if it is swapped in transit the entry fails
+    to open, and readers see that something is wrong;
+  - a withdrawn entry's name is kept, so it is never used again, and one old entry is
+    replaced at most once.
 
   One gap remains, because the seal is symmetric: anyone holding the ID could make an entry
-  under it before the real one is published. `--add` refuses the second entry and says the ID
-  was given out early. So the docs ask owners to share the ID only once their entry is
-  published and they have opened it themselves. Replacement and withdrawal files carry the
-  withdraw token, so they are secret until published.
+  under it before the real one is published. `--add` refuses the second entry, says the ID
+  was given out early, and tells the Foundation to retire the name (`--retire`), so readers of
+  that ID stop seeing the other entry. So the docs ask owners to keep the entry file private
+  and to share the ID only once their entry is published and they have opened it themselves.
+  Replacement and withdrawal files also carry the withdraw token.
 
   The tool refuses to run in CI, or anywhere without a terminal, unless told otherwise, so
   the secrets do not land in a log. Old owner keys are read from the terminal or standard

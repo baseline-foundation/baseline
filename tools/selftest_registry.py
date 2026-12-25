@@ -328,6 +328,24 @@ if sub and sub2:
     r = add(reg, os.path.join(cwd6, "baseline-registry-entry.json"))
     ok("a replacement still goes through after its token was replayed as a bare withdrawal",
        r.returncode == 0 and sub6["name"] in published(), r.stderr[-300:])
+    rc7, _, _, text7, cwd7, _ = make(HOME, ART, "--replaces", stdin_text=key5 + "\n")
+    r = add(reg, os.path.join(cwd7, "baseline-registry-entry.json"))
+    ok("one old entry is replaced at most once", rc7 == 0 and r.returncode == 1, r.stderr[-200:])
+    # the Foundation retires a name taken early, so readers of that ID stop seeing the other entry
+    r = run_tool(HOME, work, "--retire", sub4["name"], "--registry", reg)
+    ok("--retire withdraws a name taken early, and it is never used again",
+       r.returncode == 0 and sub4["name"] not in published()
+       and add(reg, os.path.join(cwd4, "baseline-registry-entry.json")).returncode == 1, r.stderr[-200:])
+    ok("--retire refuses a name that is not published",
+       run_tool(HOME, work, "--retire", "ab" * 32, "--registry", reg).returncode == 1)
+    # a store that is broken fails closed with a plain error, not a traceback
+    for bad_store in ([], {"format": T.FORMAT, "entries": {}, "withdrawn": []},
+                      {"format": T.FORMAT, "entries": {"a" * 64: {**b2, "wv": "b" * 64}}, "withdrawn": {"a" * 64: "b" * 64}}):
+        breg = scratch_registry()
+        json.dump(bad_store, open(os.path.join(breg, "unlisted.json"), "w"))
+        r = add(breg, f1)
+        ok(f"a broken store ({str(bad_store)[:30]}...) is refused with a plain error",
+           r.returncode == 1 and "Traceback" not in r.stderr and "error:" in r.stderr, r.stderr[-200:])
     ok("a malformed entry is refused",
        add(reg, submission("m1.json", name="a" * 64, wv="b" * 64,
                            sealed={"nonce": "0" * 32, "ct": "AAAA", "tag": "0" * 64})).returncode == 1)

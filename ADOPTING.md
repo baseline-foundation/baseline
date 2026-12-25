@@ -552,16 +552,16 @@ shows two secrets once, on the terminal, and stores neither:
   browser; then they hash the `artifact.json` you give them and compare. Once your entry is
   published, the ID cannot change or withdraw it. Share it only after that, once you have
   opened your entry on the Registry page yourself: until then, anyone holding the ID could
-  send in an entry of their own under it first. Yours would then be refused, and you would
-  make a new one.
+  send in an entry of their own under it first. Yours would then be refused; the Foundation
+  retires that name, and you make a new entry.
 - the **owner key** (`blr-k-…`), which you keep. Only it can replace your entry
   (`--unlisted --replaces`, with the new record) or withdraw it (`--withdraw`). Both ask for
   the old owner key on the terminal, never on the command line. The file they write holds a
   withdraw token, so keep it as secret as the key until it is published.
 
 Without the ID, a sealed entry is an opaque blob of fixed size, and nothing in it can be read.
-Send the file, and nothing else, to hello@thebaselinefoundation.org. Do not commit it to a
-public repository or fork. The Foundation sees who sent it, adds entries in a monthly batch,
+Send the file, and nothing else, to hello@thebaselinefoundation.org. Keep it private until it
+is published, and do not commit it to a public repository or fork. The Foundation sees who sent it, adds entries in a monthly batch,
 and deletes your email once the entry is published. The public page shows only how many
 sealed entries it has received; the Foundation cannot read them, so it vouches for nothing
 more.
