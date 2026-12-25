@@ -743,6 +743,27 @@ if leaky:
 else:
     notes.append("no checkout persists the job token")
 
+# 11b. A workflow that runs the validator checks out the full history: discovery reads who made
+#      the commits (AI agents included) and evidence is dated by its last commit, and a shallow
+#      clone shows neither.
+def _jobs(wf: str) -> list[str]:
+    """Each job's text, comments removed, so a commented-out setting or another job's cannot count."""
+    text = "\n".join(re.sub(r"(^|\s)#.*$", "", line) for line in wf.splitlines())
+    body = text.split("\njobs:", 1)[-1]
+    return re.split(r"\n  (?=[A-Za-z0-9_-]+:\s*\n)", body)[1:]
+
+
+shallow = [n for n, wf in workflows.items()
+           for job in _jobs(wf) if "baseline-validate.py" in job
+           and not re.search(r"fetch-depth:\s*['\"]?0['\"]?\s*$", job, re.M)]
+_probe = workflows.get("deploy.yml", "").replace("fetch-depth: 0", "fetch-depth: 1  # fetch-depth: 0 is required", 1)
+if any(re.search(r"fetch-depth:\s*['\"]?0['\"]?\s*$", j, re.M) for j in _jobs(_probe) if "baseline-validate.py" in j):
+    problems.append("the shallow-clone gate is fooled by a comment that mentions fetch-depth: 0")
+if shallow:
+    problems.append("workflows that run the validator on a shallow clone: " + ", ".join(shallow))
+else:
+    notes.append("every workflow that runs the validator checks out the full history")
+
 # 12. self-validation and every other workflow say what they need, so none inherits the
 #     repository default — which can include write.
 unscoped = [n for n, wf in workflows.items() if not re.search(r"^permissions:", wf, re.M)]

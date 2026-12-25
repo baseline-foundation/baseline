@@ -14,6 +14,10 @@ mapped) and catalog/crosswalk.json. It fails when:
   - a counted requirement is neither mapped nor planned, so nobody has decided where it goes;
   - a requirement is planned for a control the crosswalk now has but does not map it to
     (the plan was carried out but the mapping was not made, or the plan is stale);
+  - outside the two AI frameworks, a requirement is mapped only through AI controls (BL-AI-*)
+    without a general_plan naming the general control meant to take it (a system that uses no
+    AI scopes those controls out, so the requirement would go untested unseen), or a
+    general_plan is stale (the requirement is no longer mapped only through AI controls);
   - with --check, catalog/coverage.json is not what this run computes.
 
 Standard library only.
@@ -42,6 +46,9 @@ COUNTED = {"nist_800_53_r5": 177, "nist_800_171_r3": 97, "iso_27001_2022": 93, "
 WITHDRAWN = {"nist_800_53_r5": 182, "nist_800_171_r3": 33}
 
 
+AI_FRAMEWORKS = {"iso_42001", "nist_ai_rmf"}
+
+
 def counted(fw: str, entry: dict) -> bool:
     """Whether a requirement is in the coverage denominator."""
     if entry.get("withdrawn"):
@@ -58,6 +65,30 @@ def unit(fw: str, ref: str) -> str:
     if fw == "nist_800_53_r5":
         return ref.split("(")[0]
     return ref
+
+
+CONTROL_ID = re.compile(r"^BL-[A-Z]{2}-\d{2}$")
+
+
+def general_plan_problem(gp, rid: str, mapped: dict, control_ids: set) -> str:
+    """Why a general_plan is not acceptable, or '' if it is."""
+    if not isinstance(gp, dict) or not isinstance(gp.get("control"), str):
+        return "give it a general_plan naming the general (non-AI) control meant to take it"
+    c = gp["control"]
+    if not CONTROL_ID.match(c) or c.startswith("BL-AI-"):
+        return f"its general_plan names {c!r}, which is not a general (non-AI) Baseline control id"
+    if gp.get("kind") not in ("script", "judgment", "organizational"):
+        return "its general_plan needs a kind: script, judgment or organizational"
+    action = gp.get("action")
+    if action == "new" and c in control_ids:
+        return f"its general_plan says {c} is new, but it exists and does not map it: map it, or re-plan it"
+    if action == "extend" and c not in control_ids:
+        return f"its general_plan extends {c}, which is not a control"
+    if action not in ("new", "extend"):
+        return "its general_plan needs an action: new or extend"
+    if c in mapped.get(rid, []):
+        return f"its general_plan names {c}, which already maps it"
+    return ""
 
 
 def compute(crosswalk: dict, req: dict) -> tuple[dict, list[str]]:
@@ -99,11 +130,33 @@ def compute(crosswalk: dict, req: dict) -> tuple[dict, list[str]]:
         rows, kinds = [], {"script": 0, "judgment": 0, "organizational": 0}
         n_counted = n_mapped = 0
         for e in entries:
+            gp = e.get("general_plan")
+            ai_only = e["id"] in mapped and all(c.startswith("BL-AI-") for c in mapped[e["id"]])
+            # Requirements applicability decides: the counted ones and SOC 2's optional categories.
+            decided = not e.get("withdrawn") and (counted(fw, e) or bool(e.get("optional_category")))
+            gp_row = None
+            if decided and fw not in AI_FRAMEWORKS and ai_only:
+                why = general_plan_problem(gp, e["id"], mapped, control_ids)
+                if why:
+                    problems.append(f"{fw} {e['id']}: mapped only through {', '.join(sorted(set(mapped[e['id']])))}, "
+                                    f"which a system without AI scopes out; {why}")
+                else:
+                    gp_row = {"control": gp["control"], "kind": gp["kind"]}
+            elif gp is not None:
+                problems.append(f"{fw} {e['id']}: carries a general_plan but is not a decided requirement mapped only "
+                                f"through AI controls; remove it")
+            plan = e.get("planned")
+            if isinstance(plan, dict) and not CONTROL_ID.match(str(plan.get("control", ""))):
+                problems.append(f"{fw} {e['id']}: planned for {plan.get('control')!r}, which is not a Baseline control id")
+            elif fw not in AI_FRAMEWORKS and isinstance(plan, dict) and str(plan.get("control", "")).startswith("BL-AI-"):
+                problems.append(f"{fw} {e['id']}: planned for {plan['control']}, an AI control a system without AI "
+                                f"scopes out; plan it for a general control")
             if not counted(fw, e):
                 continue
             n_counted += 1
             row = {"id": e["id"]}
-            plan = e.get("planned")
+            if gp_row:
+                row["general_plan"] = gp_row
             if e["id"] in mapped:
                 n_mapped += 1
                 row["mapped_by"] = sorted(set(mapped[e["id"]]))

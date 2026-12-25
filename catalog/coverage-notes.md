@@ -49,3 +49,30 @@ kind of check it needs:
 
 The plans came from a first pass by an AI agent on 2026-12-24 and are proposals until the
 control ships. Each mapping is researched against its source text before it does.
+
+
+## General plans for requirements mapped only through AI controls (0.12.0)
+
+In the general frameworks, some requirements are mapped today only through BL-AI controls. A system that uses no AI scopes those controls out, so the requirements would go untested without anyone noticing. Each one records, as `general_plan` in `catalog/requirements.json`, the general control planned to take it. `tools/coverage.py` fails if one is missing or names an AI control.
+
+| Requirement | Mapped today through | Planned general control |
+|---|---|---|
+| 800-53 AT-2 Literacy Training and Awareness | BL-AI-09 | BL-AT-01 (new) |
+| 800-53 CM-4 Impact Analyses | BL-AI-02 | BL-CM-02 (extend, with a judgment check that each change records its security impact) |
+| 800-53 CM-8 System Component Inventory | BL-AI-01, BL-AI-07 | BL-CM-05 (new) |
+| 800-53 PL-4 Rules of Behavior | BL-AI-09 | BL-PS-01 (new) |
+| 800-53 SA-9 External System Services | BL-AI-06 | BL-SR-01 (new) |
+| 800-53 SI-12 Information Management and Retention | BL-AI-10 | BL-MP-01 (new) |
+| ISO 27001 A.5.9 Inventory of information and other associated assets | BL-AI-01 | BL-CM-05 (new) |
+| ISO 27001 A.5.19 Information security in supplier relationships | BL-AI-06 | BL-SR-01 (new) |
+| ISO 27001 A.5.21 Managing information security in the ICT supply chain | BL-AI-06 | BL-SR-02 (new) |
+| ISO 27001 A.5.34 Privacy and protection of PII | BL-AI-10 | BL-PT-01 (new) |
+| ISO 27001 A.6.3 Information security awareness, education and training | BL-AI-09 | BL-AT-01 (new) |
+| ISO 27001 A.8.12 Data leakage prevention | BL-AI-10 | BL-MP-01 (new) |
+| SOC 2 CC1.4 Commitment to competence | BL-AI-09 | BL-AT-01 (new) |
+| SOC 2 CC2.2 Internal communication | BL-AI-09 | BL-GV-01 (new) |
+| SOC 2 CC3.2 Risk identification and analysis | BL-AI-01, BL-AI-07, BL-AI-10 | BL-RA-02 (new) |
+| SOC 2 CC9.2 Vendor and business partner risk | BL-AI-06 | BL-SR-01 (new) |
+| SOC 2 P4.1 Use of personal information limited | BL-AI-10 | BL-PT-01 (new) |
+
+Also re-planned: SP 800-171 03.15.03 (Rules of Behavior) from BL-AI-09 to BL-PS-01, and 03.04.04 (Impact Analyses) to extend BL-CM-02, as CM-4 is.

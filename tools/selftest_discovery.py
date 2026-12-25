@@ -17,6 +17,7 @@ from __future__ import annotations
 import copy
 import importlib.util
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -168,7 +169,7 @@ ok("a binary file is not read", p["facts"]["iac.present"]["value"] is None and p
 d = repo({"big.yaml": "AWSTemplateFormatVersion\n" + "x" * (2 * 1024 * 1024 + 10)})
 p = facts(d)
 ok("a file over 2 MB is not read", p["facts"]["iac.present"]["value"] is None and p["skipped"].get("large") == 1)
-d = repo({"vendor/baseline/catalog/discovery.json": open(os.path.join(HOME, "catalog", "discovery.json")).read()})
+d = repo({"lib/baseline/catalog/discovery.json": open(os.path.join(HOME, "catalog", "discovery.json")).read()})
 p = facts(d)
 ok("a copy of the toolkit's own catalog is not evidence", p["facts"]["iac.present"]["value"] is None
    and p["skipped"].get("toolkit_copy") == 1, json.dumps(p["skipped"]))
@@ -364,7 +365,7 @@ res = decided(previous={"applicability": prev3})
 ok("a requirement missing from the previous record that applies now is listed", "nist_800_53_r5 AU-4" in res["changes_since_previous"]["now_apply"])
 res = decided(previous={"applicability": {"error": "boom"}})
 ok("a previous record without applicability says so", "note" in (res["changes_since_previous"] or {}))
-lib = repo({"vendor/x/catalog/discovery.json": open(os.path.join(HOME, "catalog", "discovery.json")).read()})
+lib = repo({"lib/x/catalog/discovery.json": open(os.path.join(HOME, "catalog", "discovery.json")).read()})
 r = subprocess.run(["bash", os.path.join(HOME, "tools", "checks", "ai_inventory_present.sh")], cwd=lib,
                    capture_output=True, text=True, env={**os.environ, "BASELINE_HOME": HOME})
 ok("a check script does not read the toolkit's own catalog as the system using AI", r.returncode == 2, r.stdout[:200])
@@ -410,7 +411,7 @@ old_cat["discovery_version"] = "0.0.9"
 p = facts(repo({"vendor-bl/catalog/discovery.json": json.dumps(old_cat)}))
 ok("a vendored catalog from another version is not evidence", p["facts"]["iac.present"]["value"] is None
    and p["facts"]["auth.users"]["value"] is None and p["skipped"].get("toolkit_copy") == 1)
-lib2 = repo({"vendor/x/catalog/discovery.json": json.dumps(old_cat)})
+lib2 = repo({"lib/x/catalog/discovery.json": json.dumps(old_cat)})
 r = subprocess.run(["bash", os.path.join(HOME, "tools", "checks", "ai_inventory_present.sh")], cwd=lib2,
                    capture_output=True, text=True, env={**os.environ, "BASELINE_HOME": HOME})
 ok("a check script skips a vendored catalog from another version", r.returncode == 2, r.stdout[:200])
@@ -419,6 +420,102 @@ os.makedirs(os.path.join(walkp, "sub", "build"))
 open(os.path.join(walkp, "sub", "build", "package.json"), "w").write('{"dependencies": {"openai": "1"}}')
 p = facts(os.path.join(walkp, "sub"))
 ok("a walk counts the build folders it skips", p["skipped"].get("generated_folder") == 1)
+
+# --- 0.12.0: history, checks that use discovery, and AI-only mappings ---------------------------
+shallow_src = repo({"README.md": "x"}, commits=[(("Claude", "noreply@anthropic.com"), "work")])
+shallow = tempfile.mkdtemp(prefix="bl-gate19-shallow-")
+subprocess.run(["git", "clone", "-q", "--depth", "1", "file://" + shallow_src, shallow + "/c"], check=True, capture_output=True)
+p = facts(shallow + "/c")
+ok("a shallow clone is recorded as such, with a note", p.get("history") == "shallow" and p.get("history_note"))
+ok("a full clone is recorded as full", facts(shallow_src).get("history") == "full")
+inv = repo({"README.md": "x"}, commits=[(("Claude", "noreply@anthropic.com"), "work")])
+prof_path = os.path.join(tempfile.mkdtemp(prefix="bl-gate19-prof-"), "p.json")
+json.dump(facts(inv), open(prof_path, "w"))
+def inv_check(env_extra):
+    return subprocess.run(["bash", os.path.join(HOME, "tools", "checks", "ai_inventory_present.sh")], cwd=inv,
+                          capture_output=True, text=True, env={**os.environ, "BASELINE_HOME": HOME, **env_extra})
+r = inv_check({"BASELINE_DISCOVERY": prof_path})
+ok("the AI inventory check fails when discovery found agents and no inventory exists", r.returncode == 1
+   and "found by discovery" in r.stdout, r.stdout[:300])
+ok("...and stays inconclusive without discovery's profile", inv_check({"BASELINE_DISCOVERY": ""}).returncode == 2)
+open(prof_path, "w").write("{ not json")
+ok("...and an unreadable profile is not read as AI", inv_check({"BASELINE_DISCOVERY": prof_path}).returncode == 2)
+ai_ctls = {c["id"] for c in CAT["crosswalk"]["controls"] if c["id"].startswith("BL-AI-")}
+res = decided(declared_na={c: "no AI here" for c in ai_ctls})
+r = state(res, "nist_800_53_r5", "SA-9")
+ok("a requirement only AI controls map shows its planned general control when they are scoped out",
+   r["state"] == "scoped-out" and r.get("general_plan", {}).get("control") == "BL-SR-01")
+cov_home = tempfile.mkdtemp(prefix="bl-gate19-cov-")
+os.makedirs(os.path.join(cov_home, "tools"))
+shutil.copytree(os.path.join(HOME, "catalog"), os.path.join(cov_home, "catalog"))
+shutil.copy(os.path.join(HOME, "tools", "coverage.py"), os.path.join(cov_home, "tools", "coverage.py"))
+reqp = os.path.join(cov_home, "catalog", "requirements.json")
+rq = json.load(open(reqp))
+for e in rq["frameworks"]["nist_800_53_r5"]["requirements"]:
+    if e["id"] == "SA-9":
+        e.pop("general_plan", None)
+json.dump(rq, open(reqp, "w"))
+COV_CASE = lambda home: subprocess.run([sys.executable, os.path.join(home, "tools", "coverage.py")], capture_output=True, text=True)
+r = COV_CASE(cov_home)
+ok("coverage fails when a requirement only AI controls map has no general plan", r.returncode == 1
+   and "SA-9" in r.stdout and "general_plan" in r.stdout, r.stdout[-300:])
+ok("the shipped catalog passes coverage", COV_CASE(HOME).returncode == 0)
+
+# --- 0.12.0 review fixes --------------------------------------------------------------------------
+vend = repo({"main.go": "package main\n", "vendor/github.com/foo/bar/AGENTS.md": "agents",
+             "vendor/github.com/foo/bar/client.go": 'const u = "https://api.openai.com/v1"\n'})
+p = facts(vend)
+ok("vendored third-party code is not the system's own evidence", p["facts"]["ai.agent_operations"]["value"] is None
+   and p["facts"]["ai.in_product"]["value"] is None and p["skipped"].get("vendored") == 2, json.dumps(p["skipped"]))
+p = facts(vend, {"discovery_include": ["vendor/github.com/foo/bar"]})
+ok("a vendored folder the scope file names as its own is read, and listed", p["facts"]["ai.in_product"]["value"] is True
+   and p.get("included_paths") == ["vendor/github.com/foo/bar"])
+corrupt = os.path.join(tempfile.mkdtemp(prefix="bl-gate19-cp-"), "p.json")
+open(corrupt, "w").write("{ nope")
+r = subprocess.run(["bash", os.path.join(HOME, "tools", "checks", "ai_inventory_present.sh")], cwd=empty,
+                   capture_output=True, text=True, env={**os.environ, "BASELINE_HOME": HOME, "BASELINE_DISCOVERY": corrupt})
+ok("an unreadable discovery profile is said to be unreadable", r.returncode == 2 and "could not be read" in r.stdout, r.stdout[-200:])
+plain = repo({"a.py": "x"}, git=False)
+ok("a folder with no history says commits by agents cannot be seen", "cannot be seen" in (facts(plain).get("history_note") or ""))
+res = decided({"facts": {"privacy.commitments": {"value": True, "reason": "we publish a privacy notice for customers"},
+                         "data.personal": {"value": True, "reason": "customers' names and email addresses are kept"}}},
+              declared_na={c: "no AI here" for c in ai_ctls})
+ok("a general requirement only AI controls map is a crosswalk gap, not a contradicted claim",
+   not any("iso_27001_2022 A.5.34" in c["requirements"] for c in res["conflicts"])
+   and state(res, "iso_27001_2022", "A.5.34").get("general_plan", {}).get("control") == "BL-PT-01")
+ok("SOC 2 P4.1, an optional criterion only an AI control maps, carries its general plan",
+   state(res, "soc2_tsc", "P4.1").get("general_plan", {}).get("control") == "BL-PT-01")
+
+
+def cov_with(edit):
+    home = tempfile.mkdtemp(prefix="bl-gate19-cov2-")
+    os.makedirs(os.path.join(home, "tools"))
+    shutil.copytree(os.path.join(HOME, "catalog"), os.path.join(home, "catalog"))
+    shutil.copy(os.path.join(HOME, "tools", "coverage.py"), os.path.join(home, "tools", "coverage.py"))
+    rp = os.path.join(home, "catalog", "requirements.json")
+    rq = json.load(open(rp))
+    edit({(fw, e["id"]): e for fw, f in rq["frameworks"].items() for e in f["requirements"]})
+    json.dump(rq, open(rp, "w"))
+    return COV_CASE(home)
+
+
+r = cov_with(lambda R: R[("nist_800_171_r3", "03.04.05")].update({"planned": {"control": "BL-AI-09", "kind": "judgment", "action": "extend"}}))
+ok("a plan for an AI control outside the AI frameworks fails coverage", r.returncode == 1 and "AI control" in r.stdout, r.stdout[-200:])
+r = cov_with(lambda R: R[("nist_800_53_r5", "AT-2")]["general_plan"].update({"control": "BL-ZZ-99", "action": "extend"}))
+ok("a general plan extending a control that does not exist fails", r.returncode == 1 and "not a control" in r.stdout)
+r = cov_with(lambda R: R[("nist_800_53_r5", "CM-8")]["general_plan"].update({"control": "BL-CM-01", "action": "new"}))
+ok("a general plan calling an existing control new fails", r.returncode == 1 and "exists" in r.stdout)
+r = cov_with(lambda R: R[("soc2_tsc", "P4.1")].pop("general_plan"))
+ok("an optional SOC 2 criterion only AI controls map needs a general plan", r.returncode == 1 and "P4.1" in r.stdout)
+r = cov_with(lambda R: R[("nist_800_53_r5", "AC-2(1)")].update({"general_plan": {"control": "x"}}))
+ok("a general plan on a requirement nothing decides fails", r.returncode == 1 and "AC-2(1)" in r.stdout)
+agentrepo = repo({"README.md": "x"}, commits=[(("Claude", "noreply@anthropic.com"), "work")])
+r = subprocess.run([sys.executable, VALIDATOR, "--target", agentrepo, "--no-previous", "--fail-on", "never",
+                    "--out", os.path.join(tempfile.mkdtemp(), "a.json"), "--report", os.path.join(tempfile.mkdtemp(), "r.md")],
+                   capture_output=True, text=True)
+outp = r.stderr
+ok("end to end: the validator hands discovery to the AI inventory check, which fails on agent commits",
+   re.search(r"fail\s+chk-ai-inventory-present", outp) is not None, outp[-600:])
 
 # --- the validator carries it ---------------------------------------------------------------------
 d = repo({"app.py": f"import anthropic\nKEY = '{CANARY}'\nURL = 'https://api.anthropic.com'\n",
@@ -476,8 +573,23 @@ ok("a broken catalog is recorded as an error, never as an empty result",
 # --- guards are load-bearing ---------------------------------------------------------------------
 leak = repo({"app.py": f"URL = 'https://api.openai.com/v1?key={CANARY}'\n"})
 binr = repo({"blob.yaml": b"AWSTemplateFormatVersion\0\x01"})
-copyr = repo({"vendor/catalog/discovery.json": open(os.path.join(HOME, "catalog", "discovery.json")).read()})
+copyr = repo({"lib/catalog/discovery.json": open(os.path.join(HOME, "catalog", "discovery.json")).read()})
 fixt = repo({"fixtures/main.tf": 'provider "aws" {}\n'})
+
+
+def COV_CASE_AT(home):
+    """Run home's coverage.py against a catalog with no general plans at all; True if it fails."""
+    work = tempfile.mkdtemp(prefix="bl-gate19-covm-")
+    os.makedirs(os.path.join(work, "tools"))
+    shutil.copytree(os.path.join(cov_home, "catalog"), os.path.join(work, "catalog"))
+    rp = os.path.join(work, "catalog", "requirements.json")
+    rq2 = json.load(open(rp))
+    for f in rq2["frameworks"].values():
+        for e in f["requirements"]:
+            e.pop("general_plan", None)
+    json.dump(rq2, open(rp, "w"))
+    shutil.copy(os.path.join(home, "tools", "coverage.py"), os.path.join(work, "tools", "coverage.py"))
+    return COV_CASE(work).returncode == 1
 
 
 def held(m, d, scope, check):
@@ -527,7 +639,7 @@ MUTATIONS = [
      "        if not isinstance(reason, str) or len(reason.strip()) < MIN_REASON:\n            problems.append(f\"{where}",
      "        if False:\n            problems.append(f\"{where}",
      lambda m: next(x for x in dec(m, bad)["frameworks"]["nist_800_53_r5"]["detail"] if x["id"] == "AU-4")["state"] == "no-check-yet"),
-    ("conflicts go unreported", "applicability.py", '                    if facts:\n                        for c in na:',
+    ("conflicts go unreported", "applicability.py", '                    if facts and not e.get("general_plan"):\n                        for c in na:',
      '                    if False:\n                        for c in na:',
      lambda m: any(c["control"] == "BL-AI-01" for c in dec(m, declared_na={"BL-AI-01": "x"}, d=agents)["conflicts"])),
     ("a scoped-out requirement counts as checked", "applicability.py", "if controls and len(na) == len(controls):", "if False:",
@@ -540,6 +652,9 @@ MUTATIONS = [
      lambda m: "vendors.handle_data" in {q["fact"] for q in m.decide(
          m.discover.discover(one_py, everything_but, m.load_catalogs(m.ROOT)["discovery"], toolkit_root=m.ROOT),
          m.load_catalogs(m.ROOT), everything_but)["questions"]}),
+    ("a requirement only AI controls map needs no general plan", "coverage.py",
+     'ai_only = e["id"] in mapped and all(c.startswith("BL-AI-") for c in mapped[e["id"]])', "ai_only = False",
+     lambda m: COV_CASE_AT(os.path.dirname(os.path.dirname(m.__file__)))),
     ("derived facts are not worked out again for a question", "applicability.py",
      "        vt = discover.rederive(pf, disc, dict(values, **{fid: True}), fixed=fid)\n        vf = discover.rederive(pf, disc, dict(values, **{fid: False}), fixed=fid)\n",
      "        vt = dict(values, **{fid: True})\n        vf = dict(values, **{fid: False})\n",

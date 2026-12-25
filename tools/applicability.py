@@ -322,8 +322,13 @@ def decide(profile: dict, cat: dict, scope: dict | None = None, control_status: 
                     # contradict the scoping claim; otherwise it is a gap in what Baseline maps.
                     row["state"] = "scoped-out"
                     row["controls"] = [{"id": c, "status": "not-applicable"} for c in controls]
+                    if e.get("general_plan"):
+                        row["general_plan"] = {"control": e["general_plan"].get("control"),
+                                               "kind": e["general_plan"].get("kind")}
                     counts["scoped_out"] += 1
-                    if facts:
+                    # A general requirement only AI controls map is a crosswalk gap (its general plan
+                    # is shown), not a scoping claim a fact contradicts.
+                    if facts and not e.get("general_plan"):
                         for c in na:
                             conflict_reqs.setdefault(c, {"requirements": [], "facts": set()})
                             conflict_reqs[c]["requirements"].append(f"{fw} {e['id']}")

@@ -3,6 +3,59 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.12.0] — 2026-12-24
+
+**Validator 0.11.0, discovery 0.1.1.** Protocol 0.4.0 and crosswalk 0.5.0 are unchanged. These
+are follow-ups from 0.11.0's first runs. Adopters should re-run, and in CI should fetch the full
+history (`fetch-depth: 0`).
+
+**Checks use what discovery finds.** The validator now runs discovery before the checks and
+passes its findings to them as a file named in `BASELINE_DISCOVERY`. The file is removed when the
+run ends normally, on an error, on Ctrl-C, or on SIGTERM or SIGHUP. The first check to use it is `chk-ai-inventory-present`. Before, it looked only for
+AI client libraries in the code, so AI agents writing the code from outside it went unseen and
+the check was inconclusive. Now:
+- **No inventory and AI found:** if discovery has found AI agents at work or AI in the product,
+  and no inventory is tracked, the check fails and cites where discovery found them.
+- **Findings unreadable:** the check stays inconclusive and says that discovery's findings could
+  not be read.
+- **Only data for AI found:** a system where the only AI is data prepared for a model still
+  leaves the check inconclusive. There is no product AI or agent to inventory, and the AI
+  frameworks still apply through `ai.in_use`.
+
+**Discovery skips vendored code.** Code under `vendor/`, `node_modules/` and `third_party/` is
+skipped and counted, as the check scripts that look for AI and configuration already skip it.
+An AGENTS.md or an SDK's API host inside a vendored module says nothing about the system itself.
+If a system keeps its own code in such a folder, the scope file can name it in the new
+`discovery_include`, and the report lists it.
+
+**Missing history is recorded.** A shallow clone hides most of the history, and with it the
+commits AI agents made. The record now says when that happened and the report adds a note. The
+same applies when no history can be read at all, or when the files are not yet committed. The
+Foundation's deploy now checks out the full history. A new deploy gate fails any workflow that
+runs the validator on a shallow clone. ADOPTING.md's CI recipe now says why discovery needs the
+full history too.
+
+**General requirements that only AI controls map.** Seventeen general requirements were mapped
+only through AI controls, and a system without AI scopes those out. Each now names the general
+control planned to take it, in `general_plan` (see `catalog/coverage-notes.md`). The report
+shows that plan instead of asking the system to revisit its AI scoping. Requirements the system
+itself scopes out are listed apart from these, as its own choice.
+
+`tools/coverage.py` now fails when:
+- such a requirement has no general plan, including SOC 2's optional criteria;
+- a plan names an AI control, something that is not a Baseline control id, a control that does
+  not exist, or an existing control as new;
+- a general plan sits on a requirement nothing decides.
+
+SP 800-53 CM-4 and SP 800-171 03.04.04 (impact analyses) are planned to extend BL-CM-02 with a
+judgment check. A required review alone does not show that a change's security impact was
+analysed.
+
+**Self-test:** gate 19 has 147 cases and 19 mutations, and the deploy gate has 45 checks.
+
+**The Foundation's own record.** BL-AI-01 now fails: discovery found the agent commits, and no
+AI inventory exists yet. That adds one exception, with its finding.
+
 ## [0.11.0] — 2026-12-24
 
 **Protocol 0.4.0, validator 0.10.0.** The crosswalk's mappings are unchanged (0.5.0; only its
