@@ -1,0 +1,49 @@
+{
+  "$comment": "Written by tools/heartbeats.py from GitHub's run history; not edited by hand. Read by chk-control-heartbeats (BL-CA-01).",
+  "generated_at": "2026-12-26T16:14:00Z",
+  "repository": "baseline-foundation/baseline",
+  "jobs": [
+    {
+      "name": "self-test and reference validator (each change, and weekly)",
+      "interval_days": 7,
+      "source": ".github/workflows/self-validate.yml",
+      "last_success": "2026-12-26T13:13:27Z",
+      "run": "https://github.com/baseline-foundation/baseline/actions/runs/51949806085"
+    },
+    {
+      "name": "code analysis, Bandit and ShellCheck (each change, and weekly)",
+      "interval_days": 7,
+      "source": ".github/workflows/code-analysis.yml",
+      "last_success": "2026-12-26T12:47:23Z",
+      "run": "https://github.com/baseline-foundation/baseline/actions/runs/51949806040"
+    },
+    {
+      "name": "live site matches main byte for byte (daily)",
+      "interval_days": 1,
+      "source": ".github/workflows/site-check.yml",
+      "last_success": "2026-12-26T15:46:14Z",
+      "run": "https://github.com/baseline-foundation/baseline/actions/runs/51970126753"
+    },
+    {
+      "name": "heartbeat watch (daily)",
+      "interval_days": 1,
+      "source": ".github/workflows/heartbeat-watch.yml",
+      "last_success": "2026-12-25T17:24:23Z",
+      "run": "https://github.com/baseline-foundation/baseline/actions/runs/51821421831"
+    },
+    {
+      "name": "upstream standards currency check (monthly)",
+      "interval_days": 31,
+      "source": ".github/workflows/upstream-check.yml",
+      "last_success": "2026-12-24T15:29:10Z",
+      "run": "https://github.com/baseline-foundation/baseline/actions/runs/51614968134"
+    },
+    {
+      "name": "Dependabot update scan (weekly)",
+      "interval_days": 7,
+      "source": "dynamic/dependabot/dependabot-updates",
+      "last_success": "2026-12-25T18:34:41Z",
+      "run": "https://github.com/baseline-foundation/baseline/actions/runs/51829937571"
+    }
+  ]
+}
