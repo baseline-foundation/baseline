@@ -41,25 +41,41 @@ def slug(text: str, seen: dict) -> str:
     return s if n == 0 else f"{s}-{n}"
 
 
+DROPPED: list = []  # links left as plain text, reported as warnings
+
+
 def link_target(href: str, src: str) -> str | None:
     """Where a link in the Markdown at src should go on the site, or None to drop the link (keep the text)."""
     href = href.strip()
-    if re.match(r"^(https|mailto):", href):
+    # A backslash, whitespace or control character can make a browser read a link differently from
+    # how it looks here (a backslash counts as a slash), so such a link is never kept.
+    if re.search(r"[\\\s\x00-\x1f\x7f]", href):
+        DROPPED.append((src, href))
+        return None
+    if re.match(r"^(https://|mailto:)", href, re.I):
         return href
     if re.match(r"^[a-z][a-z0-9+.-]*:", href, re.I):  # any other scheme (javascript:, data:, http:) is not linked
+        DROPPED.append((src, href))
         return None
     if href.startswith("#"):
         return href
     path, _, frag = href.partition("#")
-    if path.startswith("/"):
-        full = path.lstrip("/")
-    else:
-        full = os.path.normpath(os.path.join(os.path.dirname(src), path)).replace(os.sep, "/")
-        if full.startswith(".."):
-            return None
+    base = "" if path.startswith("/") else os.path.dirname(src)
+    full = os.path.normpath(os.path.join(base, path.lstrip("/"))).replace(os.sep, "/")
+    if full.startswith("..") or full.startswith("/"):
+        DROPPED.append((src, href))
+        return None
+    frag = f"#{frag}" if frag else ""
     if full in RENDERED:
-        return RENDERED[full] + (f"#{frag}" if frag else "")
-    return "/" + full + (f"#{frag}" if frag else "")
+        return RENDERED[full] + frag
+    on_disk = os.path.join(HOME, full)
+    if os.path.isdir(on_disk):
+        # a folder the site serves only if it has a page; otherwise its README
+        if os.path.isfile(os.path.join(on_disk, "index.html")):
+            return "/" + full.rstrip("/") + "/" + frag
+        if os.path.isfile(os.path.join(on_disk, "README.md")):
+            return "/" + full.rstrip("/") + "/README.md" + frag
+    return "/" + full + frag
 
 
 def inline(text: str, src: str) -> str:
@@ -78,8 +94,9 @@ def inline(text: str, src: str) -> str:
     text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", keep_link, text)
     text = re.sub(r"<(https://[^>\s]+)>", lambda m: keep_link(re.match(r"(.*)\x02(.*)", m.group(1) + "\x02"
                                                                         + m.group(1))), text)
-    text = html.escape(text, quote=False)
-    text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
+    # Entities the Markdown writes (&lt;) are shown as the characters they stand for, then escaped once.
+    text = html.escape(html.unescape(text), quote=False)
+    text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"<em>\1</em>", text)
     text = re.sub(r"(?<![\w_])_([^_\n]+)_(?![\w_])", r"<em>\1</em>", text)
 
@@ -99,7 +116,8 @@ def inline(text: str, src: str) -> str:
 
 def render(md: str, src: str) -> tuple[str, list]:
     """(body HTML, table of contents [(level, id, text)])."""
-    lines = md.replace("\r\n", "\n").split("\n")
+    # \x00-\x02 are the renderer's own placeholders; a document cannot use them.
+    lines = re.sub(r"[\x00-\x02]", "", md.replace("\r\n", "\n")).split("\n")
     out, toc, seen = [], [], {}
     i, para = 0, []
     list_stack = []  # (indent, tag)
@@ -118,7 +136,8 @@ def render(md: str, src: str) -> tuple[str, list]:
         fence = re.match(r"^(\s*)(`{3,}|~{3,})(.*)$", line)
         if fence:
             flush_para()
-            close_lists()
+            if not (list_stack and len(fence.group(1)) > list_stack[-1][0]):  # a fence indented under an item stays in it
+                close_lists()
             mark, body = fence.group(2), []
             i += 1
             while i < len(lines) and not lines[i].strip().startswith(mark):
@@ -127,7 +146,7 @@ def render(md: str, src: str) -> tuple[str, list]:
             out.append("<pre><code>" + html.escape("\n".join(body), quote=False) + "</code></pre>")
             i += 1
             continue
-        h = re.match(r"^(#{1,6})\s+(.*?)\s*#*\s*$", line)
+        h = re.match(r"^(#{1,6})\s+(.*?)(?:\s+#+)?\s*$", line)
         if h:
             flush_para()
             close_lists()
@@ -207,7 +226,8 @@ def render(md: str, src: str) -> tuple[str, list]:
                 ind = len(nxt) - len(nxt.lstrip())
                 if not (nxt.strip() and (re.match(r"^\s*([-*+]|\d+[.)])\s+", nxt) or ind > list_stack[0][0])):
                     close_lists()
-                elif not re.match(r"^\s*([-*+]|\d+[.)])\s+", nxt) and ind > list_stack[-1][0]:
+                elif not re.match(r"^\s*([-*+]|\d+[.)])\s+", nxt) and ind > list_stack[-1][0] \
+                        and not nxt.lstrip().startswith(("```", "~~~")):
                     # an indented paragraph inside the current item
                     block = []
                     i = j
@@ -316,9 +336,43 @@ def main():
         with open(path, "w", encoding="utf-8") as fh:
             fh.write(text)
         print(f"wrote {out}")
+    for where, href in sorted(set(DROPPED)):
+        print(f"{where}: link {href!r} is shown as plain text (only https, mailto and links within the repository are kept)")
+        bad += check
+    if check:
+        for problem in broken_links():
+            print(problem)
+            bad += 1
     if check and not bad:
-        print(f"ok: {len(DOCS)} rendered pages match their Markdown")
+        print(f"ok: {len(DOCS)} rendered pages match their Markdown, and every link in them resolves")
     return 1 if bad else 0
+
+
+def broken_links() -> list:
+    """Every link within the site from a rendered page must reach a file in the repository, and an anchor on it."""
+    pages = {out: open(os.path.join(HOME, out), encoding="utf-8").read() for _, out, _, _ in DOCS}
+    by_url = {url: out for _, out, _, url in DOCS}
+    ids = {out: set(re.findall(r'\sid="([^"]+)"', text)) for out, text in pages.items()}
+    problems = []
+    for out, text in pages.items():
+        for href in re.findall(r'<a href="([^"]+)"', text):
+            href = html.unescape(href)
+            if href.startswith(("https://", "mailto:")):
+                continue
+            path, _, frag = href.partition("#")
+            if not path:
+                target = out
+            elif path in by_url:
+                target = by_url[path]
+            else:
+                rel = path.lstrip("/")
+                target = rel + "index.html" if rel.endswith("/") or not rel else rel
+                if not os.path.isfile(os.path.join(HOME, target)):
+                    problems.append(f"{out}: link {href} reaches nothing in the repository")
+                    continue
+            if frag and target in ids and frag not in ids[target]:
+                problems.append(f"{out}: link {href} names an anchor {target} does not have")
+    return problems
 
 
 if __name__ == "__main__":

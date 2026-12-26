@@ -14,8 +14,9 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
   - `/examples/*.html`
 
   Each page has a table of contents, linkable headings, the site's look, dark mode and print styles. The Markdown stays the source: tools and agents read it, it is what is versioned, and each page links back to it. `tools/render_docs.py` renders the pages with the standard library only.
-- **The renderer cannot inject markup.** It escapes everything it does not render. It keeps only https and mailto links, and links within the repository. Links to rendered documents point to their pages.
-- **Self-test gate 25** (`tools/selftest_docs.py`) checks that every page is exactly what its Markdown renders to, and that hostile text, unsafe links and raw HTML stay inert. It then breaks the renderer four ways, each of which must be caught.
+- **The renderer cannot inject markup.** It escapes everything it does not render, in every place text can appear: paragraphs, list items, quotes, tables, headings and link labels. It keeps only https and mailto links, and links within the repository. A link with a backslash, a space or a control character is never kept, because a browser can read it as pointing elsewhere. Links to rendered documents point to their pages, and a link to a folder with no page points to its README.
+- **Every link on the pages is checked.** `--check` fails if a page no longer matches its Markdown, if a link within the site reaches no file or names an anchor that does not exist, or if the Markdown holds a link the renderer would drop.
+- **Self-test gate 25** (`tools/selftest_docs.py`) checks that every page is exactly what its Markdown renders to, and that hostile text, unsafe links and raw HTML stay inert. It then breaks the renderer ten ways, each of which must be caught.
 - **Home page links go to the readable pages.** The links to the spec, the adoption guide and the changelog now open the new pages.
 - **Labels no longer look like buttons.** The small labels on the six cards ("Open spec", now "Open standard · CC BY 4.0", and the rest) had a boxed style that made them look like buttons. They are now plain captions.
 

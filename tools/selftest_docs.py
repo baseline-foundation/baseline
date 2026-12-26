@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import importlib.util
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -55,6 +56,35 @@ def rules_hold(R) -> list[str]:
     n = r("- one\n  - two\n- three")
     if n.count("<ul>") != 2 or n.count("</ul>") != 2:
         bad.append("a nested list is not nested")
+    hostile = "<script>x</script><img src=x onerror=y>"
+    for where, md in (("a list item", f"- {hostile}"), ("a nested list item", f"- a\n  - {hostile}"),
+                      ("a blockquote", f"> {hostile}"), ("a table header", f"| {hostile} | b |\n|---|---|\n| c | d |"),
+                      ("a table cell", f"| a | b |\n|---|---|\n| {hostile} | d |"), ("a heading", f"## {hostile}"),
+                      ("a link label", f"[{hostile}](https://example.org)"), ("an item's second paragraph",
+                                                                            f"- a\n\n  {hostile}"),
+                      ("an entity", "&lt;script&gt;x&lt;/script&gt;")):
+        if re.search(r"<(script|img)", r(md)):
+            bad.append(f"raw HTML in {where} becomes markup")
+    for href in ('https://example.org/"onmouseover="x', "https://example.org/'x"):
+        a = re.search(r'<a href="([^"]*)"', r(f"[q]({href})"))
+        if a and ('"' in a.group(1) or "onmouseover=" in r(f"[q]({href})").replace("&quot;onmouseover=", "")):
+            bad.append(f"a quote in a link breaks out of its href: {href}")
+    for href in ("/\\evil.example", "\\\\evil.example/x", "HTTP://example.org", "/../../etc/passwd", "a b"):
+        if "href" in r(f"[x]({href})"):
+            bad.append(f"a link to {href!r} is kept")
+    if '<a href="HTTPS://example.org">' not in r("[x](HTTPS://example.org)"):
+        bad.append("an upper-case https link is lost")
+    if "&lt;time&gt;" not in r("at &lt;time&gt; here") or "&amp;lt;" in r("at &lt;time&gt; here"):
+        bad.append("an entity in the Markdown is escaped twice")
+    if "<strong>bold <em>em</em> x</strong>" not in r("**bold *em* x**"):
+        bad.append("emphasis inside bold is lost")
+    if not r("## C#").startswith('<h2 id="c">C#<'):
+        bad.append("a heading ending in # loses it")
+    f = r("1. one\n\n   ```\n   <b>code</b>\n   ```\n2. two")
+    if "<pre><code>" not in f or f.count("<ol>") != 1 or "&lt;b&gt;" not in f:
+        bad.append("a code block inside a list item is not kept in the item")
+    if "\x00" in r("a \x001\x00 b") or "\x01" in r("a \x011\x01 b"):
+        bad.append("the renderer's placeholders can be written in a document")
     h = R.render("## A\n## A\n### b", "x.md")
     if [x[1] for x in h[1]] != ["a", "a-1", "b"]:
         bad.append("headings do not get unique ids for the contents")
@@ -76,10 +106,17 @@ for src, out, _, url in R.DOCS:
 
 SRC = open(os.path.join(HOME, "tools", "render_docs.py"), encoding="utf-8").read()
 MUTATIONS = [
-    ("text is not escaped", "    text = html.escape(text, quote=False)\n", ""),
+    ("text is not escaped", "    text = html.escape(html.unescape(text), quote=False)\n", "    text = html.unescape(text)\n"),
     ("any link scheme is kept", '    if re.match(r"^[a-z][a-z0-9+.-]*:", href, re.I):', "    if False:"),
-    ("links may climb out of the repository", '        if full.startswith(".."):\n            return None',
-     '        if False:\n            return None'),
+    ("links may climb out of the repository", '    if full.startswith("..") or full.startswith("/"):', "    if False:"),
+    ("blockquotes are not escaped", '            inner, _ = render("\\n".join(body), src)', '            inner = "\\n".join(body)'),
+    ("a link's href is not escaped", '        return f\'<a href="{html.escape(target, quote=True)}">{label_html}</a>\'',
+     '        return f\'<a href="{target}">{label_html}</a>\''),
+    ("backslashes are allowed in links", 'if re.search(r"[\\\\\\s\\x00-\\x1f\\x7f]", href):', "if False:"),
+    ("list items are not escaped", '            out.append(inline(" ".join(text), src))', '            out.append(" ".join(text))'),
+    ("table headers are not escaped", '[f"<th>{inline(c, src)}</th>" for c in head]', '[f"<th>{c}</th>" for c in head]'),
+    ("headings are not escaped", "level, text = len(h.group(1)), inline(h.group(2), src)",
+     "level, text = len(h.group(1)), h.group(2)"),
     ("code blocks are not escaped", '            out.append("<pre><code>" + html.escape("\\n".join(body), quote=False)',
      '            out.append("<pre><code>" + ("\\n".join(body))'),
 ]
