@@ -1,9 +1,9 @@
 {
   "system-security-plan": {
-    "uuid": "3751c187-da6f-535f-a7e0-1d1f8cd86254",
+    "uuid": "5b6c3397-027c-5093-8306-2fdfdd876cf2",
     "metadata": {
       "title": "acme-api \u2014 system security plan (Baseline-generated)",
-      "last-modified": "2026-12-26T13:08:04+00:00",
+      "last-modified": "2026-12-26T13:26:26+00:00",
       "version": "0.8.0",
       "oscal-version": "1.2.3",
       "roles": [
@@ -6114,12 +6114,6 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "MAP 2.2",
-              "class": "nist_ai_rmf"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC8.1",
               "class": "soc2_tsc"
             }
@@ -6180,12 +6174,6 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "MAP 2.2",
-              "class": "nist_ai_rmf"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC8.1",
               "class": "soc2_tsc"
             }
@@ -6206,12 +6194,6 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "A.5.17",
               "class": "iso_27001_2022"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "A.4.5",
-              "class": "iso_42001"
             },
             {
               "name": "framework-reference",
@@ -6282,12 +6264,6 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "A.4.5",
-              "class": "iso_42001"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "A.10.3",
               "class": "iso_42001"
             },
@@ -6350,12 +6326,6 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "A.5.17",
               "class": "iso_27001_2022"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "A.4.5",
-              "class": "iso_42001"
             },
             {
               "name": "framework-reference",
@@ -6462,12 +6432,6 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "MANAGE 2.2",
-              "class": "nist_ai_rmf"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC7.1",
               "class": "soc2_tsc"
             },
@@ -6529,12 +6493,6 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "MEASURE 2.7",
-              "class": "nist_ai_rmf"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "MANAGE 2.2",
               "class": "nist_ai_rmf"
             },
             {
@@ -6606,12 +6564,6 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "MANAGE 2.2",
-              "class": "nist_ai_rmf"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC7.1",
               "class": "soc2_tsc"
             },
@@ -6660,6 +6612,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.6.2.8",
+              "class": "iso_42001"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AU-2",
               "class": "nist_800_53_r5"
             },
@@ -6674,12 +6632,6 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SI-4",
               "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "MEASURE 2.6",
-              "class": "nist_ai_rmf"
             },
             {
               "name": "framework-reference",
@@ -6732,6 +6684,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.6.2.8",
+              "class": "iso_42001"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AU-2",
               "class": "nist_800_53_r5"
             },
@@ -6746,12 +6704,6 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SI-4",
               "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "MEASURE 2.6",
-              "class": "nist_ai_rmf"
             },
             {
               "name": "framework-reference",
@@ -6804,6 +6756,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.6.2.8",
+              "class": "iso_42001"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AU-2",
               "class": "nist_800_53_r5"
             },
@@ -6818,12 +6776,6 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SI-4",
               "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "MEASURE 2.6",
-              "class": "nist_ai_rmf"
             },
             {
               "name": "framework-reference",
@@ -7056,12 +7008,6 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "MAP 1.5",
-              "class": "nist_ai_rmf"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC6.8",
               "class": "soc2_tsc"
             },
@@ -7117,12 +7063,6 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "GOVERN 1.5",
-              "class": "nist_ai_rmf"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "MAP 1.5",
               "class": "nist_ai_rmf"
             },
             {
@@ -7194,12 +7134,6 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "MEASURE 3.3",
-              "class": "nist_ai_rmf"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC7.4",
               "class": "soc2_tsc"
             },
@@ -7261,12 +7195,6 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "MANAGE 4.3",
-              "class": "nist_ai_rmf"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "MEASURE 3.3",
               "class": "nist_ai_rmf"
             },
             {
@@ -7387,6 +7315,12 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "GOVERN 1.7",
+              "class": "nist_ai_rmf"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "GOVERN 1.2",
               "class": "nist_ai_rmf"
             },
             {
@@ -7518,6 +7452,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "GOVERN 1.2",
+              "class": "nist_ai_rmf"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC1.1",
               "class": "soc2_tsc"
             },
@@ -7578,12 +7518,6 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "A.6.2.8",
-              "class": "iso_42001"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "A.4.3",
               "class": "iso_42001"
             },
@@ -7621,12 +7555,6 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "MEASURE 2.2",
-              "class": "nist_ai_rmf"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "GOVERN 1.2",
               "class": "nist_ai_rmf"
             },
             {
@@ -7686,12 +7614,6 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "A.6.2.8",
-              "class": "iso_42001"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "A.4.3",
               "class": "iso_42001"
             },
@@ -7729,12 +7651,6 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "MEASURE 2.2",
-              "class": "nist_ai_rmf"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "GOVERN 1.2",
               "class": "nist_ai_rmf"
             },
             {

@@ -1,9 +1,9 @@
 {
   "assessment-plan": {
-    "uuid": "62d7e49a-83ed-5872-a28d-d2339b43d567",
+    "uuid": "0b1c1be4-b633-5a1c-9706-46a9312fdd0f",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-26T13:08:04+00:00",
+      "last-modified": "2026-12-26T13:26:26+00:00",
       "version": "0.8.0",
       "oscal-version": "1.2.3"
     },
@@ -185,7 +185,7 @@
         {
           "uuid": "b58d37d1-6a92-5471-b866-36a0aabd90ef",
           "title": "Concerns about AI systems can be raised safely and are handled",
-          "description": "Can anyone who works with or is affected by the organization's AI systems raise a concern about them (for example a harmful output, misuse or a policy breach) through a known channel, without fear of reprisal, and is each concern recorded, looked into and answered?",
+          "description": "Can anyone who works with or is affected by the organization's AI systems raise a concern about them (for example a harmful output, misuse or a policy breach) through a known channel, without fear of reprisal, and is each concern recorded, looked into and answered, with a way for end users to appeal a decision the system made about them?",
           "props": [
             {
               "name": "method",
@@ -205,7 +205,7 @@
             {
               "uuid": "67c756fc-6ed5-5125-a4fe-ab7004be68bb",
               "title": "Obtain attestation",
-              "description": "Can anyone who works with or is affected by the organization's AI systems raise a concern about them (for example a harmful output, misuse or a policy breach) through a known channel, without fear of reprisal, and is each concern recorded, looked into and answered?"
+              "description": "Can anyone who works with or is affected by the organization's AI systems raise a concern about them (for example a harmful output, misuse or a policy breach) through a known channel, without fear of reprisal, and is each concern recorded, looked into and answered, with a way for end users to appeal a decision the system made about them?"
             }
           ]
         },
@@ -307,7 +307,7 @@
         {
           "uuid": "cfc7e66e-75b7-5ebb-a7e2-d95b279c7a14",
           "title": "The metrics for each AI system are chosen, reviewed, and assessed independently",
-          "description": "For each AI system, are the methods and metrics for measuring its risks and trustworthiness chosen and documented (with the ones not measured, and why), is their suitability reviewed, and are they assessed by people who did not build the system?",
+          "description": "For each AI system, are the methods, metrics and test, evaluation, verification and validation tools for measuring its risks and trustworthiness chosen and documented (with the ones not measured, and why), are their suitability, and the effectiveness of the controls already in place, reviewed regularly, and are they assessed by people who did not build the system?",
           "props": [
             {
               "name": "method",
@@ -327,14 +327,14 @@
             {
               "uuid": "4932f6ef-ba83-5c58-9f8f-110f5ccce832",
               "title": "Obtain attestation",
-              "description": "For each AI system, are the methods and metrics for measuring its risks and trustworthiness chosen and documented (with the ones not measured, and why), is their suitability reviewed, and are they assessed by people who did not build the system?"
+              "description": "For each AI system, are the methods, metrics and test, evaluation, verification and validation tools for measuring its risks and trustworthiness chosen and documented (with the ones not measured, and why), are their suitability, and the effectiveness of the controls already in place, reviewed regularly, and are they assessed by people who did not build the system?"
             }
           ]
         },
         {
           "uuid": "c726a5df-b518-574f-b239-fbf2dc44ddf8",
           "title": "Each AI system's evaluation results are recorded and current",
-          "description": "Within the last twelve months, or since its last substantial change, has each AI system been evaluated against its metrics, with the results recorded, for the characteristics that apply to it: performance in conditions like its use, validity and reliability, safety, security and resilience, transparency and accountability, explainability, privacy, fairness and bias, and environmental impact, with the test sets and conditions documented?",
+          "description": "Within the last twelve months, or since its last substantial change, has each AI system been evaluated against its metrics, with the results recorded, for the characteristics that apply to it: performance in conditions like its use, validity and reliability, safety, security and resilience, transparency and accountability, explainability and interpretability of its outputs in their context, privacy, fairness and bias, and environmental impact, with the limits of how far its results generalize beyond the conditions tested, with the test sets and conditions documented?",
           "props": [
             {
               "name": "method",
@@ -354,7 +354,7 @@
             {
               "uuid": "3a6d5119-b02b-51f3-8696-65ffa7d5507f",
               "title": "Obtain attestation",
-              "description": "Within the last twelve months, or since its last substantial change, has each AI system been evaluated against its metrics, with the results recorded, for the characteristics that apply to it: performance in conditions like its use, validity and reliability, safety, security and resilience, transparency and accountability, explainability, privacy, fairness and bias, and environmental impact, with the test sets and conditions documented?"
+              "description": "Within the last twelve months, or since its last substantial change, has each AI system been evaluated against its metrics, with the results recorded, for the characteristics that apply to it: performance in conditions like its use, validity and reliability, safety, security and resilience, transparency and accountability, explainability and interpretability of its outputs in their context, privacy, fairness and bias, and environmental impact, with the limits of how far its results generalize beyond the conditions tested, with the test sets and conditions documented?"
             }
           ]
         },
@@ -388,7 +388,7 @@
         {
           "uuid": "5fdd86b0-8708-553d-aad7-613ddb764063",
           "title": "Each AI system's purpose, context and impacts are assessed and recorded",
-          "description": "For each AI system, is there a recorded assessment, made before it is used and again when it changes substantially, of its intended purpose and business value, the context it is used in (with people from the relevant disciplines involved), the requirements it must meet, its benefits and the costs of its errors, the limits of its intended use, and the likelihood and size of its impacts on individuals, groups and society, with the people affected or their representatives consulted where that is appropriate?",
+          "description": "For each AI system, is there a recorded assessment, made before it is used and again when it changes substantially, of its intended purpose and business value, the context it is used in (with people from the relevant disciplines involved), the requirements it must meet, its benefits and the costs of its errors, the limits of its intended use, and the likelihood and size of its impacts on individuals, groups and society, with the people affected or their representatives consulted where that is appropriate, and that engagement kept up while the system is in use?",
           "props": [
             {
               "name": "method",
@@ -408,7 +408,7 @@
             {
               "uuid": "5d3ef9d1-32a5-5b36-a648-df501f9cc08a",
               "title": "Obtain attestation",
-              "description": "For each AI system, is there a recorded assessment, made before it is used and again when it changes substantially, of its intended purpose and business value, the context it is used in (with people from the relevant disciplines involved), the requirements it must meet, its benefits and the costs of its errors, the limits of its intended use, and the likelihood and size of its impacts on individuals, groups and society, with the people affected or their representatives consulted where that is appropriate?"
+              "description": "For each AI system, is there a recorded assessment, made before it is used and again when it changes substantially, of its intended purpose and business value, the context it is used in (with people from the relevant disciplines involved), the requirements it must meet, its benefits and the costs of its errors, the limits of its intended use, and the likelihood and size of its impacts on individuals, groups and society, with the people affected or their representatives consulted where that is appropriate, and that engagement kept up while the system is in use?"
             }
           ]
         },
@@ -547,7 +547,7 @@
         {
           "uuid": "f7b68d1c-8a82-5cb8-8a44-928b2e617c15",
           "title": "AI systems are monitored in use, and findings and feedback lead to change",
-          "description": "Are each AI system's risks, including new and unforeseen ones, tracked while it is in use, is feedback from users and affected people gathered and assessed against the metrics, and do these lead to recorded improvements?",
+          "description": "Are each AI system's functioning and behaviour monitored while it is in use, and its risks tracked, including new and unforeseen ones and those that are hard to measure or have no metric yet (with how they are handled), is feedback from users, affected people and experts in the field where it is used gathered and assessed against the metrics, with those people consulted on whether the measures are right, and do these lead to recorded improvements that keep the system delivering the value it was built for?",
           "props": [
             {
               "name": "method",
@@ -567,14 +567,14 @@
             {
               "uuid": "e8d1a52a-7692-53f8-9642-9e35cdb1a703",
               "title": "Obtain attestation",
-              "description": "Are each AI system's risks, including new and unforeseen ones, tracked while it is in use, is feedback from users and affected people gathered and assessed against the metrics, and do these lead to recorded improvements?"
+              "description": "Are each AI system's functioning and behaviour monitored while it is in use, and its risks tracked, including new and unforeseen ones and those that are hard to measure or have no metric yet (with how they are handled), is feedback from users, affected people and experts in the field where it is used gathered and assessed against the metrics, with those people consulted on whether the measures are right, and do these lead to recorded improvements that keep the system delivering the value it was built for?"
             }
           ]
         },
         {
           "uuid": "2e51de7a-804b-5dd2-aad9-3e78b9a08c85",
           "title": "Human oversight of each AI system is defined, staffed and supported",
-          "description": "Are the roles and responsibilities for overseeing each AI system defined (who reviews its outputs, who can override or stop it, and when), are the people in those roles proficient for it, are decisions about it taken by people with a range of relevant backgrounds, and do the organization's practices encourage raising problems, testing and sharing information about incidents?",
+          "description": "Are the roles and responsibilities for overseeing each AI system defined (who reviews its outputs, who can override or stop it, and when), are the people in those roles, and the other human resources the system needs, identified and proficient for it, are decisions about it taken by people with a range of relevant backgrounds, and do the organization's practices encourage raising problems, testing and sharing information about incidents?",
           "props": [
             {
               "name": "method",
@@ -594,14 +594,14 @@
             {
               "uuid": "ac50adfd-8ec6-559a-a67c-3b65ff168809",
               "title": "Obtain attestation",
-              "description": "Are the roles and responsibilities for overseeing each AI system defined (who reviews its outputs, who can override or stop it, and when), are the people in those roles proficient for it, are decisions about it taken by people with a range of relevant backgrounds, and do the organization's practices encourage raising problems, testing and sharing information about incidents?"
+              "description": "Are the roles and responsibilities for overseeing each AI system defined (who reviews its outputs, who can override or stop it, and when), are the people in those roles, and the other human resources the system needs, identified and proficient for it, are decisions about it taken by people with a range of relevant backgrounds, and do the organization's practices encourage raising problems, testing and sharing information about incidents?"
             }
           ]
         },
         {
           "uuid": "62d0058c-cdd3-5a6c-aa34-49900449f51d",
           "title": "The AI policy is reviewed, and sets risk tolerance, objectives and decommissioning",
-          "description": "Is the AI policy reviewed at planned intervals and when things change; does the AI risk management it sets out follow the organization's stated risk tolerance and stay transparent; are objectives for the responsible use of AI systems set; and are there processes for decommissioning AI systems safely?",
+          "description": "Is the AI policy reviewed at planned intervals and when things change; are the legal and regulatory requirements involving AI understood and documented, and the characteristics of trustworthy AI built into the policy and practices; does the AI risk management it sets out follow the organization's stated risk tolerance and stay transparent; are objectives for the responsible use of AI systems set; and are there processes for decommissioning AI systems safely?",
           "props": [
             {
               "name": "method",
@@ -621,7 +621,7 @@
             {
               "uuid": "72fceba8-2783-57d2-9984-b2ebf2084d8c",
               "title": "Obtain attestation",
-              "description": "Is the AI policy reviewed at planned intervals and when things change; does the AI risk management it sets out follow the organization's stated risk tolerance and stay transparent; are objectives for the responsible use of AI systems set; and are there processes for decommissioning AI systems safely?"
+              "description": "Is the AI policy reviewed at planned intervals and when things change; are the legal and regulatory requirements involving AI understood and documented, and the characteristics of trustworthy AI built into the policy and practices; does the AI risk management it sets out follow the organization's stated risk tolerance and stay transparent; are objectives for the responsible use of AI systems set; and are there processes for decommissioning AI systems safely?"
             }
           ],
           "related-controls": {
@@ -642,7 +642,7 @@
         {
           "uuid": "bf72bd02-3fb1-5db0-abdf-c32a3f8ddd7c",
           "title": "Each AI risk has a decided treatment, a decision-maker, and its residual risk recorded",
-          "description": "Has a named member of the organization's leadership taken the decision on whether each AI system should be used, given its assessed risks; are its risks ranked and each given a treatment (with responses ready for the highest), are the risks that remain after treatment documented and accepted by that person, and are the teams that build and run it documenting and sharing the risks they find?",
+          "description": "Has a named member of the organization's leadership taken the decision on whether each AI system should be used, given its assessed risks; is the organization's tolerance for AI risk determined, are its risks ranked against it and each given a treatment (with responses ready for the highest), are the risks that remain after treatment documented and accepted by that person, and are the teams that build and run it documenting and sharing the risks they find?",
           "props": [
             {
               "name": "method",
@@ -662,7 +662,7 @@
             {
               "uuid": "aaf9ae2b-e265-5a21-b703-6346a393f5d0",
               "title": "Obtain attestation",
-              "description": "Has a named member of the organization's leadership taken the decision on whether each AI system should be used, given its assessed risks; are its risks ranked and each given a treatment (with responses ready for the highest), are the risks that remain after treatment documented and accepted by that person, and are the teams that build and run it documenting and sharing the risks they find?"
+              "description": "Has a named member of the organization's leadership taken the decision on whether each AI system should be used, given its assessed risks; is the organization's tolerance for AI risk determined, are its risks ranked against it and each given a treatment (with responses ready for the highest), are the risks that remain after treatment documented and accepted by that person, and are the teams that build and run it documenting and sharing the risks they find?"
             }
           ]
         },
@@ -710,7 +710,7 @@
         {
           "uuid": "60bed893-1535-5bb9-8abd-bea15ab7a81f",
           "title": "Risks from third-party AI components and pre-trained models are controlled",
-          "description": "For each third-party AI component or pre-trained model the organization uses, are the internal controls for its risks identified and documented, and is the component monitored in use as part of the organization's regular monitoring?",
+          "description": "For each third-party AI component or pre-trained model the organization uses, are the internal controls for its risks identified and documented, is the component monitored in use as part of the organization's regular monitoring, and is there a contingency for its failure or for an incident at its supplier?",
           "props": [
             {
               "name": "method",
@@ -730,7 +730,7 @@
             {
               "uuid": "5ec03b60-b432-50a7-aa06-ded228dcf413",
               "title": "Obtain attestation",
-              "description": "For each third-party AI component or pre-trained model the organization uses, are the internal controls for its risks identified and documented, and is the component monitored in use as part of the organization's regular monitoring?"
+              "description": "For each third-party AI component or pre-trained model the organization uses, are the internal controls for its risks identified and documented, is the component monitored in use as part of the organization's regular monitoring, and is there a contingency for its failure or for an incident at its supplier?"
             }
           ],
           "related-controls": {
@@ -792,7 +792,7 @@
         {
           "uuid": "dd948ae6-382b-5c3f-ac3c-80fd4df613d6",
           "title": "Users, customers and interested parties are told what they need about AI systems",
-          "description": "Are the people who use each AI system given documentation of what it is for, how to use it, its limits and how to report problems; are interested parties given the information about it that they need; and are the organization's commitments to its customers about AI (in contracts or published terms) known and met?",
+          "description": "Are the people who use each AI system given documentation of what it is for, how to use it, the limits of its knowledge and where human oversight applies, and how to report problems; are interested parties given the information about it that they need; and are the organization's commitments to its customers about AI (in contracts or published terms) known and met?",
           "props": [
             {
               "name": "method",
@@ -812,7 +812,7 @@
             {
               "uuid": "561f4f84-fce5-54d7-831f-88a1d87b2e32",
               "title": "Obtain attestation",
-              "description": "Are the people who use each AI system given documentation of what it is for, how to use it, its limits and how to report problems; are interested parties given the information about it that they need; and are the organization's commitments to its customers about AI (in contracts or published terms) known and met?"
+              "description": "Are the people who use each AI system given documentation of what it is for, how to use it, the limits of its knowledge and where human oversight applies, and how to report problems; are interested parties given the information about it that they need; and are the organization's commitments to its customers about AI (in contracts or published terms) known and met?"
             }
           ]
         },
