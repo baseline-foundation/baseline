@@ -392,7 +392,13 @@ open(os.path.join(d42e, "x"), "w").write("x\n")
 # --- the record: a requirement its facts rule out is not applicable, never an exception --------------
 _na = {std: {d["id"]: d.get("why", "") for d in f["detail"] if d["state"] == "not-applicable"}
        for std, f in ART["applicability"]["frameworks"].items()}
-_ruled = lambda std, r: r in _na.get(std, {}) or r.split("(")[0] in _na.get(std, {})
+_aliases = {std: f.get("aliases") or {} for std, f in json.load(open(os.path.join(
+    HOME, "catalog", "requirements.json"), encoding="utf-8"))["frameworks"].items()}
+
+
+def _ruled(std, r):
+    r = _aliases.get(std, {}).get(r, r)
+    return (r.split("(")[0] if std == "nist_800_53_r5" else r) in _na.get(std, {})
 ok("every requirement the facts rule out reads Not applicable in the record's per-standard results, with the reason",
    all(e["status_detail"] == "not-applicable" and e.get("not_applicable_because")
        for std, b in ART["standards"].items() for r, e in b["references"].items() if _ruled(std, r))
