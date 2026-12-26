@@ -1,9 +1,9 @@
 {
   "assessment-plan": {
-    "uuid": "52bb864f-0df7-5bc5-b0d5-ff633f2f7711",
+    "uuid": "b5d8bfc3-86fa-5981-8eb8-c7c6586d8af4",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-26T18:26:42+00:00",
+      "last-modified": "2026-12-26T18:59:53+00:00",
       "version": "0.11.0",
       "oscal-version": "1.2.3"
     },
@@ -136,7 +136,7 @@
         {
           "uuid": "07a7ed46-0d73-5d60-af15-491b356add58",
           "title": "Account management is automated, and accounts are disabled when they should be",
-          "description": "Are accounts managed with automated support; are temporary and emergency accounts removed or disabled automatically after a set time; are accounts disabled when they expire, are no longer associated with a user or function, break policy, or go unused for a set time; are account creation, change, enabling, disabling and removal audited automatically; are users logged out after a set time of inactivity or when expected; and are the accounts of people found to pose significant risk disabled promptly?",
+          "description": "Are accounts managed with automated support; are temporary and emergency accounts removed or disabled automatically after a set time; are accounts disabled when they expire, are no longer associated with a user or function, break policy, or go unused for a set time; are account creation, change, enabling, disabling and removal audited automatically; are users required to log out when a set period of inactivity is expected (for example at the end of the day or when leaving their workstation); and are the accounts of people found to pose significant risk disabled promptly?",
           "props": [
             {
               "name": "method",
@@ -156,7 +156,7 @@
             {
               "uuid": "66bab085-b380-533c-81ae-c7faa4774155",
               "title": "Obtain attestation",
-              "description": "Are accounts managed with automated support; are temporary and emergency accounts removed or disabled automatically after a set time; are accounts disabled when they expire, are no longer associated with a user or function, break policy, or go unused for a set time; are account creation, change, enabling, disabling and removal audited automatically; are users logged out after a set time of inactivity or when expected; and are the accounts of people found to pose significant risk disabled promptly?"
+              "description": "Are accounts managed with automated support; are temporary and emergency accounts removed or disabled automatically after a set time; are accounts disabled when they expire, are no longer associated with a user or function, break policy, or go unused for a set time; are account creation, change, enabling, disabling and removal audited automatically; are users required to log out when a set period of inactivity is expected (for example at the end of the day or when leaving their workstation); and are the accounts of people found to pose significant risk disabled promptly?"
             }
           ],
           "related-controls": {
@@ -719,9 +719,6 @@
                   },
                   {
                     "control-id": "sa-15"
-                  },
-                  {
-                    "control-id": "ia-5.2"
                   }
                 ]
               }
@@ -1807,9 +1804,6 @@
                     "control-id": "sc-39"
                   },
                   {
-                    "control-id": "sc-7.3"
-                  },
-                  {
                     "control-id": "sc-7.5"
                   }
                 ]
@@ -2288,7 +2282,7 @@
         {
           "uuid": "d9bdd253-fe9e-5be1-acef-a13b831e1096",
           "title": "The continuity plan is coordinated, identifies critical assets, and covers alternate sites and telecommunications",
-          "description": "Is the continuity plan developed and tested in coordination with the plans it depends on (incident response, recovery, supplier and facility plans); does it plan to resume essential functions within a set time and identify the critical assets that support them; are problems reaching alternate storage and processing sites in a wide-area disruption identified, with actions planned; do agreements give priority of service at the alternate processing site and from telecommunications providers; and are single points of failure in telecommunications avoided?",
+          "description": "Is the continuity plan developed and tested in coordination with the plans it depends on (incident response, recovery, supplier and facility plans); does it plan to resume essential functions within a set time and identify the critical assets that support them; are problems reaching alternate storage and processing sites in a wide-area disruption identified, with actions planned; do agreements give priority of service at the alternate processing site and from telecommunications providers, with Telecommunications Service Priority requested where a common carrier provides the service; and are single points of failure in telecommunications avoided?",
           "props": [
             {
               "name": "method",
@@ -2308,7 +2302,7 @@
             {
               "uuid": "9ec9f28d-5ccf-5321-95a7-53478919068a",
               "title": "Obtain attestation",
-              "description": "Is the continuity plan developed and tested in coordination with the plans it depends on (incident response, recovery, supplier and facility plans); does it plan to resume essential functions within a set time and identify the critical assets that support them; are problems reaching alternate storage and processing sites in a wide-area disruption identified, with actions planned; do agreements give priority of service at the alternate processing site and from telecommunications providers; and are single points of failure in telecommunications avoided?"
+              "description": "Is the continuity plan developed and tested in coordination with the plans it depends on (incident response, recovery, supplier and facility plans); does it plan to resume essential functions within a set time and identify the critical assets that support them; are problems reaching alternate storage and processing sites in a wide-area disruption identified, with actions planned; do agreements give priority of service at the alternate processing site and from telecommunications providers, with Telecommunications Service Priority requested where a common carrier provides the service; and are single points of failure in telecommunications avoided?"
             }
           ],
           "related-controls": {
@@ -2973,6 +2967,9 @@
                   },
                   {
                     "control-id": "ac-19.5"
+                  },
+                  {
+                    "control-id": "ac-11.1"
                   }
                 ]
               }
@@ -3089,9 +3086,74 @@
           }
         },
         {
+          "uuid": "af8ce46c-bbd7-508c-b8cd-4abf3d89d8f3",
+          "title": "Outside authenticators meet the required assurance level and federation follows defined profiles",
+          "description": "Does the system accept only outside authenticators that meet the assurance level it requires (for example under NIST SP 800-63), with a list of those accepted kept current, and does its federation with outside identity providers conform to the identity management profiles it names (for example SAML or OpenID Connect profiles)?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-external-authenticators"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "637a07fd-33aa-574b-886c-7ee3fbfb386b",
+              "title": "Obtain attestation",
+              "description": "Does the system accept only outside authenticators that meet the assurance level it requires (for example under NIST SP 800-63), with a list of those accepted kept current, and does its federation with outside identity providers conform to the identity management profiles it names (for example SAML or OpenID Connect profiles)?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ia-2.1"
+                  },
+                  {
+                    "control-id": "ia-2.2"
+                  },
+                  {
+                    "control-id": "ia-2.8"
+                  },
+                  {
+                    "control-id": "ia-2.12"
+                  },
+                  {
+                    "control-id": "ia-8.1"
+                  },
+                  {
+                    "control-id": "sa-4.10"
+                  },
+                  {
+                    "control-id": "ia-8.2"
+                  },
+                  {
+                    "control-id": "ia-8.4"
+                  },
+                  {
+                    "control-id": "ia-5.1"
+                  },
+                  {
+                    "control-id": "ia-5.2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "cbf374ed-e577-5b0d-a7e2-f55ba770c0d8",
-          "title": "Each external connection has a managed interface and traffic policy, split tunneling is prevented, and named traffic goes through authenticated proxies",
-          "description": "Does each external telecommunications service reach the system through its own managed interface, with a traffic flow policy, the confidentiality and integrity of what it carries protected, and exceptions documented, reviewed and removed when no longer needed; are remote devices prevented from splitting traffic between the system and other networks; and is the traffic the organization names routed through authenticated proxy servers at managed interfaces?",
+          "title": "External connections are few and managed, each service has a traffic policy, split tunneling is prevented, and named traffic goes through authenticated proxies",
+          "description": "Is the number of external network connections to the system limited, with each listed; does each external telecommunications service reach the system through its own managed interface, with a traffic flow policy, the confidentiality and integrity of what it carries protected, exceptions documented, reviewed and removed when no longer needed, unauthorized exchange of control-plane traffic with external networks prevented, information published so remote networks can detect unauthorized control-plane traffic from the system, and unauthorized control-plane traffic from external networks filtered; are remote devices prevented from splitting traffic between the system and other networks; and is the traffic the organization names routed through authenticated proxy servers at managed interfaces?",
           "props": [
             {
               "name": "method",
@@ -3111,7 +3173,7 @@
             {
               "uuid": "54614118-fda4-5f6b-918d-351080653a62",
               "title": "Obtain attestation",
-              "description": "Does each external telecommunications service reach the system through its own managed interface, with a traffic flow policy, the confidentiality and integrity of what it carries protected, and exceptions documented, reviewed and removed when no longer needed; are remote devices prevented from splitting traffic between the system and other networks; and is the traffic the organization names routed through authenticated proxy servers at managed interfaces?"
+              "description": "Is the number of external network connections to the system limited, with each listed; does each external telecommunications service reach the system through its own managed interface, with a traffic flow policy, the confidentiality and integrity of what it carries protected, exceptions documented, reviewed and removed when no longer needed, unauthorized exchange of control-plane traffic with external networks prevented, information published so remote networks can detect unauthorized control-plane traffic from the system, and unauthorized control-plane traffic from external networks filtered; are remote devices prevented from splitting traffic between the system and other networks; and is the traffic the organization names routed through authenticated proxy servers at managed interfaces?"
             }
           ],
           "related-controls": {
@@ -3126,6 +3188,9 @@
                   },
                   {
                     "control-id": "sc-7.8"
+                  },
+                  {
+                    "control-id": "sc-7.3"
                   }
                 ]
               }
@@ -3223,12 +3288,6 @@
                 "include-controls": [
                   {
                     "control-id": "ia-8"
-                  },
-                  {
-                    "control-id": "ia-8.2"
-                  },
-                  {
-                    "control-id": "ia-8.4"
                   }
                 ]
               }
@@ -3413,9 +3472,6 @@
                     "control-id": "ia-4"
                   },
                   {
-                    "control-id": "ia-5.1"
-                  },
-                  {
                     "control-id": "ia-5.6"
                   }
                 ]
@@ -3426,7 +3482,7 @@
         {
           "uuid": "3ec91f05-d52a-521b-a551-9fae3b14d0b8",
           "title": "Identity evidence is required, validated and confirmed, and each person's status is identified",
-          "description": "Before an account is given, is evidence of identity required, and is that evidence validated and verified; is the person's address confirmed by sending a registration code or notice to it; and is each person's status (for example contractor or employee) identified in how they are named or recorded?",
+          "description": "Before an account is given, is evidence of identity required, and is that evidence validated and verified; is the person's address confirmed by sending a registration code or notice to it through a channel separate from the registration (out of band); and is each person's status (for example contractor or employee) identified in how they are named or recorded?",
           "props": [
             {
               "name": "method",
@@ -3446,7 +3502,7 @@
             {
               "uuid": "77d82fdc-10c8-509e-928c-89f1633aeecd",
               "title": "Obtain attestation",
-              "description": "Before an account is given, is evidence of identity required, and is that evidence validated and verified; is the person's address confirmed by sending a registration code or notice to it; and is each person's status (for example contractor or employee) identified in how they are named or recorded?"
+              "description": "Before an account is given, is evidence of identity required, and is that evidence validated and verified; is the person's address confirmed by sending a registration code or notice to it through a channel separate from the registration (out of band); and is each person's status (for example contractor or employee) identified in how they are named or recorded?"
             }
           ],
           "related-controls": {
@@ -4843,6 +4899,9 @@
                   },
                   {
                     "control-id": "ac-19.5"
+                  },
+                  {
+                    "control-id": "ac-11.1"
                   }
                 ]
               }
@@ -4896,6 +4955,18 @@
                   },
                   {
                     "control-id": "sa-4.10"
+                  },
+                  {
+                    "control-id": "ia-8.2"
+                  },
+                  {
+                    "control-id": "ia-8.4"
+                  },
+                  {
+                    "control-id": "ia-5.1"
+                  },
+                  {
+                    "control-id": "ia-5.2"
                   }
                 ]
               }
@@ -5040,6 +5111,68 @@
                   },
                   {
                     "control-id": "sa-15"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "c507122c-3b5f-5726-8580-cfce2093136b",
+          "title": "Password authentication follows current rules",
+          "description": "Where passwords are used, is a list of commonly used, expected or compromised passwords kept current and checked against when a password is set; are passwords sent only over protected channels and stored only salted and hashed; is a new password required when an account is recovered; are long passphrases allowed, including spaces and all printable characters; are automated tools used to help people choose strong passwords; and are any further composition and lifetime rules the organization sets enforced?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-password-authentication"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "c3e5e242-fb7e-5711-b867-248f85dd2521",
+              "title": "Obtain attestation",
+              "description": "Where passwords are used, is a list of commonly used, expected or compromised passwords kept current and checked against when a password is set; are passwords sent only over protected channels and stored only salted and hashed; is a new password required when an account is recovered; are long passphrases allowed, including spaces and all printable characters; are automated tools used to help people choose strong passwords; and are any further composition and lifetime rules the organization sets enforced?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ia-2.1"
+                  },
+                  {
+                    "control-id": "ia-2.2"
+                  },
+                  {
+                    "control-id": "ia-2.8"
+                  },
+                  {
+                    "control-id": "ia-2.12"
+                  },
+                  {
+                    "control-id": "ia-8.1"
+                  },
+                  {
+                    "control-id": "sa-4.10"
+                  },
+                  {
+                    "control-id": "ia-8.2"
+                  },
+                  {
+                    "control-id": "ia-8.4"
+                  },
+                  {
+                    "control-id": "ia-5.1"
                   },
                   {
                     "control-id": "ia-5.2"
@@ -5442,10 +5575,31 @@
               {
                 "include-controls": [
                   {
-                    "control-id": "ia-5"
+                    "control-id": "ia-2.1"
                   },
                   {
-                    "control-id": "sa-15"
+                    "control-id": "ia-2.2"
+                  },
+                  {
+                    "control-id": "ia-2.8"
+                  },
+                  {
+                    "control-id": "ia-2.12"
+                  },
+                  {
+                    "control-id": "ia-8.1"
+                  },
+                  {
+                    "control-id": "sa-4.10"
+                  },
+                  {
+                    "control-id": "ia-8.2"
+                  },
+                  {
+                    "control-id": "ia-8.4"
+                  },
+                  {
+                    "control-id": "ia-5.1"
                   },
                   {
                     "control-id": "ia-5.2"
@@ -5984,6 +6138,18 @@
                   },
                   {
                     "control-id": "sa-4.10"
+                  },
+                  {
+                    "control-id": "ia-8.2"
+                  },
+                  {
+                    "control-id": "ia-8.4"
+                  },
+                  {
+                    "control-id": "ia-5.1"
+                  },
+                  {
+                    "control-id": "ia-5.2"
                   }
                 ]
               }
@@ -6362,9 +6528,6 @@
                     "control-id": "sc-39"
                   },
                   {
-                    "control-id": "sc-7.3"
-                  },
-                  {
                     "control-id": "sc-7.5"
                   },
                   {
@@ -6380,9 +6543,6 @@
                     "control-id": "sc-10"
                   },
                   {
-                    "control-id": "ac-11.1"
-                  },
-                  {
                     "control-id": "ac-7"
                   },
                   {
@@ -6396,9 +6556,6 @@
                   },
                   {
                     "control-id": "ia-4"
-                  },
-                  {
-                    "control-id": "ia-5.1"
                   },
                   {
                     "control-id": "ia-5.6"
@@ -6483,12 +6640,6 @@
                   },
                   {
                     "control-id": "ia-8"
-                  },
-                  {
-                    "control-id": "ia-8.2"
-                  },
-                  {
-                    "control-id": "ia-8.4"
                   },
                   {
                     "control-id": "ac-4"
@@ -6613,9 +6764,6 @@
                   },
                   {
                     "control-id": "sc-10"
-                  },
-                  {
-                    "control-id": "ac-11.1"
                   }
                 ]
               }
@@ -6957,7 +7105,7 @@
         {
           "uuid": "bc4d7ce8-cd88-5559-8a5a-250da49b511a",
           "title": "Supply chain risks are assessed, and critical components are identified",
-          "description": "Are the supply chain risks of the system's components and services assessed, and the assessment updated when they change; and is a criticality analysis done to identify the system's critical components and functions, with developers involved where they build them?",
+          "description": "Are the supply chain risks of the system's components and services assessed, and the assessment updated when they change; and is the developer of the system or its components required to do a criticality analysis, at the life-cycle decision points and to the level of rigor the organization sets, to identify the critical components and functions?",
           "props": [
             {
               "name": "method",
@@ -6977,7 +7125,7 @@
             {
               "uuid": "21d06110-e139-5cb2-9377-d8c3c9f0e839",
               "title": "Obtain attestation",
-              "description": "Are the supply chain risks of the system's components and services assessed, and the assessment updated when they change; and is a criticality analysis done to identify the system's critical components and functions, with developers involved where they build them?"
+              "description": "Are the supply chain risks of the system's components and services assessed, and the assessment updated when they change; and is the developer of the system or its components required to do a criticality analysis, at the life-cycle decision points and to the level of rigor the organization sets, to identify the critical components and functions?"
             }
           ],
           "related-controls": {
@@ -7294,8 +7442,8 @@
         },
         {
           "uuid": "166cacb4-5bf8-5e15-8ce0-806c213dca10",
-          "title": "Wireless access is authenticated and encrypted or turned off, and mobile devices are fully encrypted",
-          "description": "Is wireless access protected by authentication of users and devices and by encryption; are wireless networking capabilities embedded in components disabled where they are not intended for use; and is the information on mobile devices protected by full-device or container encryption?",
+          "title": "Wireless access is authenticated and encrypted or turned off, mobile devices are fully encrypted, and locked screens are concealed",
+          "description": "Is wireless access protected by authentication of users and devices and by encryption; are wireless networking capabilities embedded in components disabled where they are not intended for use; is the information on mobile devices protected by full-device or container encryption; and when a device locks, does the lock hide what was on the screen behind a publicly viewable image?",
           "props": [
             {
               "name": "method",
@@ -7315,7 +7463,7 @@
             {
               "uuid": "ace848ec-0783-5326-a97f-4cd29d75dfb9",
               "title": "Obtain attestation",
-              "description": "Is wireless access protected by authentication of users and devices and by encryption; are wireless networking capabilities embedded in components disabled where they are not intended for use; and is the information on mobile devices protected by full-device or container encryption?"
+              "description": "Is wireless access protected by authentication of users and devices and by encryption; are wireless networking capabilities embedded in components disabled where they are not intended for use; is the information on mobile devices protected by full-device or container encryption; and when a device locks, does the lock hide what was on the screen behind a publicly viewable image?"
             }
           ],
           "related-controls": {
@@ -7357,6 +7505,9 @@
                   },
                   {
                     "control-id": "ac-19.5"
+                  },
+                  {
+                    "control-id": "ac-11.1"
                   }
                 ]
               }

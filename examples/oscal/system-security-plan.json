@@ -1,9 +1,9 @@
 {
   "system-security-plan": {
-    "uuid": "78a3e379-8e2a-55b4-9c57-def35ccfd73f",
+    "uuid": "8f7dabbd-3c52-53d0-9d5a-d0e920b2b766",
     "metadata": {
       "title": "acme-api \u2014 system security plan (Baseline-generated)",
-      "last-modified": "2026-12-26T18:26:42+00:00",
+      "last-modified": "2026-12-26T18:59:53+00:00",
       "version": "0.11.0",
       "oscal-version": "1.2.3",
       "roles": [
@@ -3584,6 +3584,30 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(4)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC6.1",
               "class": "soc2_tsc"
             },
@@ -3672,6 +3696,30 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SA-4(10)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(4)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(2)",
               "class": "nist_800_53_r5"
             },
             {
@@ -3770,6 +3818,30 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(4)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC6.1",
               "class": "soc2_tsc"
             },
@@ -3858,6 +3930,30 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SA-4(10)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(4)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(2)",
               "class": "nist_800_53_r5"
             },
             {
@@ -3956,6 +4052,30 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(4)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC6.1",
               "class": "soc2_tsc"
             },
@@ -4049,6 +4169,30 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(4)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC6.1",
               "class": "soc2_tsc"
             },
@@ -4072,6 +4216,474 @@
             {
               "component-uuid": "27ffdc24-8da0-519d-8177-5cb3305f42f2",
               "uuid": "8f483361-8b95-537f-9a95-d47089924037",
+              "description": "All human access to the AWS account and to the code host requires WebAuthn or TOTP. The identity provider enforces this at the organization level; there is no local-password path to production. Break-glass credentials are held offline and their use pages the security lead."
+            }
+          ]
+        },
+        {
+          "uuid": "4e806fbf-d2d4-5311-99c0-52591154a29b",
+          "control-id": "ia-8.2",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-IA-01"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.312(d)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.5",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.03",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-2(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-2(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-2(8)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-2(12)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SA-4(10)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(4)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CC6.1",
+              "class": "soc2_tsc"
+            },
+            {
+              "name": "implementation-status",
+              "value": "implemented"
+            }
+          ],
+          "remarks": "All human access to the AWS account and to the code host requires WebAuthn or TOTP. The identity provider enforces this at the organization level; there is no local-password path to production. Break-glass credentials are held offline and their use pages the security lead.",
+          "responsible-roles": [
+            {
+              "role-id": "security-lead"
+            }
+          ],
+          "by-components": [
+            {
+              "component-uuid": "3c924e87-ece1-58ef-8b94-e694cfcfc9fd",
+              "uuid": "0813520c-e133-5542-9d9c-d3c1bbc9c59a",
+              "description": "All human access to the AWS account and to the code host requires WebAuthn or TOTP. The identity provider enforces this at the organization level; there is no local-password path to production. Break-glass credentials are held offline and their use pages the security lead."
+            },
+            {
+              "component-uuid": "27ffdc24-8da0-519d-8177-5cb3305f42f2",
+              "uuid": "dacd5bf8-9193-51eb-bea2-de9c5b0966ae",
+              "description": "All human access to the AWS account and to the code host requires WebAuthn or TOTP. The identity provider enforces this at the organization level; there is no local-password path to production. Break-glass credentials are held offline and their use pages the security lead."
+            }
+          ]
+        },
+        {
+          "uuid": "2a60e3e6-5af9-5f42-b5de-2fc53cf4b134",
+          "control-id": "ia-8.4",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-IA-01"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.312(d)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.5",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.03",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-2(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-2(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-2(8)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-2(12)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SA-4(10)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(4)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CC6.1",
+              "class": "soc2_tsc"
+            },
+            {
+              "name": "implementation-status",
+              "value": "implemented"
+            }
+          ],
+          "remarks": "All human access to the AWS account and to the code host requires WebAuthn or TOTP. The identity provider enforces this at the organization level; there is no local-password path to production. Break-glass credentials are held offline and their use pages the security lead.",
+          "responsible-roles": [
+            {
+              "role-id": "security-lead"
+            }
+          ],
+          "by-components": [
+            {
+              "component-uuid": "3c924e87-ece1-58ef-8b94-e694cfcfc9fd",
+              "uuid": "e9ee2ba5-dbad-5153-96f3-7a73f777bba6",
+              "description": "All human access to the AWS account and to the code host requires WebAuthn or TOTP. The identity provider enforces this at the organization level; there is no local-password path to production. Break-glass credentials are held offline and their use pages the security lead."
+            },
+            {
+              "component-uuid": "27ffdc24-8da0-519d-8177-5cb3305f42f2",
+              "uuid": "0ea68f55-6a1d-5e52-90e3-4b567c9ffa73",
+              "description": "All human access to the AWS account and to the code host requires WebAuthn or TOTP. The identity provider enforces this at the organization level; there is no local-password path to production. Break-glass credentials are held offline and their use pages the security lead."
+            }
+          ]
+        },
+        {
+          "uuid": "c9800c7d-88b8-50e9-9b83-113bcef3d233",
+          "control-id": "ia-5.1",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-IA-01"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.312(d)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.5",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.03",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-2(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-2(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-2(8)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-2(12)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SA-4(10)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(4)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CC6.1",
+              "class": "soc2_tsc"
+            },
+            {
+              "name": "implementation-status",
+              "value": "implemented"
+            }
+          ],
+          "remarks": "All human access to the AWS account and to the code host requires WebAuthn or TOTP. The identity provider enforces this at the organization level; there is no local-password path to production. Break-glass credentials are held offline and their use pages the security lead.",
+          "responsible-roles": [
+            {
+              "role-id": "security-lead"
+            }
+          ],
+          "by-components": [
+            {
+              "component-uuid": "3c924e87-ece1-58ef-8b94-e694cfcfc9fd",
+              "uuid": "c3fb72d9-e632-50ef-856e-d7fa7269cb4e",
+              "description": "All human access to the AWS account and to the code host requires WebAuthn or TOTP. The identity provider enforces this at the organization level; there is no local-password path to production. Break-glass credentials are held offline and their use pages the security lead."
+            },
+            {
+              "component-uuid": "27ffdc24-8da0-519d-8177-5cb3305f42f2",
+              "uuid": "01a5a556-cb03-5e08-843d-3666babc7b26",
+              "description": "All human access to the AWS account and to the code host requires WebAuthn or TOTP. The identity provider enforces this at the organization level; there is no local-password path to production. Break-glass credentials are held offline and their use pages the security lead."
+            }
+          ]
+        },
+        {
+          "uuid": "8e01d583-707a-5ed8-a2e9-864f041b1c92",
+          "control-id": "ia-5.2",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-IA-01"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.312(d)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.5",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.05.03",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-2(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-2(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-2(8)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-2(12)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SA-4(10)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-8(4)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-5(2)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CC6.1",
+              "class": "soc2_tsc"
+            },
+            {
+              "name": "implementation-status",
+              "value": "implemented"
+            }
+          ],
+          "remarks": "All human access to the AWS account and to the code host requires WebAuthn or TOTP. The identity provider enforces this at the organization level; there is no local-password path to production. Break-glass credentials are held offline and their use pages the security lead.",
+          "responsible-roles": [
+            {
+              "role-id": "security-lead"
+            }
+          ],
+          "by-components": [
+            {
+              "component-uuid": "3c924e87-ece1-58ef-8b94-e694cfcfc9fd",
+              "uuid": "937767ce-93b7-5dc7-963e-446dfbc13684",
+              "description": "All human access to the AWS account and to the code host requires WebAuthn or TOTP. The identity provider enforces this at the organization level; there is no local-password path to production. Break-glass credentials are held offline and their use pages the security lead."
+            },
+            {
+              "component-uuid": "27ffdc24-8da0-519d-8177-5cb3305f42f2",
+              "uuid": "62d1e2cd-cb3d-5c34-a158-97dfc2ddca62",
               "description": "All human access to the AWS account and to the code host requires WebAuthn or TOTP. The identity provider enforces this at the organization level; there is no local-password path to production. Break-glass credentials are held offline and their use pages the security lead."
             }
           ]
@@ -4119,12 +4731,6 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SA-15",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-5(2)",
               "class": "nist_800_53_r5"
             },
             {
@@ -4205,12 +4811,6 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-5(2)",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC6.1",
               "class": "soc2_tsc"
             },
@@ -4234,87 +4834,6 @@
             {
               "component-uuid": "27ffdc24-8da0-519d-8177-5cb3305f42f2",
               "uuid": "f5415360-d3ed-5d27-b748-eac024f37af7",
-              "description": "Secrets are held in AWS Secrets Manager and injected at task start. A pre-commit hook and a CI check reject candidate secrets in tracked files; the CI check is the authoritative one, since hooks can be bypassed."
-            }
-          ]
-        },
-        {
-          "uuid": "94c13404-1854-5a09-88ed-d8c69c886706",
-          "control-id": "ia-5.2",
-          "props": [
-            {
-              "name": "baseline-control",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "BL-IA-02"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "164.308(a)(5)(ii)(D)",
-              "class": "hipaa_security_rule"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "A.5.17",
-              "class": "iso_27001_2022"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "A.8.24",
-              "class": "iso_27001_2022"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "03.05.07",
-              "class": "nist_800_171_r3"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-5",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "SA-15",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-5(2)",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "CC6.1",
-              "class": "soc2_tsc"
-            },
-            {
-              "name": "implementation-status",
-              "value": "implemented"
-            }
-          ],
-          "remarks": "Secrets are held in AWS Secrets Manager and injected at task start. A pre-commit hook and a CI check reject candidate secrets in tracked files; the CI check is the authoritative one, since hooks can be bypassed.",
-          "responsible-roles": [
-            {
-              "role-id": "eng-manager"
-            }
-          ],
-          "by-components": [
-            {
-              "component-uuid": "3c924e87-ece1-58ef-8b94-e694cfcfc9fd",
-              "uuid": "08a93242-913d-56d0-9806-b71eaa5a1747",
-              "description": "Secrets are held in AWS Secrets Manager and injected at task start. A pre-commit hook and a CI check reject candidate secrets in tracked files; the CI check is the authoritative one, since hooks can be bypassed."
-            },
-            {
-              "component-uuid": "27ffdc24-8da0-519d-8177-5cb3305f42f2",
-              "uuid": "20153fa5-790f-53cd-b24b-a3df03e6ebcd",
               "description": "Secrets are held in AWS Secrets Manager and injected at task start. A pre-commit hook and a CI check reject candidate secrets in tracked files; the CI check is the authoritative one, since hooks can be bypassed."
             }
           ]
@@ -15275,12 +15794,6 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "SC-7(3)",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-7(5)",
               "class": "nist_800_53_r5"
             }
@@ -15360,12 +15873,6 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-39",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "SC-7(3)",
               "class": "nist_800_53_r5"
             },
             {
@@ -15455,12 +15962,6 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "SC-7(3)",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-7(5)",
               "class": "nist_800_53_r5"
             }
@@ -15540,102 +16041,6 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-39",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "SC-7(3)",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "SC-7(5)",
-              "class": "nist_800_53_r5"
-            }
-          ],
-          "remarks": "No implementation statement recorded for BL-SC-03 (No administrative interface is open to the internet, and workloads are isolated). The Baseline artifact records how it was tested, not how it is implemented."
-        },
-        {
-          "uuid": "58f629b3-bbf9-5de4-8a14-5cc1fe19f6f3",
-          "control-id": "sc-7.3",
-          "props": [
-            {
-              "name": "baseline-control",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "BL-SC-03"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "164.308(a)(4)(ii)(A)",
-              "class": "hipaa_security_rule"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "A.8.20",
-              "class": "iso_27001_2022"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "A.8.21",
-              "class": "iso_27001_2022"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "A.8.22",
-              "class": "iso_27001_2022"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "03.13.01",
-              "class": "nist_800_171_r3"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "03.13.04",
-              "class": "nist_800_171_r3"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "03.13.06",
-              "class": "nist_800_171_r3"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "SC-2",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "SC-4",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "SC-7",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "SC-39",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "SC-7(3)",
               "class": "nist_800_53_r5"
             },
             {
@@ -15725,12 +16130,6 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "SC-7(3)",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-7(5)",
               "class": "nist_800_53_r5"
             }
@@ -15799,12 +16198,6 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-10",
               "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "AC-11(1)",
-              "class": "nist_800_53_r5"
             }
           ],
           "remarks": "No implementation statement recorded for BL-AC-06 (Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use). The Baseline artifact records how it was tested, not how it is implemented."
@@ -15870,12 +16263,6 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-10",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "AC-11(1)",
               "class": "nist_800_53_r5"
             }
           ],
@@ -15943,12 +16330,6 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-10",
               "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "AC-11(1)",
-              "class": "nist_800_53_r5"
             }
           ],
           "remarks": "No implementation statement recorded for BL-AC-06 (Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use). The Baseline artifact records how it was tested, not how it is implemented."
@@ -16014,84 +16395,6 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-10",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "AC-11(1)",
-              "class": "nist_800_53_r5"
-            }
-          ],
-          "remarks": "No implementation statement recorded for BL-AC-06 (Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use). The Baseline artifact records how it was tested, not how it is implemented."
-        },
-        {
-          "uuid": "50d3c26f-c726-5ab7-a379-b8370b66818e",
-          "control-id": "ac-11.1",
-          "props": [
-            {
-              "name": "baseline-control",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "BL-AC-06"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "164.312(a)(2)(iii)",
-              "class": "hipaa_security_rule"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "03.01.09",
-              "class": "nist_800_171_r3"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "03.01.10",
-              "class": "nist_800_171_r3"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "03.01.11",
-              "class": "nist_800_171_r3"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "03.13.09",
-              "class": "nist_800_171_r3"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "AC-8",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "AC-11",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "AC-12",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "SC-10",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "AC-11(1)",
               "class": "nist_800_53_r5"
             }
           ],
@@ -16337,12 +16640,6 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-5(1)",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "IA-5(6)",
               "class": "nist_800_53_r5"
             }
@@ -16409,84 +16706,6 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-5(1)",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-5(6)",
-              "class": "nist_800_53_r5"
-            }
-          ],
-          "remarks": "No implementation statement recorded for BL-IA-04 (Every person has their own account, and authenticators are managed). The Baseline artifact records how it was tested, not how it is implemented."
-        },
-        {
-          "uuid": "b5baa826-e77e-535b-b92b-2bf17ebd130b",
-          "control-id": "ia-5.1",
-          "props": [
-            {
-              "name": "baseline-control",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "BL-IA-04"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "164.312(a)(2)(i)",
-              "class": "hipaa_security_rule"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "03.05.01",
-              "class": "nist_800_171_r3"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "03.05.02",
-              "class": "nist_800_171_r3"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "03.05.05",
-              "class": "nist_800_171_r3"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "03.05.07",
-              "class": "nist_800_171_r3"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "03.05.12",
-              "class": "nist_800_171_r3"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-3",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-4",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-5(1)",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "IA-5(6)",
               "class": "nist_800_53_r5"
             }
@@ -16548,12 +16767,6 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "IA-4",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-5(1)",
               "class": "nist_800_53_r5"
             },
             {
@@ -17185,6 +17398,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-7(8)",
               "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-7(3)",
+              "class": "nist_800_53_r5"
             }
           ],
           "remarks": "No implementation statement recorded for BL-SC-09 (Connections to outside networks are controlled). The Baseline artifact records how it was tested, not how it is implemented."
@@ -17215,6 +17434,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-7(8)",
               "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-7(3)",
+              "class": "nist_800_53_r5"
             }
           ],
           "remarks": "No implementation statement recorded for BL-SC-09 (Connections to outside networks are controlled). The Baseline artifact records how it was tested, not how it is implemented."
@@ -17244,6 +17469,48 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-7(8)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-7(3)",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-SC-09 (Connections to outside networks are controlled). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "b6866748-383c-5df1-93df-62572251b31b",
+          "control-id": "sc-7.3",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-SC-09"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-7(4)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-7(7)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-7(8)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-7(3)",
               "class": "nist_800_53_r5"
             }
           ],
@@ -17826,78 +18093,6 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "IA-8",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-8(2)",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-8(4)",
-              "class": "nist_800_53_r5"
-            }
-          ],
-          "remarks": "No implementation statement recorded for BL-IA-05 (Users from outside the organization are identified and authenticated). The Baseline artifact records how it was tested, not how it is implemented."
-        },
-        {
-          "uuid": "03094396-16c8-54cd-9c12-22a3a0dc8c76",
-          "control-id": "ia-8.2",
-          "props": [
-            {
-              "name": "baseline-control",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "BL-IA-05"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-8",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-8(2)",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-8(4)",
-              "class": "nist_800_53_r5"
-            }
-          ],
-          "remarks": "No implementation statement recorded for BL-IA-05 (Users from outside the organization are identified and authenticated). The Baseline artifact records how it was tested, not how it is implemented."
-        },
-        {
-          "uuid": "852dfe58-fdd8-50d1-9029-d2f04796dd63",
-          "control-id": "ia-8.4",
-          "props": [
-            {
-              "name": "baseline-control",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "BL-IA-05"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-8",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-8(2)",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-8(4)",
               "class": "nist_800_53_r5"
             }
           ],
@@ -19003,6 +19198,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-19(5)",
               "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-11(1)",
+              "class": "nist_800_53_r5"
             }
           ],
           "remarks": "No implementation statement recorded for BL-MP-02 (The devices and media that hold the system's information are controlled). The Baseline artifact records how it was tested, not how it is implemented."
@@ -19194,6 +19395,12 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-19(5)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-11(1)",
               "class": "nist_800_53_r5"
             }
           ],
@@ -19387,6 +19594,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-19(5)",
               "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-11(1)",
+              "class": "nist_800_53_r5"
             }
           ],
           "remarks": "No implementation statement recorded for BL-MP-02 (The devices and media that hold the system's information are controlled). The Baseline artifact records how it was tested, not how it is implemented."
@@ -19578,6 +19791,12 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-19(5)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-11(1)",
               "class": "nist_800_53_r5"
             }
           ],
@@ -19771,6 +19990,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-19(5)",
               "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-11(1)",
+              "class": "nist_800_53_r5"
             }
           ],
           "remarks": "No implementation statement recorded for BL-MP-02 (The devices and media that hold the system's information are controlled). The Baseline artifact records how it was tested, not how it is implemented."
@@ -19962,6 +20187,12 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-19(5)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-11(1)",
               "class": "nist_800_53_r5"
             }
           ],
@@ -20155,6 +20386,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-19(5)",
               "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-11(1)",
+              "class": "nist_800_53_r5"
             }
           ],
           "remarks": "No implementation statement recorded for BL-MP-02 (The devices and media that hold the system's information are controlled). The Baseline artifact records how it was tested, not how it is implemented."
@@ -20346,6 +20583,12 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-19(5)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-11(1)",
               "class": "nist_800_53_r5"
             }
           ],
@@ -20539,6 +20782,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-19(5)",
               "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-11(1)",
+              "class": "nist_800_53_r5"
             }
           ],
           "remarks": "No implementation statement recorded for BL-MP-02 (The devices and media that hold the system's information are controlled). The Baseline artifact records how it was tested, not how it is implemented."
@@ -20730,6 +20979,12 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-19(5)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-11(1)",
               "class": "nist_800_53_r5"
             }
           ],
@@ -20923,6 +21178,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-19(5)",
               "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-11(1)",
+              "class": "nist_800_53_r5"
             }
           ],
           "remarks": "No implementation statement recorded for BL-MP-02 (The devices and media that hold the system's information are controlled). The Baseline artifact records how it was tested, not how it is implemented."
@@ -21114,6 +21375,210 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "AC-19(5)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-11(1)",
+              "class": "nist_800_53_r5"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-MP-02 (The devices and media that hold the system's information are controlled). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "09dd9e19-fc87-5e0f-8993-702e47b484af",
+          "control-id": "ac-11.1",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-MP-02"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.310(b)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.310(c)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.310(d)(1)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.310(d)(2)(iii)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.5.11",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.5.13",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.1",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.12",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.23",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.7.10",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.01.16",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.01.18",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.08.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.08.02",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.08.04",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.08.05",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.08.07",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.13.12",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-18",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-19",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CM-11",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "MP-2",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "MP-3",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "MP-4",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "MP-5",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "MP-7",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SC-15",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-18(1)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-18(3)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-19(5)",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-11(1)",
               "class": "nist_800_53_r5"
             }
           ],
