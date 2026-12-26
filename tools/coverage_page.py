@@ -212,7 +212,7 @@ only an accredited body certifies. Every number on this page is generated from t
 
 
 WORDS = {44: "Forty-four", 70: "seventy", 71: "seventy-one", 72: "seventy-two", 73: "seventy-three", 74: "seventy-four",
-         80: "eighty", 81: "eighty-one", 82: "eighty-two", 107: "a hundred and seven"}
+         80: "eighty", 81: "eighty-one", 82: "eighty-two", 107: "a hundred and seven", 108: "a hundred and eight", 109: "a hundred and nine"}
 
 
 def typed_counts(f: dict) -> list:

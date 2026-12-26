@@ -370,6 +370,28 @@ bad = {"requirement_overrides": [{"framework": "nist_800_53_r5", "id": "AU-5", "
 res = decided(bad, cat=GAP_CAT)
 ok("an override with a short reason is ignored and reported", state(res, "nist_800_53_r5", "AU-5")["state"] == "no-check-yet"
    and any("requirement_overrides" in x for x in res["problems"]))
+wireless = {"facts": {"network.wireless": {"value": True, "reason": "the office network the system is run from"}},
+            "requirement_overrides": [{"framework": "nist_800_53_r5", "id": "AC-18", "applies": False,
+                                       "reason": "every wireless network here is the landlord's, outside our control"}]}
+res = decided(wireless)
+ok("a base control ruled out by a person rules out its enhancements too, with the reason",
+   all(state(res, "nist_800_53_r5", r)["state"] == "not-applicable" and "AC-18 does not apply" in
+       (state(res, "nist_800_53_r5", r).get("why") or "") for r in ("AC-18(1)", "AC-18(3)")),
+   [state(res, "nist_800_53_r5", r) for r in ("AC-18(1)", "AC-18(3)")])
+wireless["requirement_overrides"].append({"framework": "nist_800_53_r5", "id": "AC-18(1)", "applies": True,
+                                          "reason": "we still require authenticated, encrypted wireless"})
+res = decided(wireless)
+ok("an enhancement said to apply under a base control said not to is reported",
+   any("AC-18(1)" in x and "base control" in x for x in res["problems"]))
+nowifi = decided({"facts": {"network.wireless": {"value": False, "reason": "the system is reached only by wire and cloud"},
+                            "endpoints.devices": {"value": True, "reason": "staff laptops reach the system"}}})
+ok("AC-18(3) applies without a wireless network, where devices with built-in wireless are managed",
+   state(nowifi, "nist_800_53_r5", "AC-18(3)")["state"] != "not-applicable"
+   and state(nowifi, "nist_800_53_r5", "AC-18(1)")["state"] == "not-applicable")
+_maps = APP.mapping(CAT["crosswalk"], CAT["requirements"]) if hasattr(APP, "mapping") else None
+ok("a base control is credited only with the controls that map it, not its enhancements' controls",
+   _maps is not None and "BL-IA-01" not in _maps["nist_800_53_r5"]["SA-4"]
+   and "BL-SC-09" not in _maps["nist_800_53_r5"]["SC-7"] and "BL-IA-01" in _maps["nist_800_53_r5"]["IA-2"])
 res = decided({"requirement_overrides": [{"framework": "nist_800_53_r5", "id": "XX-1", "applies": False,
                                           "reason": "a reason that is long enough here"}]})
 ok("an override of a requirement that does not exist is reported", any("XX-1" in x for x in res["problems"]))
@@ -679,6 +701,11 @@ MUTATIONS = [
      lambda m: any("decides no requirement" in x for x in m.check_catalogs(
          (lambda c: (c["applicability"]["rules"].append({"framework": "nist_800_53_r5", "ids": ["ZZ-1"], "when": "always"}), c)[1])(
              copy.deepcopy(m.load_catalogs(m.ROOT)))))),
+    ("a base control's override does not reach its enhancements", "applicability.py",
+     '            if ov is None and base_ov is not None and base_ov["applies"] is False:',
+     '            if False:',
+     lambda m: next(x for x in dec(m, wireless)["frameworks"]["nist_800_53_r5"]["detail"]
+                    if x["id"] == "AC-18(3)")["state"] == "not-applicable"),
     ("overrides need no reason", "applicability.py",
      "        if not isinstance(reason, str) or len(reason.strip()) < MIN_REASON:\n            problems.append(f\"{where}",
      "        if False:\n            problems.append(f\"{where}",

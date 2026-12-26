@@ -1,13 +1,13 @@
 {
   "id": "chk-external-connections",
-  "title": "Each external connection has a managed interface and traffic policy, split tunneling is prevented, and named traffic goes through authenticated proxies",
+  "title": "External connections are few and managed, each service has a traffic policy, split tunneling is prevented, and named traffic goes through authenticated proxies",
   "kind": "judgment",
   "controls": [
     "BL-SC-09"
   ],
-  "question": "Does each external telecommunications service reach the system through its own managed interface, with a traffic flow policy, the confidentiality and integrity of what it carries protected, and exceptions documented, reviewed and removed when no longer needed; are remote devices prevented from splitting traffic between the system and other networks; and is the traffic the organization names routed through authenticated proxy servers at managed interfaces?",
+  "question": "Is the number of external network connections to the system limited, with each listed; does each external telecommunications service reach the system through its own managed interface, with a traffic flow policy, the confidentiality and integrity of what it carries protected, exceptions documented, reviewed and removed when no longer needed, unauthorized exchange of control-plane traffic with external networks prevented, information published so remote networks can detect unauthorized control-plane traffic from the system, and unauthorized control-plane traffic from external networks filtered; are remote devices prevented from splitting traffic between the system and other networks; and is the traffic the organization names routed through authenticated proxy servers at managed interfaces?",
   "evidence": {
-    "expect": "The list of external connections with their managed interfaces and traffic flow policies, the exception reviews, the remote-device split tunneling configuration, and the proxy configuration.",
+    "expect": "The list of external connections with their managed interfaces and traffic flow policies, the exception reviews, the control-plane traffic protections, the remote-device split tunneling configuration, and the proxy configuration.",
     "cite": "record"
   },
   "attestation_path": "attestations/chk-external-connections.json"

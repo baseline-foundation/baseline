@@ -3,7 +3,7 @@
   "title": "Public-key authentication is validated and its private keys protected",
   "kind": "judgment",
   "controls": [
-    "BL-IA-02"
+    "BL-IA-01"
   ],
   "question": "Where public keys authenticate, are certificates validated by building a path to an accepted trust anchor and checking their status, is access to the private keys controlled, is each authenticated identity mapped to its account, and is revocation data available when the network is not?",
   "evidence": {

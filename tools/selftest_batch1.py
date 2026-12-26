@@ -361,6 +361,12 @@ expect("a mapping to a framework not listed", coverage(add_map("pci_dss_4", "1.1
 # takes 800-171 03.04.11 and 800-53 CM-12 out of BL-CM-05 and plans them for it again, giving the
 # mutations below a genuinely unmapped requirement to work on.
 GAP = {"nist_800_171_r3": "03.04.11", "nist_800_53_r5": "CM-12"}  # CM-12(1) is taken out with CM-12
+_cw18 = json.load(open(os.path.join(HOME, "catalog", "crosswalk.json"), encoding="utf-8"))
+_others = [c["id"] for c in _cw18["controls"] if c["id"] != "BL-CM-05" and any(
+    r == rid or r.startswith(rid + "(") for fw, rid in GAP.items() for r in c["maps"].get(fw, []))]
+if _others:
+    sys.exit(f"gate 18: {', '.join(_others)} also map the gap's requirements, so taking them out of BL-CM-05 "
+             f"no longer leaves a gap; pick others")
 
 
 def with_gap(fn=None):

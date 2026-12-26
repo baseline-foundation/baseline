@@ -140,7 +140,8 @@
    "control": "BL-SC-03",
    "what": "Outbound traffic from the system's servers, containers or functions is denied unless a rule allows it, or the provider restricts it; where egress cannot be controlled, record a deviation.",
    "serves": [
-    "800-171 03.13.06"
+    "800-171 03.13.06",
+    "800-53 SC-7(5)"
    ],
    "applies": "always",
    "test": {
@@ -167,8 +168,7 @@
    "what": "What the public reaches runs apart from internal components (its own subnet, account or service), and is reached only through managed interfaces.",
    "serves": [
     "800-53 SC-7",
-    "800-171 03.13.01",
-    "800-53 SC-7(3)"
+    "800-171 03.13.01"
    ],
    "applies": "web.endpoint",
    "test": {
@@ -277,8 +277,7 @@
    "what": "Minutes of inactivity after which the computers and phones used to reach the system or its data lock, hiding what was on the screen. Where it is set in several places, record the weakest value among them.",
    "serves": [
     "800-53 AC-11",
-    "800-171 03.01.10",
-    "800-53 AC-11(1)"
+    "800-171 03.01.10"
    ],
    "applies": "endpoints.devices",
    "test": {
@@ -508,8 +507,7 @@
    "control": "BL-IA-04",
    "what": "The shortest password accepted where passwords are used together with a second factor (0 if no passwords are used: passkeys, keys or single sign-on only). NIST SP 800-63B-4 asks for at least 8 here. Where it is set in several places, record the weakest value among them.",
    "serves": [
-    "800-171 03.05.07",
-    "800-53 IA-5(1)"
+    "800-171 03.05.07"
    ],
    "applies": "always",
    "test": {
@@ -537,8 +535,7 @@
    "control": "BL-IA-04",
    "what": "Passwords known to be compromised, common or expected are refused when set.",
    "serves": [
-    "800-171 03.05.07",
-    "800-53 IA-5(1)"
+    "800-171 03.05.07"
    ],
    "applies": "always",
    "test": {
@@ -1389,9 +1386,7 @@
    "control": "BL-IA-05",
    "what": "Outside identity providers and credentials the system accepts (social sign-in, a customer's single sign-on) are approved and listed.",
    "serves": [
-    "800-53 IA-8",
-    "800-53 IA-8(2)",
-    "800-53 IA-8(4)"
+    "800-53 IA-8"
    ],
    "applies": {
     "any": [

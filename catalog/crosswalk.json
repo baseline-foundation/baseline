@@ -118,7 +118,7 @@
     {
       "id": "BL-IA-01",
       "title": "Multi-factor authentication for privileged and remote access",
-      "intent": "Privileged and externally reachable access paths require more than one factor.",
+      "intent": "Privileged and externally reachable access paths require more than one factor. Authentication resists replay; outside authenticators are accepted only at the required assurance level and through defined federation profiles; password authentication meets current rules; and public-key authentication is validated.",
       "verifiability": "mixed",
       "maps": {
         "nist_800_53_r5": [
@@ -127,7 +127,11 @@
           "IA-2(8)",
           "IA-2(12)",
           "IA-8(1)",
-          "SA-4(10)"
+          "SA-4(10)",
+          "IA-8(2)",
+          "IA-8(4)",
+          "IA-5(1)",
+          "IA-5(2)"
         ],
         "nist_800_171_r3": [
           "03.05.03"
@@ -144,19 +148,21 @@
       },
       "checks": [
         "chk-mfa-enforced",
-        "chk-replay-resistant-authentication"
+        "chk-replay-resistant-authentication",
+        "chk-pki-authentication",
+        "chk-external-authenticators",
+        "chk-password-authentication"
       ]
     },
     {
       "id": "BL-IA-02",
       "title": "Secrets are not stored in source",
       "intent": "Credentials, keys and tokens are held in a secret store, never committed to the repository.",
-      "verifiability": "mixed",
+      "verifiability": "deterministic",
       "maps": {
         "nist_800_53_r5": [
           "IA-5",
-          "SA-15",
-          "IA-5(2)"
+          "SA-15"
         ],
         "nist_800_171_r3": [
           "03.05.07"
@@ -174,8 +180,7 @@
       },
       "checks": [
         "chk-no-secrets-in-repo",
-        "chk-ai-keys-not-in-source",
-        "chk-pki-authentication"
+        "chk-ai-keys-not-in-source"
       ]
     },
     {
@@ -1130,7 +1135,6 @@
           "SC-4",
           "SC-7",
           "SC-39",
-          "SC-7(3)",
           "SC-7(5)"
         ],
         "nist_800_171_r3": [
@@ -1162,8 +1166,7 @@
           "AC-8",
           "AC-11",
           "AC-12",
-          "SC-10",
-          "AC-11(1)"
+          "SC-10"
         ],
         "nist_800_171_r3": [
           "03.01.09",
@@ -1215,7 +1218,6 @@
         "nist_800_53_r5": [
           "IA-3",
           "IA-4",
-          "IA-5(1)",
           "IA-5(6)"
         ],
         "nist_800_171_r3": [
@@ -1355,13 +1357,14 @@
     {
       "id": "BL-SC-09",
       "title": "Connections to outside networks are controlled",
-      "intent": "Each external telecommunications service reaches the system through its own managed interface under a traffic flow policy, with exceptions reviewed and removed when no longer needed; remote devices cannot split their traffic between the system and other networks; and traffic the organization names is routed through authenticated proxies.",
+      "intent": "The system has few external connections, each listed and reached through a managed interface; each external telecommunications service has a traffic flow policy, with exceptions reviewed and removed when no longer needed and unauthorized control-plane traffic kept out; remote devices cannot split their traffic between the system and other networks; and traffic the organization names is routed through authenticated proxies.",
       "verifiability": "judgment",
       "maps": {
         "nist_800_53_r5": [
           "SC-7(4)",
           "SC-7(7)",
-          "SC-7(8)"
+          "SC-7(8)",
+          "SC-7(3)"
         ]
       },
       "checks": [
@@ -1513,9 +1516,7 @@
       "verifiability": "mixed",
       "maps": {
         "nist_800_53_r5": [
-          "IA-8",
-          "IA-8(2)",
-          "IA-8(4)"
+          "IA-8"
         ]
       },
       "checks": [
@@ -1721,7 +1722,8 @@
           "SC-15",
           "AC-18(1)",
           "AC-18(3)",
-          "AC-19(5)"
+          "AC-19(5)",
+          "AC-11(1)"
         ],
         "nist_800_171_r3": [
           "03.01.16",

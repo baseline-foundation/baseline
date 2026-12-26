@@ -171,8 +171,10 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>Security events were recorded, assessed and closed only on evidence</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-IR-02</code></td></tr>
 <tr><td><a href="/checks/chk-event-reporting-and-evidence.json"><code>chk-event-reporting-and-evidence</code></a></td>
 <td>Anyone can report a security event, and evidence is kept intact</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-IR-02</code></td></tr>
+<tr><td><a href="/checks/chk-external-authenticators.json"><code>chk-external-authenticators</code></a></td>
+<td>Outside authenticators meet the required assurance level and federation follows defined profiles</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-IA-01</code></td></tr>
 <tr><td><a href="/checks/chk-external-connections.json"><code>chk-external-connections</code></a></td>
-<td>Each external connection has a managed interface and traffic policy, split tunneling is prevented, and named traffic goes through authenticated proxies</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-SC-09</code></td></tr>
+<td>External connections are few and managed, each service has a traffic policy, split tunneling is prevented, and named traffic goes through authenticated proxies</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-SC-09</code></td></tr>
 <tr><td><a href="/checks/chk-external-systems-use.json"><code>chk-external-systems-use</code></a></td>
 <td>Use of outside systems and portable storage is limited, and outside services' functions, ports and protocols are known</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-SR-01</code></td></tr>
 <tr><td><a href="/checks/chk-external-users.json"><code>chk-external-users</code></a></td>
@@ -247,6 +249,8 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>Log review and monitoring are automated, correlated and alerting</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AU-02</code></td></tr>
 <tr><td><a href="/checks/chk-no-secrets-in-repo.json"><code>chk-no-secrets-in-repo</code></a></td>
 <td>No credentials, keys or tokens committed to the repository</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-IA-02</code></td></tr>
+<tr><td><a href="/checks/chk-password-authentication.json"><code>chk-password-authentication</code></a></td>
+<td>Password authentication follows current rules</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-IA-01</code></td></tr>
 <tr><td><a href="/checks/chk-personal-information-lifecycle.json"><code>chk-personal-information-lifecycle</code></a></td>
 <td>Personal information is collected only as needed, kept only as long as stated, and disposed of securely</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-PT-01</code></td></tr>
 <tr><td><a href="/checks/chk-personal-information-protected.json"><code>chk-personal-information-protected</code></a></td>
@@ -260,7 +264,7 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <tr><td><a href="/checks/chk-physical-provider.json"><code>chk-physical-provider</code></a></td>
 <td>Physical protection inherited from a provider is backed by its assurance</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-PE-01</code></td></tr>
 <tr><td><a href="/checks/chk-pki-authentication.json"><code>chk-pki-authentication</code></a></td>
-<td>Public-key authentication is validated and its private keys protected</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-IA-02</code></td></tr>
+<td>Public-key authentication is validated and its private keys protected</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-IA-01</code></td></tr>
 <tr><td><a href="/checks/chk-policy-approved.json"><code>chk-policy-approved</code></a></td>
 <td>Policy is current and approved by the accountable role</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-PL-01</code></td></tr>
 <tr><td><a href="/checks/chk-policy-coverage.json"><code>chk-policy-coverage</code></a></td>
@@ -336,13 +340,13 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <tr><td><a href="/checks/chk-vulnerability-scanning-scope.json"><code>chk-vulnerability-scanning-scope</code></a></td>
 <td>Scanning knows current vulnerabilities, reaches deep enough, and outsiders can report vulnerabilities</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-RA-01</code></td></tr>
 <tr><td><a href="/checks/chk-wireless-and-device-encryption.json"><code>chk-wireless-and-device-encryption</code></a></td>
-<td>Wireless access is authenticated and encrypted or turned off, and mobile devices are fully encrypted</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-MP-02</code></td></tr>
+<td>Wireless access is authenticated and encrypted or turned off, mobile devices are fully encrypted, and locked screens are concealed</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-MP-02</code></td></tr>
 </tbody></table>
 <p class="lede">Write your own against <a href="/schema/check.schema.json">check.schema.json</a>, then add the
 id to the controls it evidences in <a href="/catalog/crosswalk.json">crosswalk.json</a>. See
 <a href="/ADOPTING.md">ADOPTING.md</a>.</p>
 </div>
 <footer><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;width:100%">
-<span>151 checks · Protocol 0.5.1</span><span>Apache-2.0</span>
+<span>153 checks · Protocol 0.5.1</span><span>Apache-2.0</span>
 <span><a href="/.well-known/baseline.json">/.well-known/baseline.json</a></span></div></footer>
 </body></html>

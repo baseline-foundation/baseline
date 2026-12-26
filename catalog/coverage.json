@@ -145,7 +145,7 @@
     {
      "id": "AC-11(1)",
      "mapped_by": [
-      "BL-AC-06"
+      "BL-MP-02"
      ]
     },
     {
@@ -645,7 +645,6 @@
     {
      "id": "CP-6",
      "mapped_by": [
-      "BL-CP-02",
       "BL-CP-03"
      ]
     },
@@ -664,7 +663,6 @@
     {
      "id": "CP-7",
      "mapped_by": [
-      "BL-CP-02",
       "BL-CP-03"
      ]
     },
@@ -779,7 +777,6 @@
     {
      "id": "IA-4",
      "mapped_by": [
-      "BL-AC-01",
       "BL-IA-04"
      ]
     },
@@ -793,20 +790,19 @@
      "id": "IA-5",
      "mapped_by": [
       "BL-AI-03",
-      "BL-IA-02",
-      "BL-IA-04"
+      "BL-IA-02"
      ]
     },
     {
      "id": "IA-5(1)",
      "mapped_by": [
-      "BL-IA-04"
+      "BL-IA-01"
      ]
     },
     {
      "id": "IA-5(2)",
      "mapped_by": [
-      "BL-IA-02"
+      "BL-IA-01"
      ]
     },
     {
@@ -830,7 +826,6 @@
     {
      "id": "IA-8",
      "mapped_by": [
-      "BL-IA-01",
       "BL-IA-05"
      ]
     },
@@ -843,13 +838,13 @@
     {
      "id": "IA-8(2)",
      "mapped_by": [
-      "BL-IA-05"
+      "BL-IA-01"
      ]
     },
     {
      "id": "IA-8(4)",
      "mapped_by": [
-      "BL-IA-05"
+      "BL-IA-01"
      ]
     },
     {
@@ -1346,7 +1341,6 @@
     {
      "id": "SA-4",
      "mapped_by": [
-      "BL-IA-01",
       "BL-SR-02"
      ]
     },
@@ -1416,8 +1410,7 @@
     {
      "id": "SA-15",
      "mapped_by": [
-      "BL-IA-02",
-      "BL-RA-02"
+      "BL-IA-02"
      ]
     },
     {
@@ -1459,14 +1452,13 @@
     {
      "id": "SC-7",
      "mapped_by": [
-      "BL-SC-03",
-      "BL-SC-09"
+      "BL-SC-03"
      ]
     },
     {
      "id": "SC-7(3)",
      "mapped_by": [
-      "BL-SC-03"
+      "BL-SC-09"
      ]
     },
     {
@@ -1641,7 +1633,6 @@
     {
      "id": "SI-7",
      "mapped_by": [
-      "BL-IR-01",
       "BL-SI-03"
      ]
     },
@@ -1746,8 +1737,7 @@
     {
      "id": "SR-11",
      "mapped_by": [
-      "BL-SI-03",
-      "BL-SR-02"
+      "BL-SI-03"
      ]
     },
     {

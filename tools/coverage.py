@@ -114,6 +114,7 @@ def compute(crosswalk: dict, req: dict) -> tuple[dict, list[str]]:
             problems.append(f"{fw}: a requirement id is listed twice")
         aliases = spec.get("aliases") or {}
         mapped: dict[str, list[str]] = {}
+        via: dict[str, list[str]] = {}  # a base control mapped only through its enhancements
         for c in crosswalk["controls"]:
             for ref in c.get("maps", {}).get(fw, []):
                 target = aliases.get(ref, ref)
@@ -126,7 +127,9 @@ def compute(crosswalk: dict, req: dict) -> tuple[dict, list[str]]:
                     problems.append(f"{c['id']}: {fw} {ref} was withdrawn" + (f"; it was replaced by {into}" if into else ""))
                     continue
                 for u in units(fw, target):
-                    mapped.setdefault(u, []).append(c["id"])
+                    (mapped if u == target else via).setdefault(u, []).append(c["id"])
+        for k, v in via.items():
+            mapped.setdefault(k, v)
         rows, kinds = [], {"script": 0, "judgment": 0, "organizational": 0}
         n_counted = n_mapped = 0
         for e in entries:

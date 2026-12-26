@@ -1,0 +1,14 @@
+{
+  "id": "chk-external-authenticators",
+  "title": "Outside authenticators meet the required assurance level and federation follows defined profiles",
+  "kind": "judgment",
+  "controls": [
+    "BL-IA-01"
+  ],
+  "question": "Does the system accept only outside authenticators that meet the assurance level it requires (for example under NIST SP 800-63), with a list of those accepted kept current, and does its federation with outside identity providers conform to the identity management profiles it names (for example SAML or OpenID Connect profiles)?",
+  "evidence": {
+    "expect": "The list of accepted outside authenticators and the assurance level each meets, and the federation profiles in use with their configuration.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-external-authenticators.json"
+}
