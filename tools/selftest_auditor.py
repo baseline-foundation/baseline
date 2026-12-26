@@ -389,6 +389,20 @@ ok("...and an item serving only quality does not", r42["6.3"]["result"] == "Miss
 d42e = tempfile.mkdtemp(prefix="bl-gate22-42e-")
 open(os.path.join(d42e, "x"), "w").write("x\n")
 
+# --- the record: a requirement its facts rule out is not applicable, never an exception --------------
+_na = {std: {d["id"]: d.get("why", "") for d in f["detail"] if d["state"] == "not-applicable"}
+       for std, f in ART["applicability"]["frameworks"].items()}
+_ruled = lambda std, r: r in _na.get(std, {}) or r.split("(")[0] in _na.get(std, {})
+ok("every requirement the facts rule out reads Not applicable in the record's per-standard results, with the reason",
+   all(e["status_detail"] == "not-applicable" and e.get("not_applicable_because")
+       for std, b in ART["standards"].items() for r, e in b["references"].items() if _ruled(std, r))
+   and any(_ruled(std, r) for std, b in ART["standards"].items() for r in b["references"]))
+ok("...and no finding lists one among what it affects",
+   not [r for f in ART["findings"] for std, rs in f["affects"].items() for r in rs if _ruled(std, r)])
+ok("...and nothing else is marked not applicable that way",
+   all(_ruled(std, r) for std, b in ART["standards"].items() for r, e in b["references"].items()
+       if e.get("not_applicable_because")))
+
 # --- SOC 2: a controls matrix ------------------------------------------------------------------------
 SOC2_RESULT_START = {"satisfied": "Implemented", "exception": "Not fully implemented: see Exceptions",
                      "partial": "Not fully implemented: see Exceptions", "awaiting-attestation": "Awaiting",

@@ -26,7 +26,7 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
 - **Eight new judgment checks,** for 124 in all: 44 deterministic and 80 judgment. There are now 83 controls.
 - **Proposals, not reviewed mappings.** An AI agent drafted these mappings, and they are published as proposals for review in `catalog/crosswalk-0.10.0-notes.md`.
 - **The Foundation's own record** scopes out the four new controls. Its system processes nothing for others and holds no personal information.
-- **A requirement the system's facts rule out now reads "Not applicable"** in the record's per-standard results, with the reason, whatever its controls' results. A finding no longer lists it among what it affects. Until now, a SOC 2 criterion outside a system's scope could show as an exception. Validator 0.17.0. The artifact schema documents the new `not_applicable_because` field.
+- **A requirement the system's facts rule out now reads "Not applicable"** in the record's per-standard results, with the reason, whatever its controls' results. A finding no longer lists it among what it affects. Until now, a SOC 2 criterion outside a system's scope could show as an exception. Validator 0.17.0. The artifact schema documents the new `not_applicable_because` field. Self-test gate 22 checks this on the example record, which now has 61 cases.
 
 ## [0.20.0] — 2026-12-26
 
