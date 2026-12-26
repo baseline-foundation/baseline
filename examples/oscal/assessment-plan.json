@@ -1,10 +1,10 @@
 {
   "assessment-plan": {
-    "uuid": "dc530494-d28f-5731-be2a-e368b4843c09",
+    "uuid": "62d7e49a-83ed-5872-a28d-d2339b43d567",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-26T02:25:37+00:00",
-      "version": "0.7.0",
+      "last-modified": "2026-12-26T13:08:04+00:00",
+      "version": "0.8.0",
       "oscal-version": "1.2.3"
     },
     "import-ssp": {
@@ -183,6 +183,236 @@
           }
         },
         {
+          "uuid": "b58d37d1-6a92-5471-b866-36a0aabd90ef",
+          "title": "Concerns about AI systems can be raised safely and are handled",
+          "description": "Can anyone who works with or is affected by the organization's AI systems raise a concern about them (for example a harmful output, misuse or a policy breach) through a known channel, without fear of reprisal, and is each concern recorded, looked into and answered?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-concern-reporting"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "67c756fc-6ed5-5125-a4fe-ab7004be68bb",
+              "title": "Obtain attestation",
+              "description": "Can anyone who works with or is affected by the organization's AI systems raise a concern about them (for example a harmful output, misuse or a policy breach) through a known channel, without fear of reprisal, and is each concern recorded, looked into and answered?"
+            }
+          ]
+        },
+        {
+          "uuid": "4f94aaf1-e894-56c6-b383-0faac1d92473",
+          "title": "The data each AI system uses is documented, and its preparation defined",
+          "description": "For each AI system, are the data resources it uses documented (what, where from, under what terms), are the criteria for data used to develop and improve it defined, and are the methods used to prepare that data defined and recorded?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-data-documented"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "dc708b68-fbfe-5eaf-a3df-78d4a091737b",
+              "title": "Obtain attestation",
+              "description": "For each AI system, are the data resources it uses documented (what, where from, under what terms), are the criteria for data used to develop and improve it defined, and are the methods used to prepare that data defined and recorded?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "si-12"
+                  },
+                  {
+                    "control-id": "pm-5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "68ee8a4e-378e-546d-9433-29712c1c2b04",
+          "title": "Each AI system can be switched off, and unforeseen risks have a response",
+          "description": "Can each AI system be superseded, disengaged or switched off when it behaves unacceptably, by whom and how fast, has that been tried, is there a procedure for responding to risks that were not foreseen, and were the resources needed to manage its risks weighed against non-AI alternatives?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-deactivation"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "4fa246ff-5699-5319-be10-658ae5de18c4",
+              "title": "Obtain attestation",
+              "description": "Can each AI system be superseded, disengaged or switched off when it behaves unacceptably, by whom and how fast, has that been tried, is there a procedure for responding to risks that were not foreseen, and were the resources needed to manage its risks weighed against non-AI alternatives?"
+            }
+          ]
+        },
+        {
+          "uuid": "c35174ea-19d0-57f6-b843-ec9fb4729fb9",
+          "title": "AI systems are developed through defined processes against a specification",
+          "description": "Are objectives for the responsible development of AI systems set and used, are the processes for designing and developing them defined (including how those objectives are met and checked), and does each AI system have a recorded specification of its requirements, including for new systems and for substantial changes?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-development-process"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "7f9be935-b274-5853-b6cc-b84d7ddb27d1",
+              "title": "Obtain attestation",
+              "description": "Are objectives for the responsible development of AI systems set and used, are the processes for designing and developing them defined (including how those objectives are met and checked), and does each AI system have a recorded specification of its requirements, including for new systems and for substantial changes?"
+            }
+          ]
+        },
+        {
+          "uuid": "cfc7e66e-75b7-5ebb-a7e2-d95b279c7a14",
+          "title": "The metrics for each AI system are chosen, reviewed, and assessed independently",
+          "description": "For each AI system, are the methods and metrics for measuring its risks and trustworthiness chosen and documented (with the ones not measured, and why), is their suitability reviewed, and are they assessed by people who did not build the system?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-evaluation-plan"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "4932f6ef-ba83-5c58-9f8f-110f5ccce832",
+              "title": "Obtain attestation",
+              "description": "For each AI system, are the methods and metrics for measuring its risks and trustworthiness chosen and documented (with the ones not measured, and why), is their suitability reviewed, and are they assessed by people who did not build the system?"
+            }
+          ]
+        },
+        {
+          "uuid": "c726a5df-b518-574f-b239-fbf2dc44ddf8",
+          "title": "Each AI system's evaluation results are recorded and current",
+          "description": "Within the last twelve months, or since its last substantial change, has each AI system been evaluated against its metrics, with the results recorded, for the characteristics that apply to it: performance in conditions like its use, validity and reliability, safety, security and resilience, transparency and accountability, explainability, privacy, fairness and bias, and environmental impact, with the test sets and conditions documented?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-evaluation-results"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "3a6d5119-b02b-51f3-8696-65ffa7d5507f",
+              "title": "Obtain attestation",
+              "description": "Within the last twelve months, or since its last substantial change, has each AI system been evaluated against its metrics, with the results recorded, for the characteristics that apply to it: performance in conditions like its use, validity and reliability, safety, security and resilience, transparency and accountability, explainability, privacy, fairness and bias, and environmental impact, with the test sets and conditions documented?"
+            }
+          ]
+        },
+        {
+          "uuid": "33d0c7db-9cea-58b4-8464-124b2dc088b9",
+          "title": "Outside parties are told what they must be, and their feedback is used",
+          "description": "Is it recorded what the organization must or has committed to report to outside parties about its AI systems (incidents, changes, performance), to whom and how fast; and are feedback from outside parties about the AI systems' impacts collected, considered and fed into how the systems are run and changed?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-external-reporting"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "e8313065-91ce-5ff4-8c77-58ba91d90469",
+              "title": "Obtain attestation",
+              "description": "Is it recorded what the organization must or has committed to report to outside parties about its AI systems (incidents, changes, performance), to whom and how fast; and are feedback from outside parties about the AI systems' impacts collected, considered and fed into how the systems are run and changed?"
+            }
+          ]
+        },
+        {
+          "uuid": "5fdd86b0-8708-553d-aad7-613ddb764063",
+          "title": "Each AI system's purpose, context and impacts are assessed and recorded",
+          "description": "For each AI system, is there a recorded assessment, made before it is used and again when it changes substantially, of its intended purpose and business value, the context it is used in (with people from the relevant disciplines involved), the requirements it must meet, its benefits and the costs of its errors, the limits of its intended use, and the likelihood and size of its impacts on individuals, groups and society, with the people affected or their representatives consulted where that is appropriate?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-impact-assessment"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "5d3ef9d1-32a5-5b36-a648-df501f9cc08a",
+              "title": "Obtain attestation",
+              "description": "For each AI system, is there a recorded assessment, made before it is used and again when it changes substantially, of its intended purpose and business value, the context it is used in (with people from the relevant disciplines involved), the requirements it must meet, its benefits and the costs of its errors, the limits of its intended use, and the likelihood and size of its impacts on individuals, groups and society, with the people affected or their representatives consulted where that is appropriate?"
+            }
+          ]
+        },
+        {
           "uuid": "56cc5d34-d330-565f-8a8e-0e3f8e62a49f",
           "title": "An AI-specific incident scenario has been exercised",
           "description": "Within the last twelve months, was the incident process exercised against an AI failure \u2014 harmful output, model compromise, agent taking an unintended action, provider outage \u2014 with lessons assigned?",
@@ -315,6 +545,128 @@
           }
         },
         {
+          "uuid": "f7b68d1c-8a82-5cb8-8a44-928b2e617c15",
+          "title": "AI systems are monitored in use, and findings and feedback lead to change",
+          "description": "Are each AI system's risks, including new and unforeseen ones, tracked while it is in use, is feedback from users and affected people gathered and assessed against the metrics, and do these lead to recorded improvements?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-monitoring-feedback"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "e8d1a52a-7692-53f8-9642-9e35cdb1a703",
+              "title": "Obtain attestation",
+              "description": "Are each AI system's risks, including new and unforeseen ones, tracked while it is in use, is feedback from users and affected people gathered and assessed against the metrics, and do these lead to recorded improvements?"
+            }
+          ]
+        },
+        {
+          "uuid": "2e51de7a-804b-5dd2-aad9-3e78b9a08c85",
+          "title": "Human oversight of each AI system is defined, staffed and supported",
+          "description": "Are the roles and responsibilities for overseeing each AI system defined (who reviews its outputs, who can override or stop it, and when), are the people in those roles proficient for it, are decisions about it taken by people with a range of relevant backgrounds, and do the organization's practices encourage raising problems, testing and sharing information about incidents?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-oversight-roles"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "ac50adfd-8ec6-559a-a67c-3b65ff168809",
+              "title": "Obtain attestation",
+              "description": "Are the roles and responsibilities for overseeing each AI system defined (who reviews its outputs, who can override or stop it, and when), are the people in those roles proficient for it, are decisions about it taken by people with a range of relevant backgrounds, and do the organization's practices encourage raising problems, testing and sharing information about incidents?"
+            }
+          ]
+        },
+        {
+          "uuid": "62d0058c-cdd3-5a6c-aa34-49900449f51d",
+          "title": "The AI policy is reviewed, and sets risk tolerance, objectives and decommissioning",
+          "description": "Is the AI policy reviewed at planned intervals and when things change; does the AI risk management it sets out follow the organization's stated risk tolerance and stay transparent; are objectives for the responsible use of AI systems set; and are there processes for decommissioning AI systems safely?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-policy-reviewed"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "72fceba8-2783-57d2-9984-b2ebf2084d8c",
+              "title": "Obtain attestation",
+              "description": "Is the AI policy reviewed at planned intervals and when things change; does the AI risk management it sets out follow the organization's stated risk tolerance and stay transparent; are objectives for the responsible use of AI systems set; and are there processes for decommissioning AI systems safely?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "pl-4"
+                  },
+                  {
+                    "control-id": "at-2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "bf72bd02-3fb1-5db0-abdf-c32a3f8ddd7c",
+          "title": "Each AI risk has a decided treatment, a decision-maker, and its residual risk recorded",
+          "description": "Has a named member of the organization's leadership taken the decision on whether each AI system should be used, given its assessed risks; are its risks ranked and each given a treatment (with responses ready for the highest), are the risks that remain after treatment documented and accepted by that person, and are the teams that build and run it documenting and sharing the risks they find?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-risk-treatment"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "aaf9ae2b-e265-5a21-b703-6346a393f5d0",
+              "title": "Obtain attestation",
+              "description": "Has a named member of the organization's leadership taken the decision on whether each AI system should be used, given its assessed risks; are its risks ranked and each given a treatment (with responses ready for the highest), are the risks that remain after treatment documented and accepted by that person, and are the teams that build and run it documenting and sharing the risks they find?"
+            }
+          ]
+        },
+        {
           "uuid": "16d33919-e9e7-5a24-8a16-f4526e53ccdf",
           "title": "AI suppliers are classified and their terms recorded",
           "description": "For every third-party model or AI service in the inventory, has it been classified as a subservice organization (carved out or included), and do the signed terms state retention and whether your data trains their models?",
@@ -354,6 +706,115 @@
               }
             ]
           }
+        },
+        {
+          "uuid": "60bed893-1535-5bb9-8abd-bea15ab7a81f",
+          "title": "Risks from third-party AI components and pre-trained models are controlled",
+          "description": "For each third-party AI component or pre-trained model the organization uses, are the internal controls for its risks identified and documented, and is the component monitored in use as part of the organization's regular monitoring?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-third-party-components"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "5ec03b60-b432-50a7-aa06-ded228dcf413",
+              "title": "Obtain attestation",
+              "description": "For each third-party AI component or pre-trained model the organization uses, are the internal controls for its risks identified and documented, and is the component monitored in use as part of the organization's regular monitoring?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "sr-3"
+                  },
+                  {
+                    "control-id": "sa-9"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "1b29f4d1-4396-550a-934c-c7d43f69fe32",
+          "title": "The tools and computing resources each AI system uses are documented",
+          "description": "Does the AI inventory record, for each AI system, the tools and computing resources it depends on (models, frameworks, services, development and deployment tooling), kept current as they change?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-tooling-documented"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "b4f7ffc1-57cb-52bb-8697-3829ca4f1765",
+              "title": "Obtain attestation",
+              "description": "Does the AI inventory record, for each AI system, the tools and computing resources it depends on (models, frameworks, services, development and deployment tooling), kept current as they change?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cm-8"
+                  },
+                  {
+                    "control-id": "pm-5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "dd948ae6-382b-5c3f-ac3c-80fd4df613d6",
+          "title": "Users, customers and interested parties are told what they need about AI systems",
+          "description": "Are the people who use each AI system given documentation of what it is for, how to use it, its limits and how to report problems; are interested parties given the information about it that they need; and are the organization's commitments to its customers about AI (in contracts or published terms) known and met?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-ai-user-information"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "561f4f84-fce5-54d7-831f-88a1d87b2e32",
+              "title": "Obtain attestation",
+              "description": "Are the people who use each AI system given documentation of what it is for, how to use it, its limits and how to report problems; are interested parties given the information about it that they need; and are the organization's commitments to its customers about AI (in contracts or published terms) known and met?"
+            }
+          ]
         },
         {
           "uuid": "74ecae95-03b2-50f7-a795-66cef8ae9e5e",
