@@ -1,0 +1,275 @@
+{
+ "$comment": "A fictional organization's management-system register (acme-api), to show the format. Each item says which management systems it serves; an item counts only for those. 'judgments' are a person's answers to the clauses only a person can judge; 'not_applicable' is the accountable person's reason for a clause the standard lets them exclude. See ADOPTING.md, 'Outputs for a particular auditor'.",
+ "items": [
+  {
+   "id": "QM-01",
+   "kind": "scope",
+   "title": "Quality management system scope",
+   "systems": [
+    "quality"
+   ],
+   "location": "https://docs.acme.example/qms/scope",
+   "owner_role": "eng-manager",
+   "approved_by": {
+    "kind": "human",
+    "role": "eng-manager"
+   },
+   "approved_on": "2026-11-10",
+   "review_months": 12,
+   "version": "1.0"
+  },
+  {
+   "id": "QM-02",
+   "kind": "policy",
+   "title": "Quality policy",
+   "systems": [
+    "quality"
+   ],
+   "location": "https://docs.acme.example/qms/quality-policy",
+   "owner_role": "eng-manager",
+   "approved_by": {
+    "kind": "human",
+    "role": "eng-manager"
+   },
+   "approved_on": "2026-11-10",
+   "review_months": 12,
+   "version": "1.0"
+  },
+  {
+   "id": "QM-03",
+   "kind": "objectives",
+   "title": "Quality objectives 2027",
+   "systems": [
+    "quality"
+   ],
+   "location": "https://docs.acme.example/qms/quality-objectives",
+   "owner_role": "eng-manager",
+   "approved_by": {
+    "kind": "human",
+    "role": "eng-manager"
+   },
+   "approved_on": "2026-11-10",
+   "review_months": 12,
+   "version": "1.0"
+  },
+  {
+   "id": "QM-04",
+   "kind": "roles",
+   "title": "Roles and responsibilities (RACI)",
+   "systems": [
+    "quality",
+    "security"
+   ],
+   "location": "https://docs.acme.example/qms/raci",
+   "owner_role": "eng-manager",
+   "approved_by": {
+    "kind": "human",
+    "role": "eng-manager"
+   },
+   "approved_on": "2026-11-10",
+   "review_months": 12,
+   "version": "1.0"
+  },
+  {
+   "id": "QM-05",
+   "kind": "risk-register",
+   "title": "Risk and opportunity register",
+   "systems": [
+    "quality",
+    "security"
+   ],
+   "location": "https://docs.acme.example/qms/risks",
+   "owner_role": "eng-manager",
+   "approved_by": {
+    "kind": "human",
+    "role": "eng-manager"
+   },
+   "approved_on": "2025-06-01",
+   "review_months": 12,
+   "version": "1.0"
+  },
+  {
+   "id": "QM-06",
+   "kind": "supplier-criteria",
+   "title": "Supplier selection and evaluation",
+   "systems": [
+    "quality"
+   ],
+   "location": "https://docs.acme.example/qms/supplier-criteria",
+   "owner_role": "eng-manager",
+   "approved_by": {
+    "kind": "human",
+    "role": "eng-manager"
+   },
+   "approved_on": "2026-11-10",
+   "review_months": 12,
+   "version": "1.0"
+  },
+  {
+   "id": "QM-07",
+   "kind": "design-records",
+   "title": "Design reviews and decision log",
+   "systems": [
+    "quality"
+   ],
+   "location": "https://docs.acme.example/eng/decisions",
+   "owner_role": "eng-manager",
+   "approved_by": {
+    "kind": "human",
+    "role": "eng-manager"
+   },
+   "approved_on": "2026-11-10",
+   "review_months": 12,
+   "version": "1.0",
+   "latest_record_on": "2026-12-18"
+  },
+  {
+   "id": "QM-08",
+   "kind": "change-records",
+   "title": "Change records (pull requests and deploy log)",
+   "systems": [
+    "quality"
+   ],
+   "location": "https://github.example/acme/api/pulls",
+   "owner_role": "eng-manager",
+   "approved_by": {
+    "kind": "human",
+    "role": "eng-manager"
+   },
+   "approved_on": "2026-11-10",
+   "review_months": 12,
+   "version": "1.0",
+   "latest_record_on": "2026-12-24"
+  },
+  {
+   "id": "QM-09",
+   "kind": "release-records",
+   "title": "Release checklist and approvals",
+   "systems": [
+    "quality"
+   ],
+   "location": "https://github.example/acme/api/releases",
+   "owner_role": "eng-manager",
+   "approved_by": {
+    "kind": "human",
+    "role": "eng-manager"
+   },
+   "approved_on": "2026-11-10",
+   "review_months": 12,
+   "version": "1.0",
+   "latest_record_on": "2026-12-20"
+  },
+  {
+   "id": "QM-10",
+   "kind": "management-review",
+   "title": "Management review, 2026 Q4",
+   "systems": [
+    "quality"
+   ],
+   "location": "https://docs.acme.example/qms/management-review",
+   "owner_role": "security-lead",
+   "approved_by": {
+    "kind": "human",
+    "role": "eng-manager"
+   },
+   "approved_on": "2026-11-10",
+   "review_months": 12,
+   "version": "1.0",
+   "latest_record_on": "2026-12-15"
+  },
+  {
+   "id": "QM-11",
+   "kind": "internal-audit",
+   "title": "Internal audit programme and 2026 report",
+   "systems": [
+    "quality"
+   ],
+   "location": "https://docs.acme.example/qms/audit-2026",
+   "owner_role": "eng-manager",
+   "approved_by": {
+    "kind": "human",
+    "role": "eng-manager"
+   },
+   "approved_on": "2026-11-10",
+   "review_months": 12,
+   "version": "1.0",
+   "latest_record_on": "2026-10-02",
+   "auditor_independent": false
+  },
+  {
+   "id": "QM-12",
+   "kind": "corrective-actions",
+   "title": "Corrective action log",
+   "systems": [
+    "quality"
+   ],
+   "location": "https://docs.acme.example/qms/corrective-action",
+   "owner_role": "eng-manager",
+   "approved_by": {
+    "kind": "human",
+    "role": "eng-manager"
+   },
+   "approved_on": "2026-11-10",
+   "review_months": 12,
+   "version": "1.0",
+   "latest_record_on": "2026-12-01"
+  },
+  {
+   "id": "SEC-01",
+   "kind": "policy",
+   "title": "Information security policy",
+   "systems": [
+    "security"
+   ],
+   "location": "https://docs.acme.example/security/policy",
+   "owner_role": "security-lead",
+   "approved_by": {
+    "kind": "human",
+    "role": "eng-manager"
+   },
+   "approved_on": "2026-11-10",
+   "review_months": 12,
+   "version": "1.0"
+  }
+ ],
+ "judgments": {
+  "iso_9001": {
+   "5.2.1": {
+    "answer": "yes",
+    "by_role": "eng-manager",
+    "by_kind": "human",
+    "on": "2026-12-15",
+    "note": "The policy was reviewed against our services and customers at management review."
+   },
+   "9.3.1": {
+    "answer": "yes",
+    "by_role": "eng-manager",
+    "by_kind": "human",
+    "on": "2026-12-15"
+   },
+   "9.3.2": {
+    "answer": "yes",
+    "by_role": "eng-manager",
+    "by_kind": "human",
+    "on": "2026-12-15"
+   },
+   "9.3.3": {
+    "answer": "no",
+    "by_role": "eng-manager",
+    "by_kind": "human",
+    "on": "2026-12-15",
+    "note": "Two actions have no owner yet."
+   }
+  }
+ },
+ "not_applicable": {
+  "iso_9001": {
+   "7.1.5.2": {
+    "reason": "No measurement in our service needs traceability to national standards.",
+    "by_role": "eng-manager",
+    "by_kind": "human",
+    "on": "2026-12-15"
+   }
+  }
+ }
+}
