@@ -271,6 +271,11 @@ for c in passing["controls"]:
     if c["id"] == "BL-CM-02":
         c["status_detail"] = "satisfied"
 ok("a passing Baseline control alone does not meet a quality clause", rows(GOOD, passing)["8.5.6"]["result"] == "Missing")
+waiting = json.loads(json.dumps(ART))
+for c in waiting["controls"]:
+    if c["id"] == "BL-CM-02":
+        c["status_detail"] = "awaiting-attestation"
+ok("a related control still awaiting its answer lowers a quality clause", rows(chg, waiting)["8.5.6"]["result"] == "Partial")
 
 # a broken register fails closed with its problems said
 for bad in ([], {"items": "x"}, "not json", {"judgments": {"iso_9001": []}}, {"not_applicable": []},
@@ -330,6 +335,37 @@ ok("the validator writes the ISO 9001 evidence map from the target's register",
    r.returncode == 0 and os.path.exists(os.path.join(eo, "iso_9001-evidence-map.md"))
    and "iso_9001" in open(os.path.join(eo, "r.md")).read() and "| Met |" in open(
        os.path.join(eo, "iso_9001-evidence-map.md")).read(), r.stderr[-400:])
+# the register must be committed in the target and unchanged since
+regpath = os.path.join(REPO, "evidence", "management-system.json")
+ok("a committed, unchanged register counts", A.register_not_committed(regpath, REPO) == "")
+edited = json.loads(json.dumps(GOOD))
+edited["items"].append(item("Z", "monitoring", "qms/capa.md"))
+open(regpath, "w").write(json.dumps(edited))
+ok("a committed register edited since is not committed as it stands",
+   "changes since" in A.register_not_committed(regpath, REPO))
+eo2 = tempfile.mkdtemp(prefix="bl-gate23-out-")
+A.write(ART, "iso_9001", eo2, regpath, REPO)
+ok("...and nothing in it is Met", "| Met |" not in open(os.path.join(eo2, "iso_9001-evidence-map.md")).read())
+subprocess.run(["git", "-C", REPO, "checkout", "-q", "--", "evidence/management-system.json"], check=True)
+outside = os.path.join(tempfile.mkdtemp(prefix="bl-gate23-"), "outside.json")
+json.dump(GOOD, open(outside, "w"))
+ok("a register outside the repository does not count", "outside" in A.register_not_committed(outside, REPO))
+link = os.path.join(REPO, "evidence", "link.json")
+os.symlink(outside, link)
+ok("...nor does a link inside it that points outside", "outside" in A.register_not_committed(link, REPO))
+os.unlink(link)
+nogit = tempfile.mkdtemp(prefix="bl-gate23-nogit-")
+ng = os.path.join(nogit, "r.json")
+json.dump(GOOD, open(ng, "w"))
+ok("...nor does a register in a folder that is not a repository", A.register_not_committed(ng, nogit) != "")
+ok("...nor one given with no repository at all", A.register_not_committed(ng, None) != "")
+dots = os.path.join(REPO, "..x.json")
+json.dump(GOOD, open(dots, "w"))
+subprocess.run(["git", "-C", REPO, "add", "..x.json"], check=True)
+subprocess.run(["git", "-C", REPO, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "d"],
+               check=True)
+ok("a committed file whose name starts with two dots is inside the repository",
+   A.register_not_committed(dots, REPO) == "")
 bp = os.path.join(tempfile.mkdtemp(prefix="bl-gate23-"), "bad.json")
 json.dump({"items": [{"id": ["x"], "kind": "policy"}], "judgments": {"iso_9001": []}}, open(bp, "w"))
 r = subprocess.run([sys.executable, os.path.join(HOME, "tools", "baseline-validate.py"), "--target", REPO,
@@ -348,6 +384,17 @@ staged_saved = fixture()
 open(os.path.join(staged_saved, "qms", "staged.md"), "w").write("staged\n")
 subprocess.run(["git", "-C", staged_saved, "add", "qms/staged.md"], check=True)
 sv_saved = sv
+
+
+def edited_register_counts(mod) -> bool:
+    """Edit the committed register in the working tree; True if mod still treats it as committed."""
+    p = os.path.join(REPO, "evidence", "management-system.json")
+    before = open(p).read()
+    open(p, "w").write(before + " ")
+    try:
+        return mod.register_not_committed(p, REPO) == ""
+    finally:
+        open(p, "w").write(before)
 
 
 def variant_with(mod, **changes):
@@ -372,6 +419,9 @@ def broken(mod) -> bool:
                 or rows(na, mod=mod)["9.3.2"]["result"] == "Not applicable"
                 or rows(GOOD, passing, mod=mod)["8.5.6"]["result"] != "Missing"
                 or rows(chg, failing, mod=mod)["8.5.6"]["result"] != "Partial"
+                or rows(chg, waiting, mod=mod)["8.5.6"]["result"] != "Partial"
+                or rows(na, mod=mod)["8.3.1"]["result"] == "Not applicable"
+                or edited_register_counts(mod)
                 or rows(jdg, mod=mod)["5.2.1"]["result"] != "Needs a person"
                 or rows(jdg_ai, mod=mod)["5.2.1"]["result"] != "Needs a person"
                 or rows(jdg_role, mod=mod)["5.2.1"]["result"] != "Needs a person"
@@ -410,6 +460,12 @@ MUTATIONS = [
     ("any https string counts", '        if _https(loc):', '        if True:'),
     ("staged files count", '["git", "-C", target, "ls-tree", "-r", "-z", "--name-only", "HEAD"]',
      '["git", "-C", target, "ls-files", "-z", "--with-tree=HEAD"]'),
+    ("related controls awaiting an answer do not lower a quality clause",
+     '"exception", "partial", "undetermined", "deviation-accepted", "awaiting-attestation")]',
+     '"exception", "partial", "undetermined", "deviation-accepted")]'),
+    ("any reason is long enough", '                elif not isinstance(na.get("reason"), str) or len(na["reason"].strip()) < 20:',
+     '                elif not isinstance(na.get("reason"), str):'),
+    ("an edited register counts", '        if fh.read() != head.stdout:', '        if False:'),
     ("the register can stand in for a missing ISO 27001 control", '        if standard == "iso_27001" and bl:',
      '        if standard == "iso_27001" and present:'),
 ]

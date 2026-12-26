@@ -210,8 +210,8 @@ def load_register(path: str | None) -> tuple[dict, list[str]]:
     try:
         with open(path, encoding="utf-8") as fh:
             reg = json.load(fh)
-    except (OSError, ValueError) as exc:
-        return empty, [f"the register cannot be read: {exc}"]
+    except (OSError, ValueError, RecursionError) as exc:
+        return empty, [f"the register cannot be read: {type(exc).__name__}"]
     if not isinstance(reg, dict):
         return empty, ["the register is not a JSON object"]
     problems, out = [], json.loads(json.dumps(EMPTY_REGISTER))
@@ -273,10 +273,35 @@ def _https(loc: str) -> bool:
         u = urlsplit(loc)
     except ValueError:
         return False
+    try:
+        u.port
+    except ValueError:
+        return False
     host = u.hostname or ""
     labels = host.split(".")
     return (u.scheme == "https" and "@" not in u.netloc and len(labels) >= 2
             and all(re.fullmatch(r"[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?", lab) for lab in labels))
+
+
+def register_not_committed(register_path: str, target: str | None) -> str:
+    """'' if the register is a file committed in the target at HEAD and unchanged since; otherwise why not."""
+    import subprocess
+    if not target:
+        return "no repository was given to check it against"
+    real_t, real_r = os.path.realpath(target), os.path.realpath(register_path)
+    rel = os.path.relpath(real_r, real_t).replace(os.sep, "/")
+    if rel == ".." or rel.startswith("../") or os.path.isabs(rel):
+        return "it is outside the repository"
+    try:
+        head = subprocess.run(["git", "-C", real_t, "show", f"HEAD:{rel}"], capture_output=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return "the repository could not be read"
+    if head.returncode != 0:
+        return "it is not in the last commit"
+    with open(real_r, "rb") as fh:
+        if fh.read() != head.stdout:
+            return "it has changes since the last commit"
+    return ""
 
 
 def tracked_files(target: str | None) -> set | None:
@@ -701,12 +726,11 @@ def write(artifact: dict, standard: str, out_dir: str, register_path: str | None
         raise ValueError(f"no auditor output for {standard!r}; available: {', '.join(STANDARDS)}")
     std = STANDARDS[standard]
     register, register_problems = load_register(register_path)
-    if register_path and target and os.path.exists(register_path):
-        rel = os.path.relpath(os.path.abspath(register_path), os.path.abspath(target))
-        tracked = tracked_files(target)
-        if not rel.startswith("..") and tracked is not None and rel.replace(os.sep, "/") not in tracked:
-            register_problems.append(f"the register is not committed ({rel}): nothing in it counts until it is, "
-                                     "because an uncommitted entry cannot be traced to a commit")
+    if register_path and os.path.exists(register_path):
+        why = register_not_committed(register_path, target)
+        if why:
+            register_problems.append(f"the register is not committed as it stands ({why}): nothing in it counts "
+                                     "until it is, because an uncommitted entry cannot be traced to a commit")
     if standard == "iso_9001":
         clauses = clause_rows(artifact, standard, register, target, register_problems)
         os.makedirs(out_dir, exist_ok=True)

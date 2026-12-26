@@ -526,7 +526,7 @@ Some clauses only a person can judge: whether the policy fits, competence, custo
 
 To exclude a requirement, give the accountable person's reason in `not_applicable`, with `by_role`, `by_kind: "human"` and the date `on`. This works only where the standard allows it: design and development if you do none, monitoring and measuring resources, customer property and post-delivery activities where there are none. Supplier control, identification and preservation apply to any service, software included, and cannot be excluded.
 
-The same register feeds `--auditor-output iso_27001`, for clauses no Baseline control tests. `--management-register` reads a register from another path; its file locations are still checked against the target repository.
+The same register feeds `--auditor-output iso_27001`, for clauses no Baseline control tests. `--management-register` reads a register from another path inside the target repository. Wherever it is, it counts only when it is committed and unchanged since the last commit.
 
 The clause numbers follow published summaries of the 2026 edition. Check them against your licensed copy.
 
