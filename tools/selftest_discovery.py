@@ -375,9 +375,16 @@ wireless = {"facts": {"network.wireless": {"value": True, "reason": "the office 
                                        "reason": "every wireless network here is the landlord's, outside our control"}]}
 res = decided(wireless)
 ok("a base control ruled out by a person rules out its enhancements too, with the reason",
-   all(state(res, "nist_800_53_r5", r)["state"] == "not-applicable" and "AC-18 does not apply" in
-       (state(res, "nist_800_53_r5", r).get("why") or "") for r in ("AC-18(1)", "AC-18(3)")),
-   [state(res, "nist_800_53_r5", r) for r in ("AC-18(1)", "AC-18(3)")])
+   state(res, "nist_800_53_r5", "AC-18(1)")["state"] == "not-applicable"
+   and "AC-18 does not apply" in (state(res, "nist_800_53_r5", "AC-18(1)").get("why") or ""),
+   state(res, "nist_800_53_r5", "AC-18(1)"))
+ok("...but not an enhancement a rule of its own decides (AC-18(3))",
+   "AC-18 does not apply" not in (state(res, "nist_800_53_r5", "AC-18(3)").get("why") or "")
+   and state(res, "nist_800_53_r5", "AC-18(3)")["state"] != "not-applicable", state(res, "nist_800_53_r5", "AC-18(3)"))
+_w3 = {**wireless, "requirement_overrides": wireless["requirement_overrides"] + [
+    {"framework": "nist_800_53_r5", "id": "AC-18(3)", "applies": True, "reason": "staff laptops have wireless we must switch off"}]}
+ok("...and saying that one applies under a base said not to is not a problem",
+   not any("AC-18(3)" in x for x in decided(_w3)["problems"]))
 wireless["requirement_overrides"].append({"framework": "nist_800_53_r5", "id": "AC-18(1)", "applies": True,
                                           "reason": "we still require authenticated, encrypted wireless"})
 res = decided(wireless)
@@ -388,6 +395,33 @@ nowifi = decided({"facts": {"network.wireless": {"value": False, "reason": "the 
 ok("AC-18(3) applies without a wireless network, where devices with built-in wireless are managed",
    state(nowifi, "nist_800_53_r5", "AC-18(3)")["state"] != "not-applicable"
    and state(nowifi, "nist_800_53_r5", "AC-18(1)")["state"] == "not-applicable")
+# The validator resolves a crosswalk reference to the requirement applicability decided. An enhancement
+# decided in its own right must resolve to itself: if it followed its base control, AC-18(3) would be
+# ruled out with AC-18 and a failure against it would vanish from the findings.
+_vsrc = open(os.path.join(HOME, "tools", "baseline-validate.py"), encoding="utf-8").read()
+
+
+def _rd_holds(src):
+    start = src.index("def requirement_decided(")
+    path = os.path.join(tempfile.mkdtemp(prefix="bl-gate19-rd-"), "rd.py")
+    open(path, "w", encoding="utf-8").write("from __future__ import annotations\n"
+                                            + src[start:src.index("\ndef main(", start)])
+    spec = importlib.util.spec_from_file_location("bl_gate19_rd_" + str(abs(hash(src))), path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    f = mod.requirement_decided
+    dec_ids = {"nist_800_53_r5": {"AC-18", "AC-18(1)", "AC-18(3)"}, "hipaa_security_rule": {"164.308(a)(3)(i)"}}
+    al = {"hipaa_security_rule": {"164.308(a)(3)": "164.308(a)(3)(i)"}}
+    return (f("nist_800_53_r5", "AC-18(3)", al, dec_ids) == "AC-18(3)"
+            and f("nist_800_53_r5", "SA-11(1)", al, dec_ids) == "SA-11"
+            and f("hipaa_security_rule", "164.308(a)(3)", al, dec_ids) == "164.308(a)(3)(i)")
+
+
+ok("the validator resolves an enhancement decided in its own right to itself, an undecided one to its base, "
+   "and a HIPAA paragraph through its alias", _rd_holds(_vsrc))
+_vmut = '    if std == "nist_800_53_r5" and "(" in ref and ref not in decided_ids.get(std, set()):'
+ok("...and following the base control for every enhancement is caught",
+   _vsrc.count(_vmut) == 1 and not _rd_holds(_vsrc.replace(_vmut, '    if std == "nist_800_53_r5" and "(" in ref:')))
 _maps = APP.mapping(CAT["crosswalk"], CAT["requirements"]) if hasattr(APP, "mapping") else None
 ok("a base control is credited only with the controls that map it, not its enhancements' controls",
    _maps is not None and "BL-IA-01" not in _maps["nist_800_53_r5"]["SA-4"]
@@ -704,8 +738,21 @@ MUTATIONS = [
     ("a base control's override does not reach its enhancements", "applicability.py",
      '            if ov is None and base_ov is not None and base_ov["applies"] is False:',
      '            if False:',
+     lambda m: next(x for x in dec(m, {**wireless, "requirement_overrides": wireless["requirement_overrides"][:1]})
+                    ["frameworks"]["nist_800_53_r5"]["detail"] if x["id"] == "AC-18(1)")["state"] == "not-applicable"),
+    ("an enhancement with its own rule is ruled out by its base control's override", "applicability.py",
+     "            if own_rule:\n                base_ov = None", "            if False:\n                base_ov = None",
      lambda m: next(x for x in dec(m, wireless)["frameworks"]["nist_800_53_r5"]["detail"]
-                    if x["id"] == "AC-18(3)")["state"] == "not-applicable"),
+                    if x["id"] == "AC-18(3)")["state"] != "not-applicable"),
+    ("a conflicting enhancement override goes unreported", "applicability.py",
+     '                problems.append(f"requirement_overrides: {fw} {e[\'id\']} is said to apply',
+     '                (lambda *a: None)(f"requirement_overrides: {fw} {e[\'id\']} is said to apply',
+     lambda m: any("AC-18(1)" in x and "base control" in x for x in dec(m, wireless)["problems"])),
+    ("a base control is credited with its enhancements' controls", "applicability.py",
+     "out[fw] = {k: sorted(set(direct.get(k) or via.get(k) or [])) for k in set(direct) | set(via)}",
+     "out[fw] = {k: sorted(set((direct.get(k) or []) + (via.get(k) or []))) for k in set(direct) | set(via)}",
+     lambda m: "BL-IA-01" not in m.mapping(m.load_catalogs(m.ROOT)["crosswalk"], m.load_catalogs(m.ROOT)["requirements"])
+     ["nist_800_53_r5"]["SA-4"]),
     ("overrides need no reason", "applicability.py",
      "        if not isinstance(reason, str) or len(reason.strip()) < MIN_REASON:\n            problems.append(f\"{where}",
      "        if False:\n            problems.append(f\"{where}",

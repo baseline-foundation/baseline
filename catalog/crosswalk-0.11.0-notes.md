@@ -2,7 +2,7 @@
 
 This release counts the SP 800-53 moderate baseline's control enhancements, 110 of them, alongside its 177 base controls, and maps the 105 that had no Baseline control. SP 800-53 is now 287 of 287, and every counted requirement in the seven frameworks has a Baseline control: 713 of 713.
 
-An enhancement applies only where its base control does: the applicability rules decide it by its base control's rule unless a rule names it. A mapping to an enhancement still also counts for its base control.
+An enhancement follows its base control: the applicability rules decide it by its base control's rule unless a rule names it (AC-18(3) has its own). A mapping to an enhancement still also counts for its base control.
 
 Most enhancements are mapped to the control that already covers their base control. Where that control is a settings control, the enhancement is served by an existing setting that does what it asks (for example AC-17(2), encrypted remote access, by `remote.encrypted`). Elsewhere a new judgment check names the enhancement's elements. One control is new: BL-SC-09, for connections to outside networks (SC-7(3), SC-7(4), SC-7(7), SC-7(8)), which no setting covers.
 

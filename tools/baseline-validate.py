@@ -783,6 +783,17 @@ def worst_detail(details):
 
 # ------------------------------------------------------------------------- main
 
+
+def requirement_decided(std: str, ref: str, aliases: dict, decided_ids: dict) -> str:
+    """The requirement applicability decides for a crosswalk reference. A HIPAA standard named by its
+    paragraph resolves through the catalog's aliases. An SP 800-53 enhancement that applicability
+    decides in its own right (it is counted, and may have its own rule, as AC-18(3) does) is its own
+    requirement; one it does not decide (outside the moderate baseline) follows its base control."""
+    ref = aliases.get(std, {}).get(ref, ref)
+    if std == "nist_800_53_r5" and "(" in ref and ref not in decided_ids.get(std, set()):
+        return ref.split("(")[0]
+    return ref
+
 def main():
     ap = argparse.ArgumentParser(description="Baseline reference validator")
     ap.add_argument("--target", default=".", help="repository to assess")
@@ -1184,13 +1195,7 @@ def main():
         _aliases = {}
 
     def _requirement(std, ref):
-        """The requirement applicability decides for a crosswalk reference: a HIPAA standard named by
-        its paragraph resolves through the catalog's aliases, and an SP 800-53 enhancement the rules do
-        not decide itself follows its base control."""
-        ref = _aliases.get(std, {}).get(ref, ref)
-        if std == "nist_800_53_r5" and ref not in ruled_out.get(std, {}) and ref not in decided_ids.get(std, set()):
-            return ref.split("(")[0]
-        return ref
+        return requirement_decided(std, ref, _aliases, decided_ids)
 
     def _ruled_out(std, ref):
         return _requirement(std, ref) in ruled_out.get(std, {})

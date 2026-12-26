@@ -103,7 +103,7 @@ def evaluate(expr, values: dict):
 def rule_for(fw: str, rid: str, rules: list[dict]):
     """The most specific rule matching a requirement id: exact beats prefix, longer prefix wins. An SP
     800-53 control enhancement, such as AC-18(1), follows its base control's own rule (AC-18) unless a
-    rule names the enhancement itself: it applies only where its base control does."""
+    rule names the enhancement itself (AC-18(3) has its own)."""
     best, best_key = None, None
     base = rid.split("(")[0] if fw == "nist_800_53_r5" and "(" in rid else None
     for r in rules:
@@ -318,6 +318,10 @@ def decide(profile: dict, cat: dict, scope: dict | None = None, control_status: 
             ov = overrides.get((fw, e["id"]))
             base = e["id"].split("(")[0] if fw == "nist_800_53_r5" and "(" in e["id"] else None
             base_ov = overrides.get((fw, base)) if base else None
+            own_rule = base is not None and any(e["id"] in (r.get("ids") or []) for r in rules
+                                                if r.get("framework") == fw)
+            if own_rule:
+                base_ov = None  # it is decided by its own rule, not by its base control (AC-18(3))
             if ov is None and base_ov is not None and base_ov["applies"] is False:
                 # An enhancement applies only where its base control does: a person's ruling that the
                 # base does not apply rules out its enhancements too, with the same reason.

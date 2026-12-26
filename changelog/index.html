@@ -56,7 +56,7 @@ a{color:#000}.anchor{display:none}h2{break-after:avoid}pre,table{break-inside:av
 <ul><li>
 <strong>The moderate baseline's control enhancements are counted and mapped.</strong> All 110 enhancements, such as AC-2(1) and SC-7(5), now count alongside the 177 base controls. The 105 that had no Baseline control now have one. SP 800-53 is 287 of 287, and every counted requirement in the seven frameworks is mapped: 713 of 713.
 </li><li>
-<strong>An enhancement applies only where its base control does.</strong> The applicability rules decide it by its base control's rule unless a rule names it: AC-18(1) follows AC-18, which applies where wireless networking is in use. A mapping to an enhancement still also counts for its base control.
+<strong>An enhancement follows its base control unless a rule names it.</strong> The applicability rules decide an enhancement by its base control's rule: AC-18(1) follows AC-18, which applies where wireless networking is in use. AC-18(3) has a rule of its own: turning off unused built-in wireless matters most where no wireless network is run. A mapping to an enhancement still also counts for its base control.
 </li><li>
 <strong>How they are evidenced:</strong>
 <ul><li>
@@ -71,7 +71,7 @@ There are now 84 controls and 153 checks: 44 deterministic and 109 judgment. Thr
 </li><li>
 <strong>An enhancement credits its base control only where nothing maps the base.</strong> A control that maps an enhancement no longer counts as testing the base control too, unless no control maps the base directly (IA-2 is tested through IA-2(1) and its siblings). Otherwise an unrelated control could keep a base control "checked" after the controls that test it were scoped out.
 </li><li>
-<strong>A person's ruling reaches the enhancements.</strong> An override saying a base control does not apply rules out its enhancements too, with the same reason. An enhancement said to apply under a base said not to is reported.
+<strong>A person's ruling reaches the enhancements.</strong> An override saying a base control does not apply rules out its enhancements too, with the same reason, except one that a rule of its own decides. An enhancement with no rule of its own that is said to apply under a base said not to is reported.
 </li><li>
 <strong>AC-18(3)</strong> (turn off unused built-in wireless) has its own rule. It applies where the organization manages devices or hardware, not only where it runs a wireless network. There are now 75 rules.
 </li><li>
@@ -81,7 +81,7 @@ There are now 84 controls and 153 checks: 44 deterministic and 109 judgment. Thr
 </li><li>
 <strong>Proposals, not reviewed mappings.</strong> An AI agent drafted these mappings, and they are published for review in <code>catalog/crosswalk-0.11.0-notes.md</code>.
 </li><li>
-<strong>Self-test gates 18 and 19</strong> now take an enhancement's mappings out with its base control when they open a gap. Gate 19 has two new mutations: an enhancement that no longer follows its base control's rule, and a base control's override that no longer reaches its enhancements. Both must be caught. Gate 18 stops with a message if another control comes to map its gap requirements.
+<strong>Self-test gates 18 and 19</strong> now take an enhancement's mappings out with its base control when they open a gap. Gate 19 checks an enhancement's rule, a base control's override and how base controls are credited, and that the validator resolves an enhancement decided in its own right to itself. It has five new mutations, each of which must be caught. Gate 18 stops with a message if another control comes to map its gap requirements.
 </li><li>
 <strong>The pricing page</strong> showed crosswalk 0.6.0. It now shows the current versions.
 </li></ul>
