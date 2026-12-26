@@ -1,5 +1,5 @@
 {
- "$comment": "The management-system clauses 4 to 10 that ISO/IEC 27001:2022, ISO 9001:2026 and ISO/IEC 42001:2023 share (ISO's Harmonized Structure). Titles are Baseline's own short descriptions, not the standards' text; check clause numbers against licensed copies. Evidence is recorded once per clause (the Baseline controls whose results give it) and judged separately for each standard under judged_for: a security scope or policy does not satisfy a quality one. needs_a_person marks a clause only a person can judge (leadership, competence, management review); software or an AI agent never marks it Met, and it is Met only when the Baseline controls behind it were attested by a human. may_be_excluded is false for ISO 27001, which allows no clause from 4 to 10 to be excluded, so such a clause is never Not applicable. tools/auditor_outputs.py reads this file. Today only iso_27001 is judged here; ISO 9001 is planned.",
+ "$comment": "Management-system clauses for the standards Baseline gives auditor outputs for, sharing one body of evidence. 'kinds' are the kinds of evidence the organization lists, once, in its register (evidence/management-system.json); each standard's clauses name the kinds they need, and a register item counts only for the management systems it says it serves (a security policy never answers a quality clause). 'baseline' names Baseline controls whose results bear on a clause. For ISO 27001 they are the clause's main evidence; for ISO 9001 they can only lower a result, because security tests do not show quality. needs_a_person marks a clause only a person can judge: it is Met only with a person's current judgment recorded in the register, never on software or an AI agent alone. may_be_excluded marks a clause the standard lets an organization declare not applicable, with the accountable person's reason. Titles are Baseline's own short descriptions.",
  "results": {
   "Met": "current evidence exists and was checked",
   "Partial": "some evidence, with the gap named",
@@ -7,431 +7,1039 @@
   "Needs a person": "a judgment software cannot make, not yet made",
   "Not applicable": "only with the accountable person's written reason"
  },
- "clauses": [
-  {
-   "id": "4.1",
-   "topic": "Understanding the organization and its context",
-   "evidence": null,
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": false,
+ "kinds": {
+  "context": "The organization's internal and external issues that bear on the management system",
+  "interested-parties": "Who has a stake in the management system, and what they require",
+  "scope": "The written scope of the management system: what it covers and what it leaves out",
+  "process-map": "The management system's processes, how they interact, and who owns each",
+  "policy": "The management system's policy, approved and communicated",
+  "roles": "Who holds which management-system role, with their authority",
+  "leadership": "Evidence that top management leads the management system, such as its own review records",
+  "customer-focus": "How customer requirements and satisfaction are kept in view by top management",
+  "risk-register": "The risks and opportunities, and the actions taken on each",
+  "objectives": "Measurable objectives, with plans, owners and dates",
+  "change-plan": "How changes to the management system itself are planned, carried out and reviewed",
+  "resources": "The people and resources the management system needs, and how they are provided",
+  "infrastructure": "The infrastructure the processes need, and how it is kept up",
+  "work-environment": "The working environment the processes need",
+  "measuring-resources": "Monitoring and measuring resources, and how their results are kept trustworthy and traceable",
+  "knowledge": "The knowledge the organization needs, and how it is kept, applied and shared",
+  "competence": "Records of what each role needs to know and of each person's competence",
+  "awareness": "How people are made aware of the policy, objectives and their part in them",
+  "communication": "What is communicated, when, to whom and by whom",
+  "document-register": "The register of controlled documents and records, with owners, versions and approvals",
+  "operational-plan": "How operations are planned and controlled, with their criteria",
+  "customer-requirements": "How customer requirements are determined, reviewed before commitment, and changed",
+  "design-records": "Design and development records: planning, inputs, reviews, verification, validation, outputs and changes",
+  "supplier-criteria": "Criteria for selecting, evaluating and monitoring external providers, and what they are told",
+  "service-description": "How the product or service is provided under control, with its criteria and acceptance",
+  "traceability": "How outputs are identified and traced",
+  "customer-property": "How property belonging to customers or external providers is handled",
+  "preservation": "How outputs are preserved through delivery",
+  "post-delivery": "What is done after delivery: support, warranty, feedback",
+  "change-records": "Records of changes to production or service provision, with who approved them",
+  "release-records": "Records of release: the checks passed and who authorized release",
+  "nonconforming-outputs": "How outputs that do not meet requirements are found, held and dealt with",
+  "monitoring": "What is monitored and measured, how and when, and the results",
+  "customer-satisfaction": "How customers' views are gathered and what they show",
+  "analysis": "Analysis and evaluation of the monitoring results",
+  "internal-audit": "The internal audit programme and its reports, by auditors who do not audit their own work",
+  "management-review": "Management review records: inputs, decisions and actions",
+  "improvement": "Improvement actions and their results",
+  "corrective-actions": "Corrective actions, each with its cause, action and a later check that it worked"
+ },
+ "standards": {
+  "iso_27001": {
+   "name": "ISO/IEC 27001:2022",
+   "system": "security",
+   "clauses": [
+    {
+     "id": "4.1",
+     "title": "Understanding the organization and its context",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "context"
+     ],
      "needs_a_person": true,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "4.2",
-   "topic": "Needs and expectations of interested parties",
-   "evidence": {
-    "baseline": [
-     "BL-PL-04"
-    ],
-    "gives": "The register of legal, regulatory and contractual requirements on the system."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "4.2",
+     "title": "Needs and expectations of interested parties",
+     "baseline": [
+      "BL-PL-04"
+     ],
+     "gives": "The register of legal, regulatory and contractual requirements on the system.",
+     "kinds": [
+      "interested-parties"
+     ],
      "needs_a_person": false,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "4.3",
-   "topic": "Scope of the ISMS",
-   "evidence": {
-    "baseline": [
-     "BL-PL-03"
-    ],
-    "gives": "The system's boundary, components and owners, stated in the scope file and the security plan. The ISMS scope can be wider than one system."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "4.3",
+     "title": "Scope of the ISMS",
+     "baseline": [
+      "BL-PL-03"
+     ],
+     "gives": "The system's boundary, components and owners, stated in the scope file and the security plan. The ISMS scope can be wider than one system.",
+     "kinds": [
+      "scope"
+     ],
      "needs_a_person": false,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "4.4",
-   "topic": "Information security management system",
-   "evidence": null,
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": false,
+    },
+    {
+     "id": "4.4",
+     "title": "Information security management system",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "process-map"
+     ],
      "needs_a_person": false,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "5.1",
-   "topic": "Leadership and commitment",
-   "evidence": {
-    "baseline": [
-     "BL-GV-01"
-    ],
-    "gives": "Top management's review of the system's security, and how it holds people to the policies."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "5.1",
+     "title": "Leadership and commitment",
+     "baseline": [
+      "BL-GV-01"
+     ],
+     "gives": "Top management's review of the system's security, and how it holds people to the policies.",
+     "kinds": [
+      "leadership"
+     ],
      "needs_a_person": true,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "5.2",
-   "topic": "Policy",
-   "evidence": {
-    "baseline": [
-     "BL-PL-01",
-     "BL-PL-02"
-    ],
-    "gives": "Policies that are current and approved, and a policy for every control family."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "5.2",
+     "title": "Policy",
+     "baseline": [
+      "BL-PL-01",
+      "BL-PL-02"
+     ],
+     "gives": "Policies that are current and approved, and a policy for every control family.",
+     "kinds": [
+      "policy"
+     ],
      "needs_a_person": false,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "5.3",
-   "topic": "Organizational roles, responsibilities and authorities",
-   "evidence": {
-    "baseline": [
-     "BL-GV-01"
-    ],
-    "gives": "The roles record: each security role, its holder, authority and acceptance."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "5.3",
+     "title": "Organizational roles, responsibilities and authorities",
+     "baseline": [
+      "BL-GV-01"
+     ],
+     "gives": "The roles record: each security role, its holder, authority and acceptance.",
+     "kinds": [
+      "roles"
+     ],
      "needs_a_person": false,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "6.1.1",
-   "topic": "Actions to address risks and opportunities: general",
-   "evidence": {
-    "baseline": [
-     "BL-RA-02"
-    ],
-    "gives": "The system's risk assessment and treatment."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "6.1.1",
+     "title": "Actions to address risks and opportunities: general",
+     "baseline": [
+      "BL-RA-02"
+     ],
+     "gives": "The system's risk assessment and treatment.",
+     "kinds": [
+      "risk-register"
+     ],
      "needs_a_person": false,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "6.1.2",
-   "topic": "Information security risk assessment",
-   "evidence": {
-    "baseline": [
-     "BL-RA-02"
-    ],
-    "gives": "A risk assessment within the last twelve months, with each risk rated and owned."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "6.1.2",
+     "title": "Information security risk assessment",
+     "baseline": [
+      "BL-RA-02"
+     ],
+     "gives": "A risk assessment within the last twelve months, with each risk rated and owned.",
+     "kinds": [
+      "risk-register"
+     ],
      "needs_a_person": false,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "6.1.3",
-   "topic": "Information security risk treatment",
-   "evidence": {
-    "baseline": [
-     "BL-RA-02",
-     "BL-CA-02"
-    ],
-    "gives": "A treatment for each risk, this Statement of Applicability, and the risk treatment plan (the record's findings)."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "6.1.3",
+     "title": "Information security risk treatment",
+     "baseline": [
+      "BL-RA-02",
+      "BL-CA-02"
+     ],
+     "gives": "A treatment for each risk, this Statement of Applicability, and the risk treatment plan (the record's findings).",
+     "kinds": [
+      "risk-register"
+     ],
      "needs_a_person": false,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "6.2",
-   "topic": "Information security objectives and planning to achieve them",
-   "evidence": null,
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": false,
+    },
+    {
+     "id": "6.2",
+     "title": "Information security objectives and planning to achieve them",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "objectives"
+     ],
      "needs_a_person": true,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "6.3",
-   "topic": "Planning of changes",
-   "evidence": null,
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": false,
+    },
+    {
+     "id": "6.3",
+     "title": "Planning of changes",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "change-plan"
+     ],
      "needs_a_person": false,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "7.1",
-   "topic": "Resources",
-   "evidence": {
-    "baseline": [
-     "BL-GV-01"
-    ],
-    "gives": "Where the resources security needs are determined and provided."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "7.1",
+     "title": "Resources",
+     "baseline": [
+      "BL-GV-01"
+     ],
+     "gives": "Where the resources security needs are determined and provided.",
+     "kinds": [
+      "resources"
+     ],
      "needs_a_person": false,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "7.2",
-   "topic": "Competence",
-   "evidence": null,
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": false,
+    },
+    {
+     "id": "7.2",
+     "title": "Competence",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "competence"
+     ],
      "needs_a_person": true,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "7.3",
-   "topic": "Awareness",
-   "evidence": null,
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": false,
+    },
+    {
+     "id": "7.3",
+     "title": "Awareness",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "awareness"
+     ],
      "needs_a_person": true,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "7.4",
-   "topic": "Communication",
-   "evidence": {
-    "baseline": [
-     "BL-GV-01",
-     "BL-IR-03"
-    ],
-    "gives": "How responsibilities are communicated internally, and who is told of incidents outside."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "7.4",
+     "title": "Communication",
+     "baseline": [
+      "BL-GV-01",
+      "BL-IR-03"
+     ],
+     "gives": "How responsibilities are communicated internally, and who is told of incidents outside.",
+     "kinds": [
+      "communication"
+     ],
      "needs_a_person": false,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "7.5",
-   "topic": "Documented information",
-   "evidence": {
-    "baseline": [
-     "BL-PL-02",
-     "BL-MP-01"
-    ],
-    "gives": "Policies and procedures under version control, and records kept for their required periods."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "7.5",
+     "title": "Documented information",
+     "baseline": [
+      "BL-PL-02",
+      "BL-MP-01"
+     ],
+     "gives": "Policies and procedures under version control, and records kept for their required periods.",
+     "kinds": [
+      "document-register"
+     ],
      "needs_a_person": false,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "8.1",
-   "topic": "Operational planning and control",
-   "evidence": {
-    "baseline": [
-     "BL-CM-02"
-    ],
-    "gives": "Changes reviewed before they reach production, and their security impact analysed."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "8.1",
+     "title": "Operational planning and control",
+     "baseline": [
+      "BL-CM-02"
+     ],
+     "gives": "Changes reviewed before they reach production, and their security impact analysed.",
+     "kinds": [
+      "operational-plan"
+     ],
      "needs_a_person": false,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "8.2",
-   "topic": "Information security risk assessment (performed)",
-   "evidence": {
-    "baseline": [
-     "BL-RA-02"
-    ],
-    "gives": "The risk assessment carried out at its planned interval."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "8.2",
+     "title": "Information security risk assessment (performed)",
+     "baseline": [
+      "BL-RA-02"
+     ],
+     "gives": "The risk assessment carried out at its planned interval.",
+     "kinds": [
+      "risk-register"
+     ],
      "needs_a_person": false,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "8.3",
-   "topic": "Information security risk treatment (implemented)",
-   "evidence": {
-    "baseline": [
-     "BL-CA-02"
-    ],
-    "gives": "Findings tracked to closure against their due dates."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "8.3",
+     "title": "Information security risk treatment (implemented)",
+     "baseline": [
+      "BL-CA-02"
+     ],
+     "gives": "Findings tracked to closure against their due dates.",
+     "kinds": [
+      "risk-register"
+     ],
      "needs_a_person": false,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "9.1",
-   "topic": "Monitoring, measurement, analysis and evaluation",
-   "evidence": {
-    "baseline": [
-     "BL-CA-01"
-    ],
-    "gives": "This record: every control tested and its result, and controls shown to be still running."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "9.1",
+     "title": "Monitoring, measurement, analysis and evaluation",
+     "baseline": [
+      "BL-CA-01"
+     ],
+     "gives": "This record: every control tested and its result, and controls shown to be still running.",
+     "kinds": [
+      "monitoring"
+     ],
      "needs_a_person": true,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "9.2",
-   "topic": "Internal audit",
-   "evidence": {
-    "baseline": [
-     "BL-CA-02"
-    ],
-    "gives": "An independent review within the last twelve months, with findings acted on."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "9.2",
+     "title": "Internal audit",
+     "baseline": [
+      "BL-CA-02"
+     ],
+     "gives": "An independent review within the last twelve months, with findings acted on.",
+     "kinds": [
+      "internal-audit"
+     ],
      "needs_a_person": false,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "9.3",
-   "topic": "Management review",
-   "evidence": {
-    "baseline": [
-     "BL-GV-01"
-    ],
-    "gives": "Top management's review of the system's security results and the decisions made."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "9.3",
+     "title": "Management review",
+     "baseline": [
+      "BL-GV-01"
+     ],
+     "gives": "Top management's review of the system's security results and the decisions made.",
+     "kinds": [
+      "management-review"
+     ],
      "needs_a_person": true,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "10.1",
-   "topic": "Continual improvement",
-   "evidence": {
-    "baseline": [
-     "BL-CA-02"
-    ],
-    "gives": "Findings closed with evidence, run after run."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "10.1",
+     "title": "Continual improvement",
+     "baseline": [
+      "BL-CA-02"
+     ],
+     "gives": "Findings closed with evidence, run after run.",
+     "kinds": [
+      "improvement"
+     ],
      "needs_a_person": false,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
-    }
-   }
-  },
-  {
-   "id": "10.2",
-   "topic": "Nonconformity and corrective action",
-   "evidence": {
-    "baseline": [
-     "BL-CA-02",
-     "BL-IR-02"
-    ],
-    "gives": "Each finding with its owner, due date and closure evidence; security events closed only with evidence."
-   },
-   "judged_for": {
-    "iso_27001": {
-     "uses_shared_evidence": true,
+    },
+    {
+     "id": "10.2",
+     "title": "Nonconformity and corrective action",
+     "baseline": [
+      "BL-CA-02",
+      "BL-IR-02"
+     ],
+     "gives": "Each finding with its owner, due date and closure evidence; security events closed only with evidence.",
+     "kinds": [
+      "corrective-actions"
+     ],
      "needs_a_person": false,
-     "judge": "Judge it for information security: a quality or other scope, policy or objective does not answer it.",
      "may_be_excluded": false
     }
-   }
+   ],
+   "numbers_source": "ISO/IEC 27001:2022 clause numbering; check against a licensed copy."
+  },
+  "iso_9001": {
+   "name": "ISO 9001:2026",
+   "system": "quality",
+   "clauses": [
+    {
+     "id": "4.1",
+     "title": "Understanding the organization and its context",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "context"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "4.2",
+     "title": "Needs and expectations of interested parties",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "interested-parties"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "4.3",
+     "title": "Scope of the quality management system",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "scope"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "4.4",
+     "title": "The quality management system and its processes",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "process-map"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "5.1.1",
+     "title": "Leadership and commitment: general",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "leadership"
+     ],
+     "needs_a_person": true,
+     "may_be_excluded": false
+    },
+    {
+     "id": "5.1.2",
+     "title": "Customer focus",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "customer-focus"
+     ],
+     "needs_a_person": true,
+     "may_be_excluded": false
+    },
+    {
+     "id": "5.2.1",
+     "title": "Establishing the quality policy",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "policy"
+     ],
+     "needs_a_person": true,
+     "may_be_excluded": false
+    },
+    {
+     "id": "5.2.2",
+     "title": "Communicating the quality policy",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "policy",
+      "awareness"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "5.3",
+     "title": "Roles, responsibilities and authorities",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "roles"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "6.1.1",
+     "title": "Determining risks and opportunities",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "risk-register"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "6.1.2",
+     "title": "Actions to address risks",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "risk-register"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "6.1.3",
+     "title": "Actions to address opportunities",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "risk-register"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "6.2",
+     "title": "Quality objectives and planning to achieve them",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "objectives"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "6.3",
+     "title": "Planning of changes",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "change-plan"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "7.1.1",
+     "title": "Resources: general",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "resources"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "7.1.2",
+     "title": "People",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "resources"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "7.1.3",
+     "title": "Infrastructure",
+     "baseline": [
+      "BL-CM-01"
+     ],
+     "gives": "A version-controlled baseline configuration of the system.",
+     "kinds": [
+      "infrastructure"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "7.1.4",
+     "title": "Environment for the operation of processes",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "work-environment"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "7.1.5.1",
+     "title": "Monitoring and measuring resources: general",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "measuring-resources"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": true
+    },
+    {
+     "id": "7.1.5.2",
+     "title": "Traceability of measurement results",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "measuring-resources"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": true
+    },
+    {
+     "id": "7.1.6",
+     "title": "Organizational knowledge",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "knowledge"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "7.2",
+     "title": "Competence",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "competence"
+     ],
+     "needs_a_person": true,
+     "may_be_excluded": false
+    },
+    {
+     "id": "7.3",
+     "title": "Awareness",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "awareness"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "7.4",
+     "title": "Communication",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "communication"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "7.5.1",
+     "title": "Documented information: general",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "document-register"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "7.5.2",
+     "title": "Creating and updating documented information",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "document-register"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "7.5.3",
+     "title": "Control of documented information",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "document-register"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "8.1",
+     "title": "Operational planning and control",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "operational-plan"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "8.2.1",
+     "title": "Customer communication",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "customer-requirements"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "8.2.2",
+     "title": "Determining the requirements for products and services",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "customer-requirements"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "8.2.3",
+     "title": "Review of the requirements for products and services",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "customer-requirements"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "8.2.4",
+     "title": "Changes to requirements for products and services",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "customer-requirements"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "8.3.1",
+     "title": "Design and development: general",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "design-records"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": true
+    },
+    {
+     "id": "8.3.2",
+     "title": "Design and development planning",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "design-records"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": true
+    },
+    {
+     "id": "8.3.3",
+     "title": "Design and development inputs",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "design-records"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": true
+    },
+    {
+     "id": "8.3.4",
+     "title": "Design and development controls",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "design-records"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": true
+    },
+    {
+     "id": "8.3.5",
+     "title": "Design and development outputs",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "design-records"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": true
+    },
+    {
+     "id": "8.3.6",
+     "title": "Design and development changes",
+     "baseline": [
+      "BL-CM-02"
+     ],
+     "gives": "Change review before production, as Baseline tests it for the system's code and configuration.",
+     "kinds": [
+      "design-records"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": true
+    },
+    {
+     "id": "8.4.1",
+     "title": "Control of externally provided processes, products and services: general",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "supplier-criteria"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": true
+    },
+    {
+     "id": "8.4.2",
+     "title": "Type and extent of control",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "supplier-criteria"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": true
+    },
+    {
+     "id": "8.4.3",
+     "title": "Information for external providers",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "supplier-criteria"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": true
+    },
+    {
+     "id": "8.5.1",
+     "title": "Control of production and service provision",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "service-description"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "8.5.2",
+     "title": "Identification and traceability",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "traceability"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": true
+    },
+    {
+     "id": "8.5.3",
+     "title": "Property belonging to customers or external providers",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "customer-property"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": true
+    },
+    {
+     "id": "8.5.4",
+     "title": "Preservation",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "preservation"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": true
+    },
+    {
+     "id": "8.5.5",
+     "title": "Post-delivery activities",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "post-delivery"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": true
+    },
+    {
+     "id": "8.5.6",
+     "title": "Control of changes",
+     "baseline": [
+      "BL-CM-02"
+     ],
+     "gives": "Change review before production, as Baseline tests it for the system's code and configuration.",
+     "kinds": [
+      "change-records"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "8.6",
+     "title": "Release of products and services",
+     "baseline": [
+      "BL-CM-02"
+     ],
+     "gives": "Change review before production, as Baseline tests it for the system's code and configuration.",
+     "kinds": [
+      "release-records"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "8.7",
+     "title": "Control of nonconforming outputs",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "nonconforming-outputs"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "9.1.1",
+     "title": "Monitoring, measurement, analysis and evaluation: general",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "monitoring"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "9.1.2",
+     "title": "Customer satisfaction",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "customer-satisfaction"
+     ],
+     "needs_a_person": true,
+     "may_be_excluded": false
+    },
+    {
+     "id": "9.1.3",
+     "title": "Analysis and evaluation",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "analysis"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "9.2.1",
+     "title": "Internal audit: general",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "internal-audit"
+     ],
+     "needs_a_person": true,
+     "may_be_excluded": false
+    },
+    {
+     "id": "9.2.2",
+     "title": "Internal audit programme",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "internal-audit"
+     ],
+     "needs_a_person": true,
+     "may_be_excluded": false
+    },
+    {
+     "id": "9.3.1",
+     "title": "Management review: general",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "management-review"
+     ],
+     "needs_a_person": true,
+     "may_be_excluded": false
+    },
+    {
+     "id": "9.3.2",
+     "title": "Management review inputs",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "management-review"
+     ],
+     "needs_a_person": true,
+     "may_be_excluded": false
+    },
+    {
+     "id": "9.3.3",
+     "title": "Management review results",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "management-review"
+     ],
+     "needs_a_person": true,
+     "may_be_excluded": false
+    },
+    {
+     "id": "10.1",
+     "title": "Continual improvement",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "improvement"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "10.2",
+     "title": "Nonconformity and corrective action",
+     "baseline": [
+      "BL-CA-02"
+     ],
+     "gives": "Findings tracked to closure, as Baseline tests it for security findings.",
+     "kinds": [
+      "corrective-actions"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    }
+   ],
+   "numbers_source": "ISO 9001:2026 (edition 6, published 2026-09-16). Clause numbers and order are taken from two independent published clause-by-clause summaries that agree with each other (qualityfieldguides.com and qlause.app), not from the standard itself: confirm them against a licensed copy."
   }
- ]
+ }
 }

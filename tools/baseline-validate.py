@@ -41,7 +41,7 @@ import shutil
 import subprocess
 import sys
 
-VALIDATOR_VERSION = "0.13.0"
+VALIDATOR_VERSION = "0.14.0"
 OSCAL_TARGET = "1.2.3"
 
 # worst-wins ordering for check results
@@ -797,10 +797,12 @@ def main():
     ap.add_argument("--executor-id", default="")
     ap.add_argument("--period-start", default="", help="start of the coverage period, if this run closes one")
     ap.add_argument("--oscal-dir", default="", help="also emit OSCAL 1.2.x SSP, assessment-plan and assessment-results here")
-    ap.add_argument("--auditor-output", action="append", default=[], choices=["iso_27001"],
-                    help="also write what an auditor of STANDARD expects (today: iso_27001, the Statement of "
-                         "Applicability, risk treatment plan and ISMS clauses, as Markdown and a workbook); "
-                         "repeatable")
+    ap.add_argument("--auditor-output", action="append", default=[], choices=["iso_27001", "iso_9001"],
+                    help="also write what an auditor of STANDARD expects, as Markdown and a workbook: iso_27001 "
+                         "(Statement of Applicability, risk treatment plan, clauses 4 to 10) or iso_9001 (evidence "
+                         "map and gap report, clause by clause); repeatable")
+    ap.add_argument("--management-register", default="",
+                    help="the management-system register (default: <target>/evidence/management-system.json)")
     ap.add_argument("--auditor-dir", default="", help="where auditor outputs go (default: beside the report)")
     ap.add_argument("--fail-on", choices=["fail", "any", "never"], default="fail")
     ap.add_argument("--previous", default=None,
@@ -1242,8 +1244,9 @@ def main():
         written = []
         for standard in dict.fromkeys(args.auditor_output):
             try:
+                register = args.management_register or os.path.join(target, "evidence", "management-system.json")
                 written.append({"standard": standard, "directory": out_dir,
-                                "documents": auditor_outputs.write(artifact, standard, out_dir)})
+                                "documents": auditor_outputs.write(artifact, standard, out_dir, register, target)})
             except ValueError as exc:
                 print(f"  auditor output for {standard} NOT written: {exc}", file=sys.stderr)
                 written.append({"standard": standard, "directory": out_dir, "documents": [],

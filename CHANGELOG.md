@@ -3,6 +3,32 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.16.0] — 2026-12-26
+
+**ISO 9001:2026, and one register for every management system.** This release ships validator 0.14.0. Protocol 0.5.0 and crosswalk 0.7.0 are unchanged.
+
+- **The management-system register.** An organization lists its management-system documents and records once, in `evidence/management-system.json`, whatever tool it keeps them in. Typical entries are policies, objectives, scope, risk register, competence records, the internal audit programme, management reviews, customer feedback and corrective actions. Each entry says:
+  - which management systems it serves (quality, security, AI);
+  - where it is: a committed file, or an https address;
+  - its owner, its human approver and its approval date;
+  - for a record, the date of its latest entry.
+
+  Software checks only what software can: that the item is listed where someone else can open it, that its owner and approver are roles of the system, that a person approved it, and that it is current. An item counts only for the management systems it says it serves, so a security policy never answers a quality clause. One item can serve two standards without being entered twice.
+- **Judgments only a person can make.** Some clauses ask for a judgment: whether the quality policy suits the organization, whether people are competent, whether customers are satisfied, whether management review reached decisions, and whether audits were independent. These are recorded in the register's `judgments` as a person's current yes or no. Until then such a clause is "Needs a person". It is never Met on software alone, and an AI agent's answer does not count.
+- **The ISO 9001 evidence map.** `--auditor-output iso_9001` writes `iso_9001-evidence-map.md` and an `.xlsx` file.
+  - Every requirement clause from 4 to 10 gets one result: Met, Partial, Missing, Needs a person or Not applicable. None is left out.
+  - Each row gives the evidence and where it is, its dates, its owner, how it was checked, the gap and the next step.
+  - The first page states the edition and the sources of its clause numbers, the scope, the record, the limits, and whether anyone independent has reviewed the evidence. Where one role is accountable for everything, it calls for an outside reviewer.
+  - Not applicable is allowed only where the standard lets a requirement be excluded, and only with the accountable person's reason.
+  - Baseline's security tests can lower an ISO 9001 result but never raise one.
+  - Baseline's own wording never says "compliant" or "certified".
+- **Clause numbers.** The ISO 9001:2026 numbers (6.1 split into 6.1.1 to 6.1.3; continual improvement now 10.1; no 10.3) come from two independent published clause-by-clause summaries that agree with each other. They are not taken from the standard itself, and the output asks readers to confirm them against a licensed copy.
+- **ISO 27001 uses the register too.** The clause 4–10 table now counts security items from the register for clauses no Baseline control tests, such as context, objectives, competence and awareness.
+- **Templates for small teams** (`templates/management-system/`): quality policy, quality objectives, supplier criteria, management review record and corrective action with its follow-up check.
+- **An example** for a fictional system: `examples/management-system.example.json` and `examples/iso_9001-evidence-map.md`.
+
+**Self-test gate 23** (`tools/selftest_management.py`, 43 cases) checks all of the above and then breaks the engine 10 ways, each of which must be caught.
+
 ## [0.15.0] — 2026-12-26
 
 **ISO/IEC 27001:2022 for auditors.** This release brings crosswalk 0.7.0 and validator 0.13.0; Protocol 0.5.0 is unchanged.

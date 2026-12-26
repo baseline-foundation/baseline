@@ -499,6 +499,37 @@ again. An example is at
 Its workbook is not published, because the site's deploy refuses zip-format files; run the
 command above to make your own.
 
+#### The management-system register, and ISO 9001
+
+List your management system's documents and records once, in `evidence/management-system.json`. The example at
+[`examples/management-system.example.json`](examples/management-system.example.json) shows the format, and
+[`templates/management-system/`](templates/management-system/) has short templates for the records small
+teams most often lack.
+
+Each item says:
+- its kind, which matches the kinds in `catalog/management-system-clauses.json`;
+- which management systems it serves: quality, security or AI;
+- where it is: a committed file, or an https address in whatever tool you keep it in;
+- its owner role, the person who approved it (by role) and when;
+- its review period;
+- for a record, the date of its latest entry.
+
+Baseline checks only that the item is listed, owned, approved by a person and current. Whether it is any good is a person's judgment.
+
+```bash
+python3 baseline/tools/baseline-validate.py --target . --auditor-output iso_9001
+```
+
+This writes an evidence map and gap report for ISO 9001:2026 (`iso_9001-evidence-map.md` and `.xlsx`). It gives one result for every requirement clause from 4 to 10, with the evidence, its dates and owner, how it was checked, the gap and the next step.
+
+Some clauses only a person can judge: whether the policy fits, competence, customer satisfaction, internal audit independence and management review. For those, record the accountable person's yes or no in the register's `judgments`. Until then the result is "Needs a person". Neither software nor an AI agent can make it Met.
+
+To exclude a requirement, give the accountable person's reason in `not_applicable`. This works only where the standard allows it, for example design and development if you do none.
+
+The same register feeds `--auditor-output iso_27001`, for clauses no Baseline control tests.
+
+The clause numbers follow published summaries of the 2026 edition. Check them against your licensed copy.
+
 ## 8. Claiming a tier
 
 Running this yourself supports **Baseline Verified — Attested**, and you may use the

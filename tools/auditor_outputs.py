@@ -40,7 +40,7 @@ def escape(text: str) -> str:
     """XML-escape text for an element or attribute value."""
     return (text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
             .replace('"', "&quot;"))
-STANDARDS = {"iso_27001": "iso_27001_2022"}
+STANDARDS = {"iso_27001": "iso_27001_2022", "iso_9001": "iso_9001_2026"}
 
 # Implementation status, from the worst status among the Baseline controls that map the requirement.
 IMPLEMENTED = {
@@ -179,29 +179,230 @@ def clause_result(rows_controls: list[dict], needs_a_person: bool, may_be_exclud
     return "Met", ""
 
 
-def clause_rows(artifact: dict, standard: str = "iso_27001") -> list[dict]:
-    cat = json.load(open(os.path.join(HERE, "..", "catalog", "management-system-clauses.json"), encoding="utf-8"))
-    controls = {c["id"]: c for c in artifact.get("controls", [])}
-    out = []
-    for c in cat["clauses"]:
-        judged = c.get("judged_for", {}).get(standard)
-        if judged is None:
+# ---------------------------------------------------------------- the management-system register
+
+RECORD_KINDS = {"leadership", "customer-focus", "competence", "monitoring", "customer-satisfaction", "analysis",
+                "internal-audit", "management-review", "improvement", "corrective-actions", "change-records",
+                "release-records", "design-records", "nonconforming-outputs"}
+DATE_RE = __import__("re").compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def load_catalog() -> dict:
+    with open(os.path.join(HERE, "..", "catalog", "management-system-clauses.json"), encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def load_register(path: str | None) -> tuple[dict, list[str]]:
+    """The organization's management-system register, and what is wrong with it as a whole. A missing register is
+    not an error: every clause that needs it then says Missing."""
+    if not path or not os.path.exists(path):
+        return {"items": [], "judgments": {}, "not_applicable": {}}, []
+    try:
+        with open(path, encoding="utf-8") as fh:
+            reg = json.load(fh)
+    except (OSError, ValueError) as exc:
+        return {"items": [], "judgments": {}, "not_applicable": {}}, [f"the register cannot be read: {exc}"]
+    problems = []
+    if not isinstance(reg, dict) or not isinstance(reg.get("items", []), list) \
+            or not isinstance(reg.get("judgments", {}), dict) or not isinstance(reg.get("not_applicable", {}), dict):
+        return {"items": [], "judgments": {}, "not_applicable": {}}, ["the register is not an object with items, "
+                                                                     "judgments and not_applicable"]
+    reg.setdefault("items", [])
+    reg.setdefault("judgments", {})
+    reg.setdefault("not_applicable", {})
+    ids = [i.get("id") for i in reg["items"] if isinstance(i, dict)]
+    if len(ids) != len(set(ids)):
+        problems.append("two register items share an id")
+    return reg, problems
+
+
+def _months_ago(on: str, today: str) -> float:
+    import datetime as dt
+    a, b = dt.date.fromisoformat(on), dt.date.fromisoformat(today)
+    return (b - a).days / 30.44
+
+
+def tracked_files(target: str | None) -> set | None:
+    """Files committed at HEAD in the target, or None if that cannot be read."""
+    if not target:
+        return None
+    import subprocess
+    try:
+        out = subprocess.run(["git", "-C", target, "ls-files", "-z", "--with-tree=HEAD"], capture_output=True,
+                             timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if out.returncode != 0:
+        return None
+    return {p.decode("utf-8", "replace") for p in out.stdout.split(b"\0") if p}
+
+
+def item_check(item, roles: set, today: str, tracked: set | None, catalog_kinds) -> tuple[list[str], str]:
+    """(problems, how it was checked) for one register item. Only what software can check: that the item is
+    listed with a location someone else can open, its owner and approver are roles of the system, a person
+    approved it, and its approval (and, for a record, its latest record) is current."""
+    if not isinstance(item, dict):
+        return ["a register item is not an object"], ""
+    p, how = [], []
+    if item.get("kind") not in catalog_kinds:
+        p.append(f"its kind {item.get('kind')!r} is not one Baseline knows")
+    loc = str(item.get("location", "")).strip()
+    if loc.startswith("https://") and "." in loc[8:].split("/")[0] and "@" not in loc.split("/")[2]:
+        how.append("location is an https address (listed; not opened by Baseline)")
+    elif loc and not loc.startswith(("http:", "/", "..")) and "://" not in loc:
+        if tracked is None:
+            how.append("location is a file path (not checked: the repository could not be read)")
+            p.append("its file could not be checked")
+        elif loc in tracked:
+            how.append("file committed in the repository")
+        else:
+            p.append(f"{loc} is not a file committed in the repository")
+    else:
+        p.append("it has no location someone else can open (a committed file or an https address)")
+    if item.get("owner_role") not in roles:
+        p.append("its owner is not one of the system's roles")
+    ap = item.get("approved_by") or {}
+    if not isinstance(ap, dict) or ap.get("kind") != "human":
+        p.append("no person approved it (an AI agent's approval does not count)")
+    elif ap.get("role") not in roles:
+        p.append("its approver is not one of the system's roles")
+    months = item.get("review_months", 12)
+    if not isinstance(months, int) or isinstance(months, bool) or not 1 <= months <= 36:
+        p.append("review_months is not a whole number from 1 to 36")
+        months = 12
+    for field, what in (("approved_on", "approval"), ("latest_record_on", "latest record")):
+        if field == "latest_record_on" and item.get("kind") not in RECORD_KINDS:
             continue
-        ev = c.get("evidence") or {}
-        bl = ev.get("baseline", []) if judged.get("uses_shared_evidence") else []
+        on = str(item.get(field, ""))
+        if not DATE_RE.match(on):
+            p.append(f"its {what} date is missing")
+        elif on > today:
+            p.append(f"its {what} date is in the future")
+        elif _months_ago(on, today) > months:
+            p.append(f"its {what} ({on}) is older than its {months}-month review period")
+    if item.get("kind") == "internal-audit" and item.get("auditor_independent") is not True:
+        p.append("the auditor is not recorded as independent of the work audited (an AI agent is not independent)")
+    how.append("owner, approver and dates read from the register")
+    return p, "; ".join(how)
+
+
+def judgment_check(j, roles: set, today: str) -> tuple[str, str]:
+    """('yes'|'no'|'', problem) for a person's judgment of a clause."""
+    if not isinstance(j, dict):
+        return "", "no person has judged it"
+    if j.get("by_kind") != "human":
+        return "", "the judgment is not recorded as a person's (an AI agent cannot make it)"
+    if j.get("by_role") not in roles:
+        return "", "the judgment was not made by one of the system's roles"
+    on = str(j.get("on", ""))
+    if not DATE_RE.match(on) or on > today:
+        return "", "the judgment has no valid date"
+    if _months_ago(on, today) > 12:
+        return "", f"the judgment ({on}) is more than twelve months old"
+    if j.get("answer") not in ("yes", "no"):
+        return "", "the judgment is neither yes nor no"
+    return j["answer"], ""
+
+
+def clause_rows(artifact: dict, standard: str = "iso_27001", register: dict | None = None,
+                target: str | None = None) -> list[dict]:
+    cat = load_catalog()
+    spec = cat["standards"][standard]
+    system = spec["system"]
+    reg = register if register is not None else {"items": [], "judgments": {}, "not_applicable": {}}
+    controls = {c["id"]: c for c in artifact.get("controls", [])}
+    roles = {r.get("id") for r in (artifact.get("subject") or {}).get("roles", []) if isinstance(r, dict)}
+    today = (artifact.get("run") or {}).get("finished", "")[:10] or "9999-12-31"
+    tracked = tracked_files(target)
+    checked = {}
+    for it in reg["items"]:
+        if isinstance(it, dict) and it.get("id"):
+            checked[it["id"]] = item_check(it, roles, today, tracked, cat["kinds"])
+    out = []
+    for c in spec["clauses"]:
+        bl = c.get("baseline", [])
         present = [controls[x] for x in bl if x in controls]
-        result, gap = clause_result(present, judged.get("needs_a_person", False),
-                                    judged.get("may_be_excluded", False))
-        if len(present) < len(bl):
-            result, gap = "Missing", "A Baseline control it names is not in this record: " + ", ".join(
-                x for x in bl if x not in controls) + "."
-        owners = sorted({(x.get("implementation") or {}).get("responsible_role", "") for x in present} - {""})
-        out.append({"clause": c["id"], "title": c["topic"], "baseline": bl, "result": result, "gap": gap,
-                    "evidence": ev.get("gives", "") if bl else "",
+        items = [it for it in reg["items"] if isinstance(it, dict) and it.get("kind") in c["kinds"]
+                 and system in (it.get("systems") or [])]
+        other = [it for it in reg["items"] if isinstance(it, dict) and it.get("kind") in c["kinds"]
+                 and system not in (it.get("systems") or [])]
+        gaps, evidence, how = [], [], set()
+        for it in items:
+            probs, h = checked.get(it.get("id"), (["a register item has no id"], ""))
+            evidence.append(f"{it.get('title', it.get('id'))} ({it.get('location', '')}; approved "
+                            f"{it.get('approved_on', '?')}" + (f"; latest record {it['latest_record_on']}"
+                                                                 if it.get("latest_record_on") else "") + ")")
+            if h:
+                how.add(h)
+            gaps += [f"{it.get('id')}: {x}" for x in probs]
+        current = [it for it in items if not checked.get(it.get("id"), (["x"], ""))[0]]
+        if present:
+            how.add("Baseline controls " + ", ".join(sorted({m for x in present for m in x.get("methods", [])}) or ["-"]))
+        na = (reg.get("not_applicable", {}).get(standard) or {}).get(c["id"])
+        judged, jprob = judgment_check((reg.get("judgments", {}).get(standard) or {}).get(c["id"]), roles, today)
+
+        if standard == "iso_27001" and present:
+            result, gap = clause_result(present, c["needs_a_person"], False)
+            if len(present) < len(bl):
+                result, gap = "Missing", "A Baseline control it names is not in this record: " + ", ".join(
+                    x for x in bl if x not in controls) + "."
+            gaps = [gap] if gap else []
+        elif isinstance(na, dict) and c.get("may_be_excluded") and len(str(na.get("reason", "")).strip()) >= 20 \
+                and na.get("by_role") in roles:
+            result, gaps = "Not applicable", [str(na["reason"]).strip() + f" (decided by the {na['by_role']})"]
+        else:
+            if na is not None:
+                gaps.append("a not-applicable claim was ignored: " + (
+                    "this clause cannot be excluded" if not c.get("may_be_excluded")
+                    else "it needs a reason of at least 20 characters from one of the system's roles"))
+            if not items:
+                result = "Missing"
+                gaps.insert(0, "No evidence for it is listed in the register for the " + system + " management system."
+                            + (f" Items listed for another management system ({', '.join(i.get('id', '') for i in other)}) "
+                               "do not count." if other else ""))
+            elif not current:
+                result = "Partial"
+            else:
+                result = "Met" if len(current) == len(items) else "Partial"
+            lowered = [x for x in present if x["status_detail"] in ("exception", "partial", "undetermined",
+                                                                   "deviation-accepted")]
+            if lowered and result == "Met":
+                result = "Partial"
+            if lowered:
+                gaps.append("Baseline's tests of related controls do not pass: " + ", ".join(x["id"] for x in lowered))
+            if c["needs_a_person"] and result == "Met":
+                if judged == "yes":
+                    pass
+                elif judged == "no":
+                    result = "Partial"
+                    gaps.append("the accountable person judged that this is not yet met")
+                else:
+                    result = "Needs a person"
+                    gaps.append(jprob or "no person has judged it")
+        out.append({"clause": c["id"], "title": c["title"], "baseline": bl, "result": result,
+                    "gap": " ".join(g if g.endswith(".") else g + "." for g in gaps),
+                    "evidence": c.get("gives", "") if present else "",
+                    "register": evidence,
                     "evidence_ids": sorted({e for x in present for e in x.get("evidence_ids", [])}),
-                    "checked_how": ", ".join(sorted({m for x in present for m in x.get("methods", [])})),
-                    "owner": ", ".join(owners), "next_step": NEXT_STEP[result]})
+                    "checked_how": "; ".join(sorted(how)),
+                    "owner": ", ".join(sorted(({(x.get("implementation") or {}).get("responsible_role", "")
+                                                for x in present} | {str(it.get("owner_role", "")) for it in items})
+                                              - {""})),
+                    "judged_by_person": judged, "next_step": NEXT_STEP[result]})
     return out
+
+
+def independence_note(artifact: dict, register: dict) -> str:
+    roles = [r for r in (artifact.get("subject") or {}).get("roles", []) if isinstance(r, dict)]
+    audits = [i for i in register.get("items", []) if isinstance(i, dict) and i.get("kind") == "internal-audit"]
+    notes = []
+    if len(roles) <= 1:
+        notes.append("One role is accountable for everything in this system, so no one inside it can review it "
+                     "independently. An outside reviewer should check this evidence.")
+    if not audits or any(i.get("auditor_independent") is not True for i in audits):
+        notes.append("No internal audit by someone independent of the work is recorded. An AI agent's review does "
+                     "not count as independent.")
+    return " ".join(notes) or "Independent internal audit is recorded; see clause 9.2."
 
 
 def _md(s) -> str:
@@ -254,7 +455,8 @@ def markdown(artifact, rows, plan, clauses) -> str:
           "|---|---|---|---|---|---|---|---|---|"]
     for c in clauses:
         L.append(f"| {c['clause']} | {_md(c['title'])} | {c['result']} | {', '.join(c['baseline'])} | "
-                 f"{_md(c['evidence'])} {', '.join(c['evidence_ids'])} | {_md(c['checked_how'])} | {_md(c['owner'])} | "
+                 f"{_md(c['evidence'])} {', '.join(c['evidence_ids'])} {_md('; '.join(c['register']))} | "
+                 f"{_md(c['checked_how'])} | {_md(c['owner'])} | "
                  f"{_md(c['gap'])} | {_md(c['next_step'])} |")
     return "\n".join(L) + "\n"
 
@@ -368,11 +570,63 @@ def workbook(path: str, sheets: list) -> None:
     os.replace(tmp, path)
 
 
-def write(artifact: dict, standard: str, out_dir: str) -> list[str]:
+def evidence_map_markdown(artifact, clauses, register_problems, independence) -> str:
+    cat = load_catalog()["standards"]["iso_9001"]
+    subj, run = artifact.get("subject", {}), artifact.get("run", {})
+    counts = {}
+    for c in clauses:
+        counts[c["result"]] = counts.get(c["result"], 0) + 1
+    L = ["# Evidence map and gap report: ISO 9001:2026\n",
+         f"- **Edition:** {cat['numbers_source']}",
+         f"- **System and scope:** {_md(subj.get('name', ''))}. {_md(subj.get('boundary', ''))} The quality "
+         "management system's own scope is clause 4.3 below.",
+         f"- **Record:** {run.get('finished', '')[:10]}, commit {str(subj.get('commit', ''))[:12]}.",
+         "- **Limits:** generated by Baseline from that record and the organization's management-system register. "
+         "It is not an audit and certifies nothing; only an accredited certification body can do that. Software "
+         "can check that evidence is listed, owned, approved and current; whether it is any good is a person's "
+         "judgment, and a clause that needs one is never Met without it.",
+         f"- **Independence:** {independence}\n",
+         " · ".join(f"{k}: {counts.get(k, 0)}" for k in ("Met", "Partial", "Missing", "Needs a person",
+                                                          "Not applicable")) + f" (of {len(clauses)} clauses)\n"]
+    if register_problems:
+        L.append("**The register has problems:** " + "; ".join(_md(x) for x in register_problems) + "\n")
+    L += ["| Clause | Title | Result | Evidence | Checked how | Owner | Gap | Next step |",
+          "|---|---|---|---|---|---|---|---|"]
+    for c in clauses:
+        ev = "; ".join(c["register"]) or "none listed"
+        L.append(f"| {c['clause']} | {_md(c['title'])} | {c['result']} | {_md(ev)} | {_md(c['checked_how'])} | "
+                 f"{_md(c['owner'])} | {_md(c['gap'])} | {_md(c['next_step'])} |")
+    return "\n".join(L) + "\n"
+
+
+def write(artifact: dict, standard: str, out_dir: str, register_path: str | None = None,
+          target: str | None = None) -> list[str]:
     if standard not in STANDARDS:
         raise ValueError(f"no auditor output for {standard!r}; available: {', '.join(STANDARDS)}")
     std = STANDARDS[standard]
-    rows, plan, clauses = soa_rows(artifact, std), treatment_rows(artifact, std), clause_rows(artifact, standard)
+    register, register_problems = load_register(register_path)
+    if standard == "iso_9001":
+        clauses = clause_rows(artifact, standard, register, target)
+        os.makedirs(out_dir, exist_ok=True)
+        base = os.path.join(out_dir, "iso_9001-evidence-map")
+        with open(base + ".md", "w", encoding="utf-8") as fh:
+            fh.write(evidence_map_markdown(artifact, clauses, register_problems, independence_note(artifact, register)))
+        workbook(base + ".xlsx", [
+            ("Evidence map", ["Clause", "Title", "Result", "Evidence", "Checked how", "Owner", "Gap", "Next step"],
+             [[c["clause"], c["title"], c["result"], "\n".join(c["register"]), c["checked_how"], c["owner"],
+               c["gap"], c["next_step"]] for c in clauses],
+             [9, 40, 14, 60, 40, 16, 60, 44]),
+            ("Register", ["Id", "Kind", "Title", "Serves", "Location", "Owner", "Approved by", "Approved on",
+                          "Latest record", "Review months"],
+             [[i.get("id", ""), i.get("kind", ""), i.get("title", ""), ", ".join(i.get("systems") or []),
+               i.get("location", ""), i.get("owner_role", ""), (i.get("approved_by") or {}).get("role", ""),
+               i.get("approved_on", ""), i.get("latest_record_on", ""), i.get("review_months", 12)]
+              for i in register["items"] if isinstance(i, dict)],
+             [14, 20, 40, 14, 50, 14, 14, 12, 12, 10]),
+        ])
+        return [os.path.basename(base + ".md"), os.path.basename(base + ".xlsx")]
+    rows, plan = soa_rows(artifact, std), treatment_rows(artifact, std)
+    clauses = clause_rows(artifact, standard, register, target)
     os.makedirs(out_dir, exist_ok=True)
     base = os.path.join(out_dir, f"{standard}-statement-of-applicability")
     with open(base + ".md", "w", encoding="utf-8") as fh:
@@ -394,8 +648,9 @@ def write(artifact: dict, standard: str, out_dir: str) -> list[str]:
         ("ISMS clauses 4-10",
          ["Clause", "Title", "Result", "Baseline controls", "What Baseline gives", "Evidence", "Checked how", "Owner",
           "Gap", "Next step"],
-         [[c["clause"], c["title"], c["result"], ", ".join(c["baseline"]), c["evidence"], ", ".join(c["evidence_ids"]),
-           c["checked_how"], c["owner"], c["gap"], c["next_step"]] for c in clauses],
+         [[c["clause"], c["title"], c["result"], ", ".join(c["baseline"]), c["evidence"],
+           ", ".join(c["evidence_ids"] + c["register"]), c["checked_how"], c["owner"], c["gap"], c["next_step"]]
+          for c in clauses],
          [8, 34, 14, 20, 44, 18, 16, 14, 44, 44]),
     ])
     return [os.path.basename(base + ".md"), os.path.basename(base + ".xlsx")]
@@ -406,11 +661,13 @@ def main():
     ap.add_argument("artifact")
     ap.add_argument("--standard", required=True, choices=sorted(STANDARDS))
     ap.add_argument("--out-dir", default=".")
+    ap.add_argument("--register", default="", help="the management-system register (evidence/management-system.json)")
+    ap.add_argument("--target", default="", help="the repository the register's file paths are in")
     args = ap.parse_args()
     with open(args.artifact, encoding="utf-8") as fh:
         artifact = json.load(fh)
     try:
-        names = write(artifact, args.standard, args.out_dir)
+        names = write(artifact, args.standard, args.out_dir, args.register or None, args.target or None)
     except ValueError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

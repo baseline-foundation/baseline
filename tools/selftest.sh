@@ -727,6 +727,9 @@ python3 tools/selftest_registry.py || fail=1
 step "22. auditor outputs say what the record says (ISO 27001 Statement of Applicability, risk treatment plan, clauses 4 to 10)"
 python3 tools/selftest_auditor.py || fail=1
 
+step "23. the management-system register and the ISO 9001 evidence map keep to their rules"
+python3 tools/selftest_management.py || fail=1
+
 rm -rf "$tmp"
 printf "\n%s\n" "$([ "$fail" -eq 0 ] && echo 'SELF-TEST PASSED' || echo 'SELF-TEST FAILED')"
 exit "$fail"
