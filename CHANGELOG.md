@@ -3,7 +3,7 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
-## [0.15.0] — 2026-12-25
+## [0.15.0] — 2026-12-26
 
 **ISO/IEC 27001:2022 for auditors.** This release brings crosswalk 0.7.0 and validator 0.13.0; Protocol 0.5.0 is unchanged.
 
