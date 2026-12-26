@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The Baseline Protocol — Baseline</title>
+<link rel="canonical" href="https://thebaselinefoundation.org/spec/">
+<link rel="alternate" type="text/markdown" href="/spec/baseline-protocol-v0.1.md">
+<link rel="icon" href="/brand/baseline-verified-attested.svg" type="image/svg+xml">
+<style>
+:root{--paper:#F7F4ED;--card:#FCFAF5;--ink:#161D2B;--soft:#3F4859;--mute:#6B7486;--accent:#9A6230;--rule:#DCD5C6;
+--code:#EFE9DC;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#12161F;--card:#1A2030;--ink:#ECE7DC;--soft:#CFC9BC;--mute:#9AA2B2;
+--accent:#E0A868;--rule:#2E3647;--code:#232A3A}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17.5px;line-height:1.62}
+.layout{display:grid;grid-template-columns:260px minmax(0,760px);gap:48px;max-width:1120px;margin:0 auto;padding:36px 28px 64px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14px;
+border-right:1px solid var(--rule);padding-right:18px}
+nav.toc a{display:block;text-decoration:none;color:var(--soft);padding:3px 0;line-height:1.35}
+nav.toc a.l3{padding-left:14px;font-size:13px;color:var(--mute)}
+nav.toc a:hover{color:var(--accent)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.eyebrow a{color:inherit;text-decoration:none}
+article h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:.35em 0 .5em;letter-spacing:-.015em}
+article h2{font-size:25px;margin:1.9em 0 .5em;padding-top:.6em;border-top:1px solid var(--rule)}
+article h3{font-size:19px;margin:1.5em 0 .4em}article h4{font-size:17px;margin:1.2em 0 .3em}
+.anchor{margin-left:.4em;color:var(--mute);text-decoration:none;opacity:0;font-size:.8em}
+h1:hover .anchor,h2:hover .anchor,h3:hover .anchor,h4:hover .anchor,.anchor:focus{opacity:1}
+a{color:var(--accent)}
+code{font-family:var(--mono);font-size:.86em;background:var(--code);padding:.08em .35em;border-radius:4px}
+pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow:auto;font-size:14px;line-height:1.5}
+pre code{background:none;padding:0}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--accent);color:var(--soft)}
+.table{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:14.5px;min-width:100%}
+th,td{border:1px solid var(--rule);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--card)}
+ul,ol{padding-left:1.4em}li{margin:.2em 0}hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
+hr+h2{border-top:0;margin-top:0;padding-top:0}
+.source{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+@media (max-width:900px){.layout{grid-template-columns:1fr;gap:12px}nav.toc{position:static;max-height:none;
+border-right:0;border-bottom:1px solid var(--rule);padding:0 0 12px}}
+@media print{nav.toc{display:none}.layout{display:block;padding:0}body{background:#fff;color:#000;font-size:11.5pt}
+a{color:#000}.anchor{display:none}h2{break-after:avoid}pre,table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Contents"><div class="eyebrow"><a href="/">Baseline</a></div><a class="l2" href="#0-what-this-document-is">0. What this document is</a><a class="l2" href="#1-principles">1. Principles</a><a class="l2" href="#2-control-resolution">2. Control resolution</a><a class="l2" href="#3-checks">3. Checks</a><a class="l2" href="#4-execution">4. Execution</a><a class="l2" href="#5-aggregation">5. Aggregation</a><a class="l2" href="#6-the-artifact">6. The artifact</a><a class="l2" href="#7-policy">7. Policy</a><a class="l2" href="#8-verification-tiers">8. Verification tiers</a><a class="l2" href="#9-conformance">9. Conformance</a><a class="l2" href="#10-versioning-and-currency">10. Versioning and currency</a><a class="l2" href="#11-open-questions-for-comment-v0-1-0">11. Open questions for comment (v0.1.0)</a></nav>
+<article>
+<h1 id="the-baseline-protocol">The Baseline Protocol<a class="anchor" href="#the-baseline-protocol" aria-label="Link to this section">#</a></h1>
+<p><strong>Version 0.5.0 · 2026-12-25 · Status: draft for public comment</strong> Published by the Baseline Foundation · <a href="https://thebaselinefoundation.org">https://thebaselinefoundation.org</a> Licensed CC BY 4.0. Implementations are not required to be licensed to anyone.</p>
+<hr>
+<h2 id="0-what-this-document-is">0. What this document is<a class="anchor" href="#0-what-this-document-is" aria-label="Link to this section">#</a></h2>
+<p>The Protocol is the part of Baseline that other people have to agree with. It defines how a system's applicable controls are resolved, what counts as a valid piece of evidence, what a Baseline artifact contains, and what each verification tier is allowed to claim.</p>
+<p>It deliberately does <strong>not</strong> define a product. Baseline Core is one implementation; any implementation that produces conforming artifacts is a Baseline implementation.</p>
+<p>Key words <strong>MUST</strong>, <strong>MUST NOT</strong>, <strong>SHOULD</strong> and <strong>MAY</strong> are used in the RFC 2119 sense.</p>
+<hr>
+<h2 id="1-principles">1. Principles<a class="anchor" href="#1-principles" aria-label="Link to this section">#</a></h2>
+<ol><li>
+<strong>Compliance is a build property, not an audit output.</strong> Controls are resolved at design time and evidenced continuously, not reconstructed at assessment time.
+</li><li>
+<strong>Map once, satisfy many.</strong> A control is evidenced once and reported against every standard it maps to. The mapping lives in a crosswalk, never in the evidence.
+</li><li>
+<strong>Independence is a property of who controls execution and reporting</strong> — not of a tool's license. An implementation MUST NOT claim independence on the basis of being open source.
+</li><li>
+<strong>The system grading the build MUST NOT be the system that built it.</strong> Validation runs as its own process against finished artifacts.
+</li><li>
+<strong>Judgment is narrowed, never abolished.</strong> Where a standard requires a human opinion, the Protocol requires one too, scoped as tightly as possible.
+</li><li>
+<strong>Inability to decide is not a pass.</strong> A check that cannot run is <code>inconclusive</code>.
+</li></ol>
+<hr>
+<h2 id="2-control-resolution">2. Control resolution<a class="anchor" href="#2-control-resolution" aria-label="Link to this section">#</a></h2>
+<p>2.1 An implementation MUST derive the applicable control set from declared system characteristics — data classification, deployment model, user population, regulatory regime, and connected parties — rather than from a standard chosen by the operator.</p>
+<p>2.2 Resolution MUST be expressed against an existing published catalog. This version uses NIST OSCAL catalogs as the control source and the Secure Controls Framework as the cross-standard ontology. Implementations MUST NOT introduce a private control taxonomy as the primary identifier space.</p>
+<p>2.3 Baseline control identifiers (<code>BL-XX-NN</code>) are an indexing convenience over those catalogs. They carry no authority of their own. Where the Baseline crosswalk and the SCF disagree, <strong>the SCF mapping governs</strong>.</p>
+<p>2.4 The crosswalk MUST state the exact upstream versions it was built against, and MUST carry a status of <code>seed</code>, <code>reviewed</code> or <code>ratified</code>. A crosswalk marked <code>seed</code> MUST NOT be presented as an assessment-grade mapping.</p>
+<hr>
+<h2 id="3-checks">3. Checks<a class="anchor" href="#3-checks" aria-label="Link to this section">#</a></h2>
+<p>3.1 A <strong>check</strong> is one atomically verifiable statement about a system, tagged with the control identifiers it evidences. Checks conform to <code>schema/check.schema.json</code>.</p>
+<p>3.2 Every check MUST declare a <code>kind</code>:</p>
+<ul><li>
+<strong>deterministic</strong> — decided by executing code against the system or its artifacts, with no human opinion. Exit 0 = pass, 1 = fail, 2 = inconclusive, 3 = not applicable.
+</li><li>
+<strong>judgment</strong> — decided by a named human answering one narrowly scoped question, supported by cited evidence.
+</li></ul>
+<p>3.3 The two kinds MUST remain visibly distinct in the registry, in the artifact, and in any published report. An implementation MUST NOT present an attested judgment result as a deterministic one.</p>
+<p>3.4 A deterministic check whose required tooling is unavailable MUST report <code>inconclusive</code>. Treating an unavailable check as a pass is a conformance failure.</p>
+<p>3.5 A judgment check with no attestation MUST report <code>requires-attestation</code>. An attestation MUST name the human, carry a date, and cite at least one piece of evidence, or it is <code>inconclusive</code>. A published record may show the human by role (§3.6).</p>
+<p>3.6 A published record MAY show an attester by role rather than by name, where naming a private individual in public is not appropriate. Where it does: the attestation MUST say so; the organization MUST keep a non-public signatory record naming the human behind each such attestation, with its date; and it MUST disclose that record to an assessor or relying party on request. The human is still named and still answerable; the name is simply not published. A role with no signatory record behind it is not an attestation. The attestation records this in fields an implementation can check: <code>attester_shown_as: "role"</code> and <code>signatory_record</code>, saying where the record is kept. An implementation MUST record an attestation shown by role with no <code>signatory_record</code> as <code>inconclusive</code>.</p>
+<p>3.7 <strong>Evidence freshness.</strong> A check whose passing result rests on an evidence file (a scan report, an export, a heartbeat record) MUST declare it in <code>evidence.freshness</code>: the file's path and the oldest it may be, in days. Where the file exists, the pass rests on it, unless the check declares <code>when_cited</code> because it can pass without the file, in which case the pass rests on it only when the check's output says so (<code>evidence: &lt;path&gt;</code>). The validator MUST date the file without using its modification time, which a copy or clone resets: for a committed, unchanged file, the earliest of a date inside it (the check may name where, as JSON Pointers) and its last commit's author and committer dates; where the last commit is the boundary of a shallow clone, or the file is uncommitted, only a date inside it. Dates are compared in UTC. A pass resting on evidence that is older than the limit, dated after the day of the run, or that cannot be dated MUST be recorded as <code>inconclusive</code>, never as a pass, and an attestation MUST NOT then stand in for the test (§6.16 applies to a test that could not run, not to one whose evidence is stale); a fail is not changed. The artifact records how the evidence was dated and its age.</p>
+<p>3.8 <strong>Replaced attestations.</strong> When an attestation's answer or evidence changes, the new attestation SHOULD carry <code>supersedes</code>: the replaced attestation's date and answer, where it is kept (by convention <code>attestations/superseded/</code>), and why it changed. The old file is kept, not overwritten in place without trace. An implementation MUST list every replaced answer in the report, so a reader sees that "no" became "yes" and when, not only the latest answer. A replacement that does not declare itself is visible only by comparing records; the diff tool names every changed answer and flags one that does not say what it replaced.</p>
+<p>3.9 <strong>Decisions an AI agent may not make.</strong> An AI agent MAY draft an attestation's wording, an assessment of a security event or its closure, and gather the evidence for them; a separate agent MAY review the draft. The decision is a human's: an attestation is made by the human it names (§3.5), and a security event is assessed and closed by a human in an accountable role, including an event the agent itself caused. A security event register MUST record, for each assessment and closure, whether a human made it and in which role, and a check that reads it MUST fail where it records anyone but a human as having decided. An attestation MAY record <code>attester_kind</code>; one that records anything but <code>human</code> is not an attestation and MUST be recorded as <code>inconclusive</code> (§3.5). An implementation cannot tell from free text whether a named attester is a person, so this rests on the organization answering truthfully, as every attestation does. Where nobody independent of the work is available to decide, as in an organization of one accountable person, the record MUST say so rather than imply a separation that does not exist; a decision by someone not independent of the work is still a decision, and stating the limit is what keeps it honest.</p>
+<p>3.10 <strong>What applies to the system.</strong> Before reporting results, an implementation MUST work out which requirements in each mapped framework apply to the system, from facts about what the system uses. The requirements decided are those the published requirements list counts (for SP 800-53, the moderate baseline's base controls), plus SOC 2's optional categories.</p>
+<ul><li>
+A fact is <em>detected</em> in the system itself, <em>answered</em> by a person in the scope file with a written reason, or <em>derived</em> from other facts. Otherwise it is <em>unknown</em>. An unknown fact MUST NOT be treated as false: the requirements it decides are reported as waiting on it, and it is asked as a question whenever its answer, with every fact that follows from it worked out again, would change at least one requirement. A fact defined as any of several others MAY be asked through those others, and a question that only bears on a framework whose own applicability is unknown MAY wait until that is answered; either way, every requirement waiting on a fact MUST have a question asked that can settle it.
+</li><li>
+A detection MUST cite where it was found (a path and line, a commit, or a scope-file field) and MUST NOT copy the text it matched.
+</li><li>
+A person's answer MAY contradict what was detected or derived. The record MUST show that it does, and the reason given.
+</li><li>
+Each requirement then applies, does not apply (with the reason the deciding rule gives), or waits on a question. A framework MAY be reported for every system as a reference, and the record MUST say that it is a reference rather than an obligation.
+</li><li>
+The record MUST list every requirement that applies, and for each say whether a control tests it, whether every control that would test it is scoped out, or whether no control tests it yet. A requirement whose only controls are scoped out MUST NOT be counted as tested.
+</li><li>
+Where a fact that is true brings in a requirement that only scoped-out controls test, the record MUST say so: either the fact or the scoping claim is wrong.
+</li><li>
+The scope file MAY override the result for one requirement, with a written reason, and the record MUST list every such override.
+</li><li>
+The record SHOULD say which requirements newly apply, or no longer apply, since the previous record for the subject.
+</li></ul>
+<p>The detectors and rules are published with the crosswalk (<code>catalog/discovery.json</code>, <code>catalog/applicability.json</code>). A requirement that no rule decides is a defect in the catalog, never a requirement that does not apply. Discovery can only see what is in the repository it reads; what it cannot see it asks about, and the record says what it read and skipped. An implementation that cannot work out applicability MUST say so in the record, which then does not conform to this section.</p>
+<p>3.11 <strong>Attestations bound to a record.</strong> Where a judgment check asks a person to vouch for the contents of a record in the repository (for example, a list of settings checked in consoles no script can see), the check SHOULD declare that record in <code>evidence.binds</code>, and its attestation MUST then carry <code>binds</code>: the SHA-256 of each bound file as it was when the person attested (in a git repository, of the bytes committed for it, which must be unchanged). An implementation MUST compare each with the file as it is at the run, and MUST record an attestation answering yes as <code>inconclusive</code> where a bound file is missing, has no recorded hash, or has changed since: an attestation vouches for the record its attester saw, not for later edits. A "no" is not changed. The record MUST show, for each bound file, the attested and current hashes.</p>
+<hr>
+<h2 id="4-execution">4. Execution<a class="anchor" href="#4-execution" aria-label="Link to this section">#</a></h2>
+<p>4.1 Validation MUST execute as a separate process against the finished system or repository — a distinct invocation, job or service.</p>
+<p>4.2 An implementation MUST NOT satisfy a check by asking the same agent or session that produced the code whether the code is compliant.</p>
+<p>4.3 The artifact MUST record the executor as either <code>self-hosted</code> or <code>independent</code>. <code>independent</code> is permitted only when execution <strong>and</strong> reporting are controlled by a party other than the assessed organization.</p>
+<hr>
+<h2 id="5-aggregation">5. Aggregation<a class="anchor" href="#5-aggregation" aria-label="Link to this section">#</a></h2>
+<p>5.1 A control's status derives from its checks: <code>pass</code> when all pass; <code>fail</code> when all fail; <code>partial</code> when some pass and some fail; <code>inconclusive</code> when any check is inconclusive and none fail; <code>not-evidenced</code> when no check covers it or a judgment check is unanswered.</p>
+<p>5.2 Standard-level results are <strong>coverage counts</strong>, never a compliance verdict. An implementation MUST NOT emit "compliant with X" from an aggregation. Reports MUST carry the caveat that coverage is not compliance.</p>
+<p>5.3 Controls not covered by any check MUST appear in the artifact as <code>not-evidenced</code>. Silently omitting them is a conformance failure.</p>
+<hr>
+<h2 id="6-the-artifact">6. The artifact<a class="anchor" href="#6-the-artifact" aria-label="Link to this section">#</a></h2>
+<p>6.1 Each run produces one artifact conforming to <code>schema/artifact.schema.json</code>, plus a human-readable rendering of the same data.</p>
+<p>6.2 The artifact MUST cite, for every control status, the specific evidence behind it — file and line, command output, or an attestation reference.</p>
+<p>6.3 The artifact MUST state the system boundary. A record without a boundary MUST NOT be compared to another record.</p>
+<p>6.4 The artifact is shaped for transformation into an OSCAL assessment-results document without re-gathering evidence. This version targets OSCAL 1.2.x.</p>
+<p>6.5 Fixing a finding and re-running updates the same trail. An implementation SHOULD treat each failure as a scoped fix tied to one control and one piece of evidence, rather than restarting an assessment cycle.</p>
+<p>6.6 <strong>Reporting in the assessor's own numbering.</strong> The human-readable rendering MUST present results both under Baseline control identifiers and, separately, under each mapped standard's own reference numbers — AC-2, CC6.1, A.8.24, 164.312(e)(1) — with the result and the evidence reference for each. A report that forces an assessor to traverse a private identifier space to find their own control is not conformant.</p>
+<p>6.7 <strong>Distinguishing absence of evidence.</strong> The artifact MUST distinguish, for every control it reports:</p>
+<ul><li>
+<code>satisfied</code> — every check covering it passed;
+</li><li>
+<code>exception</code> / <code>partial</code> — at least one check failed;
+</li><li>
+<code>undetermined</code> — a check could not be executed;
+</li><li>
+<code>awaiting-attestation</code> — a judgment check has no valid attestation;
+</li><li>
+<code>no-check-defined</code> — no check covers the control, a gap in the registry;
+</li><li>
+<code>not-applicable</code> — the control is scoped out, which MUST carry a written justification recorded in the artifact.
+</li></ul>
+<p><code>no-check-defined</code> and <code>not-applicable</code> MUST NOT be merged. The first is a statement about the tooling; the second is a statement about the system, and only the second is a claim the assessed organization is making.</p>
+<p>6.8 <strong>Evidence index.</strong> The artifact MUST carry an index of every piece of evidence captured, each with an identifier, its collection timestamp, and a cryptographic digest of the captured content, so a reviewer can confirm the evidence was not altered after collection. Every control result MUST reference the evidence entries that support it.</p>
+<p>6.9 <strong>Exceptions register.</strong> Each control reporting an exception MUST appear in a register carrying a severity, the framework references affected, an owner field, the date opened, and a remediation date. Rendering a failure only as a row in a results table is not sufficient for the corrective-action tracking every framework expects.</p>
+<p>6.10 <strong>Vocabulary.</strong> An implementation MUST NOT adopt the terms of art of a particular assurance regime — "no exceptions noted", "satisfied", "nonconformity" — as its own status values, since each carries a meaning conferred by that regime's process rather than by this one. A report MAY publish a mapping between its statuses and those terms, and SHOULD do so where it helps a reader, provided the mapping is presented as a convenience and not as a result issued under that regime.</p>
+<p>6.11 <strong>Period of coverage.</strong> A single run is point-in-time and MUST be reported as such. An implementation MUST NOT describe a point-in-time record as evidence of operating effectiveness over a period; that requires a run history across a stated period, and the artifact MUST state which of the two it is.</p>
+<p>6.12 <strong>Implementation statements.</strong> A record of what was tested is not reviewable on its own. An implementation MUST carry, for each control in scope, the system owner's statement of how that control is implemented and the role accountable for it, or MUST record explicitly that no statement exists. The statement is an assertion by the assessed organization and MUST be presented separately from the test result, never merged into it.</p>
+<p>6.13 <strong>Machine-readable export.</strong> An implementation SHOULD be able to express a run in NIST OSCAL. Where it does, it MUST emit the implementation statements as an OSCAL system-security-plan, the check registry as an assessment-plan, and the run as assessment-results, so that a finding cites both the plan that produced it and the implementation it tests. Where exceptions exist, it SHOULD also emit a plan-of-action-and-milestones derived from the same findings, so corrective actions are never maintained separately from the assessment that produced them.</p>
+<p>A control scoped out as not applicable MUST be carried in <code>exclude-controls</code> with its justification, and MUST NOT be emitted as a finding with status <code>satisfied</code>. OSCAL offers only <code>satisfied</code> and <code>not-satisfied</code>; reporting an untested control as satisfied misstates the assessment, and the Protocol forbids it.</p>
+<p>Frameworks with no published OSCAL catalog MUST be carried as properties rather than mapped onto control identifiers they do not have.</p>
+<p>6.14 <strong>Deviations.</strong> A check may fail for a reason the operator judges not to be a defect — a credential pattern matched inside a fixture, a port opened only in a test harness. An implementation MAY let the assessed organization record a <strong>deviation</strong>, and where it does:</p>
+<ul><li>
+the check MUST still execute, its real result MUST be recorded, and its evidence MUST remain in the evidence index. A deviation adds information; it never removes a result;
+</li><li>
+the deviation MUST name the human who declared it, the date, a justification, and the specific paths or matches it covers. A deviation that names a check and nothing else is not a deviation, it is a silencer;
+</li><li>
+the deviation MUST carry an expiry date. An implementation MUST NOT supply a default: an unexpiring deviation becomes invisible, and invisible suppression is how a check stops being a control;
+</li><li>
+an expired deviation MUST be ignored and reported as lapsed, not dropped;
+</li><li>
+the control MUST NOT be reported as satisfied. Its status is an exception with an accepted deviation. Baseline records that a human accepted a finding; it does not decide the finding was wrong. Whether to accept it is the assessor's judgment, which is exactly the kind of judgment §3.2 says the Protocol narrows rather than eliminates;
+</li><li>
+the report MUST present each deviation beside the raw output of the check it covers.
+</li></ul>
+<p>An implementation MUST NOT infer a deviation from a path. Excluding test, fixture or example directories from a credential check by convention would make a real leaked key in a test file invisible, which is a common way real credentials escape.</p>
+<p>A deviation covers only what it names. Where a check's definition declares that it reports one finding per line with its path and line (<code>evidence.findings_format: "path:line"</code>), an implementation MUST match every finding the check produced, not only the part of its output kept in the record, against the deviation's paths and path:line matches, and MUST NOT report the control as an accepted deviation while any finding falls outside them. The record MUST list the findings each deviation covers and those it does not, and the report MUST show them or say where in the record the rest are listed. A path or match that names no file or line in particular (a bare <code>*</code>, a pattern with no literal folder or file name, free text matched against a path:line finding) is not a valid deviation. This was always the meaning of naming "the specific paths or matches it covers"; 0.2.1 states it, after an implementation was found applying a path-scoped deviation to the whole check.</p>
+<p><strong>Known limitation.</strong> Only checks that declare a findings format can be matched finding by finding. For any other check, and for an attested answer (a judgment check's, or one given where a test could not run), a deviation covers the result as a whole; the reviewer compares the justification with the raw output by eye, and the report MUST give them both halves to compare.</p>
+<p>6.15 <strong>Not applicable has one source.</strong> A control is not applicable only where the assessed organization declares it so, with a written justification, in its scope declaration. An implementation MUST NOT derive "not applicable" from a check result or from an attestation.</p>
+<p>A check that finds nothing to inspect has not established that a control does not apply. It has established that it found nothing, and a system whose infrastructure is provisioned elsewhere looks identical from where the check stands to one that has no infrastructure at all. The two differ in the only way that matters to an assessor, and only the organization can tell them apart. Such a check MUST report inconclusive, and SHOULD say what would have to be true for the control to be scoped out.</p>
+<p>The same reasoning excludes attestations. Scoping a control out is a single claim with a single justification; accepting it in two places invites two different reasons, of which the assessor sees one.</p>
+<p>6.16 <strong>Attestation where a test cannot run.</strong> Where a deterministic check cannot be executed — the tool is absent, the endpoint unreachable, the setting held in a system the check cannot query — an implementation MAY accept a signed attestation in its place. Where it does:</p>
+<ul><li>
+the result MUST be recorded as Examine/Interview, never as Test;
+</li><li>
+the record MUST retain the check's own output stating why the test could not run; and
+</li><li>
+the report MUST say, at the point the result appears, that it rests on an assertion.
+</li></ul>
+<p>This is not a weakening. An assessor distinguishes tested from asserted as a matter of course, and a named person's signed answer is worth more than an inconclusive that reflects only the workspace the check happened to run in. What matters is that the record never lets the second be mistaken for the first.</p>
+<p>6.17 <strong>The record MUST NOT leak what it reports.</strong> A report quotes check output, and a credential check's output contains the string it matched. An implementation MUST mask credential-shaped values in any check output it reproduces, preserving the file and line so the finding stays actionable. Where Baseline's own committed output would otherwise be re-scanned as source, the paths excluded MUST be declared by the organization and listed in the report: an exclusion the reader cannot see is indistinguishable from a blind spot. This does not relax 6.14 — paths are still never inferred, only declared.</p>
+<p>6.18 <strong>A finding keeps the date it was first opened.</strong> Regenerating the record does not restart a remediation clock. Where the previous record for the same subject held an open finding on a control that is still not satisfied, the new record MUST carry that finding's first-opened date, and its due date MUST count from it. The record MUST say which previous record it carried dates from (or that it carried none), and MUST NOT accept a first-opened date later than the day of the run or than the previous record's own run.</p>
+<hr>
+<h2 id="7-policy">7. Policy<a class="anchor" href="#7-policy" aria-label="Link to this section">#</a></h2>
+<p>7.1 Where a control requires a written policy, an implementation MAY generate the text, but the generated policy MUST route to the accountable human role for approval before it is cited as evidence.</p>
+<p>7.2 The approval record MUST name the approving role and the version approved. Approving a request to generate policy is not approval of the policy.</p>
+<hr>
+<h2 id="8-verification-tiers">8. Verification tiers<a class="anchor" href="#8-verification-tiers" aria-label="Link to this section">#</a></h2>
+<div class="table"><table><thead><tr><th></th><th><strong>Baseline Verified — Attested</strong></th><th><strong>Baseline Verified — Certified</strong></th></tr></thead><tbody><tr><td>Execution</td><td>Self-run with any conforming implementation</td><td>Executed and reported by an independent operator</td></tr><tr><td>Human sign-off</td><td>Self-attested judgment checks</td><td>Licensed assessor sign-off where a standard legally requires it</td></tr><tr><td>Cost barrier</td><td>None</td><td>Commercial</td></tr><tr><td>May claim</td><td>"Evidenced against the Baseline crosswalk"</td><td>"Independently executed and signed off"</td></tr></tbody></table></div>
+<p>8.1 A self-run result MUST NOT be published as Certified.</p>
+<p>8.2 Neither tier may be described as certification against NIST, ISO, AICPA, HHS or any other body. Baseline is not an accreditation body and MUST NOT present itself as one.</p>
+<p>8.3 Use of the Baseline marks is governed by <code>brand/BRAND.md</code>. The single-check mark denotes Attested; the two-check mark denotes Certified.</p>
+<hr>
+<h2 id="9-conformance">9. Conformance<a class="anchor" href="#9-conformance" aria-label="Link to this section">#</a></h2>
+<p>An implementation conforms to Protocol 0.5.0 when it:</p>
+<ol><li>
+resolves controls from a published catalog and states the crosswalk version used;
+</li><li>
+distinguishes deterministic from judgment checks, and never converts one to the other;
+</li><li>
+reports unavailable checks as inconclusive;
+</li><li>
+executes validation outside the build;
+</li><li>
+records the executor type and the system boundary;
+</li><li>
+emits an artifact conforming to the artifact schema, with evidence citations; and
+</li><li>
+makes no compliance claim from a coverage count, and no independence claim from a software license;
+</li><li>
+reports results in each mapped standard's own numbering, not only its own;
+</li><li>
+distinguishes "no check defined" from "not applicable", and carries a justification for the second;
+</li><li>
+carries, or explicitly records the absence of, an implementation statement and an accountable role for every control in scope;
+</li><li>
+where it supports deviations, never reports a deviated control as satisfied, requires an expiry on every deviation, and keeps the underlying result and its evidence in the record;
+</li><li>
+accepts "not applicable" <strong>only</strong> from the assessed organization's scope declaration, never from a check result, and never from an attestation (§6.15);
+</li><li>
+records a result established by attestation as Examine/Interview, distinctly from one established by Test, including where an attestation answered a deterministic check that could not be executed (§6.16); and
+</li><li>
+masks credential-shaped values in any check output it reproduces, and declares in the record any path excluded from scanning (§6.17);
+</li><li>
+dates the evidence a pass rests on from inside the file or its last commit, never from its modification time, and records a pass on stale or undatable evidence as inconclusive (§3.7);
+</li><li>
+records an attestation shown by role with no signatory record as inconclusive (§3.6);
+</li><li>
+lists every attestation that declares it replaced an earlier one (§3.8), and keeps a finding's first-opened date when the record is regenerated while it is still open, recording which previous record the date came from (§6.18);
+</li><li>
+fails a check whose security event register records anyone but a human as having assessed or closed an event, and records as inconclusive an attestation whose <code>attester_kind</code> is anything but <code>human</code> (§3.9);
+</li><li>
+works out from the system's facts which requirements apply, never treats an unknown fact as false, cites where each detected fact was found without copying it, lists every requirement that applies and whether it is tested, scoped out or not yet tested, never counts a requirement whose only controls are scoped out as tested, reports a scoped-out control that a true fact contradicts, and shows every answer that contradicts a detection or derivation and every per-requirement override, each with its reason (§3.10); and
+</li><li>
+records as inconclusive an attestation answering yes whose bound records are missing, unhashed or changed since it was made (§3.11).
+</li></ol>
+<hr>
+<h2 id="10-versioning-and-currency">10. Versioning and currency<a class="anchor" href="#10-versioning-and-currency" aria-label="Link to this section">#</a></h2>
+<p>10.1 The Protocol uses semantic versioning. Changes that alter what conforming implementations must do increment the minor version while below 1.0.0.</p>
+<p>10.2 <code>catalog/upstream.json</code> pins every upstream standard version the crosswalk rests on, with the date each was last verified. The Foundation re-verifies on a monthly cadence and records drift in <code>CHANGELOG.md</code>.</p>
+<p>10.3 An artifact MUST reference the protocol and crosswalk versions used, so a record can be re-interpreted after an upstream revision without re-running it.</p>
+<hr>
+<h2 id="11-open-questions-for-comment-v0-1-0">11. Open questions for comment (v0.1.0)<a class="anchor" href="#11-open-questions-for-comment-v0-1-0" aria-label="Link to this section">#</a></h2>
+<ul><li>
+Whether <code>BL-XX-NN</code> identifiers should exist at all, or whether the SCF control ID should be the only primary key.
+</li><li>
+Minimum evidence retention: the schema defaults to 400 days; assessors may need more.
+</li><li>
+How a Registry entry should expire — by time since last run, or by drift from the commit it was issued against.
+</li><li>
+Whether attestations should require cryptographic signing at Tier One, or only at Tier Two.
+</li></ul>
+<p>Comments: open an issue in the repository.</p>
+<p class="source">This page is rendered from <a href="/spec/baseline-protocol-v0.1.md">spec/baseline-protocol-v0.1.md</a>, which is the source: tools and agents
+read that file, and it is the version that counts.</p>
+</article>
+</div>
+</body>
+</html>

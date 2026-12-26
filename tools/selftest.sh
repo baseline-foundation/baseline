@@ -733,6 +733,9 @@ python3 tools/selftest_management.py || fail=1
 step "24. the one-page coverage summary says exactly what the catalog says"
 python3 tools/coverage_page.py --check || fail=1
 
+step "25. the readable pages say what their Markdown says, and no document can inject markup"
+python3 tools/selftest_docs.py || fail=1
+
 rm -rf "$tmp"
 printf "\n%s\n" "$([ "$fail" -eq 0 ] && echo 'SELF-TEST PASSED' || echo 'SELF-TEST FAILED')"
 exit "$fail"
