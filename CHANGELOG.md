@@ -12,10 +12,17 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
   - the Baseline controls that meet it, with the organization's statement of how;
   - how each control was tested, by script or by a person's attested answer, and the result;
   - the evidence, and the findings that are exceptions to it.
-- **Two more sheets.** The workbook also lists the exceptions, with owners and due dates, and describes the system (its boundary and components) as a starting point for the system description.
-- **Honest limits.** The matrix is a readiness view, not a SOC 2 report, and expresses no opinion: only a licensed CPA firm examines and reports. One record is one point in time. A Type 2 period needs every run's record across it.
-- **The result for each criterion** is the worst result among its controls. A status or check result the tool does not know is refused, never skipped. A criterion out of scope must carry the record's reason.
-- **Self-test gate 22** adds SOC 2 cases: row for row against the record, workbook read back, reproducible bytes, refusals. It also adds six mutations. Now 48 cases and 22 mutations.
+- **Two more sheets.** The workbook also lists the exceptions, with owners and due dates, and describes the system (its boundary and components) as a starting point for the system description that management prepares.
+- **Honest limits.** The matrix is a readiness view, not a SOC 2 report, and expresses no opinion: only a licensed CPA firm examines and reports. One record is one point in time. A Type 2 examination tests operation across a period, so every run's record across it is part of that evidence. A common criterion that does not apply to the system, such as physical access carved out to a provider, is shown as not applicable with its reason, never as out of scope.
+- **The matrix must agree with the record, or it is not written.** The result for each criterion is the worst result among its controls. The tool refuses rather than shows:
+  - a status or check result it does not know;
+  - a control or check the record does not hold;
+  - a criterion's status that differs from its control's;
+  - a criterion shown as implemented beside a failed test or an open finding;
+  - a finding on a criterion the record does not decide;
+  - a criterion out of scope without the record's reason.
+- **Statements of Applicability** now escape every cell, and refuse a record whose applicability lists no requirements. A requirement with no Baseline control now says the organization *must* evidence it directly.
+- **Self-test gate 22** adds SOC 2 cases. It reads the Markdown and the workbook back cell by cell against what the record says, including the exceptions. It also uses a record that reaches every state and status, a record whose text carries pipes, newlines and markup, and nine refusals. Twenty-four new mutations, from a hidden failing criterion to a dropped reason, must each be caught. The gate now has 57 cases and 40 mutations.
 - **The example matrix** is at `/examples/soc2-controls-matrix.md` and as a readable page. The coverage page lists SOC 2's output.
 - **The home page's AI card** now says fifteen AI controls, five of them checked at least in part by running code. It said ten and six.
 

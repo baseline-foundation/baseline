@@ -519,9 +519,9 @@ This writes a SOC 2 controls matrix, as Markdown and as a workbook (`soc2-contro
 - how each control was tested (a script, or a person's attested answer) and the result;
 - the evidence, and the findings that are exceptions to it.
 
-A second sheet lists those exceptions with owners and due dates. A third describes the system: its boundary and components, the starting point for the system description your service auditor asks for.
+A second sheet lists those exceptions with owners and due dates. A third describes the system, its boundary and components: a starting point for the system description that management prepares and asserts.
 
-The matrix is a readiness view for you and your service auditor. It is not a SOC 2 report and expresses no opinion: only a licensed CPA firm can examine a system and report on it. One record shows one point in time. For a Type 2 period, keep the record of every run across it. The common criteria are always in scope. Decide each optional category by answering its question in the scope file, such as `privacy.commitments`. An example is at [`examples/soc2-controls-matrix.md`](examples/soc2-controls-matrix.md).
+The matrix is a readiness view for you and your service auditor. It is not a SOC 2 report and expresses no opinion: only a licensed CPA firm can examine a system and report on it. One record shows one point in time. A Type 2 examination tests how the controls operated across a period, so keep every run's record across it as part of that evidence. The common criteria are part of every SOC 2 examination. One may not apply to your system, such as physical access where a provider's facilities are carved out, and the matrix then shows the reason. Decide each optional category by answering its question in the scope file, such as `privacy.commitments`. An example is at [`examples/soc2-controls-matrix.md`](examples/soc2-controls-matrix.md).
 
 #### The management-system register, and ISO 9001
 

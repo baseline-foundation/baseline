@@ -800,7 +800,8 @@ def main():
     ap.add_argument("--auditor-output", action="append", default=[], choices=["iso_27001", "iso_9001", "iso_42001", "soc2"],
                     help="also write what an auditor of STANDARD expects, as Markdown and a workbook: iso_27001 "
                          "or iso_42001 (Statement of Applicability, risk treatment plan, clauses 4 to 10) or "
-                         "iso_9001 (evidence map and gap report, clause by clause); repeatable")
+                         "iso_9001 (evidence map and gap report, clause by clause) or soc2 (SOC 2 controls matrix); "
+                         "repeatable")
     ap.add_argument("--management-register", default="",
                     help="the management-system register (default: <target>/evidence/management-system.json)")
     ap.add_argument("--auditor-dir", default="", help="where auditor outputs go (default: beside the report)")

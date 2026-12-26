@@ -6,7 +6,9 @@ Auditor outputs: what an auditor of a given standard expects, generated from a B
 
 or, from the validator, --auditor-output iso_27001 (repeatable). For ISO/IEC 27001:2022 it writes the files
 below; for ISO/IEC 42001:2023 the same three, named iso_42001-...; for ISO 9001:2026 an evidence map and gap
-report (iso_9001-evidence-map.md and .xlsx), judged from the organization's management-system register.
+report (iso_9001-evidence-map.md and .xlsx), judged from the organization's management-system register; for
+SOC 2 a controls matrix (soc2-controls-matrix.md and .xlsx): each Trust Services Criterion the record decides,
+whether it is in scope, the controls that meet it, how each was tested, the result and the exceptions.
 
   iso_27001-statement-of-applicability.md    the Statement of Applicability (clause 6.1.3 d) and
                                              the risk treatment plan (6.1.3 e), for reading
@@ -77,6 +79,8 @@ def soa_rows(artifact: dict, std: str) -> list[dict]:
     appl = (artifact.get("applicability") or {}).get("frameworks", {}).get(std)
     if not appl:
         raise ValueError(f"the record has no applicability for {std}; it cannot give a Statement of Applicability")
+    if not appl.get("detail"):
+        raise ValueError(f"the record's applicability for {std} lists no requirements")
     controls = {c["id"]: c for c in artifact.get("controls", [])}
     refs = artifact.get("standards", {}).get(std, {}).get("references", {})
     risk = next((v.get("risk_control") for k, v in load_catalog()["standards"].items() if STANDARDS.get(k) == std),
@@ -104,7 +108,7 @@ def soa_rows(artifact: dict, std: str) -> list[dict]:
             row.update(applicable="Yes", included_because=(
                 "Applies to this system. No Baseline control tests it yet"
                 + (f" (planned: {d['planned']['control']})" if d.get("planned") else "")
-                + "; the organization evidences it directly."),
+                + "; the organization must evidence it directly."),
                 excluded_because="", status=IMPLEMENTED["no-check-defined"], status_detail="no-check-defined")
         elif state == "scoped-out":
             # The requirement applies; only the Baseline controls that would test it are scoped out. That is
@@ -563,16 +567,16 @@ def markdown(artifact, rows, plan, clauses, register_problems=(), standard="iso_
          "|---|---|---|---|---|---|---|"]
     for r in rows:
         just = r["included_because"] or r["excluded_because"]
-        L.append(f"| {r['id']} | {_md(r['title'])} | {r['applicable']} | {_md(just)} | {_md(r['status'])} | "
-                 f"{', '.join(r['baseline_controls'])} | {', '.join(r['evidence_ids'])} |")
+        L.append(f"| {_md(r['id'])} | {_md(r['title'])} | {r['applicable']} | {_md(just)} | {_md(r['status'])} | "
+                 f"{_md(', '.join(r['baseline_controls']))} | {_md(', '.join(r['evidence_ids']))} |")
     L += ["", "## Risk treatment plan (clause 6.1.3 e)\n",
           "Each finding in the record, with the Annex A controls it treats. This is the record's plan of action "
           "and milestones.\n",
           "| Finding | Baseline control | Annex A | Condition | Severity | Owner | Opened | Due | State |",
           "|---|---|---|---|---|---|---|---|---|"]
     for p in plan:
-        L.append(f"| {p['id']} | {p['control']} | {', '.join(p['annex_a'])} | {_md(p['condition'])} | "
-                 f"{p['severity']} | {_md(p['owner'])} | {p['opened']} | {p['due']} | {p['state']} |")
+        L.append(f"| {_md(p['id'])} | {_md(p['control'])} | {_md(', '.join(p['annex_a']))} | {_md(p['condition'])} | "
+                 f"{_md(p['severity'])} | {_md(p['owner'])} | {_md(p['opened'])} | {_md(p['due'])} | {_md(p['state'])} |")
     if not plan:
         L.append("| none | | | | | | | | |")
     L += ["", "## Management-system clauses 4 to 10\n",
@@ -608,45 +612,68 @@ def soc2_category(rid: str) -> str:
     return SOC2_CATEGORY[m.group(1)]
 
 
+SOC2_RESULT = {**IMPLEMENTED, "exception": "Not fully implemented: see Exceptions",
+               "partial": "Not fully implemented: see Exceptions"}
+
+
 def soc2_rows(artifact: dict) -> list[dict]:
     """One row per Trust Services Criterion the record decides: the common criteria, then the optional
     categories. Each row says whether it is in scope, which controls meet it, how each was tested and with
-    what result, the evidence, and the findings that are exceptions to it."""
+    what result, the evidence, and the findings that are exceptions to it.
+
+    The row must agree with the rest of the record. A control or check the record does not hold, a status
+    that differs from the control's own, a criterion shown as implemented beside a failed test or an open
+    finding, or a finding on a criterion the record does not decide, is refused rather than shown."""
     appl = (artifact.get("applicability") or {}).get("frameworks", {}).get("soc2_tsc")
-    if not appl:
+    if not appl or not appl.get("detail"):
         raise ValueError("the record has no applicability for soc2_tsc; it cannot give a SOC 2 controls matrix")
     controls = {c["id"]: c for c in artifact.get("controls", [])}
     checks = {c["id"]: c for c in artifact.get("checks", [])}
     refs = artifact.get("standards", {}).get("soc2_tsc", {}).get("references", {})
+    decided = {d["id"] for d in appl["detail"]}
     exceptions = {}
     for f in artifact.get("findings", []):
         for rid in (f.get("affects") or {}).get("soc2_tsc", []):
+            if rid not in decided:
+                raise ValueError(f"{f.get('id')}: a finding on SOC 2 {rid}, which the record's applicability does "
+                                 f"not decide")
             exceptions.setdefault(rid, []).append(f["id"])
     rows = []
     for d in appl["detail"]:
         rid, state = d["id"], d["state"]
+        category = soc2_category(rid)
         bl = [c["id"] for c in d.get("controls", [])]
-        row = {"id": rid, "title": d.get("title", ""), "category": soc2_category(rid),
-               "baseline_controls": bl, "controls": [], "tests": [], "evidence_ids": refs.get(rid, {}).get("evidence_ids", []),
+        row = {"id": rid, "title": d.get("title", ""), "category": category, "baseline_controls": bl,
+               "controls": [], "tests": [], "evidence_ids": refs.get(rid, {}).get("evidence_ids", []),
                "exceptions": exceptions.get(rid, [])}
-        for cid in bl:
-            c = controls.get(cid) or {}
+        failed = False
+        for dc in d.get("controls", []):
+            cid = dc["id"]
+            if cid not in controls:
+                raise ValueError(f"{rid}: names {cid}, which the record's controls do not hold")
+            c = controls[cid]
+            if dc.get("status") != c.get("status_detail"):
+                raise ValueError(f"{rid}: says {cid} is {dc.get('status')!r}, but the control's result is "
+                                 f"{c.get('status_detail')!r}")
             stmt = ((c.get("implementation") or {}).get("statement") or "").strip()
             row["controls"].append(f"{cid} {c.get('title', '')}".strip() + (f": {stmt}" if stmt else
                                                                               ": no statement of how it is met"))
             for chk in c.get("checks", []):
                 k = checks.get(chk)
-                if not k:
-                    continue
-                how = "script" if k.get("kind") == "deterministic" else "a person's attested answer"
+                if k is None:
+                    raise ValueError(f"{cid}: lists {chk}, which the record's checks do not hold")
                 if k.get("status") not in CHECK_RESULT:
                     raise ValueError(f"{chk}: the record has a check status this tool does not know: {k.get('status')!r}")
+                failed = failed or k["status"] == "fail"
+                how = "script" if k.get("kind") == "deterministic" else "a person's attested answer"
                 row["tests"].append(f"{chk} ({how}, {k.get('method', '')}): {CHECK_RESULT[k['status']]}")
         if state == "checked":
             w = worst([c.get("status", "") for c in d.get("controls", [])])
-            row.update(in_scope="Yes", result=IMPLEMENTED[w], result_detail=w, why="")
+            if w == "satisfied" and (failed or row["exceptions"]):
+                raise ValueError(f"{rid}: every control is satisfied, yet a test failed or a finding is open on it")
+            row.update(in_scope="Yes", result=SOC2_RESULT[w], result_detail=w, why="")
         elif state == "no-check-yet":
-            row.update(in_scope="Yes", result="No Baseline control yet: the organization evidences it directly",
+            row.update(in_scope="Yes", result="No Baseline control yet: the organization must evidence it directly",
                        result_detail="no-check-defined", why="")
         elif state == "scoped-out":
             row.update(in_scope="Yes", result="Not tested here: its Baseline controls are declared not applicable",
@@ -655,7 +682,14 @@ def soc2_rows(artifact: dict) -> list[dict]:
             why = (d.get("why") or "").strip()
             if not why:
                 raise ValueError(f"{rid}: the record says it does not apply but gives no reason")
-            row.update(in_scope="No", result="Not in scope", result_detail="not-applicable", why=why)
+            # A common criterion stays part of the examination even where it does not apply to this system
+            # (for example, physical access met by a carved-out provider); an optional category is simply
+            # not included.
+            if category == "Common criteria":
+                row.update(in_scope="Not applicable to this system", result="Not applicable to this system",
+                           result_detail="not-applicable", why=why)
+            else:
+                row.update(in_scope="No", result="Not in scope", result_detail="not-applicable", why=why)
         elif state == "question":
             row.update(in_scope="Decision needed", result="Decision needed: answer " + ", ".join(d.get("waiting_on", []))
                        + " in the scope file", result_detail="question", why="")
@@ -675,15 +709,19 @@ def soc2_markdown(artifact: dict, rows: list[dict], plan: list[dict]) -> str:
          "- **Criteria:** AICPA Trust Services Criteria (2017, revised points of focus 2022). Titles are abbreviated "
          "and the points of focus are not listed: use the AICPA's text.",
          f"- **System and boundary:** {_md(subj.get('name', ''))}. {_md(subj.get('boundary', ''))}",
-         f"- **Record:** {run.get('finished', '')[:10]}, commit {str(subj.get('commit', ''))[:12]}, "
+         f"- **Record:** {_md(run.get('finished', '')[:10])}, commit {_md(str(subj.get('commit', ''))[:12])}, "
          + ("run by an independent party." if (artifact.get("baseline") or {}).get("tier") == "certified"
             else "run and reported by the organization itself."),
          "- **Limits:** a readiness matrix generated by Baseline from one record, for the organization and its "
          "service auditor. It is not a SOC 2 report and expresses no opinion: only a licensed CPA firm can examine "
-         "and report. One record shows a point in time (a Type 1 view). A Type 2 period needs the records of every "
-         "run across it. The mappings are Baseline's proposals.\n",
-         f"{len(rows)} criteria: {counts.get('Yes', 0)} in scope, {counts.get('No', 0)} not in scope, "
-         f"{counts.get('Decision needed', 0)} waiting on a decision. The common criteria are always in scope; each "
+         "and report. One record shows one point in time (a Type 1 view). A Type 2 examination tests how the "
+         "controls operated across a period; keep every run's record across it as part of that evidence. The "
+         "mappings are Baseline's proposals.\n",
+         f"{len(rows)} criteria: {counts.get('Yes', 0)} in scope, "
+         f"{counts.get('Not applicable to this system', 0)} common criteria not applicable to this system, "
+         f"{counts.get('No', 0)} optional criteria not in scope, {counts.get('Decision needed', 0)} waiting on a "
+         "decision. The common criteria are part of every SOC 2 examination; one may not apply to a system, with "
+         "the reason given (for example, physical access where a provider's facilities are carved out). Each "
          "optional category is in scope when the organization includes it in the examination.\n"]
     for cat in cats:
         L += [f"## {cat}\n", "| Criterion | Title | In scope | Controls and how they are met | How tested | Result | "
@@ -691,18 +729,19 @@ def soc2_markdown(artifact: dict, rows: list[dict], plan: list[dict]) -> str:
         for r in rows:
             if r["category"] != cat:
                 continue
-            L.append(f"| {r['id']} | {_md(r['title'])} | {r['in_scope']}{(': ' + _md(r['why'])) if r['why'] else ''} | "
+            L.append(f"| {_md(r['id'])} | {_md(r['title'])} | {_md(r['in_scope'])}"
+                     f"{(': ' + _md(r['why'])) if r['why'] else ''} | "
                      f"{_md('; '.join(r['controls']))} | {_md('; '.join(r['tests']))} | {_md(r['result'])} | "
-                     f"{', '.join(r['evidence_ids'])} | {', '.join(r['exceptions'])} |")
+                     f"{_md(', '.join(r['evidence_ids']))} | {_md(', '.join(r['exceptions']))} |")
         L.append("")
-    L += ["## Exceptions\n", "Each finding in the record that bears on a criterion, with the criteria it affects. "
-          "This is the record's plan of action and milestones.\n",
+    L += ["## Exceptions\n", "Each finding in the record that bears on a SOC 2 criterion, with the criteria it "
+          "affects: the items of the record's plan of action and milestones that bear on SOC 2.\n",
           "| Finding | Baseline control | Criteria | Condition | Severity | Owner | Opened | Due | State |",
           "|---|---|---|---|---|---|---|---|---|"]
     shown = [p for p in plan if p["annex_a"]]
     for p in shown:
-        L.append(f"| {p['id']} | {p['control']} | {', '.join(p['annex_a'])} | {_md(p['condition'])} | "
-                 f"{p['severity']} | {_md(p['owner'])} | {p['opened']} | {p['due']} | {p['state']} |")
+        L.append(f"| {_md(p['id'])} | {_md(p['control'])} | {_md(', '.join(p['annex_a']))} | {_md(p['condition'])} | "
+                 f"{_md(p['severity'])} | {_md(p['owner'])} | {_md(p['opened'])} | {_md(p['due'])} | {_md(p['state'])} |")
     if not shown:
         L.append("| none | | | | | | | | |")
     return "\n".join(L) + "\n"
