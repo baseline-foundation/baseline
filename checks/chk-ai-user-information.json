@@ -5,7 +5,7 @@
   "controls": [
     "BL-AI-15"
   ],
-  "question": "Are the people who use each AI system given documentation of what it is for, how to use it, its limits and how to report problems; are interested parties given the information about it that they need; and are the organization's commitments to its customers about AI (in contracts or published terms) known and met?",
+  "question": "Are the people who use each AI system given documentation of what it is for, how to use it, the limits of its knowledge and where human oversight applies, and how to report problems; are interested parties given the information about it that they need; and are the organization's commitments to its customers about AI (in contracts or published terms) known and met?",
   "evidence": {
     "expect": "The user documentation for each AI system, the information given to interested parties, and the customer commitments about AI with how each is met.",
     "cite": "document"

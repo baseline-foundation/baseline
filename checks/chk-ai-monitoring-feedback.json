@@ -5,9 +5,9 @@
   "controls": [
     "BL-AI-14"
   ],
-  "question": "Are each AI system's risks, including new and unforeseen ones, tracked while it is in use, is feedback from users and affected people gathered and assessed against the metrics, and do these lead to recorded improvements?",
+  "question": "Are each AI system's functioning and behaviour monitored while it is in use, and its risks tracked, including new and unforeseen ones and those that are hard to measure or have no metric yet (with how they are handled), is feedback from users, affected people and experts in the field where it is used gathered and assessed against the metrics, with those people consulted on whether the measures are right, and do these lead to recorded improvements that keep the system delivering the value it was built for?",
   "evidence": {
-    "expect": "The monitoring for each AI system, the risks tracked, the feedback gathered with its assessment, and the improvements made as a result.",
+    "expect": "The monitoring for each AI system (what is watched in use and the latest readings), the risks tracked including those without metrics, the feedback gathered and who was consulted, and the improvements made as a result.",
     "cite": "record"
   },
   "attestation_path": "attestations/chk-ai-monitoring-feedback.json"

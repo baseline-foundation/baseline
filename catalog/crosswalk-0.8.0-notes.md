@@ -8,6 +8,21 @@ Each control takes the requirements that the coverage audit planned for it. Thes
 - The ISO 42001 titles here are abbreviated. A person should check them against a licensed copy of the standard.
 - The AI RMF subcategories should be checked against NIST AI 100-1.
 
+Eight earlier AI mappings were moved after a separate review by another AI agent, because they fit poorly where they were:
+
+| Requirement | Was | Now |
+|---|---|---|
+| ISO 42001 A.6.2.8 (event logs) | BL-AI-10 | BL-AI-05 |
+| ISO 42001 A.4.5 (human resources) | BL-AI-03 | BL-AI-12 |
+| AI RMF GOVERN 1.2 | BL-AI-10 | BL-AI-09 |
+| AI RMF MAP 1.5 | BL-AI-07 | BL-AI-12 |
+| AI RMF MAP 2.2 | BL-AI-02 | BL-AI-15 |
+| AI RMF MEASURE 2.6 | BL-AI-05 | BL-AI-14 |
+| AI RMF MEASURE 3.3 | BL-AI-08 | BL-AI-11 |
+| AI RMF MANAGE 2.2 | BL-AI-04 | BL-AI-14 |
+
+ISO 42001 A.6.2.4 and A.6.2.6 were also added to BL-AI-14.
+
 Every new check is a judgment check: an accountable person answers it with cited evidence. The AI RMF's measurement subcategories were planned as scripts. They are judgment checks for now, citing the organization's own evaluation records; a deterministic check for an evaluation record may follow.
 
 ## BL-AI-11 — Concerns about AI systems can be raised, and outside parties are told what they must be

@@ -39,7 +39,7 @@
   ],
   "implementation": {
     "BL-AI-11": {
-      "statement": "Not yet evidenced. The Foundation's only AI system is the AI agent that writes and reviews its code (AI-USE.md). Concerns about Baseline in general reach the maintainer through SECURITY.md and hello@thebaselinefoundation.org, but no channel or record specific to AI concerns, and no list of what must be reported to outside parties about the agent's use, exists yet for chk-ai-concern-reporting and chk-ai-external-reporting.",
+      "statement": "Not yet evidenced. The Foundation's system contains no AI; its code is written and reviewed with an AI agent, which AI-USE.md says is not a component of the system. Concerns about Baseline in general reach the maintainer through SECURITY.md and hello@thebaselinefoundation.org, but no channel or record specific to AI concerns, and no list of what must be reported to outside parties about the agent's use, exists yet for chk-ai-concern-reporting and chk-ai-external-reporting.",
       "responsible_role": "maintainer",
       "status": "planned"
     },
@@ -49,7 +49,7 @@
       "status": "planned"
     },
     "BL-AI-13": {
-      "statement": "Not yet evidenced. The Foundation develops no AI system of its own; it uses a third-party agent. How the agent's work is specified and checked (branches, reviews by a separate agent, the self-test, the maintainer's merge) is in AI-USE.md and CONTRIBUTING.md. Whether chk-ai-development-process applies, and how the agent is switched off (revoking the GitHub App) for chk-ai-deactivation, are not yet recorded.",
+      "statement": "Not yet evidenced. The Foundation develops no AI system of its own; it uses a third-party agent. How the agent's work is specified and checked (branches, reviews by a separate agent, the self-test, the maintainer's merge) is in AI-USE.md and CONTRIBUTING.md. Whether chk-ai-development-process applies, and how the agent is switched off (removing the GitHub access the maintainer grants it) for chk-ai-deactivation, are not yet recorded.",
       "responsible_role": "maintainer",
       "status": "planned"
     },

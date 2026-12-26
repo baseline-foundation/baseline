@@ -4,7 +4,9 @@ Auditor outputs: what an auditor of a given standard expects, generated from a B
 
     python3 tools/auditor_outputs.py artifact.json --standard iso_27001 --out-dir audit/
 
-or, from the validator, --auditor-output iso_27001 (repeatable). Today it writes, for ISO/IEC 27001:2022:
+or, from the validator, --auditor-output iso_27001 (repeatable). For ISO/IEC 27001:2022 it writes the files
+below; for ISO/IEC 42001:2023 the same three, named iso_42001-...; for ISO 9001:2026 an evidence map and gap
+report (iso_9001-evidence-map.md and .xlsx), judged from the organization's management-system register.
 
   iso_27001-statement-of-applicability.md    the Statement of Applicability (clause 6.1.3 d) and
                                              the risk treatment plan (6.1.3 e), for reading
@@ -77,7 +79,8 @@ def soa_rows(artifact: dict, std: str) -> list[dict]:
         raise ValueError(f"the record has no applicability for {std}; it cannot give a Statement of Applicability")
     controls = {c["id"]: c for c in artifact.get("controls", [])}
     refs = artifact.get("standards", {}).get(std, {}).get("references", {})
-    risk = "BL-AI-12" if std == "iso_42001" else "BL-RA-02"
+    risk = next((v.get("risk_control") for k, v in load_catalog()["standards"].items() if STANDARDS.get(k) == std),
+                None) or "BL-RA-02"
     rows = []
     for d in appl["detail"]:
         rid, state = d["id"], d["state"]
@@ -426,6 +429,8 @@ def clause_rows(artifact: dict, standard: str = "iso_27001", register: dict | No
             probs = ["the register itself is not committed, so this entry cannot be traced to a commit"] + probs
         checked.append((it, probs, how))
     judgments = reg.get("judgments", {}).get(standard) or {}
+    fw = (((artifact.get("applicability") or {}).get("frameworks") or {}).get(STANDARDS.get(standard, "")) or {})
+    undecided = sum(1 for x in fw.get("detail", []) if x.get("state") == "question")
     exclusions = reg.get("not_applicable", {}).get(standard) or {}
     out = []
     for c in spec["clauses"]:
@@ -456,6 +461,9 @@ def clause_rows(artifact: dict, standard: str = "iso_27001", register: dict | No
                 result, gap = "Missing", "A Baseline control it names is not in this record: " + ", ".join(
                     x for x in bl if x not in controls) + "."
             gaps = [gap] if gap else []
+            if c.get("needs_soa_resolved") and result == "Met" and undecided:
+                result = "Partial"
+                gaps.append(f"{undecided} Annex A control(s) in the Statement of Applicability wait on a decision.")
         else:
             na_why = ""
             if isinstance(na, dict):

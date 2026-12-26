@@ -5,7 +5,7 @@
   "controls": [
     "BL-AI-12"
   ],
-  "question": "Are the roles and responsibilities for overseeing each AI system defined (who reviews its outputs, who can override or stop it, and when), are the people in those roles proficient for it, are decisions about it taken by people with a range of relevant backgrounds, and do the organization's practices encourage raising problems, testing and sharing information about incidents?",
+  "question": "Are the roles and responsibilities for overseeing each AI system defined (who reviews its outputs, who can override or stop it, and when), are the people in those roles, and the other human resources the system needs, identified and proficient for it, are decisions about it taken by people with a range of relevant backgrounds, and do the organization's practices encourage raising problems, testing and sharing information about incidents?",
   "evidence": {
     "expect": "The oversight roles for each AI system with who holds them and their training, examples of oversight (reviews, overrides, stops), and how decisions about AI systems are taken.",
     "cite": "record"
