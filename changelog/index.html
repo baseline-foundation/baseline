@@ -72,6 +72,8 @@ a{color:#000}.anchor{display:none}h2{break-after:avoid}pre,table{break-inside:av
 </li><li>
 <strong>Self-test gate 25</strong> (<code>tools/selftest_docs.py</code>) checks that every page is exactly what its Markdown renders to, and that hostile text, unsafe links and raw HTML stay inert. It then breaks the renderer ten ways, each of which must be caught.
 </li><li>
+<strong>The AI checks no longer read prose as code.</strong> The four checks that ask whether a system uses an AI library matched an import word and a library name anywhere on a line. A rendered page puts each paragraph on one line, so ordinary prose matched. Each import form is now matched as code writes it, at the start of its line: Python <code>from</code>/<code>import</code>, Java <code>import</code>, Rust <code>use</code>, and JavaScript <code>import ... from</code> and <code>require</code>.
+</li><li>
 <strong>Home page links go to the readable pages.</strong> The links to the spec, the adoption guide and the changelog now open the new pages.
 </li><li>
 <strong>Labels no longer look like buttons.</strong> The small labels on the six cards ("Open spec", now "Open standard · CC BY 4.0", and the rest) had a boxed style that made them look like buttons. They are now plain captions.

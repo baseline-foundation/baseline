@@ -150,10 +150,18 @@ baseline_uses_ai() {
     hits=$(baseline_search "$manifests" -rIlEi "$names") || return 2
   fi
 
-  # 2. Imported, required, or constructed in source.
-  local code
+  # 2. Imported, required, or constructed in source. Each import form is matched as code writes it,
+  # starting its line (Python from/import, Java import, Rust use, JavaScript import ... from and
+  # require). Matching "from ... anthropic" anywhere in a line read long prose as code: a rendered
+  # page joins each paragraph onto one line.
+  local id='[A-Za-z0-9_.@/-]*' code
   code=$(baseline_search "$files" -rIlEi \
-    "(^|[[:space:]])(import|from|require\(|use)[[:space:]].*($names)|\
+    "^[[:space:]]*from[[:space:]]+$id($names)$id[[:space:]]+import[[:space:]]|\
+^[[:space:]]*import[[:space:]]+$id($names)$id([[:space:]]*$|[[:space:]]+as[[:space:]]|[[:space:]]*[,;])|\
+^[[:space:]]*use[[:space:]]+[A-Za-z0-9_]*($names)[A-Za-z0-9_]*::|\
+^[[:space:]]*import[[:space:]].*[[:space:]]from[[:space:]]+[\"'][^\"']*($names)|\
+^[[:space:]]*import[[:space:]]+[\"'][^\"']*($names)|\
+require\([\"'][^\"']*($names)|\
 new[[:space:]]+(OpenAI|Anthropic)\(|\
 (OpenAI|Anthropic|AsyncOpenAI|AsyncAnthropic)\(|\
 boto3\.client\([\"']bedrock|\
