@@ -1,9 +1,9 @@
 {
   "assessment-plan": {
-    "uuid": "d39ce40a-fc2c-59e6-92af-de1145acbc55",
+    "uuid": "408d5531-b286-502b-8c6a-93cea57015c7",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-26T17:17:51+00:00",
+      "last-modified": "2026-12-26T17:42:01+00:00",
       "version": "0.10.0",
       "oscal-version": "1.2.3"
     },
@@ -1646,7 +1646,7 @@
         {
           "uuid": "1d48c52d-bb92-52de-9f67-fe98f426a02d",
           "title": "Confidential information is identified and protected as confidential",
-          "description": "Is the information the organization has committed to keep confidential identified when it is received or created, recorded with how long it must be kept, and protected from disclosure for as long as it is kept?",
+          "description": "Is the information the organization has committed to keep confidential identified when it is received or created, recorded with how long it must be kept, and protected from disclosure, and from erasure or destruction, for as long as it must be kept?",
           "props": [
             {
               "name": "method",
@@ -1666,7 +1666,7 @@
             {
               "uuid": "62b4511a-b895-5e80-bcbc-531ab43f9643",
               "title": "Obtain attestation",
-              "description": "Is the information the organization has committed to keep confidential identified when it is received or created, recorded with how long it must be kept, and protected from disclosure for as long as it is kept?"
+              "description": "Is the information the organization has committed to keep confidential identified when it is received or created, recorded with how long it must be kept, and protected from disclosure, and from erasure or destruction, for as long as it must be kept?"
             }
           ],
           "related-controls": {
@@ -1674,31 +1674,16 @@
               {
                 "include-controls": [
                   {
-                    "control-id": "ac-18"
+                    "control-id": "ra-2"
                   },
                   {
-                    "control-id": "ac-19"
+                    "control-id": "ra-3"
                   },
                   {
-                    "control-id": "cm-11"
+                    "control-id": "ra-7"
                   },
                   {
-                    "control-id": "mp-2"
-                  },
-                  {
-                    "control-id": "mp-3"
-                  },
-                  {
-                    "control-id": "mp-4"
-                  },
-                  {
-                    "control-id": "mp-5"
-                  },
-                  {
-                    "control-id": "mp-7"
-                  },
-                  {
-                    "control-id": "sc-15"
+                    "control-id": "ra-9"
                   }
                 ]
               }
@@ -1952,7 +1937,7 @@
         {
           "uuid": "90e1e9c2-209c-5cf8-b39e-8905683360a6",
           "title": "People can see and correct their information, and their inquiries and complaints are resolved",
-          "description": "Can people ask for and receive the personal information held about them, and have it corrected or annotated, within a set time; is the information kept accurate, complete and relevant; and are their inquiries, complaints and disputes recorded, answered and resolved?",
+          "description": "Once a person is identified and authenticated, can they receive a copy of the personal information held about them and have it corrected or annotated within a set time, with corrections passed on to third parties as committed and any denial given with its reason; is the information kept accurate, complete and relevant; are inquiries, complaints and disputes recorded, answered and resolved; and is compliance with the organization's privacy commitments monitored periodically, with deficiencies corrected in time?",
           "props": [
             {
               "name": "method",
@@ -1972,7 +1957,7 @@
             {
               "uuid": "a4aace66-c762-59c9-b97e-b0ff367f0fa4",
               "title": "Obtain attestation",
-              "description": "Can people ask for and receive the personal information held about them, and have it corrected or annotated, within a set time; is the information kept accurate, complete and relevant; and are their inquiries, complaints and disputes recorded, answered and resolved?"
+              "description": "Once a person is identified and authenticated, can they receive a copy of the personal information held about them and have it corrected or annotated within a set time, with corrections passed on to third parties as committed and any denial given with its reason; is the information kept accurate, complete and relevant; are inquiries, complaints and disputes recorded, answered and resolved; and is compliance with the organization's privacy commitments monitored periodically, with deficiencies corrected in time?"
             }
           ]
         },
@@ -2020,7 +2005,7 @@
         {
           "uuid": "68eab661-2cf1-5e93-9fba-121353a6ddcc",
           "title": "Disclosures of personal information are authorized, bound by commitments, and recorded",
-          "description": "Is personal information disclosed to others only with the person's consent or for a stated purpose, are those receiving it bound by commitments to protect it, and are authorized and unauthorized disclosures recorded so that a person can be given an accounting of them?",
+          "description": "Is personal information disclosed to others only with the person's consent or for a stated purpose; are those receiving it bound by commitments to protect it, with their compliance assessed periodically and as needed and corrected where it falls short; are authorized and unauthorized disclosures recorded; and is a person given an accounting of the disclosures of their information when they ask?",
           "props": [
             {
               "name": "method",
@@ -2040,7 +2025,7 @@
             {
               "uuid": "b747e727-4d3a-5485-8ac0-4fb8fd054e9b",
               "title": "Obtain attestation",
-              "description": "Is personal information disclosed to others only with the person's consent or for a stated purpose, are those receiving it bound by commitments to protect it, and are authorized and unauthorized disclosures recorded so that a person can be given an accounting of them?"
+              "description": "Is personal information disclosed to others only with the person's consent or for a stated purpose; are those receiving it bound by commitments to protect it, with their compliance assessed periodically and as needed and corrected where it falls short; are authorized and unauthorized disclosures recorded; and is a person given an accounting of the disclosures of their information when they ask?"
             }
           ]
         },
@@ -3592,7 +3577,7 @@
         {
           "uuid": "4fff2916-5279-5ad4-845c-c0799365f7d7",
           "title": "Personal information is collected only as needed, kept only as long as stated, and disposed of securely",
-          "description": "Is personal information collected only for the purposes the organization has stated and by fair and lawful means, kept no longer than its stated retention period, and then disposed of securely, with the disposal recorded?",
+          "description": "Is personal information collected only for the purposes the organization has stated, by fair and lawful means and from reliable sources, with people told when more is acquired about them; kept no longer than its stated retention period; and then disposed of securely, including when someone asks for it to be deleted, with each disposal recorded?",
           "props": [
             {
               "name": "method",
@@ -3612,7 +3597,7 @@
             {
               "uuid": "f7acbed5-3f2d-5cf8-b525-895306746f45",
               "title": "Obtain attestation",
-              "description": "Is personal information collected only for the purposes the organization has stated and by fair and lawful means, kept no longer than its stated retention period, and then disposed of securely, with the disposal recorded?"
+              "description": "Is personal information collected only for the purposes the organization has stated, by fair and lawful means and from reliable sources, with people told when more is acquired about them; kept no longer than its stated retention period; and then disposed of securely, including when someone asks for it to be deleted, with each disposal recorded?"
             }
           ]
         },
@@ -4010,7 +3995,7 @@
         {
           "uuid": "a40f9582-3eb7-5381-b01a-cb15e0eecb26",
           "title": "A privacy notice is given, and people's choices and consent are obtained and kept",
-          "description": "Is a current privacy notice given to people before or when their personal information is collected, does it say what is collected, why, how it is used, kept, shared and disposed of and how to reach the organization, and are people's choices offered and recorded, with explicit consent obtained where it is required?",
+          "description": "Is a current privacy notice given to people before or when their personal information is collected, saying what is collected, why, how it is used, kept, shared and disposed of and how to reach the organization, with changes to it communicated in time; are people offered the choices they are owed and told what each choice means, with any reliance on implicit consent documented; and is explicit consent obtained before collection wherever it is required, with the need for it and the consequence of refusing explained?",
           "props": [
             {
               "name": "method",
@@ -4030,7 +4015,7 @@
             {
               "uuid": "880f51b5-62bc-5840-be0e-8e7d73dff98e",
               "title": "Obtain attestation",
-              "description": "Is a current privacy notice given to people before or when their personal information is collected, does it say what is collected, why, how it is used, kept, shared and disposed of and how to reach the organization, and are people's choices offered and recorded, with explicit consent obtained where it is required?"
+              "description": "Is a current privacy notice given to people before or when their personal information is collected, saying what is collected, why, how it is used, kept, shared and disposed of and how to reach the organization, with changes to it communicated in time; are people offered the choices they are owed and told what each choice means, with any reliance on implicit consent documented; and is explicit consent obtained before collection wherever it is required, with the need for it and the consequence of refusing explained?"
             }
           ]
         },
@@ -4091,7 +4076,7 @@
         {
           "uuid": "fd013922-6a4d-540c-8dc9-4a65a658011e",
           "title": "What the system processes, and the specifications it must meet, are defined",
-          "description": "Has the organization defined the data the system processes, and the specifications of the products and services it delivers, well enough that someone can tell whether processing met them?",
+          "description": "Has the organization defined the data the system processes, and the specifications of the products and services it delivers, well enough that someone can tell whether processing met them, and are these communicated to the people who use those products and services?",
           "props": [
             {
               "name": "method",
@@ -4111,7 +4096,7 @@
             {
               "uuid": "ef2d792a-c80f-5a98-b380-f09d394cb9cc",
               "title": "Obtain attestation",
-              "description": "Has the organization defined the data the system processes, and the specifications of the products and services it delivers, well enough that someone can tell whether processing met them?"
+              "description": "Has the organization defined the data the system processes, and the specifications of the products and services it delivers, well enough that someone can tell whether processing met them, and are these communicated to the people who use those products and services?"
             }
           ]
         },

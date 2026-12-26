@@ -1,9 +1,9 @@
 {
   "system-security-plan": {
-    "uuid": "fdcf77f1-aa2f-57a0-beaf-68b6a5816ee4",
+    "uuid": "d46f9d65-2d6b-55c4-af4b-8ff16882a783",
     "metadata": {
       "title": "acme-api \u2014 system security plan (Baseline-generated)",
-      "last-modified": "2026-12-26T17:17:51+00:00",
+      "last-modified": "2026-12-26T17:42:01+00:00",
       "version": "0.10.0",
       "oscal-version": "1.2.3",
       "roles": [
@@ -11071,12 +11071,6 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-15",
               "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "C1.1",
-              "class": "soc2_tsc"
             }
           ],
           "remarks": "No implementation statement recorded for BL-MP-02 (The devices and media that hold the system's information are controlled). The Baseline artifact records how it was tested, not how it is implemented."
@@ -11251,12 +11245,6 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-15",
               "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "C1.1",
-              "class": "soc2_tsc"
             }
           ],
           "remarks": "No implementation statement recorded for BL-MP-02 (The devices and media that hold the system's information are controlled). The Baseline artifact records how it was tested, not how it is implemented."
@@ -11431,12 +11419,6 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-15",
               "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "C1.1",
-              "class": "soc2_tsc"
             }
           ],
           "remarks": "No implementation statement recorded for BL-MP-02 (The devices and media that hold the system's information are controlled). The Baseline artifact records how it was tested, not how it is implemented."
@@ -11611,12 +11593,6 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-15",
               "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "C1.1",
-              "class": "soc2_tsc"
             }
           ],
           "remarks": "No implementation statement recorded for BL-MP-02 (The devices and media that hold the system's information are controlled). The Baseline artifact records how it was tested, not how it is implemented."
@@ -11791,12 +11767,6 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-15",
               "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "C1.1",
-              "class": "soc2_tsc"
             }
           ],
           "remarks": "No implementation statement recorded for BL-MP-02 (The devices and media that hold the system's information are controlled). The Baseline artifact records how it was tested, not how it is implemented."
@@ -11971,12 +11941,6 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-15",
               "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "C1.1",
-              "class": "soc2_tsc"
             }
           ],
           "remarks": "No implementation statement recorded for BL-MP-02 (The devices and media that hold the system's information are controlled). The Baseline artifact records how it was tested, not how it is implemented."
@@ -12151,12 +12115,6 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-15",
               "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "C1.1",
-              "class": "soc2_tsc"
             }
           ],
           "remarks": "No implementation statement recorded for BL-MP-02 (The devices and media that hold the system's information are controlled). The Baseline artifact records how it was tested, not how it is implemented."
@@ -12331,12 +12289,6 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-15",
               "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "C1.1",
-              "class": "soc2_tsc"
             }
           ],
           "remarks": "No implementation statement recorded for BL-MP-02 (The devices and media that hold the system's information are controlled). The Baseline artifact records how it was tested, not how it is implemented."
@@ -12511,12 +12463,6 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-15",
               "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "C1.1",
-              "class": "soc2_tsc"
             }
           ],
           "remarks": "No implementation statement recorded for BL-MP-02 (The devices and media that hold the system's information are controlled). The Baseline artifact records how it was tested, not how it is implemented."
@@ -12624,6 +12570,12 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC5.2",
+              "class": "soc2_tsc"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "C1.1",
               "class": "soc2_tsc"
             }
           ],
@@ -12733,6 +12685,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC5.2",
               "class": "soc2_tsc"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "C1.1",
+              "class": "soc2_tsc"
             }
           ],
           "remarks": "No implementation statement recorded for BL-RA-02 (Risks to the system are assessed and treated, and its information is classified). The Baseline artifact records how it was tested, not how it is implemented."
@@ -12841,6 +12799,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC5.2",
               "class": "soc2_tsc"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "C1.1",
+              "class": "soc2_tsc"
             }
           ],
           "remarks": "No implementation statement recorded for BL-RA-02 (Risks to the system are assessed and treated, and its information is classified). The Baseline artifact records how it was tested, not how it is implemented."
@@ -12948,6 +12912,12 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC5.2",
+              "class": "soc2_tsc"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "C1.1",
               "class": "soc2_tsc"
             }
           ],
