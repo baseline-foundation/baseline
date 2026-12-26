@@ -1,0 +1,14 @@
+{
+  "id": "chk-logging-failure-alerts",
+  "title": "A failure of audit logging alerts someone, who acts on it",
+  "kind": "judgment",
+  "controls": [
+    "BL-CA-01"
+  ],
+  "question": "If audit logging fails (stops, fills up or cannot be written), are named people alerted within a set time, and is it recorded what they then do?",
+  "evidence": {
+    "expect": "The alert and its recipients and time limit, the response procedure, and the record of the last alert or of a test of it.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-logging-failure-alerts.json"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "chk-backup-before-moving",
+  "title": "A retrievable exact copy is made before equipment holding health information is moved",
+  "kind": "judgment",
+  "controls": [
+    "BL-CP-01"
+  ],
+  "question": "Before equipment that holds electronic protected health information is moved, is a retrievable, exact copy of that information made when it is needed? If no such equipment is ever moved (for example, because the information lives only with a cloud provider), say so.",
+  "evidence": {
+    "expect": "The procedure and the record of the copy made before the last move, or the statement of why equipment is never moved.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-backup-before-moving.json"
+}

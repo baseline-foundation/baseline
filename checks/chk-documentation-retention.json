@@ -1,0 +1,14 @@
+{
+  "id": "chk-documentation-retention",
+  "title": "Security documentation is kept for six years",
+  "kind": "judgment",
+  "controls": [
+    "BL-PL-02"
+  ],
+  "question": "Are the security policies, procedures and records that the HIPAA Security Rule requires kept for six years from when they were created or last in effect, whichever is later?",
+  "evidence": {
+    "expect": "Where the documentation is kept, its retention setting or schedule, and the oldest version still held.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-documentation-retention.json"
+}

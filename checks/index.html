@@ -89,14 +89,22 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>The system was assessed recently and its open findings are tracked</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-CA-02</code></td></tr>
 <tr><td><a href="/checks/chk-audit-logging-configured.json"><code>chk-audit-logging-configured</code></a></td>
 <td>Security-relevant events are logged with actor, action, object and time</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AU-01</code></td></tr>
+<tr><td><a href="/checks/chk-audit-record-generation.json"><code>chk-audit-record-generation</code></a></td>
+<td>Each component generates the audit records it is meant to, and someone can choose which</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AU-01</code></td></tr>
+<tr><td><a href="/checks/chk-audit-reduction.json"><code>chk-audit-reduction</code></a></td>
+<td>Audit records can be searched and reported on without altering them</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AU-02</code></td></tr>
 <tr><td><a href="/checks/chk-audit-testing-protected.json"><code>chk-audit-testing-protected</code></a></td>
 <td>Audit tests on the live system are agreed and run so they do not disrupt it</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-GV-01</code></td></tr>
 <tr><td><a href="/checks/chk-auth-hardening.json"><code>chk-auth-hardening</code></a></td>
 <td>The sign-in hardening settings are recorded, complete, and meet Baseline's floors</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-IA-03</code></td></tr>
 <tr><td><a href="/checks/chk-authorization-enforced.json"><code>chk-authorization-enforced</code></a></td>
 <td>Authorization is enforced in code, not left to convention</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AC-02</code></td></tr>
+<tr><td><a href="/checks/chk-authorization-to-operate.json"><code>chk-authorization-to-operate</code></a></td>
+<td>A senior official has authorized the system to operate, and renews it</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-CA-03</code></td></tr>
 <tr><td><a href="/checks/chk-authorized-software.json"><code>chk-authorized-software</code></a></td>
 <td>The authorized software and licence settings are recorded, complete, and meet Baseline's floors</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-CM-04</code></td></tr>
+<tr><td><a href="/checks/chk-backup-before-moving.json"><code>chk-backup-before-moving</code></a></td>
+<td>A retrievable exact copy is made before equipment holding health information is moved</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-CP-01</code></td></tr>
 <tr><td><a href="/checks/chk-boundary-protection.json"><code>chk-boundary-protection</code></a></td>
 <td>The network boundary and isolation settings are recorded, complete, and meet Baseline's floors</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-SC-03</code></td></tr>
 <tr><td><a href="/checks/chk-branch-protection.json"><code>chk-branch-protection</code></a></td>
@@ -109,16 +117,22 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>The split of security responsibilities with each cloud service is known and exit is planned</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-SR-01</code></td></tr>
 <tr><td><a href="/checks/chk-code-analysis.json"><code>chk-code-analysis</code></a></td>
 <td>First-party code is analysed for security flaws</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-SA-01</code></td></tr>
+<tr><td><a href="/checks/chk-configuration-plan.json"><code>chk-configuration-plan</code></a></td>
+<td>A configuration management plan sets out roles, items and how they are controlled</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-CM-01</code></td></tr>
 <tr><td><a href="/checks/chk-continuity-plan.json"><code>chk-continuity-plan</code></a></td>
 <td>A tested continuity plan sets the system's recovery objectives</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-CP-02</code></td></tr>
 <tr><td><a href="/checks/chk-control-heartbeats.json"><code>chk-control-heartbeats</code></a></td>
 <td>Automated controls show they are still running</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-CA-01</code></td></tr>
+<tr><td><a href="/checks/chk-crypto-module-authentication.json"><code>chk-crypto-module-authentication</code></a></td>
+<td>Authentication to cryptographic modules meets the applicable requirements</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-SC-01</code></td></tr>
 <tr><td><a href="/checks/chk-data-in-use.json"><code>chk-data-in-use</code></a></td>
 <td>The masking and test data settings are recorded, complete, and meet Baseline's floors</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-SC-07</code></td></tr>
 <tr><td><a href="/checks/chk-data-provenance-recorded.json"><code>chk-data-provenance-recorded</code></a></td>
 <td>Training and fine-tuning data provenance is recorded</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AI-10</code></td></tr>
 <tr><td><a href="/checks/chk-dependency-scan.json"><code>chk-dependency-scan</code></a></td>
 <td>Dependencies are inventoried and scanned for known vulnerabilities</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-RA-01</code></td></tr>
+<tr><td><a href="/checks/chk-documentation-retention.json"><code>chk-documentation-retention</code></a></td>
+<td>Security documentation is kept for six years</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-PL-02</code></td></tr>
 <tr><td><a href="/checks/chk-duties-separated.json"><code>chk-duties-separated</code></a></td>
 <td>Conflicting duties are identified and separated, or the conflict is compensated</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AC-04</code></td></tr>
 <tr><td><a href="/checks/chk-encryption-at-rest.json"><code>chk-encryption-at-rest</code></a></td>
@@ -139,6 +153,8 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>Infrastructure and application configuration is declared in source</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-CM-01</code></td></tr>
 <tr><td><a href="/checks/chk-identifiers.json"><code>chk-identifiers</code></a></td>
 <td>The account and authenticator settings are recorded, complete, and meet Baseline's floors</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-IA-04</code></td></tr>
+<tr><td><a href="/checks/chk-identity-proofing.json"><code>chk-identity-proofing</code></a></td>
+<td>People are identity-proofed before they get accounts</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-IA-05</code></td></tr>
 <tr><td><a href="/checks/chk-incident-reporting.json"><code>chk-incident-reporting</code></a></td>
 <td>Who must be told of an incident, by whom and how fast, is recorded</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-IR-03</code></td></tr>
 <tr><td><a href="/checks/chk-incident-response-plan.json"><code>chk-incident-response-plan</code></a></td>
@@ -153,6 +169,8 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>Every exchange of information with other organizations is recorded and authorized</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-SR-01</code></td></tr>
 <tr><td><a href="/checks/chk-information-flow.json"><code>chk-information-flow</code></a></td>
 <td>The information flow settings are recorded, complete, and meet Baseline's floors</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AC-03</code></td></tr>
+<tr><td><a href="/checks/chk-information-location.json"><code>chk-information-location</code></a></td>
+<td>The system's components and where its information lives are documented</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-CM-05</code></td></tr>
 <tr><td><a href="/checks/chk-integrity.json"><code>chk-integrity</code></a></td>
 <td>The integrity settings are recorded, complete, and meet Baseline's floors</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-SI-03</code></td></tr>
 <tr><td><a href="/checks/chk-ir-exercise-evidence.json"><code>chk-ir-exercise-evidence</code></a></td>
@@ -167,6 +185,10 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>The log retention, protection and time settings are recorded, complete, and meet Baseline's floors</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AU-03</code></td></tr>
 <tr><td><a href="/checks/chk-log-review-cadence.json"><code>chk-log-review-cadence</code></a></td>
 <td>Security events are reviewed on the stated cadence</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AU-02</code></td></tr>
+<tr><td><a href="/checks/chk-logging-failure-alerts.json"><code>chk-logging-failure-alerts</code></a></td>
+<td>A failure of audit logging alerts someone, who acts on it</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-CA-01</code></td></tr>
+<tr><td><a href="/checks/chk-maintenance-controlled.json"><code>chk-maintenance-controlled</code></a></td>
+<td>Maintenance is approved, recorded, checked afterwards and done by authorized people</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-MA-01</code></td></tr>
 <tr><td><a href="/checks/chk-malicious-code.json"><code>chk-malicious-code</code></a></td>
 <td>The malicious-code protection settings are recorded, complete, and meet Baseline's floors</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-SI-02</code></td></tr>
 <tr><td><a href="/checks/chk-management-review.json"><code>chk-management-review</code></a></td>
@@ -193,6 +215,8 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>The privileged account settings are recorded, complete, and meet Baseline's floors</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AC-05</code></td></tr>
 <tr><td><a href="/checks/chk-prompts-version-controlled.json"><code>chk-prompts-version-controlled</code></a></td>
 <td>System prompts and AI configuration are version controlled</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AI-02</code></td></tr>
+<tr><td><a href="/checks/chk-public-content-reviewed.json"><code>chk-public-content-reviewed</code></a></td>
+<td>Published content is limited to named people and reviewed for nonpublic information</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AC-08</code></td></tr>
 <tr><td><a href="/checks/chk-records-retention.json"><code>chk-records-retention</code></a></td>
 <td>Records are protected and kept for their required periods</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-MP-01</code></td></tr>
 <tr><td><a href="/checks/chk-remediation-sla.json"><code>chk-remediation-sla</code></a></td>
@@ -215,6 +239,8 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>The system's security roles are assigned to named people with the authority and resources they need</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-GV-01</code></td></tr>
 <tr><td><a href="/checks/chk-security-settings-attested.json"><code>chk-security-settings-attested</code></a></td>
 <td>Someone has checked that every security setting is set as recorded</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AU-03</code>, <code>BL-SC-03</code>, <code>BL-AC-06</code>, <code>BL-IA-03</code>, <code>BL-IA-04</code>, <code>BL-AC-07</code>, <code>BL-AC-05</code>, <code>BL-SI-02</code>, <code>BL-SA-03</code>, <code>BL-SC-06</code>, <code>BL-SC-08</code>, <code>BL-SC-07</code>, <code>BL-SI-04</code>, <code>BL-CP-03</code>, <code>BL-SC-05</code>, <code>BL-SC-04</code>, <code>BL-SI-03</code>, <code>BL-CM-04</code>, <code>BL-IA-05</code>, <code>BL-AC-03</code>, <code>BL-SI-05</code>, <code>BL-SA-04</code></td></tr>
+<tr><td><a href="/checks/chk-security-training.json"><code>chk-security-training</code></a></td>
+<td>People are trained in security for their role, with records kept</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AT-01</code></td></tr>
 <tr><td><a href="/checks/chk-session-controls.json"><code>chk-session-controls</code></a></td>
 <td>The session and device-lock settings are recorded, complete, and meet Baseline's floors</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AC-06</code></td></tr>
 <tr><td><a href="/checks/chk-sessions-and-code.json"><code>chk-sessions-and-code</code></a></td>
@@ -243,6 +269,6 @@ id to the controls it evidences in <a href="/catalog/crosswalk.json">crosswalk.j
 <a href="/ADOPTING.md">ADOPTING.md</a>.</p>
 </div>
 <footer><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;width:100%">
-<span>101 checks · Protocol 0.5.0</span><span>Apache-2.0</span>
+<span>114 checks · Protocol 0.5.0</span><span>Apache-2.0</span>
 <span><a href="/.well-known/baseline.json">/.well-known/baseline.json</a></span></div></footer>
 </body></html>

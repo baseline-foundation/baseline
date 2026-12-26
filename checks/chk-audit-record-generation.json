@@ -1,0 +1,14 @@
+{
+  "id": "chk-audit-record-generation",
+  "title": "Each component generates the audit records it is meant to, and someone can choose which",
+  "kind": "judgment",
+  "controls": [
+    "BL-AU-01"
+  ],
+  "question": "Does each component of the system that can log the defined security events actually generate those records with the required content, and is it recorded who may change which event types each component logs?",
+  "evidence": {
+    "expect": "For each component: the event types it logs and the sample records that show it, and who may change the logging configuration.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-audit-record-generation.json"
+}

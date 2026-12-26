@@ -1,0 +1,14 @@
+{
+  "id": "chk-audit-reduction",
+  "title": "Audit records can be searched and reported on without altering them",
+  "kind": "judgment",
+  "controls": [
+    "BL-AU-02"
+  ],
+  "question": "Can the system's audit records be searched, filtered and reported on when needed, including after an incident, without the originals or their time order being changed?",
+  "evidence": {
+    "expect": "The tool or method used to search and report on audit records, an example report, and how the originals are kept unchanged.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-audit-reduction.json"
+}

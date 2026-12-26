@@ -1,0 +1,14 @@
+{
+  "id": "chk-public-content-reviewed",
+  "title": "Published content is limited to named people and reviewed for nonpublic information",
+  "kind": "judgment",
+  "controls": [
+    "BL-AC-08"
+  ],
+  "question": "Are the people allowed to make the system's information public named and trained in what must not be published; is content reviewed for nonpublic information before it is published; and is published content reviewed on a set cadence, with any nonpublic information found removed?",
+  "evidence": {
+    "expect": "The named publishers and their training, the pre-publication review step, and the record of the last periodic review with what was found.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-public-content-reviewed.json"
+}

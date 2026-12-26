@@ -678,12 +678,7 @@
     {
      "id": "AC-22",
      "title": "Publicly Accessible Content",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AC-08",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AC-23",
@@ -713,13 +708,7 @@
     {
      "id": "AT-2",
      "title": "Literacy Training and Awareness",
-     "moderate": true,
-     "general_plan": {
-      "control": "BL-AT-01",
-      "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AT-2(1)",
@@ -750,12 +739,7 @@
     {
      "id": "AT-3",
      "title": "Role-based Training",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AT-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AT-3(1)",
@@ -784,12 +768,7 @@
     {
      "id": "AT-4",
      "title": "Training Records",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AT-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AT-5",
@@ -879,12 +858,7 @@
     {
      "id": "AU-5",
      "title": "Response to Audit Logging Process Failures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-CA-01",
-      "kind": "script",
-      "action": "extend"
-     }
+     "moderate": true
     },
     {
      "id": "AU-5(1)",
@@ -964,12 +938,7 @@
     {
      "id": "AU-7",
      "title": "Audit Record Reduction and Report Generation",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AU-02",
-      "kind": "script",
-      "action": "extend"
-     }
+     "moderate": true
     },
     {
      "id": "AU-7(1)",
@@ -1079,12 +1048,7 @@
     {
      "id": "AU-12",
      "title": "Audit Record Generation",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AU-01",
-      "kind": "script",
-      "action": "extend"
-     }
+     "moderate": true
     },
     {
      "id": "AU-12(1)",
@@ -1258,12 +1222,7 @@
     {
      "id": "CA-6",
      "title": "Authorization",
-     "moderate": true,
-     "planned": {
-      "control": "BL-CA-03",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "CA-6(1)",
@@ -1566,13 +1525,7 @@
     {
      "id": "CM-8",
      "title": "System Component Inventory",
-     "moderate": true,
-     "general_plan": {
-      "control": "BL-CM-05",
-      "kind": "script",
-      "why": "mapped today only through an AI control, which a system without AI scopes out",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "CM-8(1)",
@@ -1619,12 +1572,7 @@
     {
      "id": "CM-9",
      "title": "Configuration Management Plan",
-     "moderate": true,
-     "planned": {
-      "control": "BL-CM-01",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "moderate": true
     },
     {
      "id": "CM-9(1)",
@@ -1663,12 +1611,7 @@
     {
      "id": "CM-12",
      "title": "Information Location",
-     "moderate": true,
-     "planned": {
-      "control": "BL-CM-05",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "CM-12(1)",
@@ -1735,12 +1678,7 @@
     {
      "id": "CP-3",
      "title": "Contingency Training",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AT-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "CP-3(1)",
@@ -2226,12 +2164,7 @@
     {
      "id": "IA-7",
      "title": "Cryptographic Module Authentication",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SC-01",
-      "kind": "script",
-      "action": "extend"
-     }
+     "moderate": true
     },
     {
      "id": "IA-8",
@@ -2301,12 +2234,7 @@
     {
      "id": "IA-12",
      "title": "Identity Proofing",
-     "moderate": true,
-     "planned": {
-      "control": "BL-IA-05",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "moderate": true
     },
     {
      "id": "IA-12(1)",
@@ -2359,12 +2287,7 @@
     {
      "id": "IR-2",
      "title": "Incident Response Training",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AT-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "IR-2(1)",
@@ -2553,12 +2476,7 @@
     {
      "id": "MA-2",
      "title": "Controlled Maintenance",
-     "moderate": true,
-     "planned": {
-      "control": "BL-MA-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "MA-2(1)",
@@ -2575,12 +2493,7 @@
     {
      "id": "MA-3",
      "title": "Maintenance Tools",
-     "moderate": true,
-     "planned": {
-      "control": "BL-MA-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "MA-3(1)",
@@ -2675,12 +2588,7 @@
     {
      "id": "MA-6",
      "title": "Timely Maintenance",
-     "moderate": true,
-     "planned": {
-      "control": "BL-MA-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "MA-6(1)",
@@ -6036,30 +5944,15 @@
     },
     {
      "id": "03.01.22",
-     "title": "Publicly Accessible Content",
-     "planned": {
-      "control": "BL-AC-08",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Publicly Accessible Content"
     },
     {
      "id": "03.02.01",
-     "title": "Literacy Training and Awareness",
-     "planned": {
-      "control": "BL-AT-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Literacy Training and Awareness"
     },
     {
      "id": "03.02.02",
-     "title": "Role-Based Training",
-     "planned": {
-      "control": "BL-AT-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Role-Based Training"
     },
     {
      "id": "03.02.03",
@@ -6079,21 +5972,11 @@
     },
     {
      "id": "03.03.03",
-     "title": "Audit Record Generation",
-     "planned": {
-      "control": "BL-AU-01",
-      "kind": "script",
-      "action": "extend"
-     }
+     "title": "Audit Record Generation"
     },
     {
      "id": "03.03.04",
-     "title": "Response to Audit Logging Process Failures",
-     "planned": {
-      "control": "BL-CA-01",
-      "kind": "script",
-      "action": "extend"
-     }
+     "title": "Response to Audit Logging Process Failures"
     },
     {
      "id": "03.03.05",
@@ -6101,12 +5984,7 @@
     },
     {
      "id": "03.03.06",
-     "title": "Audit Record Reduction and Report Generation",
-     "planned": {
-      "control": "BL-AU-02",
-      "kind": "script",
-      "action": "extend"
-     }
+     "title": "Audit Record Reduction and Report Generation"
     },
     {
      "id": "03.03.07",
@@ -6175,21 +6053,11 @@
     },
     {
      "id": "03.04.10",
-     "title": "System Component Inventory",
-     "planned": {
-      "control": "BL-CM-05",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "System Component Inventory"
     },
     {
      "id": "03.04.11",
-     "title": "Information Location",
-     "planned": {
-      "control": "BL-CM-05",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Information Location"
     },
     {
      "id": "03.04.12",
@@ -6264,12 +6132,7 @@
     },
     {
      "id": "03.06.04",
-     "title": "Incident Response Training",
-     "planned": {
-      "control": "BL-AT-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Incident Response Training"
     },
     {
      "id": "03.06.05",
@@ -6299,12 +6162,7 @@
     },
     {
      "id": "03.07.04",
-     "title": "Maintenance Tools",
-     "planned": {
-      "control": "BL-MA-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Maintenance Tools"
     },
     {
      "id": "03.07.05",
@@ -6312,12 +6170,7 @@
     },
     {
      "id": "03.07.06",
-     "title": "Maintenance Personnel",
-     "planned": {
-      "control": "BL-MA-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Maintenance Personnel"
     },
     {
      "id": "03.08.01",
@@ -6671,13 +6524,7 @@
     },
     {
      "id": "A.5.9",
-     "title": "Inventory of information and other associated assets",
-     "general_plan": {
-      "control": "BL-CM-05",
-      "kind": "script",
-      "why": "mapped today only through an AI control, which a system without AI scopes out",
-      "action": "new"
-     }
+     "title": "Inventory of information and other associated assets"
     },
     {
      "id": "A.5.10",
@@ -6807,13 +6654,7 @@
     },
     {
      "id": "A.6.3",
-     "title": "Information security awareness, education and training",
-     "general_plan": {
-      "control": "BL-AT-01",
-      "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out",
-      "action": "new"
-     }
+     "title": "Information security awareness, education and training"
     },
     {
      "id": "A.6.4",
@@ -7049,13 +6890,7 @@
     },
     {
      "id": "CC1.4",
-     "title": "Commitment to competence",
-     "general_plan": {
-      "control": "BL-AT-01",
-      "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out",
-      "action": "new"
-     }
+     "title": "Commitment to competence"
     },
     {
      "id": "CC1.5",
@@ -7385,21 +7220,11 @@
     },
     {
      "id": "164.308(a)(5)(i)",
-     "title": "Security awareness and training",
-     "planned": {
-      "control": "BL-AT-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Security awareness and training"
     },
     {
      "id": "164.308(a)(5)(ii)(A)",
-     "title": "Security reminders",
-     "planned": {
-      "control": "BL-AT-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Security reminders"
     },
     {
      "id": "164.308(a)(5)(ii)(B)",
@@ -7503,12 +7328,7 @@
     },
     {
      "id": "164.310(d)(2)(iv)",
-     "title": "Data backup and storage",
-     "planned": {
-      "control": "BL-CP-01",
-      "kind": "script",
-      "action": "extend"
-     }
+     "title": "Data backup and storage"
     },
     {
      "id": "164.312(a)(1)",
@@ -7592,12 +7412,7 @@
     },
     {
      "id": "164.316(b)(2)(i)",
-     "title": "Time limit (retain 6 years)",
-     "planned": {
-      "control": "BL-PL-02",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "title": "Time limit (retain 6 years)"
     },
     {
      "id": "164.316(b)(2)(ii)",

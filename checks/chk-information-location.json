@@ -1,0 +1,14 @@
+{
+  "id": "chk-information-location",
+  "title": "The system's components and where its information lives are documented",
+  "kind": "judgment",
+  "controls": [
+    "BL-CM-05"
+  ],
+  "question": "Is an inventory of the system's components, and of its information and other associated assets with their owners, kept current; and is it documented where the system's information is processed and stored (which components and providers, in which regions), who has access to those places, and when the location changes?",
+  "evidence": {
+    "expect": "The component inventory with its last update, the information-location record with components, regions and who has access, and the record of recent location changes.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-information-location.json"
+}

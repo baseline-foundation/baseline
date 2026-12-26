@@ -3,6 +3,36 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.18.0] — 2026-12-26
+
+**Every listed requirement mapped, and a one-page summary.** Crosswalk 0.9.0. Protocol 0.5.0 and validator 0.15.0 are unchanged.
+
+- **575 of 575.** Every requirement Baseline lists in all seven frameworks now has a Baseline control behind it: SP 800-53 (moderate), SP 800-171 r3, ISO 27001 Annex A, the SOC 2 common criteria, the HIPAA Security Rule, ISO 42001 Annex A and the NIST AI RMF.
+- **Five new controls, with one judgment check each:**
+  - BL-AC-08: published content is checked for nonpublic information.
+  - BL-AT-01: security, role-based, incident and contingency training, with records.
+  - BL-CA-03: a senior official authorizes the system to operate.
+  - BL-CM-05: component inventory and where information lives.
+  - BL-MA-01: maintenance is controlled, timely and done by authorized people, or is inherited from a provider.
+- **Eight controls extended:**
+  - BL-AU-01: audit record generation.
+  - BL-AU-02: audit reduction and reporting.
+  - BL-CA-01: alerts when logging fails.
+  - BL-CM-01: a configuration management plan.
+  - BL-CP-01: an exact copy before equipment holding health information is moved.
+  - BL-IA-05: identity proofing.
+  - BL-PL-02: six-year retention of security documentation.
+  - BL-SC-01: authentication to cryptographic modules.
+- **General requirements no longer rest on AI controls alone.** Five general requirements (AT-2, CM-8, A.5.9, A.6.3, CC1.4) were mapped only through AI controls. They now also map to BL-AT-01 or BL-CM-05.
+- **Proposals, not reviewed mappings.** The mappings were drafted by an AI agent and are published as proposals for review, in `catalog/crosswalk-0.9.0-notes.md`. Full mapping does not mean every requirement is tested by a script. Many are answered by an accountable person with cited evidence.
+- **One-page summary** at `/coverage/`. It shows, for each framework:
+  - how many requirements are mapped, and by how many Baseline controls;
+  - which auditor outputs exist;
+  - for the example system, how many apply, how many are tested, and how many wait on an answer.
+
+  It also explains how Baseline decides what applies: it discovers facts from the repository, a set of rules decides which requirements apply and never treats an unknown fact as a no, and checks run only for what applies. Every number is generated from the catalog by `tools/coverage_page.py`. Self-test gate 24 fails if the page and the catalog disagree. The page reads in light and dark mode, on a phone, and prints on one sheet.
+- **The Foundation's own record** gains statements for the five new controls. They say what is not yet evidenced.
+
 ## [0.17.0] — 2026-12-26
 
 **ISO/IEC 42001 for auditors.** Crosswalk 0.8.0 and validator 0.15.0. Protocol 0.5.0 is unchanged.
