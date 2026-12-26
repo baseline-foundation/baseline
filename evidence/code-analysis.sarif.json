@@ -51,8 +51,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-26T14:22:58Z",
-     "endTimeUtc": "2026-12-26T14:23:01Z"
+     "startTimeUtc": "2026-12-26T14:23:28Z",
+     "endTimeUtc": "2026-12-26T14:23:30Z"
     }
    ],
    "results": [
@@ -4097,6 +4097,64 @@
       {
        "physicalLocation": {
         "artifactLocation": {
+         "uri": "tools/selftest_docs.py"
+        },
+        "region": {
+         "startLine": 9
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "3e33636772b29c86535a8bd4c2e316ec"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Importing subprocess is the purpose of this tooling: it runs git, the check scripts and the analysers. Each call is reviewed under B603."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_docs.py"
+        },
+        "region": {
+         "startLine": 70
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "c53e4a489052367bc5d0d8247b3e85cb"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, gates 22 and 23 build scratch git fixtures and run the validator on them, and auditor_outputs.py lists the target's committed files with git ls-files) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B404",
+     "level": "note",
+     "message": {
+      "text": "Consider possible security implications associated with the subprocess module. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
          "uri": "tools/selftest_events.py"
         },
         "region": {
@@ -7232,7 +7290,7 @@
          "uri": "tools/verify-deployment.py"
         },
         "region": {
-         "startLine": 81
+         "startLine": 85
         }
        }
       }
@@ -7261,7 +7319,7 @@
          "uri": "tools/verify-deployment.py"
         },
         "region": {
-         "startLine": 81
+         "startLine": 85
         }
        }
       }
@@ -7279,7 +7337,7 @@
     }
    ],
    "properties": {
-    "configDigest": "878157ddc3841756b9055602362a0840c4e01b599668787ac54b516372a5ea59"
+    "configDigest": "8294c40773887308a0cc182c3c374eb5908032b0334680c45344172915bd46e4"
    }
   },
   {
@@ -7303,8 +7361,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-26T14:23:01Z",
-     "endTimeUtc": "2026-12-26T14:23:02Z"
+     "startTimeUtc": "2026-12-26T14:23:30Z",
+     "endTimeUtc": "2026-12-26T14:23:31Z"
     }
    ],
    "results": [
@@ -7426,7 +7484,7 @@
     }
    ],
    "properties": {
-    "configDigest": "878157ddc3841756b9055602362a0840c4e01b599668787ac54b516372a5ea59"
+    "configDigest": "8294c40773887308a0cc182c3c374eb5908032b0334680c45344172915bd46e4"
    }
   }
  ]

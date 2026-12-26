@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Changelog — Baseline</title>
+<link rel="canonical" href="https://thebaselinefoundation.org/changelog/">
+<link rel="alternate" type="text/markdown" href="/CHANGELOG.md">
+<link rel="icon" href="/brand/baseline-verified-attested.svg" type="image/svg+xml">
+<style>
+:root{--paper:#F7F4ED;--card:#FCFAF5;--ink:#161D2B;--soft:#3F4859;--mute:#6B7486;--accent:#9A6230;--rule:#DCD5C6;
+--code:#EFE9DC;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#12161F;--card:#1A2030;--ink:#ECE7DC;--soft:#CFC9BC;--mute:#9AA2B2;
+--accent:#E0A868;--rule:#2E3647;--code:#232A3A}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17.5px;line-height:1.62}
+.layout{display:grid;grid-template-columns:260px minmax(0,760px);gap:48px;max-width:1120px;margin:0 auto;padding:36px 28px 64px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14px;
+border-right:1px solid var(--rule);padding-right:18px}
+nav.toc a{display:block;text-decoration:none;color:var(--soft);padding:3px 0;line-height:1.35}
+nav.toc a.l3{padding-left:14px;font-size:13px;color:var(--mute)}
+nav.toc a:hover{color:var(--accent)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.eyebrow a{color:inherit;text-decoration:none}
+article h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:.35em 0 .5em;letter-spacing:-.015em}
+article h2{font-size:25px;margin:1.9em 0 .5em;padding-top:.6em;border-top:1px solid var(--rule)}
+article h3{font-size:19px;margin:1.5em 0 .4em}article h4{font-size:17px;margin:1.2em 0 .3em}
+.anchor{margin-left:.4em;color:var(--mute);text-decoration:none;opacity:0;font-size:.8em}
+h1:hover .anchor,h2:hover .anchor,h3:hover .anchor,h4:hover .anchor,.anchor:focus{opacity:1}
+a{color:var(--accent)}
+code{font-family:var(--mono);font-size:.86em;background:var(--code);padding:.08em .35em;border-radius:4px}
+pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow:auto;font-size:14px;line-height:1.5}
+pre code{background:none;padding:0}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--accent);color:var(--soft)}
+.table{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:14.5px;min-width:100%}
+th,td{border:1px solid var(--rule);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--card)}
+ul,ol{padding-left:1.4em}li{margin:.2em 0}hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
+hr+h2{border-top:0;margin-top:0;padding-top:0}
+.source{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+@media (max-width:900px){.layout{grid-template-columns:1fr;gap:12px}nav.toc{position:static;max-height:none;
+border-right:0;border-bottom:1px solid var(--rule);padding:0 0 12px}}
+@media print{nav.toc{display:none}.layout{display:block;padding:0}body{background:#fff;color:#000;font-size:11.5pt}
+a{color:#000}.anchor{display:none}h2{break-after:avoid}pre,table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Contents"><div class="eyebrow"><a href="/">Baseline</a></div><a class="l2" href="#0-19-0-2026-12-26">[0.19.0] — 2026-12-26</a><a class="l2" href="#0-18-0-2026-12-26">[0.18.0] — 2026-12-26</a><a class="l2" href="#0-17-0-2026-12-26">[0.17.0] — 2026-12-26</a><a class="l2" href="#0-16-0-2026-12-26">[0.16.0] — 2026-12-26</a><a class="l2" href="#0-15-0-2026-12-26">[0.15.0] — 2026-12-26</a><a class="l2" href="#0-14-0-2026-12-25">[0.14.0] — 2026-12-25</a><a class="l2" href="#0-13-0-2026-12-25">[0.13.0] — 2026-12-25</a><a class="l2" href="#0-12-0-2026-12-24">[0.12.0] — 2026-12-24</a><a class="l2" href="#0-11-0-2026-12-24">[0.11.0] — 2026-12-24</a><a class="l2" href="#0-10-0-2026-12-24">[0.10.0] — 2026-12-24</a><a class="l2" href="#0-9-0-2026-12-24">[0.9.0] — 2026-12-24</a><a class="l2" href="#0-8-2-2026-12-22">[0.8.2] — 2026-12-22</a><a class="l2" href="#0-8-1-2026-12-20">[0.8.1] — 2026-12-20</a><a class="l2" href="#0-8-0-2026-12-20">[0.8.0] — 2026-12-20</a><a class="l2" href="#0-7-5-2026-12-20">[0.7.5] — 2026-12-20</a><a class="l2" href="#0-7-4-2026-12-14">[0.7.4] — 2026-12-14</a><a class="l2" href="#0-7-3-2026-12-12">[0.7.3] — 2026-12-12</a><a class="l2" href="#0-7-2-2026-12-12">[0.7.2] — 2026-12-12</a><a class="l2" href="#0-7-1-2026-12-12">[0.7.1] — 2026-12-12</a><a class="l2" href="#0-7-0-2026-12-12">[0.7.0] — 2026-12-12</a><a class="l2" href="#0-6-1-2026-12-11">[0.6.1] — 2026-12-11</a><a class="l2" href="#0-6-0-2026-12-11">[0.6.0] — 2026-12-11</a><a class="l2" href="#0-5-0-2026-12-11">[0.5.0] — 2026-12-11</a><a class="l2" href="#0-4-0-2026-12-11">[0.4.0] — 2026-12-11</a><a class="l2" href="#0-3-1-2026-12-11">[0.3.1] — 2026-12-11</a><a class="l2" href="#0-3-0-2026-12-11">[0.3.0] — 2026-12-11</a><a class="l2" href="#0-2-0-2026-12-11">[0.2.0] — 2026-12-11</a><a class="l2" href="#0-1-1-2026-12-11">[0.1.1] — 2026-12-11</a><a class="l2" href="#0-1-0-2026-12-07">[0.1.0] — 2026-12-07</a></nav>
+<article>
+<h1 id="changelog">Changelog<a class="anchor" href="#changelog" aria-label="Link to this section">#</a></h1>
+<p>All notable changes to the Baseline Protocol, crosswalk and reference tooling. Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.</p>
+<h2 id="0-19-0-2026-12-26">[0.19.0] — 2026-12-26<a class="anchor" href="#0-19-0-2026-12-26" aria-label="Link to this section">#</a></h2>
+<p><strong>Readable documents.</strong> Protocol 0.5.0, crosswalk 0.9.0 and validator 0.15.0 are unchanged.</p>
+<ul><li>
+<strong>Readable pages.</strong> The Protocol, the adoption guide, the changelog and the three example auditor reports are now also published as readable pages:
+<ul><li>
+<code>/spec/</code>
+</li><li>
+<code>/adopting/</code>
+</li><li>
+<code>/changelog/</code>
+</li><li>
+<code>/examples/*.html</code>
+<p>Each page has a table of contents, linkable headings, the site's look, dark mode and print styles. The Markdown stays the source: tools and agents read it, it is what is versioned, and each page links back to it. <code>tools/render_docs.py</code> renders the pages with the standard library only.</p>
+</li></ul>
+</li><li>
+<strong>The renderer cannot inject markup.</strong> It escapes everything it does not render. It keeps only https and mailto links, and links within the repository. Links to rendered documents point to their pages.
+</li><li>
+<strong>Self-test gate 25</strong> (<code>tools/selftest_docs.py</code>) checks that every page is exactly what its Markdown renders to, and that hostile text, unsafe links and raw HTML stay inert. It then breaks the renderer four ways, each of which must be caught.
+</li><li>
+<strong>Home page links go to the readable pages.</strong> The links to the spec, the adoption guide and the changelog now open the new pages.
+</li><li>
+<strong>Labels no longer look like buttons.</strong> The small labels on the six cards ("Open spec", now "Open standard · CC BY 4.0", and the rest) had a boxed style that made them look like buttons. They are now plain captions.
+</li></ul>
+<h2 id="0-18-0-2026-12-26">[0.18.0] — 2026-12-26<a class="anchor" href="#0-18-0-2026-12-26" aria-label="Link to this section">#</a></h2>
+<p><strong>Every counted requirement mapped, and a one-page summary.</strong> Crosswalk 0.9.0. Protocol 0.5.0 and validator 0.15.0 are unchanged.</p>
+<ul><li>
+<strong>575 of 575.</strong> Every requirement Baseline counts in the seven frameworks now has a Baseline control behind it. "Counted" is the part of each framework Baseline maps in full: the SP 800-53 moderate baseline's base controls, the current SP 800-171 r3 requirements, ISO 27001 Annex A, the SOC 2 common criteria, the HIPAA Security Rule, ISO 42001 Annex A and the NIST AI RMF subcategories. The optional SOC 2 categories are decided for each system, but most are not mapped yet.
+</li><li>
+<strong>Six new controls, with one judgment check each:</strong>
+<ul><li>
+BL-AC-08: published content is checked for nonpublic information.
+</li><li>
+BL-AT-01: security, role-based, incident and contingency training, with records.
+</li><li>
+BL-CA-03: a senior official authorizes the system to operate.
+</li><li>
+BL-CM-05: component inventory and where information lives.
+</li><li>
+BL-MA-01: maintenance is controlled, timely and done by authorized people, or is inherited from a provider.
+</li><li>
+BL-PT-01: personal information is protected, and its use is limited (ISO 27001 A.5.34, SOC 2 P4.1).
+</li></ul>
+</li><li>
+<strong>Nine controls extended:</strong>
+<ul><li>
+BL-AC-01: identity proofing before an account is given.
+</li><li>
+BL-AU-01: audit record generation.
+</li><li>
+BL-AU-02: audit reduction and reporting.
+</li><li>
+BL-CA-01: alerts when logging fails.
+</li><li>
+BL-CM-01: a configuration management plan.
+</li><li>
+BL-CM-02: the security and privacy impact of a change is analysed before it is approved.
+</li><li>
+BL-CP-01: an exact copy before equipment holding health information is moved.
+</li><li>
+BL-PL-02: six-year retention of security documentation.
+</li><li>
+BL-SC-01: authentication to cryptographic modules.
+</li></ul>
+</li><li>
+<strong>General requirements no longer rest on AI controls alone.</strong> Eight general requirements were mapped only through AI controls, so a system without AI had nothing testing them. Each now also maps to a general control: AT-2, A.6.3 and CC1.4 to BL-AT-01; CM-8 and A.5.9 to BL-CM-05; CM-4 to BL-CM-02; A.5.34 and SOC 2 P4.1 to BL-PT-01. No requirement now carries a plan.
+</li><li>
+<strong>Proposals, not reviewed mappings.</strong> The mappings were drafted by an AI agent and are published as proposals for review, in <code>catalog/crosswalk-0.9.0-notes.md</code>. Full mapping does not mean every requirement is tested by a script. Many are answered by an accountable person with cited evidence.
+</li><li>
+<strong>One-page summary</strong> at <code>/coverage/</code>. It shows, for each framework:
+<ul><li>
+how many requirements are mapped, and by how many Baseline controls;
+</li><li>
+which auditor outputs exist;
+</li><li>
+for the example system, how many apply, how many are tested, and how many wait on an answer.
+<p>The example counts on each row cover only the requirements that row counts. The page also explains how Baseline decides what applies: it discovers facts from the repository, a set of rules decides which requirements apply and never treats an unknown fact as a no, and checks run only for what applies. Every number is generated from the catalog by <code>tools/coverage_page.py</code>, and a framework shows 100% only when every requirement is mapped. Self-test gate 24 fails if the page and the catalog disagree. The page reads in light and dark mode, on a phone, and prints on one sheet.</p>
+</li></ul>
+</li><li>
+<strong>The Foundation's own record</strong> gains statements for the new controls. They say what is not yet evidenced. BL-PT-01 is scoped out: the system holds no personal information.
+</li><li>
+<strong>Self-test gates 18 and 19 keep testing gaps.</strong> With every counted requirement mapped, the shipped catalog has no unmapped or AI-only requirement left. The gates now open such gaps in a scratch copy of the catalog, so the cases for plans and general plans still run, and they check that a mutation fails for its own reason.
+</li></ul>
+<h2 id="0-17-0-2026-12-26">[0.17.0] — 2026-12-26<a class="anchor" href="#0-17-0-2026-12-26" aria-label="Link to this section">#</a></h2>
+<p><strong>ISO/IEC 42001 for auditors.</strong> Crosswalk 0.8.0 and validator 0.15.0. Protocol 0.5.0 is unchanged.</p>
+<ul><li>
+<strong>Full mapping of ISO 42001 Annex A and the NIST AI RMF.</strong> All 38 ISO/IEC 42001:2023 Annex A controls, and all 72 NIST AI RMF 1.0 subcategories Baseline lists, now have a Baseline control behind them.
+<ul><li>
+Five new AI controls, with 11 judgment checks:
+<ul><li>
+BL-AI-11: concerns raised, and outside parties informed.
+</li><li>
+BL-AI-12: AI risks and impacts assessed and treated, with human oversight defined.
+</li><li>
+BL-AI-13: AI developed to a specification, and able to be switched off.
+</li><li>
+BL-AI-14: AI performance and trustworthiness measured and monitored.
+</li><li>
+BL-AI-15: users and interested parties informed.
+</li></ul>
+</li><li>
+Four controls extended, with one judgment check each:
+<ul><li>
+BL-AI-01: tooling.
+</li><li>
+BL-AI-06: third-party components and pre-trained models.
+</li><li>
+BL-AI-09: policy review, risk tolerance and decommissioning.
+</li><li>
+BL-AI-10: data resources and preparation.
+</li></ul>
+</li><li>
+The mappings were drafted by an AI agent and are published as proposals for review. They are listed in <code>catalog/crosswalk-0.8.0-notes.md</code>.
+</li></ul>
+</li><li>
+<strong>Auditor output for ISO 42001.</strong> <code>--auditor-output iso_42001</code> writes three things, using the same engine and rules as ISO 27001:
+<ul><li>
+a Statement of Applicability for the 38 Annex A controls;
+</li><li>
+the risk treatment plan;
+</li><li>
+clauses 4 to 10, including the AI-specific ones: AI risk assessment, AI risk treatment and AI system impact assessment (6.1.2 to 6.1.4, and 8.2 to 8.4).
+<p>The AI controls are the main evidence. Register items that serve <code>ai</code> count for clauses no AI control tests. As in ISO 27001, no clause from 4 to 10 can be excluded.</p>
+</li></ul>
+</li><li>
+<strong>The Foundation's own record</strong> gains statements for the five new controls. They say plainly what is not yet evidenced. The Foundation's system contains no AI; the agent that helps build it sits outside the system.
+</li><li>
+<strong>Weak mappings moved.</strong> A separate review, by another AI agent, found eight earlier AI mappings that fit poorly. They were moved to where they fit:
+<ul><li>
+ISO 42001 A.6.2.8 (event logs) to BL-AI-05;
+</li><li>
+A.4.5 (human resources) to BL-AI-12;
+</li><li>
+AI RMF GOVERN 1.2 to BL-AI-09;
+</li><li>
+MAP 1.5 to BL-AI-12;
+</li><li>
+MAP 2.2 to BL-AI-15;
+</li><li>
+MEASURE 2.6 and MANAGE 2.2 to BL-AI-14;
+</li><li>
+MEASURE 3.3 to BL-AI-11.
+<p>Separately, A.6.2.4 and A.6.2.6 were added to BL-AI-14. The new questions were also widened so that each mapped subcategory's substance is asked. Evaluation results must now be given for each characteristic, not with one yes for all of them.</p>
+</li></ul>
+</li><li>
+<strong>Clauses that need more than a control.</strong> Clause 6.1.3 (risk treatment) is not Met while any Annex A control waits on a decision. ISO 42001's scope (4.3) and documented information (7.5) are answered from the register, not from an AI control alone.
+</li><li>
+<strong>The checks page</strong> lists all 101 checks.
+</li><li>
+<strong>OSCAL validation retries a failed download.</strong> Three deploys failed when the CI runner could not download NIST's resolved profile. The workspace import now retries that download twice, with a pause. Any other failure, or a third failed download, still fails the check.
+</li></ul>
+<p><strong>Self-test gate 22</strong> adds ISO 42001 cases:</p>
+<ul><li>
+every Annex A row follows the record;
+</li><li>
+inclusions point to the AI risk assessment;
+</li><li>
+the first page, the AI clauses and the workbook are right.
+</li></ul>
+<h2 id="0-16-0-2026-12-26">[0.16.0] — 2026-12-26<a class="anchor" href="#0-16-0-2026-12-26" aria-label="Link to this section">#</a></h2>
+<p><strong>ISO 9001:2026, and one register for every management system.</strong> This release ships validator 0.14.0. Protocol 0.5.0 and crosswalk 0.7.0 are unchanged.</p>
+<ul><li>
+<strong>The management-system register.</strong> An organization lists its management-system documents and records once, in <code>evidence/management-system.json</code>, whatever tool it keeps them in. Typical entries are policies, objectives, scope, risk register, competence records, the internal audit programme, management reviews, customer feedback and corrective actions. Each entry says:
+<ul><li>
+which management systems it serves (quality, security, AI);
+</li><li>
+where it is: a committed file, or an https address;
+</li><li>
+its owner, its human approver and its approval date;
+</li><li>
+for a record, the date of its latest entry.
+<p>Software checks only what software can: that the item is listed where someone else can open it (a file committed at HEAD, not merely staged, or a well-formed https address), that its owner and approver are roles of the system, that it is recorded as approved by a person, and that it is current by calendar months. Two items sharing an id do not count, and nothing counts unless the register itself is committed in the target and unchanged since the last commit, because an uncommitted entry cannot be traced to a commit. A malformed register is reported, never allowed to stop the outputs. An item counts only for the management systems it says it serves, so a security policy never answers a quality clause. One item can serve two standards without being entered twice.</p>
+</li></ul>
+</li><li>
+<strong>Judgments only a person can make.</strong> Some clauses ask for a judgment: whether the quality policy suits the organization, whether people are competent, whether customers are satisfied, whether management review reached decisions, and whether audits were independent. These are recorded in the register's <code>judgments</code> as a person's current yes or no. Until then such a clause is "Needs a person". It is never Met on software alone, and a judgment recorded as an AI agent's never counts. Baseline reads what the committed register says; it cannot verify who wrote it, which is what the commit history and the signatory record are for.
+</li><li>
+<strong>The ISO 9001 evidence map.</strong> <code>--auditor-output iso_9001</code> writes <code>iso_9001-evidence-map.md</code> and an <code>.xlsx</code> file.
+<ul><li>
+Every requirement clause from 4 to 10 gets one result: Met, Partial, Missing, Needs a person or Not applicable. None is left out.
+</li><li>
+Each row gives the evidence and where it is, its dates, its owner, how it was checked, the gap and the next step.
+</li><li>
+The first page states the edition and the sources of its clause numbers, the scope, the record, the limits, and whether anyone independent has reviewed the evidence. Where one role is accountable for everything, it calls for an outside reviewer.
+</li><li>
+Not applicable is allowed only where the standard lets a requirement be excluded (design and development, measuring resources, customer property, post-delivery), and only with a dated, written reason recorded as one of the system's people's. Supplier control, identification and preservation apply to any service and cannot be excluded.
+</li><li>
+Baseline's security tests can lower an ISO 9001 result but never raise one.
+</li><li>
+Baseline's own wording never says "compliant" or "certified".
+</li></ul>
+</li><li>
+<strong>Clause numbers.</strong> The ISO 9001:2026 numbers (6.1 split into 6.1.1 to 6.1.3; continual improvement now 10.1; no 10.3) come from two independent published clause-by-clause summaries that agree with each other. They are not taken from the standard itself, and the output asks readers to confirm them against a licensed copy.
+</li><li>
+<strong>ISO 27001 uses the register too.</strong> The clause 4–10 table now counts security items from the register for clauses no Baseline control tests, such as context, objectives, competence and awareness.
+</li><li>
+<strong>Templates for small teams</strong> (<code>templates/management-system/</code>): quality policy, quality objectives, supplier criteria, management review record and corrective action with its follow-up check.
+</li><li>
+<strong>An example</strong> for a fictional system: <code>examples/management-system.example.json</code> and <code>examples/iso_9001-evidence-map.md</code>.
+</li></ul>
+<p><strong>Self-test gate 23</strong> (<code>tools/selftest_management.py</code>, 80 cases) checks all of the above, including malformed registers, duplicate ids, staged files, registers edited after their commit or kept outside the repository, address tricks and leap-year dates, and then breaks the engine 19 ways, each of which must be caught. An independent review of this release found ways to reach Met that are now closed, and checks for them.</p>
+<h2 id="0-15-0-2026-12-26">[0.15.0] — 2026-12-26<a class="anchor" href="#0-15-0-2026-12-26" aria-label="Link to this section">#</a></h2>
+<p><strong>ISO/IEC 27001:2022 for auditors.</strong> This release brings crosswalk 0.7.0 and validator 0.13.0; Protocol 0.5.0 is unchanged.</p>
+<ul><li>
+<strong>Every Annex A control has a Baseline control behind it (93 of 93).</strong> 14 new controls and 5 extended ones close the 48 Annex A controls that were still unmapped. Between them they add 28 judgment checks.
+<ul><li>
+The new controls cover security roles and management review, segregation of duties, incident reporting, secure development and architecture, rules of use, devices and media, risk assessment and classification, suppliers and cloud services, continuity, legal requirements, records and deletion, personnel security, physical security, and the supply chain.
+</li><li>
+People and premises are asked about, never assumed. A cloud-run system records which physical protection it inherits and from whose assurance.
+</li><li>
+SOC 2's common criteria are now mapped in full too (33 of 33).
+</li><li>
+These mappings were drafted by an AI agent and are published as proposals for review, like the rest of the crosswalk (status: seed). <code>catalog/crosswalk-0.7.0-notes.md</code> gives each mapping with its source.
+</li></ul>
+</li><li>
+<strong>Auditor outputs.</strong> The validator's new option <code>--auditor-output iso_27001</code> (or <code>tools/auditor_outputs.py</code>) writes three things, as Markdown and as an Excel workbook:
+<ul><li>
+the Statement of Applicability (clause 6.1.3 d);
+</li><li>
+the risk treatment plan (6.1.3 e);
+</li><li>
+a table of the management-system clauses 4 to 10.
+<p>How they are built:</p>
+</li><li>
+Every row comes from the record, so the outputs cannot disagree with the results.
+</li><li>
+A control is excluded only for the reason the record gives. A control that applies but whose Baseline controls are scoped out stays applicable and shows as not tested here. One waiting on an answer shows as "decision needed". A status the tool does not know is refused, never skipped.
+</li><li>
+Each clause gets one result: Met, Partial, Missing, Needs a person or Not applicable. Inconclusive evidence is never Met, an accepted deviation is never Met, and a clause only a person can judge is Met only when a person's attested answer is behind it. ISO 27001 allows no clause from 4 to 10 to be excluded, so none is ever Not applicable there.
+</li><li>
+The first page states the edition, the scope, the record and the limits. Baseline's own wording never says "compliant" or "certified".
+</li><li>
+The workbook is built with the standard library and is the same bytes from the same record.
+</li></ul>
+</li><li>
+<strong>A shared management-system layer.</strong> <code>catalog/management-system-clauses.json</code> records the evidence for clauses 4 to 10 once, then judges it separately for each standard. ISO 27001 is judged today. Other standards that share the structure, such as ISO 9001:2026, can be added without collecting the evidence again, and a security scope or policy is never taken as answering a quality one.
+</li><li>
+<strong>The Foundation's own record</strong> gains implementation statements for the 14 new controls. Most say plainly that the control is not yet evidenced. Its new judgment checks wait on the maintainer's answers.
+</li><li>
+<strong>The checks page</strong> now lists all 86 checks.
+</li></ul>
+<p><strong>Self-test gate 22</strong> (<code>tools/selftest_auditor.py</code>) checks the following, then breaks the tool 11 ways and must notice each one:</p>
+<ul><li>
+Every Annex A control has exactly one row, and each row's status follows from the record.
+</li><li>
+No exclusion lacks its reason.
+</li><li>
+Every clause result obeys the rules above.
+</li><li>
+The workbook reads back cell for cell, survives hostile text, and is reproducible.
+</li><li>
+The output never says compliant or certified.
+</li></ul>
+<h2 id="0-14-0-2026-12-25">[0.14.0] — 2026-12-25<a class="anchor" href="#0-14-0-2026-12-25" aria-label="Link to this section">#</a></h2>
+<p><strong>Registry 0.3.0: sealed entries.</strong> Protocol 0.5.0, crosswalk 0.6.0 and validator 0.12.0 are unchanged. A public list of who uses a security baseline, with each system's results, tells an attacker where to look. From this release an organization's entry is sealed, and only a count is public.</p>
+<ul><li>
+<strong>Sealed entries.</strong> <code>tools/registry_entry.py artifact.json --unlisted</code> writes <code>baseline-registry-entry.json</code>: the entry, encrypted with keys derived from a registry ID.
+<ul><li>
+The entry holds the tier, the run and registration dates, the protocol and crosswalk versions, the executor type, the result counts and the artifact's SHA-256.
+</li><li>
+It names no organization, system, boundary or framework (<code>registry/unlisted.schema.json</code>).
+</li></ul>
+</li><li>
+<strong>Two secrets.</strong> The tool shows two secrets once, on the terminal, and stores neither:
+<ul><li>
+an owner key, which the organization keeps;
+</li><li>
+the registry ID, derived from the owner key, which the organization shares.
+<p>The ID opens the entry. Only the owner key can replace it (<code>--replaces</code>) or withdraw it (<code>--withdraw</code>):</p>
+</li><li>
+each entry is published with the SHA-256 of a withdraw token that only the owner key gives. The entry's MAC covers that check, so if it is swapped in transit the entry fails to open, and readers see that something is wrong;
+</li><li>
+a withdrawn entry's name is kept, so it is never used again, and one old entry is replaced at most once.
+<p>One gap remains, because the seal is symmetric: anyone holding the ID could make an entry under it before the real one is published. <code>--add</code> refuses the second entry, says the ID was given out early, and tells the Foundation to retire the name (<code>--retire</code>), so readers of that ID stop seeing the other entry. So the docs ask owners to keep the entry file private and to share the ID only once their entry is published and they have opened it themselves. Replacement and withdrawal files also carry the withdraw token.</p>
+<p>The tool refuses to run in CI, or anywhere without a terminal, unless told otherwise, so the secrets do not land in a log. Old owner keys are read from the terminal or standard input, never from the command line.</p>
+</li></ul>
+</li><li>
+<strong>The seal.</strong> The format is <code>baseline-registry-sealed-v1</code>, and it uses HMAC-SHA256 only:
+<ul><li>
+a PRF in counter mode, and encrypt-then-MAC with independent keys;
+</li><li>
+a fresh nonce per seal;
+</li><li>
+the plaintext padded to 2048 bytes, so every entry is the same size.
+<p>The toolkit stays standard-library only.</p>
+</li></ul>
+</li><li>
+<strong>What is public.</strong> <code>registry/unlisted.json</code> holds the sealed blobs under names derived from their IDs, and <code>registry/index.json</code> gives <code>systems_registered</code>.
+<ul><li>
+Without an ID nothing in a blob can be read: not the results, the dates or the digest.
+</li><li>
+So an entry cannot be matched to a company, even by someone who holds its artifact.
+</li></ul>
+</li><li>
+<strong>Looking an entry up.</strong> The organization shares its ID with whoever should see the entry. The Registry page (<code>registry/lookup.js</code>) works in the reader's browser:
+<ul><li>
+it derives the entry's name and keys from the ID;
+</li><li>
+it fetches the whole store and opens the one entry locally;
+</li><li>
+it checks the entry against the schema before showing it.
+<p>So the server never learns which entry was read, and the ID never leaves the page. The reader then hashes the <code>artifact.json</code> the organization gives them and compares.</p>
+</li></ul>
+</li><li>
+<strong>Publishing.</strong> Send the file, and nothing else, to hello@thebaselinefoundation.org.
+<ul><li>
+The Foundation checks the file's shape with <code>--add … --check</code> and publishes it with <code>--add</code>.
+</li><li>
+It adds entries in a monthly batch, so commit times say nothing about when a company ran Baseline.
+</li><li>
+It deletes the email once the entry is published.
+</li><li>
+It cannot read entries, so the count is of the sealed entries it has received, and vouches for nothing more.
+</li></ul>
+</li><li>
+<strong>What stays visible.</strong> Published entries stay in the repository's history as opaque blobs. In a small batch, a replacement's removal and addition could be guessed to be linked, though not to whom.
+</li><li>
+<strong>Listed entries.</strong> A full, listed entry is still possible for an owner who wants it, as the Foundation's own is.
+</li><li>
+<strong>The Registry page and the home page</strong> say the same. The listed-entries table now escapes quotes too, and links only https addresses.
+</li></ul>
+<p><strong>Self-test gate 21</strong> (<code>tools/selftest_registry.py</code>, 55 cases and 10 mutations). It checks:</p>
+<ul><li>
+that nothing readable leaks into a submission;
+</li><li>
+that an entry opens only with its ID and only unaltered;
+</li><li>
+that the Registry page's code, run under Node, opens exactly what the Python tool sealed and refuses an entry that breaks the schema;
+</li><li>
+that only the owner key can withdraw or replace an entry;
+</li><li>
+that the count matches what is published;
+</li><li>
+that the tool will not show its secrets in CI or without a terminal.
+</li></ul>
+<h2 id="0-13-0-2026-12-25">[0.13.0] — 2026-12-25<a class="anchor" href="#0-13-0-2026-12-25" aria-label="Link to this section">#</a></h2>
+<p><strong>Protocol 0.5.0, crosswalk 0.6.0, validator 0.12.0.</strong> This is the tier-1 batch from the coverage audit: 22 controls (54 in all), 23 checks, and 90 more mapped requirements. Adopters will see 22 new controls. Each fails until the system records its settings, and each failure lists exactly what is missing.</p>
+<p><strong>Protocol 0.5.0 — attestations bound to a record (§3.11).</strong> A judgment check that asks a person to vouch for a record in the repository declares it in <code>evidence.binds</code>. Its attestation carries the SHA-256 of each bound file as committed when attested (<code>binds</code>), so a checkout's line endings do not matter. A yes is recorded as inconclusive when a bound file is missing, unhashed or changed since, so a record edited after its attestation is not covered by it. A no is not changed. The artifact shows both hashes. This is additive: an existing attestation for a check with no <code>binds</code> is read as before. The validator (0.12.0) implements it; the check and attestation schemas gain the field.</p>
+<p><strong>Added — 22 controls:</strong></p>
+<ul><li>
+<strong>BL-AU-03:</strong> security logs are kept long enough, protected from change and correctly timed.
+</li><li>
+<strong>BL-SC-03:</strong> no administrative interface is open to the internet, and workloads are isolated.
+</li><li>
+<strong>BL-AC-06:</strong> idle devices lock, idle sessions end, and sign-in shows a notice of authorized use.
+</li><li>
+<strong>BL-IA-03:</strong> sign-in resists guessing and replay, and failed sign-ins are watched.
+</li><li>
+<strong>BL-IA-04:</strong> every person has their own account, and authenticators are managed.
+</li><li>
+<strong>BL-AC-07:</strong> remote access is authorized, encrypted, routed through managed points and monitored.
+</li><li>
+<strong>BL-AC-05:</strong> privileged accounts and functions are limited to the people who need them.
+</li><li>
+<strong>BL-SI-02:</strong> malicious code is detected and stopped where it can enter.
+</li><li>
+<strong>BL-SA-03:</strong> components are still supported by their makers.
+</li><li>
+<strong>BL-SC-06:</strong> certificates and DNS are trustworthy.
+</li><li>
+<strong>BL-SC-08:</strong> development, test and production are kept apart.
+</li><li>
+<strong>BL-SC-07:</strong> sensitive data is masked where it need not be seen, and test data is protected.
+</li><li>
+<strong>BL-SI-04:</strong> email the organization runs, or has hosted in its domain, is filtered for spam.
+</li><li>
+<strong>BL-CP-03:</strong> backups and processing can continue somewhere else.
+</li><li>
+<strong>BL-SC-05:</strong> the system withstands floods of traffic and does not run out of capacity.
+</li><li>
+<strong>BL-SC-04:</strong> browser sessions are authentic and mobile code is controlled.
+</li><li>
+<strong>BL-SI-03:</strong> software, components and protected health information are checked for tampering.
+</li><li>
+<strong>BL-CM-04:</strong> only authorized software runs, used within its licences.
+</li><li>
+<strong>BL-IA-05:</strong> users from outside the organization are identified and authenticated.
+</li><li>
+<strong>BL-AC-03:</strong> information flows only where it is allowed.
+</li><li>
+<strong>BL-SI-05:</strong> applications check their input, fail safely and protect memory.
+</li><li>
+<strong>BL-SA-04:</strong> administrators and users have documentation for using the system securely.
+</li></ul>
+<p>What each control maps, and every setting behind it, is in <code>catalog/crosswalk-0.6.0-notes.md</code>. Three requirements the audit had planned here stay planned, because no setting answers them honestly: ISO 27001 A.5.33 (protection of records, now planned for a records control), HIPAA 164.316(b)(2)(i) (six-year documentation retention, planned for BL-PL-02) and SP 800-53 IA-12 (identity proofing, a judgment extension of BL-IA-05).</p>
+<p>SP 800-171 03.05.07 (password management) is now mapped by BL-IA-04 as well as BL-IA-02, and 03.05.01 by BL-IA-03 as well as BL-IA-04, because their settings answer parts of them. Device lock (SP 800-53 AC-11, SP 800-171 03.01.10) now applies where computers or phones reach the system (<code>endpoints.devices</code>), not where users sign in, since an organization cannot lock its customers' devices.</p>
+<p><strong>Added — the security settings record.</strong> Most of what these controls ask for is a setting kept outside the repository: in a cloud console, an identity provider, the code host or a hosting panel.</p>
+<ul><li>
+<strong>The catalog:</strong> <code>catalog/settings.json</code> lists 109 settings, the requirements each serves, when each applies (from discovery's facts, with unknown counting as applying), and the test its value must pass. The tests are Baseline's floors: logs 365 days; 10 failed sign-ins in any 15 minutes (resting on NIST SP 800-63B-4; FedRAMP asks for 3); administrative sessions and connections 15 idle minutes; passwords 8 characters with a second factor and 15 where a password can be the only factor; inactive accounts 90 days. A maximum of 0 (no lockout, no timeout) fails unless the catalog says what 0 means. Where a setting is set in several places, the record carries the weakest value. Stricter values an authorization sets are the adopter's to apply.
+</li><li>
+<strong>The record:</strong> <code>evidence/security-settings.json</code>, committed and reviewed within 366 days. Every setting names where it is set (a console, an identity provider, a hosting panel or a Terraform file), who checked it (a human, by a role the scope file declares), when (within 366 days) and evidence, which may be a committed file such as the Terraform file itself. A log group that holds no security logs can be listed in <code>log_groups_without_security_logs</code> as <code>file#address</code>, with a reason; the attestation covers those reasons and the record's <code>not_applicable</code> reasons too. <code>examples/attestation-bound.example.json</code> shows a bound attestation and how to hash the committed record.
+</li><li>
+<strong>Two kinds of check, honestly labelled.</strong> Each control has its own deterministic check (<code>chk-log-protection</code>, <code>chk-remote-access</code>, …), titled for what it decides: that the record is complete, committed and meets the floors, and, for the boundary and logs, that the committed infrastructure code does not contradict it. Whether each setting really is as recorded rests on a person's word, so one judgment check, <code>chk-security-settings-attested</code>, carries all of them, bound to the record (§3.11); every one of these controls lists it and is <code>mixed</code> (Protocol §3.3, §3.5, §3.9). No setting is decided from the repository alone: a committed file shows what is configured, not what is deployed. (A repository-proof path for two settings was built and taken out before release; four verification rounds showed it could not be made reliable in this form.)
+</li><li>
+<strong>Not applicable, narrowly.</strong> Only a setting whose <code>applies</code> is conditional, and whose facts are not all true, may be declared not applicable, with a reason. A setting every system needs can only be missed through a deviation.
+</li><li>
+<strong>Infrastructure code is read too,</strong> as committed at HEAD (a tracked symlink is followed to the tracked file it names; a file missing from, staged in or edited in the work tree is read as committed; a committed file or symlink git cannot read makes the result inconclusive, never a pass; a submodule is named as not read). Terraform and OpenTofu (HCL and JSON) and CloudFormation JSON security groups, including the default security group, open to the internet (a /8 of public IPv4 or a /32 of IPv6 in total, however split) on an administrative port fail the boundary check: over TCP, SSH, RDP, FTP and FTPS, databases and hosting panels; over UDP, TFTP, SNMP, IPMI, RDP and memcached; a rule for every protocol whatever its ports; ICMP never; the IPv6 documentation range is not the internet. Log groups kept too short fail the log check. Both hold whatever the record says (a log group the record lists as holding no security logs is named instead). Lightsail, network ACLs, prefix lists, modules, override files, managed Kubernetes clusters and servers whose provider may leave ports open are named. A failure names the administrative ports it found. Comments and heredocs are blanked (a heredoc never closed is named; CRLF endings are read); text inside a string can never be read as an attribute; interpolations, including after the <code>$${</code> escape, are handled; attributes are read at a block's own level, quoted or not, with <code>=</code> or <code>:</code>, across lines; the literal parts of a rule, and the literal entries of an address list, are judged even when another part comes from a variable; unquoted labels, arrays and single objects in Terraform JSON are read; keys and type names written with escapes are read. Values from variables, parameters, intrinsic functions (including <code>Fn::If</code>), modules and dynamic blocks, references in an ingress list, other providers' firewalls, CloudFormation YAML and vendored code are not read, and the result names each place. Files are read from git in bounded chunks; files over 5 MB are named and not read; reading that does not finish within 60 seconds of the check's start fails, and every git call ends before the validator's 120-second limit. If git cannot say which files are committed, the work tree is read instead, so an open port still fails; otherwise the result is inconclusive, never a pass. A malformed record fails, never inconclusive.
+</li><li>
+<strong>What the scan is, and is not.</strong> It is a backstop that catches the common ways committed infrastructure code contradicts the record. It cannot list every provider's resource types, so passing it never shows that nothing is open; the record and its attestation carry that.
+</li><li>
+<strong>Report safety:</strong> text from the record is printed without control, separator or bidirectional-format characters, and long problem lists are cut short with the verdict first.
+</li></ul>
+<p><strong>Self-test gate 20</strong> (<code>tools/selftest_settings.py</code>): 226 cases and 27 mutations, including the wiring (every settings control has one wrapper, the attestation, and only mappings its settings serve), every evasion two independent reviews and six verification reviews found, and the attestation binding run through the validator.</p>
+<p><strong>The Foundation's own record.</strong> The 22 new controls are exceptions until the Foundation records its settings. Several will stay exceptions after that, because they are real gaps:</p>
+<ul><li>
+GitHub keeps an organization's audit log for 180 days, short of 365.
+</li><li>
+GitHub accepts passwords from eight characters, short of fifteen while two-factor sign-in is off (F-001).
+</li><li>
+Sign-in is not replay-resistant until two-factor sign-in is on (finding F-001).
+</li></ul>
+<h2 id="0-12-0-2026-12-24">[0.12.0] — 2026-12-24<a class="anchor" href="#0-12-0-2026-12-24" aria-label="Link to this section">#</a></h2>
+<p><strong>Validator 0.11.0, discovery 0.1.1.</strong> Protocol 0.4.0 and crosswalk 0.5.0 are unchanged. These are follow-ups from 0.11.0's first runs. Adopters should re-run, and in CI should fetch the full history (<code>fetch-depth: 0</code>).</p>
+<p><strong>Checks use what discovery finds.</strong> The validator now runs discovery before the checks and passes its findings to them as a file named in <code>BASELINE_DISCOVERY</code>. The file is removed when the run ends normally, on an error, on Ctrl-C, or on SIGTERM or SIGHUP. The first check to use it is <code>chk-ai-inventory-present</code>. Before, it looked only for AI client libraries in the code, so AI agents writing the code from outside it went unseen and the check was inconclusive. Now:</p>
+<ul><li>
+<strong>No inventory and AI found:</strong> if discovery has found AI agents at work or AI in the product, and no inventory is tracked, the check fails and cites where discovery found them.
+</li><li>
+<strong>Findings unreadable:</strong> the check stays inconclusive and says that discovery's findings could not be read.
+</li><li>
+<strong>Only data for AI found:</strong> a system where the only AI is data prepared for a model still leaves the check inconclusive. There is no product AI or agent to inventory, and the AI frameworks still apply through <code>ai.in_use</code>.
+</li></ul>
+<p><strong>Discovery skips vendored code.</strong> Code under <code>vendor/</code>, <code>node_modules/</code> and <code>third_party/</code> is skipped and counted, as the check scripts that look for AI and configuration already skip it. An AGENTS.md or an SDK's API host inside a vendored module says nothing about the system itself. If a system keeps its own code in such a folder, the scope file can name it in the new <code>discovery_include</code>, and the report lists it.</p>
+<p><strong>Missing history is recorded.</strong> A shallow clone hides most of the history, and with it the commits AI agents made. The record now says when that happened and the report adds a note. The same applies when no history can be read at all, or when the files are not yet committed. The Foundation's deploy now checks out the full history. A new deploy gate fails any workflow that runs the validator on a shallow clone. ADOPTING.md's CI recipe now says why discovery needs the full history too.</p>
+<p><strong>General requirements that only AI controls map.</strong> Seventeen general requirements were mapped only through AI controls, and a system without AI scopes those out. Each now names the general control planned to take it, in <code>general_plan</code> (see <code>catalog/coverage-notes.md</code>). The report shows that plan instead of asking the system to revisit its AI scoping. Requirements the system itself scopes out are listed apart from these, as its own choice.</p>
+<p><code>tools/coverage.py</code> now fails when:</p>
+<ul><li>
+such a requirement has no general plan, including SOC 2's optional criteria;
+</li><li>
+a plan names an AI control, something that is not a Baseline control id, a control that does not exist, or an existing control as new;
+</li><li>
+a general plan sits on a requirement nothing decides.
+</li></ul>
+<p>SP 800-53 CM-4 and SP 800-171 03.04.04 (impact analyses) are planned to extend BL-CM-02 with a judgment check. A required review alone does not show that a change's security impact was analysed.</p>
+<p><strong>Self-test:</strong> gate 19 has 147 cases and 19 mutations, and the deploy gate has 45 checks.</p>
+<p><strong>The Foundation's own record.</strong> BL-AI-01 now fails: discovery found the agent commits, and no AI inventory exists yet. That adds one exception, with its finding.</p>
+<h2 id="0-11-0-2026-12-24">[0.11.0] — 2026-12-24<a class="anchor" href="#0-11-0-2026-12-24" aria-label="Link to this section">#</a></h2>
+<p><strong>Protocol 0.4.0, validator 0.10.0.</strong> The crosswalk's mappings are unchanged (0.5.0; only its <code>protocol_version</code> moves). Every run now starts by reading the system to see what is in use, works out which framework requirements apply to it, and lists every one of them from the first run. Adopters should re-run: §4a of the report is new, and it asks questions only you can answer.</p>
+<p><strong>Added — discovery (<code>catalog/discovery.json</code>, <code>tools/discover.py</code>).</strong> 32 facts about a system. Each fact is either:</p>
+<ul><li>
+detected from the files git tracks (as they are in the working copy), from package manifests (npm, PyPI including <code>requirements/</code> folders, Go, Ruby, Maven, Gradle including version catalogs, NuGet, Composer, Cargo, Dart, Elixir, Swift), from git history (bot and vendor identities only, so a person called Claude or Devin is not an agent), or from the scope file;
+</li><li>
+derived from other facts; or
+</li><li>
+answered by a person in the scope file's new <code>facts</code>, with a reason.
+</li></ul>
+<p>Weak signals, such as a JWT library for sign-in or a general ML library for AI, are <em>hints</em>: shown beside the question, never decisive. Nothing found means unknown, never false. Every detection cites the path and line, or the commit, never the text it matched.</p>
+<p>Discovery protects itself against a hostile repository:</p>
+<ul><li>
+It skips symbolic links, submodules, binaries, files over 2 MB and odd file names, and manifests it cannot parse, and counts each kind.
+</li><li>
+A folder with no tracked files is read whole, and the record says so.
+</li><li>
+It matches path patterns without backtracking, so a hostile exclusion pattern cannot stall it.
+</li><li>
+It executes no file from the target, and runs git there with the file-system monitor off.
+</li><li>
+It does not count a copy of the toolkit's own discovery files as evidence, from this or any other Baseline version. The check scripts that scan for AI libraries and data stores now skip those copies too.
+</li></ul>
+<p><strong>Added — applicability (<code>catalog/applicability.json</code>, <code>tools/applicability.py</code>).</strong> One rule decides each of 603 requirements, from the facts. That is every requirement the list counts (for SP 800-53, the moderate baseline's base controls) plus SOC 2's optional categories. A whole framework can turn on a fact: HIPAA on electronic protected health information, and ISO 42001 and the AI RMF on AI being part of the system or of how it is built or run. SP 800-53, SP 800-171, ISO 27001 and SOC 2's common criteria are reported for every system as references, and the report says so.</p>
+<p>Each requirement comes out in one of five states:</p>
+<ul><li>
+checked;
+</li><li>
+scoped out (it applies, but every control that would test it is declared not applicable; it is never counted as checked);
+</li><li>
+no check yet, naming the planned control;
+</li><li>
+not applicable, with the rule's reason;
+</li><li>
+waiting on a question.
+</li></ul>
+<p>A question is asked when its answer, with every fact that follows from it worked out again, changes at least one requirement, and it lists those requirements. <code>ai.in_use</code> is asked through its sources, and a question about a framework's details waits until whether the framework applies is answered. Every requirement that waits on a fact has a question that can settle it; the self-test checks this. The record also lists:</p>
+<ul><li>
+controls declared not applicable although a fact that is true brings in a requirement only they test;
+</li><li>
+requirements that newly apply, no longer apply, or are no longer listed since the previous record;
+</li><li>
+every answer that contradicts a detection or a derivation;
+</li><li>
+every per-requirement override (new <code>requirement_overrides</code>, with a reason).
+</li></ul>
+<p><code>tools/applicability.py --check</code> fails when a requirement has no rule, a rule decides nothing or names an unknown fact, an expression is malformed, or a detector cannot compile.</p>
+<p><strong>Protocol 0.4.0, §3.10 and conformance item 19.</strong> An implementation must:</p>
+<ul><li>
+work out from the system's facts which requirements apply;
+</li><li>
+never treat an unknown fact as false;
+</li><li>
+cite where each detected fact was found, without copying it;
+</li><li>
+list every requirement that applies, and say whether it is tested, scoped out or not yet tested;
+</li><li>
+report a scoped-out control that a true fact contradicts;
+</li><li>
+show every contradicting answer and every override, with its reason.
+</li></ul>
+<p><strong>Validator 0.10.0.</strong> Writes <code>applicability</code> into the artifact and §4a into the report. §4 notes any framework that does not apply. Text from the scope file and the target is escaped, so it cannot inject HTML or Markdown into the report. If applicability cannot be worked out, the record says it does not conform to §3.10, and the validator exits non-zero unless run with <code>--fail-on never</code>. The scope schema gains <code>facts</code>, <code>requirement_overrides</code> and <code>discovery_exclude</code>; the artifact schema gains <code>applicability</code>. OSCAL output does not carry applicability yet.</p>
+<p><strong>Self-test gate 19</strong> (<code>tools/selftest_discovery.py</code>): 127 cases. They cover:</p>
+<ul><li>
+every detector and manifest format;
+</li><li>
+hostile targets: links, binaries, large files, deep nesting, a byte-order mark, odd file names, a stalling pattern, a fake credential on a matched line, a vendored catalog from this version or another;
+</li><li>
+people named like agents;
+</li><li>
+answers and overrides without reasons, and answers that contradict a derivation;
+</li><li>
+three-valued logic and rule precedence;
+</li><li>
+scoped-out requirements and conflicts;
+</li><li>
+changes since the previous record;
+</li><li>
+report escaping;
+</li><li>
+that no requirement waits on a question nobody is asked.
+</li></ul>
+<p>18 mutations, each removing a guard, are all caught. Two independent reviews of the first draft, and a third of the fixes, found the problems these cases now hold fixed.</p>
+<p><strong>The Foundation's own record.</strong> Discovery finds that AI agents write the Foundation's code, so ISO 42001 and the AI RMF apply. The maintainer answered the Foundation's 20 questions (in <code>baseline-scope.json</code> → <code>facts</code>) and brought BL-AI-01 (AI inventory) and BL-AI-06 (AI suppliers) into scope. Their not-applicable claims said no agent was in scope and no AI service was a supplier, and both were wrong. BL-AI-01 is not tested yet: its check looks for AI client libraries in the code, and the agents work from outside it, so it cannot tell. A later release lets it use discovery's finding. BL-AI-06 waits on the maintainer's attestation. BL-AI-02, 04, 05, 08 and 10 stay scoped out and are flagged in §4a.3, until a later release decides how agent-only use is tested. Some general requirements (800-53 SA-9, SI-12, CM-4 and others) are mapped only through BL-AI controls. They show as scoped out until later releases map them to their general controls.</p>
+<h2 id="0-10-0-2026-12-24">[0.10.0] — 2026-12-24<a class="anchor" href="#0-10-0-2026-12-24" aria-label="Link to this section">#</a></h2>
+<p><strong>Crosswalk 0.5.0, validator 0.9.0.</strong> Protocol 0.3.0 is unchanged. Baseline now knows every requirement in the seven frameworks it maps, and checks that it does. This release also ships the first three controls from that audit. Adopters should re-run: three controls are new, and BL-CA-02 fails on a first run until a previous record is committed.</p>
+<p><strong>Added — every framework requirement, and where it stands.</strong> <code>catalog/requirements.json</code> lists every requirement in SP 800-53 r5 (from NIST's OSCAL catalog and moderate baseline), SP 800-171 r3 (from NIST's OSCAL catalog), ISO/IEC 27001 and 42001 Annex A, the SOC 2 criteria, the HIPAA Security Rule and the AI RMF. Each one not yet mapped has a planned home: the control meant to take it, and whether that control can check it by script, needs a person's answer, or is organizational. <code>tools/coverage.py</code> writes <code>catalog/coverage.json</code>. The self-test fails when:</p>
+<ul><li>
+a mapping points at a requirement that does not exist or was withdrawn (it names what replaced it, from NIST's catalogs);
+</li><li>
+a requirement has no mapping and no plan, or is mapped but still carries a plan;
+</li><li>
+a requirement is planned for a control that now exists but does not map it;
+</li><li>
+a framework's list, its counted requirements or its withdrawn ones do not match the numbers its source has, pinned in the tool, so a deleted requirement or a changed flag is caught.
+</li></ul>
+<p>Coverage at this release, of the requirements counted:</p>
+<div class="table"><table><thead><tr><th>Framework</th><th>Mapped</th></tr></thead><tbody><tr><td>SP 800-53 moderate</td><td>57 of 177</td></tr><tr><td>SP 800-171 r3</td><td>27 of 97</td></tr><tr><td>ISO 27001</td><td>31 of 93</td></tr><tr><td>SOC 2 common criteria</td><td>20 of 33</td></tr><tr><td>HIPAA (incl. §164.314)</td><td>20 of 65</td></tr><tr><td>ISO 42001</td><td>20 of 38</td></tr><tr><td>AI RMF</td><td>22 of 72</td></tr></tbody></table></div>
+<p>How it is counted, and what is still to verify: <code>catalog/coverage-notes.md</code>.</p>
+<p><strong>Fixed — a mapping to a withdrawn requirement.</strong> BL-SC-02 mapped SP 800-171 r3 03.13.16, which r3 withdrew into 03.13.08. It now maps 03.13.08, and also 03.13.11. The new coverage check found it.</p>
+<p><strong>Added — three controls that read the organization's own record:</strong></p>
+<ul><li>
+<strong>BL-PL-02, a policy and procedures cover every control family</strong> (<code>chk-policy-coverage</code>). It reads <code>evidence/policy-index.json</code>. Each of the 18 families in SP 800-53's moderate baseline either has committed documents, approved by a human in a scope-file role within the review cycle (12 months by default), or has a written reason it does not apply. Maps AC-1 to SR-1, 800-171 03.15.01 and HIPAA 164.316(b)(2)(ii) and (iii).
+</li><li>
+<strong>BL-PL-03, the system security plan states every control</strong> (<code>chk-security-plan-complete</code>). It reads the scope file as the plan: boundary, categorization, components and roles, and a statement with an owner or a reason for every control in the crosswalk. Maps PL-2, PL-10, PL-11 and 800-171 03.15.02.
+</li><li>
+<strong>BL-CA-02, the system is assessed and open findings are tracked to closure.</strong> <code>chk-assessment-current</code> reads the previous record. It must be a validator's record, committed in the repository and unchanged, made from a commit that is an ancestor of HEAD, and no more than 92 days old. It must hold an open finding for every exception it shows. Every open finding must be owned and dated, due within a year of opening, and not past due without an unexpired, accepted deviation. It cannot tell a hand-edited, committed record from the validator's: history shows who committed it, and the Certified tier, run by an independent party, rules it out. <code>chk-independent-review</code> (judgment) asks whether anyone independent of the work has reviewed the system in the last year; an AI agent's review does not count. Maps CA-2, CA-2(1), CA-5, 800-171 03.12.01 and 03.12.02, ISO 27001 A.5.35 and A.5.36, SOC 2 CC4.2, and HIPAA 164.308(a)(8).
+</li></ul>
+<p>Mapping notes: <code>catalog/crosswalk-0.5.0-notes.md</code>. ADOPTING §4 and <code>evidence/README.md</code> cover the new files.</p>
+<p><strong>Changed — validator 0.9.0.</strong></p>
+<ul><li>
+It tells check scripts what the run is working from: <code>BASELINE_SCOPE</code> (the path given, even if missing, so a mistyped <code>--scope</code> fails instead of falling back to another file), <code>BASELINE_CROSSWALK</code>, <code>BASELINE_SUBJECT</code> and <code>BASELINE_PREVIOUS_ARTIFACT</code>.
+</li><li>
+It strips the runner's absolute paths (the target, the toolkit, the home folder) from check output, only where it stands as a whole path (never inside a longer name or a URL), before it enters the record, and records the previous record's path relative to the target, so a published record never carries the machine's directory layout. Until now an absolute <code>--previous</code> or <code>--out</code> was recorded as given.
+</li></ul>
+<p><strong>Fixed — evidence checks in a subfolder.</strong> A cited file changed since its commit could pass when the target was a subfolder of the repository, in this release's checks and in 0.9.0's security event register. Paths are now compared from the top of the repository. A repository with nothing committed now fails instead of being left undecided. This release's checks also compare a cited file's contents with the committed copy, so git's skip-worktree and assume-unchanged flags cannot hide an edit.</p>
+<p><strong>Changed — the Foundation's CI assesses itself as the record it publishes:</strong> the same subject, the published record as <code>--previous</code>, and full history.</p>
+<p>Self-test gate 18: 96 cases and 13 mutations over the three checks, the coverage tool and the validator's new context, including every case two independent reviews found. Gate 17 gains the subfolder cases.</p>
+<p><strong>The Foundation's own record:</strong></p>
+<ul><li>
+BL-PL-02 is partial. Two families have a policy (incident response and development, both with gaps the statement names) and four are scoped out; the other twelve are listed by the check, as the policies still to write.
+</li><li>
+BL-PL-03 is implemented.
+</li><li>
+BL-CA-02 is partial: assessed on every change, but nobody independent of the work has reviewed it.
+</li></ul>
+<h2 id="0-9-0-2026-12-24">[0.9.0] — 2026-12-24<a class="anchor" href="#0-9-0-2026-12-24" aria-label="Link to this section">#</a></h2>
+<p><strong>Protocol 0.3.0, crosswalk 0.4.0, validator 0.8.0.</strong> One new control, BL-IR-02, and a new Protocol rule on what an AI agent may and may not decide. Adopters should re-run: BL-IR-02 is new in every record.</p>
+<p><strong>Added — BL-IR-02, security events are assessed and closed only with evidence.</strong> BL-IR-01 asks that an incident process exists and was exercised; BL-AU-02 that logs are reviewed; BL-SI-01 that findings meet a deadline. None asked that each security event be assessed and then closed on evidence, so a record could pass all three while real events sat open or were closed with nothing behind them. An adopter found the gap, together with a question no control answered: who closes an event an AI agent caused, when the organization has one human? Two checks:</p>
+<ul><li>
+<code>chk-security-event-register</code> (deterministic) reads <code>evidence/security-events.json</code>. Every event is assessed within 72 hours of detection by a human in one of the register's accountable roles, with a severity and a decision on whether it is an incident; is open within a due date (no more than a year out), or closed by a human in one of those roles with the actions taken, the evidence (files committed in the repository, or https links to a real host) and what the evidence shows. Malformed input fails, never inconclusive, so an attestation cannot stand in for a broken register; without git the register is still judged, and only a cited file that cannot be confirmed as committed leaves it inconclusive. An empty register passes, as a statement that nothing happened; <code>reviewed_at</code> must be no more than 31 days old. The roles are the organization's own statement: the check can tell a human was recorded, not that the human is real.
+</li><li>
+<code>chk-event-closure-evidence</code> (judgment) asks whether every event was recorded and whether each closure's evidence really showed it resolved: what a script cannot see.
+</li></ul>
+<p>Mapped to SP 800-53 IR-4, IR-5; SP 800-171 03.06.01, 03.06.02; ISO/IEC 27001 A.5.25, A.5.26; SOC 2 CC7.3, CC7.4; HIPAA 164.308(a)(6)(ii); NIST AI RMF MANAGE 4.3. How and why: <code>catalog/crosswalk-0.4.0-notes.md</code>.</p>
+<p><strong>Added — Protocol §3.9, decisions an AI agent may not make,</strong> and conformance clause 18. An agent may draft an attestation, an event assessment or a closure, and a second agent may review it; a human decides. Evidence that records who decided says whether it was a human, and the register check fails where it records anyone else. An attestation may now carry <code>attester_kind</code>; the validator records one that says anything but <code>human</code> as inconclusive, and the record shows the kind, or that it was not stated (free text cannot be read for it). Where nobody independent of the work can decide, as in a one-person organization, the record says so instead of implying a separation that does not exist. ADOPTING §4 has a new section on this, and <code>evidence/README.md</code> documents the register with a worked example.</p>
+<p><strong>Changed — the Foundation's policies say where events go.</strong> SECURITY.md gains "How security events are recorded and closed": the register's location, assessment within 72 hours, closure only with evidence, the maintainer as the only closer and never the AI agent, and where the logs events are investigated from are kept. AI-USE.md is version 1.2, adding that the agent never assesses or closes a security event. The attestations citing them (<code>chk-ai-acceptable-use</code>, <code>chk-policy-approved</code>) are renewed, with the earlier answers kept under <code>attestations/superseded/</code>. The judgment check asks adopters the same: does your policy say where events are recorded and who may close them?</p>
+<p>Self-test gate 17: 97 cases, including every way two independent reviews found to make the register check pass when it should not, and 20 mutations, each removing one guard and proving a case notices.</p>
+<p><strong>The Foundation's own record.</strong> Its register is begun, with two events reconstructed from the commit history: the maintainer's personal details in published files (closed 2026-12-14) and the same details in older commits (open; rewriting published history is the maintainer's decision). BL-IR-02 is stated as partially implemented, and <code>chk-event-closure-evidence</code> is answered <strong>no</strong>: events were handled but not recorded as they happened.</p>
+<p>Also since 0.8.2:</p>
+<ul><li>
+<strong>Restore from backup (BL-CP-01).</strong> <code>tools/restore-rehearsal.sh</code> takes an off-GitHub backup of the published repository (one git bundle of <code>main</code> and every tag on GitHub, made from a fresh mirror so nothing local enters it) and restores the site from it with no network: it verifies the bundle, clones it, checks its integrity, builds the site, runs the deploy preflight, prints the site's digest and writes a random restore marker. A manual workflow, <code>restore check</code>, rebuilds the same commit from GitHub and requires the same digest, requires the marker at the restored copy and not on the live site, and verifies the copy (redirects refused) and the live site byte for byte. <code>verify-deployment.py</code> gains <code>--no-redirects</code>. Self-test gate 16 holds the procedure. DEPLOY.md has it under "Restoring from backup". Nothing published on the site changes.
+</li><li>
+<strong>Site certificate.</strong> The site's certificate now covers <code>www.thebaselinefoundation.org</code> as well as the bare domain, and renews itself (Let's Encrypt, via acme.sh in the hosting account). The daily live site check now also fails, and opens an issue, if either address's certificate is rejected or has fewer than 21 days left (<code>tools/check-certificates.py</code>). DEPLOY.md, "Certificate", says how it works.
+</li><li>
+<strong>The Foundation's own record.</strong> The restore was rehearsed on 2026-12-23 and passed (<code>evidence/restore-test-2026-12-23.md</code>); the maintainer re-attested <code>chk-restore-test-evidence</code> "yes", with the earlier "no" kept under <code>attestations/superseded/</code>. BL-CP-01 and BL-SA-01 are now stated as implemented.
+</li></ul>
+<h2 id="0-8-2-2026-12-22">[0.8.2] — 2026-12-22<a class="anchor" href="#0-8-2-2026-12-22" aria-label="Link to this section">#</a></h2>
+<p><strong>Validator 0.7.2.</strong> Two check scripts fixed, and the Foundation's own code is now analysed (BL-SA-01) with the machinery to show its automated controls still run (BL-CA-01). Protocol 0.2.1 and crosswalk 0.3.0 are unchanged.</p>
+<p>Fixed, both found by ShellCheck on its first run over the tooling:</p>
+<ul><li>
+<strong><code>chk-branch-protection</code> could never pass.</strong> It piped the API's answer into a Python script whose own program came from a heredoc, so the answer was lost; Python crashed on the empty input, and the crash's exit 1 read as FAIL, whatever the branch settings were. The settings now go in through the environment, and any error in reading them is inconclusive. A branch that requires an approving review now passes.
+</li><li>
+<strong><code>chk-tls-minimum-version</code> could pass a server that accepts TLS 1.1.</strong> It piped openssl's output into <code>grep -q</code> under <code>pipefail</code>. grep stops at its first match, the writer can then die of SIGPIPE, and the pipeline reports failure for a line that was found: a completed TLS 1.1 handshake could read as refused, and a reachable server as unreachable. Output is now captured first and searched whole.
+</li></ul>
+<p>Self-test gate 15 holds both, with stand-in <code>gh</code> and <code>openssl</code>.</p>
+<p>Also:</p>
+<ul><li>
+<strong>Code analysis (BL-SA-01).</strong> <code>tools/code_analysis.py</code> runs Bandit over every tracked Python file and ShellCheck over every tracked shell script, and writes every finding to <code>evidence/code-analysis.sarif.json</code>. Accepted findings stay in the log, marked suppressed with their reason from <code>tools/code-analysis-triage.json</code>; each entry states how many findings it was reviewed for, so a new finding cannot slip in under an old reason. Nothing can be hidden at the source or in the settings: Bandit ignores <code># nosec</code>; a ShellCheck disable directive in any spelling, a second <code>.shellcheckrc</code>, any setting in <code>.bandit</code>, or any setting in <code>.shellcheckrc</code> but <code>disable=SC1091</code> (a note that a sourced file was not opened) fails the run. A Dependabot update to an analyser fails the check until the log is regenerated with the new version. A new workflow, <code>code analysis</code>, runs on every pull request, every change to main and weekly, and fails unless the committed log matches a fresh run in full (every result's file, line, rule, level, message and triage, plus a hash of the analyser settings), with no date in the future. The log is regenerated with each release. Not analysed: the Python inside heredocs in the shell check scripts, and the workflow files. The analysers are pinned by hash in <code>tools/requirements-analysis.txt</code>, and Dependabot watches them. From Bandit's findings: <code>verify-deployment.py</code> now fetches only https addresses (plain http only to the machine it runs on, for the self-test), redirects included, and two error handlers that caught every exception now catch only what they expect.
+</li><li>
+<strong>Heartbeats (BL-CA-01).</strong> <code>tools/heartbeats.py</code> reads each automated control's last successful run of main's own code (a schedule, a push, a manual run or Dependabot's; not a pull request) from GitHub's run history and writes <code>evidence/control-heartbeats.json</code>. A daily <code>heartbeat watch</code> workflow runs it and then <code>chk-control-heartbeats</code>: a control GitHub has disabled fails the watch the next day, and one that has stopped succeeding fails it once its last success is more than twice its interval old (two days for a daily control, fourteen for a weekly one). A failed watch opens an issue. A daily <code>live site check</code> confirms the published site still matches main byte for byte, retrying once after fifteen minutes in case a deploy was under way, and opens an issue if it does not. The self-test now also runs weekly, so each control has a schedule to be late against. GitHub disables scheduled workflows after 60 days without repository activity, the watch included, and the watch cannot report its own disabling; the record committed with each release lists every control. That record is first committed once these workflows have run on main.
+</li></ul>
+<h2 id="0-8-1-2026-12-20">[0.8.1] — 2026-12-20<a class="anchor" href="#0-8-1-2026-12-20" aria-label="Link to this section">#</a></h2>
+<p><strong>Protocol 0.2.1 and validator 0.7.1.</strong> Fixes for three problems an adopter reported in 0.7.5, and two more found while fixing them. No controls or mappings change, and crosswalk 0.3.0 is unchanged apart from naming Protocol 0.2.1. The two secret checks change: they let hash fingerprints through, and they declare a findings format. An independent review of the first draft found that the new deviation matching could still be bypassed (most seriously, findings cut from the stored output were never judged); that draft was reworked before release, and what follows describes the released behaviour.</p>
+<p>Fixed:</p>
+<ul><li>
+<strong>A deviation covered more than it named.</strong> A valid deviation for a check covered every finding of that check, so a new file tripping a check that already had a deviation for another file was reported as "exception — deviation accepted", with nothing to show the new finding was outside it. Checks that list findings as <code>path:line: what</code> now declare it (<code>evidence.findings_format: "path:line"</code>; today <code>chk-no-secrets-in-repo</code> and <code>chk-ai-keys-not-in-source</code>). For them every finding, taken from the check's complete output rather than the 4000 characters kept in the record, is matched against the deviation's <code>paths</code> and <code>matches</code>:
+<ul><li>
+a path is a file, a folder ending in <code>/</code>, or a pattern with at least one literal folder or file name; <code>*</code> and <code>?</code> stay within one folder level, <code>**</code> spans levels;
+</li><li>
+a match is an exact <code>path:line</code> reference;
+</li><li>
+the control is an accepted deviation only when every finding is covered; otherwise it is a plain exception. Report §5.1 lists up to 50 covered and 50 uncovered findings per check, and the artifact records all of them under the check's <code>deviation_coverage</code>. A finding whose file name cannot be read back unambiguously (one holding a line break or its own <code>:12: </code>) is never covered.
+<p>A deviation whose path names nothing in particular (<code>*</code>, <code>**/*</code>, <code>[a-z]*</code>), uses <code>..</code> or an absolute path, gives <code>paths</code> or <code>matches</code> as anything but a list of strings, or uses free-text matches on a path:line check is reported as incomplete and not applied. Paths that match no tracked file are listed in the report. For checks without a findings format, and for attested answers (including one given where a test could not run), a deviation still covers the result as a whole, as before. A folder path covers what is inside it, not a file of the same name. Protocol §6.14 states all this, and its "known limitation" note is narrowed to those checks.</p>
+</li></ul>
+</li><li>
+<strong>A hash fingerprint was reported as a credential.</strong> A value such as <code>'805309a500/108'</code> (8 to 12 hex characters in one case mixing letters and digits, or 10 to 12 digits, then a slash and a length of up to four digits), used to confirm a secret is set without storing it, no longer fails <code>chk-no-secrets-in-repo</code> or <code>chk-ai-keys-not-in-source</code>. Longer hex values, mixed case, or anything after the length still fail. A password of exactly that shape would also pass; ADOPTING §8b says so.
+</li><li>
+<strong>Two deviations declared by one person on one day broke the OSCAL package.</strong> Their risk-log entries got the same UUID, so trestle's workspace validation failed for the assessment results and the POA&amp;M. The UUID is now seeded with the finding, the deviation's position, check, paths, matches, type, dates and justification. Every deviation behind a finding gets its own risk-log entry, where only the first was recorded before.
+</li><li>
+<strong>A check shared by two failing controls repeated its POA&amp;M observation.</strong> Since 0.8.0 <code>chk-ai-keys-not-in-source</code> serves both BL-IA-02 and BL-AI-03; when it failed, the POA&amp;M listed its observation twice under one UUID. It is now listed once, and both risks point to it.
+</li><li>
+<strong>A secret check that crashed read as a fail.</strong> If git stopped while the scan was writing to it, Python's broken-pipe error ended the script with exit 1, which means FAIL. Any error in the scan is now inconclusive. Found by the self-test while preparing 0.8.1; it had shown up only intermittently.
+</li></ul>
+<p>For adopters: a control that was "deviation accepted" can become a plain exception if a secret check finds something outside the deviation's paths, or if the deviation uses a pattern or free-text match that is no longer accepted. That is the fix working: either the finding is real, or the deviation should name it.</p>
+<h2 id="0-8-0-2026-12-20">[0.8.0] — 2026-12-20<a class="anchor" href="#0-8-0-2026-12-20" aria-label="Link to this section">#</a></h2>
+<p><strong>Protocol 0.2.0 and crosswalk 0.3.0.</strong> Two new controls an adopter asked for, one freshness rule for automated evidence, and attestation fields that let the validator check what the Protocol already required. Results can move: read "For adopters" below. Two independent reviews of the drafts found two blockers and over twenty other problems; all are fixed, and the ones that changed behaviour are described here.</p>
+<p>Added — controls (crosswalk 0.3.0, 28 controls):</p>
+<ul><li>
+<strong>BL-SA-01 First-party code is analysed for security flaws</strong>, with <code>chk-code-analysis</code>. An analyser is configured: Semgrep, CodeQL, Bandit, gosec or SonarQube by a config file at the repository root, or Semgrep, CodeQL, Bandit, gosec, Snyk Code, SonarQube, Brakeman, njsscan, Psalm or PHPStan invoked in a CI workflow (comment lines, step names and echo lines do not count; for GitHub's CodeQL "default setup", which leaves no file, commit <code>.github/codeql/codeql-config.yml</code>). Its results are committed at <code>evidence/code-analysis.sarif.json</code> as a SARIF 2.1.0 log no more than 30 days old, in which every run names its tool, has a results array and does not record failed execution, and every suppressed finding gives a justification (a rejected suppression leaves the finding open). Open findings do not fail it: fixing them is BL-SI-01. Maps to SP 800-53 SA-11 and SA-11(1), ISO/IEC 27001 A.8.28 and A.8.29, SOC 2 CC8.1 and HIPAA 164.308(a)(8). No SP 800-171 r3 mapping: r3 marks SA-11 "not directly related to protecting CUI".
+</li><li>
+<strong>BL-CA-01 Automated security controls show they are still running</strong>, with <code>chk-control-heartbeats</code>: <code>evidence/control-heartbeats.json</code> lists automated controls with their interval and last success, and every job listed succeeded within twice its interval. It can test only the jobs listed; whether the list is complete is the organization's statement. Maps to SP 800-53 CA-7, SP 800-171 r3 03.12.03, SOC 2 CC4.1 and HIPAA 164.308(a)(8). The draft also mapped SI-6, AU-5, 03.03.04 and ISO A.8.16; the review showed the check proves less than those require, and they were removed.
+</li><li>
+BL-IA-02 now lists <code>chk-ai-keys-not-in-source</code>, which already declared it.
+</li><li>
+<strong>How each mapping was chosen</strong>, including the candidates not used, is published in <code>catalog/crosswalk-0.3.0-notes.md</code>. Both new controls map to HIPAA 164.308(a)(8) by the same rule as BL-CM-01 and BL-CM-02 (technical evaluation); it is a loose fit, and other controls in the crosswalk follow other HIPAA mappings. The crosswalk is still <code>seed</code> and needs an assessor's review.
+</li></ul>
+<p>Added — Protocol 0.2.0:</p>
+<ul><li>
+<strong>§3.7 Evidence freshness.</strong> A check whose pass rests on an evidence file declares its path and maximum age. The validator never uses the file's modification time. A committed, unchanged file is dated by the earliest of a date inside it and its last commit's author and committer dates (a date later than the commit that wrote it cannot be honest, and a rebase resets the committer date); a file reached through a link is dated by its target; in a shallow clone, whose one commit says nothing about when the file changed, and for an uncommitted file, only a date inside it counts. A SARIF log is dated by its oldest run. Dates are compared in UTC, and git's replace refs are ignored. A pass on stale, future-dated or undatable evidence is <code>inconclusive</code>, and an attestation may not then stand in for the test (it can for a test that could not run at all). <strong>This fixes a false pass:</strong> <code>chk-dependency-scan</code> judged its 30-day limit by modification time, which a fresh clone sets to now, so any clone passed. The draft of this fix still passed in shallow clones (the CI default); the review caught it. Dates are also read from Trivy's <code>CreatedAt</code>, Grype's <code>descriptor.timestamp</code> and a SARIF run's end or start time.
+</li><li>
+<strong>§3.6 made checkable.</strong> An attestation shown by role says so in <code>attester_shown_as: "role"</code> and gives its <code>signatory_record</code>; without one it is <code>inconclusive</code>.
+</li><li>
+<strong>§3.8 Replaced attestations.</strong> A <code>supersedes</code> block records the earlier date and answer, where the old file is kept (<code>attestations/superseded/</code>) and why. The report lists every declared replacement, including one in an attestation kept only as a fallback for a test that passed, flags a malformed block and a kept copy that is not there; <code>tools/baseline-diff.py</code> names every changed yes/no answer and flags one whose block does not name the answer and date it replaced. The Foundation's own <code>chk-iac-present</code> changed from no to yes on 2026-12-12 without saying so; it now does, the original is kept, and the record lists it.
+</li><li>
+<strong>§6.18 Findings keep their first-opened date.</strong> Each regeneration used to restart every remediation clock. The validator reads the previous artifact for the same subject (<code>--previous</code>, default the <code>--out</code> file), keeps the date for a finding still open, refuses a date after the run or after the previous run, and records in the artifact and report which previous record it used, with its hash, or that it used none. The Foundation's findings are restored to the dates they were first recorded (2026-12-11; 2026-12-12 for BL-CM-02), taken by hand from the record's git history because the record's subject name changed on 2026-12-12. The hand-restored previous record is published beside the record as <code>registry/blr-baseline-foundation/finding-dates-restored-2026-12-20.json</code>, so the dates can be checked; their due dates are back to 2027-01-10 to 2027-03-11.
+</li></ul>
+<p>Changed: validator 0.7.0. <code>examples/</code> regenerated with it (the example artifact, report and OSCAL package; the CI check that examples match the crosswalk version caught that they had not been). ADOPTING's CI recipe fetches full history and passes the last published artifact as <code>--previous</code>, and says why. <code>evidence/README.md</code> documents the three evidence files, how they are dated, and to scrub exports (the secret checks do not search <code>evidence/</code>). Self-test gate 14: every case named in the reviews. Smaller fixes: "eight frameworks" corrected to seven (the eighth source is the SCF, which is a basis, not a mapped framework); ADOPTING no longer says exit 3 means not applicable; the site footer says the 2026-12-11 date is when the upstream standards were verified.</p>
+<p>For adopters:</p>
+<ul><li>
+<strong>Two new controls apply to most systems.</strong> Without an analyser and its SARIF results, or without a heartbeat record, they fail. Scope one out in <code>baseline-scope.json</code>, with a reason, only if it truly does not apply.
+</li><li>
+<strong>Evidence files need a date inside them, or full history</strong> (for SARIF, keep the analyser's invocation times). <code>chk-dependency-scan</code> (and the new checks) are <code>inconclusive</code> if the report is stale, or carries no date and was last committed more than the limit ago, or carries no date in a shallow clone.
+</li><li>
+<strong>Attestations shown by role should carry the two new fields.</strong> One that declares <code>role</code> without a <code>signatory_record</code> is inconclusive; one without the fields is read as naming the attester, which the validator cannot check.
+</li><li>
+<strong>Pass your last published artifact as <code>--previous</code></strong>, or open findings restart.
+</li><li>
+Re-run, then compare with <code>tools/baseline-diff.py</code>.
+</li></ul>
+<p>The Foundation's own record: 28 controls, 10 satisfied, 8 exceptions (BL-SA-01 and BL-CA-01 are new, both not yet implemented and stated as such), 0 deviations, 8 not applicable, 2 not tested.</p>
+<h2 id="0-7-5-2026-12-20">[0.7.5] — 2026-12-20<a class="anchor" href="#0-7-5-2026-12-20" aria-label="Link to this section">#</a></h2>
+<p><strong>A patch from the first production adopter's feedback.</strong> An adopter ran 0.7.4 against its production application and reported two false alarms from the secret check, and asked for a note for teams whose servers are built by scripts. This release fixes both, and four tooling items the 0.7.4 reviews had deferred. No change to the Protocol, the crosswalk or what any control requires. Two independent reviews of the drafts found ten things wrong, including three new false findings in the Foundation's own record and real credentials the first draft of the web-page fix stopped finding; they are fixed here and described below.</p>
+<p>Fixed:</p>
+<ul><li>
+<strong>The secret checks flagged a detection pattern as a credential.</strong> A scanner's own rule, such as <code>'github token' =&gt; '/gh[pousr]_[A-Za-z0-9]{30,}/'</code>, was read as a token. A value is now excused as a pattern only when both hold: it contains pattern syntax (two different constructs such as a character class, <code>\d</code>, a count like <code>{30,}</code>, <code>(?:</code> or <code>.*</code>, or one of them in a value wrapped in <code>/…/</code>, <code>#…#</code> or <code>~…~</code>), and what is left once that syntax is removed does not itself look like a credential (its letters and digits run together are fewer than eight, or do not mix the two). The first draft had only the first test, and excused passwords that merely contain pattern syntax, such as <code>C0rrect.Horse.+B4ttery[xyz]</code>. Patterns with long literal parts can still be flagged; a deviation covers those.
+</li><li>
+<strong>The secret checks flagged JavaScript inside a web page.</strong> <code>const token = ++counter;</code> in an <code>.html</code> file was read as a token. In <code>.html</code>, <code>.htm</code> and <code>.xhtml</code> files each line is now split into markup and script, and only JavaScript inside an open <code>&lt;script&gt;</code> element is code (where only quoted values count). Everything else is markup, where unquoted values still count: comments, <code>&lt;style&gt;</code> and <code>&lt;textarea&gt;</code> content, a self-closing <code>&lt;script/&gt;</code>, a script whose <code>type</code> is not JavaScript (JSON, templates, plain text), an open tag not complete on one line, <code>&lt;script</code> inside an attribute value or after other text, and everything after a script on the same line. Errors go towards markup: a multi-line <code>&lt;script</code> open tag is read as markup, so its JavaScript can still raise the old false alarm. Drafts of this fix read several of those cases as code and missed real values there that 0.7.4 found; each is now a self-test case.
+</li><li>
+<strong>The report said nothing else was excluded from source scanning, and something was.</strong> The secret checks also skip the top-level <code>attestations/</code> and <code>evidence/</code> folders and files ending <code>.lock</code>, <code>.sum</code>, <code>.min.js</code> and <code>.map</code>. §1 of every report now lists those rule-based skips beside the declared output paths, read from the scanner itself so the two cannot drift (Protocol §6.17).
+</li><li>
+<strong>A search that failed read as "nothing found" in nine other checks.</strong> They ran <code>grep … 2&gt;/dev/null || true</code>, so a file grep could not read was silently skipped, and an unquoted file list split <code>my app.py</code> into <code>my</code> and <code>app.py</code>. They now search through one helper, <code>baseline_search</code> in <code>tools/checks/_lib.sh</code>, which passes each file name whole, searches in batches so a large repository does not exceed the command-line limit, and makes the check <strong>inconclusive</strong> when grep fails. A tracked file missing from the work tree (deleted but not committed, or a broken symlink) is searched as staged in git's index, as the secret checks do; 0.7.4 skipped it silently. File lists are read with non-ASCII names unescaped: git's default turned <code>café.yaml</code> into a name that matched no file, so it was skipped too (in every check that reads a file list, also in 0.7.4). Where a search only lists things for the reader (<code>chk-authorization-enforced</code>'s denial rules), the result stands and the output says the list could not be made. <code>chk-ai-inventory-present</code> and <code>chk-model-registry-versioned</code> also read their inventory and registry whole, and are inconclusive, not failed, when one cannot be read (the latter no longer needs bash 4, which macOS does not ship). <code>chk-prompts-version-controlled</code> is inconclusive when <code>ai-inventory.json</code> cannot be read.
+</li></ul>
+<p>Added:</p>
+<ul><li>
+<strong>ADOPTING.md: when your infrastructure is built by scripts.</strong> The three infrastructure checks read only declarative files. With none, they are inconclusive; with some (a Dockerfile, a deploying workflow) they can pass on those alone while the scripts go unread. The note says what evidence to give in either case: an implementation statement with an attestation, or a dated export of the deployed state under <code>evidence/</code>.
+</li><li>
+<strong><code>release</code> in <code>.well-known/baseline.json</code></strong>, so tooling can see the published release without reading <code>/VERSION</code>. The self-test now checks that it, the validator version and <code>last_verified</code> agree with <code>VERSION</code>, the validator and <code>catalog/upstream.json</code>. (<code>last_verified</code> is the date the upstream standards were last checked, monthly. It was not stale, as an earlier note supposed: the next check is due by 2027-01-11.)
+</li><li>
+<strong>Self-test gate 13</strong> runs eleven cases across eight of those checks, with spaces (and in one case non-ASCII letters) in every file name: once normally, and once with a grep that fails whenever it reads a file. The second run must be inconclusive (or, for a listing, keep its answer and say so). The gate also requires that this repository's own files do not look like AI client code: the first draft of the gate wrote an AI client call into the self-test, and three AI checks on the Foundation's own record turned from inconclusive to failed. Its fixtures are now assembled at run time. (<code>chk-guardrail-logging-configured</code> is not in the gate: it is inconclusive on the gate's test repositories either way. It uses the same helper.) It also checks that a file deleted from the work tree is still searched, and that this repository's own files pass its own secret checks: a draft of this release put a JavaScript line in the self-test that the secret check read as a token.
+</li><li>
+<strong>Gate 12 gains 25 cases</strong> (patterns, passwords that contain pattern syntax, and each web page case above). The secret-scanner mutations rise from 37 to 58: all 37 kept, 21 added. (A draft of this release dropped five of the existing ones by accident; the second review caught it.)
+</li><li>
+<strong>GitHub Releases are published by a workflow</strong> (<code>.github/workflows/release.yml</code>) after a successful deploy, with notes from <code>.github/releases/vX.Y.Z.md</code>.
+</li></ul>
+<p>Results can move for adopters. Two false alarms disappear. A check whose search fails is now inconclusive. The four AI checks now see AI code in a file whose name has a space, and may report a finding they did not report before. <code>tools/baseline-diff.py</code> shows what moved.</p>
+<p>Changed: validator 0.6.2 (the report change above). <code>examples/</code> is still the 0.6.0 sample run and says so in its header; its §1 shows the older wording.</p>
+<p>Deferred, with reasons:</p>
+<ul><li>
+<strong>The validator does not yet check Protocol §3.6</strong> (a role-only attester must point to a signatory record). Telling a role from a name in free text is guesswork; it needs a structured field, which is a Protocol change. It goes with the next one, alongside the attestation <code>supersedes</code> field.
+</li><li>
+<strong><code>chk-ai-keys-not-in-source</code> lists BL-IA-02, but the crosswalk does not map it there.</strong> Settling it changes the crosswalk, so it goes with crosswalk 0.3.0 and the two new controls the adopter proposed.
+</li></ul>
+<h2 id="0-7-4-2026-12-14">[0.7.4] — 2026-12-14<a class="anchor" href="#0-7-4-2026-12-14" aria-label="Link to this section">#</a></h2>
+<p><strong>An independent review of 0.7.2 and 0.7.3 found that several of their claims were wrong, and that the self-test they relied on was weaker than it said.</strong> The reviewer was a separate AI agent with no access to how the work was done, asked to find what was false rather than confirm what was true. The fixes were then reviewed the same way, three times, by fresh reviewers. Each blocked the draft in front of it. The second found that four of the draft's claims were overstated in the very way the first review had objected to, and that the self-test missed 18 of 20 real breakages it tried. The third found 17 of 18 more, mostly through gaps in how the self-test ran the gates. The fourth found no way for a bad bundle to reach the site, but found five more untested breakages, more detector cases and five false claims, and its check of the fixes found two more of each. Those four rounds are folded in here; the later reviews of this release are described below. The maintainer has asked for a review like this before any change is proposed for merge. That is a practice he follows, not something the repository enforces.</p>
+<p>The lesson is the one this project asks of others: a claim of completeness about a check was wrong each time it was made. What follows names what is tested, and the self-test's coverage is stated as a list of breakages it catches, not as an assurance that none remain.</p>
+<p>What was claimed, and was not so:</p>
+<ul><li>
+<strong>"Both jobs refuse any ref but <code>main</code> themselves, whatever the settings page says"</strong> (0.7.2). A branch runs its own copy of the workflow, so a check written in the workflow can be edited away by whoever writes the branch. The control is the environment's branch rule in GitHub settings. The workflow's conditions stop accidents only. The workflow, DEPLOY.md and the self-test now say so.
+</li><li>
+<strong>"Every new check was mutation-tested — eleven deliberate breakages, eleven caught"</strong> (0.7.2). This was true of those eleven, and it was read as more. Most of the self-test's checks confirmed that some text was present, not that the gate did anything. The first three reviews found 44 ways to break a gate and keep the self-test green (9, then 18, then 17), and the fourth found more.
+</li><li>
+<strong>"Byte-for-byte"</strong> (0.7.2, 0.7.3). The verifier compared 6 of the site's 114 files.
+</li><li>
+<strong>Preflight could be walked past.</strong>
+<ul><li>
+It judged only the first credential-shaped string on a line, so a redacted example hid a real credential after it. Minified files are one line long.
+</li><li>
+It ignored symbolic links.
+</li><li>
+It did not know Stripe or Google API keys, <code>.git-credentials</code>, a credential written as JSON (<code>"password": "…"</code>) or as an env file line (<code>PASSWORD=…</code>), or UTF-16 text.
+</li><li>
+It excused any match that contained <code>&lt;redacted&gt;</code> anywhere.
+</li><li>
+Its version check passed when a version was missing.
+</li></ul>
+</li><li>
+<strong>The self-test missed two ways to trigger the deploy:</strong> <code>pull_request_target</code>, and the flow-style <code>on: [push, pull_request_target]</code>.
+</li><li>
+<strong><code>chk-iac-present</code> passed on a deploy tool that was only mentioned.</strong> That covered a step name, an <code>echo</code>, a comment, a heredoc that is only data, a job or step switched off by an <code>if:</code> (written in any order, with a quoted key, or as an expression that is never true), shell logic that never reaches the command, a <code>--dry-run</code>, and a target that is this machine. Two rewrites of its detector in this release still passed some of these; the reviews found them. The check's definition did not mention the deploy-pipeline rule it had applied since 0.7.3.
+</li></ul>
+<p>Changed:</p>
+<ul><li>
+<strong><code>tools/preflight-deploy.py</code>:</strong>
+<ul><li>
+judges every match on a line;
+</li><li>
+refuses symbolic links, files named <code>.env*</code> or <code>wp-config.php</code>, and files that begin with a compressed-archive signature — compressed data that does not begin a file (a zip appended to an image, a raw zlib stream, WOFF2) is not detected;
+</li><li>
+reads UTF-16 of either byte order by its byte-order mark;
+</li><li>
+adds the missing credential shapes and file names, and matches a credential key with a prefix or suffix (<code>DB_PASSWORD=</code>, <code>client_secret:</code>, <code>AWS_SECRET_ACCESS_KEY=</code>) — values shorter than 12 characters or containing spaces are still not caught;
+</li><li>
+lets a published example or redaction marker excuse a match only if, with it removed, what remains no longer looks like a credential;
+</li><li>
+fails when any version string is missing.
+<p>It states what it still cannot see: text compressed inside another format (a PNG text chunk, a PDF stream), and other encodings.</p>
+</li></ul>
+</li><li>
+<strong><code>tools/verify-deployment.py</code>:</strong>
+<ul><li>
+compares <strong>every file in the bundle</strong> byte for byte with the live site. The one exception is <code>.htaccess</code>, which Apache never serves.
+</li><li>
+probes every file git tracks under <code>tools/</code> and <code>.github/</code>, counts only HTTP 403, 404 or 410 as absent, and fails if it cannot list them. <code>CNAME</code>, <code>.nojekyll</code> and <code>.gitignore</code> are probed too.
+<p>It does not list the server. A file left there by an older release, and no longer in the bundle, is still not seen.</p>
+</li></ul>
+</li><li>
+<strong><code>.github/workflows/deploy.yml</code>:</strong>
+<ul><li>
+refuses to publish unless the commit is still the head of <code>main</code>, so re-running an old deploy cannot put old code back over new;
+</li><li>
+searches the bundle for the deploy password itself before sending anything, and treats a search that could not run as a failure;
+</li><li>
+rejects a credential containing a line break;
+</li><li>
+keeps every <code>${{ }}</code> expression out of its scripts, so what runs on GitHub is what the self-test runs.
+</li></ul>
+</li><li>
+<strong><code>tools/build-site-bundle.sh</code>:</strong>
+<ul><li>
+ships the files git tracks, read from the working tree (in CI, a clean checkout of the commit);
+</li><li>
+refuses to build when a tracked file is missing, when the folder is not a git checkout, or when the repository contains a submodule;
+</li><li>
+excludes <code>tools/</code> only at the top level;
+</li><li>
+resolves its output path before changing directory, and refuses one inside the repository or containing it. A relative path used to resolve against the repository, so <code>build-site-bundle.sh catalog</code> deleted <code>catalog/</code>.
+</li></ul>
+</li><li>
+<strong><code>tools/checks/_deploy_detect.py</code></strong> (new) is deliberately narrow, and each narrowing errs toward "does not count", which the check reports as inconclusive:
+<ul><li>
+Only GitHub Actions workflows are read, only those with a push trigger, and only those directly in <code>.github/workflows/</code> (GitHub ignores subfolders). Branch filters are not evaluated, so a push trigger that matches no branch still counts — a stated gap. A job that needs a switched-off job is switched off; a step whose shell, or whose job's or workflow's default shell, is not bash or sh does not count. A job's matrix is not expanded, so a job with an empty matrix still counts — a stated gap. Other CI systems' pipelines are listed but no longer counted, because their conditions are not parsed. This is a change: before 0.7.4 a GitLab or Jenkins file passed if a deploy command appeared anywhere in it.
+</li><li>
+A job or step with an <code>if:</code> counts only when the condition is a recognised branch or event test, <code>success()</code> or <code>always()</code>.
+</li><li>
+Only commands at the top level of a step's script count: not inside an <code>if</code>, loop, <code>case</code> or function, not after <code>exit</code>, not behind <code>true ||</code> or <code>false &amp;&amp;</code>, including across a line break.
+</li><li>
+Deploy tools are recognised in their plain forms. Global options before the subcommand, wrappers such as <code>npx</code>, and <code>lftp -e</code>/<code>-f</code> are not, and are listed in its docstring.
+<p><code>iac_present.sh</code> uses it, passes filenames intact, and is inconclusive — never a pass — without Python. The check's definition and its output now state the rule and point to attestation for a deploy it cannot see.</p>
+</li></ul>
+</li><li>
+<strong><code>tools/selftest_deploy.py</code></strong> now runs the gates instead of reading them:
+<ul><li>
+It extracts each gate step's own shell from the workflow and runs it with GitHub's shell flags and standard environment variables, under both events that can start the workflow. Stand-ins for <code>git</code>, <code>grep</code> and preflight refuse any call but the reviewed one; the <code>lftp</code> stand-in accepts only a single <code>-c</code> script, whose commands are checked one by one. Each gate is run against inputs it must accept and inputs it must refuse. What it cannot reproduce is GitHub itself: the runner image, and the environment's branch rule.
+</li><li>
+It requires each lftp session to run exactly the reviewed commands.
+</li><li>
+It requires the publish and validating jobs' steps in an exact order, with no step switched off.
+</li><li>
+It requires each gate to receive exactly the secret or output it was reviewed with.
+</li><li>
+It requires the lftp settings to be exactly the reviewed set.
+</li><li>
+It plants every credential shape, file name, encoding and version fault preflight claims to catch.
+</li><li>
+It drives the verifier against a fake site that serves the toolkit, drops files and alters files of each type, and once over real HTTP against a local server.
+</li><li>
+It confirms the bundle digest changes when one byte or one file name does.
+</li><li>
+It builds from scratch copies to prove the builder's rules.
+</li></ul>
+</li><li>
+<strong><code>tools/selftest_mutations.py</code></strong> (new) breaks one protection at a time in a scratch copy — 91 of them, every one the reviews found included, except one that turned out not to break anything (giving the target check's <code>site</code> lookup a default still stops the step one line later, where the field is read directly). The self-test must report a failure on each; a crash does not count as noticing. It runs as part of <code>tools/selftest.sh</code>. Passing shows the self-test catches these breakages, not that no other breakage exists.
+</li><li>
+<strong>Self-test gate 11</strong> now holds five real deploys and thirty-eight near-misses, every one from the reviews included.
+</li><li>
+<strong>Self-test step 1</strong> now parses JSON in hidden folders too; <code>.well-known/</code> had been skipped.
+</li><li>
+<strong>DEPLOY.md:</strong>
+<ul><li>
+stale lines corrected: the toolkit is not served from the site, and validation runs on pull requests and pushes to <code>main</code>, not on every push;
+</li><li>
+three limits recorded: the required check — the workflow, <code>tools/selftest.sh</code> and the self-tests — is defined by the pull request it judges; the validator runs over this repository with <code>--fail-on never</code>; and the head-of-<code>main</code> check reads the repository without a token, so it works only while the repository is public.
+</li></ul>
+</li><li>
+<strong>README</strong> links to <code>tools/</code> now point to GitHub, since the site does not serve that folder.
+</li></ul>
+<p><strong>Fixed — <code>chk-no-secrets-in-repo</code> could not fail.</strong> Its pattern begins with <code>-----BEGIN</code>, which grep read as an option: grep exited with an error on every file, the check discarded the error, and it reported a pass whatever the repository held. It has very likely done so since it was written, for this project and for every adopter. BL-IA-02 was reported as satisfied on that basis. Found by the independent review of this release.</p>
+<p><strong>Rebuilt — both secret checks are now one scanner, <code>tools/checks/_secret_scan.py</code>.</strong> Three further reviews of grep-based fixes kept finding ways the checks passed without looking: an unreadable or empty file list; a placeholder word anywhere on a line excusing a real key; a merge conflict hiding a file; one line in <code>.gitattributes</code> (<code>* binary</code>) making git skip every file; a colour setting breaking the output. Patching pattern by pattern was not converging, so the maintainer chose to rebuild. The scanner:</p>
+<ul><li>
+reads the staged content of every tracked file itself (<code>git cat-file</code>, with replace objects off), so a file deleted or cleaned in the work tree is still searched, unusual file names are handled, and neither <code>.gitattributes</code> nor <code>git replace</code> can hide a file. It decides what is binary itself, and reads UTF-16 and UTF-32 with a byte-order mark;
+</li><li>
+searches the whole repository from its top level, wherever it is started;
+</li><li>
+reports <strong>inconclusive</strong>, never a pass, when git cannot list or read the files, when a merge is unresolved, or when nothing in scope could be searched;
+</li><li>
+judges each value, not each line: a placeholder excuses only itself, and a credential-named variable counts only when its value looks like a credential rather than a word, path, constant or template reference. In source code only quoted values count, because an unquoted value there is code; in configuration, <code>.env</code> and shell files they count too;
+</li><li>
+never prints a credential it finds, only file, line, kind and the first four characters;
+</li><li>
+finds more: private key headers of every type and case, including PKCS#8, encrypted and PGP (<code>PRIVATE KEY BLOCK</code>); AWS, GitHub, Slack and Stripe tokens; OpenAI's current <code>sk-proj-</code> and <code>sk-svcacct-</code> keys; and credentials in JSON, YAML and <code>.env</code> form, with prefixed names (<code>DB_PASSWORD</code>, <code>"client_secret":</code>, <code>openAiApiKey</code>). Run over 12,551 text files of Python's standard library, installed packages and documentation, it reports seven matches, each a literal credential-shaped string: RFC example tokens, an example password and a key-header constant. Pathological lines that took the grep and regex versions tens of seconds take milliseconds.
+</li></ul>
+<p>Exactly what each check matches, and what it does not search, is stated once, in its definition under <code>checks/</code>; the statements point there. Not searched or not matched, in short: binary, empty and untracked files, submodules, history, values containing whitespace, names with a further suffix (<code>DB_PASSWORD_PROD</code>), credentials inside URLs, other providers' token shapes, and lock, sum, minified and map files, <code>attestations/</code>, <code>evidence/</code> and declared output paths. Preflight, which guards the site, uses its own patterns, tuned so that a false alarm is the cheaper mistake; neither set contains the other.</p>
+<p><strong>Self-test gate 12</strong> plants 56 secrets in scratch repositories: in nested, hidden, test and config paths; in JSON, YAML, INI, <code>.env</code>, UTF-16 and UTF-32 files; past the first line, past 8 KB and at the end of a 1.4 MB file; in a file deleted from the work tree, a staged-only change, and behind <code>.gitattributes</code>, <code>git replace</code> and colour settings; and when the check is started from a subdirectory. It requires each to fail, give the right file and line, and print no more than four characters of the value. It requires a pass with exact counts on clean repositories, placeholders and a corpus of ordinary code that looks a little like credentials; an inconclusive result whenever git cannot list or read the files, nothing is in scope, or a merge is unresolved; and that reports mask values while keeping the text around them. <strong><code>tools/selftest_secret_mutations.py</code></strong> (new) then breaks the scanner 37 ways, each in a scratch copy, and requires gate 12 to notice every one. Every other check was run with a grep that logs search errors, on this repository and on a sample one: none occurred.</p>
+<p>Adopters should re-run the validator. A secret these checks should have found may be in your repository.</p>
+<p><strong>Fixed — reports could carry a found credential unmasked, and masked ordinary prose.</strong> The validator (now <strong>0.6.1</strong>) masks with the scanner's own rules, in a report mode that treats check output as prose: a value assigned to a credential name is masked even when text follows it, and from eight characters. Overlapping matches are merged before anything is replaced, so no surrounding text is lost. A value assigned to <code>ANTHROPIC_API_KEY</code> or <code>DB_PASSWORD</code> used to pass into reports unmasked, while ordinary prose that set a password or token name to a plain phrase, and file paths with such a name before a colon, were mangled. A redacted private key is now written as <code>&lt;redacted private key&gt;</code>: it used to be a key header followed by <code>&lt;redacted&gt;</code>, which the secret checks and preflight then matched in any report that quoted it. Preflight's allowance for that string never worked, because the matched header does not include the marker. The published examples are 0.6.0 output; only the maintainer's name in them has been replaced (see below).</p>
+<p><strong>Changed — the deploy self-test builds its fake credentials at run time.</strong> Once fixed, the secret check failed on this repository's own test fixtures: a private key header, a token and fake passwords written out in <code>tools/selftest_deploy.py</code>. They, and the fake AWS key and FTP password beside them, are now assembled when the test runs, as <code>tools/selftest_deviations.py</code> already did, and produce exactly the same values, so the deploy tests test the same things. The deploy self-test also plants a PGP key block now. No path was excluded from either check to make it pass. <strong>ADOPTING §8b</strong> now offers this as one of two honest ways out of a test fixture failing a check; it used to say only "record a deviation".</p>
+<p><strong>Changed — <code>AI-USE.md</code> 1.1.</strong> Version 1.0 barred a model from writing implementation statements or exclusion reasons. 1.1 allows them to be drafted with AI assistance; the maintainer checks each against the evidence and adopts the final wording, and answers for it. A model still never decides a result, is told a password or merges to <code>main</code>. The reason: a baseline that needs a security specialist to write every sentence cannot be followed by most of the organizations it is for. 1.1 also declares what 1.0 left out: Claude works as an agent that commits and pushes to working branches, through a GitHub connection the maintainer set up, and separate Claude agents review changes before merge, which is the maintainer's practice rather than something the repository enforces. "Reviewed before it is committed" is now "approved before it is merged to <code>main</code>", which is what happens. The attestations and statements that cited version 1.0 are renewed.</p>
+<p><strong>Withdrawn — the <code>chk-ai-keys-not-in-source</code> deviation</strong> declared on 2026-12-11. The check passes: the tests build their fake keys at run time, and the published examples carry only redacted copies.</p>
+<p><strong>Statements corrected.</strong> BL-CM-01, BL-IA-02, BL-AI-03 and the <code>chk-iac-present</code> attestation no longer claim that the workflow enforces the main-only rule itself, that a deviation stands, or that the validator's findings gate a deploy. They name the by-hand fallback and point to where the credential scans' limits are stated. BL-IA-02 names the one credential the system holds and the others involved in operating it. BL-SC-02 is no longer excluded: the system holds one non-public value, the FTP deploy password, so an assessor could fairly dispute the exclusion, and by the project's own rule a contestable exclusion stays in scope. It is now implemented by inheritance from GitHub, which encrypts the secret, and recorded as not tested, because nothing in the repository can verify that. BL-CP-01 and the restore-test attestation no longer say the site is deployed by hand. BL-AC-01 and the access-review attestation record a new review that covers Claude's GitHub App. DEPLOY.md no longer says preflight catches anything credential-shaped.</p>
+<p><strong>Changed — Protocol 0.1.2: an attester may be shown by role (§3.6).</strong> An attestation must still name the human who gives the answer, but a published record may show the role instead, where naming a private individual in public is not appropriate. The attestation says so, the organization keeps a non-public signatory record naming the human behind each one, and it discloses that record to an assessor or relying party on request. The human is still named and answerable; the name is not published. A role with no signatory record behind it is not an attestation. Optional: adopters who name their attesters change nothing.</p>
+<p><strong>Changed — the maintainer is no longer named in public files.</strong> The Foundation's attestations, <code>baseline-scope.json</code>, <code>AI-USE.md</code>, the registry record and the published examples show the Maintainer role under §3.6, saying so; the signatory record is kept privately. The scope's role no longer names a person, so reports and OSCAL output show the role alone. <code>DEPLOY.md</code>, the deploy workflow and a deploy test no longer name the hosting account's username, its home path or the other sites it hosts. Earlier releases and the repository's commit history still identify the maintainer and the hosting account; this release does not rewrite history.</p>
+<h2 id="0-7-3-2026-12-12">[0.7.3] — 2026-12-12<a class="anchor" href="#0-7-3-2026-12-12" aria-label="Link to this section">#</a></h2>
+<p><strong>Three implementation statements in the Foundation's own record said things that were not true, and one of them had been untrue since it was written.</strong> Found while bringing BL-CM-01 up to date after the first automated deploy.</p>
+<ul><li>
+<strong>BL-CM-02</strong> said the self-validation check must pass before a change can land and that the rules were enforced for administrators. Branch protection on <code>main</code> enforced neither: it blocked force pushes and deletion, and nothing else. <strong>BL-CM-01</strong> said every change lands through a pull request and that a failure blocks the merge — also unenforced. The maintainer chose to make the claims true rather than reword them: <code>main</code> now requires a pull request (no approvals, since there is one maintainer), requires the <code>validate</code> check to pass, and applies both to administrators.
+</li><li>
+<strong>BL-IA-02</strong> said the system holds no credential. Since 0.7.0 it holds one — the deploy's FTP password — and the statement now says so, with how it is scoped.
+</li><li>
+<strong>BL-CM-01</strong> now describes what it is actually about: the build and deploy are declared in source, and the three things still configured by hand (the FTP sub-account, the environment's branch rule, the secrets) are named rather than left out.
+</li></ul>
+<p><strong>BL-CM-02 was reported as "not tested", not as the exception its statement described.</strong> The branch-protection check needs GitHub's admin API, which the record is not generated with, so it was inconclusive and nothing stood in for it. The maintainer now attests the answer — <em>no</em>: <code>main</code> blocks direct pushes but requires no approving review, because there is one maintainer — so the record shows BL-CM-02 as the exception the statement says it is.</p>
+<p>Foundation record at 0.7.3: 26 controls — 10 satisfied, 6 exceptions, 0 accepted deviations, 9 not applicable, 1 not tested. BL-CM-01 moved from exception to satisfied (by the deterministic check, not by attestation); BL-CM-02 moved from not tested to exception.</p>
+<p>The maintainer's attestation for <code>chk-iac-present</code> changes from <em>no</em> to <em>yes</em>: its own closing condition was "declaring the build and deploy", and run #3 of the deploy workflow did that end to end on 2026-12-12.</p>
+<p><strong><code>chk-iac-present</code> now recognises an lftp reverse mirror as a deploy.</strong> Its rule has always been that a CI job which demonstrably deploys counts, verified by content; its list of deploy commands simply did not include lftp, so it reported this repository's deploy as "none of them deploys anything", which was false. This check was once widened to improve this project's own score and passed on web server rules (introduced in 0.5.0, reverted in 0.6.0), so the change is held by a new self-test gate: five fixture repositories — one real deploy and four near-misses (lftp installed but unused, a mirror in a comment, tests only, <code>mirror</code> without lftp). Both directions were mutation-tested: reverting the detector fails the real deploy; widening it to "lftp alone" fails two near-misses. The change makes BL-CM-01 satisfied by a deterministic check rather than by attestation — which is why it is called out here.</p>
+<p>Also: the deploy's credential check names the secret to create (<code>CPANEL_FTP_HOST</code>), not the variable it is read into (<code>FTP_HOST</code>); and <code>/VERSION</code> is served as <code>text/plain</code> instead of downloading, via a <code>&lt;Files&gt;</code> rule in <code>.htaccess</code>.</p>
+<h2 id="0-7-2-2026-12-12">[0.7.2] — 2026-12-12<a class="anchor" href="#0-7-2-2026-12-12" aria-label="Link to this section">#</a></h2>
+<p><strong>An independent review of the deploy before its first real run found two blockers, two security gaps and two more fail-open paths.</strong> None had published anything — no run has reached the upload yet — but every one would have, or would have failed only by luck.</p>
+<p>Blockers — the deploy could not have worked:</p>
+<ul><li>
+<strong><code>ftps://</code> is implicit FTPS on port 990, which cPanel does not support.</strong> It is now <code>ftp://</code> with <code>ftp:ssl-force true</code>: explicit AUTH TLS on port 21, still refusing plaintext, still encrypting the data channel, still verifying the certificate.
+</li><li>
+<strong>The <code>production</code> environment already existed, with no branch restriction.</strong> GitHub creates an environment automatically the first time a workflow names it, so the 0.7.0 run made one. The setup instructions said to create it. Both jobs now also refuse any ref but <code>main</code> themselves, so a manual dispatch from a branch cannot publish that branch, whatever the settings page says.
+</li></ul>
+<p>Security:</p>
+<ul><li>
+<strong>Unpinned PyPI packages ran in the job that held the password.</strong> Validation installs compliance-trestle and its dependency tree; any of those runs code on its machine, and the FTP password arrived in a later step on the same machine. The workflow is now two jobs on two machines. Only the second holds the credential, and it runs nothing from a package registry. It rebuilds the bundle and refuses to publish unless the digest matches the one the first job approved — confirmed deterministic across builds.
+</li><li>
+<strong>Nothing checked the FTP account was pointed at the right directory</strong>, and cPanel's default for a new FTP account is a folder under <code>public_html</code> — on this hosting account, a different live site. The publish job now reads <code>.well-known/baseline.json</code> through the account and refuses to write unless it names Baseline Foundation and this site.
+</li><li>
+No checkout leaves the job token in <code>.git/config</code>; <code>self-validate</code> declares read-only permissions instead of inheriting the repository default.
+</li></ul>
+<p>Fail-open paths, the class this project treats as most serious:</p>
+<ul><li>
+<strong>Preflight scanned only an allowlist of text extensions.</strong> A credential in a <code>.php</code>, <code>.xml</code> or <code>.ini</code> file — anything nobody listed — shipped unread. Demonstrated: the old preflight passed a <code>.php</code> containing an AWS-key-shaped string. It now scans every file, and refuses any file named like a key (<code>.pem</code>, <code>.key</code>, <code>.env</code>, <code>id_rsa</code>…) outright.
+</li><li>
+<strong>The verifier counted "could not reach it" as "confirmed absent"</strong> for the paths that must not be served. A timeout is not evidence a file is gone; it is now a failure.
+</li></ul>
+<p><code>tools/selftest_deploy.py</code> grows from 10 checks to 20, including a fake-site test of the verifier with a positive control. Gate 10 now checks the shell per job rather than per file, since one defaults block would otherwise vouch for a second job without one. Every new check was mutation-tested — eleven deliberate breakages, eleven caught.</p>
+<p>Not tested here: the two lftp commands. Installing lftp in the review sandbox was blocked, so their syntax is checked but not exercised. If either is wrong, the step fails before anything is written.</p>
+<h2 id="0-7-1-2026-12-12">[0.7.1] — 2026-12-12<a class="anchor" href="#0-7-1-2026-12-12" aria-label="Link to this section">#</a></h2>
+<p><strong>0.7.0 said the site deploys itself. On its first run it did not, and the way it failed was worse than the failure.</strong> The preflight step was written as</p>
+<pre><code>python3 tools/preflight-deploy.py "$RUNNER_TEMP/site" | tee -a "$GITHUB_OUTPUT"</code></pre>
+<p>GitHub's implicit shell on Linux is <code>bash -e</code>, which does <strong>not</strong> set <code>pipefail</code>. In a pipeline, the step's exit status is the last command's — <code>tee</code>'s — which is always 0. So a preflight that <em>failed</em> would have been reported as passed and the upload would have gone ahead. That is a false pass in the one gate whose entire purpose is to stop a bad bundle reaching the web root, and a gate that can silently report success is worse than no gate, because it is trusted.</p>
+<p>The run that exposed it failed for an unrelated reason: <code>tee -a "$GITHUB_OUTPUT"</code> appended every line of preflight's output, including the human-readable <code>preflight ok: 113 files, tree digest d50ae4fb…</code>, which is not <code>KEY=value</code>, so GitHub rejected the output file. The preflight itself had passed. Had its output happened to be key-value only, the defect would have stayed hidden until the first genuinely bad bundle — and then published it.</p>
+<ul><li>
+<strong>Every job that runs a shell command now names its shell</strong> (<code>shell: bash</code> at the job's defaults), which gets <code>bash -eo pipefail</code>. All three workflows.
+</li><li>
+<strong>The preflight step reads its one output deliberately</strong> rather than piping the whole stream into <code>$GITHUB_OUTPUT</code>, and fails if <code>BUNDLE_DIGEST</code> is absent rather than publishing with an empty digest in the record.
+</li><li>
+<strong><code>tools/selftest_deploy.py</code> gate 10</strong> fails the build if any workflow runs commands without naming bash. Checking for the declaration is exact; hunting for unguarded pipes by pattern is not.
+</li></ul>
+<p>Nothing was published during the failed run, which is what the design intended: a preflight failure means nothing was uploaded and the live site is untouched.</p>
+<h2 id="0-7-0-2026-12-12">[0.7.0] — 2026-12-12<a class="anchor" href="#0-7-0-2026-12-12" aria-label="Link to this section">#</a></h2>
+<p><strong>The site deploys itself.</strong> A push to <code>main</code> publishes thebaselinefoundation.org, with nobody in the loop — so the gates are the loop. <code>.github/workflows/deploy.yml</code> plus <code>tools/build-site-bundle.sh</code>, <code>tools/preflight-deploy.py</code> and <code>tools/verify-deployment.py</code>.</p>
+<p>The security design matters more than the automation:</p>
+<ul><li>
+<strong>The credential is a cPanel FTP sub-account scoped to the one document root</strong>, not the cPanel account password. That password controls ten domains, their mail and their databases; putting it in CI would mean a single leaked secret costs all of that, to publish a static site. Scope the claim to what you can defend, applied to our own credential.
+</li><li>
+<strong>It lives in a GitHub Environment restricted to <code>main</code></strong>, not in repository secrets, and the workflow never runs on <code>pull_request</code> — the usual way a secret leaves a repository.
+</li><li>
+<strong>No third-party action touches it.</strong> The upload is lftp over FTPS with <code>ssl-force</code>, <code>ssl-protect-data</code> and <code>verify-certificate</code> all on, so a silent downgrade to plaintext is a hard failure rather than a quiet one. The password reaches lftp through <code>LFTP_PASSWORD</code> and never appears in a command line or the process table. Actions that do run are pinned to commit SHAs, because a tag can be moved.
+</li></ul>
+<p><strong>Every workflow's actions are pinned, not just the deploy's.</strong> <code>actions/checkout</code>, <code>actions/setup-python</code> and <code>actions/upload-artifact</code> now carry full commit SHAs in all three workflows. Self-validation decides whether this repository's own record is honest, so an action that changes silently underneath it matters as much as one in the deploy. <code>tools/selftest_deploy.py</code> gate 9 fails the build if any workflow goes back to a movable tag; Dependabot still proposes the bumps, so the pin moves in a commit someone read.</p>
+<p><strong><code>self-validate</code> no longer runs on a push to every branch.</strong> Work reaches <code>main</code> through a pull request, and the <code>pull_request</code> trigger already validates it there, once, against the finished branch. Running on every push meant a branch assembled over several commits reported a failure for each half-finished state — which teaches the maintainer to ignore the mail. A failure should be rare enough to be worth reading.</p>
+<p><strong>Preflight refuses to publish a bundle that is wrong</strong> — anything credential-shaped, a missing <code>.htaccess</code> or entry point, an included <code>tools/</code> or <code>.github/</code>, disagreeing version strings. No warning level: a gate that can be ignored is not a gate. A credential published to a public web root cannot be unpublished, because it has already been fetched.</p>
+<p><strong>The live site is verified after publishing.</strong> Files are fetched back and compared byte-for-byte with what was sent, media types are checked so a missing <code>.htaccess</code> is caught, and <code>tools/</code> is confirmed absent. A deploy that reports success because the upload did not error has checked the transport, not the result.</p>
+<p><strong>Added — self-test gate 9 proves the gates work.</strong> It plants a credential-shaped string in a bundle and fails if preflight accepts it; plants <code>tools/</code> and fails if preflight accepts that; and fails if the workflow ever gains a <code>pull_request</code> trigger, loses its SHA pins, asks for write permission or stops verifying. A gate nobody tests is a gate nobody knows the state of.</p>
+<p><strong>Fixed — the published examples carried unredacted fixture strings.</strong> <code>examples/example-artifact.json</code> and <code>examples/example-report.md</code> were generated before redaction existed in 0.4.0 and were never regenerated, so the live site was serving the raw credential-shaped test fixtures. Harmless in themselves — invented, never issued — but it is the exact class of thing the record should not contain, and <strong>the new preflight gate caught it on its first run</strong>, before it had ever guarded a deploy. Regenerated at validator 0.6.0, with the OSCAL examples alongside them.</p>
+<h2 id="0-6-1-2026-12-11">[0.6.1] — 2026-12-11<a class="anchor" href="#0-6-1-2026-12-11" aria-label="Link to this section">#</a></h2>
+<p><strong><code>chk-branch-protection</code> could not tell "unprotected" from "unreadable".</strong> Reading the protection settings needs admin scope, which a CI token does not have, so a protected branch and an unprotected one produced the same failure. The branch object itself is readable without admin scope and says whether the branch is protected at all, so the check now distinguishes the two and says what closing it would cost: an admin-scoped token in the assessment environment is a long-lived credential with rights over the repository, and an attestation is the better trade.</p>
+<p><strong><code>ADOPTING.md</code> taught the tooling and not the work.</strong> It never mentioned <code>output_paths</code>, <code>not_applicable</code> or out-of-band attestations, so an adopter following it would arrive at a first run full of untested controls with no idea that most of them were scope work rather than a tooling gap. It now says where the numbers actually move — justified exclusions, declaring what checks need, answering judgment controls honestly — and warns against the fourth move, which is widening a check until it passes. Two were widened that way in 0.5.0 and both were false passes.</p>
+<p><strong>Registry schema is 0.2.0, and says so.</strong> The summary shape changed incompatibly in 0.5.0 — seven counts that reconcile, where <code>not_tested</code> had folded three outcomes together and accepted deviations were not counted at all — but <code>registry_version</code> stayed at 0.1.0. A consumer written against the old shape under-reports what was left untested.</p>
+<p><strong><code>.well-known/baseline.json</code> now publishes</strong> the attestation schema, both attestation examples, <code>AI-USE.md</code> and this project's own scope file. They existed and were unreachable from the machine-readable entry point, which is the only thing an adopter's tooling reads.</p>
+<h2 id="0-6-0-2026-12-11">[0.6.0] — 2026-12-11<a class="anchor" href="#0-6-0-2026-12-11" aria-label="Link to this section">#</a></h2>
+<p>Protocol 0.1.1 · crosswalk 0.2.0 · validator 0.6.0.</p>
+<p><strong>Two of the fixes in 0.5.0 were themselves false passes, and both were introduced while improving this project's own score.</strong> That is worth stating plainly rather than burying: the widening looked like a defensible generalisation at the time, it raised the Foundation's satisfied count, and nobody would have caught it from the inside. An external run did, the same day. The Foundation's own record drops from 10 satisfied to 8 as a result, and the two controls concerned are now undetermined, which is what they always were.</p>
+<p><strong>Fixed — <code>chk-iac-present</code> accepted <code>.htaccess</code> as a baseline configuration.</strong> A repository passed BL-CM-01 on five files of web access rules, which declare what a server permits on a path and nothing about how the system or the account hosting it is provisioned. Also reverted: any CI workflow counting as configuration. A pipeline now counts only where it <strong>demonstrably deploys</strong>, verified by what the file does — <code>terraform apply</code>, <code>kubectl apply</code>, <code>aws s3 sync</code>, <code>docker push</code> and the like — not by living in <code>.github/workflows/</code>. When web server rules are present the check says explicitly that they are not evidence for this control, and where they might be evidence instead.</p>
+<p><strong>Fixed — <code>chk-dependency-scan</code> read "no lockfile" as "no dependencies".</strong> A repository passed BL-RA-01 while loading five libraries from public CDNs, one pinned to a GitHub branch, none carrying Subresource Integrity hashes. An absence of a manifest is not an absence of components — the same mistake the not-applicable rule was written to stop, three sections further down the same release. Before concluding there is nothing to scan, the check now looks for remotely loaded scripts and stylesheets, vendored minified libraries, native project files and submodules, and reports inconclusive with the list and an SRI count when it finds any. Inconclusive rather than failing, because the detection is heuristic and a scan may exist outside the repository.</p>
+<p><strong>Fixed — <code>chk-least-functionality</code> searched files that could not contain the problem.</strong> It matched any <code>.yaml</code> in the repository, so it would scan a test workflow for world-open ingress, find none, and pass. All three checks now share one definition of what counts as an infrastructure declaration, in <code>tools/checks/_lib.sh</code>, because they had drifted apart once already.</p>
+<p><strong>Fixed — <code>chk-model-registry-versioned</code> checked evaluation per model, not per use.</strong> An entry passed while citing evaluation data for one use and <code>"none recorded"</code> for another under the same model. A model evaluated for triage is not thereby evaluated for summarisation. Each listed use now needs its own evaluation reference.</p>
+<p><strong>Added — <code>out_of_band</code> on an attestation.</strong> Where a deterministic check cannot run in the assessment environment but the test was genuinely performed somewhere else, the attestation can now record why it could not run, when and where the evidence was collected, the procedure, and a digest of the captured output. The report then reads <em>"Examine — the test could not run here (reason), and was performed out of band: evidence collected &amp;lt;time&amp;gt; from &amp;lt;host&amp;gt;"</em> rather than leaving the control undetermined or implying it was tested in place. It remains an assertion, and the report says so: it rests on the named person having run it and on the stated conditions still holding. <code>examples/attestation-out-of-band.example.json</code> shows the shape.</p>
+<h2 id="0-5-0-2026-12-11">[0.5.0] — 2026-12-11<a class="anchor" href="#0-5-0-2026-12-11" aria-label="Link to this section">#</a></h2>
+<p>Protocol 0.1.1 · crosswalk 0.2.0 · validator 0.6.0.</p>
+<p>The Foundation's own published record went from 4 satisfied and 19 untested of 26, to <strong>10 satisfied, 5 exceptions, 1 accepted deviation, 8 justified exclusions and 2 untested</strong>. Nothing was hidden to achieve that. The work was: scoping out what genuinely does not apply and writing down why, answering the judgment controls honestly, and fixing two checks that were reporting an absence of files as an absence of configuration.</p>
+<p><strong>Added — <code>AI-USE.md</code>.</strong> Baseline publishes ten AI governance controls, so it now declares its own AI use: this repository is written with AI assistance, the assistance may not decide a control result, write an implementation statement or justify an exclusion, and authorship by a model transfers no responsibility. A project that asks others to declare how they use AI and does not declare its own is asking for a courtesy it will not extend.</p>
+<p><strong>Added — the Foundation's attestations are committed</strong>, not ignored. Ten of them, each naming a human, a date and what was examined. Four say <strong>no</strong>: multi-factor authentication is not enabled on the only account that can publish, backups have never been restore-tested, the incident response process has never been exercised, and no remediation window is defined. Those are now exceptions with owners and due dates in the record, which is a better document than one that called them untested. <code>.gitignore</code> no longer excludes <code>attestations/</code> or <code>evidence/endpoints.txt</code> for this repository, because an attestation that exists only on a maintainer's laptop is not evidence.</p>
+<p><strong>Fixed — the Registry merged "not applicable" with "not tested".</strong> The Protocol says those must never be conflated, and the Registry page conflated them, while dropping accepted deviations from the summary entirely so the counts did not add up to the control total. The entry now carries seven separate counts, <code>registry_entry.py</code> refuses to write an entry whose arithmetic does not reconcile, and the page explains what each one means and why a record showing its gaps is more credible than one without.</p>
+<p><strong>Fixed — two checks read an absence of files as a finding.</strong> <code>chk-iac-present</code> looked only for Terraform, Kubernetes and Docker, so a system built and deployed by a pipeline — with its configuration sitting in <code>.github/workflows/</code> all along — was reported as having no baseline configuration. It now recognises CI pipeline definitions and web server config. <code>chk-branch-protection</code> reported "no approving review required" identically whether protection was absent or merely incomplete; it now lists what protection exists, and says plainly that a single maintainer cannot satisfy the control alone.</p>
+<p><strong>Fixed — the OSCAL plan of action carried a field OSCAL does not have.</strong> <code>responsible-parties</code> is not valid on a <code>poam-item</code>; the owner now travels as namespaced properties with the role id and party uuid resolving against metadata. Caught by the validation gate, which is what it is for.</p>
+<h2 id="0-4-0-2026-12-11">[0.4.0] — 2026-12-11<a class="anchor" href="#0-4-0-2026-12-11" aria-label="Link to this section">#</a></h2>
+<p>Protocol 0.1.1 · crosswalk 0.2.0 · validator 0.6.0.</p>
+<p>Everything here came out of the first run against a real codebase that nobody had tuned for. The findings were almost all of one kind — a result that looked more definite than the evidence behind it — which is the failure mode this project exists to prevent, so they are fixed as defects rather than filed as improvements.</p>
+<p><strong>A check can no longer declare a control not applicable</strong> (Protocol §6.15, conformance clause 12). Two checks returned NOT APPLICABLE when they found no infrastructure or dataset files, and the report duly excluded the controls — for a system whose scope file carried implementation statements for both. A check that finds nothing has established that it found nothing; a system provisioned elsewhere looks identical from where it stands. Exit code 3 is retired: the validator records it as inconclusive, with a note saying where the claim belongs, and the self-test fails any check script that still uses it. Attestations answering "not applicable" are treated the same way.</p>
+<p><strong>Four checks that passed on a word now parse structure.</strong> They were matching keywords and reporting the match as evidence: a guardrail check that passed on weather-forecast files containing "blocked"; a prompt check that passed on status pages containing <code>system:</code>; an authorization check that passed on patch scripts mentioning authorization; a model-registry check that passed on field <em>names</em>, so <code>"evaluation": "none recorded"</code> satisfied it.</p>
+<ul><li>
+<code>chk-guardrail-logging-configured</code> reads the <code>guardrails</code> block of <code>ai-inventory.json</code>, requires a control point that exists, an action on violation, and a log sink the control point actually references.
+</li><li>
+<code>chk-prompts-version-controlled</code> requires prompt artifacts — tracked files whose purpose is to hold prompt text, or paths the AI inventory declares — and fails on empty ones.
+</li><li>
+<code>chk-model-registry-versioned</code> parses the registry and rejects placeholder values: <code>none</code>, <code>n/a</code>, <code>tbd</code>, <code>pending</code>, <code>not recorded</code> and the like are absences, not answers.
+</li><li>
+<code>chk-authorization-enforced</code> passes only on a policy artifact a policy engine evaluates (OPA, Casbin, Cerbos, Oso). With keyword matches alone it returns inconclusive <strong>and prints them with file and line</strong>, so a reviewer can settle in a minute what a pattern cannot settle at all.
+</li></ul>
+<p><strong>A check that cannot reach something says so.</strong> <code>chk-tls-minimum-version</code> tested reachability first; run without network egress it had been reporting an endpoint that refuses TLS 1.0/1.1 and completes 1.2/1.3 as a failed handshake. A false fail is the mirror of a false pass and damages the record the same way. Partial coverage is no longer a pass either. <code>chk-mfa-enforced</code> now detects a personal account rather than returning an indefinite inconclusive, and says what would close it.</p>
+<p><strong>Added — attestation where a test cannot run</strong> (Protocol §6.16, conformance clause 13). A deterministic check that comes back inconclusive can be answered by a signed attestation. The result is recorded as Examine/Interview, never as Test; the check's own output saying why it could not run stays in the record; and the report says at the point of the result that it rests on an assertion. This is what makes <code>chk-mfa-enforced</code> closable for an organization whose MFA is enforced at an identity provider no check can query.</p>
+<p><strong>Added — findings carry an owner.</strong> Every finding and every POA&amp;M item now resolves the <code>responsible_role</code> from the scope file through <code>roles</code> to a named party, instead of reporting <code>Owner: unassigned</code> beside a scope file that named someone for every control. The OSCAL POA&amp;M carries it as <code>responsible-parties</code> with the party resolved in metadata.</p>
+<p><strong>Added — the record no longer leaks what it reports</strong> (Protocol §6.17, conformance clause 14). A committed <code>report.md</code> quotes check output, including the credential-shaped strings a secret scanner matched, so committing it made the next run fail on the report itself. Credential-shaped values are now masked wherever check output is reproduced — file and line survive, the value does not — and <code>output_paths</code> in the scope file declares where Baseline's own output lives so source scanning skips it. Declared exclusions are printed in §1 of every report: an exclusion the reader cannot see is indistinguishable from a blind spot. Paths are still never inferred, only declared (§6.14 is unchanged).</p>
+<p><strong>Fixed — <code>baseline-diff.py</code> crashed on a deviated artifact.</strong> <code>SEVERITY_ORDER</code> predated <code>deviation-accepted</code>, so comparing two artifacts raised <code>ValueError</code> part way through. It now ranks an unknown status at the worst end and labels it as unrecognised, and a new self-test gate diffs an artifact in every status the validator can emit, plus one it cannot, so the two files cannot drift apart again.</p>
+<p><strong>Fixed — version strings disagreed.</strong> <code>VERSION</code> said 0.1.0 while the changelog said 0.3.1, which makes an artifact citing a validator version unreproducible by anyone else. A self-test gate now checks <code>VERSION</code>, the newest changelog entry, <code>.well-known/baseline.json</code>, <code>catalog/crosswalk.json</code> and the version block in <code>index.html</code> against each other.</p>
+<p><strong>Fixed — a copy without executable bits ran no checks at all.</strong> Check commands invoked their scripts directly, so they needed the executable bit set. Anyone who obtained Baseline as a zip — or through a filesystem that drops permission bits — got all sixteen deterministic checks back as inconclusive while the run still printed a tidy summary. That is the exact failure this project exists to catch, in its own distribution path. Every command now invokes the interpreter explicitly (<code>bash "$BASELINE_HOME/tools/checks/…"</code>), exit code 126 is reported with the reason rather than as a bare inconclusive, and a self-test gate rejects any check definition that shells out directly. Verified by stripping every executable bit from a copy and running it: sixteen of sixteen still execute.</p>
+<p><strong>Added — <code>schema/attestation.schema.json</code>.</strong> The example used <code>"answer": "yes"</code> with nothing anywhere stating the allowed answers. There are two, and the schema says why there are not three.</p>
+<p><strong>Changed — the repository moved</strong> to <code>baseline-foundation/baseline</code>, under its own GitHub organization. A specification published from an individual's account asks a reader to trust a person; one published from an organization asks them to trust a body that can take maintainers, outlive its founder and be audited.</p>
+<h2 id="0-3-1-2026-12-11">[0.3.1] — 2026-12-11<a class="anchor" href="#0-3-1-2026-12-11" aria-label="Link to this section">#</a></h2>
+<p><strong>Added — deviations.</strong> A check can fail for a reason that is not a defect: a credential pattern matching a fixture in a redaction self-test, for instance. The answer is neither to edit the fixture nor to teach the check to skip test paths — a real key in a test file is still a real leaked key. A <code>deviations</code> block in <code>baseline-scope.json</code> now records that a named person accepted a failing result, with a justification, a date and a <strong>required</strong> expiry.</p>
+<ul><li>
+The check still runs, still fails, and its evidence stays in the index. A deviation adds information; it never removes a result.
+</li><li>
+The control becomes <code>deviation-accepted</code> — an exception, <strong>never satisfied</strong>. Baseline records that a human accepted a finding; it does not decide the finding was wrong.
+</li><li>
+Expiry is required with no default, and a lapsed deviation is reported as lapsed rather than dropped. An incomplete one is reported and not applied.
+</li><li>
+Report §5.1 lists deviations beside the raw check output, because the validator cannot verify a justification covers everything the check reported — a limitation now stated in the spec and in the report's appendix.
+</li><li>
+OSCAL: the risk carries <code>status: deviation-approved</code> with a <code>risk-log</code> entry recording who accepted it and why; the finding stays <code>not-satisfied</code>. (<code>risk</code> has no <code>remarks</code> field — found by validation, not by reading.)
+</li><li>
+<code>--fail-on fail</code> no longer breaks on a deviated exception; <code>--fail-on any</code> still does.
+</li><li>
+Protocol §6.14 and conformance clause 11. New <code>schema/scope.schema.json</code>.
+</li><li>
+Self-test gate 8 asserts a deviation can never produce a satisfied control, that the check's own result is untouched, that evidence is retained, and that expiry is enforced.
+</li><li>
+Validator 0.5.0.
+</li></ul>
+<h2 id="0-3-0-2026-12-11">[0.3.0] — 2026-12-11<a class="anchor" href="#0-3-0-2026-12-11" aria-label="Link to this section">#</a></h2>
+<p>Crosswalk 0.2.0. AI governance, the three missing checks, and the pieces the architecture described but did not serve.</p>
+<p><strong>Added</strong></p>
+<ul><li>
+<strong>AI control family</strong> <code>BL-AI-01</code> … <code>BL-AI-10</code>: AI and agent inventory, model/prompt change control, provider credentials, adversarial testing, guardrail logging, supplier classification, shadow-AI discovery, AI incident exercises, acceptable use, and training data provenance. Six are deterministic.
+</li><li>
+<strong>Two new frameworks in the crosswalk</strong>: ISO/IEC 42001:2023 Annex A and the NIST AI RMF, alongside the existing SOC 2 common criteria that an examination applies to AI. Eight frameworks, 26 controls, 27 checks.
+</li><li>
+<strong>Checks for the three controls that had none</strong>: <code>chk-authorization-enforced</code>, <code>chk-least-functionality</code>, <code>chk-encryption-at-rest</code>.
+</li><li>
+<strong><code>tools/baseline-diff.py</code></strong> — impact diff between two artifacts: regressions, mapping changes, checks whose question changed, and the specific checks to re-run.
+</li><li>
+<strong>OSCAL plan-of-action-and-milestones</strong> as a fourth document, derived from the same findings so corrective actions are never maintained separately.
+</li><li>
+<strong>The Registry</strong> (<code>/registry/</code>): entry schema, <code>tools/registry_entry.py</code>, a rendered index, and the Foundation's own repository as the first entry — exceptions and all.
+</li><li>
+<strong><code>tools/selftest.sh</code></strong> — eight gates, run locally and in CI: JSON, registry/crosswalk agreement, check-script syntax, validator against a bare repo and against itself, artifact schema, OSCAL structural gate, diff, and registry digests.
+</li></ul>
+<p><strong>Changed</strong></p>
+<ul><li>
+Crosswalk 0.2.0; validator 0.4.0. The hero band now shows all eight frameworks, and the site carries an AI assurance section, a Registry, and twelve adoption-kit resources.
+</li><li>
+<code>catalog/upstream.json</code> tracks fourteen sources: ISO/IEC 42001, ISO/IEC 42006, the NIST AI RMF, AICPA TQA 9561 and the EU AI Act join the nine security sources. The five AI entries carry <code>confidence: secondary-source</code> — they were verified against advisory and vendor reporting rather than the standards bodies, and the monthly drift job says so rather than implying they were confirmed at the source.
+</li><li>
+CI runs the self-test, then the validator, then real OSCAL validation.
+</li></ul>
+<h2 id="0-2-0-2026-12-11">[0.2.0] — 2026-12-11<a class="anchor" href="#0-2-0-2026-12-11" aria-label="Link to this section">#</a></h2>
+<p>The output is now a package an assessor can work from directly.</p>
+<p><strong>Added</strong></p>
+<ul><li>
+<strong>OSCAL 1.2.3 export</strong> (<code>--oscal-dir</code>): system-security-plan, assessment-plan and assessment-results. The check registry becomes the plan; the implementation statements become the SSP; the run becomes the results, with observations, findings and risks. Risks carry the remediation deadline, so a POA&amp;M falls out of the same data.
+</li><li>
+<strong>Implementation statements</strong>: <code>baseline-scope.json</code> now carries system characteristics, named accountable roles, and a statement per control of how it is implemented. Report §3.1 renders them and §3.2 reconciles statement against evidence, naming every control that has one without the other.
+</li><li>
+Protocol §6.12–6.13 (implementation statements, machine-readable export) and two more conformance clauses in §9.
+</li><li>
+<code>tools/validate_oscal.py</code>: reads all three documents through the NIST models, then imports them into a scratch trestle workspace and runs the full validator set. CI calls the same script on every push, and also fails if the published examples drift from the current crosswalk. A missing trestle is a skip, never a pass.
+</li><li>
+Published example package under <code>examples/oscal/</code>.
+</li></ul>
+<p><strong>Validated</strong></p>
+<ul><li>
+All three documents validate against compliance-trestle 5.2.2 (OSCAL 1.2.1 models) and pass <code>trestle validate -a</code> with no warnings, across three shapes: a fully populated system, a bare repository with nothing evidenced, and this repository itself.
+</li></ul>
+<p><strong>Fixed during validation</strong> — found by running the real tool, not by reading the spec:</p>
+<ul><li>
+Empty arrays were emitted for controls with no observations. Every OSCAL array is <code>minItems: 1</code>, so empty lists are now pruned rather than serialised, and the structural gate flags them.
+</li><li>
+<code>import-profile</code> pointed at NIST's published 800-53 profile, whose own imports use <code>../..</code> relative hrefs that consuming tools refuse to resolve — any SSP referencing it failed to import. It now points at the <strong>resolved</strong> baseline catalog, which is self-contained.
+</li><li>
+Back-matter resources that nothing referenced were replaced by direct links, removing the link-validator warnings.
+</li></ul>
+<p><strong>Changed</strong></p>
+<ul><li>
+A control scoped out as not applicable is carried in OSCAL <code>exclude-controls</code> with its justification instead of being emitted as a finding with status <code>satisfied</code> — OSCAL has only satisfied/not-satisfied, and marking an untested control satisfied misstates the assessment. Protocol §6.13 now forbids it.
+</li><li>
+Finding reasons use the conventional <code>fail</code> / <code>other</code> tokens, with the precise Baseline result carried as a property.
+</li><li>
+Validator 0.3.0.
+</li></ul>
+<h2 id="0-1-1-2026-12-11">[0.1.1] — 2026-12-11<a class="anchor" href="#0-1-1-2026-12-11" aria-label="Link to this section">#</a></h2>
+<p>Reporting rebuilt so the output is laid out the way a third-party assessor reads one.</p>
+<p><strong>Added</strong></p>
+<ul><li>
+Protocol §6.6–6.11: reporting in the assessor's own numbering, distinguishing the six reasons a control is not satisfied, the evidence index, the exceptions register, vocabulary mapping, and period-of-coverage honesty.
+</li><li>
+Report §4 pivots every result onto each framework's own reference numbers.
+</li><li>
+Exceptions register with severity, affected references, owner and remediation dates (30/90/180 days by severity).
+</li><li>
+Evidence index: every item identified, timestamped and SHA-256 hashed at collection.
+</li><li>
+<code>baseline-scope.json</code>: boundary, component inventory, and justified exclusions (<code>examples/baseline-scope.example.json</code>).
+</li><li>
+Review and sign-off block, independence statement, and a limitations appendix.
+</li><li>
+Appendix mapping Baseline results to OSCAL/SAR, SOC 2 and ISO 27001 vocabulary.
+</li><li>
+Published example report and artifact for a fictional system under <code>examples/</code>.
+</li></ul>
+<p><strong>Fixed</strong></p>
+<ul><li>
+Check commands resolved relative to the assessed repository rather than the Baseline checkout, so every deterministic check reported <code>inconclusive</code> when run against any repository other than Baseline's own. Commands now resolve through <code>$BASELINE_HOME</code>, and exit 127 is reported as inconclusive rather than silently mis-ranked.
+</li></ul>
+<p><strong>Changed</strong></p>
+<ul><li>
+<code>not-evidenced</code> is no longer a single bucket: <code>no-check-defined</code> (tooling gap) and <code>not-applicable</code> (a scoping claim, requiring justification) are now distinct.
+</li><li>
+Validator 0.2.0. Artifact schema gains <code>findings</code>, <code>evidence_index</code>, <code>assessor</code>, <code>controls[].status_detail</code> and <code>standards[].references</code>; existing fields unchanged.
+</li></ul>
+<h2 id="0-1-0-2026-12-07">[0.1.0] — 2026-12-07<a class="anchor" href="#0-1-0-2026-12-07" aria-label="Link to this section">#</a></h2>
+<p>Initial public release of the adoption kit.</p>
+<p><strong>Added</strong></p>
+<ul><li>
+Baseline Protocol v0.1.0 (draft for public comment).
+</li><li>
+Seed control crosswalk: 16 Baseline controls mapped to NIST SP 800-53 Rev. 5, NIST SP 800-171 Rev. 3, ISO/IEC 27001:2022 Annex A, AICPA TSC (SOC 2) common criteria, and the HIPAA Security Rule.
+</li><li>
+JSON Schemas for checks, artifacts and the crosswalk.
+</li><li>
+Check registry: 13 checks (7 deterministic, 6 judgment).
+</li><li>
+Reference validator (<code>tools/baseline-validate.py</code>), standard library only.
+</li><li>
+Verification marks and brand rules.
+</li><li>
+<code>catalog/upstream.json</code> pinning every upstream standard version, with verification dates.
+</li><li>
+Monthly upstream currency check (<code>.github/workflows/upstream-check.yml</code>).
+</li></ul>
+<p><strong>Upstream versions pinned at release</strong></p>
+<div class="table"><table><thead><tr><th>Source</th><th>Version</th><th>Verified</th></tr></thead><tbody><tr><td>NIST SP 800-53</td><td>Rev. 5.2.0</td><td>2026-12-07</td></tr><tr><td>OSCAL</td><td>1.2.3 (2026-08-07)</td><td>2026-12-07</td></tr><tr><td>NIST OSCAL content</td><td>1.6.0 (2026-10-22)</td><td>2026-12-07</td></tr><tr><td>NIST SP 800-171</td><td>Rev. 3</td><td>2026-12-07</td></tr><tr><td>Secure Controls Framework</td><td>2026.3</td><td>2026-12-07</td></tr><tr><td>FedRAMP</td><td>2026 Consolidated Rules (Rev5 / 20x)</td><td>2026-12-07</td></tr><tr><td>ISO/IEC 27001</td><td>2022 (incl. Amd 1:2024)</td><td>2026-12-07</td></tr><tr><td>AICPA TSC</td><td>2017 (2022 points of focus)</td><td>2026-12-07</td></tr><tr><td>HIPAA Security Rule</td><td>2013 Omnibus; update still proposed</td><td>2026-12-07</td></tr></tbody></table></div>
+<p><strong>Known limitations</strong></p>
+<ul><li>
+The crosswalk is <code>seed</code>: informative, not assessment-grade. Every mapping needs review against the authoritative sources before it is relied on.
+</li><li>
+<code>BL-AC-02</code>, <code>BL-CM-03</code> and <code>BL-SC-02</code> have no checks yet and will report <code>not-evidenced</code>.
+</li></ul>
+<p class="source">This page is rendered from <a href="/CHANGELOG.md">CHANGELOG.md</a>, which is the source: tools and agents
+read that file, and it is the version that counts.</p>
+</article>
+</div>
+</body>
+</html>

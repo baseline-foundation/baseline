@@ -216,9 +216,10 @@
   .cell p.status a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-soft)}
   .cell p.status a:hover{color:var(--ink);border-bottom-color:var(--ink)}
   .cell .tag{
-    display:inline-block;margin-top:18px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--ink-mute);border:1px solid var(--rule);padding:4px 8px;
+    display:block;margin-top:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-mute);
   }
+  .cell .tag::before{content:"— "}
 
   /* ---------- tiers ---------- */
   .tiers{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
@@ -551,8 +552,8 @@
           <span class="num">02</span>
           <h3>Baseline Protocol</h3>
           <p>The published, open methodology — how a system's applicable controls are resolved, what qualifies as a valid artifact, and which accountable role must approve each decision.</p>
-          <p class="status"><b>Live</b> · <a href="/spec/baseline-protocol-v0.1.md">Read the spec</a></p>
-          <span class="tag">Open spec</span>
+          <p class="status"><b>Live</b> · <a href="/spec/">Read the spec</a></p>
+          <span class="tag">Open standard · CC BY 4.0</span>
         </div>
         <div class="cell rv">
           <span class="num">03</span>
@@ -830,11 +831,11 @@
       </p>
 
       <div class="res-grid">
-        <a class="res rv" href="/spec/baseline-protocol-v0.1.md">
+        <a class="res rv" href="/spec/">
           <span class="kind">Specification · CC BY 4.0</span>
           <h3>Baseline Protocol 0.5.0</h3>
           <p>How controls are resolved, what counts as evidence, what each tier may claim, and the conformance rules an implementation has to meet.</p>
-          <span class="path">/spec/baseline-protocol-v0.1.md</span>
+          <span class="path">/spec/ · /spec/baseline-protocol-v0.1.md</span>
         </a>
         <a class="res rv" href="/coverage/">
           <span class="kind">Summary · one page</span>
@@ -884,11 +885,11 @@
           <p>SVG and PNG for both tiers, light and dark, with the rules on what each mark may claim. The one part of Baseline that is not openly licensed.</p>
           <span class="path">/brand/</span>
         </a>
-        <a class="res rv" href="/ADOPTING.md">
+        <a class="res rv" href="/adopting/">
           <span class="kind">Guide · start to finish</span>
           <h3>Adoption guide</h3>
           <p>Declare a boundary, run the validator outside your build, answer the judgment checks, wire it into CI, and extend the registry with checks of your own.</p>
-          <span class="path">/ADOPTING.md</span>
+          <span class="path">/adopting/ · /ADOPTING.md</span>
         </a>
         <a class="res rv" href="/registry/">
           <span class="kind">Confidential record · Attested entries open</span>
@@ -964,7 +965,7 @@
           Machine-readable at <a class="site-link" href="/catalog/upstream.json">/catalog/upstream.json</a>,
           with the source and verification date for every pin. A scheduled job re-checks these sources
           monthly and opens an issue when one moves; drift is recorded in
-          <a class="site-link" href="/CHANGELOG.md">the changelog</a>. The crosswalk is published as
+          <a class="site-link" href="/changelog/">the changelog</a>. The crosswalk is published as
           <b>seed</b> — informative, not assessment-grade, and marked so in the data. The five AI
           entries were verified against secondary reporting rather than the standards bodies
           themselves, and are flagged that way in the file: confirm them before you rely on them.
@@ -984,7 +985,7 @@
         you assess software that does — take them and run them.
       </p>
       <div class="cta-row rv">
-        <a class="btn" href="/ADOPTING.md">Adoption guide</a>
+        <a class="btn" href="/adopting/">Adoption guide</a>
         <a class="btn btn--ghost" href="https://github.com/baseline-foundation/baseline">View the repository</a>
       </div>
       <p class="site-line rv"><a class="site-link" href="https://thebaselinefoundation.org">thebaselinefoundation.org</a></p>

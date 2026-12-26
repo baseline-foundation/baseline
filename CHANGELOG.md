@@ -3,6 +3,22 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.19.0] — 2026-12-26
+
+**Readable documents.** Protocol 0.5.0, crosswalk 0.9.0 and validator 0.15.0 are unchanged.
+
+- **Readable pages.** The Protocol, the adoption guide, the changelog and the three example auditor reports are now also published as readable pages:
+  - `/spec/`
+  - `/adopting/`
+  - `/changelog/`
+  - `/examples/*.html`
+
+  Each page has a table of contents, linkable headings, the site's look, dark mode and print styles. The Markdown stays the source: tools and agents read it, it is what is versioned, and each page links back to it. `tools/render_docs.py` renders the pages with the standard library only.
+- **The renderer cannot inject markup.** It escapes everything it does not render. It keeps only https and mailto links, and links within the repository. Links to rendered documents point to their pages.
+- **Self-test gate 25** (`tools/selftest_docs.py`) checks that every page is exactly what its Markdown renders to, and that hostile text, unsafe links and raw HTML stay inert. It then breaks the renderer four ways, each of which must be caught.
+- **Home page links go to the readable pages.** The links to the spec, the adoption guide and the changelog now open the new pages.
+- **Labels no longer look like buttons.** The small labels on the six cards ("Open spec", now "Open standard · CC BY 4.0", and the rest) had a boxed style that made them look like buttons. They are now plain captions.
+
 ## [0.18.0] — 2026-12-26
 
 **Every counted requirement mapped, and a one-page summary.** Crosswalk 0.9.0. Protocol 0.5.0 and validator 0.15.0 are unchanged.

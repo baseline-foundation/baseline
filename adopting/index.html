@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Adopting Baseline — Baseline</title>
+<link rel="canonical" href="https://thebaselinefoundation.org/adopting/">
+<link rel="alternate" type="text/markdown" href="/ADOPTING.md">
+<link rel="icon" href="/brand/baseline-verified-attested.svg" type="image/svg+xml">
+<style>
+:root{--paper:#F7F4ED;--card:#FCFAF5;--ink:#161D2B;--soft:#3F4859;--mute:#6B7486;--accent:#9A6230;--rule:#DCD5C6;
+--code:#EFE9DC;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--paper:#12161F;--card:#1A2030;--ink:#ECE7DC;--soft:#CFC9BC;--mute:#9AA2B2;
+--accent:#E0A868;--rule:#2E3647;--code:#232A3A}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17.5px;line-height:1.62}
+.layout{display:grid;grid-template-columns:260px minmax(0,760px);gap:48px;max-width:1120px;margin:0 auto;padding:36px 28px 64px}
+nav.toc{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14px;
+border-right:1px solid var(--rule);padding-right:18px}
+nav.toc a{display:block;text-decoration:none;color:var(--soft);padding:3px 0;line-height:1.35}
+nav.toc a.l3{padding-left:14px;font-size:13px;color:var(--mute)}
+nav.toc a:hover{color:var(--accent)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.eyebrow a{color:inherit;text-decoration:none}
+article h1{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:.35em 0 .5em;letter-spacing:-.015em}
+article h2{font-size:25px;margin:1.9em 0 .5em;padding-top:.6em;border-top:1px solid var(--rule)}
+article h3{font-size:19px;margin:1.5em 0 .4em}article h4{font-size:17px;margin:1.2em 0 .3em}
+.anchor{margin-left:.4em;color:var(--mute);text-decoration:none;opacity:0;font-size:.8em}
+h1:hover .anchor,h2:hover .anchor,h3:hover .anchor,h4:hover .anchor,.anchor:focus{opacity:1}
+a{color:var(--accent)}
+code{font-family:var(--mono);font-size:.86em;background:var(--code);padding:.08em .35em;border-radius:4px}
+pre{background:var(--code);padding:14px 16px;border-radius:8px;overflow:auto;font-size:14px;line-height:1.5}
+pre code{background:none;padding:0}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--accent);color:var(--soft)}
+.table{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font-size:14.5px;min-width:100%}
+th,td{border:1px solid var(--rule);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--card)}
+ul,ol{padding-left:1.4em}li{margin:.2em 0}hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
+hr+h2{border-top:0;margin-top:0;padding-top:0}
+.source{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+@media (max-width:900px){.layout{grid-template-columns:1fr;gap:12px}nav.toc{position:static;max-height:none;
+border-right:0;border-bottom:1px solid var(--rule);padding:0 0 12px}}
+@media print{nav.toc{display:none}.layout{display:block;padding:0}body{background:#fff;color:#000;font-size:11.5pt}
+a{color:#000}.anchor{display:none}h2{break-after:avoid}pre,table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Contents"><div class="eyebrow"><a href="/">Baseline</a></div><a class="l2" href="#1-take-the-files">1. Take the files</a><a class="l2" href="#2-declare-your-boundary">2. Declare your boundary</a><a class="l2" href="#2b-record-the-scope-file">2b. Record the scope file</a><a class="l3" href="#why-output-paths-exists">Why output_paths exists</a><a class="l3" href="#what-applies-to-your-system-from-the-first-run">What applies to your system, from the first run</a><a class="l3" href="#your-security-settings">Your security settings</a><a class="l3" href="#the-part-that-actually-moves-the-numbers">The part that actually moves the numbers</a><a class="l2" href="#3-run-the-validator-from-outside-the-build">3. Run the validator from outside the build</a><a class="l2" href="#4-answer-the-judgment-checks">4. Answer the judgment checks</a><a class="l3" href="#three-controls-that-read-your-own-record">Three controls that read your own record</a><a class="l3" href="#when-an-ai-agent-does-some-of-the-work">When an AI agent does some of the work</a><a class="l3" href="#when-a-deterministic-check-cannot-run-where-you-assess">When a deterministic check cannot run where you assess</a><a class="l3" href="#when-your-infrastructure-is-built-by-scripts">When your infrastructure is built by scripts</a><a class="l2" href="#5-close-gaps-then-re-run-don-t-re-audit">5. Close gaps, then re-run — don't re-audit</a><a class="l2" href="#6-wire-it-into-ci">6. Wire it into CI</a><a class="l2" href="#7-extend-the-registry">7. Extend the registry</a><a class="l2" href="#7b-what-the-report-gives-an-assessor">7b. What the report gives an assessor</a><a class="l3" href="#outputs-for-a-particular-auditor">Outputs for a particular auditor</a><a class="l2" href="#8-claiming-a-tier">8. Claiming a tier</a><a class="l2" href="#8b-when-a-check-fails-for-the-wrong-reason">8b. When a check fails for the wrong reason</a><a class="l2" href="#9-see-what-changed-then-re-run-only-what-moved">9. See what changed, then re-run only what moved</a><a class="l2" href="#10-register-if-you-want-to-be-checkable">10. Register, if you want to be checkable</a><a class="l2" href="#11-keep-your-copy-current">11. Keep your copy current</a></nav>
+<article>
+<h1 id="adopting-baseline">Adopting Baseline<a class="anchor" href="#adopting-baseline" aria-label="Link to this section">#</a></h1>
+<p>For an organization that wants to evidence its own system. No account, no license, no contact with the Foundation required.</p>
+<hr>
+<h2 id="1-take-the-files">1. Take the files<a class="anchor" href="#1-take-the-files" aria-label="Link to this section">#</a></h2>
+<pre><code>git clone https://github.com/baseline-foundation/baseline.git baseline</code></pre>
+<p>Or fetch just what you need — every file is served over HTTPS at <code>https://thebaselinefoundation.org/&lt;path&gt;</code>, and <code>https://thebaselinefoundation.org/.well-known/baseline.json</code> lists all of them with the current versions.</p>
+<h2 id="2-declare-your-boundary">2. Declare your boundary<a class="anchor" href="#2-declare-your-boundary" aria-label="Link to this section">#</a></h2>
+<p>Write one sentence saying what is in scope. The validator records it in the artifact, and an artifact without a boundary cannot be compared with any other artifact.</p>
+<blockquote><p>"The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics."</p></blockquote>
+<h2 id="2b-record-the-scope-file">2b. Record the scope file<a class="anchor" href="#2b-record-the-scope-file" aria-label="Link to this section">#</a></h2>
+<p>Copy <a href="/examples/baseline-scope.example.json"><code>examples/baseline-scope.example.json</code></a> to <code>baseline-scope.json</code> in your repository. The validator reads it automatically. It carries four things an assessor asks for before looking at a single test result:</p>
+<ul><li>
+<strong>the boundary</strong> and a <strong>component inventory</strong> — what is actually in scope;
+</li><li>
+<strong>system characteristics</strong> — status, sensitivity, impact level, information types;
+</li><li>
+<strong>roles</strong> — who is accountable, by name;
+</li><li>
+<strong>implementation statements</strong> — how each control is implemented, in your words.
+</li><li>
+<strong><code>not_applicable</code></strong> — any control you are scoping out, each with a written justification, because "not applicable" is a claim you are making and "we have no check for it" is not;
+</li><li>
+<strong><code>output_paths</code></strong> — where you commit Baseline's own output, so the source-scanning checks skip it.
+</li></ul>
+<p>The implementation statements matter as much as the tests. A report that says a control passed, with no statement of how it is implemented or who owns it, is not reviewable — §3.2 of the report reconciles the two halves and names every control that has one without the other.</p>
+<h3 id="why-output-paths-exists">Why <code>output_paths</code> exists<a class="anchor" href="#why-output-paths-exists" aria-label="Link to this section">#</a></h3>
+<p>If you commit <code>report.md</code>, the next run scans it. The report quotes what the secret scanner matched, so the record of a finding becomes the next finding. Declare the folder:</p>
+<pre><code>"output_paths": ["compliance/baseline/"]</code></pre>
+<p>Values matching credential patterns are masked wherever check output is reproduced — the file and line survive, the value does not — and every declared exclusion is printed in §1 of the report, because an exclusion the reader cannot see is indistinguishable from a blind spot. Scope it to the output folder and nothing else. This is not a way to exclude source: §6.14 of the Protocol still forbids inferring exclusions from paths.</p>
+<h3 id="what-applies-to-your-system-from-the-first-run">What applies to your system, from the first run<a class="anchor" href="#what-applies-to-your-system-from-the-first-run" aria-label="Link to this section">#</a></h3>
+<p>Before reporting results, the validator reads your repository to see what is in use: code and packages, AI models and agents, infrastructure code and cloud providers, databases, web frameworks, sign-in libraries, CI. From that it works out which requirements in each framework apply to you. For SP 800-53 those are the moderate baseline's base controls; for every framework, the requirements <code>catalog/requirements.json</code> counts, plus SOC 2's optional categories (603 in all). §4a of the report lists every one as:</p>
+<ul><li>
+<em>checked</em>: a control tests it;
+</li><li>
+<em>scoped out</em>: it applies, but every control that would test it is declared not applicable;
+</li><li>
+<em>no check yet</em>: it applies, and the control planned to test it is named;
+</li><li>
+<em>not applicable</em>: a rule rules it out, with the reason;
+</li><li>
+<em>waiting on a question</em>.
+</li></ul>
+<p>SP 800-53, SP 800-171, ISO 27001 and SOC 2's common criteria are reported for every system as references. The report says so; it does not claim you are legally bound by them.</p>
+<p>Some facts no scan can see, such as whether you run premises, have staff, or handle health information. Those come back as questions in §4a.2, each listing the requirements it decides. Answer them in the scope file, with a reason:</p>
+<pre><code>"facts": {
+  "data.ephi": {"value": false, "reason": "We handle no health information for anyone.", "answered_by": "owner"},
+  "facility.controlled": {"value": false, "reason": "All equipment and data are at our cloud provider; we all work remotely."}
+}</code></pre>
+<p>An answer can also correct a detection, for example Terraform that is a template for your customers rather than your own infrastructure. The report then marks it as overriding what was found. If one rule gets a single requirement wrong for you, override that requirement alone in <code>requirement_overrides</code>, with a reason. If discovery reads fixtures that imitate other systems, list them in <code>discovery_exclude</code>. All of these are shown in the report.</p>
+<p><strong>What discovery cannot see.</strong> It reads the repository only: the files git tracks, as they are in your working copy (a folder with nothing tracked in it yet is read as it is on disk, and the report says so). It does not look at your cloud accounts, SaaS tools or running systems, so anything made by hand in a console has to come from your answers. Its detectors can be wrong in both directions: a library you only use for tests, or a stack it does not recognise. Read §4a.1 and correct anything wrong in <code>facts</code>.</p>
+<p><strong>How it treats your repository.</strong> It records where it found each fact (file and line, or commit), never the text there, so a secret on a matched line is not copied into your record. It skips links, submodules, binaries, files over 2 MB and odd file names, and counts what it skipped. It executes no file from your repository; it runs git there with the file-system monitor turned off.</p>
+<p><strong>What it tells you next.</strong> If a fact that is true brings in a requirement that only a control you declared not applicable tests, §4a.3 says so: either the fact or the scoping claim needs another look. When something new appears in the repository, such as an AI library, §4a.7 lists the requirements it brought in since your last record.</p>
+<h3 id="your-security-settings">Your security settings<a class="anchor" href="#your-security-settings" aria-label="Link to this section">#</a></h3>
+<p>Twenty-two controls ask about settings that usually live outside your code: log retention and protection, the network boundary, sessions, sign-in, accounts, remote access, privileged accounts, malware protection, supported components, certificates and DNS, environment separation, masking and test data, spam filtering, alternate sites, capacity, browser sessions and mobile code, integrity, authorized software, outside users, information flow, application safety, and documentation. <code>catalog/settings.json</code> lists every setting, what it serves, when it applies, and the value it needs.</p>
+<p>Record them in <code>evidence/security-settings.json</code> (see <code>evidence/README.md</code>). For each setting, name where it is set (a console, an identity provider, a hosting panel, or a Terraform file), who checked it (by role, from your scope file), the date they checked (within the last year), and evidence such as an export, a screenshot or the committed Terraform file itself. No script can see a console, and a committed configuration file does not prove what is deployed, so every setting rests on that person's word. The judgment check <code>chk-security-settings-attested</code> carries it. Its attestation records the SHA-256 of the record in <code>binds</code>, so any later change to the record needs a new attestation (Protocol §3.11). Commit the record first, then take the hash of the committed bytes: <code>git cat-file blob HEAD:evidence/security-settings.json | sha256sum</code> (<code>examples/attestation-bound.example.json</code> shows the whole file). The attestation also covers the record's <code>not_applicable</code> reasons and its log-group exemptions. An AI agent may prepare the record but not attest it.</p>
+<p>Where a setting is set in several places (several log stores, consoles or identity providers), record the weakest value among them.</p>
+<p>A setting that only applies to some systems (for example, one about devices you manage) can be declared not applicable with a reason, unless discovery's facts say it applies. A setting every system needs cannot be waived that way; if you cannot meet it, record a deviation. Each check lists exactly what it still needs.</p>
+<p>The limits in <code>catalog/settings.json</code> are Baseline's floors: logs kept at least 365 days, at most 10 failed sign-ins in any 15 minutes, administrative sessions and connections ending after 15 idle minutes, passwords of at least 8 characters with a second factor and 15 where a password can be the only factor, accounts disabled after 90 days unused. Your authorization or contract may ask for stricter limits; where it does, meet those (the catalog does not enforce them for you). If you keep Terraform or OpenTofu (HCL or JSON) or CloudFormation JSON in the repository, the checks read it too: a security group open to the internet on SSH, RDP, FTP, a database or a hosting-panel port fails the boundary check, and a log group kept too short fails the log check, whatever the record says. What the checks cannot read (values from variables, modules, dynamic blocks, other providers' firewalls, CloudFormation YAML, vendored code) is named in the result, and the record stands for it. A log group that holds no security logs (Lambda debug output, say) can be listed in the record's <code>log_groups_without_security_logs</code> as <code>file#address</code> (for example <code>infra/logs.tf#aws_cloudwatch_log_group.debug</code>) with a reason; it is then named, not failed, and rests on the attestation.</p>
+<h3 id="the-part-that-actually-moves-the-numbers">The part that actually moves the numbers<a class="anchor" href="#the-part-that-actually-moves-the-numbers" aria-label="Link to this section">#</a></h3>
+<p>Most of what reads as "not tested" on a first run is not a tooling gap. It is scope work nobody has done yet. The Foundation's own record went from 4 satisfied and 19 untested of 26, to 8 satisfied, 6 exceptions, 1 accepted deviation, 9 justified exclusions and 2 untested — without hiding anything. Three moves did it:</p>
+<ol><li>
+<strong>Write justified exclusions.</strong> The test to apply: <em>could a reasonable assessor read my boundary and disagree?</em> If yes, the control stays in scope and reads as untested or as an exception, however that looks. If no, write the sentence and scope it out. This is the Statement of Applicability every ISO certificate carries.
+</li><li>
+<strong>Declare what the checks need.</strong> <code>evidence/endpoints.txt</code> makes transport security testable instead of skipped. An inventory file makes the AI checks testable.
+</li><li>
+<strong>Answer the judgment controls honestly</strong> (§4). Several of the Foundation's own answers are <em>no</em>. Those became exceptions with owners and due dates — a better document than one calling them untested.
+</li></ol>
+<p>Resist the fourth move, which is widening a check until it passes. Two checks were widened that way in 0.5.0 and both produced false passes that an outside run caught within a day. The score is not the artifact; the record is.</p>
+<h2 id="3-run-the-validator-from-outside-the-build">3. Run the validator from outside the build<a class="anchor" href="#3-run-the-validator-from-outside-the-build" aria-label="Link to this section">#</a></h2>
+<pre><code>python3 baseline/tools/baseline-validate.py \
+  --target . \
+  --subject "acme-api" \
+  --boundary "Production API, datastore and deploy pipeline" \
+  --out artifact.json --report report.md</code></pre>
+<p>A separate invocation or CI job — never a follow-up question inside the session that wrote the code. That separation is what makes the artifact mean anything.</p>
+<p>Exit codes: <code>0</code> all evidenced controls pass · <code>1</code> at least one control fails · <code>--fail-on any</code> also fails on inconclusive or unevidenced controls.</p>
+<p>Add <code>--oscal-dir oscal/</code> to also emit the OSCAL 1.2.x package:</p>
+<pre><code>oscal/system-security-plan.json    your implementation statements and boundary
+oscal/assessment-plan.json         the check registry, as the plan that was executed
+oscal/assessment-results.json      observations, findings and risks from this run</code></pre>
+<p>Controls you scoped out appear in <code>exclude-controls</code> with their justification — never as a finding marked satisfied. Frameworks with no OSCAL catalog (ISO 27001, SOC 2, HIPAA) travel as properties on each finding; the Baseline artifact stays the complete record.</p>
+<p>Check it before you hand it to anyone:</p>
+<pre><code>pip install compliance-trestle
+python3 baseline/tools/validate_oscal.py oscal/</code></pre>
+<p>That reads all three documents through the NIST models and then imports them into a scratch trestle workspace for the full validator set — duplicate UUIDs, link and role references, and profile resolution. A missing trestle is reported as a skip, never a pass.</p>
+<p>One default worth knowing: <code>import-profile</code> points at NIST's <strong>resolved</strong> moderate baseline catalog rather than the published profile. NIST's profile imports its catalog with <code>../..</code> relative hrefs, which consuming tools refuse to resolve, so an SSP that references the profile fails to import in trestle while the resolved catalog is fine. Set <code>system.profile_href</code> in <code>baseline-scope.json</code> to point at your own profile — and validate afterwards, because whatever you point at has to resolve in your assessor's tooling too.</p>
+<h2 id="4-answer-the-judgment-checks">4. Answer the judgment checks<a class="anchor" href="#4-answer-the-judgment-checks" aria-label="Link to this section">#</a></h2>
+<p>Judgment checks wait for a human. Create <code>attestations/&lt;check-id&gt;.json</code> (template: <a href="/examples/attestation.example.json"><code>examples/attestation.example.json</code></a>):</p>
+<pre><code>{
+  "check": "chk-restore-test-evidence",
+  "answer": "yes",
+  "attested_by": "Dana Reyes, Head of Infrastructure",
+  "attested_on": "2026-11-14",
+  "evidence": [
+    "Restore drill record 2026-11-14, ticket OPS-4471",
+    "Checksum comparison output attached to that ticket"
+  ]
+}</code></pre>
+<p>An attestation with no named human, no date, or no cited evidence is <code>inconclusive</code>, not a pass. The validator checks that someone is named; it cannot check that the name belongs to a real, answerable person, which is the attester's responsibility. A published record may show the attester's role instead of their name (Protocol §3.6) when the organization keeps a non-public signatory record naming the person, disclosed to an assessor or relying party on request. Say so in two fields: <code>"attester_shown_as": "role"</code> and <code>"signatory_record"</code> (where the record is kept — never the name). An attestation that declares <code>role</code> with no <code>signatory_record</code> is recorded as <code>inconclusive</code>; the validator cannot tell a role from a name in free text, so the field is how you say it. The only two answers are <code>yes</code> and <code>no</code> — scoping a control out is a separate claim, made once in <code>not_applicable</code> with a justification, so that the same claim cannot be made in two places for two different reasons.</p>
+<p><strong>When an answer changes, keep the old one.</strong> Move the previous file to <code>attestations/superseded/</code> (for example <code>chk-mfa-enforced.2026-12-11.json</code>) and give the new attestation a <code>supersedes</code> block: the old <code>attested_on</code> and <code>answer</code>, <code>kept_at</code> and a <code>reason</code>. The report lists every replaced answer and <code>tools/baseline-diff.py</code> names the change, so a reader sees that "no" became "yes" and when (Protocol §3.8).</p>
+<p><strong>Answering <code>no</code> is worth doing.</strong> It produces an exception with an owner and a due date, which is a stronger record than leaving the control untested. Six of the Foundation's own thirteen attestations say no.</p>
+<h3 id="three-controls-that-read-your-own-record">Three controls that read your own record<a class="anchor" href="#three-controls-that-read-your-own-record" aria-label="Link to this section">#</a></h3>
+<ul><li>
+<strong>BL-PL-02</strong> asks for a policy and procedures for each of the 18 control families in SP 800-53's moderate baseline. List them in <code>evidence/policy-index.json</code> (<a href="/evidence/README.md">format</a>). One document can cover several families; a family that does not apply (physical security, for a system with no premises) gets a one-line reason. Listing a family you have no policy for is how you find out what to write.
+</li><li>
+<strong>BL-PL-03</strong> reads your scope file as the system security plan: boundary, categorization (<code>system.sensitivity</code>), components, roles, and a statement or a reason for every control. When a new release adds controls, this check tells you which ones your plan does not yet mention.
+</li><li>
+<strong>BL-CA-02</strong> reads your previous record: assessed within 92 days, every open finding owned and on time. The record must be committed in your repository, made from a commit in its history (check out with full history), and for the same subject: set <code>subject</code> in your scope file, so a run from any folder or CI checkout is the same subject. The check reads the record as committed, so it cannot tell a hand-edited record from the validator's; history shows who committed it. <strong>Your first run fails it,</strong> because there is no previous record yet. Commit the artifact the run writes, and pass it as <code>--previous</code> from then on, as the CI recipe in section 6 does. Its judgment check asks whether anyone independent of the work has reviewed the system in the last year. An AI agent's review does not count: it is not independent of the organization that runs it.
+</li></ul>
+<h3 id="when-an-ai-agent-does-some-of-the-work">When an AI agent does some of the work<a class="anchor" href="#when-an-ai-agent-does-some-of-the-work" aria-label="Link to this section">#</a></h3>
+<p>An agent may draft an attestation, gather its evidence, and be reviewed by a second agent. It never answers one: the attestation is the named human's (Protocol §3.9). The same goes for security events (BL-IR-02). Keep a register at <code>evidence/security-events.json</code> (<a href="/evidence/README.md">format</a>). Every event, including one the agent caused, is assessed within 72 hours and closed by a human in a role you list under <code>closers</code>; the agent appears only as <code>drafted_by</code>. The check takes your roles as you state them: it can tell that you recorded a human, not that the human is real, which is the judgment check's question.</p>
+<p><strong>If you are one person,</strong> you are the closer for everything, including your own mistakes and the agent's. There is nobody independent to hand it to, so do not pretend there is: set <code>"independent_closer": false</code>, and each closure says <code>"independent": false</code> with a short <code>independence_note</code> ("sole accountable person; no independent closer"). That is a complete, honest record. For a high-severity event, consider asking an outside adviser to read the closed record and note it in the closure's evidence.</p>
+<p><strong>Say it in your policy too.</strong> Whatever document is your incident or security policy should name the register's location, who may close an event, that an agent never does, and where the logs events are investigated from are kept and for how long. The judgment check asks this, because a register nobody's policy points to is one the next person won't know to use. The Foundation's own is <a href="/SECURITY.md">SECURITY.md</a>.</p>
+<p><strong>Closing means evidence, not a status change.</strong> A closure lists what was done, the evidence (files in the repository, or https links to the ticket, log extract or re-run), and in <code>verified</code> what that evidence shows. Files must be committed and unchanged since, so commit an export or log extract before you cite it. "Fixed" is not a closure. An empty register is a statement that nothing happened since <code>reviewed_at</code>; keep that date current (31 days at most), because it is what the statement rests on.</p>
+<h3 id="when-a-deterministic-check-cannot-run-where-you-assess">When a deterministic check cannot run where you assess<a class="anchor" href="#when-a-deterministic-check-cannot-run-where-you-assess" aria-label="Link to this section">#</a></h3>
+<p>A test that could not execute leaves the question open — but if you performed it <em>somewhere else</em>, say so. An attestation can answer a deterministic check, and <code>out_of_band</code> records the circumstances (template: <a href="/examples/attestation-out-of-band.example.json"><code>examples/attestation-out-of-band.example.json</code></a>):</p>
+<pre><code>"out_of_band": {
+  "reason": "The CI runner has no outbound egress, so the check cannot reach the endpoints.",
+  "collected_at": "2026-12-11T09:14:00Z",
+  "collected_from": "ops-workstation-04, corporate network",
+  "procedure": "echo | openssl s_client -connect www.example.com:443 -tls1_2",
+  "output_digest": "&lt;sha256 of the captured output&gt;"
+}</code></pre>
+<p>The report then reads <em>"Examine — the test could not run here (reason), and was performed out of band: evidence collected &amp;lt;time&amp;gt; from &amp;lt;host&amp;gt;"</em>, with the procedure printed so a reviewer can repeat it. The result is recorded as <strong>Examine</strong>, never as <strong>Test</strong>, and the check's own output saying why it could not run stays in the record. It is still an assertion: it rests on the named person having run it, and on the stated conditions still holding. Write the real command.</p>
+<h3 id="when-your-infrastructure-is-built-by-scripts">When your infrastructure is built by scripts<a class="anchor" href="#when-your-infrastructure-is-built-by-scripts" aria-label="Link to this section">#</a></h3>
+<p>Three checks look at infrastructure: <code>chk-iac-present</code>, <code>chk-least-functionality</code> and <code>chk-encryption-at-rest</code>. They read only declarative files: Terraform, CloudFormation, Kubernetes manifests (under <code>k8s/</code> or named <code>*deployment.yaml</code>), Compose files, Dockerfiles and the like; <code>chk-encryption-at-rest</code> reads <code>.tf</code>, YAML and JSON files for a declared datastore. <code>chk-iac-present</code> also accepts a CI workflow that deploys. None of them reads a shell or CLI script, so servers built by reviewed scripts are invisible to them. What you see depends on what else the repository holds:</p>
+<ul><li>
+<strong>No declarative files at all:</strong> the checks come back <strong>inconclusive</strong>. That is correct: nothing in the repository states the resulting configuration in a form a check can test.
+</li><li>
+<strong>Some declarative files beside the scripts:</strong> <code>chk-iac-present</code> can <strong>pass</strong> on a Dockerfile or on a workflow that runs the scripts, and <code>chk-least-functionality</code> can pass on a Dockerfile, on those files alone. A pass then says nothing about what the scripts set — a script that opens port 22 to the world is not read. (<code>chk-encryption-at-rest</code> passes only on a declared datastore, so it usually stays inconclusive.)
+</li></ul>
+<p>Either way, when scripts build the servers, give evidence for those controls another way, whatever the checks say:</p>
+<ul><li>
+<strong>An implementation statement plus an attestation.</strong> Say in the control's statement that the scripts in a named folder build the infrastructure, how a change to them is reviewed, and what they set (open ports, encryption, logging). Answer the check with an attestation that cites the scripts and the review. Where the check is inconclusive, the record then reads <strong>Examine</strong>. Where it passed, the validator records the pass and does not read the attestation, so the statement must say plainly that the pass covers only the declarative files, and the export below is what an assessor should look at for the rest.
+</li><li>
+<strong>The deployed state, exported.</strong> Most platforms can export what is actually running — for example AWS Config, <code>aws ec2 describe-security-groups</code>, <code>gcloud ... describe</code> or <code>az ... show</code>. Commit a dated export under <code>evidence/</code> and cite it from the attestation, or record it with <code>out_of_band</code> (above) if it was collected elsewhere. This is stronger than the scripts alone: it shows what is there, not what was meant to be there. <strong>Scrub it first:</strong> exports can carry environment variables, user data and keys, and the secret checks do not search <code>evidence/</code>.
+</li></ul>
+<p>Moving to a declarative tool later turns these back into tests, with no change on Baseline's side.</p>
+<h2 id="5-close-gaps-then-re-run-don-t-re-audit">5. Close gaps, then re-run — don't re-audit<a class="anchor" href="#5-close-gaps-then-re-run-don-t-re-audit" aria-label="Link to this section">#</a></h2>
+<p>Each <code>fail</code> is tied to one control and one piece of evidence. Fix it, re-run, and the same trail updates in minutes. There is no assessment cycle to restart.</p>
+<h2 id="6-wire-it-into-ci">6. Wire it into CI<a class="anchor" href="#6-wire-it-into-ci" aria-label="Link to this section">#</a></h2>
+<pre><code># .github/workflows/baseline.yml
+name: baseline
+on: [push, pull_request]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history: evidence files are dated by their last commit
+      - run: git clone --depth 1 https://github.com/baseline-foundation/baseline.git /tmp/baseline
+      # Pass the last published artifact as --previous so open findings keep their first date.
+      - run: python3 /tmp/baseline/tools/baseline-validate.py --target . --previous published/artifact.json --out artifact.json --report report.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: baseline-artifact
+          path: |
+            artifact.json
+            report.md</code></pre>
+<p>Two things the recipe gets right, and why. <strong>Full history</strong> (<code>fetch-depth: 0</code>): an evidence file with no date inside it is dated by its last commit, and a shallow clone's only commit says nothing about when the file changed, so in a shallow clone such a file cannot be dated and its check is <code>inconclusive</code>. Discovery also reads who made the commits, so a shallow clone hides AI agents' work from it; the report says when the clone was shallow. <strong>The previous record</strong> (<code>--previous</code>): a finding keeps the date it was first opened only if the validator can see the record that opened it; a fresh CI checkout has no <code>artifact.json</code> of its own. Commit the last published artifact in the repository, where the job can read it: BL-CA-02 accepts only a committed record. The report says which previous record dates came from, or that none did.</p>
+<h2 id="7-extend-the-registry">7. Extend the registry<a class="anchor" href="#7-extend-the-registry" aria-label="Link to this section">#</a></h2>
+<p>Add a check: write <code>checks/chk-&lt;name&gt;.json</code> against <code>schema/check.schema.json</code>, tag it with the Baseline control ids it evidences, and add the id to those controls in <code>catalog/crosswalk.json</code>. Deterministic checks exit <code>0</code> pass, <code>1</code> fail, <code>2</code> inconclusive. (Exit <code>3</code> is recorded as inconclusive too: a check cannot scope a control out — that is a justified entry in <code>baseline-scope.json</code>.) If your check cannot run, it must say <code>inconclusive</code> — never pass. If its pass rests on an evidence file, declare it in <code>evidence.freshness</code> (Protocol §3.7). If the check can also pass without the file, set <code>when_cited</code> and print <code>evidence: &lt;path&gt;</code> when the pass does rest on it.</p>
+<p>Checks worth contributing back are the ones that are true for everyone, not the ones specific to your stack.</p>
+<p>Your check runs with the assessed repository as its working directory. <code>$BASELINE_HOME</code> points at the Baseline checkout and <code>$BASELINE_TARGET</code> at the repository under assessment, so a script shipped with Baseline is referenced as <code>"$BASELINE_HOME/tools/checks/&lt;name&gt;.sh"</code>. A command that cannot be found exits 127 and is reported inconclusive — never a pass.</p>
+<h2 id="7b-what-the-report-gives-an-assessor">7b. What the report gives an assessor<a class="anchor" href="#7b-what-the-report-gives-an-assessor" aria-label="Link to this section">#</a></h2>
+<p><code>report.md</code> is laid out the way a third-party assessor reads one:</p>
+<ol><li>
+scope, boundary, component inventory, and who controlled execution
+</li><li>
+summary of results and coverage per framework
+</li><li>
+control-by-control under Baseline identifiers
+</li><li>
+<strong>the same results pivoted onto each framework's own numbering</strong> — AC-2, CC6.1, A.8.24, 164.312(e)(1) — so nobody has to learn our identifiers to find theirs
+</li><li>
+exceptions register with severity, affected references, owner and remediation date
+</li><li>
+evidence index, every item hashed at collection time, plus the test detail
+</li><li>
+a review and sign-off block
+</li><li>
+appendices: the machine-readable OSCAL package, how our statuses map to OSCAL, SOC 2 and ISO vocabulary, and the limitations of a point-in-time automated run
+</li></ol>
+<p>An example for a fictional system is published at <a href="/examples/example-report.md"><code>examples/example-report.md</code></a>.</p>
+<h3 id="outputs-for-a-particular-auditor">Outputs for a particular auditor<a class="anchor" href="#outputs-for-a-particular-auditor" aria-label="Link to this section">#</a></h3>
+<pre><code>python3 baseline/tools/baseline-validate.py --target . --auditor-output iso_27001</code></pre>
+<p>This writes what an ISO/IEC 27001:2022 auditor expects, beside the report, as Markdown and as an Excel workbook (<code>iso_27001-statement-of-applicability.md</code> and <code>.xlsx</code>):</p>
+<ul><li>
+<strong>Statement of Applicability (clause 6.1.3 d).</strong> It has a row for each of the 93 Annex A controls. Each row says whether the control applies, why it is included or excluded, how far it is implemented, which Baseline controls and evidence stand behind it, and your own implementation statements.
+<ul><li>
+A control is excluded only for the reason the record gives.
+</li><li>
+A control that applies, but whose Baseline controls you have scoped out, stays applicable and shows as not tested here.
+</li><li>
+A control whose applicability waits on one of your answers shows as "decision needed".
+</li></ul>
+</li><li>
+<strong>Risk treatment plan (clause 6.1.3 e).</strong> Your open findings, each with the Annex A controls it treats.
+</li><li>
+<strong>Management-system clauses 4 to 10.</strong> Each clause gets one result:
+<ul><li>
+Met: current evidence, checked.
+</li><li>
+Partial: some evidence, with the gap named.
+</li><li>
+Missing: no evidence in this record.
+</li><li>
+Needs a person: a judgment software cannot make, not yet made.
+</li><li>
+Not applicable: only with your reason, and never for ISO 27001, which allows no clause from 4 to 10 to be excluded.
+<p>Inconclusive evidence is never Met. A clause only a person can judge, such as leadership or management review, is Met only when a person's attested answer is behind it.</p>
+</li></ul>
+</li></ul>
+<p>These files are drafts for you to adopt. They are generated from the record, so they cannot disagree with it. They do not certify anything, and Baseline's own wording in them never says "compliant" or "certified": only an accredited certification body can certify. The justification for including a control is yours to give from your own risk assessment, which BL-RA-02 asks for. The clause evidence is recorded once (<code>catalog/management-system-clauses.json</code>) and judged separately for each standard, so that other management-system standards can be added without collecting it again. An example is at <a href="/examples/iso_27001-statement-of-applicability.html"><code>examples/iso_27001-statement-of-applicability.md</code></a>. Its workbook is not published, because the site's deploy refuses zip-format files; run the command above to make your own.</p>
+<h4 id="iso-iec-42001-ai-management">ISO/IEC 42001 (AI management)<a class="anchor" href="#iso-iec-42001-ai-management" aria-label="Link to this section">#</a></h4>
+<pre><code>python3 baseline/tools/baseline-validate.py --target . --auditor-output iso_42001</code></pre>
+<p>This writes the same three things for ISO/IEC 42001:2023 as for ISO 27001: a Statement of Applicability for its 38 Annex A controls, the risk treatment plan, and the clauses 4 to 10. The clauses include the AI risk assessment, AI risk treatment and AI system impact assessment (6.1.2 to 6.1.4 and 8.2 to 8.4). Baseline's AI controls (BL-AI-01 to BL-AI-15) are their main evidence. Register items that serve <code>ai</code> count for clauses no AI control tests. If your system uses AI only as a development tool, as many do, answer discovery's AI questions in the scope file: they decide which Annex A controls apply.</p>
+<h4 id="the-management-system-register-and-iso-9001">The management-system register, and ISO 9001<a class="anchor" href="#the-management-system-register-and-iso-9001" aria-label="Link to this section">#</a></h4>
+<p>List your management system's documents and records once, in <code>evidence/management-system.json</code>. The example at <a href="/examples/management-system.example.json"><code>examples/management-system.example.json</code></a> shows the format, and <a href="/templates/management-system"><code>templates/management-system/</code></a> has short templates for the records small teams most often lack.</p>
+<p>Each item says:</p>
+<ul><li>
+its kind, which matches the kinds in <code>catalog/management-system-clauses.json</code>;
+</li><li>
+which management systems it serves: quality, security or AI;
+</li><li>
+where it is: a committed file, or an https address in whatever tool you keep it in;
+</li><li>
+its owner role, the person who approved it (by role) and when;
+</li><li>
+its review period;
+</li><li>
+for a record, the date of its latest entry.
+</li></ul>
+<p>Baseline checks only that the item is listed (a committed file or a well-formed https address), owned, recorded as approved by a person, and current. Whether it is any good is a person's judgment. Commit the register: nothing in it counts until it is. Two items must not share an id.</p>
+<pre><code>python3 baseline/tools/baseline-validate.py --target . --auditor-output iso_9001</code></pre>
+<p>This writes an evidence map and gap report for ISO 9001:2026 (<code>iso_9001-evidence-map.md</code> and <code>.xlsx</code>). It gives one result for every requirement clause from 4 to 10, with the evidence, its dates and owner, how it was checked, the gap and the next step.</p>
+<p>Some clauses only a person can judge: whether the policy fits, competence, customer satisfaction, internal audit independence and management review. For those, record the accountable person's yes or no in the register's <code>judgments</code>, with <code>by_role</code>, <code>by_kind: "human"</code> and the date <code>on</code>. Until then the result is "Needs a person". Software alone never makes it Met, and a judgment recorded as an AI agent's never counts. Baseline reads what the committed register says; it cannot check who typed it, so keep the register's history and your signatory record honest.</p>
+<p>To exclude a requirement, give the accountable person's reason in <code>not_applicable</code>, with <code>by_role</code>, <code>by_kind: "human"</code> and the date <code>on</code>. This works only where the standard allows it: design and development if you do none, monitoring and measuring resources, customer property and post-delivery activities where there are none. Supplier control, identification and preservation apply to any service, software included, and cannot be excluded.</p>
+<p>The same register feeds <code>--auditor-output iso_27001</code>, for clauses no Baseline control tests. <code>--management-register</code> reads a register from another path inside the target repository. Wherever it is, it counts only when it is committed and unchanged since the last commit.</p>
+<p>The clause numbers follow published summaries of the 2026 edition. Check them against your licensed copy.</p>
+<h2 id="8-claiming-a-tier">8. Claiming a tier<a class="anchor" href="#8-claiming-a-tier" aria-label="Link to this section">#</a></h2>
+<p>Running this yourself supports <strong>Baseline Verified — Attested</strong>, and you may use the single-check mark. Publishing the artifact alongside it is what makes the claim checkable.</p>
+<p><strong>Certified</strong> requires execution and reporting controlled by someone other than you, plus assessor sign-off where a standard legally requires it. You cannot self-issue it. See <a href="/brand/BRAND.md"><code>brand/BRAND.md</code></a>.</p>
+<h2 id="8b-when-a-check-fails-for-the-wrong-reason">8b. When a check fails for the wrong reason<a class="anchor" href="#8b-when-a-check-fails-for-the-wrong-reason" aria-label="Link to this section">#</a></h2>
+<p>A credential pattern matching a fixture in a redaction test, a port opened only in a test harness — a real failure of the check, not a defect in the system. Do not teach the check to skip test paths: a real key in a test file is still a real leaked key, and that is a common way credentials escape.</p>
+<p>Some values are not credentials at all and the checks already let them through: a regular expression, a placeholder such as <code>&lt;your-key&gt;</code>, a reference such as <code>${API_KEY}</code>, and, from 0.8.1, a short hash fingerprint with a length such as <code>'805309a500/108'</code> (8 to 12 hex characters in one case mixing letters and digits, or 10 to 12 digits, then a slash and a length of up to four digits), the form used to confirm a secret is set without storing it. The flip side: a password of exactly that shape would not be caught either, so don't use one. If a value that is plainly not a credential still fails, tell us: it is a defect in the check.</p>
+<p>For anything else there are two honest ways out.</p>
+<p><strong>Build the test value at run time,</strong> for example <code>"AKIA" + "ABCDEFGHIJKLMNOP"</code>, so no file holds a credential-shaped string. Baseline does this in its own tests. It is not a way to hide a key: a real one is never stored split in two, and splitting one would not make it any less leaked.</p>
+<p><strong>Record a deviation</strong> in <code>baseline-scope.json</code>, when the value cannot be built at run time:</p>
+<pre><code>"deviations": {
+  "chk-ai-keys-not-in-source": [{
+    "type": "false-positive",
+    "paths": ["src/export-to-git.php"],
+    "justification": "Fixtures in the redaction self-test; never issued keys.",
+    "declared_by": "Dana Reyes, Head of Security",
+    "declared_on": "2026-12-11",
+    "expires": "2027-06-11"
+  }]
+}</code></pre>
+<p>What that does, and does not do:</p>
+<ul><li>
+the check still runs, still fails, and its output stays in the evidence index;
+</li><li>
+it covers only what it names. For the two secret checks, which list findings as <code>path:line: what</code>, every finding is matched against the <code>paths</code> and <code>matches</code>. A path is a file, a folder ending in <code>/</code>, or a pattern with at least one real folder or file name in it: <code>tests/*.json</code> (<code>*</code> stays within one folder) or <code>tests/**</code> (all folders below). A match is an exact <code>path:line</code> reference such as <code>src/app.py:42</code>. If any finding falls outside them — a new file tripping the same check, say — the control stays a plain exception and report §5.1 lists what is not covered. A bare <code>*</code>, a pattern with no name in it, or free-text matches are not accepted for these checks. For other checks a deviation covers the result as a whole, and you compare it with the raw output. Before 0.8.1 a deviation for one file covered every finding of the check;
+</li><li>
+the control becomes <strong>an exception with an accepted deviation</strong> — never satisfied;
+</li><li>
+<code>--fail-on fail</code> stops treating it as a build break, so the check does not get deleted out of frustration; <code>--fail-on any</code> still reports it;
+</li><li>
+the expiry is required and has no default. On expiry it lapses, the finding returns as an ordinary exception, and someone looks again;
+</li><li>
+the report prints the deviation beside the raw output, because the validator cannot verify the justification covers everything the check reported. That comparison is the reviewer's, and §5.1 gives them both halves.
+</li></ul>
+<h2 id="9-see-what-changed-then-re-run-only-what-moved">9. See what changed, then re-run only what moved<a class="anchor" href="#9-see-what-changed-then-re-run-only-what-moved" aria-label="Link to this section">#</a></h2>
+<pre><code>python3 baseline/tools/baseline-diff.py last-run/artifact.json artifact.json --out impact.md</code></pre>
+<p>The impact report names regressions first, then mapping changes (your evidence did not change — what it answers to did), then checks whose question changed, then the specific check ids to re-run. Everything else carries forward with its original citation and date.</p>
+<h2 id="10-register-if-you-want-to-be-checkable">10. Register, if you want to be checkable<a class="anchor" href="#10-register-if-you-want-to-be-checkable" aria-label="Link to this section">#</a></h2>
+<pre><code>python3 baseline/tools/registry_entry.py artifact.json --unlisted</code></pre>
+<p>Run it in a terminal on your own machine, not in CI. It writes <code>baseline-registry-entry.json</code>: your entry (the tier, dates, versions, result counts and your artifact's SHA-256), sealed. It shows two secrets once, on the terminal, and stores neither:</p>
+<ul><li>
+the <strong>registry ID</strong> (<code>blr-u-…</code>), which you give to whoever should look you up (an auditor, an insurer, a customer). They enter it on the Registry page, which opens the entry in their browser; then they hash the <code>artifact.json</code> you give them and compare. Once your entry is published, the ID cannot change or withdraw it. Share it only after that, once you have opened your entry on the Registry page yourself: until then, anyone holding the ID could send in an entry of their own under it first. Yours would then be refused; the Foundation retires that name, and you make a new entry.
+</li><li>
+the <strong>owner key</strong> (<code>blr-k-…</code>), which you keep. Only it can replace your entry (<code>--unlisted --replaces</code>, with the new record) or withdraw it (<code>--withdraw</code>). Both ask for the old owner key on the terminal, never on the command line. The file they write holds a withdraw token, so keep it as secret as the key until it is published.
+</li></ul>
+<p>Without the ID, a sealed entry is an opaque blob of fixed size, and nothing in it can be read. Send the file, and nothing else, to hello@thebaselinefoundation.org. Keep it private until it is published, and do not commit it to a public repository or fork. The Foundation sees who sent it, adds entries in a monthly batch, and deletes your email once the entry is published. The public page shows only how many sealed entries it has received; the Foundation cannot read them, so it vouches for nothing more.</p>
+<p>Two things stay visible. Every published entry stays in the repository's history as the same opaque blob, even after it is withdrawn. And a replacement removes your old entry in the same batch that adds the new one, so in a small batch someone reading the history could guess that the two are linked, though not whose they are.</p>
+<p>A full, listed entry (<code>--id blr-your-system --artifact-url …</code>, with your artifact hosted yourself) is still possible, but a full record names your gaps, which helps an attacker too. An entry is a pointer to evidence, not a certification.</p>
+<h2 id="11-keep-your-copy-current">11. Keep your copy current<a class="anchor" href="#11-keep-your-copy-current" aria-label="Link to this section">#</a></h2>
+<p>Watch <a href="/changelog/"><code>CHANGELOG.md</code></a> or diff <code>catalog/upstream.json</code> against your pinned copy. When an upstream standard moves, the crosswalk's <code>basis</code> changes and the controls you evidenced may map differently — re-run rather than assume.</p>
+<p class="source">This page is rendered from <a href="/ADOPTING.md">ADOPTING.md</a>, which is the source: tools and agents
+read that file, and it is the version that counts.</p>
+</article>
+</div>
+</body>
+</html>
