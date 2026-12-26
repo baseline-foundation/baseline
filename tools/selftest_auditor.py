@@ -415,8 +415,8 @@ def verify_soc2(mod, artifact) -> list[str]:
             affected.setdefault(rid, []).append(f["id"])
     sev = ["exception", "partial", "undetermined", "awaiting-attestation", "no-check-defined", "deviation-accepted",
            "satisfied", "not-applicable"]
-    words = {"pass": "passed", "fail": "failed", "inconclusive": "could not decide",
-             "requires-attestation": "waiting on a person's answer"}
+    words = dict(zip(("pass", "fail", "inconclusive", "requires-attestation"),
+                     ("passed", "failed", "could not decide", "waiting on a person's answer")))
     for r, x in zip(rows, detail):
         st = x["state"]
         want_scope = {"checked": "Yes", "no-check-yet": "Yes", "scoped-out": "Yes", "not-applicable": "No",
@@ -559,7 +559,7 @@ MUTATIONS = [
      '                raise ValueError(f"{rid}: the record says it does not apply but gives no reason")\n            row.update(in_scope="No"',
      '                pass\n            row.update(in_scope="No"'),
     ("findings are not listed as exceptions", '            exceptions.setdefault(rid, []).append(f["id"])', '            pass'),
-    ("a failed check reads as passed", '"fail": "failed",', '"fail": "passed",'),
+    ("a failed check reads as passed", '("passed", "failed", "could not decide"', '("passed", "passed", "could not decide"'),
     ("a SOC 2 question reads as in scope", 'row.update(in_scope="Decision needed"', 'row.update(in_scope="Yes"'),
     ("the matrix drops its limits", '"service auditor. It is not a SOC 2 report and expresses no opinion',
      '"service auditor. It is a SOC 2 report and expresses an opinion'),

@@ -51,8 +51,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-26T15:16:54Z",
-     "endTimeUtc": "2026-12-26T15:16:57Z"
+     "startTimeUtc": "2026-12-26T15:17:16Z",
+     "endTimeUtc": "2026-12-26T15:17:19Z"
     }
    ],
    "results": [
@@ -229,28 +229,6 @@
        "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
       }
      ]
-    },
-    {
-     "ruleId": "B105",
-     "level": "note",
-     "message": {
-      "text": "Possible hardcoded password: 'passed' (severity low, confidence medium)"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "tools/auditor_outputs.py"
-        },
-        "region": {
-         "startLine": 599
-        }
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "baselineLineText/v1": "9893423671d39b66cfcd285fbb16accb"
-     }
     },
     {
      "ruleId": "B404",
@@ -1614,28 +1592,6 @@
        "justification": "Gate 22 parses only the workbook parts that auditor_outputs.py has just written in a scratch folder (see B405 for this file). Nothing from outside the self-test is parsed."
       }
      ]
-    },
-    {
-     "ruleId": "B105",
-     "level": "note",
-     "message": {
-      "text": "Possible hardcoded password: 'passed' (severity low, confidence medium)"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "tools/selftest_auditor.py"
-        },
-        "region": {
-         "startLine": 418
-        }
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "baselineLineText/v1": "d0db27c6dc6cdbba116e9f023f65fd64"
-     }
     },
     {
      "ruleId": "B603",
@@ -7405,8 +7361,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-26T15:16:57Z",
-     "endTimeUtc": "2026-12-26T15:16:59Z"
+     "startTimeUtc": "2026-12-26T15:17:19Z",
+     "endTimeUtc": "2026-12-26T15:17:21Z"
     }
    ],
    "results": [

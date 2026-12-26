@@ -596,8 +596,8 @@ def markdown(artifact, rows, plan, clauses, register_problems=(), standard="iso_
 
 SOC2_CATEGORY = {"CC": "Common criteria", "A": "Availability", "C": "Confidentiality", "PI": "Processing integrity",
                  "P": "Privacy"}
-CHECK_RESULT = {"pass": "passed", "fail": "failed", "inconclusive": "could not decide",
-                "requires-attestation": "waiting on a person's answer"}
+CHECK_RESULT = dict(zip(("pass", "fail", "inconclusive", "requires-attestation"),
+                        ("passed", "failed", "could not decide", "waiting on a person's answer")))
 
 
 def soc2_category(rid: str) -> str:
