@@ -51,8 +51,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-26T16:13:14Z",
-     "endTimeUtc": "2026-12-26T16:13:17Z"
+     "startTimeUtc": "2026-12-26T15:16:54Z",
+     "endTimeUtc": "2026-12-26T15:16:57Z"
     }
    ],
    "results": [
@@ -229,6 +229,28 @@
        "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
       }
      ]
+    },
+    {
+     "ruleId": "B105",
+     "level": "note",
+     "message": {
+      "text": "Possible hardcoded password: 'passed' (severity low, confidence medium)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/auditor_outputs.py"
+        },
+        "region": {
+         "startLine": 599
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "9893423671d39b66cfcd285fbb16accb"
+     }
     },
     {
      "ruleId": "B404",
@@ -1594,6 +1616,28 @@
      ]
     },
     {
+     "ruleId": "B105",
+     "level": "note",
+     "message": {
+      "text": "Possible hardcoded password: 'passed' (severity low, confidence medium)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_auditor.py"
+        },
+        "region": {
+         "startLine": 418
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "d0db27c6dc6cdbba116e9f023f65fd64"
+     }
+    },
+    {
      "ruleId": "B603",
      "level": "note",
      "message": {
@@ -1606,7 +1650,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 394
+         "startLine": 501
         }
        }
       }
@@ -1635,7 +1679,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 394
+         "startLine": 501
         }
        }
       }
@@ -1664,7 +1708,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 396
+         "startLine": 503
         }
        }
       }
@@ -1693,7 +1737,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 396
+         "startLine": 503
         }
        }
       }
@@ -1722,7 +1766,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 397
+         "startLine": 504
         }
        }
       }
@@ -1751,7 +1795,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 397
+         "startLine": 504
         }
        }
       }
@@ -1780,7 +1824,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 401
+         "startLine": 508
         }
        }
       }
@@ -7290,7 +7334,7 @@
          "uri": "tools/verify-deployment.py"
         },
         "region": {
-         "startLine": 87
+         "startLine": 89
         }
        }
       }
@@ -7319,7 +7363,7 @@
          "uri": "tools/verify-deployment.py"
         },
         "region": {
-         "startLine": 87
+         "startLine": 89
         }
        }
       }
@@ -7361,8 +7405,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-26T16:13:17Z",
-     "endTimeUtc": "2026-12-26T16:13:18Z"
+     "startTimeUtc": "2026-12-26T15:16:57Z",
+     "endTimeUtc": "2026-12-26T15:16:59Z"
     }
    ],
    "results": [

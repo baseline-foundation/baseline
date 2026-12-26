@@ -30,6 +30,8 @@ DOCS = [
      "Example: ISO 42001 Statement of Applicability", "/examples/iso_42001-statement-of-applicability.html"),
     ("examples/iso_9001-evidence-map.md", "examples/iso_9001-evidence-map.html",
      "Example: ISO 9001 evidence map", "/examples/iso_9001-evidence-map.html"),
+    ("examples/soc2-controls-matrix.md", "examples/soc2-controls-matrix.html",
+     "Example: SOC 2 controls matrix", "/examples/soc2-controls-matrix.html"),
 ]
 RENDERED = {src: url for src, _, _, url in DOCS}
 

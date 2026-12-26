@@ -66,6 +66,8 @@ REACHABLE = [
     ("examples/iso_27001-statement-of-applicability.html", "text/html"),
     ("examples/iso_42001-statement-of-applicability.html", "text/html"),
     ("examples/iso_9001-evidence-map.html", "text/html"),
+    ("examples/soc2-controls-matrix.md", "text/plain"),
+    ("examples/soc2-controls-matrix.html", "text/html"),
     ("examples/management-system.example.json", "application/json"),
     ("templates/management-system/README.md", "text/plain"),
     ("checks/", "text/html"),

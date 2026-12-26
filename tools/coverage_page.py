@@ -24,7 +24,7 @@ SHORT = {  # how each framework is named on the page, and the auditor output for
     "nist_800_53_r5": ("NIST SP 800-53 Rev. 5", "moderate baseline", "OSCAL package"),
     "nist_800_171_r3": ("NIST SP 800-171 Rev. 3", "CUI requirements", "OSCAL package"),
     "iso_27001_2022": ("ISO/IEC 27001:2022", "Annex A", "Statement of Applicability"),
-    "soc2_tsc": ("SOC 2", "common criteria", ""),
+    "soc2_tsc": ("SOC 2", "common criteria", "controls matrix"),
     "hipaa_security_rule": ("HIPAA Security Rule", "45 CFR 164 Subpart C", ""),
     "iso_42001": ("ISO/IEC 42001:2023", "AI management, Annex A", "Statement of Applicability"),
     "nist_ai_rmf": ("NIST AI RMF 1.0", "subcategories", ""),

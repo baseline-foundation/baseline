@@ -3,6 +3,22 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.20.0] — 2026-12-26
+
+**A SOC 2 controls matrix.** Validator 0.16.0. Protocol 0.5.0 and crosswalk 0.9.0 are unchanged.
+
+- **`--auditor-output soc2`** writes `soc2-controls-matrix.md` and `.xlsx` beside the report. There is one row for each Trust Services Criterion the record decides: the common criteria, then the optional categories. Each row gives:
+  - whether the criterion is in scope, and why not when it is not;
+  - the Baseline controls that meet it, with the organization's statement of how;
+  - how each control was tested, by script or by a person's attested answer, and the result;
+  - the evidence, and the findings that are exceptions to it.
+- **Two more sheets.** The workbook also lists the exceptions, with owners and due dates, and describes the system (its boundary and components) as a starting point for the system description.
+- **Honest limits.** The matrix is a readiness view, not a SOC 2 report, and expresses no opinion: only a licensed CPA firm examines and reports. One record is one point in time. A Type 2 period needs every run's record across it.
+- **The result for each criterion** is the worst result among its controls. A status or check result the tool does not know is refused, never skipped. A criterion out of scope must carry the record's reason.
+- **Self-test gate 22** adds SOC 2 cases: row for row against the record, workbook read back, reproducible bytes, refusals. It also adds six mutations. Now 48 cases and 22 mutations.
+- **The example matrix** is at `/examples/soc2-controls-matrix.md` and as a readable page. The coverage page lists SOC 2's output.
+- **The home page's AI card** now says fifteen AI controls, five of them checked at least in part by running code. It said ten and six.
+
 ## [0.19.0] — 2026-12-26
 
 **Readable documents.** Protocol 0.5.0, crosswalk 0.9.0 and validator 0.15.0 are unchanged.

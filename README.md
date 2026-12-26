@@ -26,6 +26,7 @@ a relationship with the Baseline Foundation.
 | See the output an assessor gets | [`examples/example-report.md`](examples/example-report.md) · [`examples/oscal/`](examples/oscal/) |
 | Give an ISO 27001 auditor a Statement of Applicability | `--auditor-output iso_27001` · [`examples/iso_27001-statement-of-applicability.md`](examples/iso_27001-statement-of-applicability.md) |
 | Give an ISO 42001 (AI management) auditor a Statement of Applicability | `--auditor-output iso_42001` · [`examples/iso_42001-statement-of-applicability.md`](examples/iso_42001-statement-of-applicability.md) |
+| Give a SOC 2 service auditor a controls matrix | `--auditor-output soc2` · [`examples/soc2-controls-matrix.md`](examples/soc2-controls-matrix.md) |
 | Map your evidence for ISO 9001:2026 | `--auditor-output iso_9001` · [`examples/iso_9001-evidence-map.md`](examples/iso_9001-evidence-map.md) · [`templates/management-system/`](templates/management-system/) |
 | Look up a registered system | [`registry/`](registry/) |
 | Know what changed since last time | [`tools/baseline-diff.py`](https://github.com/baseline-foundation/baseline/blob/main/tools/baseline-diff.py) |

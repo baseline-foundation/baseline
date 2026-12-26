@@ -41,7 +41,7 @@ import shutil
 import subprocess
 import sys
 
-VALIDATOR_VERSION = "0.15.0"
+VALIDATOR_VERSION = "0.16.0"
 OSCAL_TARGET = "1.2.3"
 
 # worst-wins ordering for check results
@@ -797,7 +797,7 @@ def main():
     ap.add_argument("--executor-id", default="")
     ap.add_argument("--period-start", default="", help="start of the coverage period, if this run closes one")
     ap.add_argument("--oscal-dir", default="", help="also emit OSCAL 1.2.x SSP, assessment-plan and assessment-results here")
-    ap.add_argument("--auditor-output", action="append", default=[], choices=["iso_27001", "iso_9001", "iso_42001"],
+    ap.add_argument("--auditor-output", action="append", default=[], choices=["iso_27001", "iso_9001", "iso_42001", "soc2"],
                     help="also write what an auditor of STANDARD expects, as Markdown and a workbook: iso_27001 "
                          "or iso_42001 (Statement of Applicability, risk treatment plan, clauses 4 to 10) or "
                          "iso_9001 (evidence map and gap report, clause by clause); repeatable")
