@@ -58,6 +58,7 @@ REACHABLE = [
     ("catalog/management-system-clauses.json", "application/json"),
     ("examples/iso_27001-statement-of-applicability.md", "text/plain"),
     ("examples/iso_9001-evidence-map.md", "text/plain"),
+    ("examples/iso_42001-statement-of-applicability.md", "text/plain"),
     ("examples/management-system.example.json", "application/json"),
     ("templates/management-system/README.md", "text/plain"),
     ("checks/", "text/html"),

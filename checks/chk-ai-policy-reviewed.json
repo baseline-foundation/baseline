@@ -1,0 +1,14 @@
+{
+  "id": "chk-ai-policy-reviewed",
+  "title": "The AI policy is reviewed, and sets risk tolerance, objectives and decommissioning",
+  "kind": "judgment",
+  "controls": [
+    "BL-AI-09"
+  ],
+  "question": "Is the AI policy reviewed at planned intervals and when things change; are the legal and regulatory requirements involving AI understood and documented, and the characteristics of trustworthy AI built into the policy and practices; does the AI risk management it sets out follow the organization's stated risk tolerance and stay transparent; are objectives for the responsible use of AI systems set; and are there processes for decommissioning AI systems safely?",
+  "evidence": {
+    "expect": "The AI policy with its review history, the risk tolerance it sets, the responsible-use objectives, and the decommissioning process.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-ai-policy-reviewed.json"
+}

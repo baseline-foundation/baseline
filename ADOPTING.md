@@ -499,6 +499,14 @@ again. An example is at
 Its workbook is not published, because the site's deploy refuses zip-format files; run the
 command above to make your own.
 
+#### ISO/IEC 42001 (AI management)
+
+```bash
+python3 baseline/tools/baseline-validate.py --target . --auditor-output iso_42001
+```
+
+This writes the same three things for ISO/IEC 42001:2023 as for ISO 27001: a Statement of Applicability for its 38 Annex A controls, the risk treatment plan, and the clauses 4 to 10. The clauses include the AI risk assessment, AI risk treatment and AI system impact assessment (6.1.2 to 6.1.4 and 8.2 to 8.4). Baseline's AI controls (BL-AI-01 to BL-AI-15) are their main evidence. Register items that serve `ai` count for clauses no AI control tests. If your system uses AI only as a development tool, as many do, answer discovery's AI questions in the scope file: they decide which Annex A controls apply.
+
 #### The management-system register, and ISO 9001
 
 List your management system's documents and records once, in `evidence/management-system.json`. The example at

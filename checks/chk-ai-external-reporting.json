@@ -1,0 +1,14 @@
+{
+  "id": "chk-ai-external-reporting",
+  "title": "Outside parties are told what they must be, and their feedback is used",
+  "kind": "judgment",
+  "controls": [
+    "BL-AI-11"
+  ],
+  "question": "Is it recorded what the organization must or has committed to report to outside parties about its AI systems (incidents, changes, performance), to whom and how fast; and are feedback from outside parties about the AI systems' impacts collected, considered and fed into how the systems are run and changed?",
+  "evidence": {
+    "expect": "The reporting obligations with their parties and deadlines, the reports made, and the feedback collected with the decisions it led to.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-ai-external-reporting.json"
+}

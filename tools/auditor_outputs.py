@@ -4,7 +4,9 @@ Auditor outputs: what an auditor of a given standard expects, generated from a B
 
     python3 tools/auditor_outputs.py artifact.json --standard iso_27001 --out-dir audit/
 
-or, from the validator, --auditor-output iso_27001 (repeatable). Today it writes, for ISO/IEC 27001:2022:
+or, from the validator, --auditor-output iso_27001 (repeatable). For ISO/IEC 27001:2022 it writes the files
+below; for ISO/IEC 42001:2023 the same three, named iso_42001-...; for ISO 9001:2026 an evidence map and gap
+report (iso_9001-evidence-map.md and .xlsx), judged from the organization's management-system register.
 
   iso_27001-statement-of-applicability.md    the Statement of Applicability (clause 6.1.3 d) and
                                              the risk treatment plan (6.1.3 e), for reading
@@ -41,7 +43,7 @@ def escape(text: str) -> str:
     """XML-escape text for an element or attribute value."""
     return (text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
             .replace('"', "&quot;"))
-STANDARDS = {"iso_27001": "iso_27001_2022", "iso_9001": "iso_9001_2026"}
+STANDARDS = {"iso_27001": "iso_27001_2022", "iso_9001": "iso_9001_2026", "iso_42001": "iso_42001"}
 
 # Implementation status, from the worst status among the Baseline controls that map the requirement.
 IMPLEMENTED = {
@@ -77,6 +79,8 @@ def soa_rows(artifact: dict, std: str) -> list[dict]:
         raise ValueError(f"the record has no applicability for {std}; it cannot give a Statement of Applicability")
     controls = {c["id"]: c for c in artifact.get("controls", [])}
     refs = artifact.get("standards", {}).get(std, {}).get("references", {})
+    risk = next((v.get("risk_control") for k, v in load_catalog()["standards"].items() if STANDARDS.get(k) == std),
+                None) or "BL-RA-02"
     rows = []
     for d in appl["detail"]:
         rid, state = d["id"], d["state"]
@@ -94,7 +98,7 @@ def soa_rows(artifact: dict, std: str) -> list[dict]:
             w = worst(statuses)
             row.update(applicable="Yes", included_because=(
                 "Applies to this system, and is treated by " + ", ".join(bl) +
-                ". Confirm the selection against your risk assessment (BL-RA-02)."),
+                f". Confirm the selection against your risk assessment ({risk})."),
                 excluded_because="", status=IMPLEMENTED[w], status_detail=w)
         elif state == "no-check-yet":
             row.update(applicable="Yes", included_because=(
@@ -108,7 +112,7 @@ def soa_rows(artifact: dict, std: str) -> list[dict]:
             reasons = [f"{c}: {(controls.get(c) or {}).get('justification', '').strip()}" for c in bl]
             row.update(applicable="Yes", included_because=(
                 "Applies to this system, but every Baseline control that would test it is declared not applicable "
-                "(" + "; ".join(reasons) + "). Confirm against your risk assessment (BL-RA-02) and evidence it "
+                "(" + "; ".join(reasons) + "). Confirm against your risk assessment (" + risk + ") and evidence it "
                 "directly."), excluded_because="", status="Not tested here: its Baseline controls are scoped out",
                 status_detail="scoped-out")
         elif state == "not-applicable":
@@ -425,6 +429,8 @@ def clause_rows(artifact: dict, standard: str = "iso_27001", register: dict | No
             probs = ["the register itself is not committed, so this entry cannot be traced to a commit"] + probs
         checked.append((it, probs, how))
     judgments = reg.get("judgments", {}).get(standard) or {}
+    fw = (((artifact.get("applicability") or {}).get("frameworks") or {}).get(STANDARDS.get(standard, "")) or {})
+    undecided = sum(1 for x in fw.get("detail", []) if x.get("state") == "question")
     exclusions = reg.get("not_applicable", {}).get(standard) or {}
     out = []
     for c in spec["clauses"]:
@@ -449,12 +455,15 @@ def clause_rows(artifact: dict, standard: str = "iso_27001", register: dict | No
         na = exclusions.get(c["id"])
         judged, jprob = judgment_check(judgments.get(c["id"]), roles, today)
 
-        if standard == "iso_27001" and bl:
+        if spec.get("controls_answer") and bl:
             result, gap = clause_result(present, c["needs_a_person"], False)
             if len(present) < len(bl):
                 result, gap = "Missing", "A Baseline control it names is not in this record: " + ", ".join(
                     x for x in bl if x not in controls) + "."
             gaps = [gap] if gap else []
+            if c.get("needs_soa_resolved") and result == "Met" and undecided:
+                result = "Partial"
+                gaps.append(f"{undecided} Annex A control(s) in the Statement of Applicability wait on a decision.")
         else:
             na_why = ""
             if isinstance(na, dict):
@@ -528,14 +537,15 @@ def _md(s) -> str:
     return _clean(s).replace("|", "\\|").replace("\n", " ")
 
 
-def markdown(artifact, rows, plan, clauses, register_problems=()) -> str:
+def markdown(artifact, rows, plan, clauses, register_problems=(), standard="iso_27001") -> str:
+    name = load_catalog()["standards"][standard]["name"]
     subj = artifact.get("subject", {})
     run = artifact.get("run", {})
     counts = {}
     for r in rows:
         counts[r["applicable"]] = counts.get(r["applicable"], 0) + 1
-    L = [f"# Statement of Applicability: ISO/IEC 27001:2022 Annex A\n",
-         f"- **Edition:** ISO/IEC 27001:2022 (Annex A, 93 controls).",
+    L = [f"# Statement of Applicability: {name} Annex A\n",
+         f"- **Edition:** {name} (Annex A, {len(rows)} controls).",
          f"- **System and scope:** {_md(subj.get('name', ''))}. {_md(subj.get('boundary', ''))}",
          f"- **Record:** {run.get('finished', '')[:10]}, commit {str(subj.get('commit', ''))[:12]}, "
          + ("run by an independent party." if (artifact.get("baseline") or {}).get("tier") == "certified"
@@ -548,7 +558,7 @@ def markdown(artifact, rows, plan, clauses, register_problems=()) -> str:
          f"{counts.get('Decision needed', 0)} waiting on a decision.\n",
          "The justification for including a control comes from the organization's risk assessment. Where this "
          "says a control is treated by Baseline controls, confirm the selection against that assessment "
-         "(BL-RA-02).\n",
+         f"({load_catalog()['standards'][standard].get('risk_control', 'BL-RA-02')}).\n",
          "| Control | Title | Applicable | Justification | Implementation | Baseline controls | Evidence |",
          "|---|---|---|---|---|---|---|"]
     for r in rows:
@@ -758,7 +768,7 @@ def write(artifact: dict, standard: str, out_dir: str, register_path: str | None
     os.makedirs(out_dir, exist_ok=True)
     base = os.path.join(out_dir, f"{standard}-statement-of-applicability")
     with open(base + ".md", "w", encoding="utf-8") as fh:
-        fh.write(markdown(artifact, rows, plan, clauses, register_problems))
+        fh.write(markdown(artifact, rows, plan, clauses, register_problems, standard))
     workbook(base + ".xlsx", [
         ("Statement of Applicability",
          ["Control", "Title", "Applicable", "Justification for inclusion", "Justification for exclusion",

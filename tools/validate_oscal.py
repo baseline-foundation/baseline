@@ -30,6 +30,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 DOCS = [
     ("system-security-plan.json", "trestle.oscal.ssp", "SystemSecurityPlan"),
@@ -83,9 +84,18 @@ def main(argv):
             path = (out_dir / name).resolve()
             if not path.exists():
                 continue
-            proc = subprocess.run(
-                ["trestle", "import", "-f", str(path), "-o", "baseline-" + path.stem],
-                cwd=ws, capture_output=True, text=True, timeout=600)
+            # Importing the SSP fetches NIST's resolved profile over the network. A failed download
+            # ("Cache update failure") says nothing about our documents, so it is retried, twice, with a
+            # pause; any other failure, or a third failed download, still fails the check.
+            for attempt in range(3):
+                proc = subprocess.run(
+                    ["trestle", "import", "-f", str(path), "-o", "baseline-" + path.stem],
+                    cwd=ws, capture_output=True, text=True, timeout=600)
+                if proc.returncode == 0 or "Cache update failure" not in (proc.stderr or "") + (proc.stdout or ""):
+                    break
+                shutil.rmtree(ws / "system-security-plans" / ("baseline-" + path.stem), ignore_errors=True)
+                print(f"   (download of NIST's profile failed for {name}; retrying, attempt {attempt + 2} of 3)")
+                time.sleep(20 * (attempt + 1))
             if proc.returncode != 0:
                 failed = True
                 print(f"   IMPORT FAILED {name}\n           "

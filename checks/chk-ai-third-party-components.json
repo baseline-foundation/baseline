@@ -1,0 +1,14 @@
+{
+  "id": "chk-ai-third-party-components",
+  "title": "Risks from third-party AI components and pre-trained models are controlled",
+  "kind": "judgment",
+  "controls": [
+    "BL-AI-06"
+  ],
+  "question": "For each third-party AI component or pre-trained model the organization uses, are the internal controls for its risks identified and documented, is the component monitored in use as part of the organization's regular monitoring, and is there a contingency for its failure or for an incident at its supplier?",
+  "evidence": {
+    "expect": "For each third-party component or model: its risks and controls, and the monitoring with its latest results.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-ai-third-party-components.json"
+}

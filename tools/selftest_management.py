@@ -466,8 +466,8 @@ MUTATIONS = [
     ("any reason is long enough", '                elif not isinstance(na.get("reason"), str) or len(na["reason"].strip()) < 20:',
      '                elif not isinstance(na.get("reason"), str):'),
     ("an edited register counts", '        if fh.read() != head.stdout:', '        if False:'),
-    ("the register can stand in for a missing ISO 27001 control", '        if standard == "iso_27001" and bl:',
-     '        if standard == "iso_27001" and present:'),
+    ("the register can stand in for a missing ISO 27001 control", '        if spec.get("controls_answer") and bl:',
+     '        if spec.get("controls_answer") and present:'),
 ]
 caught = 0
 for what, old, new in MUTATIONS:

@@ -1,0 +1,14 @@
+{
+  "id": "chk-ai-risk-treatment",
+  "title": "Each AI risk has a decided treatment, a decision-maker, and its residual risk recorded",
+  "kind": "judgment",
+  "controls": [
+    "BL-AI-12"
+  ],
+  "question": "Has a named member of the organization's leadership taken the decision on whether each AI system should be used, given its assessed risks; is the organization's tolerance for AI risk determined, are its risks ranked against it and each given a treatment (with responses ready for the highest), are the risks that remain after treatment documented and accepted by that person, and are the teams that build and run it documenting and sharing the risks they find?",
+  "evidence": {
+    "expect": "The go/no-go decision for each AI system with who made it, the AI risk register with each risk's rank, treatment, residual risk and acceptance, and an example of a risk a team documented and shared.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-ai-risk-treatment.json"
+}

@@ -327,6 +327,68 @@ try:
 except ImportError:
     pass
 
+# --- ISO/IEC 42001: the same engine, its own Annex A and clauses ---------------------------------------
+ISO42 = [q["id"] for q in json.load(open(os.path.join(HOME, "catalog", "requirements.json")))
+         ["frameworks"]["iso_42001"]["requirements"]]
+rows42 = A.soa_rows(ART, "iso_42001")
+det42 = {x["id"]: x for x in ART["applicability"]["frameworks"]["iso_42001"]["detail"]}
+ok("the ISO 42001 SoA has every Annex A control once, in order, each following the record",
+   [r["id"] for r in rows42] == ISO42 and len(ISO42) == 38
+   and all((r["applicable"], r["status_detail"]) == expected(det42[r["id"]]) for r in rows42))
+ok("...and points to the AI risk assessment, not the security one",
+   all("BL-AI-12" in r["included_because"] for r in rows42 if det42[r["id"]]["state"] == "checked"))
+d42 = tempfile.mkdtemp(prefix="bl-gate22-42-")
+names42 = A.write(ART, "iso_42001", d42)
+md42 = open(os.path.join(d42, names42[0]), encoding="utf-8").read()
+ok("its first page names ISO/IEC 42001:2023 and its 38 controls, and never says compliant or certified",
+   "**Edition:** ISO/IEC 42001:2023 (Annex A, 38 controls)" in md42
+   and not re.search(r"\bcompliant\b|\bcertified\b", md42.lower()))
+c42 = {c["clause"]: c for c in A.clause_rows(ART, "iso_42001")}
+ok("its clause table has the AI clauses, 6.1.4 and 8.2 to 8.4, and no clause is ever Not applicable",
+   {"6.1.2", "6.1.3", "6.1.4", "8.2", "8.3", "8.4"} <= set(c42)
+   and all(c["result"] != "Not applicable" for c in c42.values()))
+cells42 = sheet_cells(os.path.join(d42, names42[1]), 1)
+ok("its workbook reads back with one row per Annex A control", len(cells42) == 39 and cells42[1][0] == ISO42[0])
+for c in CATALOG["standards"]["iso_42001"]["clauses"]:
+    if c["baseline"] and not c["gives"]:
+        problems.append(f"ISO 42001 clause {c['id']} names controls but not what they give")
+ok("every ISO 42001 clause names known kinds and existing controls",
+   all(set(c["kinds"]) <= set(CATALOG["kinds"]) and set(c["baseline"]) <= crosswalk_ids
+       for c in CATALOG["standards"]["iso_42001"]["clauses"]))
+
+ok("ISO 27001 still points to the security risk assessment",
+   all("BL-RA-02" in r["included_because"] for r in A.soa_rows(ART, "iso_27001_2022")
+       if r["included_because"] and "Baseline control" in r["included_because"]))
+# the positive path: satisfied AI controls meet a clause; a person's clause needs a person's answer
+good42 = json.loads(json.dumps(ART))
+for c in good42["controls"]:
+    if c["id"].startswith("BL-AI-") or c["id"] == "BL-CA-02":
+        c["status_detail"], c["verifiability"] = "satisfied", "judgment"
+for x in good42["applicability"]["frameworks"]["iso_42001"]["detail"]:
+    if x["state"] == "question":
+        x["state"] = "no-check-yet"
+g42 = {c["clause"]: c for c in A.clause_rows(good42, "iso_42001")}
+ok("an ISO 42001 clause backed by satisfied AI controls is Met", g42["6.1.4"]["result"] == "Met", g42["6.1.4"])
+ok("clause 6.1.3 is not Met while Annex A controls wait on a decision",
+   {c["clause"]: c for c in A.clause_rows(json.loads(json.dumps(good42 | {"applicability": ART["applicability"]})),
+                                         "iso_42001")}["6.1.3"]["result"] == "Partial")
+ok("scope and documented information are not met by an AI control alone",
+   g42["4.3"]["result"] == "Missing" and g42["7.5"]["result"] == "Missing")
+regai = {"items": [{"id": "AIS", "kind": "context", "title": "AI context", "systems": ["ai"],
+                    "location": "https://docs.example.org/ai/context", "owner_role": ART["subject"]["roles"][0]["id"],
+                    "approved_by": {"kind": "human", "role": ART["subject"]["roles"][0]["id"]},
+                    "approved_on": ART["run"]["finished"][:10]},
+                   {"id": "QS", "kind": "change-plan", "title": "Quality change plan", "systems": ["quality"],
+                    "location": "https://docs.example.org/q/changes", "owner_role": ART["subject"]["roles"][0]["id"],
+                    "approved_by": {"kind": "human", "role": ART["subject"]["roles"][0]["id"]},
+                    "approved_on": ART["run"]["finished"][:10]}],
+         "judgments": {}, "not_applicable": {}}
+r42 = {c["clause"]: c for c in A.clause_rows(good42, "iso_42001", regai)}
+ok("a register item serving ai answers an ISO 42001 clause no AI control tests", r42["4.1"]["result"] == "Met")
+ok("...and an item serving only quality does not", r42["6.3"]["result"] == "Missing")
+d42e = tempfile.mkdtemp(prefix="bl-gate22-42e-")
+open(os.path.join(d42e, "x"), "w").write("x\n")
+
 # --- end to end: the validator's flag, the artifact field and the report appendix ----------------------
 e2e = tempfile.mkdtemp(prefix="bl-gate22-e2e-")
 subprocess.run(["git", "init", "-q", e2e], check=True)
@@ -338,7 +400,8 @@ out = os.path.join(e2e, "out")
 os.makedirs(out)
 r = subprocess.run([sys.executable, os.path.join(HOME, "tools", "baseline-validate.py"), "--target", e2e,
                     "--no-previous", "--fail-on", "never", "--out", os.path.join(out, "a.json"),
-                    "--report", os.path.join(out, "r.md"), "--auditor-output", "iso_27001"],
+                    "--report", os.path.join(out, "r.md"), "--auditor-output", "iso_27001",
+                    "--auditor-output", "iso_42001"],
                    capture_output=True, text=True, timeout=600)
 try:
     ea = json.load(open(os.path.join(out, "a.json")))
@@ -347,7 +410,8 @@ try:
        r.returncode == 0 and ea.get("auditor_outputs", [{}])[0].get("documents") == [
            "iso_27001-statement-of-applicability.md", "iso_27001-statement-of-applicability.xlsx"]
        and all(os.path.exists(os.path.join(out, n)) for n in ea["auditor_outputs"][0]["documents"])
-       and "## Appendix B. Auditor outputs" in rep_md and "## Appendix C. Limitations" in rep_md, r.stderr[-400:])
+       and "## Appendix B. Auditor outputs" in rep_md and "## Appendix C. Limitations" in rep_md
+       and os.path.exists(os.path.join(out, "iso_42001-statement-of-applicability.md")), r.stderr[-400:])
 except (OSError, ValueError) as exc:
     ok("the validator writes the auditor outputs, records them and lists them in the report", False, str(exc))
 shutil.rmtree(e2e, ignore_errors=True)
@@ -380,6 +444,8 @@ MUTATIONS = [
      '    if False:'),
     ("the first page drops its limits", '"- **Limits:** generated by Baseline from that record, as a draft',
      '"- generated by Baseline from that record, as a draft'),
+    ("the SoA does not hold back risk treatment", '            if c.get("needs_soa_resolved") and result == "Met" and undecided:',
+     '            if False:'),
     ("the workbook carries a timestamp", "date_time=(2026, 1, 1, 0, 0, 0)",
      "date_time=__import__('time').localtime()[:5] + (__import__('time').time_ns() % 60,)"),
 ]
@@ -399,7 +465,9 @@ for what, old, new in MUTATIONS:
         try:
             noticed = (M.clause_result([ctl("BL-X", "satisfied"), ctl("BL-Y", "undetermined")], False)[0] == "Met"
                        or M.clause_result([ctl("BL-X", "satisfied", "deterministic")], True)[0] == "Met"
-                       or {c["clause"]: c for c in M.clause_rows(allna)}["9.3"]["result"] == "Not applicable")
+                       or {c["clause"]: c for c in M.clause_rows(allna)}["9.3"]["result"] == "Not applicable"
+                       or {c["clause"]: c for c in M.clause_rows(json.loads(json.dumps(
+                           good42 | {"applicability": ART["applicability"]})), "iso_42001")}["6.1.3"]["result"] == "Met")
         except Exception:
             noticed = True
     if not noticed:

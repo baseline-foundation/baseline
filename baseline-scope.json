@@ -38,6 +38,31 @@
     }
   ],
   "implementation": {
+    "BL-AI-11": {
+      "statement": "Not yet evidenced. The Foundation's system contains no AI; its code is written and reviewed with an AI agent, which AI-USE.md says is not a component of the system. Concerns about Baseline in general reach the maintainer through SECURITY.md and hello@thebaselinefoundation.org, but no channel or record specific to AI concerns, and no list of what must be reported to outside parties about the agent's use, exists yet for chk-ai-concern-reporting and chk-ai-external-reporting.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-AI-12": {
+      "statement": "Not yet evidenced. AI-USE.md sets out how the agent is used and what it may not do: it decides no result, is told no password and merges nothing. The maintainer decided to use it. But no written impact assessment, AI risk register or record of the oversight roles exists yet for chk-ai-impact-assessment, chk-ai-risk-treatment and chk-ai-oversight-roles.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-AI-13": {
+      "statement": "Not yet evidenced. The Foundation develops no AI system of its own; it uses a third-party agent. How the agent's work is specified and checked (branches, reviews by a separate agent, the self-test, the maintainer's merge) is in AI-USE.md and CONTRIBUTING.md. Whether chk-ai-development-process applies, and how the agent is switched off (removing the GitHub access the maintainer grants it) for chk-ai-deactivation, are not yet recorded.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-AI-14": {
+      "statement": "Not yet evidenced. The agent's work is checked change by change (the self-test, reviews by a separate agent, code analysis), but the agent itself is not measured against chosen metrics, and no evaluation plan or results exist for chk-ai-evaluation-plan, chk-ai-evaluation-results and chk-ai-monitoring-feedback.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-AI-15": {
+      "statement": "Partially implemented. AI-USE.md tells readers and adopters how AI is used to build Baseline, and the AI-drafted crosswalk mappings are labelled as proposals. Whether that is everything users and interested parties need is not yet answered for chk-ai-user-information.",
+      "responsible_role": "maintainer",
+      "status": "partial"
+    },
     "BL-GV-01": {
       "statement": "Not yet evidenced. The Foundation has one accountable person, the maintainer, who holds every security role, decides what the Foundation spends on security, and approves its policies. No roles record, management review or audit-testing rules have been written down yet; chk-security-roles-assigned, chk-management-review and chk-audit-testing-protected wait on them. Baseline's own checks only read the repository.",
       "responsible_role": "maintainer",

@@ -1,0 +1,14 @@
+{
+  "id": "chk-ai-evaluation-plan",
+  "title": "The metrics for each AI system are chosen, reviewed, and assessed independently",
+  "kind": "judgment",
+  "controls": [
+    "BL-AI-14"
+  ],
+  "question": "For each AI system, are the methods, metrics and test, evaluation, verification and validation tools for measuring its risks and trustworthiness chosen and documented (with the ones not measured, and why), are their suitability, and the effectiveness of the controls already in place, reviewed regularly, and are they assessed by people who did not build the system?",
+  "evidence": {
+    "expect": "The evaluation plan for each AI system: the metrics and methods, what is not measured and why, the last review of them, and who assessed them.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-ai-evaluation-plan.json"
+}
