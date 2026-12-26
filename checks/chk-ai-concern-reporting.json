@@ -1,0 +1,14 @@
+{
+  "id": "chk-ai-concern-reporting",
+  "title": "Concerns about AI systems can be raised safely and are handled",
+  "kind": "judgment",
+  "controls": [
+    "BL-AI-11"
+  ],
+  "question": "Can anyone who works with or is affected by the organization's AI systems raise a concern about them (for example a harmful output, misuse or a policy breach) through a known channel, without fear of reprisal, and is each concern recorded, looked into and answered?",
+  "evidence": {
+    "expect": "The channel and how people are told of it, the protection for those who raise concerns, and the record of recent concerns with what was done about each (or the statement that none were raised).",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-ai-concern-reporting.json"
+}

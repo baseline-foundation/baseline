@@ -1,0 +1,14 @@
+{
+  "id": "chk-ai-monitoring-feedback",
+  "title": "AI systems are monitored in use, and findings and feedback lead to change",
+  "kind": "judgment",
+  "controls": [
+    "BL-AI-14"
+  ],
+  "question": "Are each AI system's risks, including new and unforeseen ones, tracked while it is in use, is feedback from users and affected people gathered and assessed against the metrics, and do these lead to recorded improvements?",
+  "evidence": {
+    "expect": "The monitoring for each AI system, the risks tracked, the feedback gathered with its assessment, and the improvements made as a result.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-ai-monitoring-feedback.json"
+}

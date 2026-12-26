@@ -1,0 +1,14 @@
+{
+  "id": "chk-ai-tooling-documented",
+  "title": "The tools and computing resources each AI system uses are documented",
+  "kind": "judgment",
+  "controls": [
+    "BL-AI-01"
+  ],
+  "question": "Does the AI inventory record, for each AI system, the tools and computing resources it depends on (models, frameworks, services, development and deployment tooling), kept current as they change?",
+  "evidence": {
+    "expect": "The inventory entries with their tooling and resources, and the date they were last updated.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-ai-tooling-documented.json"
+}

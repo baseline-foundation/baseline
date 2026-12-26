@@ -327,6 +327,35 @@ try:
 except ImportError:
     pass
 
+# --- ISO/IEC 42001: the same engine, its own Annex A and clauses ---------------------------------------
+ISO42 = [q["id"] for q in json.load(open(os.path.join(HOME, "catalog", "requirements.json")))
+         ["frameworks"]["iso_42001"]["requirements"]]
+rows42 = A.soa_rows(ART, "iso_42001")
+det42 = {x["id"]: x for x in ART["applicability"]["frameworks"]["iso_42001"]["detail"]}
+ok("the ISO 42001 SoA has every Annex A control once, in order, each following the record",
+   [r["id"] for r in rows42] == ISO42 and len(ISO42) == 38
+   and all((r["applicable"], r["status_detail"]) == expected(det42[r["id"]]) for r in rows42))
+ok("...and points to the AI risk assessment, not the security one",
+   all("BL-AI-12" in r["included_because"] for r in rows42 if det42[r["id"]]["state"] == "checked"))
+d42 = tempfile.mkdtemp(prefix="bl-gate22-42-")
+names42 = A.write(ART, "iso_42001", d42)
+md42 = open(os.path.join(d42, names42[0]), encoding="utf-8").read()
+ok("its first page names ISO/IEC 42001:2023 and its 38 controls, and never says compliant or certified",
+   "**Edition:** ISO/IEC 42001:2023 (Annex A, 38 controls)" in md42
+   and not re.search(r"\bcompliant\b|\bcertified\b", md42.lower()))
+c42 = {c["clause"]: c for c in A.clause_rows(ART, "iso_42001")}
+ok("its clause table has the AI clauses, 6.1.4 and 8.2 to 8.4, and no clause is ever Not applicable",
+   {"6.1.2", "6.1.3", "6.1.4", "8.2", "8.3", "8.4"} <= set(c42)
+   and all(c["result"] != "Not applicable" for c in c42.values()))
+cells42 = sheet_cells(os.path.join(d42, names42[1]), 1)
+ok("its workbook reads back with one row per Annex A control", len(cells42) == 39 and cells42[1][0] == ISO42[0])
+for c in CATALOG["standards"]["iso_42001"]["clauses"]:
+    if c["baseline"] and not c["gives"]:
+        problems.append(f"ISO 42001 clause {c['id']} names controls but not what they give")
+ok("every ISO 42001 clause names known kinds and existing controls",
+   all(set(c["kinds"]) <= set(CATALOG["kinds"]) and set(c["baseline"]) <= crosswalk_ids
+       for c in CATALOG["standards"]["iso_42001"]["clauses"]))
+
 # --- end to end: the validator's flag, the artifact field and the report appendix ----------------------
 e2e = tempfile.mkdtemp(prefix="bl-gate22-e2e-")
 subprocess.run(["git", "init", "-q", e2e], check=True)

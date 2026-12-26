@@ -1,6 +1,6 @@
 {
   "schema": "https://thebaselinefoundation.org/schema/crosswalk.schema.json",
-  "crosswalk_version": "0.7.0",
+  "crosswalk_version": "0.8.0",
   "protocol_version": "0.5.0",
   "generated": "2026-12-24",
   "license": "CC-BY-4.0",
@@ -687,11 +687,12 @@
       "id": "BL-AI-01",
       "title": "AI systems and agents are inventoried",
       "intent": "Every model, agent and AI service the system depends on is listed, with an owner.",
-      "verifiability": "deterministic",
+      "verifiability": "mixed",
       "maps": {
         "iso_42001": [
           "A.4.2",
-          "A.6.2.7"
+          "A.6.2.7",
+          "A.4.4"
         ],
         "nist_ai_rmf": [
           "MAP 1.1",
@@ -711,7 +712,8 @@
         ]
       },
       "checks": [
-        "chk-ai-inventory-present"
+        "chk-ai-inventory-present",
+        "chk-ai-tooling-documented"
       ]
     },
     {
@@ -851,7 +853,9 @@
         "nist_ai_rmf": [
           "GOVERN 6.1",
           "GOVERN 6.2",
-          "MAP 4.1"
+          "MAP 4.1",
+          "MAP 4.2",
+          "MANAGE 3.2"
         ],
         "soc2_tsc": [
           "CC9.2"
@@ -866,7 +870,8 @@
         ]
       },
       "checks": [
-        "chk-ai-supplier-terms"
+        "chk-ai-supplier-terms",
+        "chk-ai-third-party-components"
       ]
     },
     {
@@ -940,12 +945,17 @@
           "A.2.2",
           "A.2.3",
           "A.3.2",
-          "A.4.6"
+          "A.4.6",
+          "A.2.4",
+          "A.9.3"
         ],
         "nist_ai_rmf": [
           "GOVERN 1.1",
           "GOVERN 2.1",
-          "GOVERN 2.2"
+          "GOVERN 2.2",
+          "GOVERN 1.3",
+          "GOVERN 1.4",
+          "GOVERN 1.7"
         ],
         "soc2_tsc": [
           "CC1.1",
@@ -962,20 +972,24 @@
         ]
       },
       "checks": [
-        "chk-ai-acceptable-use"
+        "chk-ai-acceptable-use",
+        "chk-ai-policy-reviewed"
       ]
     },
     {
       "id": "BL-AI-10",
       "title": "Training and fine-tuning data provenance is recorded",
       "intent": "Where the data came from, what rights apply to it, and what it contains are documented before it trains anything.",
-      "verifiability": "deterministic",
+      "verifiability": "mixed",
       "maps": {
         "iso_42001": [
           "A.7.3",
           "A.7.4",
           "A.7.5",
-          "A.6.2.8"
+          "A.6.2.8",
+          "A.4.3",
+          "A.7.2",
+          "A.7.6"
         ],
         "nist_ai_rmf": [
           "MAP 2.3",
@@ -996,7 +1010,8 @@
         ]
       },
       "checks": [
-        "chk-data-provenance-recorded"
+        "chk-data-provenance-recorded",
+        "chk-ai-data-documented"
       ]
     },
     {
@@ -1895,6 +1910,140 @@
       },
       "checks": [
         "chk-supply-chain-risk"
+      ]
+    },
+    {
+      "id": "BL-AI-11",
+      "title": "Concerns about AI systems can be raised, and outside parties are told what they must be",
+      "intent": "People can raise concerns about the organization's AI systems through a known, protected channel and the concerns are handled; and the organization tells outside parties what it has committed to tell them, and takes in their feedback.",
+      "verifiability": "judgment",
+      "maps": {
+        "iso_42001": [
+          "A.3.3",
+          "A.8.3"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN 5.1",
+          "GOVERN 5.2"
+        ]
+      },
+      "checks": [
+        "chk-ai-concern-reporting",
+        "chk-ai-external-reporting"
+      ]
+    },
+    {
+      "id": "BL-AI-12",
+      "title": "AI risks and impacts are assessed and treated, with human oversight defined",
+      "intent": "Before an AI system is used, and when it changes, its purpose, context, benefits, costs and its impacts on people and society are assessed and recorded; each risk has a decided treatment and an accountable decision-maker; and the people overseeing it, and how, are defined.",
+      "verifiability": "judgment",
+      "maps": {
+        "iso_42001": [
+          "A.5.2",
+          "A.5.3",
+          "A.5.4",
+          "A.5.5"
+        ],
+        "nist_ai_rmf": [
+          "GOVERN 2.3",
+          "GOVERN 3.1",
+          "GOVERN 3.2",
+          "GOVERN 4.1",
+          "GOVERN 4.2",
+          "GOVERN 4.3",
+          "MAP 1.2",
+          "MAP 1.3",
+          "MAP 1.4",
+          "MAP 1.6",
+          "MAP 3.1",
+          "MAP 3.2",
+          "MAP 3.3",
+          "MAP 3.4",
+          "MAP 3.5",
+          "MAP 5.1",
+          "MAP 5.2",
+          "MANAGE 1.1",
+          "MANAGE 1.2",
+          "MANAGE 1.3",
+          "MANAGE 1.4"
+        ]
+      },
+      "checks": [
+        "chk-ai-impact-assessment",
+        "chk-ai-risk-treatment",
+        "chk-ai-oversight-roles"
+      ]
+    },
+    {
+      "id": "BL-AI-13",
+      "title": "AI systems are developed responsibly to a specification, and can be switched off",
+      "intent": "AI systems are developed to responsible-development objectives through defined processes and against a recorded specification; and each can be superseded, disengaged or switched off, with procedures for risks that were not foreseen.",
+      "verifiability": "judgment",
+      "maps": {
+        "iso_42001": [
+          "A.6.1.2",
+          "A.6.1.3",
+          "A.6.2.2"
+        ],
+        "nist_ai_rmf": [
+          "MANAGE 2.1",
+          "MANAGE 2.3",
+          "MANAGE 2.4"
+        ]
+      },
+      "checks": [
+        "chk-ai-development-process",
+        "chk-ai-deactivation"
+      ]
+    },
+    {
+      "id": "BL-AI-14",
+      "title": "AI system performance and trustworthiness are measured and monitored",
+      "intent": "The organization measures what matters about each AI system (validity, reliability, safety, security, privacy, fairness, explainability and environmental impact, as they apply) against chosen metrics, monitors them in use, and acts on what it finds and on feedback.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_ai_rmf": [
+          "MEASURE 1.1",
+          "MEASURE 1.2",
+          "MEASURE 1.3",
+          "MEASURE 2.1",
+          "MEASURE 2.3",
+          "MEASURE 2.4",
+          "MEASURE 2.5",
+          "MEASURE 2.8",
+          "MEASURE 2.9",
+          "MEASURE 2.10",
+          "MEASURE 2.11",
+          "MEASURE 2.12",
+          "MEASURE 2.13",
+          "MEASURE 3.1",
+          "MEASURE 3.2",
+          "MEASURE 4.1",
+          "MEASURE 4.2",
+          "MEASURE 4.3",
+          "MANAGE 4.2"
+        ]
+      },
+      "checks": [
+        "chk-ai-evaluation-plan",
+        "chk-ai-evaluation-results",
+        "chk-ai-monitoring-feedback"
+      ]
+    },
+    {
+      "id": "BL-AI-15",
+      "title": "Users and interested parties get the information they need about AI systems",
+      "intent": "The people who use an AI system, and other interested parties including customers, are given the documentation and information they need about it, and the organization meets its obligations to customers for AI.",
+      "verifiability": "judgment",
+      "maps": {
+        "iso_42001": [
+          "A.8.2",
+          "A.8.5",
+          "A.10.4"
+        ]
+      },
+      "checks": [
+        "chk-ai-user-information"
       ]
     }
   ]

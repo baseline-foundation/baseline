@@ -1,0 +1,14 @@
+{
+  "id": "chk-ai-impact-assessment",
+  "title": "Each AI system's purpose, context and impacts are assessed and recorded",
+  "kind": "judgment",
+  "controls": [
+    "BL-AI-12"
+  ],
+  "question": "For each AI system, is there a recorded assessment, made before it is used and again when it changes substantially, of its intended purpose and business value, the context it is used in (with people from the relevant disciplines involved), the requirements it must meet, its benefits and the costs of its errors, the limits of its intended use, and the likelihood and size of its impacts on individuals, groups and society, with the people affected or their representatives consulted where that is appropriate?",
+  "evidence": {
+    "expect": "The impact assessment for each AI system with its date and who took part, and how affected people were consulted or why they were not.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-ai-impact-assessment.json"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "chk-ai-data-documented",
+  "title": "The data each AI system uses is documented, and its preparation defined",
+  "kind": "judgment",
+  "controls": [
+    "BL-AI-10"
+  ],
+  "question": "For each AI system, are the data resources it uses documented (what, where from, under what terms), are the criteria for data used to develop and improve it defined, and are the methods used to prepare that data defined and recorded?",
+  "evidence": {
+    "expect": "For each AI system: the data resources, the criteria for development data, and the data preparation methods.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-ai-data-documented.json"
+}

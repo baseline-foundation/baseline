@@ -3,6 +3,37 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.17.0] — 2026-12-26
+
+**ISO/IEC 42001 for auditors.** Crosswalk 0.8.0 and validator 0.15.0. Protocol 0.5.0 is unchanged.
+
+- **Full mapping of ISO 42001 Annex A and the NIST AI RMF.** All 38 ISO/IEC 42001:2023 Annex A controls, and all 72 NIST AI RMF 1.0 subcategories Baseline lists, now have a Baseline control behind them.
+  - Five new AI controls, with 11 judgment checks:
+    - BL-AI-11: concerns raised, and outside parties informed.
+    - BL-AI-12: AI risks and impacts assessed and treated, with human oversight defined.
+    - BL-AI-13: AI developed to a specification, and able to be switched off.
+    - BL-AI-14: AI performance and trustworthiness measured and monitored.
+    - BL-AI-15: users and interested parties informed.
+  - Four controls extended, with one judgment check each:
+    - BL-AI-01: tooling.
+    - BL-AI-06: third-party components and pre-trained models.
+    - BL-AI-09: policy review, risk tolerance and decommissioning.
+    - BL-AI-10: data resources and preparation.
+  - The mappings were drafted by an AI agent and are published as proposals for review. They are listed in `catalog/crosswalk-0.8.0-notes.md`.
+- **Auditor output for ISO 42001.** `--auditor-output iso_42001` writes three things, using the same engine and rules as ISO 27001:
+  - a Statement of Applicability for the 38 Annex A controls;
+  - the risk treatment plan;
+  - clauses 4 to 10, including the AI-specific ones: AI risk assessment, AI risk treatment and AI system impact assessment (6.1.2 to 6.1.4, and 8.2 to 8.4).
+
+  The AI controls are the main evidence. Register items that serve `ai` count for clauses no AI control tests. As in ISO 27001, no clause from 4 to 10 can be excluded.
+- **The Foundation's own record** gains statements for the five new controls. They say plainly what is not yet evidenced. The Foundation's only AI system is the agent that builds it.
+- **The checks page** lists all 101 checks.
+
+**Self-test gate 22** adds ISO 42001 cases:
+- every Annex A row follows the record;
+- inclusions point to the AI risk assessment;
+- the first page, the AI clauses and the workbook are right.
+
 ## [0.16.0] — 2026-12-26
 
 **ISO 9001:2026, and one register for every management system.** This release ships validator 0.14.0. Protocol 0.5.0 and crosswalk 0.7.0 are unchanged.

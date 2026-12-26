@@ -1,0 +1,14 @@
+{
+  "id": "chk-ai-deactivation",
+  "title": "Each AI system can be switched off, and unforeseen risks have a response",
+  "kind": "judgment",
+  "controls": [
+    "BL-AI-13"
+  ],
+  "question": "Can each AI system be superseded, disengaged or switched off when it behaves unacceptably, by whom and how fast, has that been tried, is there a procedure for responding to risks that were not foreseen, and were the resources needed to manage its risks weighed against non-AI alternatives?",
+  "evidence": {
+    "expect": "For each AI system: how it is switched off and by whom, the date it was last tried, the procedure for unforeseen risks, and the record of the alternatives considered.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-ai-deactivation.json"
+}

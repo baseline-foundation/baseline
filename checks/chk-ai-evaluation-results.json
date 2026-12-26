@@ -1,0 +1,14 @@
+{
+  "id": "chk-ai-evaluation-results",
+  "title": "Each AI system's evaluation results are recorded and current",
+  "kind": "judgment",
+  "controls": [
+    "BL-AI-14"
+  ],
+  "question": "Within the last twelve months, or since its last substantial change, has each AI system been evaluated against its metrics, with the results recorded, for the characteristics that apply to it: performance in conditions like its use, validity and reliability, safety, security and resilience, transparency and accountability, explainability, privacy, fairness and bias, and environmental impact, with the test sets and conditions documented?",
+  "evidence": {
+    "expect": "The evaluation results for each AI system with their dates, the test sets and conditions, and the characteristics judged not to apply with the reason.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-ai-evaluation-results.json"
+}

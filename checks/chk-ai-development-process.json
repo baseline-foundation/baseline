@@ -1,0 +1,14 @@
+{
+  "id": "chk-ai-development-process",
+  "title": "AI systems are developed through defined processes against a specification",
+  "kind": "judgment",
+  "controls": [
+    "BL-AI-13"
+  ],
+  "question": "Are objectives for the responsible development of AI systems set and used, are the processes for designing and developing them defined (including how those objectives are met and checked), and does each AI system have a recorded specification of its requirements, including for new systems and for substantial changes?",
+  "evidence": {
+    "expect": "The objectives and processes, and the specification for each AI system with its version and the changes made.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-ai-development-process.json"
+}

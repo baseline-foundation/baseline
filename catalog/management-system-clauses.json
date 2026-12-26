@@ -46,7 +46,8 @@
   "internal-audit": "The internal audit programme and its reports, by auditors who do not audit their own work",
   "management-review": "Management review records: inputs, decisions and actions",
   "improvement": "Improvement actions and their results",
-  "corrective-actions": "Corrective actions, each with its cause, action and a later check that it worked"
+  "corrective-actions": "Corrective actions, each with its cause, action and a later check that it worked",
+  "impact-assessment": "Assessments of what an AI system could do to individuals, groups and society, with their dates"
  },
  "standards": {
   "iso_27001": {
@@ -372,7 +373,9 @@
      "may_be_excluded": false
     }
    ],
-   "numbers_source": "ISO/IEC 27001:2022 clause numbering; check against a licensed copy."
+   "numbers_source": "ISO/IEC 27001:2022 clause numbering; check against a licensed copy.",
+   "controls_answer": true,
+   "risk_control": "BL-RA-02"
   },
   "iso_9001": {
    "name": "ISO 9001:2026",
@@ -1039,7 +1042,358 @@
      "may_be_excluded": false
     }
    ],
-   "numbers_source": "ISO 9001:2026 (edition 6, published 2026-09-16). Clause numbers and order are taken from two independent published clause-by-clause summaries that agree with each other (qualityfieldguides.com and qlause.app), not from the standard itself: confirm them against a licensed copy."
+   "numbers_source": "ISO 9001:2026 (edition 6, published 2026-09-16). Clause numbers and order are taken from two independent published clause-by-clause summaries that agree with each other (qualityfieldguides.com and qlause.app), not from the standard itself: confirm them against a licensed copy.",
+   "controls_answer": false
+  },
+  "iso_42001": {
+   "name": "ISO/IEC 42001:2023",
+   "system": "ai",
+   "controls_answer": true,
+   "numbers_source": "ISO/IEC 42001:2023 clause numbering; titles are Baseline's own short descriptions. Check them against a licensed copy.",
+   "clauses": [
+    {
+     "id": "4.1",
+     "title": "Understanding the organization and its context",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "context"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "4.2",
+     "title": "Needs and expectations of interested parties",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "interested-parties"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "4.3",
+     "title": "Scope of the AI management system",
+     "baseline": [
+      "BL-AI-01"
+     ],
+     "gives": "The inventory of the AI systems in scope, and their owners.",
+     "kinds": [
+      "scope"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "4.4",
+     "title": "AI management system",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "process-map"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "5.1",
+     "title": "Leadership and commitment",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "leadership"
+     ],
+     "needs_a_person": true,
+     "may_be_excluded": false
+    },
+    {
+     "id": "5.2",
+     "title": "AI policy",
+     "baseline": [
+      "BL-AI-09"
+     ],
+     "gives": "An AI policy that is governed, understood, reviewed and sets risk tolerance.",
+     "kinds": [
+      "policy"
+     ],
+     "needs_a_person": true,
+     "may_be_excluded": false
+    },
+    {
+     "id": "5.3",
+     "title": "Roles, responsibilities and authorities",
+     "baseline": [
+      "BL-AI-12"
+     ],
+     "gives": "Defined human oversight of each AI system, with who holds each role.",
+     "kinds": [
+      "roles"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "6.1.1",
+     "title": "Actions to address risks and opportunities: general",
+     "baseline": [
+      "BL-AI-12"
+     ],
+     "gives": "Each AI system's risks assessed and treated.",
+     "kinds": [
+      "risk-register"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "6.1.2",
+     "title": "AI risk assessment",
+     "baseline": [
+      "BL-AI-12"
+     ],
+     "gives": "A recorded risk assessment for each AI system.",
+     "kinds": [
+      "risk-register"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "6.1.3",
+     "title": "AI risk treatment",
+     "baseline": [
+      "BL-AI-12"
+     ],
+     "gives": "A decided treatment for each AI risk, with residual risk accepted by an accountable person, and the Statement of Applicability.",
+     "kinds": [
+      "risk-register"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "6.1.4",
+     "title": "AI system impact assessment",
+     "baseline": [
+      "BL-AI-12"
+     ],
+     "gives": "An impact assessment for each AI system, on individuals, groups and society.",
+     "kinds": [
+      "impact-assessment"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "6.2",
+     "title": "AI objectives and planning to achieve them",
+     "baseline": [
+      "BL-AI-09",
+      "BL-AI-13"
+     ],
+     "gives": "Objectives for responsible development and use of AI.",
+     "kinds": [
+      "objectives"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "6.3",
+     "title": "Planning of changes",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "change-plan"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "7.1",
+     "title": "Resources",
+     "baseline": [
+      "BL-AI-01",
+      "BL-AI-10"
+     ],
+     "gives": "The tooling, computing and data resources of each AI system, documented.",
+     "kinds": [
+      "resources"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "7.2",
+     "title": "Competence",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "competence"
+     ],
+     "needs_a_person": true,
+     "may_be_excluded": false
+    },
+    {
+     "id": "7.3",
+     "title": "Awareness",
+     "baseline": [
+      "BL-AI-09"
+     ],
+     "gives": "AI acceptable use governed and understood by the people it applies to.",
+     "kinds": [
+      "awareness"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "7.4",
+     "title": "Communication",
+     "baseline": [
+      "BL-AI-11",
+      "BL-AI-15"
+     ],
+     "gives": "Concerns raised and handled, outside parties and users told what they need.",
+     "kinds": [
+      "communication"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "7.5",
+     "title": "Documented information",
+     "baseline": [
+      "BL-AI-02"
+     ],
+     "gives": "Models, prompts and configuration kept under version control.",
+     "kinds": [
+      "document-register"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "8.1",
+     "title": "Operational planning and control",
+     "baseline": [
+      "BL-AI-13"
+     ],
+     "gives": "AI systems developed through defined processes to a specification, and able to be switched off.",
+     "kinds": [
+      "operational-plan"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "8.2",
+     "title": "AI risk assessment (performed)",
+     "baseline": [
+      "BL-AI-12"
+     ],
+     "gives": "The AI risk assessment carried out at its planned interval and on change.",
+     "kinds": [
+      "risk-register"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "8.3",
+     "title": "AI risk treatment (implemented)",
+     "baseline": [
+      "BL-AI-12"
+     ],
+     "gives": "The AI risk treatments carried out.",
+     "kinds": [
+      "risk-register"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "8.4",
+     "title": "AI system impact assessment (performed)",
+     "baseline": [
+      "BL-AI-12"
+     ],
+     "gives": "The impact assessments carried out before use and on substantial change.",
+     "kinds": [
+      "impact-assessment"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "9.1",
+     "title": "Monitoring, measurement, analysis and evaluation",
+     "baseline": [
+      "BL-AI-14"
+     ],
+     "gives": "Each AI system evaluated against its metrics and monitored in use.",
+     "kinds": [
+      "monitoring"
+     ],
+     "needs_a_person": true,
+     "may_be_excluded": false
+    },
+    {
+     "id": "9.2",
+     "title": "Internal audit",
+     "baseline": [
+      "BL-CA-02"
+     ],
+     "gives": "An independent review within the last twelve months, with findings acted on.",
+     "kinds": [
+      "internal-audit"
+     ],
+     "needs_a_person": true,
+     "may_be_excluded": false
+    },
+    {
+     "id": "9.3",
+     "title": "Management review",
+     "baseline": [],
+     "gives": "",
+     "kinds": [
+      "management-review"
+     ],
+     "needs_a_person": true,
+     "may_be_excluded": false
+    },
+    {
+     "id": "10.1",
+     "title": "Continual improvement",
+     "baseline": [
+      "BL-AI-14"
+     ],
+     "gives": "Findings and feedback leading to recorded improvements.",
+     "kinds": [
+      "improvement"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    },
+    {
+     "id": "10.2",
+     "title": "Nonconformity and corrective action",
+     "baseline": [
+      "BL-AI-08",
+      "BL-IR-02"
+     ],
+     "gives": "AI incident scenarios exercised, and security events closed only with evidence.",
+     "kinds": [
+      "corrective-actions"
+     ],
+     "needs_a_person": false,
+     "may_be_excluded": false
+    }
+   ],
+   "risk_control": "BL-AI-12"
   }
  }
 }
