@@ -97,7 +97,8 @@ for (_fw, _rid), _ctl in GAPS.items():
 # no control yet.
 _c = next(c for c in _gcw["controls"] if c["id"] == "BL-CA-01")
 _c["maps"]["nist_800_53_r5"].remove("AU-5")
-assert not any(r.startswith("AU-5(") for c in _gcw["controls"] for r in c["maps"].get("nist_800_53_r5", []))
+if any(r.startswith("AU-5(") for c in _gcw["controls"] for r in c["maps"].get("nist_800_53_r5", [])):
+    sys.exit("gate 19: an AU-5 enhancement is mapped, so taking AU-5 out no longer leaves it unmapped; pick another")
 next(e for e in _grq["frameworks"]["nist_800_53_r5"]["requirements"] if e["id"] == "AU-5")["planned"] = {
     "control": "BL-CA-01", "kind": "judgment", "action": "extend"}
 json.dump(_gcw, open(os.path.join(GAP_HOME, "catalog", "crosswalk.json"), "w"))

@@ -10,10 +10,6 @@
      "informationUri": "https://bandit.readthedocs.io/",
      "rules": [
       {
-       "id": "B101",
-       "name": "assert_used"
-      },
-      {
        "id": "B103",
        "name": "set_bad_file_permissions"
       },
@@ -55,8 +51,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-26T18:26:21Z",
-     "endTimeUtc": "2026-12-26T18:26:24Z"
+     "startTimeUtc": "2026-12-26T18:27:07Z",
+     "endTimeUtc": "2026-12-26T18:27:09Z"
     }
    ],
    "results": [
@@ -3599,28 +3595,6 @@
      ]
     },
     {
-     "ruleId": "B101",
-     "level": "note",
-     "message": {
-      "text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. (severity low, confidence high)"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "tools/selftest_discovery.py"
-        },
-        "region": {
-         "startLine": 100
-        }
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "baselineLineText/v1": "d77ec820c3c2adad56a8e0c39e94fd04"
-     }
-    },
-    {
      "ruleId": "B603",
      "level": "note",
      "message": {
@@ -3633,7 +3607,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 402
+         "startLine": 403
         }
        }
       }
@@ -3662,7 +3636,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 402
+         "startLine": 403
         }
        }
       }
@@ -3691,7 +3665,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 448
+         "startLine": 449
         }
        }
       }
@@ -3720,7 +3694,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 448
+         "startLine": 449
         }
        }
       }
@@ -3749,7 +3723,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 460
+         "startLine": 461
         }
        }
       }
@@ -3778,7 +3752,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 460
+         "startLine": 461
         }
        }
       }
@@ -3807,7 +3781,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 468
+         "startLine": 469
         }
        }
       }
@@ -3836,7 +3810,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 468
+         "startLine": 469
         }
        }
       }
@@ -3865,7 +3839,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 497
+         "startLine": 498
         }
        }
       }
@@ -3894,7 +3868,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 514
+         "startLine": 515
         }
        }
       }
@@ -3923,7 +3897,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 514
+         "startLine": 515
         }
        }
       }
@@ -3952,7 +3926,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 552
+         "startLine": 553
         }
        }
       }
@@ -3981,7 +3955,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 563
+         "startLine": 564
         }
        }
       }
@@ -4010,7 +3984,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 577
+         "startLine": 578
         }
        }
       }
@@ -4039,7 +4013,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 584
+         "startLine": 585
         }
        }
       }
@@ -4068,7 +4042,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 593
+         "startLine": 594
         }
        }
       }
@@ -4097,7 +4071,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 604
+         "startLine": 605
         }
        }
       }
@@ -7387,8 +7361,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-26T18:26:24Z",
-     "endTimeUtc": "2026-12-26T18:26:26Z"
+     "startTimeUtc": "2026-12-26T18:27:10Z",
+     "endTimeUtc": "2026-12-26T18:27:11Z"
     }
    ],
    "results": [
