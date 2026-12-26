@@ -13,13 +13,13 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
   - its owner, its human approver and its approval date;
   - for a record, the date of its latest entry.
 
-  Software checks only what software can: that the item is listed where someone else can open it, that its owner and approver are roles of the system, that a person approved it, and that it is current. An item counts only for the management systems it says it serves, so a security policy never answers a quality clause. One item can serve two standards without being entered twice.
-- **Judgments only a person can make.** Some clauses ask for a judgment: whether the quality policy suits the organization, whether people are competent, whether customers are satisfied, whether management review reached decisions, and whether audits were independent. These are recorded in the register's `judgments` as a person's current yes or no. Until then such a clause is "Needs a person". It is never Met on software alone, and an AI agent's answer does not count.
+  Software checks only what software can: that the item is listed where someone else can open it (a file committed at HEAD, not merely staged, or a well-formed https address), that its owner and approver are roles of the system, that it is recorded as approved by a person, and that it is current by calendar months. Two items sharing an id do not count, and nothing counts while the register itself is uncommitted, because an uncommitted entry cannot be traced to a commit. A malformed register is reported, never allowed to stop the outputs. An item counts only for the management systems it says it serves, so a security policy never answers a quality clause. One item can serve two standards without being entered twice.
+- **Judgments only a person can make.** Some clauses ask for a judgment: whether the quality policy suits the organization, whether people are competent, whether customers are satisfied, whether management review reached decisions, and whether audits were independent. These are recorded in the register's `judgments` as a person's current yes or no. Until then such a clause is "Needs a person". It is never Met on software alone, and a judgment recorded as an AI agent's never counts. Baseline reads what the committed register says; it cannot verify who wrote it, which is what the commit history and the signatory record are for.
 - **The ISO 9001 evidence map.** `--auditor-output iso_9001` writes `iso_9001-evidence-map.md` and an `.xlsx` file.
   - Every requirement clause from 4 to 10 gets one result: Met, Partial, Missing, Needs a person or Not applicable. None is left out.
   - Each row gives the evidence and where it is, its dates, its owner, how it was checked, the gap and the next step.
   - The first page states the edition and the sources of its clause numbers, the scope, the record, the limits, and whether anyone independent has reviewed the evidence. Where one role is accountable for everything, it calls for an outside reviewer.
-  - Not applicable is allowed only where the standard lets a requirement be excluded, and only with the accountable person's reason.
+  - Not applicable is allowed only where the standard lets a requirement be excluded (design and development, measuring resources, customer property, post-delivery), and only with a dated, written reason recorded as one of the system's people's. Supplier control, identification and preservation apply to any service and cannot be excluded.
   - Baseline's security tests can lower an ISO 9001 result but never raise one.
   - Baseline's own wording never says "compliant" or "certified".
 - **Clause numbers.** The ISO 9001:2026 numbers (6.1 split into 6.1.1 to 6.1.3; continual improvement now 10.1; no 10.3) come from two independent published clause-by-clause summaries that agree with each other. They are not taken from the standard itself, and the output asks readers to confirm them against a licensed copy.
@@ -27,7 +27,7 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
 - **Templates for small teams** (`templates/management-system/`): quality policy, quality objectives, supplier criteria, management review record and corrective action with its follow-up check.
 - **An example** for a fictional system: `examples/management-system.example.json` and `examples/iso_9001-evidence-map.md`.
 
-**Self-test gate 23** (`tools/selftest_management.py`, 43 cases) checks all of the above and then breaks the engine 10 ways, each of which must be caught.
+**Self-test gate 23** (`tools/selftest_management.py`, 71 cases) checks all of the above, including malformed registers, duplicate ids, staged files, address tricks and leap-year dates, and then breaks the engine 16 ways, each of which must be caught. An independent review of this release found ways to reach Met that are now closed, and checks for them.
 
 ## [0.15.0] — 2026-12-26
 

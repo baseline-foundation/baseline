@@ -514,7 +514,7 @@ Each item says:
 - its review period;
 - for a record, the date of its latest entry.
 
-Baseline checks only that the item is listed, owned, approved by a person and current. Whether it is any good is a person's judgment.
+Baseline checks only that the item is listed (a committed file or a well-formed https address), owned, recorded as approved by a person, and current. Whether it is any good is a person's judgment. Commit the register: nothing in it counts until it is. Two items must not share an id.
 
 ```bash
 python3 baseline/tools/baseline-validate.py --target . --auditor-output iso_9001
@@ -522,11 +522,11 @@ python3 baseline/tools/baseline-validate.py --target . --auditor-output iso_9001
 
 This writes an evidence map and gap report for ISO 9001:2026 (`iso_9001-evidence-map.md` and `.xlsx`). It gives one result for every requirement clause from 4 to 10, with the evidence, its dates and owner, how it was checked, the gap and the next step.
 
-Some clauses only a person can judge: whether the policy fits, competence, customer satisfaction, internal audit independence and management review. For those, record the accountable person's yes or no in the register's `judgments`. Until then the result is "Needs a person". Neither software nor an AI agent can make it Met.
+Some clauses only a person can judge: whether the policy fits, competence, customer satisfaction, internal audit independence and management review. For those, record the accountable person's yes or no in the register's `judgments`, with `by_role`, `by_kind: "human"` and the date `on`. Until then the result is "Needs a person". Software alone never makes it Met, and a judgment recorded as an AI agent's never counts. Baseline reads what the committed register says; it cannot check who typed it, so keep the register's history and your signatory record honest.
 
-To exclude a requirement, give the accountable person's reason in `not_applicable`. This works only where the standard allows it, for example design and development if you do none.
+To exclude a requirement, give the accountable person's reason in `not_applicable`, with `by_role`, `by_kind: "human"` and the date `on`. This works only where the standard allows it: design and development if you do none, monitoring and measuring resources, customer property and post-delivery activities where there are none. Supplier control, identification and preservation apply to any service, software included, and cannot be excluded.
 
-The same register feeds `--auditor-output iso_27001`, for clauses no Baseline control tests.
+The same register feeds `--auditor-output iso_27001`, for clauses no Baseline control tests. `--management-register` reads a register from another path; its file locations are still checked against the target repository.
 
 The clause numbers follow published summaries of the 2026 edition. Check them against your licensed copy.
 

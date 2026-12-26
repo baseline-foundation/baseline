@@ -1,5 +1,5 @@
 {
- "$comment": "Management-system clauses for the standards Baseline gives auditor outputs for, sharing one body of evidence. 'kinds' are the kinds of evidence the organization lists, once, in its register (evidence/management-system.json); each standard's clauses name the kinds they need, and a register item counts only for the management systems it says it serves (a security policy never answers a quality clause). 'baseline' names Baseline controls whose results bear on a clause. For ISO 27001 they are the clause's main evidence; for ISO 9001 they can only lower a result, because security tests do not show quality. needs_a_person marks a clause only a person can judge: it is Met only with a person's current judgment recorded in the register, never on software or an AI agent alone. may_be_excluded marks a clause the standard lets an organization declare not applicable, with the accountable person's reason. Titles are Baseline's own short descriptions.",
+ "$comment": "Management-system clauses for the standards Baseline gives auditor outputs for, sharing one body of evidence. 'kinds' are the kinds of evidence the organization lists, once, in its register (evidence/management-system.json); each standard's clauses name the kinds they need, and a register item counts only for the management systems it says it serves (a security policy never answers a quality clause). 'baseline' names Baseline controls whose results bear on a clause. For ISO 27001 they are the clause's main evidence; for ISO 9001 they can only lower a result, because security tests do not show quality. needs_a_person marks a clause only a person can judge: it is Met only with a person's current judgment recorded in the register, never on software or an AI agent alone. may_be_excluded marks a clause the standard lets an organization declare not applicable, with the accountable person's reason. Titles are Baseline's own short descriptions. needs_a_person is set the same way for every standard: for leadership, the policy's fitness, competence, the evaluation of performance (including customer satisfaction), internal audit and management review, which only a person can judge. may_be_excluded follows what the standard lets an organization exclude: for ISO 9001, requirements it cannot apply, such as design and development, monitoring and measuring resources, customer property and post-delivery activities where there are none; not supplier control, identification or preservation, which apply to any service, software included.",
  "results": {
   "Met": "current evidence exists and was checked",
   "Partial": "some evidence, with the gap named",
@@ -61,7 +61,7 @@
      "kinds": [
       "context"
      ],
-     "needs_a_person": true,
+     "needs_a_person": false,
      "may_be_excluded": false
     },
     {
@@ -125,7 +125,7 @@
      "kinds": [
       "policy"
      ],
-     "needs_a_person": false,
+     "needs_a_person": true,
      "may_be_excluded": false
     },
     {
@@ -189,7 +189,7 @@
      "kinds": [
       "objectives"
      ],
-     "needs_a_person": true,
+     "needs_a_person": false,
      "may_be_excluded": false
     },
     {
@@ -235,7 +235,7 @@
      "kinds": [
       "awareness"
      ],
-     "needs_a_person": true,
+     "needs_a_person": false,
      "may_be_excluded": false
     },
     {
@@ -328,7 +328,7 @@
      "kinds": [
       "internal-audit"
      ],
-     "needs_a_person": false,
+     "needs_a_person": true,
      "may_be_excluded": false
     },
     {
@@ -810,7 +810,7 @@
       "supplier-criteria"
      ],
      "needs_a_person": false,
-     "may_be_excluded": true
+     "may_be_excluded": false
     },
     {
      "id": "8.4.2",
@@ -821,7 +821,7 @@
       "supplier-criteria"
      ],
      "needs_a_person": false,
-     "may_be_excluded": true
+     "may_be_excluded": false
     },
     {
      "id": "8.4.3",
@@ -832,7 +832,7 @@
       "supplier-criteria"
      ],
      "needs_a_person": false,
-     "may_be_excluded": true
+     "may_be_excluded": false
     },
     {
      "id": "8.5.1",
@@ -854,7 +854,7 @@
       "traceability"
      ],
      "needs_a_person": false,
-     "may_be_excluded": true
+     "may_be_excluded": false
     },
     {
      "id": "8.5.3",
@@ -876,7 +876,7 @@
       "preservation"
      ],
      "needs_a_person": false,
-     "may_be_excluded": true
+     "may_be_excluded": false
     },
     {
      "id": "8.5.5",
@@ -956,7 +956,7 @@
      "kinds": [
       "analysis"
      ],
-     "needs_a_person": false,
+     "needs_a_person": true,
      "may_be_excluded": false
     },
     {

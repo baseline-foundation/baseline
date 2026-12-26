@@ -117,8 +117,8 @@ GOOD = {"items": [item("P", "policy", "qms/policy.md"), item("O", "objectives", 
                                    "9.2.2": {"answer": "yes", "by_role": ROLE, "by_kind": "human", "on": TODAY},
                                    "9.3.1": {"answer": "no", "by_role": ROLE, "by_kind": "human", "on": TODAY}},
                       "iso_27001": {"6.2": {"answer": "yes", "by_role": ROLE, "by_kind": "human", "on": TODAY}}},
-        "not_applicable": {"iso_9001": {"8.5.4": {"reason": "A hosted service has no physical outputs to preserve.",
-                                                  "by_role": ROLE}}}}
+        "not_applicable": {"iso_9001": {"8.3.1": {"reason": "We design nothing ourselves; we resell a finished service.",
+                                                  "by_role": ROLE, "by_kind": "human", "on": TODAY}}}}
 r = rows(GOOD)
 ok("a current, committed, person-approved item meets a clause that needs no judgment", r["6.2"]["result"] == "Met",
    r["6.2"])
@@ -128,7 +128,7 @@ ok("a clause only a person can judge is Met with a person's current yes", r["5.2
 ok("...is Partial with a person's no", r["9.3.1"]["result"] == "Partial" and "judged" in r["9.3.1"]["gap"])
 ok("...and Needs a person with no judgment", r["9.3.2"]["result"] == "Needs a person")
 ok("a clause with nothing listed is Missing, with its gap", r["8.7"]["result"] == "Missing" and r["8.7"]["gap"])
-ok("an allowed exclusion with the accountable person's reason is Not applicable", r["8.5.4"]["result"] == "Not applicable")
+ok("an allowed exclusion with the accountable person's reason is Not applicable", r["8.3.1"]["result"] == "Not applicable")
 ok("every clause has one of the five results and every result but Met names a gap",
    all(c["result"] in ("Met", "Partial", "Missing", "Needs a person", "Not applicable") for c in r.values())
    and all(c["gap"] for c in r.values() if c["result"] != "Met"))
@@ -163,23 +163,97 @@ sec_only = {"items": [item("SP", "policy", "qms/policy.md", systems=("security",
 v = rows(sec_only)["5.2.1"]
 ok("a security policy never answers the quality policy clause", v["result"] == "Missing" and "SP" in v["gap"], v)
 rec = json.loads(json.dumps(GOOD))
-rec["items"].append(item("C", "corrective-actions", "qms/capa.md", latest_record_on="2019-01-01"))
-ok("a record whose latest entry is older than its review period is not Met",
-   rows(rec)["10.2"]["result"] == "Partial")
+rec["items"].append(item("M", "monitoring", "qms/capa.md", latest_record_on="2019-01-01"))
+ok("a record whose latest entry is older than its review period is not Met", rows(rec)["9.1.1"]["result"] == "Partial")
+fresh = json.loads(json.dumps(GOOD))
+fresh["items"].append(item("M", "monitoring", "qms/capa.md"))
+ok("...while a current one is", rows(fresh)["9.1.1"]["result"] == "Met")
+
+# duplicate ids: the bad twin must not hide behind the good one
+dup = json.loads(json.dumps(GOOD))
+dup["items"] = [item("X", "objectives", "qms/objectives.md", approved_on="2001-01-01"), item("X", "policy", "qms/policy.md")]
+ok("a bad item cannot hide behind a good one with the same id", rows(dup)["6.2"]["result"] != "Met")
+dup2 = json.loads(json.dumps(GOOD))
+dup2["items"] = [item("X", "objectives", "qms/objectives.md"), item("X", "policy", "qms/policy.md")]
+ok("two items sharing an id do not count at all", rows(dup2)["6.2"]["result"] != "Met")
+# shapes that must not crash
+for label, bad in (("an id that is a list", {"id": ["x"], "kind": "policy"}),
+                   ("a kind that is a dict", {"id": "k", "kind": {"a": 1}}),
+                   ("an owner that is a list", dict(item("o", "objectives", "qms/objectives.md"), owner_role=["x"])),
+                   ("an approver role that is a list", dict(item("a", "objectives", "qms/objectives.md"),
+                                                            approved_by={"kind": "human", "role": ["x"]})),
+                   ("a date that does not exist", dict(item("d", "objectives", "qms/objectives.md"),
+                                                       approved_on="2026-02-30")),
+                   ("systems as a string", dict(item("s", "objectives", "qms/objectives.md"), systems="unquality-x")),
+                   ("systems holding a number", dict(item("n", "objectives", "qms/objectives.md"),
+                                                     systems=["quality", 1]))):
+    try:
+        res = rows({"items": [bad], "judgments": {}, "not_applicable": {}})
+        ok(f"{label} is handled without a crash and does not count", res["6.2"]["result"] != "Met")
+    except Exception as exc:
+        ok(f"{label} is handled without a crash and does not count", False, repr(exc))
+for label, url in (("a host with no dot", "https://x"), ("a lone dot", "https://."), ("userinfo", "https://u:p@h.org/x"),
+                   ("whitespace and markup", "https://a. b/<script>"), ("an at sign", "https://@h.org")):
+    v = variant(location=url)
+    ok(f"an address with {label} is not Met", v["result"] != "Met", v)
+staged_repo = fixture()
+open(os.path.join(staged_repo, "qms", "staged.md"), "w").write("staged\n")
+subprocess.run(["git", "-C", staged_repo, "add", "qms/staged.md"], check=True)
+sv = json.loads(json.dumps(GOOD))
+next(x for x in sv["items"] if x["id"] == "O")["location"] = "qms/staged.md"
+ok("a file only staged, not committed, does not count", rows(sv, target=staged_repo)["6.2"]["result"] != "Met")
+shutil.rmtree(staged_repo, ignore_errors=True)
+nodate = json.loads(json.dumps(ART))
+nodate["run"]["finished"] = ""
+try:
+    rows(GOOD, nodate)
+    ok("a record with no run date is refused, not judged against the far future", False)
+except ValueError:
+    ok("a record with no run date is refused, not judged against the far future", True)
+leap = json.loads(json.dumps(ART))
+leap["run"]["finished"] = "2028-03-01T00:00:00+00:00"
+lp = json.loads(json.dumps(GOOD))
+for x in lp["items"]:
+    x["approved_on"] = "2027-03-01"
+ok("an approval exactly twelve calendar months old is still current, leap year or not",
+   rows(lp, leap)["6.2"]["result"] == "Met")
+# ISO 27001 uses the register for clauses no control tests, and never when a named control is missing
+r27 = {c["clause"]: c for c in A.clause_rows(ART, "iso_27001", GOOD, REPO)}
+ok("ISO 27001 counts a security item for a clause no Baseline control tests", r27["6.2"]["result"] == "Met")
+gone = json.loads(json.dumps(ART))
+gone["controls"] = [c for c in gone["controls"] if c["id"] != "BL-PL-04"]
+ip = json.loads(json.dumps(GOOD))
+ip["items"].append(item("IP", "interested-parties", "qms/scope.md", systems=("security",)))
+ok("an ISO 27001 clause whose Baseline control is missing stays Missing, whatever the register says",
+   {c["clause"]: c for c in A.clause_rows(gone, "iso_27001", ip, REPO)}["4.2"]["result"] == "Missing")
 dep = json.loads(json.dumps(GOOD))
 dep["items"].append(item("AU", "internal-audit", "qms/audit.md", auditor_independent=False))
 ok("an internal audit by someone not independent of the work is not Met", rows(dep)["9.2.2"]["result"] == "Partial")
 na = json.loads(json.dumps(GOOD))
-na["not_applicable"]["iso_9001"] = {"8.5.4": {"reason": "short", "by_role": ROLE},
-                                    "9.3.2": {"reason": "Management review does not apply to us at all.", "by_role": ROLE}}
+P = {"by_role": ROLE, "by_kind": "human", "on": TODAY}
+na["not_applicable"]["iso_9001"] = {"8.3.1": {"reason": "short", **P},
+                                    "8.3.2": {"reason": ["a"] * 30, **P},
+                                    "8.3.3": {"reason": "We design nothing ourselves; we resell a finished service.",
+                                              "by_role": ROLE, "by_kind": "ai", "on": TODAY},
+                                    "8.3.4": {"reason": "We design nothing ourselves; we resell a finished service.",
+                                              "by_role": "someone", "by_kind": "human", "on": TODAY},
+                                    "8.5.4": {"reason": "A hosted service has no physical outputs to preserve.", **P},
+                                    "9.3.2": {"reason": "Management review does not apply to us at all.", **P}}
 nr = rows(na)
-ok("an exclusion without a real reason is ignored and said so", nr["8.5.4"]["result"] == "Missing"
-   and "ignored" in nr["8.5.4"]["gap"])
+ok("an exclusion without a real reason is ignored and said so", nr["8.3.1"]["result"] == "Missing"
+   and "ignored" in nr["8.3.1"]["gap"] and nr["8.3.2"]["result"] == "Missing")
+ok("an exclusion recorded as an AI agent's, or by someone who is not a role, is ignored",
+   nr["8.3.3"]["result"] == "Missing" and nr["8.3.4"]["result"] == "Missing")
+ok("preservation applies to any service, so it cannot be excluded", nr["8.5.4"]["result"] != "Not applicable")
 ok("a clause the standard does not let you exclude is never Not applicable",
    nr["9.3.2"]["result"] != "Not applicable" and "cannot be excluded" in nr["9.3.2"]["gap"])
 jdg_ai = json.loads(json.dumps(GOOD))
 jdg_ai["judgments"]["iso_9001"]["5.2.1"] = {"answer": "yes", "by_role": ROLE, "by_kind": "ai", "on": TODAY}
 ok("an AI agent's judgment does not meet a clause that needs a person", rows(jdg_ai)["5.2.1"]["result"] == "Needs a person")
+jdg_role = json.loads(json.dumps(GOOD))
+jdg_role["judgments"]["iso_9001"]["5.2.1"] = {"answer": "yes", "by_role": "someone", "by_kind": "human", "on": TODAY}
+ok("nor does a judgment by someone who is not one of the system's roles",
+   rows(jdg_role)["5.2.1"]["result"] == "Needs a person")
 jdg = json.loads(json.dumps(GOOD))
 jdg["judgments"]["iso_9001"]["5.2.1"] = {"answer": "yes", "by_role": ROLE, "by_kind": "human", "on": "2020-01-01"}
 ok("nor does a judgment more than twelve months old", rows(jdg)["5.2.1"]["result"] == "Needs a person")
@@ -199,11 +273,12 @@ for c in passing["controls"]:
 ok("a passing Baseline control alone does not meet a quality clause", rows(GOOD, passing)["8.5.6"]["result"] == "Missing")
 
 # a broken register fails closed with its problems said
-for bad in ([], {"items": "x"}, "not json"):
+for bad in ([], {"items": "x"}, "not json", {"judgments": {"iso_9001": []}}, {"not_applicable": []},
+            {"items": [1, "x"]}):
     p = os.path.join(tempfile.mkdtemp(prefix="bl-gate23-"), "r.json")
     open(p, "w").write(bad if isinstance(bad, str) else json.dumps(bad))
     reg, probs = A.load_register(p)
-    ok(f"a broken register ({str(bad)[:12]}) is reported and gives no evidence", probs and reg["items"] == [])
+    ok(f"a broken register ({str(bad)[:20]}) is reported and gives no evidence", probs and reg["items"] == [])
 
 # --- the written output ---------------------------------------------------------------------------
 out = tempfile.mkdtemp(prefix="bl-gate23-out-")
@@ -235,6 +310,16 @@ ok("the workbook is the same bytes from the same record and register",
 # --- end to end through the validator -------------------------------------------------------------
 os.makedirs(os.path.join(REPO, "evidence"), exist_ok=True)
 json.dump(GOOD, open(os.path.join(REPO, "evidence", "management-system.json"), "w"))
+uo = tempfile.mkdtemp(prefix="bl-gate23-out-")
+A.write(ART, "iso_9001", uo, os.path.join(REPO, "evidence", "management-system.json"), REPO)
+umd = open(os.path.join(uo, "iso_9001-evidence-map.md")).read()
+ok("an uncommitted register is said, and nothing in it is Met",
+   "not committed" in umd and "| Met |" not in umd)
+json.dump({"subject": "fixture", "boundary": "A fixture repository for gate 23's end-to-end case.",
+           "roles": [{"id": ROLE, "title": "Owner"}]}, open(os.path.join(REPO, "baseline-scope.json"), "w"))
+subprocess.run(["git", "-C", REPO, "add", "evidence/management-system.json", "baseline-scope.json"], check=True)
+subprocess.run(["git", "-C", REPO, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-qm", "reg"],
+               check=True)
 eo = os.path.join(tempfile.mkdtemp(prefix="bl-gate23-e2e-"), "out")
 os.makedirs(eo)
 r = subprocess.run([sys.executable, os.path.join(HOME, "tools", "baseline-validate.py"), "--target", REPO,
@@ -243,10 +328,33 @@ r = subprocess.run([sys.executable, os.path.join(HOME, "tools", "baseline-valida
                    capture_output=True, text=True, timeout=600)
 ok("the validator writes the ISO 9001 evidence map from the target's register",
    r.returncode == 0 and os.path.exists(os.path.join(eo, "iso_9001-evidence-map.md"))
-   and "iso_9001" in open(os.path.join(eo, "r.md")).read(), r.stderr[-400:])
+   and "iso_9001" in open(os.path.join(eo, "r.md")).read() and "| Met |" in open(
+       os.path.join(eo, "iso_9001-evidence-map.md")).read(), r.stderr[-400:])
+bp = os.path.join(tempfile.mkdtemp(prefix="bl-gate23-"), "bad.json")
+json.dump({"items": [{"id": ["x"], "kind": "policy"}], "judgments": {"iso_9001": []}}, open(bp, "w"))
+r = subprocess.run([sys.executable, os.path.join(HOME, "tools", "baseline-validate.py"), "--target", REPO,
+                    "--no-previous", "--fail-on", "never", "--out", os.path.join(eo, "b.json"),
+                    "--report", os.path.join(eo, "b.md"), "--auditor-output", "iso_9001", "--auditor-output",
+                    "iso_27001", "--management-register", bp], capture_output=True, text=True, timeout=600)
+ok("a malformed register does not stop the validator, and both outputs are still written",
+   r.returncode == 0 and "Traceback" not in r.stderr and all(os.path.exists(os.path.join(eo, n)) for n in (
+       "iso_9001-evidence-map.md", "iso_27001-statement-of-applicability.md")), r.stderr[-400:])
 
 # --- the checks are load-bearing -------------------------------------------------------------------
 SRC = open(os.path.join(HOME, "tools", "auditor_outputs.py"), encoding="utf-8").read()
+
+
+staged_saved = fixture()
+open(os.path.join(staged_saved, "qms", "staged.md"), "w").write("staged\n")
+subprocess.run(["git", "-C", staged_saved, "add", "qms/staged.md"], check=True)
+sv_saved = sv
+
+
+def variant_with(mod, **changes):
+    reg = json.loads(json.dumps(GOOD))
+    it = next(x for x in reg["items"] if x["id"] == "O")
+    it.update(changes)
+    return rows(reg, mod=mod)["6.2"]
 
 
 def broken(mod) -> bool:
@@ -265,30 +373,45 @@ def broken(mod) -> bool:
                 or rows(GOOD, passing, mod=mod)["8.5.6"]["result"] != "Missing"
                 or rows(chg, failing, mod=mod)["8.5.6"]["result"] != "Partial"
                 or rows(jdg, mod=mod)["5.2.1"]["result"] != "Needs a person"
-                or rows(jdg_ai, mod=mod)["5.2.1"]["result"] != "Needs a person")
+                or rows(jdg_ai, mod=mod)["5.2.1"]["result"] != "Needs a person"
+                or rows(jdg_role, mod=mod)["5.2.1"]["result"] != "Needs a person"
+                or rows(rec, mod=mod)["9.1.1"]["result"] == "Met"
+                or rows(dup, mod=mod)["6.2"]["result"] == "Met" or rows(dup2, mod=mod)["6.2"]["result"] == "Met"
+                or any(rows(na, mod=mod)[k]["result"] == "Not applicable" for k in ("8.3.3", "8.3.4", "8.3.2"))
+                or variant_with(mod, location="https://a. b/<script>")["result"] == "Met"
+                or rows(sv_saved, target=staged_saved, mod=mod)["6.2"]["result"] == "Met"
+                or {c["clause"]: c for c in mod.clause_rows(gone, "iso_27001", ip, REPO)}["4.2"]["result"] != "Missing")
     except Exception:
         return True
 
 
 MUTATIONS = [
-    ("a clause needing a person is Met without one", '            if c["needs_a_person"] and result == "Met":',
-     '            if False:'),
-    ("an item counts for every management system", '                 and system in (it.get("systems") or [])]\n        other',
-     '                 ]\n        other'),
-    ("old approvals still count", '        elif _months_ago(on, today) > months:', '        elif False:'),
+    ("a clause needing a person is Met without one", '                if c["needs_a_person"] and result == "Met":',
+     '                if False:'),
+    ("an item counts for every management system",
+     '        serves = lambda it: isinstance(it.get("systems"), list) and system in it["systems"]',
+     '        serves = lambda it: True'),
+    ("old approvals still count", '        elif _plus_months(d, months) < today:', '        elif False:'),
     ("an AI agent's approval counts", '    if not isinstance(ap, dict) or ap.get("kind") != "human":',
      '    if not isinstance(ap, dict):'),
     ("a non-independent audit counts",
-     '    if item.get("kind") == "internal-audit" and item.get("auditor_independent") is not True:',
-     '    if False:'),
-    ("any clause can be excluded", '        elif isinstance(na, dict) and c.get("may_be_excluded") and',
-     '        elif isinstance(na, dict) and'),
-    ("Baseline's tests can meet a quality clause alone", '            if not items:\n                result = "Missing"',
-     '            if not items and not present:\n                result = "Missing"'),
-    ("failing tests do not lower a quality clause", '            if lowered and result == "Met":', '            if False:'),
-    ("an AI agent's judgment counts", '    if j.get("by_kind") != "human":', '    if False:'),
-    ("old judgments count", '    if _months_ago(on, today) > 12:\n        return "", f"the judgment',
-     '    if False:\n        return "", f"the judgment'),
+     '    if kind == "internal-audit" and item.get("auditor_independent") is not True:', '    if False:'),
+    ("any clause can be excluded", '                if not c.get("may_be_excluded"):\n                    na_why =',
+     '                if False:\n                    na_why ='),
+    ("Baseline's tests can meet a quality clause alone", '                if not mine:\n                    result = "Missing"',
+     '                if not mine and not present:\n                    result = "Missing"'),
+    ("failing tests do not lower a quality clause", '                if lowered and result == "Met":', '                if False:'),
+    ("an AI agent's judgment counts", '    if entry.get("by_kind") != "human":', '    if False:'),
+    ("old judgments count", '    if _plus_months(d, 12) < today:', '    if False:'),
+    ("anyone's judgment or exclusion counts", '    if _str(entry.get("by_role")) not in roles:', '    if False:'),
+    ("latest records are not checked", '        if field == "latest_record_on" and kind not in RECORD_KINDS:',
+     '        if field == "latest_record_on":'),
+    ("duplicate ids are not caught", '        elif ids.count(i) > 1:', '        elif False:'),
+    ("any https string counts", '        if _https(loc):', '        if True:'),
+    ("staged files count", '["git", "-C", target, "ls-tree", "-r", "-z", "--name-only", "HEAD"]',
+     '["git", "-C", target, "ls-files", "-z", "--with-tree=HEAD"]'),
+    ("the register can stand in for a missing ISO 27001 control", '        if standard == "iso_27001" and bl:',
+     '        if standard == "iso_27001" and present:'),
 ]
 caught = 0
 for what, old, new in MUTATIONS:
@@ -306,6 +429,7 @@ for what, old, new in MUTATIONS:
         problems.append(f"mutation '{what}' went unnoticed")
 ok("the unmutated engine holds every rule", not broken(A))
 shutil.rmtree(REPO, ignore_errors=True)
+shutil.rmtree(staged_saved, ignore_errors=True)
 
 if problems:
     for p in problems:

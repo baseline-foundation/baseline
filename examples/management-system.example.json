@@ -25,7 +25,7 @@
    "systems": [
     "quality"
    ],
-   "location": "templates/management-system/quality-policy.md",
+   "location": "https://docs.acme.example/qms/quality-policy",
    "owner_role": "eng-manager",
    "approved_by": {
     "kind": "human",
@@ -42,7 +42,7 @@
    "systems": [
     "quality"
    ],
-   "location": "templates/management-system/quality-objectives.md",
+   "location": "https://docs.acme.example/qms/quality-objectives",
    "owner_role": "eng-manager",
    "approved_by": {
     "kind": "human",
@@ -95,7 +95,7 @@
    "systems": [
     "quality"
    ],
-   "location": "templates/management-system/supplier-criteria.md",
+   "location": "https://docs.acme.example/qms/supplier-criteria",
    "owner_role": "eng-manager",
    "approved_by": {
     "kind": "human",
@@ -166,7 +166,7 @@
    "systems": [
     "quality"
    ],
-   "location": "templates/management-system/management-review.md",
+   "location": "https://docs.acme.example/qms/management-review",
    "owner_role": "security-lead",
    "approved_by": {
     "kind": "human",
@@ -203,7 +203,7 @@
    "systems": [
     "quality"
    ],
-   "location": "templates/management-system/corrective-action.md",
+   "location": "https://docs.acme.example/qms/corrective-action",
    "owner_role": "eng-manager",
    "approved_by": {
     "kind": "human",
@@ -264,13 +264,11 @@
  },
  "not_applicable": {
   "iso_9001": {
-   "8.5.4": {
-    "reason": "We deliver a hosted software service; there are no physical outputs to preserve.",
-    "by_role": "eng-manager"
-   },
    "7.1.5.2": {
     "reason": "No measurement in our service needs traceability to national standards.",
-    "by_role": "eng-manager"
+    "by_role": "eng-manager",
+    "by_kind": "human",
+    "on": "2026-12-15"
    }
   }
  }

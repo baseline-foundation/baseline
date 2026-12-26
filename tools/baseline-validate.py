@@ -1247,8 +1247,8 @@ def main():
                 register = args.management_register or os.path.join(target, "evidence", "management-system.json")
                 written.append({"standard": standard, "directory": out_dir,
                                 "documents": auditor_outputs.write(artifact, standard, out_dir, register, target)})
-            except ValueError as exc:
-                print(f"  auditor output for {standard} NOT written: {exc}", file=sys.stderr)
+            except Exception as exc:  # recorded, never hidden; one standard's failure does not stop another's
+                print(f"  auditor output for {standard} NOT written: {type(exc).__name__}: {exc}", file=sys.stderr)
                 written.append({"standard": standard, "directory": out_dir, "documents": [],
                                 "error": str(exc)})
         artifact["auditor_outputs"] = written
