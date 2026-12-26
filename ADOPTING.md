@@ -507,6 +507,22 @@ python3 baseline/tools/baseline-validate.py --target . --auditor-output iso_4200
 
 This writes the same three things for ISO/IEC 42001:2023 as for ISO 27001: a Statement of Applicability for its 38 Annex A controls, the risk treatment plan, and the clauses 4 to 10. The clauses include the AI risk assessment, AI risk treatment and AI system impact assessment (6.1.2 to 6.1.4 and 8.2 to 8.4). Baseline's AI controls (BL-AI-01 to BL-AI-15) are their main evidence. Register items that serve `ai` count for clauses no AI control tests. If your system uses AI only as a development tool, as many do, answer discovery's AI questions in the scope file: they decide which Annex A controls apply.
 
+#### SOC 2 (Trust Services Criteria)
+
+```bash
+python3 baseline/tools/baseline-validate.py --target . --auditor-output soc2
+```
+
+This writes a SOC 2 controls matrix, as Markdown and as a workbook (`soc2-controls-matrix.md` and `.xlsx`). It has a row for each Trust Services Criterion the record decides: the common criteria, then each optional category (availability, confidentiality, processing integrity, privacy). Each row says:
+- whether the criterion is in scope, and if not, why;
+- which Baseline controls meet it, with your statement of how;
+- how each control was tested (a script, or a person's attested answer) and the result;
+- the evidence, and the findings that are exceptions to it.
+
+A second sheet lists those exceptions with owners and due dates. A third describes the system, its boundary and components: a starting point for the system description that management prepares and asserts.
+
+The matrix is a readiness view for you and your service auditor. It is not a SOC 2 report and expresses no opinion: only a licensed CPA firm can examine a system and report on it. One record shows one point in time. A Type 2 examination tests how the controls operated across a period, so keep every run's record across it as part of that evidence. The common criteria are part of every SOC 2 examination. Some may not apply to your system, such as physical access where a provider's facilities are carved out, and the matrix then shows the reason. Decide each optional category by answering its question in the scope file, such as `privacy.commitments`. An example is at [`examples/soc2-controls-matrix.md`](examples/soc2-controls-matrix.md).
+
 #### The management-system register, and ISO 9001
 
 List your management system's documents and records once, in `evidence/management-system.json`. The example at

@@ -389,6 +389,251 @@ ok("...and an item serving only quality does not", r42["6.3"]["result"] == "Miss
 d42e = tempfile.mkdtemp(prefix="bl-gate22-42e-")
 open(os.path.join(d42e, "x"), "w").write("x\n")
 
+# --- SOC 2: a controls matrix ------------------------------------------------------------------------
+SOC2_RESULT_START = {"satisfied": "Implemented", "exception": "Not fully implemented: see Exceptions",
+                     "partial": "Not fully implemented: see Exceptions", "awaiting-attestation": "Awaiting",
+                     "undetermined": "Not determined", "no-check-defined": "Not assessed",
+                     "deviation-accepted": "Not fully implemented: the risk is accepted"}
+SOC2_WORDS = dict(zip(("pass", "fail", "inconclusive", "requires-attestation"),
+                      ("passed", "failed", "could not decide", "waiting on a person's answer")))
+SEV = ["exception", "partial", "undetermined", "awaiting-attestation", "no-check-defined", "deviation-accepted",
+       "satisfied", "not-applicable"]
+
+
+def md_cells(line: str) -> list[str]:
+    """The cells of a Markdown table row, splitting only on unescaped pipes."""
+    return [c.strip().replace("\\|", "|") for c in re.split(r"(?<!\\)\|", line.strip())[1:-1]]
+
+
+def soc2_expected(artifact) -> list[dict]:
+    """What each row must say, worked out from the record without the tool."""
+    controls = {c["id"]: c for c in artifact["controls"]}
+    checks = {c["id"]: c for c in artifact["checks"]}
+    affected = {}
+    for f in artifact.get("findings", []):
+        for rid in f.get("affects", {}).get("soc2_tsc", []):
+            affected.setdefault(rid, []).append(f["id"])
+    out = []
+    for x in artifact["applicability"]["frameworks"]["soc2_tsc"]["detail"]:
+        st, cc = x["state"], x["id"].startswith("CC")
+        e = {"id": x["id"], "exceptions": affected.get(x["id"], []), "controls": [c["id"] for c in x.get("controls", [])],
+             "tests": [f"{k}: {SOC2_WORDS[checks[k]['status']]}" for c in x.get("controls", [])
+                       for k in controls[c["id"]].get("checks", [])],
+             "why": x.get("why", ""),
+             "evidence": artifact.get("standards", {}).get("soc2_tsc", {}).get("references", {})
+             .get(x["id"], {}).get("evidence_ids", [])}
+        if st == "checked":
+            w = next(s_ for s_ in SEV if s_ in [c["status"] for c in x["controls"]])
+            e.update(in_scope="Yes", result=SOC2_RESULT_START[w])
+        elif st == "no-check-yet":
+            e.update(in_scope="Yes", result="No Baseline control yet")
+        elif st == "scoped-out":
+            e.update(in_scope="Yes", result="Not tested here")
+        elif st == "not-applicable":
+            e.update(in_scope="Not applicable to this system" if cc else "No",
+                     result="Not applicable to this system" if cc else "Not in scope")
+        else:
+            e.update(in_scope="Decision needed", result="Decision needed")
+        out.append(e)
+    return out
+
+
+def verify_soc2(mod, artifact) -> list[str]:
+    """Everything that must hold of the SOC 2 matrix for this record; the list of what does not."""
+    bad = []
+    try:
+        d = tempfile.mkdtemp(prefix="bl-gate22-soc2-")
+        names = mod.write(artifact, "soc2", d)
+        md = open(os.path.join(d, "soc2-controls-matrix.md"), encoding="utf-8").read()
+        cells = sheet_cells(os.path.join(d, "soc2-controls-matrix.xlsx"), 1)
+        exc = sheet_cells(os.path.join(d, "soc2-controls-matrix.xlsx"), 2)
+    except Exception as e:  # noqa: BLE001 - any failure is a problem to report
+        return [f"the SOC 2 matrix could not be written: {e!r}"]
+    if names != ["soc2-controls-matrix.md", "soc2-controls-matrix.xlsx"]:
+        bad.append(f"names {names}")
+    want = soc2_expected(artifact)
+    # The Markdown, read back cell by cell.
+    sections = re.split(r"^## ", md, flags=re.M)
+    mdrows = [md_cells(line) for sec in sections[1:] if not sec.startswith("Exceptions")
+              for line in sec.splitlines() if line.startswith("| ") and not line.startswith("| Criterion")]
+    if any(len(r) != 8 for r in mdrows):
+        bad.append("a Markdown row does not have its 8 cells (a cell broke the table)")
+    if [r[0] for r in mdrows] != [w["id"] for w in want]:
+        bad.append("the Markdown does not have every criterion once, in the record's order")
+    titles = {x["id"]: _clean_text(x.get("title", "")) for x in artifact["applicability"]["frameworks"]["soc2_tsc"]["detail"]}
+    for r, w in zip(mdrows, want):
+        if len(r) != 8:
+            continue
+        if r[1] != titles[w["id"]]:
+            bad.append(f"{w['id']}: Markdown title {r[1]!r}, the record's is {titles[w['id']]!r}")
+        if not r[2].startswith(w["in_scope"]) or (w["why"] and _clean_text(w["why"]) not in r[2]):
+            bad.append(f"{w['id']}: Markdown in scope {r[2][:60]!r}, expected {w['in_scope']!r} with its reason")
+        if not r[5].startswith(w["result"]):
+            bad.append(f"{w['id']}: Markdown result {r[5]!r}, expected {w['result']!r}")
+        if [t for t in r[7].split(", ") if t] != w["exceptions"]:
+            bad.append(f"{w['id']}: Markdown exceptions {r[7]!r}, the record's findings say {w['exceptions']}")
+        if any(c not in r[3] for c in w["controls"]):
+            bad.append(f"{w['id']}: Markdown does not name its controls {w['controls']}")
+        if [t for t in r[6].split(", ") if t] != w["evidence"]:
+            bad.append(f"{w['id']}: Markdown evidence {r[6]!r}, the record's references say {w['evidence']}")
+        if [re.sub(r" \(.*?\):", ":", t, count=1) for t in r[4].split("; ") if t] != w["tests"]:
+            bad.append(f"{w['id']}: Markdown tests do not follow the record")
+    # The workbook, read back cell by cell.
+    if len(cells) != len(want) + 1 or [c[0] for c in cells[1:]] != [w["id"] for w in want]:
+        bad.append("the workbook does not have every criterion once, in order")
+    for c, w in zip(cells[1:], want):
+        if c[3] != w["in_scope"] or not c[7].startswith(w["result"]) or c[9] != ", ".join(w["exceptions"]) \
+                or c[8] != ", ".join(w["evidence"]) \
+                or any(x not in c[5] for x in w["controls"]):
+            bad.append(f"{w['id']}: the workbook row does not follow the record")
+    on_soc2 = [f for f in artifact.get("findings", []) if f.get("affects", {}).get("soc2_tsc")]
+    if [(r[0], r[2]) for r in exc[1:]] != [(f["id"], ", ".join(f["affects"]["soc2_tsc"])) for f in on_soc2]:
+        bad.append("the exceptions sheet does not list the record's findings on SOC 2, with their criteria")
+    exc_md = [md_cells(line) for line in md.split("## Exceptions", 1)[-1].splitlines()
+              if line.startswith("| ") and not line.startswith("| Finding")]
+    if [(r[0], r[2]) for r in exc_md if r and r[0] != "none"] != \
+            [(f["id"], ", ".join(f["affects"]["soc2_tsc"])) for f in on_soc2]:
+        bad.append("the Markdown exceptions table does not list the record's findings on SOC 2")
+    low = md.lower()
+    for need in ("not a soc 2 report", "no opinion", "licensed cpa", "type 1", "type 2"):
+        if need not in low:
+            bad.append(f"the matrix's limits do not say {need!r}")
+    for word in ("compliant", "certified", "no exceptions noted", "unqualified"):
+        if word in low:
+            bad.append(f"the matrix says {word!r}")
+    cats = [h for h in re.findall(r"^## (.+)$", md, re.M) if h != "Exceptions"]
+    want_cats = list(dict.fromkeys({"CC": "Common criteria", "A": "Availability", "C": "Confidentiality",
+                                    "PI": "Processing integrity", "P": "Privacy"}[re.match(r"[A-Z]+", w["id"]).group(0)]
+                                   for w in want))
+    if cats != want_cats:
+        bad.append(f"the matrix sections {cats} do not follow the categories in order")
+    return bad
+
+
+def _clean_text(s: str) -> str:
+    return " ".join(A._clean(s).split())
+
+
+def soc2_record(mutate):
+    rec = json.loads(json.dumps(ART))
+    mutate(rec)
+    return rec
+
+
+SOC2 = lambda rec: rec["applicability"]["frameworks"]["soc2_tsc"]["detail"]
+
+
+def _force(rec):
+    """A SOC 2 record that reaches every state and every status a criterion can show."""
+    det = SOC2(rec)
+    checked = [x for x in det if x["state"] == "checked" and x["id"].startswith("CC")]
+    na_ctl = next(c for c in rec["controls"] if c["status_detail"] == "not-applicable")
+    checked[0].update(state="no-check-yet", controls=[], planned={"control": "BL-ZZ-01", "kind": "judgment"})
+    checked[1].update(state="scoped-out", controls=[{"id": na_ctl["id"], "status": "not-applicable"}])
+    for n, st in enumerate(("deviation-accepted", "no-check-defined", "undetermined", "partial", "exception",
+                            "awaiting-attestation", "satisfied")):
+        c = json.loads(json.dumps(rec["controls"][0]))
+        c.update(id=f"BL-ZZ-9{n}", status_detail=st, checks=[])
+        rec["controls"].append(c)
+        checked[2 + n]["controls"] = [{"id": c["id"], "status": st}]
+        for f in rec.get("findings", []):
+            if checked[2 + n]["id"] in f.get("affects", {}).get("soc2_tsc", []):
+                f["affects"]["soc2_tsc"].remove(checked[2 + n]["id"])
+    opt = next(x for x in det if x["state"] == "question")
+    opt.update(state="not-applicable", why="the organization has not included this category in the examination")
+
+
+def _hostile(rec):
+    det = SOC2(rec)
+    nasty = "a | b\nc <script>x</script> =cmd() \\| **d**"
+    for x in det[:5]:
+        x["title"] = nasty
+    lone = next(x for x in det if x["state"] == "checked" and not any(
+        x["id"] in f.get("affects", {}).get("soc2_tsc", []) for f in rec.get("findings", [])))
+    refs = rec["standards"]["soc2_tsc"]["references"]
+    if lone["id"] in refs:
+        refs[lone["id"] + "|x"] = refs.pop(lone["id"])
+    lone["id"] += "|x"
+    next(x for x in det if x["state"] == "not-applicable")["why"] = "carved out | to a provider\nwith <b>markup</b>"
+
+
+soc_forced, soc_hostile = soc2_record(_force), soc2_record(_hostile)
+issues = verify_soc2(A, ART)
+ok("the SOC 2 matrix follows the example record criterion by criterion, as Markdown and as a workbook",
+   not issues, "; ".join(issues[:5]))
+ok("...and the example exercises in-scope, not-applicable and undecided criteria",
+   {x["state"] for x in SOC2(ART)} >= {"checked", "not-applicable", "question"})
+issues = verify_soc2(A, soc_forced)
+ok("...and a record reaching every state and status", not issues, "; ".join(issues[:5]))
+ok("...which it really does", {x["state"] for x in SOC2(soc_forced)} == {"checked", "no-check-yet", "scoped-out",
+                                                                         "not-applicable", "question"}
+   and {c["status"] for x in SOC2(soc_forced) for c in x.get("controls", [])} >= set(SEV))
+issues = verify_soc2(A, soc_hostile)
+ok("...and a record whose ids, titles and reasons carry pipes, newlines and markup", not issues, "; ".join(issues[:5]))
+issues = verify_soc2(A, indep)
+ok("...and a record from the independent tier, which still never says certified", not issues, "; ".join(issues[:5]))
+ok("a common criterion that does not apply is shown as not applicable to this system, never as out of scope",
+   all(r["in_scope"] == "Not applicable to this system" for r in A.soc2_rows(ART)
+       if r["category"] == "Common criteria" and r["result_detail"] == "not-applicable"))
+
+
+def _undecided_finding(rec):
+    rec["findings"][0].setdefault("affects", {})["soc2_tsc"] = ["CC6.9"]
+
+
+def _satisfied_but_failed(rec):
+    x = next(x for x in SOC2(rec) if x["state"] == "checked" and x["id"] in
+             {r for f in rec["findings"] for r in f.get("affects", {}).get("soc2_tsc", [])})
+    ids = {c["id"] for c in x["controls"]}
+    for cc in rec["controls"]:
+        if cc["id"] in ids:
+            cc["status_detail"] = "satisfied"
+    for y in SOC2(rec):  # keep every SOC 2 row consistent, so only the failed test is wrong
+        for c in y.get("controls", []):
+            if c["id"] in ids:
+                c["status"] = "satisfied"
+
+
+REFUSE = [
+    ("an unknown SOC 2 criterion", lambda r: SOC2(r).append({"id": "ZZ1.1", "title": "x", "state": "checked",
+                                                             "controls": []})),
+    ("a check result the tool does not know", lambda r: next(c for c in r["checks"] if c["status"] == "pass")
+     .update(status="skipped")),
+    ("a criterion not applicable with no reason", lambda r: next(x for x in SOC2(r) if x["state"] == "not-applicable")
+     .update(why="")),
+    ("a control the record does not hold", lambda r: next(x for x in SOC2(r) if x["state"] == "checked")["controls"]
+     .append({"id": "BL-NOPE-01", "status": "satisfied"})),
+    ("a check the record does not hold", lambda r: next(c for c in r["controls"] if c["checks"])["checks"]
+     .append("chk-nope")),
+    ("a criterion's status that differs from its control's",
+     lambda r: next(x for x in SOC2(r) if x["state"] == "checked")["controls"][0].update(status="satisfied")
+     if next(x for x in SOC2(r) if x["state"] == "checked")["controls"][0]["status"] != "satisfied"
+     else next(x for x in SOC2(r) if x["state"] == "checked")["controls"][0].update(status="exception")),
+    ("a criterion implemented beside a failed test or open finding", _satisfied_but_failed),
+    ("a finding on a criterion the record does not decide", _undecided_finding),
+    ("a record with no SOC 2 criteria", lambda r: SOC2(r).clear()),
+]
+REFUSE_RECORDS = [(what, soc2_record(fn)) for what, fn in REFUSE]
+for what, rec in REFUSE_RECORDS:
+    try:
+        A.soc2_rows(rec)
+        ok(f"{what} is refused", False)
+    except ValueError:
+        ok(f"{what} is refused", True)
+soc_mixed = json.loads(json.dumps(soc_forced))
+cc = next(x for x in SOC2(soc_mixed) if x["state"] == "checked" and len(x["controls"]) == 1
+          and x["controls"][0]["status"] == "deviation-accepted")
+sat = next(c for c in soc_mixed["controls"] if c["status_detail"] == "satisfied")
+cc["controls"].insert(0, {"id": sat["id"], "status": "satisfied"})
+ok("a satisfied control beside a lesser one does not make a criterion implemented",
+   next(r for r in A.soc2_rows(soc_mixed) if r["id"] == cc["id"])["result_detail"] == "deviation-accepted")
+d_soc = tempfile.mkdtemp(prefix="bl-gate22-soc2-2-")
+A.write(ART, "soc2", d_soc)
+first = open(os.path.join(d_soc, "soc2-controls-matrix.xlsx"), "rb").read()
+A.write(ART, "soc2", d_soc)
+ok("the SOC 2 workbook is reproducible byte for byte",
+   first == open(os.path.join(d_soc, "soc2-controls-matrix.xlsx"), "rb").read())
+
 # --- end to end: the validator's flag, the artifact field and the report appendix ----------------------
 e2e = tempfile.mkdtemp(prefix="bl-gate22-e2e-")
 subprocess.run(["git", "init", "-q", e2e], check=True)
@@ -401,7 +646,7 @@ os.makedirs(out)
 r = subprocess.run([sys.executable, os.path.join(HOME, "tools", "baseline-validate.py"), "--target", e2e,
                     "--no-previous", "--fail-on", "never", "--out", os.path.join(out, "a.json"),
                     "--report", os.path.join(out, "r.md"), "--auditor-output", "iso_27001",
-                    "--auditor-output", "iso_42001"],
+                    "--auditor-output", "iso_42001", "--auditor-output", "soc2"],
                    capture_output=True, text=True, timeout=600)
 try:
     ea = json.load(open(os.path.join(out, "a.json")))
@@ -411,7 +656,8 @@ try:
            "iso_27001-statement-of-applicability.md", "iso_27001-statement-of-applicability.xlsx"]
        and all(os.path.exists(os.path.join(out, n)) for n in ea["auditor_outputs"][0]["documents"])
        and "## Appendix B. Auditor outputs" in rep_md and "## Appendix C. Limitations" in rep_md
-       and os.path.exists(os.path.join(out, "iso_42001-statement-of-applicability.md")), r.stderr[-400:])
+       and os.path.exists(os.path.join(out, "iso_42001-statement-of-applicability.md"))
+       and os.path.exists(os.path.join(out, "soc2-controls-matrix.xlsx")), r.stderr[-400:])
 except (OSError, ValueError) as exc:
     ok("the validator writes the auditor outputs, records them and lists them in the report", False, str(exc))
 shutil.rmtree(e2e, ignore_errors=True)
@@ -433,7 +679,8 @@ MUTATIONS = [
     ("an ISO 27001 clause can be excluded", '        if not may_be_excluded:\n', '        if False:\n'),
     ("surrogates are not removed", "32 <= ord(ch) < 0xD800", "32 <= ord(ch)"),
     ("a question reads as excluded", 'row.update(applicable="Decision needed"', 'row.update(applicable="No"'),
-    ("a row is dropped", "        rows.append(row)\n", "        if rid != 'A.8.34':\n            rows.append(row)\n"),
+    ("a row is dropped", "        rows.append(row)\n    return rows\n\n\ndef treatment_rows",
+     "        if rid != 'A.8.34':\n            rows.append(row)\n    return rows\n\n\ndef treatment_rows"),
     ("text is not escaped in the workbook", "f'{escape(_clean(v))}</t></is></c>'", "f'{_clean(v)}</t></is></c>'"),
     ("control characters are not removed", 'if (ch in "\\t\\n\\r" or 32 <= ord(ch) < 0xD800',
      'if (True or 32 <= ord(ch) < 0xD800'),
@@ -445,6 +692,57 @@ MUTATIONS = [
     ("the first page drops its limits", '"- **Limits:** generated by Baseline from that record, as a draft',
      '"- generated by Baseline from that record, as a draft'),
     ("the SoA does not hold back risk treatment", '            if c.get("needs_soa_resolved") and result == "Met" and undecided:',
+     '            if False:'),
+    ("a SOC 2 criterion out of scope needs no reason",
+     '                raise ValueError(f"{rid}: the record says it does not apply but gives no reason")\n            # A common',
+     '                pass\n            # A common'),
+    ("findings are not listed as exceptions", '            exceptions.setdefault(rid, []).append(f["id"])', '            pass'),
+    ("a failed check reads as passed", '("passed", "failed", "could not decide"', '("passed", "passed", "could not decide"'),
+    ("a SOC 2 question reads as in scope", 'row.update(in_scope="Decision needed"', 'row.update(in_scope="Yes"'),
+    ("the matrix drops its limits", '"service auditor. It is not a SOC 2 report and expresses no opinion',
+     '"service auditor. It is a SOC 2 report and expresses an opinion'),
+    ("a SOC 2 criterion is dropped", "        rows.append(row)\n    return rows\n\n\ndef soc2_markdown",
+     "        if rid != 'CC9.2':\n            rows.append(row)\n    return rows\n\n\ndef soc2_markdown"),
+    ("a scoped-out criterion reads as implemented",
+     'result="Not tested here: its Baseline controls are declared not applicable",\n                       result_detail="scoped-out"',
+     'result="Implemented",\n                       result_detail="scoped-out"'),
+    ("a criterion with no control reads as implemented",
+     'result="No Baseline control yet: the organization must evidence it directly"', 'result="Implemented"'),
+    ("the Markdown result is fixed", "{_md('; '.join(r['tests']))} | {_md(r['result'])} | \"",
+     "{_md('; '.join(r['tests']))} | Implemented | \""),
+    ("the Markdown hides failing criteria", '            if r["category"] != cat:\n                continue',
+     '            if r["category"] != cat or r["result_detail"] in ("exception", "partial"):\n                continue'),
+    ("a SOC 2 title is not escaped", "L.append(f\"| {_md(r['id'])} | {_md(r['title'])} | {_md(r['in_scope'])}\"",
+     "L.append(f\"| {_md(r['id'])} | {r['title']} | {_md(r['in_scope'])}\""),
+    ("the reason is dropped", "f\"{(': ' + _md(r['why'])) if r['why'] else ''} | \"", "f\" | \""),
+    ("the exceptions table lists every finding", '    shown = [p for p in plan if p["annex_a"]]', '    shown = list(plan)'),
+    ("the exceptions table lists none", '    shown = [p for p in plan if p["annex_a"]]', '    shown = []'),
+    ("the controls column is emptied", '            row["controls"].append(', '            [].append('),
+    ("the workbook's exceptions are blanked", '", ".join(r["evidence_ids"]), ", ".join(r["exceptions"])]',
+     '", ".join(r["evidence_ids"]), ""]'),
+    ("an unknown criterion is filed as a common criterion",
+     '        raise ValueError(f"{rid}: not a SOC 2 criterion this tool knows")', '        return "Common criteria"'),
+    ("the Type 1 and Type 2 limits are dropped",
+     '"and report. One record shows one point in time (a Type 1 view). A Type 2 examination tests how the "',
+     '"and report. "'),
+    ("a control the record does not hold is shown", '            if cid not in controls:\n                raise',
+     '            if cid not in controls:\n                continue\n                raise'),
+    ("a check the record does not hold is skipped", '                if k is None:\n                    raise',
+     '                if k is None:\n                    continue\n                    raise'),
+    ("a criterion's status may differ from its control's", 'if dc.get("status") != c.get("status_detail"):', 'if False:'),
+    ("a criterion may be implemented beside a failed test", 'if w == "satisfied" and (failed or row["exceptions"]):',
+     'if False:'),
+    ("a finding may sit on a criterion the record does not decide", '            if rid not in decided:\n', '            if False:\n'),
+    ("the SOC 2 evidence is dropped", '"tests": [], "evidence_ids": refs.get(rid, {}).get("evidence_ids", []),',
+     '"tests": [], "evidence_ids": [],'),
+    ("a SOC 2 criterion id is not escaped", "L.append(f\"| {_md(r['id'])} | {_md(r['title'])} | {_md(r['in_scope'])}\"",
+     "L.append(f\"| {r['id']} | {_md(r['title'])} | {_md(r['in_scope'])}\""),
+    ("an independent record says certified",
+     '("run by an independent party." if (artifact.get("baseline") or {}).get("tier") == "certified"\n'
+     '            else "run and reported by the organization itself."),\n         "- **Limits:** a readiness',
+     '("run by an independent party; certified." if (artifact.get("baseline") or {}).get("tier") == "certified"\n'
+     '            else "run and reported by the organization itself."),\n         "- **Limits:** a readiness'),
+    ("a common criterion not applicable reads as out of scope", '            if category == "Common criteria":',
      '            if False:'),
     ("the workbook carries a timestamp", "date_time=(2026, 1, 1, 0, 0, 0)",
      "date_time=__import__('time').localtime()[:5] + (__import__('time').time_ns() % 60,)"),
@@ -460,7 +758,18 @@ for what, old, new in MUTATIONS:
     path = os.path.join(d, "tools", "auditor_outputs.py")
     open(path, "w", encoding="utf-8").write(SRC.replace(old, new))
     M = load(path)
-    noticed = bool(verify(M, ART)) or bool(verify(M, forced)) or bool(verify(M, hostile))
+    noticed = bool(verify(M, ART)) or bool(verify(M, forced)) or bool(verify(M, hostile)) or bool(verify_soc2(M, ART))
+    if not noticed:
+        noticed = bool(verify_soc2(M, soc_forced)) or bool(verify_soc2(M, soc_hostile)) or bool(verify_soc2(M, indep))
+    for _, refuse in REFUSE_RECORDS:
+        if not noticed:
+            try:
+                M.soc2_rows(refuse)
+                noticed = True
+            except ValueError:
+                pass
+            except Exception:  # noqa: BLE001 - a crash in place of a refusal is also a change
+                noticed = True
     if not noticed:
         try:
             noticed = (M.clause_result([ctl("BL-X", "satisfied"), ctl("BL-Y", "undetermined")], False)[0] == "Met"
@@ -489,6 +798,6 @@ if problems:
     for p in problems:
         print(f"  FAIL {p}")
     sys.exit(1)
-print(f"  ok   {count} cases: the Statement of Applicability, risk treatment plan and clause table follow the "
+print(f"  ok   {count} cases: the Statement of Applicability, risk treatment plan, clause table and SOC 2 matrix follow the "
       f"record row for row, as Markdown and as a workbook that reads back exactly and is reproducible; "
       f"{caught} of {len(MUTATIONS)} mutations caught")

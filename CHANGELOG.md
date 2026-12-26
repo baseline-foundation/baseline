@@ -3,6 +3,29 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.20.0] — 2026-12-26
+
+**A SOC 2 controls matrix.** Validator 0.16.0. Protocol 0.5.0 and crosswalk 0.9.0 are unchanged.
+
+- **`--auditor-output soc2`** writes `soc2-controls-matrix.md` and `.xlsx` beside the report. There is one row for each Trust Services Criterion the record decides: the common criteria, then the optional categories. Each row gives:
+  - whether the criterion is in scope, and why not when it is not;
+  - the Baseline controls that meet it, with the organization's statement of how;
+  - how each control was tested, by script or by a person's attested answer, and the result;
+  - the evidence, and the findings that are exceptions to it.
+- **Two more sheets.** The workbook also lists the exceptions, with owners and due dates, and describes the system (its boundary and components) as a starting point for the system description that management prepares.
+- **Honest limits.** The matrix is a readiness view, not a SOC 2 report, and expresses no opinion: only a licensed CPA firm examines and reports. One record is one point in time. A Type 2 examination tests operation across a period, so every run's record across it is part of that evidence. A common criterion that does not apply to the system, such as physical access carved out to a provider, is shown as not applicable with its reason, never as out of scope.
+- **The matrix must agree with the record, or it is not written.** The result for each criterion is the worst result among its controls. The tool refuses rather than shows:
+  - a status or check result it does not know;
+  - a control or check the record does not hold;
+  - a criterion's status that differs from its control's;
+  - a criterion shown as implemented beside a failed test or an open finding;
+  - a finding on a criterion the record does not decide;
+  - a criterion out of scope without the record's reason.
+- **Statements of Applicability** now escape every cell, and refuse a record whose applicability lists no requirements. A requirement with no Baseline control now says the organization *must* evidence it directly.
+- **Self-test gate 22** adds SOC 2 cases. It reads the Markdown and the workbook back cell by cell against what the record says, including the exceptions. It also uses a record that reaches every state and status, a record whose ids, titles and reasons carry pipes, newlines and markup, a record from the independent tier, and nine refusals. Twenty-seven new mutations, from a hidden failing criterion to a dropped reason, must each be caught. The gate now has 58 cases and 43 mutations.
+- **The example matrix** is at `/examples/soc2-controls-matrix.md` and as a readable page. The coverage page lists SOC 2's output.
+- **The home page's AI card** now says fifteen AI controls, five of them checked at least in part by running code. It said ten and six.
+
 ## [0.19.0] — 2026-12-26
 
 **Readable documents.** Protocol 0.5.0, crosswalk 0.9.0 and validator 0.15.0 are unchanged.
