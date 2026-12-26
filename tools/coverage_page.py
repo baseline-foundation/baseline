@@ -54,7 +54,15 @@ def facts() -> dict:
     for key, f in cov["frameworks"].items():
         n_controls = sum(1 for c in cw["controls"] if c["maps"].get(key))
         name, part, output = SHORT.get(key, (f["name"], "", ""))
-        ex = (example.get("frameworks") or {}).get(key, {})
+        ex = dict((example.get("frameworks") or {}).get(key, {}))
+        if ex.get("detail") is not None:
+            # Report the example only for the requirements counted here (SOC 2's example also
+            # decides the optional categories, which this row does not count).
+            ids = {r["id"] for r in f["detail"]}
+            states = [d["state"] for d in ex["detail"] if d["id"] in ids]
+            ex.update({"evaluated": len(states), "checked": states.count("checked"),
+                       "applicable": sum(s in ("checked", "no-check-yet", "scoped-out") for s in states),
+                       "question": states.count("question")})
         fws.append({"key": key, "name": name, "part": part, "output": output, "requirements": f["requirements"],
                     "mapped": f["mapped"], "controls": n_controls, "example": ex})
     return {
@@ -68,6 +76,8 @@ def facts() -> dict:
         "evaluated": evaluated_count(),
         "clauses": {k: len(v["clauses"]) for k, v in ms["standards"].items()},
         "ex_questions": len(example.get("questions", [])),
+        "outputs": [(x["name"], x["output"]) for x in fws if x["output"]]
+                   + [("ISO 9001:2026", "evidence map (clauses 4-10)")] * ("iso_9001" in ms["standards"]),
     }
 
 
@@ -114,7 +124,8 @@ padding:2px 9px;margin:3px 4px 0 0;color:var(--soft)}
 
 def page(f: dict) -> str:
     e = html.escape
-    pct = lambda a, b: 0 if not b else round(100 * a / b)
+    # Rounded down, so a framework shows 100% only when every requirement is mapped.
+    pct = lambda a, b: 0 if not b else 100 * a // b
     rows = []
     for fw in f["frameworks"]:
         ex = fw["example"]
@@ -148,15 +159,16 @@ def page(f: dict) -> str:
 <main class="wrap">
 <div class="eyebrow"><a href="/" style="text-decoration:none">Baseline</a> · Coverage · crosswalk {e(f['crosswalk'])}</div>
 <h1>One run. {len(f['frameworks'])} frameworks. {f['mapped']} requirements.</h1>
-<p class="lede">Baseline maps every requirement in the frameworks below to its own controls and checks, then reads
+<p class="lede">Baseline maps every requirement it counts in the frameworks below (the part each row names) to its own
+controls and checks, then reads
 the system it runs on to decide which ones apply. One set of evidence answers all of them, and auditors get their
 own formats.</p>
 
 <div class="stats">
-<div class="stat"><b>{f['mapped']}</b><span>framework requirements mapped, of {f['requirements']} listed</span></div>
+<div class="stat"><b>{f['mapped']}</b><span>framework requirements mapped, of {f['requirements']} counted</span></div>
 <div class="stat"><b>{f['controls']}</b><span>Baseline controls behind them</span></div>
 <div class="stat"><b>{f['checks']}</b><span>checks: {f['deterministic']} run by script, {f['judgment']} answered by a person</span></div>
-<div class="stat"><b>3</b><span>auditor outputs: ISO 27001, ISO 42001 and ISO 9001 (clauses 4&ndash;10)</span></div>
+<div class="stat"><b>{len(f['outputs'])}</b><span>standards with an auditor's output: {e(', '.join(n for n, _ in f['outputs']))}</span></div>
 </div>
 
 <h2>What it covers</h2>
@@ -187,7 +199,9 @@ applicable. Clauses that need a person's judgment are never Met by software alon
 </div>
 
 <p class="note">The mappings are Baseline's {e(f['status'])} proposals, open for review. Some were drafted with an AI agent,
-and they should be checked against each standard's own text. A Baseline record shows evidence. It is not a certification:
+and they should be checked against each standard's own text. "Counted" means the part of each framework Baseline maps in full: the SP 800-53 moderate baseline's base
+controls, the current SP 800-171 requirements, and the SOC 2 common criteria (the optional SOC 2 categories are decided for
+each system but not all mapped yet). A Baseline record shows evidence. It is not a certification:
 only an accredited body certifies. Every number on this page is generated from the published catalog
 (<a href="/catalog/coverage.json">coverage.json</a>, <a href="/catalog/crosswalk.json">crosswalk.json</a>,
 <a href="/checks/">the checks</a>).</p>
@@ -197,9 +211,33 @@ only an accredited body certifies. Every number on this page is generated from t
 """
 
 
+WORDS = {44: "Forty-four", 70: "seventy", 71: "seventy-one", 72: "seventy-two", 73: "seventy-three", 74: "seventy-four"}
+
+
+def typed_counts(f: dict) -> list:
+    """Counts typed by hand into other pages, which must agree with the catalog."""
+    def read(rel):
+        try:
+            with open(os.path.join(HOME, rel), encoding="utf-8") as fh:
+                return fh.read()
+        except OSError:
+            return ""
+    want = [("index.html", f"<p>{f['controls']} Baseline controls"), ("index.html", f"Registry · {f['checks']} checks"),
+            ("README.md", f"{f['controls']} controls covering"), ("checks/index.html", f"<span>{f['checks']} checks ·")]
+    for n, key in ((f["deterministic"], "deterministic checks"), (f["judgment"], "judgment checks")):
+        w = WORDS.get(n)
+        want.append(("index.html", f"{w.lower() if w else n} {key}" if key.startswith("judgment") else f"{w or n} {key}"))
+    return [f"{rel} does not say {text!r}" for rel, text in want if text not in read(rel)]
+
+
 def main():
-    text = page(facts())
+    f = facts()
+    text = page(f)
     if "--check" in sys.argv[1:]:
+        stale = typed_counts(f)
+        if stale:
+            print("other pages disagree with the catalog:\n  " + "\n  ".join(stale))
+            return 1
         try:
             with open(OUT, encoding="utf-8") as fh:
                 current = fh.read()

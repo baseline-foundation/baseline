@@ -1387,13 +1387,7 @@
     {
      "id": "CM-4",
      "title": "Impact Analyses",
-     "moderate": true,
-     "general_plan": {
-      "control": "BL-CM-02",
-      "kind": "judgment",
-      "action": "extend",
-      "why": "mapped today only through an AI control, which a system without AI scopes out; a review alone does not show impact was analysed, so BL-CM-02 is to add a judgment check that each change records its security impact"
-     }
+     "moderate": true
     },
     {
      "id": "CM-4(1)",
@@ -6624,13 +6618,7 @@
     },
     {
      "id": "A.5.34",
-     "title": "Privacy and protection of PII",
-     "general_plan": {
-      "control": "BL-PT-01",
-      "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out",
-      "action": "new"
-     }
+     "title": "Privacy and protection of PII"
     },
     {
      "id": "A.5.35",
@@ -7081,13 +7069,7 @@
     {
      "id": "P4.1",
      "title": "Use of personal information limited",
-     "optional_category": true,
-     "general_plan": {
-      "control": "BL-PT-01",
-      "kind": "judgment",
-      "action": "new",
-      "why": "mapped today only through an AI control, which a system without AI scopes out"
-     }
+     "optional_category": true
     },
     {
      "id": "P4.2",

@@ -357,13 +357,49 @@ expect("a mapping to an 800-53 control that does not exist", coverage(add_map("n
 expect("a mapping to a framework not listed", coverage(add_map("pci_dss_4", "1.1.1")), 1)
 
 
+# Since crosswalk 0.9.0 every counted requirement is mapped, so none carries a plan. with_gap
+# takes 800-171 03.04.11 and 800-53 CM-12 out of BL-CM-05 and plans them for it again, giving the
+# mutations below a genuinely unmapped requirement to work on.
+GAP = {"nist_800_171_r3": "03.04.11", "nist_800_53_r5": "CM-12"}
+
+
+def with_gap(fn=None):
+    """Open the gap, regenerate coverage.json for it, then apply fn: a failure is then fn's doing."""
+    def go(scratch):
+        def cw(d):
+            c = next(c for c in d["controls"] if c["id"] == "BL-CM-05")
+            for fw, rid in GAP.items():
+                c["maps"][fw].remove(rid)
+
+        def rq(d):
+            for fw, rid in GAP.items():
+                next(e for e in d["frameworks"][fw]["requirements"] if e["id"] == rid)["planned"] = {
+                    "control": "BL-CM-05", "kind": "judgment", "action": "extend"}
+        edit("catalog/crosswalk.json", cw)(scratch)
+        edit("catalog/requirements.json", rq)(scratch)
+        subprocess.run([sys.executable, os.path.join(scratch, "tools", "coverage.py")], capture_output=True)
+        if fn:
+            edit("catalog/requirements.json", fn)(scratch)
+    return go
+
+
+def expect_problem(label: str, got) -> None:
+    """The mutation itself must be what fails, not a stale coverage.json."""
+    expect(label, got, 1)
+    if "problem(s)" not in got.stdout:
+        problems.append(f"{label}: failed for the wrong reason\n        {got.stdout.strip()[:300]}")
+
+
+expect("a catalog with an unmapped requirement that has a planned home", coverage(with_gap()), 0)
+
+
 def unplan(d):
     for e in d["frameworks"]["nist_800_171_r3"]["requirements"]:
         if e.get("planned"):
             del e["planned"]; return
 
 
-expect("an unmapped requirement with no planned home", coverage(edit("catalog/requirements.json", unplan)), 1)
+expect_problem("an unmapped requirement with no planned home", coverage(with_gap(unplan)))
 def drop_one(d):
     d["frameworks"]["iso_27001_2022"]["requirements"].pop()
 
@@ -395,9 +431,9 @@ def flip(flag, value):
     return go
 
 
-expect("an unmapped requirement marked withdrawn", coverage(edit("catalog/requirements.json", flip("withdrawn", True))), 1)
-expect("an unmapped requirement taken out of the moderate baseline", coverage(edit("catalog/requirements.json", flip("moderate", None))), 1)
-expect("a plan to extend a control that does not exist", coverage(edit("catalog/requirements.json", plan_extend_missing)), 1)
+expect_problem("an unmapped requirement marked withdrawn", coverage(with_gap(flip("withdrawn", True))))
+expect_problem("an unmapped requirement taken out of the moderate baseline", coverage(with_gap(flip("moderate", None))))
+expect_problem("a plan to extend a control that does not exist", coverage(with_gap(plan_extend_missing)))
 expect("a mapped requirement that still carries a plan", coverage(edit("catalog/requirements.json", plan_on_mapped)), 1)
 r = coverage(add_map("nist_800_53_r5", "AC-13"))
 expect("a mapping to withdrawn 800-53 AC-13", r, 1)

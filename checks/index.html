@@ -113,6 +113,8 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>The capacity and flood protection settings are recorded, complete, and meet Baseline's floors</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-SC-05</code></td></tr>
 <tr><td><a href="/checks/chk-certificates-dns.json"><code>chk-certificates-dns</code></a></td>
 <td>The certificate and DNS settings are recorded, complete, and meet Baseline's floors</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-SC-06</code></td></tr>
+<tr><td><a href="/checks/chk-change-impact-analysed.json"><code>chk-change-impact-analysed</code></a></td>
+<td>The security and privacy impact of a change is analysed before it is approved</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-CM-02</code></td></tr>
 <tr><td><a href="/checks/chk-cloud-services.json"><code>chk-cloud-services</code></a></td>
 <td>The split of security responsibilities with each cloud service is known and exit is planned</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-SR-01</code></td></tr>
 <tr><td><a href="/checks/chk-code-analysis.json"><code>chk-code-analysis</code></a></td>
@@ -154,7 +156,7 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <tr><td><a href="/checks/chk-identifiers.json"><code>chk-identifiers</code></a></td>
 <td>The account and authenticator settings are recorded, complete, and meet Baseline's floors</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-IA-04</code></td></tr>
 <tr><td><a href="/checks/chk-identity-proofing.json"><code>chk-identity-proofing</code></a></td>
-<td>People are identity-proofed before they get accounts</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-IA-05</code></td></tr>
+<td>People are identity-proofed before they get accounts</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-AC-01</code></td></tr>
 <tr><td><a href="/checks/chk-incident-reporting.json"><code>chk-incident-reporting</code></a></td>
 <td>Who must be told of an incident, by whom and how fast, is recorded</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-IR-03</code></td></tr>
 <tr><td><a href="/checks/chk-incident-response-plan.json"><code>chk-incident-response-plan</code></a></td>
@@ -201,6 +203,8 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>Models are registered with version, data reference and approval</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AI-02</code></td></tr>
 <tr><td><a href="/checks/chk-no-secrets-in-repo.json"><code>chk-no-secrets-in-repo</code></a></td>
 <td>No credentials, keys or tokens committed to the repository</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-IA-02</code></td></tr>
+<tr><td><a href="/checks/chk-personal-information-protected.json"><code>chk-personal-information-protected</code></a></td>
+<td>Personal information is identified, protected, and used only for stated purposes</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-PT-01</code></td></tr>
 <tr><td><a href="/checks/chk-personnel-security.json"><code>chk-personnel-security</code></a></td>
 <td>People are screened, their terms state their security duties, and breaches have consequences</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-PS-02</code></td></tr>
 <tr><td><a href="/checks/chk-physical-premises.json"><code>chk-physical-premises</code></a></td>
@@ -269,6 +273,6 @@ id to the controls it evidences in <a href="/catalog/crosswalk.json">crosswalk.j
 <a href="/ADOPTING.md">ADOPTING.md</a>.</p>
 </div>
 <footer><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;width:100%">
-<span>114 checks · Protocol 0.5.0</span><span>Apache-2.0</span>
+<span>116 checks · Protocol 0.5.0</span><span>Apache-2.0</span>
 <span><a href="/.well-known/baseline.json">/.well-known/baseline.json</a></span></div></footer>
 </body></html>

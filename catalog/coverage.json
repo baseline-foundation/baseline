@@ -274,12 +274,9 @@
     },
     {
      "id": "CM-4",
-     "general_plan": {
-      "control": "BL-CM-02",
-      "kind": "judgment"
-     },
      "mapped_by": [
-      "BL-AI-02"
+      "BL-AI-02",
+      "BL-CM-02"
      ]
     },
     {
@@ -445,7 +442,7 @@
     {
      "id": "IA-12",
      "mapped_by": [
-      "BL-IA-05"
+      "BL-AC-01"
      ]
     },
     {
@@ -1927,12 +1924,9 @@
     },
     {
      "id": "A.5.34",
-     "general_plan": {
-      "control": "BL-PT-01",
-      "kind": "judgment"
-     },
      "mapped_by": [
-      "BL-AI-10"
+      "BL-AI-10",
+      "BL-PT-01"
      ]
     },
     {

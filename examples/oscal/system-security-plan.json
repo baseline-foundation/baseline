@@ -1,9 +1,9 @@
 {
   "system-security-plan": {
-    "uuid": "140c8266-c062-5b48-8fc2-4d72289b819c",
+    "uuid": "b5c287c2-8e05-5e38-a6c6-0423370fc6aa",
     "metadata": {
       "title": "acme-api \u2014 system security plan (Baseline-generated)",
-      "last-modified": "2026-12-26T13:29:54+00:00",
+      "last-modified": "2026-12-26T14:22:22+00:00",
       "version": "0.9.0",
       "oscal-version": "1.2.3",
       "roles": [
@@ -230,6 +230,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-12",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC6.1",
               "class": "soc2_tsc"
             },
@@ -344,6 +350,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-12",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC6.1",
               "class": "soc2_tsc"
             },
@@ -453,6 +465,132 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "PS-5",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-12",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CC6.1",
+              "class": "soc2_tsc"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CC6.2",
+              "class": "soc2_tsc"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CC6.3",
+              "class": "soc2_tsc"
+            }
+          ],
+          "remarks": "No implementation statement recorded for BL-AC-01 (Account lifecycle is managed and evidenced). The Baseline artifact records how it was tested, not how it is implemented."
+        },
+        {
+          "uuid": "f5046778-8e1d-5915-89a9-34d69e831d2f",
+          "control-id": "ia-12",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-AC-01"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(3)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(4)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(3)(ii)(A)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(3)(ii)(C)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(4)(ii)(B)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(4)(ii)(C)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.5.16",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.5.18",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.6.5",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.01.01",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.09.02",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "AC-2",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "PS-4",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "PS-5",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "IA-12",
               "class": "nist_800_53_r5"
             },
             {
@@ -2003,6 +2141,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CM-4",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC8.1",
               "class": "soc2_tsc"
             },
@@ -2098,6 +2242,12 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SA-10",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CM-4",
               "class": "nist_800_53_r5"
             },
             {
@@ -2203,6 +2353,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CM-4",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC8.1",
               "class": "soc2_tsc"
             },
@@ -2303,6 +2459,12 @@
             {
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CM-4",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC8.1",
               "class": "soc2_tsc"
             },
@@ -2321,6 +2483,112 @@
             {
               "component-uuid": "27ffdc24-8da0-519d-8177-5cb3305f42f2",
               "uuid": "9e1665f9-8e27-5909-a691-584fb7768c3f",
+              "description": "The default branch requires one approving review and blocks direct pushes. The approval must come from someone other than the author."
+            }
+          ]
+        },
+        {
+          "uuid": "92652243-f866-50a9-85fc-42f90f4587b2",
+          "control-id": "cm-4",
+          "props": [
+            {
+              "name": "baseline-control",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "BL-CM-02"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "164.308(a)(8)",
+              "class": "hipaa_security_rule"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.32",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.29",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A.8.4",
+              "class": "iso_27001_2022"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.04.03",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.04.04",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "03.04.05",
+              "class": "nist_800_171_r3"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CM-3",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SA-11",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CM-5",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "SA-10",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CM-4",
+              "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "CC8.1",
+              "class": "soc2_tsc"
+            },
+            {
+              "name": "implementation-status",
+              "value": "implemented"
+            }
+          ],
+          "remarks": "The default branch requires one approving review and blocks direct pushes. The approval must come from someone other than the author.",
+          "responsible-roles": [
+            {
+              "role-id": "eng-manager"
+            }
+          ],
+          "by-components": [
+            {
+              "component-uuid": "27ffdc24-8da0-519d-8177-5cb3305f42f2",
+              "uuid": "a9b816f7-d7fe-5950-a8cc-13cdba7b489d",
               "description": "The default branch requires one approving review and blocks direct pushes. The approval must come from someone other than the author."
             }
           ]
@@ -9968,36 +10236,6 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "IA-8",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-12",
-              "class": "nist_800_53_r5"
-            }
-          ],
-          "remarks": "No implementation statement recorded for BL-IA-05 (Users from outside the organization are identified and authenticated). The Baseline artifact records how it was tested, not how it is implemented."
-        },
-        {
-          "uuid": "0b41cbe2-1a31-5ef6-b99e-956ed465ca36",
-          "control-id": "ia-12",
-          "props": [
-            {
-              "name": "baseline-control",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "BL-IA-05"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-8",
-              "class": "nist_800_53_r5"
-            },
-            {
-              "name": "framework-reference",
-              "ns": "https://thebaselinefoundation.org/ns/oscal",
-              "value": "IA-12",
               "class": "nist_800_53_r5"
             }
           ],

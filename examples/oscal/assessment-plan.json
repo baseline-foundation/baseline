@@ -1,9 +1,9 @@
 {
   "assessment-plan": {
-    "uuid": "ef2005d7-8472-5167-bf7f-b08f60140725",
+    "uuid": "7f9d5cc4-2bcf-56c6-b402-7457fff450c4",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-26T13:29:54+00:00",
+      "last-modified": "2026-12-26T14:22:22+00:00",
       "version": "0.9.0",
       "oscal-version": "1.2.3"
     },
@@ -91,6 +91,9 @@
                   },
                   {
                     "control-id": "ps-5"
+                  },
+                  {
+                    "control-id": "ia-12"
                   }
                 ]
               }
@@ -1405,6 +1408,9 @@
                   },
                   {
                     "control-id": "sa-10"
+                  },
+                  {
+                    "control-id": "cm-4"
                   }
                 ]
               }
@@ -1490,6 +1496,56 @@
                   },
                   {
                     "control-id": "sc-22"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "5219fee7-efe9-56d2-bd7c-8849c78e9d36",
+          "title": "The security and privacy impact of a change is analysed before it is approved",
+          "description": "Before a change to the system is approved, is its effect on security and privacy analysed by someone who understands it, and once it is made, are the affected controls checked to confirm they still work as intended?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-change-impact-analysed"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "1ab56ff1-5d69-54f6-b8db-5142ef708a3c",
+              "title": "Obtain attestation",
+              "description": "Before a change to the system is approved, is its effect on security and privacy analysed by someone who understands it, and once it is made, are the affected controls checked to confirm they still work as intended?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cm-3"
+                  },
+                  {
+                    "control-id": "sa-11"
+                  },
+                  {
+                    "control-id": "cm-5"
+                  },
+                  {
+                    "control-id": "sa-10"
+                  },
+                  {
+                    "control-id": "cm-4"
                   }
                 ]
               }
@@ -2243,9 +2299,6 @@
                 "include-controls": [
                   {
                     "control-id": "ia-8"
-                  },
-                  {
-                    "control-id": "ia-12"
                   }
                 ]
               }
@@ -2412,7 +2465,13 @@
               {
                 "include-controls": [
                   {
-                    "control-id": "ia-8"
+                    "control-id": "ac-2"
+                  },
+                  {
+                    "control-id": "ps-4"
+                  },
+                  {
+                    "control-id": "ps-5"
                   },
                   {
                     "control-id": "ia-12"
@@ -2903,6 +2962,9 @@
                   },
                   {
                     "control-id": "ps-5"
+                  },
+                  {
+                    "control-id": "ia-12"
                   }
                 ]
               }
@@ -3410,6 +3472,33 @@
               }
             ]
           }
+        },
+        {
+          "uuid": "b4e44a4f-980e-5b0f-850d-8bd265a15fd9",
+          "title": "Personal information is identified, protected, and used only for stated purposes",
+          "description": "Does the organization know what personal information the system holds and why, protect it as the laws, regulations and contracts that apply to it require, and use it only for the purposes it has told people about?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-personal-information-protected"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "f4959cda-64d9-535c-80a7-37bc904b6710",
+              "title": "Obtain attestation",
+              "description": "Does the organization know what personal information the system holds and why, protect it as the laws, regulations and contracts that apply to it require, and use it only for the purposes it has told people about?"
+            }
+          ]
         },
         {
           "uuid": "2d946636-437b-55b0-858f-cd8b84d970b3",
@@ -4418,9 +4507,6 @@
                     "control-id": "ia-8"
                   },
                   {
-                    "control-id": "ia-12"
-                  },
-                  {
                     "control-id": "ac-4"
                   },
                   {
@@ -4666,6 +4752,9 @@
                   },
                   {
                     "control-id": "sa-10"
+                  },
+                  {
+                    "control-id": "cm-4"
                   }
                 ]
               }

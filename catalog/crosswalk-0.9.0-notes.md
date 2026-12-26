@@ -1,10 +1,12 @@
 # Crosswalk 0.9.0 — mapping notes
 
-This release adds 5 controls (BL-AC-08, BL-AT-01, BL-CA-03, BL-CM-05, BL-MA-01) and extends 8 others. With them, every requirement Baseline lists in all seven frameworks has a Baseline control mapped to it: 575 of 575. That covers SP 800-53 (moderate), SP 800-171 r3, ISO 27001 Annex A, the SOC 2 common criteria, the HIPAA Security Rule, ISO 42001 Annex A and the NIST AI RMF.
+This release adds 6 controls (BL-AC-08, BL-AT-01, BL-CA-03, BL-CM-05, BL-MA-01, BL-PT-01) and extends 9 others. With them, every requirement Baseline counts in the seven frameworks has a Baseline control mapped to it: 575 of 575. The counted part is the SP 800-53 moderate baseline's base controls, SP 800-171 r3, ISO 27001 Annex A, the SOC 2 common criteria, the HIPAA Security Rule, ISO 42001 Annex A and the NIST AI RMF. The optional SOC 2 categories are decided per system, and most are not mapped yet.
 
-Five general requirements that were mapped only through AI controls are now also mapped to the general control planned for them, so a system without AI still has them tested:
+Eight general requirements that were mapped only through AI controls are now also mapped to a general control, so a system without AI still has them tested:
 - NIST SP 800-53 AT-2, ISO 27001 A.6.3 and SOC 2 CC1.4 go to BL-AT-01.
 - NIST SP 800-53 CM-8 and ISO 27001 A.5.9 go to BL-CM-05.
+- NIST SP 800-53 CM-4 goes to BL-CM-02.
+- ISO 27001 A.5.34 and SOC 2 P4.1 go to BL-PT-01.
 
 These mappings are proposals and still need review (status: seed):
 - An AI agent (Claude) drafted them on 2026-12-26.
@@ -85,6 +87,27 @@ Checks: `chk-maintenance-controlled` (Maintenance is approved, recorded, checked
 | 800-171 | 03.07.04 Maintenance Tools |
 | 800-171 | 03.07.06 Maintenance Personnel |
 
+## BL-PT-01 — Personal information is protected, and its use is limited
+
+Where the system holds personal information, the organization knows what it holds and why, protects it as its privacy obligations require, and uses it only for the purposes it has stated.
+
+Checks: `chk-personal-information-protected` (Personal information is identified, protected, and used only for stated purposes).
+
+| Framework | Requirement |
+|---|---|
+| ISO 27001 | A.5.34 Privacy and protection of PII |
+| SOC 2 | P4.1 Use of personal information limited |
+
+## BL-AC-01 — Account lifecycle is managed and evidenced (extended)
+
+Checks: `chk-identity-proofing` (People are identity-proofed before they get accounts).
+
+| Framework | Requirement |
+|---|---|
+| 800-53 | IA-12 Identity Proofing |
+
+IA-12 applies to everyone given an account, not only to outside users, so it sits with the account lifecycle rather than with BL-IA-05.
+
 ## BL-AU-01 — Security-relevant events are logged with sufficient content (extended)
 
 Checks: `chk-audit-record-generation` (Each component generates the audit records it is meant to, and someone can choose which).
@@ -120,6 +143,16 @@ Checks: `chk-configuration-plan` (A configuration management plan sets out roles
 |---|---|
 | 800-53 | CM-9 Configuration Management Plan |
 
+## BL-CM-02 — Changes are reviewed before they reach production (extended)
+
+Checks: `chk-change-impact-analysed` (The security and privacy impact of a change is analysed before it is approved).
+
+| Framework | Requirement |
+|---|---|
+| 800-53 | CM-4 Impact Analyses |
+
+A review alone does not show that a change's impact was analysed, so CM-4 has its own check.
+
 ## BL-CP-01 — Backups exist and restoration has been tested (extended)
 
 Checks: `chk-backup-before-moving` (A retrievable exact copy is made before equipment holding health information is moved).
@@ -127,14 +160,6 @@ Checks: `chk-backup-before-moving` (A retrievable exact copy is made before equi
 | Framework | Requirement |
 |---|---|
 | HIPAA | 164.310(d)(2)(iv) Data backup and storage |
-
-## BL-IA-05 — Users from outside the organization are identified and authenticated (extended)
-
-Checks: `chk-identity-proofing` (People are identity-proofed before they get accounts).
-
-| Framework | Requirement |
-|---|---|
-| 800-53 | IA-12 Identity Proofing |
 
 ## BL-PL-02 — A policy and procedures cover every control family (extended)
 
@@ -151,3 +176,5 @@ Checks: `chk-crypto-module-authentication` (Authentication to cryptographic modu
 | Framework | Requirement |
 |---|---|
 | 800-53 | IA-7 Cryptographic Module Authentication |
+
+IA-7 sits with BL-SC-01 because that control already maps SC-13, cryptographic protection, which sets the module requirements IA-7 applies to authentication.
