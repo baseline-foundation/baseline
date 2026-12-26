@@ -1,0 +1,14 @@
+{
+  "id": "chk-authorization-to-operate",
+  "title": "A senior official has authorized the system to operate, and renews it",
+  "kind": "judgment",
+  "controls": [
+    "BL-CA-03"
+  ],
+  "question": "Is a named senior official assigned as the system's authorizing official; did that person, before the system began operating, accept the use of any controls it inherits from others and authorize it to operate in writing; and is that authorization renewed on a set cadence and when the risk changes?",
+  "evidence": {
+    "expect": "The authorization decision with the official's role, its date and the risk accepted, the inherited controls accepted, and the renewal cadence with the last renewal.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-authorization-to-operate.json"
+}

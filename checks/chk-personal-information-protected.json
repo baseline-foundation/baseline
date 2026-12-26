@@ -1,0 +1,14 @@
+{
+  "id": "chk-personal-information-protected",
+  "title": "Personal information is identified, protected, and used only for stated purposes",
+  "kind": "judgment",
+  "controls": [
+    "BL-PT-01"
+  ],
+  "question": "Does the organization know what personal information the system holds and why, protect it as the laws, regulations and contracts that apply to it require, and use it only for the purposes it has told people about?",
+  "evidence": {
+    "expect": "The record of what personal information is held and why, the privacy obligations that apply, how each is met, and the stated purposes the information is limited to.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-personal-information-protected.json"
+}

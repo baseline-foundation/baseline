@@ -1,0 +1,14 @@
+{
+  "id": "chk-crypto-module-authentication",
+  "title": "Authentication to cryptographic modules meets the applicable requirements",
+  "kind": "judgment",
+  "controls": [
+    "BL-SC-01"
+  ],
+  "question": "Do the mechanisms people and systems use to authenticate to the system's cryptographic modules (key stores, hardware security modules, key management services) meet the laws, standards and policies that apply, and is it recorded which apply?",
+  "evidence": {
+    "expect": "The cryptographic modules in use, how each authenticates its users, and the requirements met with their sources.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-crypto-module-authentication.json"
+}

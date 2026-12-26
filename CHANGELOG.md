@@ -3,6 +3,39 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.18.0] — 2026-12-26
+
+**Every counted requirement mapped, and a one-page summary.** Crosswalk 0.9.0. Protocol 0.5.0 and validator 0.15.0 are unchanged.
+
+- **575 of 575.** Every requirement Baseline counts in the seven frameworks now has a Baseline control behind it. "Counted" is the part of each framework Baseline maps in full: the SP 800-53 moderate baseline's base controls, the current SP 800-171 r3 requirements, ISO 27001 Annex A, the SOC 2 common criteria, the HIPAA Security Rule, ISO 42001 Annex A and the NIST AI RMF subcategories. The optional SOC 2 categories are decided for each system, but most are not mapped yet.
+- **Six new controls, with one judgment check each:**
+  - BL-AC-08: published content is checked for nonpublic information.
+  - BL-AT-01: security, role-based, incident and contingency training, with records.
+  - BL-CA-03: a senior official authorizes the system to operate.
+  - BL-CM-05: component inventory and where information lives.
+  - BL-MA-01: maintenance is controlled, timely and done by authorized people, or is inherited from a provider.
+  - BL-PT-01: personal information is protected, and its use is limited (ISO 27001 A.5.34, SOC 2 P4.1).
+- **Nine controls extended:**
+  - BL-AC-01: identity proofing before an account is given.
+  - BL-AU-01: audit record generation.
+  - BL-AU-02: audit reduction and reporting.
+  - BL-CA-01: alerts when logging fails.
+  - BL-CM-01: a configuration management plan.
+  - BL-CM-02: the security and privacy impact of a change is analysed before it is approved.
+  - BL-CP-01: an exact copy before equipment holding health information is moved.
+  - BL-PL-02: six-year retention of security documentation.
+  - BL-SC-01: authentication to cryptographic modules.
+- **General requirements no longer rest on AI controls alone.** Eight general requirements were mapped only through AI controls, so a system without AI had nothing testing them. Each now also maps to a general control: AT-2, A.6.3 and CC1.4 to BL-AT-01; CM-8 and A.5.9 to BL-CM-05; CM-4 to BL-CM-02; A.5.34 and SOC 2 P4.1 to BL-PT-01. No requirement now carries a plan.
+- **Proposals, not reviewed mappings.** The mappings were drafted by an AI agent and are published as proposals for review, in `catalog/crosswalk-0.9.0-notes.md`. Full mapping does not mean every requirement is tested by a script. Many are answered by an accountable person with cited evidence.
+- **One-page summary** at `/coverage/`. It shows, for each framework:
+  - how many requirements are mapped, and by how many Baseline controls;
+  - which auditor outputs exist;
+  - for the example system, how many apply, how many are tested, and how many wait on an answer.
+
+  The example counts on each row cover only the requirements that row counts. The page also explains how Baseline decides what applies: it discovers facts from the repository, a set of rules decides which requirements apply and never treats an unknown fact as a no, and checks run only for what applies. Every number is generated from the catalog by `tools/coverage_page.py`, and a framework shows 100% only when every requirement is mapped. Self-test gate 24 fails if the page and the catalog disagree. The page reads in light and dark mode, on a phone, and prints on one sheet.
+- **The Foundation's own record** gains statements for the new controls. They say what is not yet evidenced. BL-PT-01 is scoped out: the system holds no personal information.
+- **Self-test gates 18 and 19 keep testing gaps.** With every counted requirement mapped, the shipped catalog has no unmapped or AI-only requirement left. The gates now open such gaps in a scratch copy of the catalog, so the cases for plans and general plans still run, and they check that a mutation fails for its own reason.
+
 ## [0.17.0] — 2026-12-26
 
 **ISO/IEC 42001 for auditors.** Crosswalk 0.8.0 and validator 0.15.0. Protocol 0.5.0 is unchanged.

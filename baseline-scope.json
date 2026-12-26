@@ -38,6 +38,31 @@
     }
   ],
   "implementation": {
+    "BL-AC-08": {
+      "statement": "Partially implemented. Everything the Foundation's system holds is meant to be public. Only the maintainer can publish, by merging to main. Each change is reviewed in a pull request, and the deploy refuses a bundle in which its secret scan finds credentials. Who may publish and what must never be published (personal names, account details, credentials) are not yet written down, and no periodic review of the live site for nonpublic information is recorded, for chk-public-content-reviewed.",
+      "responsible_role": "maintainer",
+      "status": "partial"
+    },
+    "BL-AT-01": {
+      "statement": "Not yet evidenced. The Foundation is one person, the maintainer, who also holds the security role; nobody else has access. No security awareness or role-based training, and no training record, exists yet for chk-security-training.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-CA-03": {
+      "statement": "Not yet evidenced. The maintainer owns the system and decided to run it, but no written authorization to operate, naming the risk accepted and the controls inherited from GitHub and the hosting provider, exists yet for chk-authorization-to-operate.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-CM-05": {
+      "statement": "Not yet evidenced. The system's components are its repository (on GitHub), its CI workflows, and the published site (on the hosting provider), named in the scope file. All of its information is public. A component and information-location record saying which provider and region holds what, and who can reach it, is not yet written for chk-information-location.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-MA-01": {
+      "statement": "Not yet evidenced. The Foundation maintains no hardware. GitHub and the hosting provider maintain the infrastructure the system runs on, and the maintainer updates the system's own dependencies and pinned Actions. That maintenance, and the provider assurance relied on, are not yet recorded for chk-maintenance-controlled.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
     "BL-AI-11": {
       "statement": "Not yet evidenced. The Foundation's system contains no AI; its code is written and reviewed with an AI agent, which AI-USE.md says is not a component of the system. Concerns about Baseline in general reach the maintainer through SECURITY.md and hello@thebaselinefoundation.org, but no channel or record specific to AI concerns, and no list of what must be reported to outside parties about the agent's use, exists yet for chk-ai-concern-reporting and chk-ai-external-reporting.",
       "responsible_role": "maintainer",
@@ -302,7 +327,7 @@
       ]
     },
     "BL-CM-02": {
-      "statement": "The default branch requires a pull request and a passing self-validation check before anything merges, blocks force pushes and deletion, and applies these rules to administrators. It does NOT require an approving review, because the project has one maintainer and nobody else can supply one. Reported as an exception rather than scoped out: one person can still land a change to a published specification unreviewed. Closing it means recruiting a second maintainer with merge rights.",
+      "statement": "The default branch requires a pull request and a passing self-validation check before anything merges, blocks force pushes and deletion, and applies these rules to administrators. It does NOT require an approving review, because the project has one maintainer and nobody else can supply one. Reported as an exception rather than scoped out: one person can still land a change to a published specification unreviewed. Closing it means recruiting a second maintainer with merge rights. Each pull request describes its change and must pass self-validation, but no analysis of a change's security impact is recorded yet for chk-change-impact-analysed.",
       "responsible_role": "maintainer",
       "status": "partial",
       "components": [
@@ -440,6 +465,7 @@
     "BL-AI-05": "No guardrail exists because no model output is accepted or refused anywhere in the system. Declaring one to satisfy the control would be inventing a control point that does not exist.",
     "BL-AI-08": "An AI incident scenario presumes an AI system that could have one. BL-IR-01 covers incident response for the system that does exist.",
     "BL-AI-10": "No training or fine-tuning data exists. Nothing in the boundary trains, tunes or embeds anything.",
+    "BL-PT-01": "The system holds no personal information: the site collects nothing about visitors, and vulnerability reports arrive by email in a mailbox outside this boundary (fact data.personal). The Foundation has made no privacy commitments for a SOC 2 report to cover (fact privacy.commitments).",
     "BL-CM-03": "The boundary excludes the hosting account the site is served from, and that account is where this control's subject lives: the services running on the server and the ports it listens on are administered by the hosting provider, not by this project. What is inside the boundary \u2014 static files with no server-side execution and tooling with no third-party runtime dependency \u2014 has no service surface to reduce. Note what this exclusion does not claim: that the server is minimally configured. Nobody here can see that, and saying so would be asserting something we cannot check."
   },
   "deviations": {},

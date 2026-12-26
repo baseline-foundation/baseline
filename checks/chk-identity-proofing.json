@@ -1,0 +1,14 @@
+{
+  "id": "chk-identity-proofing",
+  "title": "People are identity-proofed before they get accounts",
+  "kind": "judgment",
+  "controls": [
+    "BL-AC-01"
+  ],
+  "question": "Before someone is given an account on the system, is their identity proofed to the assurance level the system needs, resolved to one unique individual, with the evidence of identity collected and checked?",
+  "evidence": {
+    "expect": "The proofing procedure and its assurance level, and the record of proofing for the people with accounts.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-identity-proofing.json"
+}

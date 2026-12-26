@@ -70,6 +70,33 @@ def ok(label: str, cond: bool, detail: str = "") -> None:
 APP = load(HOME)
 DISC = APP.discover
 CAT = APP.load_catalogs(HOME)
+# Since crosswalk 0.9.0 every general requirement has a general control, so no requirement in the
+# shipped catalog is mapped only through AI controls. To keep testing how such a gap is handled,
+# GAP_HOME is a copy of the catalog with four of those general mappings taken out again and a
+# general plan put back on each.
+GAPS = {("nist_800_53_r5", "AT-2"): "BL-AT-01", ("nist_800_53_r5", "CM-8"): "BL-CM-05",
+        ("iso_27001_2022", "A.5.34"): "BL-PT-01", ("soc2_tsc", "P4.1"): "BL-PT-01"}
+GAP_HOME = tempfile.mkdtemp(prefix="bl-gate19-gap-")
+shutil.copytree(os.path.join(HOME, "catalog"), os.path.join(GAP_HOME, "catalog"))
+_gcw = json.load(open(os.path.join(GAP_HOME, "catalog", "crosswalk.json")))
+_grq = json.load(open(os.path.join(GAP_HOME, "catalog", "requirements.json")))
+for (_fw, _rid), _ctl in GAPS.items():
+    _c = next(c for c in _gcw["controls"] if c["id"] == _ctl)
+    _c["maps"][_fw].remove(_rid)
+    if not _c["maps"][_fw]:
+        del _c["maps"][_fw]
+    _e = next(e for e in _grq["frameworks"][_fw]["requirements"] if e["id"] == _rid)
+    _e["general_plan"] = {"control": _ctl, "kind": "judgment", "action": "extend",
+                          "why": "mapped only through an AI control in this test catalog"}
+# AU-5 is taken out of BL-CA-01 and planned for it instead, so one applicable requirement has
+# no control yet.
+_c = next(c for c in _gcw["controls"] if c["id"] == "BL-CA-01")
+_c["maps"]["nist_800_53_r5"].remove("AU-5")
+next(e for e in _grq["frameworks"]["nist_800_53_r5"]["requirements"] if e["id"] == "AU-5")["planned"] = {
+    "control": "BL-CA-01", "kind": "judgment", "action": "extend"}
+json.dump(_gcw, open(os.path.join(GAP_HOME, "catalog", "crosswalk.json"), "w"))
+json.dump(_grq, open(os.path.join(GAP_HOME, "catalog", "requirements.json"), "w"))
+GAP_CAT = APP.load_catalogs(GAP_HOME)
 
 
 def facts(d, scope=None, home=HOME, mod=None):
@@ -298,9 +325,9 @@ ok("an exact id beats a prefix (03.08.09)", APP.rule_for("nist_800_171_r3", "03.
 ok("a longer prefix beats a shorter one (PI1 over P)", APP.rule_for("soc2_tsc", "PI1.3", R)[0]["when"] == "processing.for_others")
 
 
-def decided(scope=None, d=empty, **kw):
+def decided(scope=None, d=empty, cat=None, **kw):
     s = scope or {}
-    return APP.decide(DISC.discover(d, s, CAT["discovery"], toolkit_root=HOME), CAT, s, **kw)
+    return APP.decide(DISC.discover(d, s, CAT["discovery"], toolkit_root=HOME), cat or CAT, s, **kw)
 
 
 def state(res, fw, rid):
@@ -313,7 +340,7 @@ h = res["frameworks"]["hipaa_security_rule"]
 ok("HIPAA does not apply when there is no ePHI, every requirement says why",
    h["applies"] is False and h["not_applicable"] == h["evaluated"] == 65
    and all(x.get("why") for x in h["detail"]))
-res = decided()
+res = decided(cat=GAP_CAT)
 ok("HIPAA waits on the ePHI question while it is unknown", res["frameworks"]["hipaa_security_rule"]["question"] == 65
    and any(q["fact"] == "data.ephi" and q["requirements_affected"] == 65 for q in res["questions"]))
 ok("an unknown fact is never treated as false (PE-3 waits on a question)",
@@ -330,17 +357,17 @@ ok("the counts add up", all(f["checked"] + f["no_check_yet"] + f["not_applicable
                             and f["applicable"] == f["checked"] + f["no_check_yet"] for f in res["frameworks"].values()))
 ov = {"requirement_overrides": [{"framework": "nist_800_53_r5", "id": "AU-5", "applies": False,
                                  "reason": "log storage is entirely the provider's, under its own SOC 2 report"}]}
-r = state(decided(ov), "nist_800_53_r5", "AU-5")
+r = state(decided(ov, cat=GAP_CAT), "nist_800_53_r5", "AU-5")
 ok("an override with a reason changes the result and is recorded", r["state"] == "not-applicable" and r.get("override"))
 bad = {"requirement_overrides": [{"framework": "nist_800_53_r5", "id": "AU-5", "applies": False, "reason": "short"}]}
-res = decided(bad)
+res = decided(bad, cat=GAP_CAT)
 ok("an override with a short reason is ignored and reported", state(res, "nist_800_53_r5", "AU-5")["state"] == "no-check-yet"
    and any("requirement_overrides" in x for x in res["problems"]))
 res = decided({"requirement_overrides": [{"framework": "nist_800_53_r5", "id": "XX-1", "applies": False,
                                           "reason": "a reason that is long enough here"}]})
 ok("an override of a requirement that does not exist is reported", any("XX-1" in x for x in res["problems"]))
-ctl = next(c["id"] for c in CAT["crosswalk"]["controls"] if "AT-2" in (c.get("maps") or {}).get("nist_800_53_r5", []))
-res = decided(declared_na={ctl: "declared not applicable for the test"})
+ctl = next(c["id"] for c in GAP_CAT["crosswalk"]["controls"] if "AT-2" in (c.get("maps") or {}).get("nist_800_53_r5", []))
+res = decided(declared_na={ctl: "declared not applicable for the test"}, cat=GAP_CAT)
 r = state(res, "nist_800_53_r5", "AT-2")
 ok("a requirement whose only control is scoped out is not counted as checked", r["state"] == "scoped-out")
 ok("...and, where no fact brought it in, it is a crosswalk gap, not a contradicted claim",
@@ -441,13 +468,19 @@ ok("...and stays inconclusive without discovery's profile", inv_check({"BASELINE
 open(prof_path, "w").write("{ not json")
 ok("...and an unreadable profile is not read as AI", inv_check({"BASELINE_DISCOVERY": prof_path}).returncode == 2)
 ai_ctls = {c["id"] for c in CAT["crosswalk"]["controls"] if c["id"].startswith("BL-AI-")}
-res = decided(declared_na={c: "no AI here" for c in ai_ctls})
+res = decided(declared_na={c: "no AI here" for c in ai_ctls}, cat=GAP_CAT)
 r = state(res, "nist_800_53_r5", "AT-2")
 ok("a requirement only AI controls map shows its planned general control when they are scoped out",
    r["state"] == "scoped-out" and r.get("general_plan", {}).get("control") == "BL-AT-01")
+res = decided({"facts": {"privacy.commitments": {"value": True, "reason": "we publish a privacy notice for customers"},
+                         "data.personal": {"value": True, "reason": "customers' names and email addresses are kept"}}},
+              declared_na={c: "no AI here" for c in ai_ctls})
+ok("in the shipped catalog, a system without AI still has AT-2, CM-8, A.5.34 and P4.1 tested by general controls",
+   all(state(res, fw, rid)["state"] == "checked" and ctl in [c["id"] for c in state(res, fw, rid)["controls"]]
+       for (fw, rid), ctl in GAPS.items()), [state(res, fw, rid) for fw, rid in GAPS])
 cov_home = tempfile.mkdtemp(prefix="bl-gate19-cov-")
 os.makedirs(os.path.join(cov_home, "tools"))
-shutil.copytree(os.path.join(HOME, "catalog"), os.path.join(cov_home, "catalog"))
+shutil.copytree(os.path.join(GAP_HOME, "catalog"), os.path.join(cov_home, "catalog"))
 shutil.copy(os.path.join(HOME, "tools", "coverage.py"), os.path.join(cov_home, "tools", "coverage.py"))
 reqp = os.path.join(cov_home, "catalog", "requirements.json")
 rq = json.load(open(reqp))
@@ -479,7 +512,7 @@ plain = repo({"a.py": "x"}, git=False)
 ok("a folder with no history says commits by agents cannot be seen", "cannot be seen" in (facts(plain).get("history_note") or ""))
 res = decided({"facts": {"privacy.commitments": {"value": True, "reason": "we publish a privacy notice for customers"},
                          "data.personal": {"value": True, "reason": "customers' names and email addresses are kept"}}},
-              declared_na={c: "no AI here" for c in ai_ctls})
+              declared_na={c: "no AI here" for c in ai_ctls}, cat=GAP_CAT)
 ok("a general requirement only AI controls map is a crosswalk gap, not a contradicted claim",
    not any("iso_27001_2022 A.5.34" in c["requirements"] for c in res["conflicts"])
    and state(res, "iso_27001_2022", "A.5.34").get("general_plan", {}).get("control") == "BL-PT-01")
@@ -490,7 +523,7 @@ ok("SOC 2 P4.1, an optional criterion only an AI control maps, carries its gener
 def cov_with(edit):
     home = tempfile.mkdtemp(prefix="bl-gate19-cov2-")
     os.makedirs(os.path.join(home, "tools"))
-    shutil.copytree(os.path.join(HOME, "catalog"), os.path.join(home, "catalog"))
+    shutil.copytree(os.path.join(GAP_HOME, "catalog"), os.path.join(home, "catalog"))
     shutil.copy(os.path.join(HOME, "tools", "coverage.py"), os.path.join(home, "tools", "coverage.py"))
     rp = os.path.join(home, "catalog", "requirements.json")
     rq = json.load(open(rp))
@@ -598,7 +631,7 @@ def held(m, d, scope, check):
 
 def dec(m, scope=None, d=None, **kw):
     s = scope or {}
-    c = m.load_catalogs(m.ROOT)
+    c = {**m.load_catalogs(m.ROOT), **{k: v for k, v in m.load_catalogs(GAP_HOME).items() if k != "discovery"}}
     return m.decide(m.discover.discover(d or empty, s, c["discovery"], toolkit_root=m.ROOT), c, s, **kw)
 
 

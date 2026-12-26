@@ -730,6 +730,9 @@ python3 tools/selftest_auditor.py || fail=1
 step "23. the management-system register and the ISO 9001 evidence map keep to their rules"
 python3 tools/selftest_management.py || fail=1
 
+step "24. the one-page coverage summary says exactly what the catalog says"
+python3 tools/coverage_page.py --check || fail=1
+
 rm -rf "$tmp"
 printf "\n%s\n" "$([ "$fail" -eq 0 ] && echo 'SELF-TEST PASSED' || echo 'SELF-TEST FAILED')"
 exit "$fail"

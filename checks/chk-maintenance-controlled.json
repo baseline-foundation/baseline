@@ -1,0 +1,14 @@
+{
+  "id": "chk-maintenance-controlled",
+  "title": "Maintenance is approved, recorded, checked afterwards and done by authorized people",
+  "kind": "judgment",
+  "controls": [
+    "BL-MA-01"
+  ],
+  "question": "Is maintenance of the system's components (including patching windows and repairs) scheduled, approved and recorded, with equipment sanitized before it leaves for repair and the affected controls checked afterwards; are the tools used for maintenance approved, controlled and reviewed; is maintenance done only by authorized people, with others supervised; and can support or spare parts be had within a set time of a failure? Where a provider maintains the components, is that recorded with the provider's assurance?",
+  "evidence": {
+    "expect": "The maintenance records and approvals, the approved tools, the list of authorized maintenance people, the support terms with their response times, and for provider-maintained components the assurance relied on.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-maintenance-controlled.json"
+}

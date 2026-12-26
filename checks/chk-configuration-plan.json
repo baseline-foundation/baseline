@@ -1,0 +1,14 @@
+{
+  "id": "chk-configuration-plan",
+  "title": "A configuration management plan sets out roles, items and how they are controlled",
+  "kind": "judgment",
+  "controls": [
+    "BL-CM-01"
+  ],
+  "question": "Is there an approved, protected configuration management plan for the system that sets out roles and responsibilities, how configuration items are identified and managed through the life cycle, and which items are under configuration management?",
+  "evidence": {
+    "expect": "The plan with its approval, the list of configuration items, and where it is kept and who may change it.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-configuration-plan.json"
+}

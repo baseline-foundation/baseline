@@ -1,10 +1,10 @@
 {
   "assessment-plan": {
-    "uuid": "0b1c1be4-b633-5a1c-9706-46a9312fdd0f",
+    "uuid": "c2572c6f-d22d-5d79-8dde-5eb36a034f43",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-26T13:26:26+00:00",
-      "version": "0.8.0",
+      "last-modified": "2026-12-26T15:41:32+00:00",
+      "version": "0.9.0",
       "oscal-version": "1.2.3"
     },
     "import-ssp": {
@@ -91,6 +91,9 @@
                   },
                   {
                     "control-id": "ps-5"
+                  },
+                  {
+                    "control-id": "ia-12"
                   }
                 ]
               }
@@ -980,6 +983,97 @@
                   },
                   {
                     "control-id": "au-3"
+                  },
+                  {
+                    "control-id": "au-12"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "d2aa9fa4-8682-5604-bb11-796bf2217790",
+          "title": "Each component generates the audit records it is meant to, and someone can choose which",
+          "description": "Does each component of the system that can log the defined security events actually generate those records with the required content, and is it recorded who may change which event types each component logs?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-audit-record-generation"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "02fb0ddd-3b9c-5668-97a7-292d08e3f0f4",
+              "title": "Obtain attestation",
+              "description": "Does each component of the system that can log the defined security events actually generate those records with the required content, and is it recorded who may change which event types each component logs?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "au-2"
+                  },
+                  {
+                    "control-id": "au-3"
+                  },
+                  {
+                    "control-id": "au-12"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "3300c303-e04d-5661-ada7-78cf517e0dc9",
+          "title": "Audit records can be searched and reported on without altering them",
+          "description": "Can the system's audit records be searched, filtered and reported on when needed, including after an incident, without the originals or their time order being changed?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-audit-reduction"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "f56cdf27-1ff0-55cd-a57a-5d65b0a95589",
+              "title": "Obtain attestation",
+              "description": "Can the system's audit records be searched, filtered and reported on when needed, including after an incident, without the originals or their time order being changed?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "au-6"
+                  },
+                  {
+                    "control-id": "si-4"
+                  },
+                  {
+                    "control-id": "au-7"
                   }
                 ]
               }
@@ -1110,6 +1204,44 @@
           }
         },
         {
+          "uuid": "c134acca-736f-5687-a2d1-3ae1e56f13be",
+          "title": "A senior official has authorized the system to operate, and renews it",
+          "description": "Is a named senior official assigned as the system's authorizing official; did that person, before the system began operating, accept the use of any controls it inherits from others and authorize it to operate in writing; and is that authorization renewed on a set cadence and when the risk changes?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-authorization-to-operate"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "fe2edf0a-239e-5271-be8a-f89b918a3d0f",
+              "title": "Obtain attestation",
+              "description": "Is a named senior official assigned as the system's authorizing official; did that person, before the system began operating, accept the use of any controls it inherits from others and authorize it to operate in writing; and is that authorization renewed on a set cadence and when the risk changes?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ca-6"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "5c6f86d4-8296-51a3-9101-b032f390ab06",
           "title": "The authorized software and licence settings are recorded, complete, and meet Baseline's floors",
           "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
@@ -1141,6 +1273,47 @@
                 "include-controls": [
                   {
                     "control-id": "cm-10"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "baa13f8c-c404-5ad0-8371-4f2835d776f7",
+          "title": "A retrievable exact copy is made before equipment holding health information is moved",
+          "description": "Before equipment that holds electronic protected health information is moved, is a retrievable, exact copy of that information made when it is needed? If no such equipment is ever moved (for example, because the information lives only with a cloud provider), say so.",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-backup-before-moving"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "9b74285e-92e8-5b68-9c72-d535fa4711a7",
+              "title": "Obtain attestation",
+              "description": "Before equipment that holds electronic protected health information is moved, is a retrievable, exact copy of that information made when it is needed? If no such equipment is ever moved (for example, because the information lives only with a cloud provider), say so."
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cp-9"
+                  },
+                  {
+                    "control-id": "cp-10"
                   }
                 ]
               }
@@ -1235,6 +1408,9 @@
                   },
                   {
                     "control-id": "sa-10"
+                  },
+                  {
+                    "control-id": "cm-4"
                   }
                 ]
               }
@@ -1320,6 +1496,56 @@
                   },
                   {
                     "control-id": "sc-22"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "5219fee7-efe9-56d2-bd7c-8849c78e9d36",
+          "title": "The security and privacy impact of a change is analysed before it is approved",
+          "description": "Before a change to the system is approved, is its effect on security and privacy analysed by someone who understands it, and once it is made, are the affected controls checked to confirm they still work as intended?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-change-impact-analysed"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "1ab56ff1-5d69-54f6-b8db-5142ef708a3c",
+              "title": "Obtain attestation",
+              "description": "Before a change to the system is approved, is its effect on security and privacy analysed by someone who understands it, and once it is made, are the affected controls checked to confirm they still work as intended?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cm-3"
+                  },
+                  {
+                    "control-id": "sa-11"
+                  },
+                  {
+                    "control-id": "cm-5"
+                  },
+                  {
+                    "control-id": "sa-10"
+                  },
+                  {
+                    "control-id": "cm-4"
                   }
                 ]
               }
@@ -1418,6 +1644,50 @@
           }
         },
         {
+          "uuid": "59487e8f-e18b-55ce-ad56-eaad9f159429",
+          "title": "A configuration management plan sets out roles, items and how they are controlled",
+          "description": "Is there an approved, protected configuration management plan for the system that sets out roles and responsibilities, how configuration items are identified and managed through the life cycle, and which items are under configuration management?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-configuration-plan"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "471265ac-d961-5f85-83de-ce2c58ea43a8",
+              "title": "Obtain attestation",
+              "description": "Is there an approved, protected configuration management plan for the system that sets out roles and responsibilities, how configuration items are identified and managed through the life cycle, and which items are under configuration management?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cm-2"
+                  },
+                  {
+                    "control-id": "cm-6"
+                  },
+                  {
+                    "control-id": "cm-9"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "721d37dd-eb12-5b2e-a68d-2b21dfd070d5",
           "title": "A tested continuity plan sets the system's recovery objectives",
           "description": "Is there a contingency plan for the system that sets its recovery time and recovery point objectives and restoration priorities, says how it keeps its essential functions running in an emergency and how it is restored after a disaster, how people get emergency access to its information, how it keeps essential functions running if its primary telecommunications fail (alternate services, or the provider's), and who does what; and has it been tested within the last twelve months, with the results reviewed and acted on?",
@@ -1493,6 +1763,56 @@
                 "include-controls": [
                   {
                     "control-id": "ca-7"
+                  },
+                  {
+                    "control-id": "au-5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "873a3d28-c902-588a-b7c0-b898b7609087",
+          "title": "Authentication to cryptographic modules meets the applicable requirements",
+          "description": "Do the mechanisms people and systems use to authenticate to the system's cryptographic modules (key stores, hardware security modules, key management services) meet the laws, standards and policies that apply, and is it recorded which apply?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-crypto-module-authentication"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "dac5ebc0-c3ab-5b7d-933d-539fbcdb16e2",
+              "title": "Obtain attestation",
+              "description": "Do the mechanisms people and systems use to authenticate to the system's cryptographic modules (key stores, hardware security modules, key management services) meet the laws, standards and policies that apply, and is it recorded which apply?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "sc-8"
+                  },
+                  {
+                    "control-id": "sc-8.1"
+                  },
+                  {
+                    "control-id": "sc-13"
+                  },
+                  {
+                    "control-id": "ia-7"
                   }
                 ]
               }
@@ -1602,6 +1922,92 @@
                   },
                   {
                     "control-id": "sr-3"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "ef279b45-eec4-5838-a0d8-87c5cc938d10",
+          "title": "Security documentation is kept for six years",
+          "description": "Are the security policies, procedures and records that the HIPAA Security Rule requires kept for six years from when they were created or last in effect, whichever is later?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-documentation-retention"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "75982e2b-9fc4-5b1b-86ef-09ff48ac871a",
+              "title": "Obtain attestation",
+              "description": "Are the security policies, procedures and records that the HIPAA Security Rule requires kept for six years from when they were created or last in effect, whichever is later?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-1"
+                  },
+                  {
+                    "control-id": "at-1"
+                  },
+                  {
+                    "control-id": "au-1"
+                  },
+                  {
+                    "control-id": "ca-1"
+                  },
+                  {
+                    "control-id": "cm-1"
+                  },
+                  {
+                    "control-id": "cp-1"
+                  },
+                  {
+                    "control-id": "ia-1"
+                  },
+                  {
+                    "control-id": "ir-1"
+                  },
+                  {
+                    "control-id": "ma-1"
+                  },
+                  {
+                    "control-id": "mp-1"
+                  },
+                  {
+                    "control-id": "pe-1"
+                  },
+                  {
+                    "control-id": "ps-1"
+                  },
+                  {
+                    "control-id": "ra-1"
+                  },
+                  {
+                    "control-id": "sa-1"
+                  },
+                  {
+                    "control-id": "sc-1"
+                  },
+                  {
+                    "control-id": "si-1"
+                  },
+                  {
+                    "control-id": "sr-1"
                   }
                 ]
               }
@@ -1978,6 +2384,9 @@
                   },
                   {
                     "control-id": "cm-6"
+                  },
+                  {
+                    "control-id": "cm-9"
                   }
                 ]
               }
@@ -2019,6 +2428,53 @@
                   },
                   {
                     "control-id": "ia-4"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "11316f6b-5086-5308-a09c-a8e49a4e55a1",
+          "title": "People are identity-proofed before they get accounts",
+          "description": "Before someone is given an account on the system, is their identity proofed to the assurance level the system needs, resolved to one unique individual, with the evidence of identity collected and checked?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-identity-proofing"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "124edc73-8277-5481-81fa-3e1a7681fe8f",
+              "title": "Obtain attestation",
+              "description": "Before someone is given an account on the system, is their identity proofed to the assurance level the system needs, resolved to one unique individual, with the evidence of identity collected and checked?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-2"
+                  },
+                  {
+                    "control-id": "ps-4"
+                  },
+                  {
+                    "control-id": "ps-5"
+                  },
+                  {
+                    "control-id": "ia-12"
                   }
                 ]
               }
@@ -2340,6 +2796,47 @@
           }
         },
         {
+          "uuid": "760879a6-b705-5463-a3a9-6276616446d2",
+          "title": "The system's components and where its information lives are documented",
+          "description": "Is an inventory of the system's components, and of its information and other associated assets with their owners, kept current; and is it documented where the system's information is processed and stored (which components and providers, in which regions), who has access to those places, and when the location changes?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-information-location"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "6592d215-35cf-5dc2-986d-67341fc791ec",
+              "title": "Obtain attestation",
+              "description": "Is an inventory of the system's components, and of its information and other associated assets with their owners, kept current; and is it documented where the system's information is processed and stored (which components and providers, in which regions), who has access to those places, and when the location changes?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cm-8"
+                  },
+                  {
+                    "control-id": "cm-12"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "bbbaf8a3-000e-5111-9fe3-a2bc926b4908",
           "title": "The integrity settings are recorded, complete, and meet Baseline's floors",
           "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
@@ -2465,6 +2962,9 @@
                   },
                   {
                     "control-id": "ps-5"
+                  },
+                  {
+                    "control-id": "ia-12"
                   }
                 ]
               }
@@ -2618,6 +3118,94 @@
                   },
                   {
                     "control-id": "si-4"
+                  },
+                  {
+                    "control-id": "au-7"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "34fea988-197a-5e2f-a95d-1e7e68a7e2ad",
+          "title": "A failure of audit logging alerts someone, who acts on it",
+          "description": "If audit logging fails (stops, fills up or cannot be written), are named people alerted within a set time, and is it recorded what they then do?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-logging-failure-alerts"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "85fb1984-7006-5836-85fc-6b7c68924f91",
+              "title": "Obtain attestation",
+              "description": "If audit logging fails (stops, fills up or cannot be written), are named people alerted within a set time, and is it recorded what they then do?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ca-7"
+                  },
+                  {
+                    "control-id": "au-5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "656bc48a-bac4-590c-bfd4-fa10fbb324c8",
+          "title": "Maintenance is approved, recorded, checked afterwards and done by authorized people",
+          "description": "Is maintenance of the system's components (including patching windows and repairs) scheduled, approved and recorded, with equipment sanitized before it leaves for repair and the affected controls checked afterwards; are the tools used for maintenance approved, controlled and reviewed; is maintenance done only by authorized people, with others supervised; and can support or spare parts be had within a set time of a failure? Where a provider maintains the components, is that recorded with the provider's assurance?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-maintenance-controlled"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "5a784d14-47ef-5af5-93b4-b35e6e7b0a6f",
+              "title": "Obtain attestation",
+              "description": "Is maintenance of the system's components (including patching windows and repairs) scheduled, approved and recorded, with equipment sanitized before it leaves for repair and the affected controls checked afterwards; are the tools used for maintenance approved, controlled and reviewed; is maintenance done only by authorized people, with others supervised; and can support or spare parts be had within a set time of a failure? Where a provider maintains the components, is that recorded with the provider's assurance?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ma-2"
+                  },
+                  {
+                    "control-id": "ma-3"
+                  },
+                  {
+                    "control-id": "ma-6"
                   }
                 ]
               }
@@ -2884,6 +3472,33 @@
               }
             ]
           }
+        },
+        {
+          "uuid": "b4e44a4f-980e-5b0f-850d-8bd265a15fd9",
+          "title": "Personal information is identified, protected, and used only for stated purposes",
+          "description": "Does the organization know what personal information the system holds and why, protect it as the laws, regulations and contracts that apply to it require, and use it only for the purposes it has told people about?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-personal-information-protected"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "f4959cda-64d9-535c-80a7-37bc904b6710",
+              "title": "Obtain attestation",
+              "description": "Does the organization know what personal information the system holds and why, protect it as the laws, regulations and contracts that apply to it require, and use it only for the purposes it has told people about?"
+            }
+          ]
         },
         {
           "uuid": "2d946636-437b-55b0-858f-cd8b84d970b3",
@@ -3284,6 +3899,44 @@
                   },
                   {
                     "control-id": "cm-4"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "1b180030-9471-5566-ac54-b71926bf1cdd",
+          "title": "Published content is limited to named people and reviewed for nonpublic information",
+          "description": "Are the people allowed to make the system's information public named and trained in what must not be published; is content reviewed for nonpublic information before it is published; and is published content reviewed on a set cadence, with any nonpublic information found removed?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-public-content-reviewed"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "0100ec25-ca23-5d97-aa96-dddd1454be29",
+              "title": "Obtain attestation",
+              "description": "Are the people allowed to make the system's information public named and trained in what must not be published; is content reviewed for nonpublic information before it is published; and is published content reviewed on a set cadence, with any nonpublic information found removed?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-22"
                   }
                 ]
               }
@@ -3880,6 +4533,56 @@
           }
         },
         {
+          "uuid": "09fa953f-7c65-5660-b181-c603393bcc4a",
+          "title": "People are trained in security for their role, with records kept",
+          "description": "Are the competence expectations for each role set, and does everyone with access to the system receive security awareness training before access and periodically after, with security reminders in between; do people with security, incident response and contingency roles receive training for those roles before taking them on, when the system changes, and periodically; is the training content updated with lessons from incidents; and are individual training records kept for a set period?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-security-training"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "0138c946-3486-5f73-b46e-323755519f00",
+              "title": "Obtain attestation",
+              "description": "Are the competence expectations for each role set, and does everyone with access to the system receive security awareness training before access and periodically after, with security reminders in between; do people with security, incident response and contingency roles receive training for those roles before taking them on, when the system changes, and periodically; is the training content updated with lessons from incidents; and are individual training records kept for a set period?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "at-2"
+                  },
+                  {
+                    "control-id": "at-3"
+                  },
+                  {
+                    "control-id": "at-4"
+                  },
+                  {
+                    "control-id": "cp-3"
+                  },
+                  {
+                    "control-id": "ir-2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "3a3bcee4-3e23-5c10-810a-9a40a5dd3928",
           "title": "The session and device-lock settings are recorded, complete, and meet Baseline's floors",
           "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
@@ -4049,6 +4752,9 @@
                   },
                   {
                     "control-id": "sa-10"
+                  },
+                  {
+                    "control-id": "cm-4"
                   }
                 ]
               }
@@ -4348,6 +5054,9 @@
                   },
                   {
                     "control-id": "sc-13"
+                  },
+                  {
+                    "control-id": "ia-7"
                   }
                 ]
               }
@@ -4402,6 +5111,9 @@
               "control-id": "ac-21"
             },
             {
+              "control-id": "ac-22"
+            },
+            {
               "control-id": "ac-3"
             },
             {
@@ -4426,10 +5138,19 @@
               "control-id": "at-2"
             },
             {
+              "control-id": "at-3"
+            },
+            {
+              "control-id": "at-4"
+            },
+            {
               "control-id": "au-1"
             },
             {
               "control-id": "au-11"
+            },
+            {
+              "control-id": "au-12"
             },
             {
               "control-id": "au-2"
@@ -4441,7 +5162,13 @@
               "control-id": "au-4"
             },
             {
+              "control-id": "au-5"
+            },
+            {
               "control-id": "au-6"
+            },
+            {
+              "control-id": "au-7"
             },
             {
               "control-id": "au-8"
@@ -4465,6 +5192,9 @@
               "control-id": "ca-5"
             },
             {
+              "control-id": "ca-6"
+            },
+            {
               "control-id": "ca-7"
             },
             {
@@ -4481,6 +5211,9 @@
             },
             {
               "control-id": "cm-11"
+            },
+            {
+              "control-id": "cm-12"
             },
             {
               "control-id": "cm-2"
@@ -4504,10 +5237,16 @@
               "control-id": "cm-8"
             },
             {
+              "control-id": "cm-9"
+            },
+            {
               "control-id": "cp-1"
             },
             {
               "control-id": "cp-2"
+            },
+            {
+              "control-id": "cp-3"
             },
             {
               "control-id": "cp-4"
@@ -4528,6 +5267,9 @@
               "control-id": "ia-11"
             },
             {
+              "control-id": "ia-12"
+            },
+            {
               "control-id": "ia-2.1"
             },
             {
@@ -4546,10 +5288,16 @@
               "control-id": "ia-6"
             },
             {
+              "control-id": "ia-7"
+            },
+            {
               "control-id": "ia-8"
             },
             {
               "control-id": "ir-1"
+            },
+            {
+              "control-id": "ir-2"
             },
             {
               "control-id": "ir-3"
@@ -4573,10 +5321,19 @@
               "control-id": "ma-1"
             },
             {
+              "control-id": "ma-2"
+            },
+            {
+              "control-id": "ma-3"
+            },
+            {
               "control-id": "ma-4"
             },
             {
               "control-id": "ma-5"
+            },
+            {
+              "control-id": "ma-6"
             },
             {
               "control-id": "mp-1"

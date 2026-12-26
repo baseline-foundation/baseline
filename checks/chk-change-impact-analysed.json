@@ -1,0 +1,14 @@
+{
+  "id": "chk-change-impact-analysed",
+  "title": "The security and privacy impact of a change is analysed before it is approved",
+  "kind": "judgment",
+  "controls": [
+    "BL-CM-02"
+  ],
+  "question": "Before a change to the system is approved, is its effect on security and privacy analysed by someone who understands it, and once it is made, are the affected controls checked to confirm they still work as intended?",
+  "evidence": {
+    "expect": "The procedure for impact analysis, and for recent changes, the recorded analysis and the check made after the change.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-change-impact-analysed.json"
+}

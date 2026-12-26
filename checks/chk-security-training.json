@@ -1,0 +1,14 @@
+{
+  "id": "chk-security-training",
+  "title": "People are trained in security for their role, with records kept",
+  "kind": "judgment",
+  "controls": [
+    "BL-AT-01"
+  ],
+  "question": "Are the competence expectations for each role set, and does everyone with access to the system receive security awareness training before access and periodically after, with security reminders in between; do people with security, incident response and contingency roles receive training for those roles before taking them on, when the system changes, and periodically; is the training content updated with lessons from incidents; and are individual training records kept for a set period?",
+  "evidence": {
+    "expect": "The training programme with its cadence and content review dates, the role-based training for incident response and contingency roles, and the training records for each person with access.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-security-training.json"
+}
