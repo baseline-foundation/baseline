@@ -51,8 +51,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-26T16:12:49Z",
-     "endTimeUtc": "2026-12-26T16:12:51Z"
+     "startTimeUtc": "2026-12-26T16:13:14Z",
+     "endTimeUtc": "2026-12-26T16:13:17Z"
     }
    ],
    "results": [
@@ -7348,10 +7348,6 @@
      "informationUri": "https://www.shellcheck.net/",
      "rules": [
       {
-       "id": "SC1087",
-       "name": "SC1087"
-      },
-      {
        "id": "SC2012",
        "name": "SC2012"
       },
@@ -7365,33 +7361,11 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-26T16:12:51Z",
-     "endTimeUtc": "2026-12-26T16:12:53Z"
+     "startTimeUtc": "2026-12-26T16:13:17Z",
+     "endTimeUtc": "2026-12-26T16:13:18Z"
     }
    ],
    "results": [
-    {
-     "ruleId": "SC1087",
-     "level": "error",
-     "message": {
-      "text": "Use braces when expanding arrays, e.g. ${array[idx]} (or ${var}[.. to quiet)."
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "tools/checks/_lib.sh"
-        },
-        "region": {
-         "startLine": 159
-        }
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "baselineLineText/v1": "94bae0690593adb018d4e2a0bcd54f98"
-     }
-    },
     {
      "ruleId": "SC2012",
      "level": "note",

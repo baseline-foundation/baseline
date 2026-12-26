@@ -156,8 +156,8 @@ baseline_uses_ai() {
   # page joins each paragraph onto one line.
   local id='[A-Za-z0-9_.@/-]*' code
   code=$(baseline_search "$files" -rIlEi \
-    "^[[:space:]]*from[[:space:]]+$id($names)$id[[:space:]]+import[[:space:]]|\
-^[[:space:]]*import[[:space:]]+$id($names)$id([[:space:]]*$|[[:space:]]+as[[:space:]]|[[:space:]]*[,;])|\
+    "^[[:space:]]*from[[:space:]]+${id}($names)${id}[[:space:]]+import[[:space:]]|\
+^[[:space:]]*import[[:space:]]+${id}($names)${id}([[:space:]]*$|[[:space:]]+as[[:space:]]|[[:space:]]*[,;])|\
 ^[[:space:]]*use[[:space:]]+[A-Za-z0-9_]*($names)[A-Za-z0-9_]*::|\
 ^[[:space:]]*import[[:space:]].*[[:space:]]from[[:space:]]+[\"'][^\"']*($names)|\
 ^[[:space:]]*import[[:space:]]+[\"'][^\"']*($names)|\
