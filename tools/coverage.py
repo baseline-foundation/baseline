@@ -40,7 +40,7 @@ OUT = os.path.join(ROOT, "catalog", "coverage.json")
 LISTED = {"nist_800_53_r5": 1196, "nist_800_171_r3": 130, "iso_27001_2022": 93, "soc2_tsc": 61,
           "hipaa_security_rule": 65, "iso_42001": 38, "nist_ai_rmf": 72}
 # How many of those count, and how many are withdrawn, pinned for the same reason: flipping a
-# flag (withdrawn, moderate, optional_category) would otherwise shrink the denominator unseen.
+# flag (withdrawn, moderate) would otherwise shrink the denominator unseen.
 COUNTED = {"nist_800_53_r5": 177, "nist_800_171_r3": 97, "iso_27001_2022": 93, "soc2_tsc": 61,
            "hipaa_security_rule": 65, "iso_42001": 38, "nist_ai_rmf": 72}
 WITHDRAWN = {"nist_800_53_r5": 182, "nist_800_171_r3": 33}
@@ -130,8 +130,8 @@ def compute(crosswalk: dict, req: dict) -> tuple[dict, list[str]]:
         for e in entries:
             gp = e.get("general_plan")
             ai_only = e["id"] in mapped and all(c.startswith("BL-AI-") for c in mapped[e["id"]])
-            # Requirements applicability decides: the counted ones and SOC 2's optional categories.
-            decided = not e.get("withdrawn") and (counted(fw, e) or bool(e.get("optional_category")))
+            # Requirements applicability decides: the counted ones (SOC 2's optional categories included).
+            decided = counted(fw, e)
             gp_row = None
             if decided and fw not in AI_FRAMEWORKS and ai_only:
                 why = general_plan_problem(gp, e["id"], mapped, control_ids)
@@ -178,7 +178,7 @@ def compute(crosswalk: dict, req: dict) -> tuple[dict, list[str]]:
             rows.append(row)
         if fw in COUNTED and n_counted != COUNTED[fw]:
             problems.append(f"{fw}: {n_counted} requirements counted, but its source has {COUNTED[fw]}; a flag "
-                            f"(withdrawn, moderate, optional_category) was changed")
+                            f"(withdrawn, moderate) was changed")
         n_withdrawn = sum(1 for e in entries if e.get("withdrawn"))
         if n_withdrawn != WITHDRAWN.get(fw, 0):
             problems.append(f"{fw}: {n_withdrawn} requirements marked withdrawn, but its source has {WITHDRAWN.get(fw, 0)}")

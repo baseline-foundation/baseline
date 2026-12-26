@@ -2,7 +2,7 @@
   "schema": "https://thebaselinefoundation.org/schema/crosswalk.schema.json",
   "crosswalk_version": "0.10.0",
   "protocol_version": "0.5.0",
-  "generated": "2026-12-24",
+  "generated": "2026-12-26",
   "license": "CC-BY-4.0",
   "status": "seed",
   "review_required": true,
@@ -11,7 +11,7 @@
     "nist_800_53_r5": "Rev. 5.2.0",
     "nist_800_171_r3": "Rev. 3 (03.xx.xx numbering)",
     "iso_27001_2022": "ISO/IEC 27001:2022 Annex A",
-    "soc2_tsc": "AICPA TSC 2017 (2022 points of focus), common criteria only",
+    "soc2_tsc": "AICPA TSC 2017 (2022 points of focus), every criterion: the common criteria and the optional categories, each decided per system",
     "hipaa_security_rule": "45 CFR Part 164 Subpart C",
     "scf": "2026.3",
     "see": "catalog/upstream.json",
@@ -1604,7 +1604,7 @@
     {
       "id": "BL-MP-02",
       "title": "The devices and media that hold the system's information are controlled",
-      "intent": "The laptops, phones and removable media through which people reach or carry the system's information are managed, its information is labelled, and devices and media are returned when people leave; or it is recorded that the information never reaches them. Confidential information is identified when it is received or created, and protected as confidential for as long as it is kept.",
+      "intent": "The laptops, phones and removable media through which people reach or carry the system's information are managed, its information is labelled, and devices and media are returned when people leave; or it is recorded that the information never reaches them.",
       "verifiability": "judgment",
       "maps": {
         "nist_800_53_r5": [
@@ -1641,21 +1641,17 @@
           "164.310(c)",
           "164.310(d)(1)",
           "164.310(d)(2)(iii)"
-        ],
-        "soc2_tsc": [
-          "C1.1"
         ]
       },
       "checks": [
         "chk-endpoints-managed",
-        "chk-media-and-labelling",
-        "chk-confidential-information-identified"
+        "chk-media-and-labelling"
       ]
     },
     {
       "id": "BL-RA-02",
       "title": "Risks to the system are assessed and treated, and its information is classified",
-      "intent": "The system's risks are assessed at least yearly and each has a recorded treatment that chooses the controls; findings from assessments are responded to; and the information it holds is classified and the system categorized.",
+      "intent": "The system's risks are assessed at least yearly and each has a recorded treatment that chooses the controls; findings from assessments are responded to; and the information it holds is classified and the system categorized. Information the organization has committed to keep confidential is identified when it is received or created, and protected from disclosure and from erasure or destruction for as long as it must be kept.",
       "verifiability": "judgment",
       "maps": {
         "nist_800_53_r5": [
@@ -1677,7 +1673,8 @@
           "CC3.3",
           "CC3.4",
           "CC5.1",
-          "CC5.2"
+          "CC5.2",
+          "C1.1"
         ],
         "hipaa_security_rule": [
           "164.308(a)(1)(i)",
@@ -1687,7 +1684,8 @@
       },
       "checks": [
         "chk-risk-assessment",
-        "chk-information-classified"
+        "chk-information-classified",
+        "chk-confidential-information-identified"
       ]
     },
     {
@@ -1783,7 +1781,7 @@
     {
       "id": "BL-PT-01",
       "title": "Personal information is protected, and its use is limited",
-      "intent": "Where the system holds personal information, the organization knows what it holds and why, protects it as its privacy obligations require, and uses it only for the purposes it has stated. Only the personal information needed for those purposes is collected, it is kept only as long as stated, and it is disposed of securely.",
+      "intent": "Where the system holds personal information, the organization knows what it holds and why, protects it as its privacy obligations require, and uses it only for the purposes it has stated. Only the personal information needed for those purposes is collected, from reliable sources and with people told when more is acquired; it is kept only as long as stated; and it is disposed of securely, including when someone asks for it to be deleted.",
       "verifiability": "judgment",
       "maps": {
         "iso_27001_2022": [
@@ -1804,7 +1802,7 @@
     {
       "id": "BL-PI-01",
       "title": "Processing is specified, and its inputs, processing, outputs and stored data are complete and accurate",
-      "intent": "The organization defines what the system processes and the specifications its products and services must meet, and its inputs, processing, outputs and stored data are checked so they are complete, accurate, timely and authorized, as committed to the people relying on them.",
+      "intent": "The organization defines what the system processes and the specifications its products and services must meet, and tells the people who use them, and its inputs, processing, outputs and stored data are checked so they are complete, accurate, timely and authorized, as committed to the people relying on them.",
       "verifiability": "judgment",
       "maps": {
         "soc2_tsc": [
@@ -1823,7 +1821,7 @@
     {
       "id": "BL-PT-02",
       "title": "People are told how their personal information is used, and choose",
-      "intent": "A privacy notice tells people what personal information is collected, why, how it is used, kept, shared and disposed of, and how to reach the organization; people are offered the choices they are owed, and explicit consent is obtained where it is required.",
+      "intent": "A privacy notice, kept current with changes communicated, tells people what personal information is collected, why, how it is used, kept, shared and disposed of, and how to reach the organization; people are offered the choices they are owed and told what each means; and explicit consent is obtained before collection where it is required, with the need for it and the consequence of refusing explained.",
       "verifiability": "judgment",
       "maps": {
         "soc2_tsc": [
@@ -1839,7 +1837,7 @@
     {
       "id": "BL-PT-03",
       "title": "People can see, correct and ask about their personal information",
-      "intent": "People can see the personal information held about them and have it corrected or annotated, the information is kept accurate, complete and relevant, and their inquiries, complaints and disputes are answered and resolved.",
+      "intent": "People can see the personal information held about them, once they are identified, and have it corrected, with corrections passed on as committed and any denial explained; the information is kept accurate, complete and relevant; their inquiries, complaints and disputes are answered and resolved; and compliance with privacy commitments is monitored and deficiencies corrected.",
       "verifiability": "judgment",
       "maps": {
         "soc2_tsc": [
@@ -1856,7 +1854,7 @@
     {
       "id": "BL-PT-04",
       "title": "Disclosures of personal information are authorized and recorded, and breaches are notified",
-      "intent": "Personal information is disclosed to others only with consent or for a stated purpose, under commitments that bind them to protect it; authorized and unauthorized disclosures are recorded and can be accounted for; and breaches are reported by those holding it and notified to the people affected.",
+      "intent": "Personal information is disclosed to others only with consent or for a stated purpose, under commitments that bind them to protect it, with their compliance assessed and corrected; authorized and unauthorized disclosures are recorded and an accounting is given on request; and breaches are reported by those holding it and notified to the people affected.",
       "verifiability": "judgment",
       "maps": {
         "soc2_tsc": [

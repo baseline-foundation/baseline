@@ -29,7 +29,7 @@ without its mappings being accounted for.
 | NIST SP 800-53 r5 | base controls in the moderate baseline; a mapping to an enhancement counts for its control | NIST's OSCAL catalog and resolved moderate profile (usnistgov/oscal-content) |
 | NIST SP 800-171 r3 | requirements not withdrawn | NIST's OSCAL catalog |
 | ISO/IEC 27001:2022 | Annex A controls | Annex A numbering; titles abbreviated |
-| SOC 2 (TSC 2017) | common criteria CC1–CC9; the optional categories (A, C, PI, P) are listed but not counted | TSC numbering; titles abbreviated |
+| SOC 2 (TSC 2017) | every criterion: the common criteria CC1–CC9 and the optional categories A, C, PI and P (each decided per system) | TSC numbering; titles abbreviated |
 | HIPAA Security Rule | standards and implementation specifications; a standard named by its paragraph counts through `aliases` | 45 CFR 164.308, .310, .312, .314 and .316 |
 | ISO/IEC 42001:2023 | Annex A controls | Annex A numbering; titles abbreviated |
 | NIST AI RMF 1.0 | subcategories | AI 100-1 numbering; titles to be added |

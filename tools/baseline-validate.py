@@ -41,7 +41,7 @@ import shutil
 import subprocess
 import sys
 
-VALIDATOR_VERSION = "0.16.0"
+VALIDATOR_VERSION = "0.17.0"
 OSCAL_TARGET = "1.2.3"
 
 # worst-wins ordering for check results
@@ -1170,6 +1170,27 @@ def main():
             os.unlink(_profile_file)
         except OSError:
             pass
+
+    # A framework requirement applicability rules out is not applicable to this system, whatever
+    # the result of the Baseline controls that map it: say so in the per-standard results, and keep
+    # it out of what a finding affects, so a criterion outside the system's scope never reads as an
+    # exception. (An enhancement such as IA-2(1) follows its base control's decision.)
+    ruled_out = {std: {d["id"]: d.get("why", "") for d in f.get("detail", []) if d.get("state") == "not-applicable"}
+                 for std, f in (applicability_out.get("frameworks") or {}).items()}
+
+    def _ruled_out(std, ref):
+        out = ruled_out.get(std, {})
+        return ref in out or ref.split("(")[0] in out
+
+    for std, bucket in standards.items():
+        for ref, entry in bucket["references"].items():
+            if _ruled_out(std, ref):
+                entry["status_detail"] = "not-applicable"
+                entry["status"] = DETAIL_LABEL["not-applicable"]
+                entry["not_applicable_because"] = ruled_out[std].get(ref, ruled_out[std].get(ref.split("(")[0], ""))
+    for f in findings:
+        f["affects"] = {std: [r for r in refs if not _ruled_out(std, r)] for std, refs in f["affects"].items()}
+        f["affects"] = {std: refs for std, refs in f["affects"].items() if refs}
 
     artifact = {
         "baseline": {

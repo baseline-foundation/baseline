@@ -52,7 +52,7 @@ a{color:#000}.anchor{display:none}h2{break-after:avoid}pre,table{break-inside:av
 <h1 id="changelog">Changelog<a class="anchor" href="#changelog" aria-label="Link to this section">#</a></h1>
 <p>All notable changes to the Baseline Protocol, crosswalk and reference tooling. Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.</p>
 <h2 id="0-21-0-2026-12-26">[0.21.0] — 2026-12-26<a class="anchor" href="#0-21-0-2026-12-26" aria-label="Link to this section">#</a></h2>
-<p><strong>All of SOC 2.</strong> Crosswalk 0.10.0. Protocol 0.5.0 and validator 0.16.0 are unchanged.</p>
+<p><strong>All of SOC 2.</strong> Crosswalk 0.10.0 and validator 0.17.0. Protocol 0.5.0 is unchanged.</p>
 <ul><li>
 <strong>The optional SOC 2 categories are mapped.</strong> The 25 optional criteria with no Baseline control now have one:
 <ul><li>
@@ -82,7 +82,7 @@ BL-PT-04: disclosures of personal information are authorized and recorded, and b
 <ul><li>
 BL-SC-05: capacity, A1.1. It is served by its existing capacity settings.
 </li><li>
-BL-MP-02: confidential information identified, C1.1.
+BL-RA-02: confidential information identified and protected from disclosure, erasure and destruction, C1.1.
 </li><li>
 BL-MP-01: confidential information disposed of, C1.2.
 </li><li>
@@ -94,6 +94,8 @@ BL-PT-01: collection, retention and disposal of personal information, P3.1, P4.2
 <strong>Proposals, not reviewed mappings.</strong> An AI agent drafted these mappings, and they are published as proposals for review in <code>catalog/crosswalk-0.10.0-notes.md</code>.
 </li><li>
 <strong>The Foundation's own record</strong> scopes out the four new controls. Its system processes nothing for others and holds no personal information.
+</li><li>
+<strong>A requirement the system's facts rule out now reads "Not applicable"</strong> in the record's per-standard results, with the reason, whatever its controls' results. A finding no longer lists it among what it affects. Until now, a SOC 2 criterion outside a system's scope could show as an exception. Validator 0.17.0. The artifact schema documents the new <code>not_applicable_because</code> field.
 </li></ul>
 <h2 id="0-20-0-2026-12-26">[0.20.0] — 2026-12-26<a class="anchor" href="#0-20-0-2026-12-26" aria-label="Link to this section">#</a></h2>
 <p><strong>A SOC 2 controls matrix.</strong> Validator 0.16.0. Protocol 0.5.0 and crosswalk 0.9.0 are unchanged.</p>

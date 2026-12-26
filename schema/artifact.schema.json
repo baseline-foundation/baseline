@@ -390,6 +390,10 @@
                 "status_detail": {
                   "type": "string"
                 },
+                "not_applicable_because": {
+                  "type": "string",
+                  "description": "Present when applicability (Protocol section 3.10) rules this requirement out for the system: the reason. status_detail is then not-applicable whatever its Baseline controls' results."
+                },
                 "baseline_controls": {
                   "type": "array",
                   "items": {

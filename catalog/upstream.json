@@ -73,7 +73,7 @@
       "pinned_version": "TSC 2017 with revised points of focus (2022)",
       "status": "current",
       "source": "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services",
-      "notes": "Crosswalk cites common criteria (CC) references only; availability, confidentiality, processing integrity and privacy criteria are scoped per engagement."
+      "notes": "Crosswalk maps every criterion: the common criteria and the availability, confidentiality, processing integrity and privacy categories. An optional category applies when the organization includes it in its examination."
     },
     {
       "id": "hipaa-security-rule",

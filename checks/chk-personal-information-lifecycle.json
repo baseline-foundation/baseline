@@ -5,9 +5,9 @@
   "controls": [
     "BL-PT-01"
   ],
-  "question": "Is personal information collected only for the purposes the organization has stated and by fair and lawful means, kept no longer than its stated retention period, and then disposed of securely, with the disposal recorded?",
+  "question": "Is personal information collected only for the purposes the organization has stated, by fair and lawful means and from reliable sources, with people told when more is acquired about them; kept no longer than its stated retention period; and then disposed of securely, including when someone asks for it to be deleted, with each disposal recorded?",
   "evidence": {
-    "expect": "The stated purposes and retention periods for each kind of personal information, and records of collection review and disposal.",
+    "expect": "The stated purposes, sources and retention periods for each kind of personal information, records of collection review, and records of disposal and of deletion requests acted on.",
     "cite": "record"
   },
   "attestation_path": "attestations/chk-personal-information-lifecycle.json"

@@ -5,9 +5,9 @@
   "controls": [
     "BL-PI-01"
   ],
-  "question": "Has the organization defined the data the system processes, and the specifications of the products and services it delivers, well enough that someone can tell whether processing met them?",
+  "question": "Has the organization defined the data the system processes, and the specifications of the products and services it delivers, well enough that someone can tell whether processing met them, and are these communicated to the people who use those products and services?",
   "evidence": {
-    "expect": "The definitions of the data processed and the product and service specifications, with when they were last reviewed.",
+    "expect": "The definitions of the data processed and the product and service specifications, how they are communicated to users, and when they were last reviewed.",
     "cite": "record"
   },
   "attestation_path": "attestations/chk-processing-specified.json"

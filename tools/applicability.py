@@ -62,10 +62,8 @@ def load_catalogs(root: str = ROOT) -> dict:
 
 
 def evaluated(fw: str, entry: dict) -> bool:
-    """Requirements applicability decides: the counted ones, plus SOC 2's optional categories."""
-    if entry.get("withdrawn"):
-        return False
-    return coverage.counted(fw, entry) or bool(entry.get("optional_category"))
+    """Requirements applicability decides: the counted ones (SOC 2's optional categories are counted)."""
+    return coverage.counted(fw, entry)
 
 
 # ---------------------------------------------------------------- expressions

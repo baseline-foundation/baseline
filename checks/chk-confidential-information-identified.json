@@ -3,9 +3,9 @@
   "title": "Confidential information is identified and protected as confidential",
   "kind": "judgment",
   "controls": [
-    "BL-MP-02"
+    "BL-RA-02"
   ],
-  "question": "Is the information the organization has committed to keep confidential identified when it is received or created, recorded with how long it must be kept, and protected from disclosure for as long as it is kept?",
+  "question": "Is the information the organization has committed to keep confidential identified when it is received or created, recorded with how long it must be kept, and protected from disclosure, and from erasure or destruction, for as long as it must be kept?",
   "evidence": {
     "expect": "The list of the kinds of confidential information the system holds and the commitments behind each, and how each is identified and protected.",
     "cite": "record"

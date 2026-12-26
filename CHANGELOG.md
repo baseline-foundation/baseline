@@ -5,7 +5,7 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
 
 ## [0.21.0] — 2026-12-26
 
-**All of SOC 2.** Crosswalk 0.10.0. Protocol 0.5.0 and validator 0.16.0 are unchanged.
+**All of SOC 2.** Crosswalk 0.10.0 and validator 0.17.0. Protocol 0.5.0 is unchanged.
 
 - **The optional SOC 2 categories are mapped.** The 25 optional criteria with no Baseline control now have one:
   - availability, A1.1;
@@ -20,12 +20,13 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
   - BL-PT-04: disclosures of personal information are authorized and recorded, and breaches are notified.
 - **Four controls extended:**
   - BL-SC-05: capacity, A1.1. It is served by its existing capacity settings.
-  - BL-MP-02: confidential information identified, C1.1.
+  - BL-RA-02: confidential information identified and protected from disclosure, erasure and destruction, C1.1.
   - BL-MP-01: confidential information disposed of, C1.2.
   - BL-PT-01: collection, retention and disposal of personal information, P3.1, P4.2 and P4.3.
 - **Eight new judgment checks,** for 124 in all: 44 deterministic and 80 judgment. There are now 83 controls.
 - **Proposals, not reviewed mappings.** An AI agent drafted these mappings, and they are published as proposals for review in `catalog/crosswalk-0.10.0-notes.md`.
 - **The Foundation's own record** scopes out the four new controls. Its system processes nothing for others and holds no personal information.
+- **A requirement the system's facts rule out now reads "Not applicable"** in the record's per-standard results, with the reason, whatever its controls' results. A finding no longer lists it among what it affects. Until now, a SOC 2 criterion outside a system's scope could show as an exception. Validator 0.17.0. The artifact schema documents the new `not_applicable_because` field.
 
 ## [0.20.0] — 2026-12-26
 
