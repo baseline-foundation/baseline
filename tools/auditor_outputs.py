@@ -720,7 +720,7 @@ def soc2_markdown(artifact: dict, rows: list[dict], plan: list[dict]) -> str:
          f"{len(rows)} criteria: {counts.get('Yes', 0)} in scope, "
          f"{counts.get('Not applicable to this system', 0)} common criteria not applicable to this system, "
          f"{counts.get('No', 0)} optional criteria not in scope, {counts.get('Decision needed', 0)} waiting on a "
-         "decision. The common criteria are part of every SOC 2 examination; one may not apply to a system, with "
+         "decision. The common criteria are part of every SOC 2 examination; some may not apply to a system, with "
          "the reason given (for example, physical access where a provider's facilities are carved out). Each "
          "optional category is in scope when the organization includes it in the examination.\n"]
     for cat in cats:

@@ -419,7 +419,9 @@ def soc2_expected(artifact) -> list[dict]:
         e = {"id": x["id"], "exceptions": affected.get(x["id"], []), "controls": [c["id"] for c in x.get("controls", [])],
              "tests": [f"{k}: {SOC2_WORDS[checks[k]['status']]}" for c in x.get("controls", [])
                        for k in controls[c["id"]].get("checks", [])],
-             "why": x.get("why", "")}
+             "why": x.get("why", ""),
+             "evidence": artifact.get("standards", {}).get("soc2_tsc", {}).get("references", {})
+             .get(x["id"], {}).get("evidence_ids", [])}
         if st == "checked":
             w = next(s_ for s_ in SEV if s_ in [c["status"] for c in x["controls"]])
             e.update(in_scope="Yes", result=SOC2_RESULT_START[w])
@@ -472,6 +474,8 @@ def verify_soc2(mod, artifact) -> list[str]:
             bad.append(f"{w['id']}: Markdown exceptions {r[7]!r}, the record's findings say {w['exceptions']}")
         if any(c not in r[3] for c in w["controls"]):
             bad.append(f"{w['id']}: Markdown does not name its controls {w['controls']}")
+        if [t for t in r[6].split(", ") if t] != w["evidence"]:
+            bad.append(f"{w['id']}: Markdown evidence {r[6]!r}, the record's references say {w['evidence']}")
         if [re.sub(r" \(.*?\):", ":", t, count=1) for t in r[4].split("; ") if t] != w["tests"]:
             bad.append(f"{w['id']}: Markdown tests do not follow the record")
     # The workbook, read back cell by cell.
@@ -479,6 +483,7 @@ def verify_soc2(mod, artifact) -> list[str]:
         bad.append("the workbook does not have every criterion once, in order")
     for c, w in zip(cells[1:], want):
         if c[3] != w["in_scope"] or not c[7].startswith(w["result"]) or c[9] != ", ".join(w["exceptions"]) \
+                or c[8] != ", ".join(w["evidence"]) \
                 or any(x not in c[5] for x in w["controls"]):
             bad.append(f"{w['id']}: the workbook row does not follow the record")
     on_soc2 = [f for f in artifact.get("findings", []) if f.get("affects", {}).get("soc2_tsc")]
@@ -525,7 +530,8 @@ def _force(rec):
     na_ctl = next(c for c in rec["controls"] if c["status_detail"] == "not-applicable")
     checked[0].update(state="no-check-yet", controls=[], planned={"control": "BL-ZZ-01", "kind": "judgment"})
     checked[1].update(state="scoped-out", controls=[{"id": na_ctl["id"], "status": "not-applicable"}])
-    for n, st in enumerate(("deviation-accepted", "no-check-defined", "undetermined")):
+    for n, st in enumerate(("deviation-accepted", "no-check-defined", "undetermined", "partial", "exception",
+                            "awaiting-attestation", "satisfied")):
         c = json.loads(json.dumps(rec["controls"][0]))
         c.update(id=f"BL-ZZ-9{n}", status_detail=st, checks=[])
         rec["controls"].append(c)
@@ -542,6 +548,12 @@ def _hostile(rec):
     nasty = "a | b\nc <script>x</script> =cmd() \\| **d**"
     for x in det[:5]:
         x["title"] = nasty
+    lone = next(x for x in det if x["state"] == "checked" and not any(
+        x["id"] in f.get("affects", {}).get("soc2_tsc", []) for f in rec.get("findings", [])))
+    refs = rec["standards"]["soc2_tsc"]["references"]
+    if lone["id"] in refs:
+        refs[lone["id"] + "|x"] = refs.pop(lone["id"])
+    lone["id"] += "|x"
     next(x for x in det if x["state"] == "not-applicable")["why"] = "carved out | to a provider\nwith <b>markup</b>"
 
 
@@ -557,7 +569,9 @@ ok("...which it really does", {x["state"] for x in SOC2(soc_forced)} == {"checke
                                                                          "not-applicable", "question"}
    and {c["status"] for x in SOC2(soc_forced) for c in x.get("controls", [])} >= set(SEV))
 issues = verify_soc2(A, soc_hostile)
-ok("...and a record whose titles and reasons carry pipes, newlines and markup", not issues, "; ".join(issues[:5]))
+ok("...and a record whose ids, titles and reasons carry pipes, newlines and markup", not issues, "; ".join(issues[:5]))
+issues = verify_soc2(A, indep)
+ok("...and a record from the independent tier, which still never says certified", not issues, "; ".join(issues[:5]))
 ok("a common criterion that does not apply is shown as not applicable to this system, never as out of scope",
    all(r["in_scope"] == "Not applicable to this system" for r in A.soc2_rows(ART)
        if r["category"] == "Common criteria" and r["result_detail"] == "not-applicable"))
@@ -719,6 +733,15 @@ MUTATIONS = [
     ("a criterion may be implemented beside a failed test", 'if w == "satisfied" and (failed or row["exceptions"]):',
      'if False:'),
     ("a finding may sit on a criterion the record does not decide", '            if rid not in decided:\n', '            if False:\n'),
+    ("the SOC 2 evidence is dropped", '"tests": [], "evidence_ids": refs.get(rid, {}).get("evidence_ids", []),',
+     '"tests": [], "evidence_ids": [],'),
+    ("a SOC 2 criterion id is not escaped", "L.append(f\"| {_md(r['id'])} | {_md(r['title'])} | {_md(r['in_scope'])}\"",
+     "L.append(f\"| {r['id']} | {_md(r['title'])} | {_md(r['in_scope'])}\""),
+    ("an independent record says certified",
+     '("run by an independent party." if (artifact.get("baseline") or {}).get("tier") == "certified"\n'
+     '            else "run and reported by the organization itself."),\n         "- **Limits:** a readiness',
+     '("run by an independent party; certified." if (artifact.get("baseline") or {}).get("tier") == "certified"\n'
+     '            else "run and reported by the organization itself."),\n         "- **Limits:** a readiness'),
     ("a common criterion not applicable reads as out of scope", '            if category == "Common criteria":',
      '            if False:'),
     ("the workbook carries a timestamp", "date_time=(2026, 1, 1, 0, 0, 0)",
@@ -737,7 +760,7 @@ for what, old, new in MUTATIONS:
     M = load(path)
     noticed = bool(verify(M, ART)) or bool(verify(M, forced)) or bool(verify(M, hostile)) or bool(verify_soc2(M, ART))
     if not noticed:
-        noticed = bool(verify_soc2(M, soc_forced)) or bool(verify_soc2(M, soc_hostile))
+        noticed = bool(verify_soc2(M, soc_forced)) or bool(verify_soc2(M, soc_hostile)) or bool(verify_soc2(M, indep))
     for _, refuse in REFUSE_RECORDS:
         if not noticed:
             try:

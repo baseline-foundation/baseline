@@ -22,7 +22,7 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
   - a finding on a criterion the record does not decide;
   - a criterion out of scope without the record's reason.
 - **Statements of Applicability** now escape every cell, and refuse a record whose applicability lists no requirements. A requirement with no Baseline control now says the organization *must* evidence it directly.
-- **Self-test gate 22** adds SOC 2 cases. It reads the Markdown and the workbook back cell by cell against what the record says, including the exceptions. It also uses a record that reaches every state and status, a record whose text carries pipes, newlines and markup, and nine refusals. Twenty-four new mutations, from a hidden failing criterion to a dropped reason, must each be caught. The gate now has 57 cases and 40 mutations.
+- **Self-test gate 22** adds SOC 2 cases. It reads the Markdown and the workbook back cell by cell against what the record says, including the exceptions. It also uses a record that reaches every state and status, a record whose ids, titles and reasons carry pipes, newlines and markup, a record from the independent tier, and nine refusals. Twenty-seven new mutations, from a hidden failing criterion to a dropped reason, must each be caught. The gate now has 58 cases and 43 mutations.
 - **The example matrix** is at `/examples/soc2-controls-matrix.md` and as a readable page. The coverage page lists SOC 2's output.
 - **The home page's AI card** now says fifteen AI controls, five of them checked at least in part by running code. It said ten and six.
 
