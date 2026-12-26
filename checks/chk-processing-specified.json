@@ -1,0 +1,14 @@
+{
+  "id": "chk-processing-specified",
+  "title": "What the system processes, and the specifications it must meet, are defined",
+  "kind": "judgment",
+  "controls": [
+    "BL-PI-01"
+  ],
+  "question": "Has the organization defined the data the system processes, and the specifications of the products and services it delivers, well enough that someone can tell whether processing met them?",
+  "evidence": {
+    "expect": "The definitions of the data processed and the product and service specifications, with when they were last reviewed.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-processing-specified.json"
+}

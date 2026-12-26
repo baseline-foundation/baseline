@@ -24,7 +24,7 @@ SHORT = {  # how each framework is named on the page, and the auditor output for
     "nist_800_53_r5": ("NIST SP 800-53 Rev. 5", "moderate baseline", "OSCAL package"),
     "nist_800_171_r3": ("NIST SP 800-171 Rev. 3", "CUI requirements", "OSCAL package"),
     "iso_27001_2022": ("ISO/IEC 27001:2022", "Annex A", "Statement of Applicability"),
-    "soc2_tsc": ("SOC 2", "common criteria", "controls matrix"),
+    "soc2_tsc": ("SOC 2", "all Trust Services Criteria", "controls matrix"),
     "hipaa_security_rule": ("HIPAA Security Rule", "45 CFR 164 Subpart C", ""),
     "iso_42001": ("ISO/IEC 42001:2023", "AI management, Annex A", "Statement of Applicability"),
     "nist_ai_rmf": ("NIST AI RMF 1.0", "subcategories", ""),
@@ -200,8 +200,8 @@ applicable. Clauses that need a person's judgment are never Met by software alon
 
 <p class="note">The mappings are Baseline's {e(f['status'])} proposals, open for review. Some were drafted with an AI agent,
 and they should be checked against each standard's own text. "Counted" means the part of each framework Baseline maps in full: the SP 800-53 moderate baseline's base
-controls, the current SP 800-171 requirements, and the SOC 2 common criteria (the optional SOC 2 categories are decided for
-each system but not all mapped yet). A Baseline record shows evidence. It is not a certification:
+controls and the current SP 800-171 requirements; every requirement of the other frameworks is counted, including the
+optional SOC 2 categories. A Baseline record shows evidence. It is not a certification:
 only an accredited body certifies. Every number on this page is generated from the published catalog
 (<a href="/catalog/coverage.json">coverage.json</a>, <a href="/catalog/crosswalk.json">crosswalk.json</a>,
 <a href="/checks/">the checks</a>).</p>
@@ -211,7 +211,8 @@ only an accredited body certifies. Every number on this page is generated from t
 """
 
 
-WORDS = {44: "Forty-four", 70: "seventy", 71: "seventy-one", 72: "seventy-two", 73: "seventy-three", 74: "seventy-four"}
+WORDS = {44: "Forty-four", 70: "seventy", 71: "seventy-one", 72: "seventy-two", 73: "seventy-three", 74: "seventy-four",
+         80: "eighty", 81: "eighty-one", 82: "eighty-two"}
 
 
 def typed_counts(f: dict) -> list:

@@ -1,0 +1,14 @@
+{
+  "id": "chk-privacy-breach-notification",
+  "title": "Breaches of personal information are reported by those holding it and notified to the people affected",
+  "kind": "judgment",
+  "controls": [
+    "BL-PT-04"
+  ],
+  "question": "Are the parties holding personal information for the organization committed to report breaches to it, and does the organization notify the people affected, and others it must, within the time its commitments and the law require?",
+  "evidence": {
+    "expect": "The breach reporting commitments in agreements, the notification procedure, and records of any breach and its notifications.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-privacy-breach-notification.json"
+}

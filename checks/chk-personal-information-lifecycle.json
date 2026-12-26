@@ -1,0 +1,14 @@
+{
+  "id": "chk-personal-information-lifecycle",
+  "title": "Personal information is collected only as needed, kept only as long as stated, and disposed of securely",
+  "kind": "judgment",
+  "controls": [
+    "BL-PT-01"
+  ],
+  "question": "Is personal information collected only for the purposes the organization has stated and by fair and lawful means, kept no longer than its stated retention period, and then disposed of securely, with the disposal recorded?",
+  "evidence": {
+    "expect": "The stated purposes and retention periods for each kind of personal information, and records of collection review and disposal.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-personal-information-lifecycle.json"
+}

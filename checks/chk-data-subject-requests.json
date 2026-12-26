@@ -1,0 +1,14 @@
+{
+  "id": "chk-data-subject-requests",
+  "title": "People can see and correct their information, and their inquiries and complaints are resolved",
+  "kind": "judgment",
+  "controls": [
+    "BL-PT-03"
+  ],
+  "question": "Can people ask for and receive the personal information held about them, and have it corrected or annotated, within a set time; is the information kept accurate, complete and relevant; and are their inquiries, complaints and disputes recorded, answered and resolved?",
+  "evidence": {
+    "expect": "The procedure for access, correction and complaints, its response times, and records of requests and how each was resolved.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-data-subject-requests.json"
+}

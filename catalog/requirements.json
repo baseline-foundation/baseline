@@ -6862,7 +6862,7 @@
   "soc2_tsc": {
    "name": "AICPA Trust Services Criteria 2017 (2022 points of focus)",
    "source": "TSC numbering; titles abbreviated",
-   "counted": "common criteria CC1-CC9; the optional categories (A, C, PI, P) are listed, and a mapping to them is checked, but they are not counted",
+   "counted": "every criterion: the common criteria CC1-CC9 and the optional categories (A, C, PI, P); a system decides which optional categories its examination includes",
    "requirements": [
     {
      "id": "CC1.1",

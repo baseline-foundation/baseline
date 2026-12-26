@@ -1,6 +1,6 @@
 {
   "schema": "https://thebaselinefoundation.org/schema/crosswalk.schema.json",
-  "crosswalk_version": "0.9.0",
+  "crosswalk_version": "0.10.0",
   "protocol_version": "0.5.0",
   "generated": "2026-12-24",
   "license": "CC-BY-4.0",
@@ -1339,6 +1339,9 @@
         ],
         "iso_27001_2022": [
           "A.8.6"
+        ],
+        "soc2_tsc": [
+          "A1.1"
         ]
       },
       "checks": [
@@ -1601,7 +1604,7 @@
     {
       "id": "BL-MP-02",
       "title": "The devices and media that hold the system's information are controlled",
-      "intent": "The laptops, phones and removable media through which people reach or carry the system's information are managed, its information is labelled, and devices and media are returned when people leave; or it is recorded that the information never reaches them.",
+      "intent": "The laptops, phones and removable media through which people reach or carry the system's information are managed, its information is labelled, and devices and media are returned when people leave; or it is recorded that the information never reaches them. Confidential information is identified when it is received or created, and protected as confidential for as long as it is kept.",
       "verifiability": "judgment",
       "maps": {
         "nist_800_53_r5": [
@@ -1638,11 +1641,15 @@
           "164.310(c)",
           "164.310(d)(1)",
           "164.310(d)(2)(iii)"
+        ],
+        "soc2_tsc": [
+          "C1.1"
         ]
       },
       "checks": [
         "chk-endpoints-managed",
-        "chk-media-and-labelling"
+        "chk-media-and-labelling",
+        "chk-confidential-information-identified"
       ]
     },
     {
@@ -1776,24 +1783,101 @@
     {
       "id": "BL-PT-01",
       "title": "Personal information is protected, and its use is limited",
-      "intent": "Where the system holds personal information, the organization knows what it holds and why, protects it as its privacy obligations require, and uses it only for the purposes it has stated.",
+      "intent": "Where the system holds personal information, the organization knows what it holds and why, protects it as its privacy obligations require, and uses it only for the purposes it has stated. Only the personal information needed for those purposes is collected, it is kept only as long as stated, and it is disposed of securely.",
       "verifiability": "judgment",
       "maps": {
         "iso_27001_2022": [
           "A.5.34"
         ],
         "soc2_tsc": [
-          "P4.1"
+          "P4.1",
+          "P3.1",
+          "P4.2",
+          "P4.3"
         ]
       },
       "checks": [
-        "chk-personal-information-protected"
+        "chk-personal-information-protected",
+        "chk-personal-information-lifecycle"
+      ]
+    },
+    {
+      "id": "BL-PI-01",
+      "title": "Processing is specified, and its inputs, processing, outputs and stored data are complete and accurate",
+      "intent": "The organization defines what the system processes and the specifications its products and services must meet, and its inputs, processing, outputs and stored data are checked so they are complete, accurate, timely and authorized, as committed to the people relying on them.",
+      "verifiability": "judgment",
+      "maps": {
+        "soc2_tsc": [
+          "PI1.1",
+          "PI1.2",
+          "PI1.3",
+          "PI1.4",
+          "PI1.5"
+        ]
+      },
+      "checks": [
+        "chk-processing-specified",
+        "chk-processing-integrity"
+      ]
+    },
+    {
+      "id": "BL-PT-02",
+      "title": "People are told how their personal information is used, and choose",
+      "intent": "A privacy notice tells people what personal information is collected, why, how it is used, kept, shared and disposed of, and how to reach the organization; people are offered the choices they are owed, and explicit consent is obtained where it is required.",
+      "verifiability": "judgment",
+      "maps": {
+        "soc2_tsc": [
+          "P1.1",
+          "P2.1",
+          "P3.2"
+        ]
+      },
+      "checks": [
+        "chk-privacy-notice-and-consent"
+      ]
+    },
+    {
+      "id": "BL-PT-03",
+      "title": "People can see, correct and ask about their personal information",
+      "intent": "People can see the personal information held about them and have it corrected or annotated, the information is kept accurate, complete and relevant, and their inquiries, complaints and disputes are answered and resolved.",
+      "verifiability": "judgment",
+      "maps": {
+        "soc2_tsc": [
+          "P5.1",
+          "P5.2",
+          "P7.1",
+          "P8.1"
+        ]
+      },
+      "checks": [
+        "chk-data-subject-requests"
+      ]
+    },
+    {
+      "id": "BL-PT-04",
+      "title": "Disclosures of personal information are authorized and recorded, and breaches are notified",
+      "intent": "Personal information is disclosed to others only with consent or for a stated purpose, under commitments that bind them to protect it; authorized and unauthorized disclosures are recorded and can be accounted for; and breaches are reported by those holding it and notified to the people affected.",
+      "verifiability": "judgment",
+      "maps": {
+        "soc2_tsc": [
+          "P6.1",
+          "P6.2",
+          "P6.3",
+          "P6.4",
+          "P6.5",
+          "P6.6",
+          "P6.7"
+        ]
+      },
+      "checks": [
+        "chk-disclosures-recorded",
+        "chk-privacy-breach-notification"
       ]
     },
     {
       "id": "BL-MP-01",
       "title": "Records are kept as long as required and information is deleted when it is not",
-      "intent": "Records are protected and kept for their required periods; information is deleted when no longer needed; and media and components are sanitized before disposal or reuse.",
+      "intent": "Records are protected and kept for their required periods; information is deleted when no longer needed; and media and components are sanitized before disposal or reuse. Confidential information is disposed of when its retention period ends, as committed.",
       "verifiability": "judgment",
       "maps": {
         "nist_800_53_r5": [
@@ -1812,7 +1896,8 @@
           "A.7.14"
         ],
         "soc2_tsc": [
-          "CC6.5"
+          "CC6.5",
+          "C1.2"
         ],
         "hipaa_security_rule": [
           "164.310(d)(2)(i)",

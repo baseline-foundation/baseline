@@ -41,7 +41,7 @@ LISTED = {"nist_800_53_r5": 1196, "nist_800_171_r3": 130, "iso_27001_2022": 93, 
           "hipaa_security_rule": 65, "iso_42001": 38, "nist_ai_rmf": 72}
 # How many of those count, and how many are withdrawn, pinned for the same reason: flipping a
 # flag (withdrawn, moderate, optional_category) would otherwise shrink the denominator unseen.
-COUNTED = {"nist_800_53_r5": 177, "nist_800_171_r3": 97, "iso_27001_2022": 93, "soc2_tsc": 33,
+COUNTED = {"nist_800_53_r5": 177, "nist_800_171_r3": 97, "iso_27001_2022": 93, "soc2_tsc": 61,
            "hipaa_security_rule": 65, "iso_42001": 38, "nist_ai_rmf": 72}
 WITHDRAWN = {"nist_800_53_r5": 182, "nist_800_171_r3": 33}
 
@@ -55,8 +55,6 @@ def counted(fw: str, entry: dict) -> bool:
         return False
     if fw == "nist_800_53_r5":
         return bool(entry.get("moderate")) and "(" not in entry["id"]
-    if fw == "soc2_tsc":
-        return not entry.get("optional_category")
     return True
 
 

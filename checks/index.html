@@ -119,6 +119,8 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>The split of security responsibilities with each cloud service is known and exit is planned</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-SR-01</code></td></tr>
 <tr><td><a href="/checks/chk-code-analysis.json"><code>chk-code-analysis</code></a></td>
 <td>First-party code is analysed for security flaws</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-SA-01</code></td></tr>
+<tr><td><a href="/checks/chk-confidential-information-identified.json"><code>chk-confidential-information-identified</code></a></td>
+<td>Confidential information is identified and protected as confidential</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-MP-02</code></td></tr>
 <tr><td><a href="/checks/chk-configuration-plan.json"><code>chk-configuration-plan</code></a></td>
 <td>A configuration management plan sets out roles, items and how they are controlled</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-CM-01</code></td></tr>
 <tr><td><a href="/checks/chk-continuity-plan.json"><code>chk-continuity-plan</code></a></td>
@@ -131,8 +133,12 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>The masking and test data settings are recorded, complete, and meet Baseline's floors</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-SC-07</code></td></tr>
 <tr><td><a href="/checks/chk-data-provenance-recorded.json"><code>chk-data-provenance-recorded</code></a></td>
 <td>Training and fine-tuning data provenance is recorded</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AI-10</code></td></tr>
+<tr><td><a href="/checks/chk-data-subject-requests.json"><code>chk-data-subject-requests</code></a></td>
+<td>People can see and correct their information, and their inquiries and complaints are resolved</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-PT-03</code></td></tr>
 <tr><td><a href="/checks/chk-dependency-scan.json"><code>chk-dependency-scan</code></a></td>
 <td>Dependencies are inventoried and scanned for known vulnerabilities</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-RA-01</code></td></tr>
+<tr><td><a href="/checks/chk-disclosures-recorded.json"><code>chk-disclosures-recorded</code></a></td>
+<td>Disclosures of personal information are authorized, bound by commitments, and recorded</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-PT-04</code></td></tr>
 <tr><td><a href="/checks/chk-documentation-retention.json"><code>chk-documentation-retention</code></a></td>
 <td>Security documentation is kept for six years</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-PL-02</code></td></tr>
 <tr><td><a href="/checks/chk-duties-separated.json"><code>chk-duties-separated</code></a></td>
@@ -203,6 +209,8 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>Models are registered with version, data reference and approval</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AI-02</code></td></tr>
 <tr><td><a href="/checks/chk-no-secrets-in-repo.json"><code>chk-no-secrets-in-repo</code></a></td>
 <td>No credentials, keys or tokens committed to the repository</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-IA-02</code></td></tr>
+<tr><td><a href="/checks/chk-personal-information-lifecycle.json"><code>chk-personal-information-lifecycle</code></a></td>
+<td>Personal information is collected only as needed, kept only as long as stated, and disposed of securely</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-PT-01</code></td></tr>
 <tr><td><a href="/checks/chk-personal-information-protected.json"><code>chk-personal-information-protected</code></a></td>
 <td>Personal information is identified, protected, and used only for stated purposes</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-PT-01</code></td></tr>
 <tr><td><a href="/checks/chk-personnel-security.json"><code>chk-personnel-security</code></a></td>
@@ -215,8 +223,16 @@ run reports <code>inconclusive</code> — never a pass.</p>
 <td>Policy is current and approved by the accountable role</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-PL-01</code></td></tr>
 <tr><td><a href="/checks/chk-policy-coverage.json"><code>chk-policy-coverage</code></a></td>
 <td>A policy and procedures cover every control family</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-PL-02</code></td></tr>
+<tr><td><a href="/checks/chk-privacy-breach-notification.json"><code>chk-privacy-breach-notification</code></a></td>
+<td>Breaches of personal information are reported by those holding it and notified to the people affected</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-PT-04</code></td></tr>
+<tr><td><a href="/checks/chk-privacy-notice-and-consent.json"><code>chk-privacy-notice-and-consent</code></a></td>
+<td>A privacy notice is given, and people's choices and consent are obtained and kept</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-PT-02</code></td></tr>
 <tr><td><a href="/checks/chk-privileged-accounts.json"><code>chk-privileged-accounts</code></a></td>
 <td>The privileged account settings are recorded, complete, and meet Baseline's floors</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AC-05</code></td></tr>
+<tr><td><a href="/checks/chk-processing-integrity.json"><code>chk-processing-integrity</code></a></td>
+<td>Inputs, processing, outputs and stored data are checked for completeness and accuracy</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-PI-01</code></td></tr>
+<tr><td><a href="/checks/chk-processing-specified.json"><code>chk-processing-specified</code></a></td>
+<td>What the system processes, and the specifications it must meet, are defined</td><td><span class="k k-judgment">judgment</span></td><td><code>BL-PI-01</code></td></tr>
 <tr><td><a href="/checks/chk-prompts-version-controlled.json"><code>chk-prompts-version-controlled</code></a></td>
 <td>System prompts and AI configuration are version controlled</td><td><span class="k k-deterministic">deterministic</span></td><td><code>BL-AI-02</code></td></tr>
 <tr><td><a href="/checks/chk-public-content-reviewed.json"><code>chk-public-content-reviewed</code></a></td>
@@ -273,6 +289,6 @@ id to the controls it evidences in <a href="/catalog/crosswalk.json">crosswalk.j
 <a href="/ADOPTING.md">ADOPTING.md</a>.</p>
 </div>
 <footer><div class="wrap" style="display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between;width:100%">
-<span>116 checks · Protocol 0.5.0</span><span>Apache-2.0</span>
+<span>124 checks · Protocol 0.5.0</span><span>Apache-2.0</span>
 <span><a href="/.well-known/baseline.json">/.well-known/baseline.json</a></span></div></footer>
 </body></html>
