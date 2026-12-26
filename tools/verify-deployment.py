@@ -55,6 +55,8 @@ REACHABLE = [
     ("registry/", "text/html"),
     ("registry/unlisted.schema.json", "application/json"),
     ("registry/unlisted.json", "application/json"),
+    ("catalog/management-system-clauses.json", "application/json"),
+    ("examples/iso_27001-statement-of-applicability.md", "text/plain"),
     ("checks/", "text/html"),
     ("brand/baseline-verified-attested.svg", "image/svg+xml"),
 ]

@@ -1,0 +1,14 @@
+{
+  "id": "chk-endpoints-managed",
+  "title": "The devices people use to reach the system are managed",
+  "kind": "judgment",
+  "controls": [
+    "BL-MP-02"
+  ],
+  "question": "Are the devices people use to reach the system (laptops, desktops, phones) managed: encrypted, locked when unattended, kept up to date, with software installation controlled, collaboration devices (cameras, microphones) controlled, web filtering (or the recorded reason it is not needed), and measures against leaking sensitive information through devices, email, the web and cloud storage where the risk calls for them; and is wireless and mobile access to the system authorized before connections are allowed, under recorded rules? If people reach it only through a browser on devices the organization does not manage, say what the system does instead.",
+  "evidence": {
+    "expect": "The device policy and how it is enforced (for example a device-management report), the rules for wireless and mobile access, and any devices outside management with the reason.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-endpoints-managed.json"
+}

@@ -339,12 +339,12 @@ ok("an override with a short reason is ignored and reported", state(res, "nist_8
 res = decided({"requirement_overrides": [{"framework": "nist_800_53_r5", "id": "XX-1", "applies": False,
                                           "reason": "a reason that is long enough here"}]})
 ok("an override of a requirement that does not exist is reported", any("XX-1" in x for x in res["problems"]))
-ctl = next(c["id"] for c in CAT["crosswalk"]["controls"] if "SA-9" in (c.get("maps") or {}).get("nist_800_53_r5", []))
+ctl = next(c["id"] for c in CAT["crosswalk"]["controls"] if "AT-2" in (c.get("maps") or {}).get("nist_800_53_r5", []))
 res = decided(declared_na={ctl: "declared not applicable for the test"})
-r = state(res, "nist_800_53_r5", "SA-9")
+r = state(res, "nist_800_53_r5", "AT-2")
 ok("a requirement whose only control is scoped out is not counted as checked", r["state"] == "scoped-out")
 ok("...and, where no fact brought it in, it is a crosswalk gap, not a contradicted claim",
-   not any("nist_800_53_r5 SA-9" in c["requirements"] for c in res["conflicts"]))
+   not any("nist_800_53_r5 AT-2" in c["requirements"] for c in res["conflicts"]))
 res = decided(declared_na={"BL-AI-01": "no AI here"}, d=agents)
 ok("a scoped-out control whose requirement a true fact brings in is a conflict naming the fact",
    any(c["control"] == "BL-AI-01" and "ai.in_use" in c["facts"] for c in res["conflicts"]))
@@ -442,9 +442,9 @@ open(prof_path, "w").write("{ not json")
 ok("...and an unreadable profile is not read as AI", inv_check({"BASELINE_DISCOVERY": prof_path}).returncode == 2)
 ai_ctls = {c["id"] for c in CAT["crosswalk"]["controls"] if c["id"].startswith("BL-AI-")}
 res = decided(declared_na={c: "no AI here" for c in ai_ctls})
-r = state(res, "nist_800_53_r5", "SA-9")
+r = state(res, "nist_800_53_r5", "AT-2")
 ok("a requirement only AI controls map shows its planned general control when they are scoped out",
-   r["state"] == "scoped-out" and r.get("general_plan", {}).get("control") == "BL-SR-01")
+   r["state"] == "scoped-out" and r.get("general_plan", {}).get("control") == "BL-AT-01")
 cov_home = tempfile.mkdtemp(prefix="bl-gate19-cov-")
 os.makedirs(os.path.join(cov_home, "tools"))
 shutil.copytree(os.path.join(HOME, "catalog"), os.path.join(cov_home, "catalog"))
@@ -452,13 +452,13 @@ shutil.copy(os.path.join(HOME, "tools", "coverage.py"), os.path.join(cov_home, "
 reqp = os.path.join(cov_home, "catalog", "requirements.json")
 rq = json.load(open(reqp))
 for e in rq["frameworks"]["nist_800_53_r5"]["requirements"]:
-    if e["id"] == "SA-9":
+    if e["id"] == "AT-2":
         e.pop("general_plan", None)
 json.dump(rq, open(reqp, "w"))
 COV_CASE = lambda home: subprocess.run([sys.executable, os.path.join(home, "tools", "coverage.py")], capture_output=True, text=True)
 r = COV_CASE(cov_home)
 ok("coverage fails when a requirement only AI controls map has no general plan", r.returncode == 1
-   and "SA-9" in r.stdout and "general_plan" in r.stdout, r.stdout[-300:])
+   and "AT-2" in r.stdout and "general_plan" in r.stdout, r.stdout[-300:])
 ok("the shipped catalog passes coverage", COV_CASE(HOME).returncode == 0)
 
 # --- 0.12.0 review fixes --------------------------------------------------------------------------
@@ -644,7 +644,7 @@ MUTATIONS = [
      lambda m: any(c["control"] == "BL-AI-01" for c in dec(m, declared_na={"BL-AI-01": "x"}, d=agents)["conflicts"])),
     ("a scoped-out requirement counts as checked", "applicability.py", "if controls and len(na) == len(controls):", "if False:",
      lambda m: next(x for x in dec(m, declared_na={ctl: "x"})["frameworks"]["nist_800_53_r5"]["detail"]
-                    if x["id"] == "SA-9")["state"] == "scoped-out"),
+                    if x["id"] == "AT-2")["state"] == "scoped-out"),
     ("an answer may silently contradict a derived fact", "discover.py", 'if found is not None and found != a["value"]:', "if False:",
      lambda m: held(m, agents, {"facts": {"ai.in_use": {"value": False, "reason": "we say AI is not part of how this is built"}}},
                     lambda p: bool(p["facts"]["ai.in_use"].get("overrides")))),

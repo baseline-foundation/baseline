@@ -3,6 +3,37 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.15.0] — 2026-12-26
+
+**ISO/IEC 27001:2022 for auditors.** This release brings crosswalk 0.7.0 and validator 0.13.0; Protocol 0.5.0 is unchanged.
+
+- **Every Annex A control has a Baseline control behind it (93 of 93).** 14 new controls and 5 extended ones close the 48 Annex A controls that were still unmapped. Between them they add 28 judgment checks.
+  - The new controls cover security roles and management review, segregation of duties, incident reporting, secure development and architecture, rules of use, devices and media, risk assessment and classification, suppliers and cloud services, continuity, legal requirements, records and deletion, personnel security, physical security, and the supply chain.
+  - People and premises are asked about, never assumed. A cloud-run system records which physical protection it inherits and from whose assurance.
+  - SOC 2's common criteria are now mapped in full too (33 of 33).
+  - These mappings were drafted by an AI agent and are published as proposals for review, like the rest of the crosswalk (status: seed). `catalog/crosswalk-0.7.0-notes.md` gives each mapping with its source.
+- **Auditor outputs.** The validator's new option `--auditor-output iso_27001` (or `tools/auditor_outputs.py`) writes three things, as Markdown and as an Excel workbook:
+  - the Statement of Applicability (clause 6.1.3 d);
+  - the risk treatment plan (6.1.3 e);
+  - a table of the management-system clauses 4 to 10.
+
+  How they are built:
+  - Every row comes from the record, so the outputs cannot disagree with the results.
+  - A control is excluded only for the reason the record gives. A control that applies but whose Baseline controls are scoped out stays applicable and shows as not tested here. One waiting on an answer shows as "decision needed". A status the tool does not know is refused, never skipped.
+  - Each clause gets one result: Met, Partial, Missing, Needs a person or Not applicable. Inconclusive evidence is never Met, an accepted deviation is never Met, and a clause only a person can judge is Met only when a person's attested answer is behind it. ISO 27001 allows no clause from 4 to 10 to be excluded, so none is ever Not applicable there.
+  - The first page states the edition, the scope, the record and the limits. Baseline's own wording never says "compliant" or "certified".
+  - The workbook is built with the standard library and is the same bytes from the same record.
+- **A shared management-system layer.** `catalog/management-system-clauses.json` records the evidence for clauses 4 to 10 once, then judges it separately for each standard. ISO 27001 is judged today. Other standards that share the structure, such as ISO 9001:2026, can be added without collecting the evidence again, and a security scope or policy is never taken as answering a quality one.
+- **The Foundation's own record** gains implementation statements for the 14 new controls. Most say plainly that the control is not yet evidenced. Its new judgment checks wait on the maintainer's answers.
+- **The checks page** now lists all 86 checks.
+
+**Self-test gate 22** (`tools/selftest_auditor.py`) checks the following, then breaks the tool 11 ways and must notice each one:
+- Every Annex A control has exactly one row, and each row's status follows from the record.
+- No exclusion lacks its reason.
+- Every clause result obeys the rules above.
+- The workbook reads back cell for cell, survives hostile text, and is reproducible.
+- The output never says compliant or certified.
+
 ## [0.14.0] — 2026-12-25
 
 **Registry 0.3.0: sealed entries.** Protocol 0.5.0, crosswalk 0.6.0 and validator 0.12.0 are

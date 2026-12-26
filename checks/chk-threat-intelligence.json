@@ -1,0 +1,14 @@
+{
+  "id": "chk-threat-intelligence",
+  "title": "Security advisories and threat information reach someone who acts on them",
+  "kind": "judgment",
+  "controls": [
+    "BL-SI-01"
+  ],
+  "question": "Does someone receive security advisories and threat information relevant to the system's technologies from external sources (vendors, national CERTs such as CISA, special-interest or sector groups), assess them, act on the relevant ones and pass them to those who need them, with a record?",
+  "evidence": {
+    "expect": "The sources subscribed to, who receives them, and the record of recent advisories with what was done about each.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-threat-intelligence.json"
+}

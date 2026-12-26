@@ -18,12 +18,13 @@ a relationship with the Baseline Foundation.
 | You want to | Read / fetch |
 |---|---|
 | Understand the method | [`spec/baseline-protocol-v0.1.md`](spec/baseline-protocol-v0.1.md) |
-| Get the control mappings | [`catalog/crosswalk.json`](catalog/crosswalk.json) — 54 controls across 7 frameworks, including AI |
+| Get the control mappings | [`catalog/crosswalk.json`](catalog/crosswalk.json) — 68 controls across 7 frameworks, including AI |
 | Know what it is pinned to | [`catalog/upstream.json`](catalog/upstream.json) |
 | Write your own checks | [`schema/check.schema.json`](schema/check.schema.json) · [`checks/`](checks/) |
 | Consume artifacts in a tool | [`schema/artifact.schema.json`](schema/artifact.schema.json) |
 | Run it today | [`ADOPTING.md`](ADOPTING.md) |
 | See the output an assessor gets | [`examples/example-report.md`](examples/example-report.md) · [`examples/oscal/`](examples/oscal/) |
+| Give an ISO 27001 auditor a Statement of Applicability | `--auditor-output iso_27001` · [`examples/iso_27001-statement-of-applicability.md`](examples/iso_27001-statement-of-applicability.md) |
 | Look up a registered system | [`registry/`](registry/) |
 | Know what changed since last time | [`tools/baseline-diff.py`](https://github.com/baseline-foundation/baseline/blob/main/tools/baseline-diff.py) |
 | Check the OSCAL output yourself | [`tools/validate_oscal.py`](https://github.com/baseline-foundation/baseline/blob/main/tools/validate_oscal.py) |

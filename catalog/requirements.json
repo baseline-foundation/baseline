@@ -297,12 +297,7 @@
     {
      "id": "AC-5",
      "title": "Separation of Duties",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AC-04",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AC-6",
@@ -574,12 +569,7 @@
     {
      "id": "AC-18",
      "title": "Wireless Access",
-     "moderate": true,
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AC-18(1)",
@@ -610,12 +600,7 @@
     {
      "id": "AC-19",
      "title": "Access Control for Mobile Devices",
-     "moderate": true,
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AC-19(1)",
@@ -653,12 +638,7 @@
     {
      "id": "AC-20",
      "title": "Use of External Systems",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AC-20(1)",
@@ -685,12 +665,7 @@
     {
      "id": "AC-21",
      "title": "Information Sharing",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "AC-21(1)",
@@ -1213,12 +1188,7 @@
     {
      "id": "CA-3",
      "title": "Information Exchange",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "CA-3(1)",
@@ -1478,12 +1448,7 @@
     {
      "id": "CM-5",
      "title": "Access Restrictions for Change",
-     "moderate": true,
-     "planned": {
-      "control": "BL-CM-02",
-      "kind": "script",
-      "action": "extend"
-     }
+     "moderate": true
     },
     {
      "id": "CM-5(1)",
@@ -1677,12 +1642,7 @@
     {
      "id": "CM-11",
      "title": "User-installed Software",
-     "moderate": true,
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "CM-11(1)",
@@ -1731,12 +1691,7 @@
     {
      "id": "CP-2",
      "title": "Contingency Plan",
-     "moderate": true,
-     "planned": {
-      "control": "BL-CP-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "CP-2(1)",
@@ -1798,12 +1753,7 @@
     {
      "id": "CP-4",
      "title": "Contingency Plan Testing",
-     "moderate": true,
-     "planned": {
-      "control": "BL-CP-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "CP-4(1)",
@@ -1892,12 +1842,7 @@
     {
      "id": "CP-8",
      "title": "Telecommunications Services",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "CP-8(1)",
@@ -2436,12 +2381,7 @@
     {
      "id": "IR-3",
      "title": "Incident Response Testing",
-     "moderate": true,
-     "planned": {
-      "control": "BL-IR-01",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "moderate": true
     },
     {
      "id": "IR-3(1)",
@@ -2534,12 +2474,7 @@
     {
      "id": "IR-6",
      "title": "Incident Reporting",
-     "moderate": true,
-     "planned": {
-      "control": "BL-IR-03",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "IR-6(1)",
@@ -2558,12 +2493,7 @@
     {
      "id": "IR-7",
      "title": "Incident Response Assistance",
-     "moderate": true,
-     "planned": {
-      "control": "BL-IR-03",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "IR-7(1)",
@@ -2720,12 +2650,7 @@
     {
      "id": "MA-5",
      "title": "Maintenance Personnel",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "MA-5(1)",
@@ -2781,12 +2706,7 @@
     {
      "id": "MP-2",
      "title": "Media Access",
-     "moderate": true,
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "MP-2(1)",
@@ -2807,22 +2727,12 @@
     {
      "id": "MP-3",
      "title": "Media Marking",
-     "moderate": true,
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "MP-4",
      "title": "Media Storage",
-     "moderate": true,
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "MP-4(1)",
@@ -2839,12 +2749,7 @@
     {
      "id": "MP-5",
      "title": "Media Transport",
-     "moderate": true,
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "MP-5(1)",
@@ -2877,12 +2782,7 @@
     {
      "id": "MP-6",
      "title": "Media Sanitization",
-     "moderate": true,
-     "planned": {
-      "control": "BL-MP-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "MP-6(1)",
@@ -2931,12 +2831,7 @@
     {
      "id": "MP-7",
      "title": "Media Use",
-     "moderate": true,
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "MP-7(1)",
@@ -2978,12 +2873,7 @@
     {
      "id": "PE-2",
      "title": "Physical Access Authorizations",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PE-2(1)",
@@ -3000,12 +2890,7 @@
     {
      "id": "PE-3",
      "title": "Physical Access Control",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PE-3(1)",
@@ -3046,22 +2931,12 @@
     {
      "id": "PE-4",
      "title": "Access Control for Transmission",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PE-5",
      "title": "Access Control for Output Devices",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PE-5(1)",
@@ -3086,12 +2961,7 @@
     {
      "id": "PE-6",
      "title": "Monitoring Physical Access",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PE-6(1)",
@@ -3122,12 +2992,7 @@
     {
      "id": "PE-8",
      "title": "Visitor Access Records",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PE-8(1)",
@@ -3148,12 +3013,7 @@
     {
      "id": "PE-9",
      "title": "Power Equipment and Cabling",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PE-9(1)",
@@ -3166,12 +3026,7 @@
     {
      "id": "PE-10",
      "title": "Emergency Shutoff",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PE-10(1)",
@@ -3184,12 +3039,7 @@
     {
      "id": "PE-11",
      "title": "Emergency Power",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PE-11(1)",
@@ -3202,12 +3052,7 @@
     {
      "id": "PE-12",
      "title": "Emergency Lighting",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PE-12(1)",
@@ -3216,12 +3061,7 @@
     {
      "id": "PE-13",
      "title": "Fire Protection",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PE-13(1)",
@@ -3247,12 +3087,7 @@
     {
      "id": "PE-14",
      "title": "Environmental Controls",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PE-14(1)",
@@ -3265,12 +3100,7 @@
     {
      "id": "PE-15",
      "title": "Water Damage Protection",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PE-15(1)",
@@ -3279,22 +3109,12 @@
     {
      "id": "PE-16",
      "title": "Delivery and Removal",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PE-17",
      "title": "Alternate Work Site",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PE-18",
@@ -3377,13 +3197,7 @@
     {
      "id": "PL-4",
      "title": "Rules of Behavior",
-     "moderate": true,
-     "general_plan": {
-      "control": "BL-PS-01",
-      "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PL-4(1)",
@@ -3413,12 +3227,7 @@
     {
      "id": "PL-8",
      "title": "Security and Privacy Architectures",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PL-8(1)",
@@ -3598,22 +3407,12 @@
     {
      "id": "PS-2",
      "title": "Position Risk Designation",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PS-3",
      "title": "Personnel Screening",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PS-3(1)",
@@ -3634,12 +3433,7 @@
     {
      "id": "PS-4",
      "title": "Personnel Termination",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AC-01",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "moderate": true
     },
     {
      "id": "PS-4(1)",
@@ -3652,22 +3446,12 @@
     {
      "id": "PS-5",
      "title": "Personnel Transfer",
-     "moderate": true,
-     "planned": {
-      "control": "BL-AC-01",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "moderate": true
     },
     {
      "id": "PS-6",
      "title": "Access Agreements",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PS-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PS-6(1)",
@@ -3688,32 +3472,17 @@
     {
      "id": "PS-7",
      "title": "External Personnel Security",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PS-8",
      "title": "Personnel Sanctions",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PS-9",
      "title": "Position Descriptions",
-     "moderate": true,
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "PT-1",
@@ -3807,12 +3576,7 @@
     {
      "id": "RA-2",
      "title": "Security Categorization",
-     "moderate": true,
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "script",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "RA-2(1)",
@@ -3821,12 +3585,7 @@
     {
      "id": "RA-3",
      "title": "Risk Assessment",
-     "moderate": true,
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "RA-3(1)",
@@ -3924,12 +3683,7 @@
     {
      "id": "RA-7",
      "title": "Risk Response",
-     "moderate": true,
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "RA-8",
@@ -3938,12 +3692,7 @@
     {
      "id": "RA-9",
      "title": "Criticality Analysis",
-     "moderate": true,
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "RA-10",
@@ -3957,22 +3706,12 @@
     {
      "id": "SA-2",
      "title": "Allocation of Resources",
-     "moderate": true,
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SA-3",
      "title": "System Development Life Cycle",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SA-3(1)",
@@ -3989,12 +3728,7 @@
     {
      "id": "SA-4",
      "title": "Acquisition Process",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SR-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SA-4(1)",
@@ -4118,12 +3852,7 @@
     {
      "id": "SA-8",
      "title": "Security and Privacy Engineering Principles",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SA-8(1)",
@@ -4260,13 +3989,7 @@
     {
      "id": "SA-9",
      "title": "External System Services",
-     "moderate": true,
-     "general_plan": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SA-9(1)",
@@ -4304,12 +4027,7 @@
     {
      "id": "SA-10",
      "title": "Developer Configuration Management",
-     "moderate": true,
-     "planned": {
-      "control": "BL-CM-02",
-      "kind": "script",
-      "action": "extend"
-     }
+     "moderate": true
     },
     {
      "id": "SA-10(1)",
@@ -5103,12 +4821,7 @@
     {
      "id": "SC-15",
      "title": "Collaborative Computing Devices and Applications",
-     "moderate": true,
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SC-15(1)",
@@ -5751,12 +5464,7 @@
     {
      "id": "SI-5",
      "title": "Security Alerts, Advisories, and Directives",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SI-01",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "moderate": true
     },
     {
      "id": "SI-5(1)",
@@ -5943,13 +5651,7 @@
     {
      "id": "SI-12",
      "title": "Information Management and Retention",
-     "moderate": true,
-     "general_plan": {
-      "control": "BL-MP-01",
-      "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SI-12(1)",
@@ -6104,12 +5806,7 @@
     {
      "id": "SR-2",
      "title": "Supply Chain Risk Management Plan",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SR-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SR-2(1)",
@@ -6156,12 +5853,7 @@
     {
      "id": "SR-5",
      "title": "Acquisition Strategies, Tools, and Methods",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SR-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SR-5(1)",
@@ -6174,12 +5866,7 @@
     {
      "id": "SR-6",
      "title": "Supplier Assessments and Reviews",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SR-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SR-6(1)",
@@ -6192,12 +5879,7 @@
     {
      "id": "SR-8",
      "title": "Notification Agreements",
-     "moderate": true,
-     "planned": {
-      "control": "BL-SR-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     },
     {
      "id": "SR-9",
@@ -6234,12 +5916,7 @@
     {
      "id": "SR-12",
      "title": "Component Disposal",
-     "moderate": true,
-     "planned": {
-      "control": "BL-MP-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "moderate": true
     }
    ],
    "listed": 1196
@@ -6263,12 +5940,7 @@
     },
     {
      "id": "03.01.04",
-     "title": "Separation of Duties",
-     "planned": {
-      "control": "BL-AC-04",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Separation of Duties"
     },
     {
      "id": "03.01.05",
@@ -6328,12 +6000,7 @@
     },
     {
      "id": "03.01.16",
-     "title": "Wireless Access",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Wireless Access"
     },
     {
      "id": "03.01.17",
@@ -6345,12 +6012,7 @@
     },
     {
      "id": "03.01.18",
-     "title": "Access Control for Mobile Devices",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Access Control for Mobile Devices"
     },
     {
      "id": "03.01.19",
@@ -6362,12 +6024,7 @@
     },
     {
      "id": "03.01.20",
-     "title": "Use of External Systems",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Use of External Systems"
     },
     {
      "id": "03.01.21",
@@ -6481,21 +6138,11 @@
     },
     {
      "id": "03.04.04",
-     "title": "Impact Analyses",
-     "planned": {
-      "control": "BL-CM-02",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "title": "Impact Analyses"
     },
     {
      "id": "03.04.05",
-     "title": "Access Restrictions for Change",
-     "planned": {
-      "control": "BL-CM-02",
-      "kind": "script",
-      "action": "extend"
-     }
+     "title": "Access Restrictions for Change"
     },
     {
      "id": "03.04.06",
@@ -6546,12 +6193,7 @@
     },
     {
      "id": "03.04.12",
-     "title": "System and Component Configuration for High-Risk Areas",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "System and Component Configuration for High-Risk Areas"
     },
     {
      "id": "03.05.01",
@@ -6631,12 +6273,7 @@
     },
     {
      "id": "03.06.05",
-     "title": "Incident Response Plan",
-     "planned": {
-      "control": "BL-IR-01",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "title": "Incident Response Plan"
     },
     {
      "id": "03.07.01",
@@ -6684,48 +6321,23 @@
     },
     {
      "id": "03.08.01",
-     "title": "Media Storage",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Media Storage"
     },
     {
      "id": "03.08.02",
-     "title": "Media Access",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Media Access"
     },
     {
      "id": "03.08.03",
-     "title": "Media Sanitization",
-     "planned": {
-      "control": "BL-MP-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Media Sanitization"
     },
     {
      "id": "03.08.04",
-     "title": "Media Marking",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Media Marking"
     },
     {
      "id": "03.08.05",
-     "title": "Media Transport",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Media Transport"
     },
     {
      "id": "03.08.06",
@@ -6737,12 +6349,7 @@
     },
     {
      "id": "03.08.07",
-     "title": "Media Use",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Media Use"
     },
     {
      "id": "03.08.08",
@@ -6758,39 +6365,19 @@
     },
     {
      "id": "03.09.01",
-     "title": "Personnel Screening",
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Personnel Screening"
     },
     {
      "id": "03.09.02",
-     "title": "Personnel Termination and Transfer",
-     "planned": {
-      "control": "BL-AC-01",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "title": "Personnel Termination and Transfer"
     },
     {
      "id": "03.10.01",
-     "title": "Physical Access Authorizations",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Physical Access Authorizations"
     },
     {
      "id": "03.10.02",
-     "title": "Monitoring Physical Access",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Monitoring Physical Access"
     },
     {
      "id": "03.10.03",
@@ -6818,39 +6405,19 @@
     },
     {
      "id": "03.10.06",
-     "title": "Alternate Work Site",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Alternate Work Site"
     },
     {
      "id": "03.10.07",
-     "title": "Physical Access Control",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Physical Access Control"
     },
     {
      "id": "03.10.08",
-     "title": "Access Control for Transmission",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Access Control for Transmission"
     },
     {
      "id": "03.11.01",
-     "title": "Risk Assessment",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Risk Assessment"
     },
     {
      "id": "03.11.02",
@@ -6866,12 +6433,7 @@
     },
     {
      "id": "03.11.04",
-     "title": "Risk Response",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Risk Response"
     },
     {
      "id": "03.12.01",
@@ -6895,12 +6457,7 @@
     },
     {
      "id": "03.12.05",
-     "title": "Information Exchange",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Information Exchange"
     },
     {
      "id": "03.13.01",
@@ -6969,12 +6526,7 @@
     },
     {
      "id": "03.13.12",
-     "title": "Collaborative Computing Devices and Applications",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Collaborative Computing Devices and Applications"
     },
     {
      "id": "03.13.13",
@@ -7007,12 +6559,7 @@
     },
     {
      "id": "03.14.03",
-     "title": "Security Alerts, Advisories, and Directives",
-     "planned": {
-      "control": "BL-SI-01",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "title": "Security Alerts, Advisories, and Directives"
     },
     {
      "id": "03.14.04",
@@ -7044,12 +6591,7 @@
     },
     {
      "id": "03.14.08",
-     "title": "Information Management and Retention",
-     "planned": {
-      "control": "BL-MP-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Information Management and Retention"
     },
     {
      "id": "03.15.01",
@@ -7061,21 +6603,11 @@
     },
     {
      "id": "03.15.03",
-     "title": "Rules of Behavior",
-     "planned": {
-      "control": "BL-PS-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Rules of Behavior"
     },
     {
      "id": "03.16.01",
-     "title": "Security Engineering Principles",
-     "planned": {
-      "control": "BL-SA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Security Engineering Principles"
     },
     {
      "id": "03.16.02",
@@ -7083,39 +6615,19 @@
     },
     {
      "id": "03.16.03",
-     "title": "External System Services",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "External System Services"
     },
     {
      "id": "03.17.01",
-     "title": "Supply Chain Risk Management Plan",
-     "planned": {
-      "control": "BL-SR-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Supply Chain Risk Management Plan"
     },
     {
      "id": "03.17.02",
-     "title": "Acquisition Strategies, Tools, and Methods",
-     "planned": {
-      "control": "BL-SR-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Acquisition Strategies, Tools, and Methods"
     },
     {
      "id": "03.17.03",
-     "title": "Supply Chain Requirements and Processes",
-     "planned": {
-      "control": "BL-SR-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Supply Chain Requirements and Processes"
     }
    ],
    "listed": 130
@@ -7131,66 +6643,31 @@
     },
     {
      "id": "A.5.2",
-     "title": "Information security roles and responsibilities",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Information security roles and responsibilities"
     },
     {
      "id": "A.5.3",
-     "title": "Segregation of duties",
-     "planned": {
-      "control": "BL-AC-04",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Segregation of duties"
     },
     {
      "id": "A.5.4",
-     "title": "Management responsibilities",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Management responsibilities"
     },
     {
      "id": "A.5.5",
-     "title": "Contact with authorities",
-     "planned": {
-      "control": "BL-IR-03",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Contact with authorities"
     },
     {
      "id": "A.5.6",
-     "title": "Contact with special interest groups",
-     "planned": {
-      "control": "BL-SI-01",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "title": "Contact with special interest groups"
     },
     {
      "id": "A.5.7",
-     "title": "Threat intelligence",
-     "planned": {
-      "control": "BL-SI-01",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "title": "Threat intelligence"
     },
     {
      "id": "A.5.8",
-     "title": "Information security in project management",
-     "planned": {
-      "control": "BL-SA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Information security in project management"
     },
     {
      "id": "A.5.9",
@@ -7204,48 +6681,23 @@
     },
     {
      "id": "A.5.10",
-     "title": "Acceptable use of information and other associated assets",
-     "planned": {
-      "control": "BL-PS-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Acceptable use of information and other associated assets"
     },
     {
      "id": "A.5.11",
-     "title": "Return of assets",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Return of assets"
     },
     {
      "id": "A.5.12",
-     "title": "Classification of information",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Classification of information"
     },
     {
      "id": "A.5.13",
-     "title": "Labelling of information",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Labelling of information"
     },
     {
      "id": "A.5.14",
-     "title": "Information transfer",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Information transfer"
     },
     {
      "id": "A.5.15",
@@ -7265,50 +6717,23 @@
     },
     {
      "id": "A.5.19",
-     "title": "Information security in supplier relationships",
-     "general_plan": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out",
-      "action": "new"
-     }
+     "title": "Information security in supplier relationships"
     },
     {
      "id": "A.5.20",
-     "title": "Addressing information security within supplier agreements",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Addressing information security within supplier agreements"
     },
     {
      "id": "A.5.21",
-     "title": "Managing information security in the ICT supply chain",
-     "general_plan": {
-      "control": "BL-SR-02",
-      "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out",
-      "action": "new"
-     }
+     "title": "Managing information security in the ICT supply chain"
     },
     {
      "id": "A.5.22",
-     "title": "Monitoring, review and change management of supplier services",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Monitoring, review and change management of supplier services"
     },
     {
      "id": "A.5.23",
-     "title": "Information security for use of cloud services",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "script",
-      "action": "new"
-     }
+     "title": "Information security for use of cloud services"
     },
     {
      "id": "A.5.24",
@@ -7324,21 +6749,11 @@
     },
     {
      "id": "A.5.27",
-     "title": "Learning from information security incidents",
-     "planned": {
-      "control": "BL-IR-01",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "title": "Learning from information security incidents"
     },
     {
      "id": "A.5.28",
-     "title": "Collection of evidence",
-     "planned": {
-      "control": "BL-IR-02",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "title": "Collection of evidence"
     },
     {
      "id": "A.5.29",
@@ -7346,21 +6761,11 @@
     },
     {
      "id": "A.5.30",
-     "title": "ICT readiness for business continuity",
-     "planned": {
-      "control": "BL-CP-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "ICT readiness for business continuity"
     },
     {
      "id": "A.5.31",
-     "title": "Legal, statutory, regulatory and contractual requirements",
-     "planned": {
-      "control": "BL-PL-04",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Legal, statutory, regulatory and contractual requirements"
     },
     {
      "id": "A.5.32",
@@ -7368,12 +6773,7 @@
     },
     {
      "id": "A.5.33",
-     "title": "Protection of records",
-     "planned": {
-      "control": "BL-MP-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Protection of records"
     },
     {
      "id": "A.5.34",
@@ -7399,21 +6799,11 @@
     },
     {
      "id": "A.6.1",
-     "title": "Screening",
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Screening"
     },
     {
      "id": "A.6.2",
-     "title": "Terms and conditions of employment",
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Terms and conditions of employment"
     },
     {
      "id": "A.6.3",
@@ -7427,30 +6817,15 @@
     },
     {
      "id": "A.6.4",
-     "title": "Disciplinary process",
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Disciplinary process"
     },
     {
      "id": "A.6.5",
-     "title": "Responsibilities after termination or change of employment",
-     "planned": {
-      "control": "BL-AC-01",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "title": "Responsibilities after termination or change of employment"
     },
     {
      "id": "A.6.6",
-     "title": "Confidentiality or non-disclosure agreements",
-     "planned": {
-      "control": "BL-PS-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Confidentiality or non-disclosure agreements"
     },
     {
      "id": "A.6.7",
@@ -7458,147 +6833,67 @@
     },
     {
      "id": "A.6.8",
-     "title": "Information security event reporting",
-     "planned": {
-      "control": "BL-IR-02",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "title": "Information security event reporting"
     },
     {
      "id": "A.7.1",
-     "title": "Physical security perimeters",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Physical security perimeters"
     },
     {
      "id": "A.7.2",
-     "title": "Physical entry",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Physical entry"
     },
     {
      "id": "A.7.3",
-     "title": "Securing offices, rooms and facilities",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Securing offices, rooms and facilities"
     },
     {
      "id": "A.7.4",
-     "title": "Physical security monitoring",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Physical security monitoring"
     },
     {
      "id": "A.7.5",
-     "title": "Protecting against physical and environmental threats",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Protecting against physical and environmental threats"
     },
     {
      "id": "A.7.6",
-     "title": "Working in secure areas",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Working in secure areas"
     },
     {
      "id": "A.7.7",
-     "title": "Clear desk and clear screen",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Clear desk and clear screen"
     },
     {
      "id": "A.7.8",
-     "title": "Equipment siting and protection",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Equipment siting and protection"
     },
     {
      "id": "A.7.9",
-     "title": "Security of assets off-premises",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Security of assets off-premises"
     },
     {
      "id": "A.7.10",
-     "title": "Storage media",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Storage media"
     },
     {
      "id": "A.7.11",
-     "title": "Supporting utilities",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Supporting utilities"
     },
     {
      "id": "A.7.12",
-     "title": "Cabling security",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Cabling security"
     },
     {
      "id": "A.7.13",
-     "title": "Equipment maintenance",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Equipment maintenance"
     },
     {
      "id": "A.7.14",
-     "title": "Secure disposal or re-use of equipment",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Secure disposal or re-use of equipment"
     },
     {
      "id": "A.8.1",
-     "title": "User end point devices",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "User end point devices"
     },
     {
      "id": "A.8.2",
@@ -7610,12 +6905,7 @@
     },
     {
      "id": "A.8.4",
-     "title": "Access to source code",
-     "planned": {
-      "control": "BL-CM-02",
-      "kind": "script",
-      "action": "extend"
-     }
+     "title": "Access to source code"
     },
     {
      "id": "A.8.5",
@@ -7639,12 +6929,7 @@
     },
     {
      "id": "A.8.10",
-     "title": "Information deletion",
-     "planned": {
-      "control": "BL-MP-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Information deletion"
     },
     {
      "id": "A.8.11",
@@ -7652,13 +6937,7 @@
     },
     {
      "id": "A.8.12",
-     "title": "Data leakage prevention",
-     "general_plan": {
-      "control": "BL-MP-01",
-      "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out",
-      "action": "new"
-     }
+     "title": "Data leakage prevention"
     },
     {
      "id": "A.8.13",
@@ -7702,12 +6981,7 @@
     },
     {
      "id": "A.8.23",
-     "title": "Web filtering",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Web filtering"
     },
     {
      "id": "A.8.24",
@@ -7715,12 +6989,7 @@
     },
     {
      "id": "A.8.25",
-     "title": "Secure development life cycle",
-     "planned": {
-      "control": "BL-SA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Secure development life cycle"
     },
     {
      "id": "A.8.26",
@@ -7728,12 +6997,7 @@
     },
     {
      "id": "A.8.27",
-     "title": "Secure system architecture and engineering principles",
-     "planned": {
-      "control": "BL-SA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Secure system architecture and engineering principles"
     },
     {
      "id": "A.8.28",
@@ -7745,12 +7009,7 @@
     },
     {
      "id": "A.8.30",
-     "title": "Outsourced development",
-     "planned": {
-      "control": "BL-SR-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Outsourced development"
     },
     {
      "id": "A.8.31",
@@ -7766,12 +7025,7 @@
     },
     {
      "id": "A.8.34",
-     "title": "Protection of information systems during audit testing",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Protection of information systems during audit testing"
     }
    ],
    "listed": 93
@@ -7787,21 +7041,11 @@
     },
     {
      "id": "CC1.2",
-     "title": "Board independence and oversight",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Board independence and oversight"
     },
     {
      "id": "CC1.3",
-     "title": "Structures, reporting lines, authorities",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Structures, reporting lines, authorities"
     },
     {
      "id": "CC1.4",
@@ -7815,77 +7059,35 @@
     },
     {
      "id": "CC1.5",
-     "title": "Accountability",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Accountability"
     },
     {
      "id": "CC2.1",
-     "title": "Relevant, quality information",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Relevant, quality information"
     },
     {
      "id": "CC2.2",
-     "title": "Internal communication",
-     "general_plan": {
-      "control": "BL-GV-01",
-      "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out",
-      "action": "new"
-     }
+     "title": "Internal communication"
     },
     {
      "id": "CC2.3",
-     "title": "External communication",
-     "planned": {
-      "control": "BL-IR-03",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "External communication"
     },
     {
      "id": "CC3.1",
-     "title": "Objectives specified",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Objectives specified"
     },
     {
      "id": "CC3.2",
-     "title": "Risk identification and analysis",
-     "general_plan": {
-      "control": "BL-RA-02",
-      "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out",
-      "action": "new"
-     }
+     "title": "Risk identification and analysis"
     },
     {
      "id": "CC3.3",
-     "title": "Fraud risk",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Fraud risk"
     },
     {
      "id": "CC3.4",
-     "title": "Changes that impact internal control",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Changes that impact internal control"
     },
     {
      "id": "CC4.1",
@@ -7897,21 +7099,11 @@
     },
     {
      "id": "CC5.1",
-     "title": "Control activities selected",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Control activities selected"
     },
     {
      "id": "CC5.2",
-     "title": "General controls over technology",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "General controls over technology"
     },
     {
      "id": "CC5.3",
@@ -7931,21 +7123,11 @@
     },
     {
      "id": "CC6.4",
-     "title": "Physical access restricted",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Physical access restricted"
     },
     {
      "id": "CC6.5",
-     "title": "Asset disposal",
-     "planned": {
-      "control": "BL-MP-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Asset disposal"
     },
     {
      "id": "CC6.6",
@@ -7985,22 +7167,11 @@
     },
     {
      "id": "CC9.1",
-     "title": "Business disruption risk mitigation",
-     "planned": {
-      "control": "BL-CP-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Business disruption risk mitigation"
     },
     {
      "id": "CC9.2",
-     "title": "Vendor and business partner risk",
-     "general_plan": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "why": "mapped today only through an AI control, which a system without AI scopes out",
-      "action": "new"
-     }
+     "title": "Vendor and business partner risk"
     },
     {
      "id": "A1.1",
@@ -8158,12 +7329,7 @@
    "requirements": [
     {
      "id": "164.308(a)(1)(i)",
-     "title": "Security management process",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Security management process"
     },
     {
      "id": "164.308(a)(1)(ii)(A)",
@@ -8171,21 +7337,11 @@
     },
     {
      "id": "164.308(a)(1)(ii)(B)",
-     "title": "Risk management",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Risk management"
     },
     {
      "id": "164.308(a)(1)(ii)(C)",
-     "title": "Sanction policy",
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Sanction policy"
     },
     {
      "id": "164.308(a)(1)(ii)(D)",
@@ -8193,12 +7349,7 @@
     },
     {
      "id": "164.308(a)(2)",
-     "title": "Assigned security responsibility",
-     "planned": {
-      "control": "BL-GV-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Assigned security responsibility"
     },
     {
      "id": "164.308(a)(3)(i)",
@@ -8206,30 +7357,15 @@
     },
     {
      "id": "164.308(a)(3)(ii)(A)",
-     "title": "Authorization and/or supervision",
-     "planned": {
-      "control": "BL-AC-01",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "title": "Authorization and/or supervision"
     },
     {
      "id": "164.308(a)(3)(ii)(B)",
-     "title": "Workforce clearance procedure",
-     "planned": {
-      "control": "BL-PS-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Workforce clearance procedure"
     },
     {
      "id": "164.308(a)(3)(ii)(C)",
-     "title": "Termination procedures",
-     "planned": {
-      "control": "BL-AC-01",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "title": "Termination procedures"
     },
     {
      "id": "164.308(a)(4)(i)",
@@ -8241,21 +7377,11 @@
     },
     {
      "id": "164.308(a)(4)(ii)(B)",
-     "title": "Access authorization",
-     "planned": {
-      "control": "BL-AC-01",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "title": "Access authorization"
     },
     {
      "id": "164.308(a)(4)(ii)(C)",
-     "title": "Access establishment and modification",
-     "planned": {
-      "control": "BL-AC-01",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "title": "Access establishment and modification"
     },
     {
      "id": "164.308(a)(5)(i)",
@@ -8289,12 +7415,7 @@
     },
     {
      "id": "164.308(a)(6)(i)",
-     "title": "Security incident procedures",
-     "planned": {
-      "control": "BL-IR-01",
-      "kind": "judgment",
-      "action": "extend"
-     }
+     "title": "Security incident procedures"
     },
     {
      "id": "164.308(a)(6)(ii)",
@@ -8302,12 +7423,7 @@
     },
     {
      "id": "164.308(a)(7)(i)",
-     "title": "Contingency plan",
-     "planned": {
-      "control": "BL-CP-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Contingency plan"
     },
     {
      "id": "164.308(a)(7)(ii)(A)",
@@ -8315,21 +7431,11 @@
     },
     {
      "id": "164.308(a)(7)(ii)(B)",
-     "title": "Disaster recovery plan",
-     "planned": {
-      "control": "BL-CP-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Disaster recovery plan"
     },
     {
      "id": "164.308(a)(7)(ii)(C)",
-     "title": "Emergency mode operation plan",
-     "planned": {
-      "control": "BL-CP-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Emergency mode operation plan"
     },
     {
      "id": "164.308(a)(7)(ii)(D)",
@@ -8337,12 +7443,7 @@
     },
     {
      "id": "164.308(a)(7)(ii)(E)",
-     "title": "Applications and data criticality analysis",
-     "planned": {
-      "control": "BL-RA-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Applications and data criticality analysis"
     },
     {
      "id": "164.308(a)(8)",
@@ -8350,120 +7451,55 @@
     },
     {
      "id": "164.308(b)(1)",
-     "title": "Business associate contracts",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Business associate contracts"
     },
     {
      "id": "164.308(b)(3)",
-     "title": "Written contract or other arrangement",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Written contract or other arrangement"
     },
     {
      "id": "164.310(a)(1)",
-     "title": "Facility access controls",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Facility access controls"
     },
     {
      "id": "164.310(a)(2)(i)",
-     "title": "Contingency operations",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Contingency operations"
     },
     {
      "id": "164.310(a)(2)(ii)",
-     "title": "Facility security plan",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Facility security plan"
     },
     {
      "id": "164.310(a)(2)(iii)",
-     "title": "Access control and validation procedures",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Access control and validation procedures"
     },
     {
      "id": "164.310(a)(2)(iv)",
-     "title": "Maintenance records",
-     "planned": {
-      "control": "BL-PE-01",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Maintenance records"
     },
     {
      "id": "164.310(b)",
-     "title": "Workstation use",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Workstation use"
     },
     {
      "id": "164.310(c)",
-     "title": "Workstation security",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Workstation security"
     },
     {
      "id": "164.310(d)(1)",
-     "title": "Device and media controls",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Device and media controls"
     },
     {
      "id": "164.310(d)(2)(i)",
-     "title": "Disposal",
-     "planned": {
-      "control": "BL-MP-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Disposal"
     },
     {
      "id": "164.310(d)(2)(ii)",
-     "title": "Media re-use",
-     "planned": {
-      "control": "BL-MP-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Media re-use"
     },
     {
      "id": "164.310(d)(2)(iii)",
-     "title": "Accountability",
-     "planned": {
-      "control": "BL-MP-02",
-      "kind": "organizational",
-      "action": "new"
-     }
+     "title": "Accountability"
     },
     {
      "id": "164.310(d)(2)(iv)",
@@ -8484,12 +7520,7 @@
     },
     {
      "id": "164.312(a)(2)(ii)",
-     "title": "Emergency access procedure",
-     "planned": {
-      "control": "BL-CP-02",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Emergency access procedure"
     },
     {
      "id": "164.312(a)(2)(iii)",
@@ -8529,57 +7560,27 @@
     },
     {
      "id": "164.314(a)(1)",
-     "title": "Business associate contracts or other arrangements",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Business associate contracts or other arrangements"
     },
     {
      "id": "164.314(a)(2)(i)",
-     "title": "Business associate contracts",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Business associate contracts"
     },
     {
      "id": "164.314(a)(2)(ii)",
-     "title": "Other arrangements",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Other arrangements"
     },
     {
      "id": "164.314(a)(2)(iii)",
-     "title": "Business associate contracts with subcontractors",
-     "planned": {
-      "control": "BL-SR-01",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Business associate contracts with subcontractors"
     },
     {
      "id": "164.314(b)(1)",
-     "title": "Requirements for group health plans",
-     "planned": {
-      "control": "BL-PL-04",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Requirements for group health plans"
     },
     {
      "id": "164.314(b)(2)",
-     "title": "Implementation specifications (group health plans)",
-     "planned": {
-      "control": "BL-PL-04",
-      "kind": "judgment",
-      "action": "new"
-     }
+     "title": "Implementation specifications (group health plans)"
     },
     {
      "id": "164.316(a)",
@@ -8927,7 +7928,7 @@
      "id": "GOVERN 2.3",
      "title": "",
      "planned": {
-      "control": "BL-GV-01",
+      "control": "BL-AI-12",
       "kind": "judgment",
       "action": "new"
      }
@@ -8936,7 +7937,7 @@
      "id": "GOVERN 3.1",
      "title": "",
      "planned": {
-      "control": "BL-GV-01",
+      "control": "BL-AI-12",
       "kind": "judgment",
       "action": "new"
      }
@@ -8945,7 +7946,7 @@
      "id": "GOVERN 3.2",
      "title": "",
      "planned": {
-      "control": "BL-GV-01",
+      "control": "BL-AI-12",
       "kind": "judgment",
       "action": "new"
      }
@@ -8954,7 +7955,7 @@
      "id": "GOVERN 4.1",
      "title": "",
      "planned": {
-      "control": "BL-GV-01",
+      "control": "BL-AI-12",
       "kind": "judgment",
       "action": "new"
      }
@@ -8963,7 +7964,7 @@
      "id": "GOVERN 4.2",
      "title": "",
      "planned": {
-      "control": "BL-GV-01",
+      "control": "BL-AI-12",
       "kind": "judgment",
       "action": "new"
      }
@@ -8972,7 +7973,7 @@
      "id": "GOVERN 4.3",
      "title": "",
      "planned": {
-      "control": "BL-GV-01",
+      "control": "BL-AI-12",
       "kind": "judgment",
       "action": "new"
      }
@@ -9317,7 +8318,7 @@
      "id": "MANAGE 1.1",
      "title": "",
      "planned": {
-      "control": "BL-RA-02",
+      "control": "BL-AI-12",
       "kind": "judgment",
       "action": "new"
      }
@@ -9326,7 +8327,7 @@
      "id": "MANAGE 1.2",
      "title": "",
      "planned": {
-      "control": "BL-RA-02",
+      "control": "BL-AI-12",
       "kind": "judgment",
       "action": "new"
      }
@@ -9335,7 +8336,7 @@
      "id": "MANAGE 1.3",
      "title": "",
      "planned": {
-      "control": "BL-RA-02",
+      "control": "BL-AI-12",
       "kind": "judgment",
       "action": "new"
      }
@@ -9344,7 +8345,7 @@
      "id": "MANAGE 1.4",
      "title": "",
      "planned": {
-      "control": "BL-RA-02",
+      "control": "BL-AI-12",
       "kind": "judgment",
       "action": "new"
      }

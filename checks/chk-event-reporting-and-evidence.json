@@ -1,0 +1,14 @@
+{
+  "id": "chk-event-reporting-and-evidence",
+  "title": "Anyone can report a security event, and evidence is kept intact",
+  "kind": "judgment",
+  "controls": [
+    "BL-IR-02"
+  ],
+  "question": "Can anyone who uses or runs the system report an observed or suspected security event through a known channel, and is evidence of security events collected and preserved so that it stays intact and attributable (who collected it, when, from where, and how it was stored)?",
+  "evidence": {
+    "expect": "The reporting channel and how people are told of it, and the evidence-handling procedure with an example of evidence kept for a past event.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-event-reporting-and-evidence.json"
+}

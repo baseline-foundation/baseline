@@ -26,7 +26,15 @@
        "name": "blacklist"
       },
       {
+       "id": "B314",
+       "name": "blacklist"
+      },
+      {
        "id": "B404",
+       "name": "blacklist"
+      },
+      {
+       "id": "B405",
        "name": "blacklist"
       },
       {
@@ -43,8 +51,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-25T20:19:53Z",
-     "endTimeUtc": "2026-12-25T20:19:56Z"
+     "startTimeUtc": "2026-12-25T23:19:16Z",
+     "endTimeUtc": "2026-12-25T23:19:18Z"
     }
    ],
    "results": [
@@ -189,7 +197,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -247,7 +255,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -293,7 +301,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 835
+         "startLine": 840
         }
        }
       }
@@ -305,7 +313,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -322,7 +330,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 835
+         "startLine": 840
         }
        }
       }
@@ -351,7 +359,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 838
+         "startLine": 843
         }
        }
       }
@@ -363,7 +371,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -380,7 +388,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 838
+         "startLine": 843
         }
        }
       }
@@ -409,7 +417,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1050
+         "startLine": 1055
         }
        }
       }
@@ -438,7 +446,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1270
+         "startLine": 1297
         }
        }
       }
@@ -450,7 +458,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -467,7 +475,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1270
+         "startLine": 1297
         }
        }
       }
@@ -496,7 +504,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1279
+         "startLine": 1306
         }
        }
       }
@@ -508,7 +516,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -525,7 +533,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1279
+         "startLine": 1306
         }
        }
       }
@@ -624,7 +632,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -682,7 +690,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -769,7 +777,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -798,7 +806,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -885,7 +893,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -972,7 +980,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1030,7 +1038,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1059,7 +1067,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1088,7 +1096,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1146,7 +1154,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1175,7 +1183,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1204,7 +1212,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1233,7 +1241,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1262,7 +1270,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1292,6 +1300,325 @@
        "kind": "external",
        "status": "accepted",
        "justification": "The fetch function checks that the address's scheme is https before calling urlopen (added 2026-12-22 for this finding), so file:// and custom schemes cannot be opened. Bandit flags every urlopen call and cannot see the guard."
+      }
+     ]
+    },
+    {
+     "ruleId": "B404",
+     "level": "note",
+     "message": {
+      "text": "Consider possible security implications associated with the subprocess module. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_auditor.py"
+        },
+        "region": {
+         "startLine": 27
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "aec437408aea06e1f0598863a6d3e20e"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Importing subprocess is the purpose of this tooling: it runs git, the check scripts and the analysers. Each call is reviewed under B603."
+      }
+     ]
+    },
+    {
+     "ruleId": "B405",
+     "level": "note",
+     "message": {
+      "text": "Using xml.etree.ElementTree to parse untrusted XML data is known to be vulnerable to XML attacks. Replace xml.etree.ElementTree with the equivalent defusedxml package, or make sure defusedxml.defuse_stdlib() is called. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_auditor.py"
+        },
+        "region": {
+         "startLine": 31
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "b05e39d1e9afc88117ebc1d938e03a92"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Gate 22 imports xml.etree.ElementTree to read back the workbook that auditor_outputs.py has just written in a scratch folder, to prove its cells match. The XML is the tool's own output, never input from outside, and it has no DTD or entities to expand."
+      }
+     ]
+    },
+    {
+     "ruleId": "B314",
+     "level": "warning",
+     "message": {
+      "text": "Using xml.etree.ElementTree.fromstring to parse untrusted XML data is known to be vulnerable to XML attacks. Replace xml.etree.ElementTree.fromstring with its defusedxml equivalent function or make sure defusedxml.defuse_stdlib() is called (severity medium, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_auditor.py"
+        },
+        "region": {
+         "startLine": 84
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "625d004119dd2e6dd42510e0c05e7d27"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Gate 22 parses only the workbook parts that auditor_outputs.py has just written in a scratch folder (see B405 for this file). Nothing from outside the self-test is parsed."
+      }
+     ]
+    },
+    {
+     "ruleId": "B314",
+     "level": "warning",
+     "message": {
+      "text": "Using xml.etree.ElementTree.fromstring to parse untrusted XML data is known to be vulnerable to XML attacks. Replace xml.etree.ElementTree.fromstring with its defusedxml equivalent function or make sure defusedxml.defuse_stdlib() is called (severity medium, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_auditor.py"
+        },
+        "region": {
+         "startLine": 133
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "15e05663c99ea92e3d0c55e56f899307"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Gate 22 parses only the workbook parts that auditor_outputs.py has just written in a scratch folder (see B405 for this file). Nothing from outside the self-test is parsed."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_auditor.py"
+        },
+        "region": {
+         "startLine": 331
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "6f037372319ed76c41c870117bb25474"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_auditor.py"
+        },
+        "region": {
+         "startLine": 331
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "0d865153b18800c572fd44ddbfe016d6"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_auditor.py"
+        },
+        "region": {
+         "startLine": 333
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "dc1b9b5da76515e34bf0a66dff706df6"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_auditor.py"
+        },
+        "region": {
+         "startLine": 333
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "59d749ab1ab25f89f5028543e9bc535a"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_auditor.py"
+        },
+        "region": {
+         "startLine": 334
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "86c6550740e5728014276e5cd235e19e"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_auditor.py"
+        },
+        "region": {
+         "startLine": 334
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "8e7f12f5c159ec18b9daea4197ae11c2"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_auditor.py"
+        },
+        "region": {
+         "startLine": 338
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "37cf41c1bd7987b0d413f69c1d975e33"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1349,7 +1676,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1407,7 +1734,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1465,7 +1792,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1523,7 +1850,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1581,7 +1908,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1639,7 +1966,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1697,7 +2024,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1755,7 +2082,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1813,7 +2140,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1871,7 +2198,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1900,7 +2227,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1958,7 +2285,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -1987,7 +2314,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -2045,7 +2372,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -2103,7 +2430,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -2190,7 +2517,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -2219,7 +2546,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -2277,7 +2604,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -2335,7 +2662,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -2422,7 +2749,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -2625,7 +2952,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -2683,7 +3010,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -2741,7 +3068,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -2799,7 +3126,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -2828,7 +3155,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -2857,7 +3184,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -2886,7 +3213,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -2944,7 +3271,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3031,7 +3358,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3089,7 +3416,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3147,7 +3474,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3205,7 +3532,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3263,7 +3590,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3321,7 +3648,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3350,7 +3677,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3408,7 +3735,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3437,7 +3764,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3466,7 +3793,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3495,7 +3822,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3524,7 +3851,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3553,7 +3880,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3611,7 +3938,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3669,7 +3996,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3727,7 +4054,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3785,7 +4112,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3843,7 +4170,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3901,7 +4228,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3959,7 +4286,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -3988,7 +4315,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -4046,7 +4373,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -4104,7 +4431,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -4133,7 +4460,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -4191,7 +4518,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -4249,7 +4576,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -4307,7 +4634,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -4365,7 +4692,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -4423,7 +4750,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -4481,7 +4808,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -4539,7 +4866,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -4597,7 +4924,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -4655,7 +4982,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -4684,7 +5011,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -4742,7 +5069,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -4800,7 +5127,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -4829,7 +5156,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -4887,7 +5214,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -5032,7 +5359,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -5090,7 +5417,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -5148,7 +5475,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -5206,7 +5533,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -5264,7 +5591,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -5322,7 +5649,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -5380,7 +5707,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -5438,7 +5765,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -5496,7 +5823,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -5554,7 +5881,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -5612,7 +5939,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -5670,7 +5997,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -5728,7 +6055,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -5757,7 +6084,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -5844,7 +6171,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -5902,7 +6229,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -5960,7 +6287,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -6035,7 +6362,7 @@
          "uri": "tools/verify-deployment.py"
         },
         "region": {
-         "startLine": 74
+         "startLine": 76
         }
        }
       }
@@ -6047,7 +6374,7 @@
       {
        "kind": "external",
        "status": "accepted",
-       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, and gate 22 builds a scratch git fixture and runs the validator on it) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -6064,7 +6391,7 @@
          "uri": "tools/verify-deployment.py"
         },
         "region": {
-         "startLine": 74
+         "startLine": 76
         }
        }
       }
@@ -6082,7 +6409,7 @@
     }
    ],
    "properties": {
-    "configDigest": "2566929a5753152edc132cf69915fa0e96b1636d4aea94420f71554f2d77d583"
+    "configDigest": "7a37bfbad3e234b245f7493df9ef55be4b69b11db9297bfe73afe417b20d5578"
    }
   },
   {
@@ -6106,8 +6433,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-25T20:19:56Z",
-     "endTimeUtc": "2026-12-25T20:19:58Z"
+     "startTimeUtc": "2026-12-25T23:19:18Z",
+     "endTimeUtc": "2026-12-25T23:19:19Z"
     }
    ],
    "results": [
@@ -6229,7 +6556,7 @@
     }
    ],
    "properties": {
-    "configDigest": "2566929a5753152edc132cf69915fa0e96b1636d4aea94420f71554f2d77d583"
+    "configDigest": "7a37bfbad3e234b245f7493df9ef55be4b69b11db9297bfe73afe417b20d5578"
    }
   }
  ]

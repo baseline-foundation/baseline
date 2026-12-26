@@ -1,0 +1,14 @@
+{
+  "id": "chk-joiners-movers-leavers",
+  "title": "Access is authorized before it is granted and removed when people leave or move",
+  "kind": "judgment",
+  "controls": [
+    "BL-AC-01"
+  ],
+  "question": "Is access to the system authorized by an accountable person before it is granted or changed; and when someone leaves or changes role, is their access removed or adjusted within a set time, their credentials revoked, the organization's property returned, and their continuing security duties (such as confidentiality) made clear to them?",
+  "evidence": {
+    "expect": "The access request and approval records for recent joiners and changes, and for the last people to leave or move: the dates their access was removed or changed against the set time, and the exit record.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-joiners-movers-leavers.json"
+}

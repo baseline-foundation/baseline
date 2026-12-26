@@ -1,0 +1,14 @@
+{
+  "id": "chk-incident-response-plan",
+  "title": "An incident response plan sets out how incidents are handled and what is learned",
+  "kind": "judgment",
+  "controls": [
+    "BL-IR-01"
+  ],
+  "question": "Is there an incident response plan for the system that sets out its structure, roles, how incidents are detected, contained, eradicated and recovered from, when an event becomes an incident, how lessons from incidents and exercises are fed back into the plan and controls, and has it been reviewed within the last twelve months?",
+  "evidence": {
+    "expect": "The plan with its review date, and an example of a lesson from an incident or exercise and the change it led to.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-incident-response-plan.json"
+}

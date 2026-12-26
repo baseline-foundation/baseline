@@ -1,0 +1,23 @@
+{
+  "check": "chk-joiners-movers-leavers",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_kind": "human",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-25",
+  "evidence": [
+    {
+      "description": "The maintainer's statement on 2026-12-25: nobody else is involved in the system. No person has joined, moved or left, so there has been no access to authorize for anyone else, change, or remove.",
+      "location": "The maintainer's answer, recorded in the Foundation's working notes",
+      "collected_on": "2026-12-25"
+    },
+    {
+      "description": "The latest access review, which found one member, the maintainer (the owner), and one installed GitHub App, Claude, which the maintainer authorized himself.",
+      "location": "attestations/chk-access-review-recorded.json; github.com/orgs/baseline-foundation/people",
+      "collected_on": "2026-12-13"
+    }
+  ],
+  "scope_note": "This yes holds because the Foundation is one person. No time for removing a leaver's access is written down, because there has never been anyone to remove. If anyone else is ever given access, this answer no longer stands: their access must be authorized before it is granted, a removal time set, and the check answered again.",
+  "expires": "2027-06-30"
+}

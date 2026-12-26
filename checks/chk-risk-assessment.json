@@ -1,0 +1,14 @@
+{
+  "id": "chk-risk-assessment",
+  "title": "A current risk assessment has a treatment for every risk",
+  "kind": "judgment",
+  "controls": [
+    "BL-RA-02"
+  ],
+  "question": "Within the last twelve months, has a risk assessment of the system, against stated objectives, identified its threats (including fraud and misuse) and vulnerabilities, rated their likelihood and impact, identified its critical components, functions and data, considered changes that affect it, and recorded a treatment for each risk (the controls chosen, or accepted with an owner, transferred or avoided); and are findings from assessments, monitoring and audits responded to through it?",
+  "evidence": {
+    "expect": "The risk assessment with its date and assessor, the risk register with each risk's rating, owner and treatment, and how the controls chosen relate to Baseline's controls; and where findings from the last assessment went.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-risk-assessment.json"
+}

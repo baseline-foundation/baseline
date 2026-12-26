@@ -1,0 +1,14 @@
+{
+  "id": "chk-security-architecture",
+  "title": "The system's security architecture and engineering principles are written down and applied",
+  "kind": "judgment",
+  "controls": [
+    "BL-SA-02"
+  ],
+  "question": "Is the system's security architecture documented (how it protects the confidentiality, integrity and availability of its information, its trust boundaries, and what it depends on), are the security engineering principles applied in its design and changes named, and is the architecture reviewed when the system changes substantially?",
+  "evidence": {
+    "expect": "The architecture document with its date of last review, and the named principles (for example least privilege, defence in depth, secure defaults) with where they are applied.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-security-architecture.json"
+}

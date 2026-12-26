@@ -1,0 +1,14 @@
+{
+  "id": "chk-information-exchange",
+  "title": "Every exchange of information with other organizations is recorded and authorized",
+  "kind": "judgment",
+  "controls": [
+    "BL-SR-01"
+  ],
+  "question": "Is every way information passes between the system and another organization's systems (integrations, file transfers, email, shared drives) recorded with its rules, protection and agreement, are decisions to share information checked against its access and use restrictions, and is the use of external systems to reach or hold the system's information limited to those authorized?",
+  "evidence": {
+    "expect": "The list of exchanges with each one's rules, protection and agreement, and the list of authorized external systems.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-information-exchange.json"
+}

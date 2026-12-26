@@ -1,0 +1,14 @@
+{
+  "id": "chk-information-classified",
+  "title": "The information the system holds is classified and the system categorized",
+  "kind": "judgment",
+  "controls": [
+    "BL-RA-02"
+  ],
+  "question": "Is the information the system holds classified by its sensitivity (for example public, internal, confidential, regulated), and is the system categorized by the impact its loss would have, with the result and the reasons recorded in the security plan?",
+  "evidence": {
+    "expect": "The classification scheme, the classification of the system's information, and the categorization with its rationale.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-information-classified.json"
+}

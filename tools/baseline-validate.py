@@ -41,7 +41,7 @@ import shutil
 import subprocess
 import sys
 
-VALIDATOR_VERSION = "0.12.0"
+VALIDATOR_VERSION = "0.13.0"
 OSCAL_TARGET = "1.2.3"
 
 # worst-wins ordering for check results
@@ -797,6 +797,11 @@ def main():
     ap.add_argument("--executor-id", default="")
     ap.add_argument("--period-start", default="", help="start of the coverage period, if this run closes one")
     ap.add_argument("--oscal-dir", default="", help="also emit OSCAL 1.2.x SSP, assessment-plan and assessment-results here")
+    ap.add_argument("--auditor-output", action="append", default=[], choices=["iso_27001"],
+                    help="also write what an auditor of STANDARD expects (today: iso_27001, the Statement of "
+                         "Applicability, risk treatment plan and ISMS clauses, as Markdown and a workbook); "
+                         "repeatable")
+    ap.add_argument("--auditor-dir", default="", help="where auditor outputs go (default: beside the report)")
     ap.add_argument("--fail-on", choices=["fail", "any", "never"], default="fail")
     ap.add_argument("--previous", default=None,
                     help="the previous artifact for this subject, so a finding still open keeps the "
@@ -1230,6 +1235,28 @@ def main():
         print(f"OSCAL written to {args.oscal_dir}/: " + ", ".join(names)
               + (f"  ({len(problems)} structural problem(s))" if problems else "  (structural check clean)"),
               file=sys.stderr)
+
+    if args.auditor_output:
+        import auditor_outputs
+        out_dir = args.auditor_dir or os.path.dirname(args.report) or "."
+        written = []
+        for standard in dict.fromkeys(args.auditor_output):
+            try:
+                written.append({"standard": standard, "directory": out_dir,
+                                "documents": auditor_outputs.write(artifact, standard, out_dir)})
+            except ValueError as exc:
+                print(f"  auditor output for {standard} NOT written: {exc}", file=sys.stderr)
+                written.append({"standard": standard, "directory": out_dir, "documents": [],
+                                "error": str(exc)})
+        artifact["auditor_outputs"] = written
+        with open(args.out, "w", encoding="utf-8") as fh:
+            json.dump(artifact, fh, indent=2); fh.write("\n")
+        with open(args.report, "w", encoding="utf-8") as fh:
+            fh.write(render_report(artifact))
+        for w in written:
+            if w["documents"]:
+                print(f"{w['standard']} auditor output written to {out_dir}/: " + ", ".join(w["documents"]),
+                      file=sys.stderr)
 
     deviated_n = sum(1 for c in controls_out if c["status_detail"] == "deviation-accepted")
     failed_n = sum(1 for c in controls_out
@@ -1953,9 +1980,18 @@ def render_report(a):
                  "Security Rule — are carried as properties on each finding rather than invented "
                  "into control identifiers they do not have. The Baseline artifact remains the "
                  "complete record.\n")
-        L.append("## Appendix C. Limitations\n")
-    else:
-        L.append("## Appendix B. Limitations\n")
+    letter = "C" if a.get("oscal_package") else "B"
+    if a.get("auditor_outputs"):
+        L.append(f"## Appendix {letter}. Auditor outputs\n")
+        L.append("Generated from this record, as drafts for the organization to adopt:\n")
+        for w in a["auditor_outputs"]:
+            if w.get("error"):
+                L.append(f"- {w['standard']}: not written ({w['error']})")
+            for n in w["documents"]:
+                L.append(f"- `{n}` ({w['standard']})")
+        L.append("")
+        letter = chr(ord(letter) + 1)
+    L.append(f"## Appendix {letter}. Limitations\n")
     L.append(f"- {a['caveat']}")
     L.append(f"- Coverage is **{a['run']['coverage']}**. A point-in-time record says nothing about "
              "the period before or after it; period-of-coverage reporting requires a run history.")

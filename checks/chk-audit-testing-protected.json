@@ -1,0 +1,14 @@
+{
+  "id": "chk-audit-testing-protected",
+  "title": "Audit tests on the live system are agreed and run so they do not disrupt it",
+  "kind": "judgment",
+  "controls": [
+    "BL-GV-01"
+  ],
+  "question": "Are audits and assessments that touch the live system (scans, penetration tests, evidence collection) planned and agreed with the system's owner beforehand, limited to read-only access where possible, and run at times and in ways that do not disrupt it?",
+  "evidence": {
+    "expect": "The agreed scope and rules of engagement for the last audit or test, who approved them, and the access it used. Baseline's own checks read the repository and change nothing; say so if they are the only audit tests.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-audit-testing-protected.json"
+}

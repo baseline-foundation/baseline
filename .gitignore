@@ -23,3 +23,5 @@ venv/
 # OS
 .DS_Store
 Thumbs.db
+# Generated workbooks are not published: the deploy refuses zip-format files (tools/preflight-deploy.py).
+examples/*.xlsx

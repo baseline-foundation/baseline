@@ -1,0 +1,14 @@
+{
+  "id": "chk-physical-premises",
+  "title": "The organization's own premises and off-site work are protected",
+  "kind": "judgment",
+  "controls": [
+    "BL-PE-01"
+  ],
+  "question": "Where the system's equipment or information is in places the organization controls (offices, homes, equipment taken off-site or travelling): are entry, visitors, monitoring, repairs to physical security components (recorded), equipment siting, clear desks and screens, storage media, secure disposal or reuse of the organization's own equipment, and off-site and travelling equipment (including devices taken to high-risk places) protected in proportion to the risk? If the organization has no premises of its own that hold the system's equipment or information, say so.",
+  "evidence": {
+    "expect": "The physical security measures for each place, and the rules for off-site, home and travelling work and equipment.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-physical-premises.json"
+}
