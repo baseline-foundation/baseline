@@ -51,8 +51,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-26T17:42:30Z",
-     "endTimeUtc": "2026-12-26T17:42:33Z"
+     "startTimeUtc": "2026-12-26T18:03:25Z",
+     "endTimeUtc": "2026-12-26T18:03:28Z"
     }
    ],
    "results": [
@@ -620,7 +620,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1322
+         "startLine": 1336
         }
        }
       }
@@ -649,7 +649,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1322
+         "startLine": 1336
         }
        }
       }
@@ -678,7 +678,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1331
+         "startLine": 1345
         }
        }
       }
@@ -707,7 +707,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1331
+         "startLine": 1345
         }
        }
       }
@@ -1606,7 +1606,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 653
+         "startLine": 667
         }
        }
       }
@@ -1635,7 +1635,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 653
+         "startLine": 667
         }
        }
       }
@@ -1664,7 +1664,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 655
+         "startLine": 669
         }
        }
       }
@@ -1693,7 +1693,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 655
+         "startLine": 669
         }
        }
       }
@@ -1722,7 +1722,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 656
+         "startLine": 670
         }
        }
       }
@@ -1751,7 +1751,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 656
+         "startLine": 670
         }
        }
       }
@@ -1780,7 +1780,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 660
+         "startLine": 674
         }
        }
       }
@@ -7361,8 +7361,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-26T17:42:33Z",
-     "endTimeUtc": "2026-12-26T17:42:34Z"
+     "startTimeUtc": "2026-12-26T18:03:28Z",
+     "endTimeUtc": "2026-12-26T18:03:29Z"
     }
    ],
    "results": [

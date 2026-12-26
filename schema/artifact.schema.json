@@ -487,6 +487,16 @@
               }
             }
           },
+          "affects_ruled_out": {
+            "type": "object",
+            "description": "References the control maps that the system's facts rule out (Protocol section 3.10): kept out of affects, listed here so the finding still says what it would have touched.",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
           "owner": {
             "type": "string"
           },

@@ -80,6 +80,15 @@ NIST_PROFILE_HREF = ("https://raw.githubusercontent.com/usnistgov/oscal-content/
                      "NIST_SP-800-53_rev5_MODERATE-baseline-resolved-profile_catalog.json")
 
 
+def _affected(f: dict) -> str:
+    """A finding's affected references, and those the system's facts rule out, as one sentence each."""
+    aff = "; ".join(f"{k}: {', '.join(v)}" for k, v in sorted(f["affects"].items()))
+    out = (f"Affected references: {aff}." if aff else
+           "It affects no requirement that applies to this system; the control's check still failed.")
+    ruled = "; ".join(f"{k}: {', '.join(v)}" for k, v in sorted((f.get("affects_ruled_out") or {}).items()))
+    return out + (f" Ruled out by the system's facts: {ruled}." if ruled else "")
+
+
 def u5(*parts) -> str:
     return str(uuid.uuid5(NS, "|".join(str(p) for p in parts)))
 
@@ -394,8 +403,7 @@ def build_assessment_results(artifact):
             "uuid": u5("risk", f["id"], run["started"]),
             "title": f"{f['control']} — {f['control_title']}",
             "description": f["condition"],
-            "statement": (f"Control {f['control']} reported an exception. Affected references: "
-                          + "; ".join(f"{k}: {', '.join(v)}" for k, v in sorted(f["affects"].items())) + "."),
+            "statement": (f"Control {f['control']} reported an exception. " + _affected(f)),
             "props": [{"name": "severity", "value": f["severity"]},
                       {"name": "baseline-finding", "ns": "https://thebaselinefoundation.org/ns/oscal", "value": f["id"]}],
             "status": "deviation-approved" if dev else "open",
@@ -422,7 +430,11 @@ def build_assessment_results(artifact):
             continue                      # excluded from the selection instead
         state = FINDING_STATE[control["status_detail"]]
         reason = REASON.get(control["status_detail"])
-        ids_53 = [norm_control_id("nist_800_53_r5", r) for r in control["maps"].get("nist_800_53_r5", [])]
+        # A reference the system's facts rule out is not assessed as a finding: the record says it does
+        # not apply (standards[...].references[...].not_applicable_because), and the export follows it.
+        refs53 = (artifact.get("standards", {}).get("nist_800_53_r5", {}).get("references") or {})
+        ids_53 = [norm_control_id("nist_800_53_r5", r) for r in control["maps"].get("nist_800_53_r5", [])
+                  if (refs53.get(r) or {}).get("status_detail") != "not-applicable"]
         for cid in ids_53:
             target = {
                 "type": "objective-id",
@@ -542,8 +554,7 @@ def build_poam(artifact):
             "uuid": risk_uuid,
             "title": f"{f['control']} — {f['control_title']}",
             "description": f["condition"],
-            "statement": (f"Affected references: "
-                          + "; ".join(f"{k}: {', '.join(v)}" for k, v in sorted(f["affects"].items())) + "."),
+            "statement": _affected(f),
             "props": [{"name": "severity", "value": f["severity"]}],
             "status": "deviation-approved" if dev else "open",
             "deadline": f["due"] + "T00:00:00Z",

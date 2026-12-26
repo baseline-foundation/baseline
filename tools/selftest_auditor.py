@@ -399,6 +399,20 @@ ok("every requirement the facts rule out reads Not applicable in the record's pe
    and any(_ruled(std, r) for std, b in ART["standards"].items() for r in b["references"]))
 ok("...and no finding lists one among what it affects",
    not [r for f in ART["findings"] for std, rs in f["affects"].items() for r in rs if _ruled(std, r)])
+_hipaa_off = ART["applicability"]["frameworks"].get("hipaa_security_rule", {}).get("applies") is False
+ok("where a framework does not apply at all, every reference to it reads Not applicable, paragraph names included",
+   not _hipaa_off or all(e["status_detail"] == "not-applicable"
+                         for e in ART["standards"]["hipaa_security_rule"]["references"].values()))
+ok("...and the example has such a framework", _hipaa_off)
+_ar = json.load(open(os.path.join(HOME, "examples", "oscal", "assessment-results.json"), encoding="utf-8"))
+_targets = {f["target"]["target-id"] for r in _ar["assessment-results"]["results"] for f in r.get("findings", [])}
+_na53 = {r for r, e in ART["standards"]["nist_800_53_r5"]["references"].items() if e["status_detail"] == "not-applicable"}
+_norm53 = lambda r: re.sub(r"\((\d+)\)$", r".\1", r.strip()).lower() + "_obj"
+ok("the OSCAL assessment results assess no SP 800-53 objective the record says does not apply",
+   _na53 and not (_targets & {_norm53(r) for r in _na53}), sorted(_targets & {_norm53(r) for r in _na53})[:5])
+_emp = [f for f in ART["findings"] if not f["affects"]]
+ok("a finding all of whose references are ruled out still says what it would have touched",
+   all(f.get("affects_ruled_out") for f in _emp))
 ok("...and nothing else is marked not applicable that way",
    all(_ruled(std, r) for std, b in ART["standards"].items() for r, e in b["references"].items()
        if e.get("not_applicable_because")))
