@@ -9,12 +9,12 @@ Baseline Protocol 0.5.0 · crosswalk 0.9.0 (seed) · validator 0.15.0
 | Subject | baseline |
 | Boundary | The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from. |
 | Repository | https://github.com/baseline-foundation/baseline.git |
-| Commit assessed | `efe29c5d4c1c51862983d4b7e9a41ec38564b11d` |
+| Commit assessed | `ef81f58b27cb36a477ed1eb1b863f6dfaef4922c` |
 | Coverage | point-in-time as at 2026-12-26 |
 | Executed by | self-hosted |
 | Verification tier | attested |
-| Run | 2026-12-26T16:13:29+00:00 → 2026-12-26T16:13:35+00:00 |
-| Finding dates carried from | `artifact.json`, run finished 2026-12-26T14:25:42, sha256 `bdbf3b1eddde8ba2…` |
+| Run | 2026-12-26T19:10:49+00:00 → 2026-12-26T19:10:58+00:00 |
+| Finding dates carried from | `artifact.json`, run finished 2026-12-26T16:13:35, sha256 `0800b8a59df92ca4…` |
 
 **Independence.** Execution and reporting were controlled by the assessed organization. This record supports the Attested tier only and carries no independence claim.
 
@@ -1127,7 +1127,7 @@ Discovery 0.1.1 read 365 files: the files git tracks, as they are in the working
 | The system holds personal information about people | no | answered in the scope file | The site collects nothing about visitors; vulnerability reports arrive by email in a mailbox outside this boundary. (maintainer) |
 | The organization has made privacy commitments about personal information | no | answered in the scope file | The site collects no personal information, and the Foundation has made no privacy commitments for a SOC 2 report to cover. (maintainer) |
 | The system itself uses an AI model | no | answered in the scope file | The tooling is deterministic Python and shell with no model call anywhere in it. (maintainer) |
-| AI agents write code for, or operate, the system | yes | found in the system | commit `efe29c5` (author); commit `eb80b9a` (author); and 162 more |
+| AI agents write code for, or operate, the system | yes | found in the system | commit `ef81f58` (author); commit `e82f8a8` (author); and 166 more |
 | AI is part of the system or of how it is run | yes | follows from other facts | the system uses an AI model, AI agents work on it, or the organization prepares data for AI |
 | The organization prepares data for an AI model | no | answered in the scope file | Nothing is trained, tuned or grounded on the Foundation's data. (maintainer) |
 | The system handles electronic protected health information | no | answered in the scope file | The Foundation publishes a method and public files; it handles no health information for anyone. (maintainer) |
@@ -1389,125 +1389,125 @@ Every status above resolves to a row here. Hashes are of the captured content at
 
 | ID | Type | Source | Collected | SHA-256 | Supports |
 |---|---|---|---|---|---|
-| E-001 | note | `validator` | 2026-12-26T16:13:29 | `75ce638403ddf07c…` | chk-access-agreements |
-| E-002 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-26T16:13:29 | `440fe9e194460fca…` | chk-access-review-recorded |
-| E-003 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-26T16:13:29 | `5223d335b8402bd7…` | chk-ai-acceptable-use |
-| E-004 | note | `validator` | 2026-12-26T16:13:29 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
-| E-005 | note | `validator` | 2026-12-26T16:13:29 | `5c86c380510414b8…` | chk-ai-concern-reporting |
-| E-006 | note | `validator` | 2026-12-26T16:13:29 | `bed5be92dea1075f…` | chk-ai-data-documented |
-| E-007 | note | `validator` | 2026-12-26T16:13:29 | `41a801f66583e290…` | chk-ai-deactivation |
-| E-008 | note | `validator` | 2026-12-26T16:13:29 | `e07add5890db3b34…` | chk-ai-development-process |
-| E-009 | note | `validator` | 2026-12-26T16:13:29 | `912e8c97034f1483…` | chk-ai-evaluation-plan |
-| E-010 | note | `validator` | 2026-12-26T16:13:29 | `854368601b788331…` | chk-ai-evaluation-results |
-| E-011 | note | `validator` | 2026-12-26T16:13:29 | `bdad093c5a42cc00…` | chk-ai-external-reporting |
-| E-012 | note | `validator` | 2026-12-26T16:13:29 | `a209ac9ca65c9c70…` | chk-ai-impact-assessment |
-| E-013 | note | `validator` | 2026-12-26T16:13:29 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
-| E-014 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-26T16:13:29 | `caad14d9454db281…` | chk-ai-inventory-present |
-| E-015 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-26T16:13:30 | `e33a5b6805621a13…` | chk-ai-keys-not-in-source |
-| E-016 | note | `validator` | 2026-12-26T16:13:30 | `a2c9144bbfd9dd6a…` | chk-ai-monitoring-feedback |
-| E-017 | note | `validator` | 2026-12-26T16:13:30 | `a01d8c2e2c851acf…` | chk-ai-oversight-roles |
-| E-018 | note | `validator` | 2026-12-26T16:13:30 | `9824292f137ccc79…` | chk-ai-policy-reviewed |
-| E-019 | note | `validator` | 2026-12-26T16:13:30 | `c6061e11c6cdc41a…` | chk-ai-risk-treatment |
-| E-020 | note | `validator` | 2026-12-26T16:13:30 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
-| E-021 | note | `validator` | 2026-12-26T16:13:30 | `f191d0f88ba370c9…` | chk-ai-third-party-components |
-| E-022 | note | `validator` | 2026-12-26T16:13:30 | `ff853c292c30b775…` | chk-ai-tooling-documented |
-| E-023 | note | `validator` | 2026-12-26T16:13:30 | `12df22eb5eade54d…` | chk-ai-user-information |
-| E-024 | command-output | `bash tools/checks/alternate_sites.sh` | 2026-12-26T16:13:30 | `c9534a60f16db420…` | chk-alternate-sites |
-| E-025 | command-output | `bash tools/checks/application_safety.sh` | 2026-12-26T16:13:30 | `ca76c79e14440799…` | chk-application-safety |
-| E-026 | command-output | `bash tools/checks/assessment_current.sh` | 2026-12-26T16:13:30 | `ec01c494d25bc8f9…` | chk-assessment-current |
-| E-027 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-26T16:13:30 | `32e846a117ac3525…` | chk-audit-logging-configured |
-| E-028 | note | `validator` | 2026-12-26T16:13:30 | `7baff4e6008f9484…` | chk-audit-record-generation |
-| E-029 | note | `validator` | 2026-12-26T16:13:30 | `06f643c7b56b2260…` | chk-audit-reduction |
-| E-030 | note | `validator` | 2026-12-26T16:13:30 | `f8a44012c3737f69…` | chk-audit-testing-protected |
-| E-031 | command-output | `bash tools/checks/auth_hardening.sh` | 2026-12-26T16:13:30 | `0893bbd9f009b277…` | chk-auth-hardening |
-| E-032 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-26T16:13:31 | `661f4e65613793f5…` | chk-authorization-enforced |
-| E-033 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-26T16:13:31 | `f988987932445fbb…` | chk-authorization-enforced |
-| E-034 | note | `validator` | 2026-12-26T16:13:31 | `e4ad10128084c0b7…` | chk-authorization-to-operate |
-| E-035 | command-output | `bash tools/checks/authorized_software.sh` | 2026-12-26T16:13:31 | `aca41887ac6dab3c…` | chk-authorized-software |
-| E-036 | note | `validator` | 2026-12-26T16:13:31 | `78f264b914c1bc68…` | chk-backup-before-moving |
-| E-037 | command-output | `bash tools/checks/boundary_protection.sh` | 2026-12-26T16:13:31 | `a39d8e61761a16c9…` | chk-boundary-protection |
-| E-038 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-26T16:13:31 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
-| E-039 | attestation | `attestations/chk-branch-protection.json` | 2026-12-26T16:13:31 | `36ad8d8e207ff923…` | chk-branch-protection |
-| E-040 | command-output | `bash tools/checks/capacity.sh` | 2026-12-26T16:13:31 | `7f3913e652708801…` | chk-capacity |
-| E-041 | command-output | `bash tools/checks/certificates_dns.sh` | 2026-12-26T16:13:31 | `bfae572b21a87a44…` | chk-certificates-dns |
-| E-042 | note | `validator` | 2026-12-26T16:13:31 | `c9001c72c196e9a7…` | chk-change-impact-analysed |
-| E-043 | note | `validator` | 2026-12-26T16:13:31 | `d70d8d7a0c002ce7…` | chk-cloud-services |
-| E-044 | command-output | `bash tools/checks/code_analysis.sh` | 2026-12-26T16:13:31 | `511d5fc94be759e9…` | chk-code-analysis |
-| E-045 | note | `validator` | 2026-12-26T16:13:31 | `ffd88dc0cfb9e645…` | chk-configuration-plan |
-| E-046 | note | `validator` | 2026-12-26T16:13:31 | `283a801e9bea6f87…` | chk-continuity-plan |
-| E-047 | command-output | `bash tools/checks/control_heartbeats.sh` | 2026-12-26T16:13:31 | `cb8483005f842601…` | chk-control-heartbeats |
-| E-048 | note | `validator` | 2026-12-26T16:13:31 | `89ba7a8e5fa6912d…` | chk-crypto-module-authentication |
-| E-049 | command-output | `bash tools/checks/data_in_use.sh` | 2026-12-26T16:13:31 | `f75247a84fff65ac…` | chk-data-in-use |
-| E-050 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-26T16:13:31 | `41586faf1fcdd503…` | chk-data-provenance-recorded |
-| E-051 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-26T16:13:31 | `a2c2cbe27228a723…` | chk-dependency-scan |
-| E-052 | note | `validator` | 2026-12-26T16:13:31 | `99ffb9a9a2580a79…` | chk-documentation-retention |
-| E-053 | note | `validator` | 2026-12-26T16:13:31 | `86e4af9aeab586df…` | chk-duties-separated |
-| E-054 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-26T16:13:32 | `a92368777bb27542…` | chk-encryption-at-rest |
-| E-055 | note | `validator` | 2026-12-26T16:13:32 | `15de6b41adfd2e28…` | chk-endpoints-managed |
-| E-056 | command-output | `bash tools/checks/environment_separation.sh` | 2026-12-26T16:13:32 | `9dc30964fb564b78…` | chk-environment-separation |
-| E-057 | attestation | `attestations/chk-event-closure-evidence.json` | 2026-12-26T16:13:32 | `a2ce0abdf2af32a5…` | chk-event-closure-evidence |
-| E-058 | note | `validator` | 2026-12-26T16:13:32 | `ca7a562ad481eb62…` | chk-event-reporting-and-evidence |
-| E-059 | command-output | `bash tools/checks/external_users.sh` | 2026-12-26T16:13:32 | `02ff95cb118591c2…` | chk-external-users |
-| E-060 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-26T16:13:32 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
-| E-061 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-26T16:13:32 | `ada0aa0c9ea01e86…` | chk-iac-present |
-| E-062 | command-output | `bash tools/checks/identifiers.sh` | 2026-12-26T16:13:32 | `b88519ca2d84d87c…` | chk-identifiers |
-| E-063 | note | `validator` | 2026-12-26T16:13:32 | `742ff829fe8815bd…` | chk-identity-proofing |
-| E-064 | note | `validator` | 2026-12-26T16:13:32 | `e5a01af56f8db875…` | chk-incident-reporting |
-| E-065 | note | `validator` | 2026-12-26T16:13:32 | `ca840e3ea87ca98a…` | chk-incident-response-plan |
-| E-066 | attestation | `attestations/chk-independent-review.json` | 2026-12-26T16:13:32 | `de216748949b1188…` | chk-independent-review |
-| E-067 | note | `validator` | 2026-12-26T16:13:32 | `cbc4a6227e3af4d4…` | chk-information-classified |
-| E-068 | note | `validator` | 2026-12-26T16:13:32 | `a3d8b4c7b90d9650…` | chk-information-deleted |
-| E-069 | note | `validator` | 2026-12-26T16:13:32 | `93b4bb1456c7c7e5…` | chk-information-exchange |
-| E-070 | command-output | `bash tools/checks/information_flow.sh` | 2026-12-26T16:13:32 | `b6a323becc83fb7e…` | chk-information-flow |
-| E-071 | note | `validator` | 2026-12-26T16:13:32 | `ed365c047e6f8f37…` | chk-information-location |
-| E-072 | command-output | `bash tools/checks/integrity.sh` | 2026-12-26T16:13:32 | `2b90e9d2ff25327a…` | chk-integrity |
-| E-073 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-26T16:13:32 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
-| E-074 | attestation | `attestations/chk-joiners-movers-leavers.json` | 2026-12-26T16:13:32 | `2ab8e207766114b5…` | chk-joiners-movers-leavers |
-| E-075 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-26T16:13:32 | `bd39132f3df26dce…` | chk-least-functionality |
-| E-076 | note | `validator` | 2026-12-26T16:13:32 | `6813dfa29009f0ce…` | chk-legal-requirements |
-| E-077 | command-output | `bash tools/checks/log_protection.sh` | 2026-12-26T16:13:32 | `4dedea55c11298bb…` | chk-log-protection |
-| E-078 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-26T16:13:32 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
-| E-079 | note | `validator` | 2026-12-26T16:13:32 | `a5e72d2665180d7a…` | chk-logging-failure-alerts |
-| E-080 | note | `validator` | 2026-12-26T16:13:32 | `cc3a916eb76a1ae0…` | chk-maintenance-controlled |
-| E-081 | command-output | `bash tools/checks/malicious_code.sh` | 2026-12-26T16:13:32 | `cd0f78999ac850c3…` | chk-malicious-code |
-| E-082 | note | `validator` | 2026-12-26T16:13:32 | `c1de1d72260510c2…` | chk-management-review |
-| E-083 | note | `validator` | 2026-12-26T16:13:32 | `244473b5b16293c7…` | chk-media-and-labelling |
-| E-084 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-26T16:13:33 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
-| E-085 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-26T16:13:33 | `4e644d32626fdcfe…` | chk-mfa-enforced |
-| E-086 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-26T16:13:33 | `6a75291060913038…` | chk-model-registry-versioned |
-| E-087 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-26T16:13:34 | `c890eda2bdd33f26…` | chk-no-secrets-in-repo |
-| E-088 | note | `validator` | 2026-12-26T16:13:34 | `79f8ae5f571500f1…` | chk-personal-information-protected |
-| E-089 | note | `validator` | 2026-12-26T16:13:34 | `d1324fc60de1c126…` | chk-personnel-security |
-| E-090 | note | `validator` | 2026-12-26T16:13:34 | `ab147d4dd5932f18…` | chk-physical-premises |
-| E-091 | note | `validator` | 2026-12-26T16:13:34 | `c27bf7ea4664e65f…` | chk-physical-provider |
-| E-092 | attestation | `attestations/chk-policy-approved.json` | 2026-12-26T16:13:34 | `6d811af3f14cf61f…` | chk-policy-approved |
-| E-093 | command-output | `bash tools/checks/policy_coverage.sh` | 2026-12-26T16:13:34 | `d3d904aa2a9469b2…` | chk-policy-coverage |
-| E-094 | command-output | `bash tools/checks/privileged_accounts.sh` | 2026-12-26T16:13:34 | `03452b5838f1334c…` | chk-privileged-accounts |
-| E-095 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-26T16:13:34 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
-| E-096 | note | `validator` | 2026-12-26T16:13:34 | `43a80eb1628b68bb…` | chk-public-content-reviewed |
-| E-097 | note | `validator` | 2026-12-26T16:13:34 | `e08ed0a9aa65c681…` | chk-records-retention |
-| E-098 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-26T16:13:34 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
-| E-099 | command-output | `bash tools/checks/remote_access.sh` | 2026-12-26T16:13:34 | `acc16d75bd6787be…` | chk-remote-access |
-| E-100 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-26T16:13:34 | `82e0026ce2d94c52…` | chk-restore-test-evidence |
-| E-101 | note | `validator` | 2026-12-26T16:13:34 | `3bc44a930fd758aa…` | chk-risk-assessment |
-| E-102 | note | `validator` | 2026-12-26T16:13:34 | `630bb88be93ba02b…` | chk-secure-development-lifecycle |
-| E-103 | note | `validator` | 2026-12-26T16:13:34 | `6ef785b7b1bcafd8…` | chk-security-architecture |
-| E-104 | command-output | `bash tools/checks/security_event_register.sh` | 2026-12-26T16:13:35 | `2f3f5c53432d0e5f…` | chk-security-event-register |
-| E-105 | command-output | `bash tools/checks/security_plan_complete.sh` | 2026-12-26T16:13:35 | `d727b7142c043ef7…` | chk-security-plan-complete |
-| E-106 | note | `validator` | 2026-12-26T16:13:35 | `a017397b9571d44e…` | chk-security-roles-assigned |
-| E-107 | note | `validator` | 2026-12-26T16:13:35 | `42bd14b1df601512…` | chk-security-settings-attested |
-| E-108 | note | `validator` | 2026-12-26T16:13:35 | `6e9021bed1f3f860…` | chk-security-training |
-| E-109 | command-output | `bash tools/checks/session_controls.sh` | 2026-12-26T16:13:35 | `54cbb4579c63c6c6…` | chk-session-controls |
-| E-110 | command-output | `bash tools/checks/sessions_and_code.sh` | 2026-12-26T16:13:35 | `98fc3c6550f940fa…` | chk-sessions-and-code |
-| E-111 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-26T16:13:35 | `15313be48acc11bc…` | chk-shadow-ai-detection |
-| E-112 | note | `validator` | 2026-12-26T16:13:35 | `5267a5a7fb571375…` | chk-source-and-change-access |
-| E-113 | command-output | `bash tools/checks/spam_protection.sh` | 2026-12-26T16:13:35 | `f238e46ac48d04e7…` | chk-spam-protection |
-| E-114 | note | `validator` | 2026-12-26T16:13:35 | `9508991a5e01cf2e…` | chk-supplier-agreements |
-| E-115 | note | `validator` | 2026-12-26T16:13:35 | `9760c4b2be6455b8…` | chk-supply-chain-risk |
-| E-116 | command-output | `bash tools/checks/supported_components.sh` | 2026-12-26T16:13:35 | `810489099b4b9ea9…` | chk-supported-components |
-| E-117 | command-output | `bash tools/checks/system_documentation.sh` | 2026-12-26T16:13:35 | `942913ce5ef7be2d…` | chk-system-documentation |
-| E-118 | note | `validator` | 2026-12-26T16:13:35 | `6f7681162ae603f4…` | chk-threat-intelligence |
-| E-119 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-26T16:13:35 | `0dcede5f624fb269…` | chk-tls-minimum-version |
+| E-001 | note | `validator` | 2026-12-26T19:10:49 | `75ce638403ddf07c…` | chk-access-agreements |
+| E-002 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-26T19:10:49 | `440fe9e194460fca…` | chk-access-review-recorded |
+| E-003 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-26T19:10:49 | `5223d335b8402bd7…` | chk-ai-acceptable-use |
+| E-004 | note | `validator` | 2026-12-26T19:10:49 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
+| E-005 | note | `validator` | 2026-12-26T19:10:49 | `5c86c380510414b8…` | chk-ai-concern-reporting |
+| E-006 | note | `validator` | 2026-12-26T19:10:49 | `bed5be92dea1075f…` | chk-ai-data-documented |
+| E-007 | note | `validator` | 2026-12-26T19:10:49 | `41a801f66583e290…` | chk-ai-deactivation |
+| E-008 | note | `validator` | 2026-12-26T19:10:49 | `e07add5890db3b34…` | chk-ai-development-process |
+| E-009 | note | `validator` | 2026-12-26T19:10:49 | `912e8c97034f1483…` | chk-ai-evaluation-plan |
+| E-010 | note | `validator` | 2026-12-26T19:10:49 | `854368601b788331…` | chk-ai-evaluation-results |
+| E-011 | note | `validator` | 2026-12-26T19:10:49 | `bdad093c5a42cc00…` | chk-ai-external-reporting |
+| E-012 | note | `validator` | 2026-12-26T19:10:49 | `a209ac9ca65c9c70…` | chk-ai-impact-assessment |
+| E-013 | note | `validator` | 2026-12-26T19:10:49 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
+| E-014 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-26T19:10:50 | `2c4c34432d37d5d1…` | chk-ai-inventory-present |
+| E-015 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-26T19:10:51 | `e33a5b6805621a13…` | chk-ai-keys-not-in-source |
+| E-016 | note | `validator` | 2026-12-26T19:10:51 | `a2c9144bbfd9dd6a…` | chk-ai-monitoring-feedback |
+| E-017 | note | `validator` | 2026-12-26T19:10:51 | `a01d8c2e2c851acf…` | chk-ai-oversight-roles |
+| E-018 | note | `validator` | 2026-12-26T19:10:51 | `9824292f137ccc79…` | chk-ai-policy-reviewed |
+| E-019 | note | `validator` | 2026-12-26T19:10:51 | `c6061e11c6cdc41a…` | chk-ai-risk-treatment |
+| E-020 | note | `validator` | 2026-12-26T19:10:51 | `c8d52fdd20dbb752…` | chk-ai-supplier-terms |
+| E-021 | note | `validator` | 2026-12-26T19:10:51 | `f191d0f88ba370c9…` | chk-ai-third-party-components |
+| E-022 | note | `validator` | 2026-12-26T19:10:51 | `ff853c292c30b775…` | chk-ai-tooling-documented |
+| E-023 | note | `validator` | 2026-12-26T19:10:51 | `12df22eb5eade54d…` | chk-ai-user-information |
+| E-024 | command-output | `bash tools/checks/alternate_sites.sh` | 2026-12-26T19:10:51 | `c9534a60f16db420…` | chk-alternate-sites |
+| E-025 | command-output | `bash tools/checks/application_safety.sh` | 2026-12-26T19:10:51 | `ca76c79e14440799…` | chk-application-safety |
+| E-026 | command-output | `bash tools/checks/assessment_current.sh` | 2026-12-26T19:10:51 | `ec01c494d25bc8f9…` | chk-assessment-current |
+| E-027 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-26T19:10:52 | `32e846a117ac3525…` | chk-audit-logging-configured |
+| E-028 | note | `validator` | 2026-12-26T19:10:52 | `7baff4e6008f9484…` | chk-audit-record-generation |
+| E-029 | note | `validator` | 2026-12-26T19:10:52 | `06f643c7b56b2260…` | chk-audit-reduction |
+| E-030 | note | `validator` | 2026-12-26T19:10:52 | `f8a44012c3737f69…` | chk-audit-testing-protected |
+| E-031 | command-output | `bash tools/checks/auth_hardening.sh` | 2026-12-26T19:10:52 | `0893bbd9f009b277…` | chk-auth-hardening |
+| E-032 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-26T19:10:52 | `661f4e65613793f5…` | chk-authorization-enforced |
+| E-033 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-26T19:10:52 | `f988987932445fbb…` | chk-authorization-enforced |
+| E-034 | note | `validator` | 2026-12-26T19:10:52 | `e4ad10128084c0b7…` | chk-authorization-to-operate |
+| E-035 | command-output | `bash tools/checks/authorized_software.sh` | 2026-12-26T19:10:52 | `aca41887ac6dab3c…` | chk-authorized-software |
+| E-036 | note | `validator` | 2026-12-26T19:10:52 | `78f264b914c1bc68…` | chk-backup-before-moving |
+| E-037 | command-output | `bash tools/checks/boundary_protection.sh` | 2026-12-26T19:10:52 | `a39d8e61761a16c9…` | chk-boundary-protection |
+| E-038 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-26T19:10:52 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
+| E-039 | attestation | `attestations/chk-branch-protection.json` | 2026-12-26T19:10:52 | `36ad8d8e207ff923…` | chk-branch-protection |
+| E-040 | command-output | `bash tools/checks/capacity.sh` | 2026-12-26T19:10:52 | `7f3913e652708801…` | chk-capacity |
+| E-041 | command-output | `bash tools/checks/certificates_dns.sh` | 2026-12-26T19:10:52 | `bfae572b21a87a44…` | chk-certificates-dns |
+| E-042 | note | `validator` | 2026-12-26T19:10:52 | `c9001c72c196e9a7…` | chk-change-impact-analysed |
+| E-043 | note | `validator` | 2026-12-26T19:10:52 | `d70d8d7a0c002ce7…` | chk-cloud-services |
+| E-044 | command-output | `bash tools/checks/code_analysis.sh` | 2026-12-26T19:10:53 | `511d5fc94be759e9…` | chk-code-analysis |
+| E-045 | note | `validator` | 2026-12-26T19:10:53 | `ffd88dc0cfb9e645…` | chk-configuration-plan |
+| E-046 | note | `validator` | 2026-12-26T19:10:53 | `283a801e9bea6f87…` | chk-continuity-plan |
+| E-047 | command-output | `bash tools/checks/control_heartbeats.sh` | 2026-12-26T19:10:53 | `cb8483005f842601…` | chk-control-heartbeats |
+| E-048 | note | `validator` | 2026-12-26T19:10:53 | `89ba7a8e5fa6912d…` | chk-crypto-module-authentication |
+| E-049 | command-output | `bash tools/checks/data_in_use.sh` | 2026-12-26T19:10:53 | `f75247a84fff65ac…` | chk-data-in-use |
+| E-050 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-26T19:10:53 | `41586faf1fcdd503…` | chk-data-provenance-recorded |
+| E-051 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-26T19:10:53 | `a2c2cbe27228a723…` | chk-dependency-scan |
+| E-052 | note | `validator` | 2026-12-26T19:10:53 | `99ffb9a9a2580a79…` | chk-documentation-retention |
+| E-053 | note | `validator` | 2026-12-26T19:10:53 | `86e4af9aeab586df…` | chk-duties-separated |
+| E-054 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-26T19:10:53 | `a92368777bb27542…` | chk-encryption-at-rest |
+| E-055 | note | `validator` | 2026-12-26T19:10:53 | `15de6b41adfd2e28…` | chk-endpoints-managed |
+| E-056 | command-output | `bash tools/checks/environment_separation.sh` | 2026-12-26T19:10:53 | `9dc30964fb564b78…` | chk-environment-separation |
+| E-057 | attestation | `attestations/chk-event-closure-evidence.json` | 2026-12-26T19:10:53 | `a2ce0abdf2af32a5…` | chk-event-closure-evidence |
+| E-058 | note | `validator` | 2026-12-26T19:10:53 | `ca7a562ad481eb62…` | chk-event-reporting-and-evidence |
+| E-059 | command-output | `bash tools/checks/external_users.sh` | 2026-12-26T19:10:53 | `02ff95cb118591c2…` | chk-external-users |
+| E-060 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-26T19:10:54 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
+| E-061 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-26T19:10:54 | `ada0aa0c9ea01e86…` | chk-iac-present |
+| E-062 | command-output | `bash tools/checks/identifiers.sh` | 2026-12-26T19:10:54 | `b88519ca2d84d87c…` | chk-identifiers |
+| E-063 | note | `validator` | 2026-12-26T19:10:54 | `742ff829fe8815bd…` | chk-identity-proofing |
+| E-064 | note | `validator` | 2026-12-26T19:10:54 | `e5a01af56f8db875…` | chk-incident-reporting |
+| E-065 | note | `validator` | 2026-12-26T19:10:54 | `ca840e3ea87ca98a…` | chk-incident-response-plan |
+| E-066 | attestation | `attestations/chk-independent-review.json` | 2026-12-26T19:10:54 | `de216748949b1188…` | chk-independent-review |
+| E-067 | note | `validator` | 2026-12-26T19:10:54 | `cbc4a6227e3af4d4…` | chk-information-classified |
+| E-068 | note | `validator` | 2026-12-26T19:10:54 | `a3d8b4c7b90d9650…` | chk-information-deleted |
+| E-069 | note | `validator` | 2026-12-26T19:10:54 | `93b4bb1456c7c7e5…` | chk-information-exchange |
+| E-070 | command-output | `bash tools/checks/information_flow.sh` | 2026-12-26T19:10:54 | `b6a323becc83fb7e…` | chk-information-flow |
+| E-071 | note | `validator` | 2026-12-26T19:10:54 | `ed365c047e6f8f37…` | chk-information-location |
+| E-072 | command-output | `bash tools/checks/integrity.sh` | 2026-12-26T19:10:54 | `2b90e9d2ff25327a…` | chk-integrity |
+| E-073 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-26T19:10:54 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
+| E-074 | attestation | `attestations/chk-joiners-movers-leavers.json` | 2026-12-26T19:10:54 | `2ab8e207766114b5…` | chk-joiners-movers-leavers |
+| E-075 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-26T19:10:54 | `bd39132f3df26dce…` | chk-least-functionality |
+| E-076 | note | `validator` | 2026-12-26T19:10:54 | `6813dfa29009f0ce…` | chk-legal-requirements |
+| E-077 | command-output | `bash tools/checks/log_protection.sh` | 2026-12-26T19:10:54 | `4dedea55c11298bb…` | chk-log-protection |
+| E-078 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-26T19:10:54 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
+| E-079 | note | `validator` | 2026-12-26T19:10:54 | `a5e72d2665180d7a…` | chk-logging-failure-alerts |
+| E-080 | note | `validator` | 2026-12-26T19:10:54 | `cc3a916eb76a1ae0…` | chk-maintenance-controlled |
+| E-081 | command-output | `bash tools/checks/malicious_code.sh` | 2026-12-26T19:10:54 | `cd0f78999ac850c3…` | chk-malicious-code |
+| E-082 | note | `validator` | 2026-12-26T19:10:54 | `c1de1d72260510c2…` | chk-management-review |
+| E-083 | note | `validator` | 2026-12-26T19:10:54 | `244473b5b16293c7…` | chk-media-and-labelling |
+| E-084 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-26T19:10:55 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
+| E-085 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-26T19:10:55 | `4e644d32626fdcfe…` | chk-mfa-enforced |
+| E-086 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-26T19:10:55 | `6a75291060913038…` | chk-model-registry-versioned |
+| E-087 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-26T19:10:56 | `c890eda2bdd33f26…` | chk-no-secrets-in-repo |
+| E-088 | note | `validator` | 2026-12-26T19:10:56 | `79f8ae5f571500f1…` | chk-personal-information-protected |
+| E-089 | note | `validator` | 2026-12-26T19:10:56 | `d1324fc60de1c126…` | chk-personnel-security |
+| E-090 | note | `validator` | 2026-12-26T19:10:56 | `ab147d4dd5932f18…` | chk-physical-premises |
+| E-091 | note | `validator` | 2026-12-26T19:10:56 | `c27bf7ea4664e65f…` | chk-physical-provider |
+| E-092 | attestation | `attestations/chk-policy-approved.json` | 2026-12-26T19:10:56 | `6d811af3f14cf61f…` | chk-policy-approved |
+| E-093 | command-output | `bash tools/checks/policy_coverage.sh` | 2026-12-26T19:10:57 | `d3d904aa2a9469b2…` | chk-policy-coverage |
+| E-094 | command-output | `bash tools/checks/privileged_accounts.sh` | 2026-12-26T19:10:57 | `03452b5838f1334c…` | chk-privileged-accounts |
+| E-095 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-26T19:10:57 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
+| E-096 | note | `validator` | 2026-12-26T19:10:57 | `43a80eb1628b68bb…` | chk-public-content-reviewed |
+| E-097 | note | `validator` | 2026-12-26T19:10:57 | `e08ed0a9aa65c681…` | chk-records-retention |
+| E-098 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-26T19:10:57 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
+| E-099 | command-output | `bash tools/checks/remote_access.sh` | 2026-12-26T19:10:57 | `acc16d75bd6787be…` | chk-remote-access |
+| E-100 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-26T19:10:57 | `82e0026ce2d94c52…` | chk-restore-test-evidence |
+| E-101 | note | `validator` | 2026-12-26T19:10:57 | `3bc44a930fd758aa…` | chk-risk-assessment |
+| E-102 | note | `validator` | 2026-12-26T19:10:57 | `630bb88be93ba02b…` | chk-secure-development-lifecycle |
+| E-103 | note | `validator` | 2026-12-26T19:10:57 | `6ef785b7b1bcafd8…` | chk-security-architecture |
+| E-104 | command-output | `bash tools/checks/security_event_register.sh` | 2026-12-26T19:10:57 | `2f3f5c53432d0e5f…` | chk-security-event-register |
+| E-105 | command-output | `bash tools/checks/security_plan_complete.sh` | 2026-12-26T19:10:57 | `d727b7142c043ef7…` | chk-security-plan-complete |
+| E-106 | note | `validator` | 2026-12-26T19:10:57 | `a017397b9571d44e…` | chk-security-roles-assigned |
+| E-107 | note | `validator` | 2026-12-26T19:10:57 | `42bd14b1df601512…` | chk-security-settings-attested |
+| E-108 | note | `validator` | 2026-12-26T19:10:57 | `6e9021bed1f3f860…` | chk-security-training |
+| E-109 | command-output | `bash tools/checks/session_controls.sh` | 2026-12-26T19:10:57 | `54cbb4579c63c6c6…` | chk-session-controls |
+| E-110 | command-output | `bash tools/checks/sessions_and_code.sh` | 2026-12-26T19:10:57 | `98fc3c6550f940fa…` | chk-sessions-and-code |
+| E-111 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-26T19:10:57 | `15313be48acc11bc…` | chk-shadow-ai-detection |
+| E-112 | note | `validator` | 2026-12-26T19:10:57 | `5267a5a7fb571375…` | chk-source-and-change-access |
+| E-113 | command-output | `bash tools/checks/spam_protection.sh` | 2026-12-26T19:10:57 | `f238e46ac48d04e7…` | chk-spam-protection |
+| E-114 | note | `validator` | 2026-12-26T19:10:57 | `9508991a5e01cf2e…` | chk-supplier-agreements |
+| E-115 | note | `validator` | 2026-12-26T19:10:57 | `9760c4b2be6455b8…` | chk-supply-chain-risk |
+| E-116 | command-output | `bash tools/checks/supported_components.sh` | 2026-12-26T19:10:58 | `810489099b4b9ea9…` | chk-supported-components |
+| E-117 | command-output | `bash tools/checks/system_documentation.sh` | 2026-12-26T19:10:58 | `942913ce5ef7be2d…` | chk-system-documentation |
+| E-118 | note | `validator` | 2026-12-26T19:10:58 | `6f7681162ae603f4…` | chk-threat-intelligence |
+| E-119 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-26T19:10:58 | `0dcede5f624fb269…` | chk-tls-minimum-version |
 
 ### 6.1 Test detail
 
@@ -1600,9 +1600,9 @@ $ bash "$BASELINE_HOME/tools/checks/ai_inventory_present.sh"  (exit 1)
 FAIL: this system uses AI (a client library, or what discovery found) but tracks no inventory of what
 it runs, for what purpose, and who owns it. Expected ai-inventory.json|yaml or
 ai/inventory.*. Referenced in:
-commit efe29c5 (author): AI agents at work, found by discovery
-commit eb80b9a (author): AI agents at work, found by discovery
-commit 7fe9949 (author): AI agents at work, found by discovery
+commit ef81f58 (author): AI agents at work, found by discovery
+commit e82f8a8 (author): AI agents at work, found by discovery
+commit c85c838 (author): AI agents at work, found by discovery
 ```
 
 **chk-ai-keys-not-in-source** — AI provider credentials are not committed to the repository  
