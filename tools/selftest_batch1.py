@@ -360,7 +360,7 @@ expect("a mapping to a framework not listed", coverage(add_map("pci_dss_4", "1.1
 # Since crosswalk 0.9.0 every counted requirement is mapped, so none carries a plan. with_gap
 # takes 800-171 03.04.11 and 800-53 CM-12 out of BL-CM-05 and plans them for it again, giving the
 # mutations below a genuinely unmapped requirement to work on.
-GAP = {"nist_800_171_r3": "03.04.11", "nist_800_53_r5": "CM-12"}
+GAP = {"nist_800_171_r3": "03.04.11", "nist_800_53_r5": "CM-12"}  # CM-12(1) is taken out with CM-12
 
 
 def with_gap(fn=None):
@@ -369,12 +369,13 @@ def with_gap(fn=None):
         def cw(d):
             c = next(c for c in d["controls"] if c["id"] == "BL-CM-05")
             for fw, rid in GAP.items():
-                c["maps"][fw].remove(rid)
+                c["maps"][fw] = [r for r in c["maps"][fw] if r != rid and not r.startswith(rid + "(")]
 
         def rq(d):
             for fw, rid in GAP.items():
-                next(e for e in d["frameworks"][fw]["requirements"] if e["id"] == rid)["planned"] = {
-                    "control": "BL-CM-05", "kind": "judgment", "action": "extend"}
+                for e in d["frameworks"][fw]["requirements"]:
+                    if e["id"] == rid or e["id"].startswith(rid + "("):
+                        e["planned"] = {"control": "BL-CM-05", "kind": "judgment", "action": "extend"}
         edit("catalog/crosswalk.json", cw)(scratch)
         edit("catalog/requirements.json", rq)(scratch)
         subprocess.run([sys.executable, os.path.join(scratch, "tools", "coverage.py")], capture_output=True)

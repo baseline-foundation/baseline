@@ -3,6 +3,22 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.22.0] — 2026-12-26
+
+**SP 800-53 enhancements.** Protocol 0.5.1 (editorial), crosswalk 0.11.0 and validator 0.17.0.
+
+- **The moderate baseline's control enhancements are counted and mapped.** All 110 enhancements, such as AC-2(1) and SC-7(5), now count alongside the 177 base controls. The 105 that had no Baseline control now have one. SP 800-53 is 287 of 287, and every counted requirement in the seven frameworks is mapped: 713 of 713.
+- **An enhancement applies only where its base control does.** The applicability rules decide it by its base control's rule unless a rule names it: AC-18(1) follows AC-18, which applies where wireless networking is in use. A mapping to an enhancement still also counts for its base control.
+- **How they are evidenced:**
+  - Where the control that covers the base control is a settings control, an existing setting that does what the enhancement asks now serves it. For example, `remote.encrypted` serves AC-17(2), and `network.deny_by_default` serves SC-7(5).
+  - Elsewhere, a new judgment check names the enhancement's elements. There are 27 of them, such as account management automation, least privilege, monitoring automation, backup integrity, continuity planning, acquisition and supply chain.
+  - One control is new: BL-SC-09, connections to outside networks (SC-7(4), (7) and (8)).
+  - There are now 84 controls and 151 checks: 44 deterministic and 107 judgment. Four controls that had only scripted checks are now mixed: BL-IA-01, BL-IA-02, BL-CM-03 and BL-RA-01.
+- **Protocol 0.5.1, editorial.** §3.10 described the requirements list as "the moderate baseline's base controls, plus SOC 2's optional categories". It now says what the list counts: the moderate baseline's controls and their enhancements, and every SOC 2 criterion. The rule itself is unchanged.
+- **Proposals, not reviewed mappings.** An AI agent drafted these mappings, and they are published for review in `catalog/crosswalk-0.11.0-notes.md`.
+- **Self-test gates 18 and 19** now take an enhancement's mappings out with its base control when they open a gap. Gate 19 has a new mutation: an enhancement that no longer follows its base control's rule must be caught.
+- **The pricing page** showed crosswalk 0.6.0. It now shows the current versions.
+
 ## [0.21.0] — 2026-12-26
 
 **All of SOC 2.** Crosswalk 0.10.0 and validator 0.17.0. Protocol 0.5.0 is unchanged.

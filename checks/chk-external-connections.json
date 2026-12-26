@@ -1,0 +1,14 @@
+{
+  "id": "chk-external-connections",
+  "title": "Each external connection has a managed interface and traffic policy, split tunneling is prevented, and named traffic goes through authenticated proxies",
+  "kind": "judgment",
+  "controls": [
+    "BL-SC-09"
+  ],
+  "question": "Does each external telecommunications service reach the system through its own managed interface, with a traffic flow policy, the confidentiality and integrity of what it carries protected, and exceptions documented, reviewed and removed when no longer needed; are remote devices prevented from splitting traffic between the system and other networks; and is the traffic the organization names routed through authenticated proxy servers at managed interfaces?",
+  "evidence": {
+    "expect": "The list of external connections with their managed interfaces and traffic flow policies, the exception reviews, the remote-device split tunneling configuration, and the proxy configuration.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-external-connections.json"
+}

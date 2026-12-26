@@ -101,13 +101,18 @@ def evaluate(expr, values: dict):
 
 
 def rule_for(fw: str, rid: str, rules: list[dict]):
-    """The most specific rule matching a requirement id: exact beats prefix, longer prefix wins."""
+    """The most specific rule matching a requirement id: exact beats prefix, longer prefix wins. An SP
+    800-53 control enhancement, such as AC-18(1), follows its base control's own rule (AC-18) unless a
+    rule names the enhancement itself: it applies only where its base control does."""
     best, best_key = None, None
+    base = rid.split("(")[0] if fw == "nist_800_53_r5" and "(" in rid else None
     for r in rules:
         if r.get("framework") != fw:
             continue
         for pat in r.get("ids") or []:
             if pat == rid:
+                key = (3, len(pat))
+            elif base and pat == base:
                 key = (2, len(pat))
             elif pat.endswith("*") and rid.startswith(pat[:-1]):
                 key = (1, len(pat))
@@ -231,7 +236,8 @@ def mapping(crosswalk: dict, req: dict) -> dict[str, dict[str, list[str]]]:
                 t = aliases.get(ref, ref)
                 if t not in ids:
                     continue
-                m.setdefault(coverage.unit(fw, t), []).append(c["id"])
+                for u in coverage.units(fw, t):
+                    m.setdefault(u, []).append(c["id"])
         out[fw] = {k: sorted(set(v)) for k, v in m.items()}
     return out
 

@@ -273,6 +273,11 @@
       "responsible_role": "maintainer",
       "status": "planned"
     },
+    "BL-SC-09": {
+      "statement": "Not yet evidenced. The system has no external telecommunications services of its own: its traffic is carried by GitHub and the hosting provider, through their managed interfaces, and no remote device tunnels into it. That, and that no proxy routing is required, is not yet recorded for chk-external-connections.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
     "BL-IA-05": {
       "statement": "Planned. Nobody from outside the Foundation signs in to the system: the site is static and contributions arrive as pull requests under GitHub's own sign-in. No security settings record exists yet.",
       "responsible_role": "maintainer",

@@ -1,0 +1,14 @@
+{
+  "id": "chk-social-media-rules",
+  "title": "The rules of behavior cover social media and outside sites",
+  "kind": "judgment",
+  "controls": [
+    "BL-PS-01"
+  ],
+  "question": "Do the rules of behavior restrict the use of social media, social networking sites and outside sites or applications: what organizational information may be posted on public sites, and the use of organization-provided identifiers and authenticators to create accounts on outside sites?",
+  "evidence": {
+    "expect": "The rules of behavior, with the section on social media and outside sites, and their acceptance records.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-social-media-rules.json"
+}

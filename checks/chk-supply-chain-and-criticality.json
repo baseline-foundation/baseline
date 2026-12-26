@@ -1,0 +1,14 @@
+{
+  "id": "chk-supply-chain-and-criticality",
+  "title": "Supply chain risks are assessed, and critical components are identified",
+  "kind": "judgment",
+  "controls": [
+    "BL-RA-02"
+  ],
+  "question": "Are the supply chain risks of the system's components and services assessed, and the assessment updated when they change; and is a criticality analysis done to identify the system's critical components and functions, with developers involved where they build them?",
+  "evidence": {
+    "expect": "The supply chain risk assessment and the criticality analysis, with their update history.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-supply-chain-and-criticality.json"
+}

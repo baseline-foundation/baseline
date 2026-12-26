@@ -1,0 +1,14 @@
+{
+  "id": "chk-baseline-configuration-maintained",
+  "title": "The baseline configuration is kept current by automation, previous versions are kept, and devices for high-risk areas are configured specially",
+  "kind": "judgment",
+  "controls": [
+    "BL-CM-01"
+  ],
+  "question": "Is the baseline configuration kept complete, accurate and current with automated support; are previous versions kept so a rollback is possible; and are devices taken to high-risk areas (for example on travel) issued with a configuration set for that, and checked or reset when they return?",
+  "evidence": {
+    "expect": "The automation that maintains the baseline, the retained previous configurations, and the procedure and records for high-risk travel devices.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-baseline-configuration-maintained.json"
+}

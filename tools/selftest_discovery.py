@@ -82,7 +82,12 @@ _gcw = json.load(open(os.path.join(GAP_HOME, "catalog", "crosswalk.json")))
 _grq = json.load(open(os.path.join(GAP_HOME, "catalog", "requirements.json")))
 for (_fw, _rid), _ctl in GAPS.items():
     _c = next(c for c in _gcw["controls"] if c["id"] == _ctl)
-    _c["maps"][_fw].remove(_rid)
+    # its enhancements too: a mapping to AT-2(2) also covers AT-2
+    _gone = [r for r in _c["maps"][_fw] if r.startswith(_rid + "(")]
+    _c["maps"][_fw] = [r for r in _c["maps"][_fw] if r != _rid and r not in _gone]
+    for _e in _grq["frameworks"][_fw]["requirements"]:  # the enhancements taken out are planned for it again
+        if _e["id"] in _gone:
+            _e["planned"] = {"control": _ctl, "kind": "judgment", "action": "extend"}
     if not _c["maps"][_fw]:
         del _c["maps"][_fw]
     _e = next(e for e in _grq["frameworks"][_fw]["requirements"] if e["id"] == _rid)
@@ -92,6 +97,7 @@ for (_fw, _rid), _ctl in GAPS.items():
 # no control yet.
 _c = next(c for c in _gcw["controls"] if c["id"] == "BL-CA-01")
 _c["maps"]["nist_800_53_r5"].remove("AU-5")
+assert not any(r.startswith("AU-5(") for c in _gcw["controls"] for r in c["maps"].get("nist_800_53_r5", []))
 next(e for e in _grq["frameworks"]["nist_800_53_r5"]["requirements"] if e["id"] == "AU-5")["planned"] = {
     "control": "BL-CA-01", "kind": "judgment", "action": "extend"}
 json.dump(_gcw, open(os.path.join(GAP_HOME, "catalog", "crosswalk.json"), "w"))
@@ -352,7 +358,7 @@ ok("an applicable requirement with no control names its planned control", r["sta
    and r.get("planned", {}).get("control"))
 ok("a fact whose answer changes nothing is not asked (containers)", not any(q["fact"] == "containers" for q in res["questions"]))
 every = all(len({x["id"] for x in f["detail"]}) == len(f["detail"]) == f["evaluated"] for f in res["frameworks"].values())
-ok("every requirement is listed exactly once", every and sum(f["evaluated"] for f in res["frameworks"].values()) == 603)
+ok("every requirement is listed exactly once", every and sum(f["evaluated"] for f in res["frameworks"].values()) == 713)
 ok("the counts add up", all(f["checked"] + f["no_check_yet"] + f["not_applicable"] + f["question"] == f["evaluated"]
                             and f["applicable"] == f["checked"] + f["no_check_yet"] for f in res["frameworks"].values()))
 ov = {"requirement_overrides": [{"framework": "nist_800_53_r5", "id": "AU-5", "applies": False,
@@ -658,7 +664,11 @@ MUTATIONS = [
     ("an unknown fact counts as false", "applicability.py", "        return values.get(expr)\n",
      "        return bool(values.get(expr))\n",
      lambda m: next(x for x in dec(m)["frameworks"]["nist_800_53_r5"]["detail"] if x["id"] == "PE-3")["state"] == "question"),
-    ("an exact id no longer beats a prefix", "applicability.py", "key = (2, len(pat))", "key = (0, len(pat))",
+    ("an enhancement no longer follows its base control's rule", "applicability.py", "elif base and pat == base:",
+     "elif False:",
+     lambda m: m.rule_for("nist_800_53_r5", "AC-18(1)", m.load_catalogs(m.ROOT)["applicability"]["rules"])[0]["when"]
+     == "network.wireless"),
+    ("an exact id no longer beats a prefix", "applicability.py", "key = (3, len(pat))", "key = (0, len(pat))",
      lambda m: m.rule_for("nist_800_53_r5", "PE-17", m.load_catalogs(m.ROOT)["applicability"]["rules"])[0]["when"] == "people.remote_work"),
     ("an undecided requirement passes the catalog check", "applicability.py",
      'problems.append(f"{fw} {e[\'id\']}: no applicability rule matches it")', "pass",

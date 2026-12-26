@@ -1,0 +1,14 @@
+{
+  "id": "chk-wireless-and-device-encryption",
+  "title": "Wireless access is authenticated and encrypted or turned off, and mobile devices are fully encrypted",
+  "kind": "judgment",
+  "controls": [
+    "BL-MP-02"
+  ],
+  "question": "Is wireless access protected by authentication of users and devices and by encryption; are wireless networking capabilities embedded in components disabled where they are not intended for use; and is the information on mobile devices protected by full-device or container encryption?",
+  "evidence": {
+    "expect": "The wireless configuration, the list of components with wireless turned off, and the mobile device encryption policy and its enforcement.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-wireless-and-device-encryption.json"
+}

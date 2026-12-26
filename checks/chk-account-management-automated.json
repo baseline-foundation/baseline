@@ -1,0 +1,14 @@
+{
+  "id": "chk-account-management-automated",
+  "title": "Account management is automated, and accounts are disabled when they should be",
+  "kind": "judgment",
+  "controls": [
+    "BL-AC-01"
+  ],
+  "question": "Are accounts managed with automated support; are temporary and emergency accounts removed or disabled automatically after a set time; are accounts disabled when they expire, are no longer associated with a user or function, break policy, or go unused for a set time; are account creation, change, enabling, disabling and removal audited automatically; are users logged out after a set time of inactivity or when expected; and are the accounts of people found to pose significant risk disabled promptly?",
+  "evidence": {
+    "expect": "The account management tooling and its settings (expiry of temporary and emergency accounts, inactivity disabling, logout), its audit records, and the procedure for disabling high-risk accounts.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-account-management-automated.json"
+}

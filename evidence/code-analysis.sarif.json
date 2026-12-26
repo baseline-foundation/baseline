@@ -10,6 +10,10 @@
      "informationUri": "https://bandit.readthedocs.io/",
      "rules": [
       {
+       "id": "B101",
+       "name": "assert_used"
+      },
+      {
        "id": "B103",
        "name": "set_bad_file_permissions"
       },
@@ -51,8 +55,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-26T18:04:12Z",
-     "endTimeUtc": "2026-12-26T18:04:14Z"
+     "startTimeUtc": "2026-12-26T18:26:21Z",
+     "endTimeUtc": "2026-12-26T18:26:24Z"
     }
    ],
    "results": [
@@ -620,7 +624,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1336
+         "startLine": 1339
         }
        }
       }
@@ -649,7 +653,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1336
+         "startLine": 1339
         }
        }
       }
@@ -678,7 +682,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1345
+         "startLine": 1348
         }
        }
       }
@@ -707,7 +711,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1345
+         "startLine": 1348
         }
        }
       }
@@ -2505,7 +2509,7 @@
          "uri": "tools/selftest_batch1.py"
         },
         "region": {
-         "startLine": 380
+         "startLine": 381
         }
        }
       }
@@ -3595,6 +3599,28 @@
      ]
     },
     {
+     "ruleId": "B101",
+     "level": "note",
+     "message": {
+      "text": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_discovery.py"
+        },
+        "region": {
+         "startLine": 100
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "d77ec820c3c2adad56a8e0c39e94fd04"
+     }
+    },
+    {
      "ruleId": "B603",
      "level": "note",
      "message": {
@@ -3607,7 +3633,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 396
+         "startLine": 402
         }
        }
       }
@@ -3636,7 +3662,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 396
+         "startLine": 402
         }
        }
       }
@@ -3665,7 +3691,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 442
+         "startLine": 448
         }
        }
       }
@@ -3694,7 +3720,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 442
+         "startLine": 448
         }
        }
       }
@@ -3723,7 +3749,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 454
+         "startLine": 460
         }
        }
       }
@@ -3752,7 +3778,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 454
+         "startLine": 460
         }
        }
       }
@@ -3781,7 +3807,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 462
+         "startLine": 468
         }
        }
       }
@@ -3810,7 +3836,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 462
+         "startLine": 468
         }
        }
       }
@@ -3839,7 +3865,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 491
+         "startLine": 497
         }
        }
       }
@@ -3868,7 +3894,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 508
+         "startLine": 514
         }
        }
       }
@@ -3897,7 +3923,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 508
+         "startLine": 514
         }
        }
       }
@@ -3926,7 +3952,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 546
+         "startLine": 552
         }
        }
       }
@@ -3955,7 +3981,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 557
+         "startLine": 563
         }
        }
       }
@@ -3984,7 +4010,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 571
+         "startLine": 577
         }
        }
       }
@@ -4013,7 +4039,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 578
+         "startLine": 584
         }
        }
       }
@@ -4042,7 +4068,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 587
+         "startLine": 593
         }
        }
       }
@@ -4071,7 +4097,7 @@
          "uri": "tools/selftest_discovery.py"
         },
         "region": {
-         "startLine": 598
+         "startLine": 604
         }
        }
       }
@@ -7361,8 +7387,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-26T18:04:14Z",
-     "endTimeUtc": "2026-12-26T18:04:15Z"
+     "startTimeUtc": "2026-12-26T18:26:24Z",
+     "endTimeUtc": "2026-12-26T18:26:26Z"
     }
    ],
    "results": [

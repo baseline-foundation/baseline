@@ -1,0 +1,14 @@
+{
+  "id": "chk-incident-handling-integration",
+  "title": "Incident handling is automated, coordinated with related plans, and receives integrity violations",
+  "kind": "judgment",
+  "controls": [
+    "BL-IR-01"
+  ],
+  "question": "Is incident response testing coordinated with the plans it depends on; is incident handling supported by automated mechanisms; and are detected unauthorized changes to software, firmware and information fed into the incident response process?",
+  "evidence": {
+    "expect": "Incident response test records showing coordination, the incident handling tooling, and how integrity alerts reach incident response.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-incident-handling-integration.json"
+}

@@ -1177,6 +1177,7 @@ def main():
     # exception. (An enhancement such as IA-2(1) follows its base control's decision.)
     ruled_out = {std: {d["id"]: d.get("why", "") for d in f.get("detail", []) if d.get("state") == "not-applicable"}
                  for std, f in (applicability_out.get("frameworks") or {}).items()}
+    decided_ids = {std: {d["id"] for d in f.get("detail", [])} for std, f in (applicability_out.get("frameworks") or {}).items()}
     try:
         _aliases = {std: spec.get("aliases") or {} for std, spec in _cat["requirements"]["frameworks"].items()}
     except Exception:  # noqa: BLE001 - no catalog, no aliases: nothing is ruled out through one
@@ -1184,10 +1185,12 @@ def main():
 
     def _requirement(std, ref):
         """The requirement applicability decides for a crosswalk reference: a HIPAA standard named by
-        its paragraph resolves through the catalog's aliases, and an SP 800-53 enhancement follows its
-        base control."""
+        its paragraph resolves through the catalog's aliases, and an SP 800-53 enhancement the rules do
+        not decide itself follows its base control."""
         ref = _aliases.get(std, {}).get(ref, ref)
-        return ref.split("(")[0] if std == "nist_800_53_r5" else ref
+        if std == "nist_800_53_r5" and ref not in ruled_out.get(std, {}) and ref not in decided_ids.get(std, set()):
+            return ref.split("(")[0]
+        return ref
 
     def _ruled_out(std, ref):
         return _requirement(std, ref) in ruled_out.get(std, {})
@@ -1414,8 +1417,8 @@ def render_applicability(ap) -> list[str]:
              "test it is declared not applicable; *no check yet* when it applies and no control tests it yet; *not "
              "applicable* when a rule shows it cannot apply, with the reason below; and *waiting on a question* when "
              "it turns on something only a person can say. For SP 800-53 the requirements decided are the moderate "
-             "baseline's base controls; for every framework, those `catalog/requirements.json` counts, plus SOC 2's "
-             "optional categories. Discovery reads the repository only: what it cannot see there, such as resources "
+             "baseline's controls and their enhancements; for every framework, those `catalog/requirements.json` "
+             "counts, SOC 2's optional categories included. Discovery reads the repository only: what it cannot see there, such as resources "
              "made by hand in a cloud console, it asks about or misses, so check §4a.1.\n")
     L.append("| Framework | Applies to this system | Checked | Scoped out | No check yet | Not applicable | Waiting on a question |")
     L.append("|---|---|---|---|---|---|---|")

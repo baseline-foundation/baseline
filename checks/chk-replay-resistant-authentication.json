@@ -1,0 +1,14 @@
+{
+  "id": "chk-replay-resistant-authentication",
+  "title": "Authentication resists replay, and PIV credentials are accepted where required",
+  "kind": "judgment",
+  "controls": [
+    "BL-IA-01"
+  ],
+  "question": "Is authentication to privileged and non-privileged accounts resistant to replay (for example one-time codes, challenge-response or phishing-resistant keys); and, where the system must accept them, are Personal Identity Verification credentials, including those of other federal agencies, accepted and verified, with only approved PIV products used?",
+  "evidence": {
+    "expect": "The authentication mechanisms and why they resist replay, and, where PIV applies, how PIV credentials are accepted and which approved products are used.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-replay-resistant-authentication.json"
+}

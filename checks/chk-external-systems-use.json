@@ -1,0 +1,14 @@
+{
+  "id": "chk-external-systems-use",
+  "title": "Use of outside systems and portable storage is limited, and outside services' functions, ports and protocols are known",
+  "kind": "judgment",
+  "controls": [
+    "BL-SR-01"
+  ],
+  "question": "Are people allowed to use outside systems to reach or handle the organization's information only after the outside system's controls are verified or an agreement is in place; is the use of portable storage devices on outside systems restricted; and do the providers of outside services identify the functions, ports, protocols and other services they need?",
+  "evidence": {
+    "expect": "The rules for using outside systems and portable storage, the verifications or agreements behind each allowed use, and the providers' statements of functions, ports and protocols.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-external-systems-use.json"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "chk-continuity-plan-depth",
+  "title": "The continuity plan is coordinated, identifies critical assets, and covers alternate sites and telecommunications",
+  "kind": "judgment",
+  "controls": [
+    "BL-CP-02"
+  ],
+  "question": "Is the continuity plan developed and tested in coordination with the plans it depends on (incident response, recovery, supplier and facility plans); does it plan to resume essential functions within a set time and identify the critical assets that support them; are problems reaching alternate storage and processing sites in a wide-area disruption identified, with actions planned; do agreements give priority of service at the alternate processing site and from telecommunications providers; and are single points of failure in telecommunications avoided?",
+  "evidence": {
+    "expect": "The continuity plan and its coordination records, the critical asset list, the alternate-site accessibility analysis, and the priority-of-service agreements.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-continuity-plan-depth.json"
+}

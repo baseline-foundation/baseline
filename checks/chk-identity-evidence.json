@@ -1,0 +1,14 @@
+{
+  "id": "chk-identity-evidence",
+  "title": "Identity evidence is required, validated and confirmed, and each person's status is identified",
+  "kind": "judgment",
+  "controls": [
+    "BL-AC-01"
+  ],
+  "question": "Before an account is given, is evidence of identity required, and is that evidence validated and verified; is the person's address confirmed by sending a registration code or notice to it; and is each person's status (for example contractor or employee) identified in how they are named or recorded?",
+  "evidence": {
+    "expect": "The identity-proofing procedure with the evidence it requires and how it is validated, records of address confirmation, and how each person's status is recorded.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-identity-evidence.json"
+}
