@@ -25,8 +25,15 @@ done <<< "$tracked"
 # Artifacts a policy engine loads at runtime. Their presence is structural evidence:
 # the file exists because something evaluates it.
 policy=$(printf '%s' "$files" | grep -iE \
-  '\.rego$|(^|/)casbin[^/]*\.(conf|csv)$|(^|/)model\.conf$|(^|/)cerbos/.*\.ya?ml$|(^|/)policies?/.*\.(ya?ml|json|rego)$|(^|/)authz/.*\.(ya?ml|json)$' \
+  '\.rego$|\.cedar$|(^|/)casbin[^/]*\.(conf|csv)$|(^|/)model\.conf$|(^|/)cerbos/.*\.ya?ml$' \
   || true)
+# A YAML or JSON file under policies/ or authz/ counts only when a policy engine's own format is in it (Cerbos,
+# Cedar's JSON form, Casbin): any configuration file used to pass just by living in a folder called policies.
+maybe=$(printf '%s' "$files" | grep -iE '(^|/)(policies?|authz)/.*\.(ya?ml|json)$' || true)
+if [ -n "$maybe" ]; then
+  engine=$(baseline_search "$maybe" -rIlE '(resourcePolicy|principalPolicy|derivedRoles|exportVariables|api\.cerbos\.dev|"effect"[[:space:]]*:[[:space:]]*"(permit|forbid)"|policy_definition|request_definition)') || engine=""
+  [ -n "$engine" ] && policy=$(printf '%s\n%s\n' "$policy" "$engine" | awk 'NF' | sort -u)
+fi
 
 if [ -n "$policy" ]; then
   # The result rests on the policy files existing; the denial rules are listed for the

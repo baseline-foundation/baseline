@@ -644,6 +644,17 @@ cases = [
     ("model_registry_versioned", {**AI_APP, **REGISTRY}, 0, 2, INCON),
     ("prompts_version_controlled", AI_APP, 1, 2, INCON),
     ("audit_logging_configured", {"logging/café audit.yaml": "fields: [actor, action, timestamp]\n"}, 0, 2, INCON),
+    # 0.25.0: false passes the independent review reproduced, each now decided correctly.
+    ("encryption_at_rest", {"infra/a b.tf": 'resource "aws_s3_bucket" "logs" {\n  kms_key_id = "k"\n}\n'
+                            'resource "aws_db_instance" "patients" {\n  engine = "postgres"\n}\n'}, 1, 2, INCON),
+    ("least_functionality", {"infra/s g.tf": 'resource "aws_security_group" "g" {\n  ingress {\n    from_port = 22\n'
+                             '    to_port = 22\n    cidr_blocks = ["0.0.0.0/0"] # temporary\n  }\n}\n'}, 1, 2, INCON),
+    ("least_functionality", {"infra/w eb.tf": 'resource "aws_security_group" "w" {\n  ingress {\n    from_port = 443\n'
+                             '    to_port = 443\n    cidr_blocks = ["0.0.0.0/0"]\n  }\n}\n'}, 0, 2, INCON),
+    ("audit_logging_configured", {"CHANGELOG.md": "actor action timestamp\n"}, 1, 1, "no logging or audit configuration"),
+    ("audit_logging_configured", {"logging/a.yaml": "actor: x\n", "logging/b.yaml": "action at timestamp\n"}, 1, 2, INCON),
+    ("authorization_enforced", {"policies/settings.yaml": "name: x\nrules: []\n"}, 2, 2, INCON),
+    ("data_provenance_recorded", {"constraints.txt": "x<2\n"}, 2, 2, INCON),
 ]
 problems = []
 def run(check, files, path=None, remove=()):

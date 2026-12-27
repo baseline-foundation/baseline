@@ -141,13 +141,33 @@ baseline_drop_toolkit_copies() {
 
 baseline_uses_ai() {
   local files="$1" hits=""
-  local names='openai|anthropic|cohere|mistralai|huggingface_hub|transformers|langchain|llama[-_]index|google-generativeai|@google/generative-ai|@ai-sdk'
+  # The names come from discovery's own list (catalog/discovery.json, ai.in_product), so a check and discovery
+  # cannot disagree about which libraries are AI. A few names that are also ordinary words are left out.
+  local names
+  names=$(python3 -I - "${BASELINE_HOME}/catalog/discovery.json" <<'PY'
+import json, re, sys
+GENERIC = {"ai", "together", "replicate", "instructor", "guidance", "OpenAI", "jax"}
+d = json.load(open(sys.argv[1], encoding="utf-8"))
+f = next(x for x in d["facts"] if x["id"] == "ai.in_product")
+out = []
+for det in (f.get("detect") or []) + (f.get("hints") or []):
+    if det.get("kind") != "dependency":
+        continue
+    for n in det["names"]:
+        if n in GENERIC:
+            continue
+        out.append(re.escape(n).replace("\\*", "[A-Za-z0-9_.-]*").replace("\\-", "-").replace("\\@", "@").replace("\\/", "/"))
+out += ["sklearn", "google\\.genai"]  # import names that differ from the package names
+print("|".join(sorted(set(out))))
+PY
+) || return 2
+  [ -n "$names" ] || return 2
 
   # 1. Declared as a dependency.
   local manifests
   manifests=$(printf '%s\n' "$files" | grep -E '(^|/)(package\.json|requirements[^/]*\.txt|pyproject\.toml|Pipfile|go\.mod|Gemfile|pom\.xml|build\.gradle(\.kts)?|composer\.json|Cargo\.toml)$' || true)
   if [ -n "$manifests" ]; then
-    hits=$(baseline_search "$manifests" -rIlEi "$names") || return 2
+    hits=$(baseline_search "$manifests" -rIlEi "(^|[^A-Za-z0-9_.-])($names)([^A-Za-z0-9_-]|$)") || return 2
   fi
 
   # 2. Imported, required, or constructed in source. Each import form is matched as code writes it,
@@ -166,6 +186,11 @@ new[[:space:]]+(OpenAI|Anthropic)\(|\
 (OpenAI|Anthropic|AsyncOpenAI|AsyncAnthropic)\(|\
 boto3\.client\([\"']bedrock|\
 aiplatform\.|azure\.ai\.(inference|openai)") || return 2
+
+  # 3. A model file is tracked: the system loads a model, whatever library it uses.
+  local models
+  models=$(printf '%s\n' "$files" | grep -iE '\.(onnx|gguf|safetensors|pt|pth|tflite|mlmodel|keras)$' | sed -n '1,5p' || true)
+  code=$(printf '%s\n%s\n' "$code" "$models")
 
   # awk and sed read all their input, so nothing here can be stopped by SIGPIPE.
   printf '%s\n%s\n' "$hits" "$code" | awk 'NF' | sort -u | sed -n '1,5p'

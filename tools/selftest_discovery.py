@@ -132,6 +132,10 @@ cases = [
     ("psycopg2-binary is a data store", {"requirements.txt": "psycopg2-binary>=2.9\n"}, "data.store", True),
     ("Flask_Login matches flask-login (names normalized)", {"requirements.txt": "Flask_Login==0.6\n"}, "auth.users", True),
     ("a commented-out openai is not AI", {"requirements.txt": "# openai==1.0\nrequests\n"}, "ai.in_product", None),
+    ("an ONNX model file is AI in the product", {"models/m.onnx": "x"}, "ai.in_product", True),
+    ("a model file too large to read still counts by its name", {"models/big.gguf": "x" * (2 * 1024 * 1024 + 10)},
+     "ai.in_product", True),
+    ("a pickle file alone is only a hint, so the question is asked", {"data/m.pkl": "x"}, "ai.in_product", None),
     ("anthropic in pyproject dependencies", {"pyproject.toml": '[project]\nname="x"\ndependencies=["anthropic>=0.30"]\n'}, "ai.in_product", True),
     ("poetry dependencies are read", {"pyproject.toml": '[tool.poetry.dependencies]\npython="^3.11"\nfastapi="*"\n'}, "web.endpoint", True),
     ("gin in a go.mod require block", {"go.mod": "module x\n\nrequire (\n\tgithub.com/gin-gonic/gin v1.9.1\n)\n"}, "web.endpoint", True),
@@ -698,7 +702,11 @@ def dec(m, scope=None, d=None, **kw):
     return m.decide(m.discover.discover(d or empty, s, c["discovery"], toolkit_root=m.ROOT), c, s, **kw)
 
 
+big_model = repo({"models/big.gguf": "x" * (2 * 1024 * 1024 + 10)})
 MUTATIONS = [
+    ("a large model file's name is not read", "discover.py", "for p in self.files.paths + self.files.large_paths:",
+     "for p in self.files.paths:",
+     lambda m: held(m, big_model, {}, lambda p: p["facts"]["ai.in_product"]["value"] is True)),
     ("discovery follows symbolic links", "discover.py", "if os.path.islink(full):", "if False:",
      lambda m: held(m, sym, {}, lambda p: p["facts"]["iac.present"]["value"] is None)),
     ("discovery copies the matched line", "discover.py", 'hits.append({"path": p, "line": i})',

@@ -142,6 +142,7 @@ class Files:
             except OSError:
                 pass
         self.paths = []
+        self.large_paths = []  # too large to read, but their names still count: a model file is usually large
         for p in sorted(paths):
             if len(self.paths) >= MAX_FILES:
                 self.skipped["over_limit"] += 1
@@ -175,6 +176,7 @@ class Files:
                 continue
             if st.st_size > MAX_BYTES:
                 self.skipped["large"] += 1
+                self.large_paths.append(p)
                 continue
             if p.rsplit("/", 1)[-1] in SELF_NAMES:
                 try:
@@ -462,7 +464,7 @@ class Detector:
         kind = det["kind"]
         hits: list[dict] = []
         if kind == "path":
-            for p in self.files.paths:
+            for p in self.files.paths + self.files.large_paths:
                 if path_matches(p, det["patterns"]):
                     hits.append({"path": p})
         elif kind == "content":

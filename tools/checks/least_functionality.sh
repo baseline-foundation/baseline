@@ -17,12 +17,21 @@ if [ -z "$iac" ]; then
   exit 2
 fi
 
-open=$(baseline_search "$iac" -rInE '(0\.0\.0\.0/0|"::/0"|::/0)') || baseline_search_failed
-open=$(printf '%s\n' "$open" | grep -viE '(egress|outbound|#|//)' | awk 'NF' || true)
+# Each world-open rule is read with its own ports, and a trailing comment does not hide it
+# (tools/checks/infra_scan.py). Public HTTP and HTTPS (ports 80 and 443) are a web endpoint's purpose, not
+# excess functionality; any other world-open port fails.
+command -v python3 >/dev/null 2>&1 || { echo "INCONCLUSIVE: python3 not on PATH"; exit 2; }
+rows=$(printf '%s\n' "$iac" | tr '\n' '\0' | xargs -0 python3 -I "${BASELINE_HOME}/tools/checks/infra_scan.py" ingress) \
+  || { echo "INCONCLUSIVE: the infrastructure declarations could not be read"; exit 2; }
+open=$(printf '%s\n' "$rows" | grep -E '^OPEN ' || true)
+unknown=$(printf '%s\n' "$rows" | grep -E '^UNKNOWN ' || true)
+web=$(printf '%s\n' "$rows" | grep -E '^WEB ' || true)
 mgmt=$(baseline_search "$iac" -rInE '^[[:space:]]*EXPOSE[[:space:]]+(22|23|3389|5432|3306|6379|27017|9200)\b') || baseline_search_failed
 
 fail=0
 if [ -n "$open" ]; then echo "FAIL: world-open ingress declared:"; echo "$open" | head -10; fail=1; fi
 if [ -n "$mgmt" ]; then echo "FAIL: management or datastore port exposed in an image:"; echo "$mgmt" | head -10; fail=1; fi
 [ "$fail" -eq 1 ] && exit 1
-echo "PASS: no world-open ingress and no management port exposed across $(echo "$iac" | wc -l | tr -d ' ') tracked declaration(s)"
+if [ -n "$unknown" ]; then echo "INCONCLUSIVE: these declarations could not be read:"; echo "$unknown" | head -10; exit 2; fi
+[ -n "$web" ] && { echo "World-open web ports (80 and 443 only), which are allowed:"; printf '%s\n' "$web" | head -5; }
+echo "PASS: no world-open ingress beyond web ports and no management port exposed across $(echo "$iac" | wc -l | tr -d ' ') tracked declaration(s)"

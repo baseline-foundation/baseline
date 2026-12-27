@@ -638,6 +638,20 @@
             "**/*.tf"
           ],
           "regex": "(bedrock-runtime|bedrock-agent-runtime|sagemaker-runtime|api\\.anthropic\\.com|api\\.openai\\.com|generativelanguage\\.googleapis\\.com|openai\\.azure\\.com|aws_bedrock_\\w+|AWS::Bedrock::|anthropic\\.claude-|aws_sagemaker_endpoint)"
+        },
+        {
+          "id": "model-file",
+          "kind": "path",
+          "patterns": [
+            "**/*.onnx",
+            "**/*.gguf",
+            "**/*.safetensors",
+            "**/*.pt",
+            "**/*.pth",
+            "**/*.tflite",
+            "**/*.mlmodel",
+            "**/*.keras"
+          ]
         }
       ],
       "hints": [
@@ -652,6 +666,16 @@
             "xgboost",
             "lightgbm",
             "jax"
+          ]
+        },
+        {
+          "id": "serialized-model",
+          "kind": "path",
+          "patterns": [
+            "**/*.joblib",
+            "**/*.pkl",
+            "**/*.pickle",
+            "**/*.h5"
           ]
         }
       ]
