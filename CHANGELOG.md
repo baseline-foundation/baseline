@@ -13,7 +13,7 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
   - how it is met and tested, and the result;
   - what the rule asks. An addressable specification not yet implemented must be assessed, and either implemented or its reason documented, with an equivalent measure where reasonable and appropriate (45 CFR 164.306(d)(3)).
 
-  A standard reads no better than its required specifications that apply, because it is met only with them (164.306(c)). A required specification scoped out here counts as not assessed, and one waiting on a decision is named on the standard's row. Evidence recorded against a standard by its paragraph, such as 164.308(a)(3), is shown on the standard's row. A second sheet lists the findings as conditions not met, as input to the organization's own risk analysis. The catalog now records each HIPAA entry's type: 22 standards, 21 required and 22 addressable specifications. HHS's January 2025 proposal to remove the addressable category is not final, so the matrix follows the rule in force.
+  A standard reads no better than its required specifications that apply, because it is met only with them (164.306(c)). A requirement scoped out here, the standard or a required specification, counts as not assessed. A required specification waiting on a decision is named on the standard's row, and a standard whose own controls pass then reads "Decision needed", not implemented. Evidence recorded against a standard by its paragraph, such as 164.308(a)(3), is shown on the standard's row. A second sheet lists the findings as conditions not met, as input to the organization's own risk analysis. The catalog now records each HIPAA entry's type: 22 standards, 21 required and 22 addressable specifications. HHS's January 2025 proposal to remove the addressable category is not final, so the matrix follows the rule in force.
 - **`--auditor-output nist_800_53` and `nist_800_171`: a system security plan summary and POA&M** for the SP 800-53 moderate baseline (enhancements included) and for SP 800-171 Rev. 3. Each requirement shows whether it applies, the stated implementation status, the controls that meet it and who is responsible, how it was tested and the result, and its POA&M items. There is no SPRS score: DoD scores SP 800-171 Rev. 2, which its contracts still require, and Baseline assesses Rev. 3.
 - **`--auditor-output nist_ai_rmf`: an AI RMF current profile** for its 72 subcategories.
 - **The stated status** covers every status a statement can give: implemented, alternative implementation, partially implemented, planned and not applicable. Each row shows the worst among its controls. A requirement with no Baseline control yet reads "not stated", never "planned". The POA&M's weakness column says what is not met.
@@ -31,10 +31,11 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
   - a record whose statements give every status;
   - a standard whose own controls pass, over required specifications scoped out or waiting on a decision;
   - rows with no Baseline control yet;
+  - a finding that cites a HIPAA paragraph, as the crosswalk maps do;
   - the hostile record and the independent tier;
   - refusals for each output.
 
-  It now has 96 cases and catches 81 of 81 mutations. A mutation can now be aimed at one function, where several outputs share a line.
+  It now has 98 cases and catches 85 of 85 mutations. A mutation can now be aimed at one function, where several outputs share a line.
 - **Examples** of all four are published as Markdown and as readable pages. The coverage page lists each framework's output.
 
 ## [0.23.0] — 2026-12-27

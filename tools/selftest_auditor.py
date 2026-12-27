@@ -721,12 +721,16 @@ def _gate_rollup(rows):
         specs = [x for x in rows if parent and x["id"] != e["id"] and x["id"].startswith(parent)
                  and _gate_kind(x["id"]) == "Required" and x["applies"] in ("Yes", "Decision needed")]
         lv = {x["id"]: "no-check-defined" if x["level"] == "scoped-out" else x["level"] for x in specs}
-        if e["level"] in SEV:
-            worse = [x["id"] for x in specs if lv[x["id"]] in SEV and SEV.index(lv[x["id"]]) < SEV.index(e["level"])]
+        own = "no-check-defined" if e["level"] == "scoped-out" else e["level"]
+        worse = []
+        if own in SEV:
+            worse = [x["id"] for x in specs if lv[x["id"]] in SEV and SEV.index(lv[x["id"]]) < SEV.index(own)]
             if worse:
                 w = min((lv[i] for i in worse), key=SEV.index)
                 e.update(result=MATRIX_START[w], through=worse)
         e["waiting"] = [x["id"] for x in specs if x["level"] == "question"]
+        if e["waiting"] and not worse and e["level"] == "satisfied":
+            e["result"] = "Decision needed: its own controls pass"
 
 
 def _rollup_ok(text, w):
@@ -948,10 +952,18 @@ _hd = {x["id"]: x for x in rollup["applicability"]["frameworks"]["hipaa_security
 _ok_ctl = next(c for c in _hd["164.316(a)"]["controls"] if c["status"] == "satisfied")
 _hd["164.308(a)(7)(i)"]["controls"] = [dict(_ok_ctl)]
 _hd["164.308(a)(7)(ii)(B)"].update(state="question", controls=[])
+_hd["164.308(b)(1)"]["controls"] = [dict(_ok_ctl)]  # passes, over a required specification not yet decided
+_hd["164.308(b)(3)"].update(state="question", controls=[])
+_na_ctl = next(c["id"] for c in rollup["controls"] if c.get("status_detail") == "not-applicable")
+_hd["164.312(a)(1)"].update(state="scoped-out", controls=[{"id": _na_ctl, "status": "not-applicable"}])
+_alias_f = {**json.loads(json.dumps(rollup["findings"][0])), "id": "F-900",
+            "affects": {"hipaa_security_rule": ["164.308(a)(3)"]}}  # cites the paragraph, as control maps do
+rollup["findings"].append(_alias_f)
 for _f in rollup["findings"]:
     _a = _f.get("affects", {})
     if "hipaa_security_rule" in _a:
-        _a["hipaa_security_rule"] = [i for i in _a["hipaa_security_rule"] if i not in ("164.308(a)(7)(i)", "164.308(a)(7)(ii)(B)")]
+        _a["hipaa_security_rule"] = [i for i in _a["hipaa_security_rule"] if i not in (
+            "164.308(a)(7)(i)", "164.308(a)(7)(ii)(B)", "164.308(b)(1)", "164.308(b)(3)", "164.312(a)(1)")]
 POS_MATRIX = [(hipaa_on, "hipaa"), (rollup, "hipaa"), (stated_mix, "nist_800_53"), (none_yet, "nist_800_53")]
 for out_ in MATRIX:
     issues = verify_matrix(A, ART, out_)
@@ -968,6 +980,12 @@ _r7 = next(r for r in A.hipaa_rows(rollup) if r["id"] == "164.308(a)(7)(i)")
 ok("...and a standard whose controls pass reads no better than a required specification scoped out or undecided",
    not issues and not _r7["result"].startswith("Implemented") and "164.308(a)(7)(ii)(A)" in _r7["result"]
    and "waiting on a decision: 164.308(a)(7)(ii)(B)" in _r7["result"], "; ".join(issues[:4]) or _r7["result"])
+_rr = {r["id"]: r for r in A.hipaa_rows(rollup)}
+ok("...where a standard that passes over an undecided specification needs a decision, a scoped-out standard still "
+   "names its failing specification, and a finding citing a paragraph shows on its section",
+   _rr["164.308(b)(1)"]["result"].startswith("Decision needed") and "through its required" in _rr["164.312(a)(1)"]["result"]
+   and "F-900" in _rr["164.308(a)(3)(i)"]["findings"],
+   f'{_rr["164.308(b)(1)"]["result"]} / {_rr["164.312(a)(1)"]["result"]} / {_rr["164.308(a)(3)(i)"]["findings"]}')
 ok("...and rows with no control yet read as not stated, never as planned",
    not issues and all(r["stated"].startswith("Not stated") for r in A.nist_rows(none_yet, "nist_800_53_r5")
                       if r["result_detail"] == "no-check-defined"), "; ".join(issues[:4]))
@@ -1055,6 +1073,16 @@ def _failed_no_finding(r, std):
 
 
 _mx_ref.append(("nist_800_53", lambda r: _failed_no_finding(r, "nist_800_53_r5")))
+
+
+def _moderate_undecided(r):
+    """A finding on a moderate control the record's applicability leaves out: refused, never skipped."""
+    d = r["applicability"]["frameworks"]["nist_800_53_r5"]["detail"]
+    d[:] = [x for x in d if x["id"] != "AC-2"]
+    r["findings"][0]["affects"]["nist_800_53_r5"] = ["AC-2"]
+
+
+_mx_ref.append(("nist_800_53", _moderate_undecided))
 _mx_ref.append(("nist_800_171", lambda r: next(c for c in r["checks"] if c["status"] == "pass").update(status="skipped")))
 MATRIX_REFUSE = [(o, soc2_record(fn)) for o, fn in _mx_ref]
 for o, rec in MATRIX_REFUSE:
@@ -1108,6 +1136,13 @@ def mutate(src, old, new):
         return src[:a] + src[a:b].replace(old, new) + src[b:]
     return src.replace(old, new) if src.count(old) == 1 else None
 MUTATIONS = [
+    ("a HIPAA finding citing a paragraph is not resolved", '@hipaa_rows@            target = aliases.get(rid, rid)', '            target = rid'),
+    ("every SP 800-53 finding off the record reads as outside moderate",
+     '    return e is not None and not e.get("moderate") and not e.get("withdrawn")', '    return True'),
+    ("a scoped-out standard ignores its specifications",
+     '        own = "no-check-defined" if r["result_detail"] == "scoped-out" else r["result_detail"]', '        own = r["result_detail"]'),
+    ("a passing standard over an undecided specification reads implemented",
+     '                r.update(result="Decision needed: its own controls pass",', '                r.update(result=r["result"],'),
     ("the SOC 2 matrix does not refuse a contradictory state", '@soc2_rows@        if why_not:\n            raise ValueError(why_not)',
      '        if False:\n            raise ValueError(why_not)'),
     ("the HIPAA matrix does not refuse a contradictory state", '@hipaa_rows@        if why_not:\n            raise ValueError(why_not)',

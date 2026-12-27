@@ -895,8 +895,9 @@ def hipaa_rows(artifact: dict) -> list[dict]:
         if r["kind"] != "standard" or r["applies"] != "Yes":
             continue
         specs = hipaa_required_specs(r["id"], rows)
-        own = r["result_detail"]
-        # A required specification nobody tests here (scoped out, or no control yet) is at best not assessed.
+        # A requirement nobody tests here (scoped out, or no control yet) is at best not assessed: that holds for
+        # the standard's own reading and for each required specification under it.
+        own = "no-check-defined" if r["result_detail"] == "scoped-out" else r["result_detail"]
         level = {x["id"]: ("no-check-defined" if x["result_detail"] == "scoped-out" else x["result_detail"])
                  for x in specs}
         worse = [x for x in specs if level[x["id"]] in SEVERITY and own in SEVERITY
@@ -907,6 +908,9 @@ def hipaa_rows(artifact: dict) -> list[dict]:
             r.update(result=HIPAA_RESULT[w] + f" (through its required specifications: {', '.join(x['id'] for x in worse)})",
                      result_detail=w, asks=HIPAA_ASKS["standard"] + " Its required specifications are part of it.")
         if waiting:
+            if r["result_detail"] == "satisfied":  # its own controls pass, but the standard is not met until they are decided
+                r.update(result="Decision needed: its own controls pass",
+                         asks=HIPAA_ASKS["standard"] + " Its required specifications are part of it.")
             r["result"] += f" (required specifications waiting on a decision: {', '.join(waiting)})"
     return rows
 
