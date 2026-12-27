@@ -119,7 +119,7 @@
       "status": "planned"
     },
     "BL-RA-02": {
-      "statement": "Not yet evidenced. The system's published information is public, and the system is categorized low in the scope file. The one confidential commitment is SECURITY.md's promise to keep vulnerability reports private until a fix is published; the reports arrive by email, in a mailbox outside this boundary. No written risk assessment or risk register exists yet for chk-risk-assessment, the classification is not yet recorded for chk-information-classified, and how the reports are identified and protected while they are kept is not yet recorded for chk-confidential-information-identified.",
+      "statement": "Not yet evidenced. The system's published information is public, and the system is categorized low in the scope file. The one confidential commitment is SECURITY.md's promise to keep vulnerability reports private until a fix is published. Reports made as private GitHub security advisories are held in this repository; reports by email go to a mailbox outside this boundary. No written risk assessment or risk register exists yet for chk-risk-assessment, the classification is not yet recorded for chk-information-classified, and how the reports are identified and protected while they are kept is not yet recorded for chk-confidential-information-identified.",
       "responsible_role": "maintainer",
       "status": "planned"
     },
@@ -270,6 +270,11 @@
     },
     "BL-CM-04": {
       "statement": "Planned. The toolkit uses only the Python standard library and named, pinned tools in CI; an approved-software list for the maintainer's computer and a licence record are not yet kept. No security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-PT-01": {
+      "statement": "Not yet evidenced. The only personal information the system holds is the GitHub identity of whoever reports a vulnerability as a private security advisory. GitHub shows the advisory only to the reporter and the maintainer, and it is used only to handle that report. How it is protected, how long it is kept and how it is disposed of are not yet recorded for chk-personal-information-protected and chk-personal-information-lifecycle.",
       "responsible_role": "maintainer",
       "status": "planned"
     },
@@ -459,7 +464,7 @@
     "service.availability_commitment": {"value": false, "reason": "No uptime or service level has been promised to anyone.", "answered_by": "maintainer"},
     "data.confidential": {"value": true, "reason": "SECURITY.md commits to keeping vulnerability reports private until a fix is published.", "answered_by": "maintainer"},
     "network.wireless": {"value": false, "reason": "The Foundation runs no network; the maintainer's home network is not the Foundation's.", "answered_by": "maintainer"},
-    "data.personal": {"value": false, "reason": "The site collects nothing about visitors; vulnerability reports arrive by email in a mailbox outside this boundary.", "answered_by": "maintainer"},
+    "data.personal": {"value": true, "reason": "A vulnerability report made as a private GitHub security advisory is held in this repository with the reporter's GitHub identity; reports by email go to a mailbox outside this boundary. The site collects nothing about visitors.", "answered_by": "maintainer"},
     "development.outsourced": {"value": false, "reason": "Only the maintainer, and AI agents working under his approvals, write the code.", "answered_by": "maintainer"},
     "email.org_operated": {"value": true, "reason": "security@thebaselinefoundation.org is a hosted mailbox in the Foundation's domain.", "answered_by": "maintainer"}
   },
@@ -471,10 +476,9 @@
     "BL-AI-08": "An AI incident scenario presumes an AI system that could have one. BL-IR-01 covers incident response for the system that does exist.",
     "BL-AI-10": "No training or fine-tuning data exists. Nothing in the boundary trains, tunes or embeds anything.",
     "BL-PI-01": "The system processes nothing on anyone else's behalf: it publishes the Foundation's own specification, catalog and tools, and makes no processing commitment for a SOC 2 report to cover (fact processing.for_others).",
-    "BL-PT-02": "The system collects no personal information, so there is nothing to give notice of or ask consent for (facts data.personal and privacy.commitments).",
-    "BL-PT-03": "The system holds no personal information that anyone could ask to see or correct (facts data.personal and privacy.commitments).",
-    "BL-PT-04": "The system holds no personal information to disclose, and so none to breach (facts data.personal and privacy.commitments).",
-    "BL-PT-01": "The system holds no personal information: the site collects nothing about visitors, and vulnerability reports arrive by email in a mailbox outside this boundary (fact data.personal). The Foundation has made no privacy commitments for a SOC 2 report to cover (fact privacy.commitments).",
+    "BL-PT-02": "The Foundation has made no privacy commitments for a SOC 2 report to cover (fact privacy.commitments), so the privacy criteria this control maps do not apply. The only personal information the system holds is a reporter's GitHub identity on a private security advisory, which the reporter gives in making the report.",
+    "BL-PT-03": "The Foundation has made no privacy commitments for a SOC 2 report to cover (fact privacy.commitments), so the privacy criteria this control maps do not apply. A reporter can see and edit their own private security advisory on GitHub.",
+    "BL-PT-04": "The Foundation has made no privacy commitments for a SOC 2 report to cover (fact privacy.commitments), so the privacy criteria this control maps do not apply. A reporter's identity on a private security advisory is not disclosed: the advisory stays private until the reporter and the maintainer agree to publish it.",
     "BL-CM-03": "The boundary excludes the hosting account the site is served from, and that account is where this control's subject lives: the services running on the server and the ports it listens on are administered by the hosting provider, not by this project. What is inside the boundary \u2014 static files with no server-side execution and tooling with no third-party runtime dependency \u2014 has no service surface to reduce. Note what this exclusion does not claim: that the server is minimally configured. Nobody here can see that, and saying so would be asserting something we cannot check."
   },
   "deviations": {},
