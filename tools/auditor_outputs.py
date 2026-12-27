@@ -799,6 +799,14 @@ def _contradiction(rid: str, state: str, listed: list) -> str:
     return ""
 
 
+def hipaa_required_specs(sid: str, rows: list[dict]) -> list[dict]:
+    """The required implementation specifications that apply under a standard: those whose section number
+    continues the standard's (164.308(a)(1)(ii)(A) under 164.308(a)(1)(i); 164.316(b)(2)(i) under 164.316(b)(1))."""
+    parent = sid[:-3] if sid.endswith(("(1)", "(i)")) else None
+    return [x for x in rows if parent and x["id"] != sid and x["id"].startswith(parent)
+            and x["kind"] == "required" and x["applies"] in ("Yes", "Decision needed")]
+
+
 def hipaa_rows(artifact: dict) -> list[dict]:
     """One row per Security Rule standard and implementation specification the record decides, in order.
     Each row says whether it is a standard or a required or addressable specification, whether it applies,
@@ -886,16 +894,20 @@ def hipaa_rows(artifact: dict) -> list[dict]:
     for r in rows:
         if r["kind"] != "standard" or r["applies"] != "Yes":
             continue
-        parent = r["id"][:-3] if r["id"].endswith(("(1)", "(i)")) else None
-        specs = [x for x in rows if parent and x["id"] != r["id"] and x["id"].startswith(parent)
-                 and x["kind"] == "required" and x["applies"] == "Yes"]
+        specs = hipaa_required_specs(r["id"], rows)
         own = r["result_detail"]
-        worse = [x for x in specs if x["result_detail"] in SEVERITY and own in SEVERITY
-                 and SEVERITY.index(x["result_detail"]) < SEVERITY.index(own)]
+        # A required specification nobody tests here (scoped out, or no control yet) is at best not assessed.
+        level = {x["id"]: ("no-check-defined" if x["result_detail"] == "scoped-out" else x["result_detail"])
+                 for x in specs}
+        worse = [x for x in specs if level[x["id"]] in SEVERITY and own in SEVERITY
+                 and SEVERITY.index(level[x["id"]]) < SEVERITY.index(own)]
+        waiting = [x["id"] for x in specs if x["result_detail"] == "question"]
         if worse:
-            w = worst([x["result_detail"] for x in worse])
+            w = worst([level[x["id"]] for x in worse])
             r.update(result=HIPAA_RESULT[w] + f" (through its required specifications: {', '.join(x['id'] for x in worse)})",
                      result_detail=w, asks=HIPAA_ASKS["standard"] + " Its required specifications are part of it.")
+        if waiting:
+            r["result"] += f" (required specifications waiting on a decision: {', '.join(waiting)})"
     return rows
 
 
