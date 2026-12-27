@@ -5,7 +5,7 @@
   "nist_800_53_r5": {
    "name": "NIST SP 800-53 Rev. 5",
    "source": "NIST OSCAL content, usnistgov/oscal-content@f0de6d8d8c05 (catalog and moderate baseline)",
-   "counted": "base controls in the moderate baseline; a mapping to an enhancement counts for its control",
+   "counted": "controls and control enhancements in the moderate baseline; a mapping to an enhancement also counts for its base control",
    "requirements": [
     {
      "id": "AC-1",

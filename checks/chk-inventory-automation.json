@@ -1,0 +1,14 @@
+{
+  "id": "chk-inventory-automation",
+  "title": "The inventory is updated as components change, and unauthorized components and information locations are found automatically",
+  "kind": "judgment",
+  "controls": [
+    "BL-CM-05"
+  ],
+  "question": "Is the component inventory updated as part of installing, removing and updating components; are unauthorized hardware, software and firmware detected automatically at a set frequency, with someone told or the component disabled; and are automated tools used to find where the organization's information is, so it is protected wherever it lives?",
+  "evidence": {
+    "expect": "The inventory update procedure, the automated discovery tooling and its findings, and the tooling used to locate information.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-inventory-automation.json"
+}

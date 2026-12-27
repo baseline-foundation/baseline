@@ -1,0 +1,14 @@
+{
+  "id": "chk-maintenance-tools-inspected",
+  "title": "Maintenance tools and media are inspected, and equipment with organizational information is not removed without approval",
+  "kind": "judgment",
+  "controls": [
+    "BL-MA-01"
+  ],
+  "question": "Are maintenance tools brought in by maintenance staff inspected for improper or unauthorized changes; is media holding diagnostic or test programs checked for malicious code before use; and is maintenance equipment able to hold organizational information prevented from leaving unless it is verified to hold none, sanitized, kept, or its removal approved?",
+  "evidence": {
+    "expect": "The maintenance tool inspection procedure and records, and the approvals for removing maintenance equipment.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-maintenance-tools-inspected.json"
+}

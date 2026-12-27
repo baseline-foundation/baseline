@@ -1,0 +1,14 @@
+{
+  "id": "chk-awareness-insider-social",
+  "title": "Training covers insider threat and social engineering",
+  "kind": "judgment",
+  "controls": [
+    "BL-AT-01"
+  ],
+  "question": "Does literacy training teach people to recognize and report potential indicators of insider threat, and to recognize and report social engineering and social mining?",
+  "evidence": {
+    "expect": "The training content on insider threat and social engineering, and attendance records.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-awareness-insider-social.json"
+}

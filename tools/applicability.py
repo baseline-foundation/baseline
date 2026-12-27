@@ -101,13 +101,18 @@ def evaluate(expr, values: dict):
 
 
 def rule_for(fw: str, rid: str, rules: list[dict]):
-    """The most specific rule matching a requirement id: exact beats prefix, longer prefix wins."""
+    """The most specific rule matching a requirement id: exact beats prefix, longer prefix wins. An SP
+    800-53 control enhancement, such as AC-18(1), follows its base control's own rule (AC-18) unless a
+    rule names the enhancement itself (AC-18(3) has its own)."""
     best, best_key = None, None
+    base = rid.split("(")[0] if fw == "nist_800_53_r5" and "(" in rid else None
     for r in rules:
         if r.get("framework") != fw:
             continue
         for pat in r.get("ids") or []:
             if pat == rid:
+                key = (3, len(pat))
+            elif base and pat == base:
                 key = (2, len(pat))
             elif pat.endswith("*") and rid.startswith(pat[:-1]):
                 key = (1, len(pat))
@@ -225,14 +230,19 @@ def mapping(crosswalk: dict, req: dict) -> dict[str, dict[str, list[str]]]:
     for fw, spec in req["frameworks"].items():
         aliases = spec.get("aliases") or {}
         ids = {e["id"] for e in spec["requirements"]}
-        m: dict[str, list[str]] = {}
+        direct: dict[str, list[str]] = {}
+        via: dict[str, list[str]] = {}
         for c in crosswalk.get("controls", []):
             for ref in (c.get("maps") or {}).get(fw, []):
                 t = aliases.get(ref, ref)
                 if t not in ids:
                     continue
-                m.setdefault(coverage.unit(fw, t), []).append(c["id"])
-        out[fw] = {k: sorted(set(v)) for k, v in m.items()}
+                for u in coverage.units(fw, t):
+                    (direct if u == t else via).setdefault(u, []).append(c["id"])
+        # A base control is tested by the controls that map it; only where none does is it tested
+        # through the controls that map its enhancements (IA-2 through IA-2(1)). Crediting it with
+        # every enhancement's control would let an unrelated control keep it "checked".
+        out[fw] = {k: sorted(set(direct.get(k) or via.get(k) or [])) for k in set(direct) | set(via)}
     return out
 
 
@@ -306,6 +316,19 @@ def decide(profile: dict, cat: dict, scope: dict | None = None, control_status: 
             if e.get("optional_category"):
                 row["optional"] = True
             ov = overrides.get((fw, e["id"]))
+            base = e["id"].split("(")[0] if fw == "nist_800_53_r5" and "(" in e["id"] else None
+            base_ov = overrides.get((fw, base)) if base else None
+            own_rule = base is not None and any(e["id"] in (r.get("ids") or []) for r in rules
+                                                if r.get("framework") == fw)
+            if own_rule:
+                base_ov = None  # it is decided by its own rule, not by its base control (AC-18(3))
+            if ov is None and base_ov is not None and base_ov["applies"] is False:
+                # An enhancement applies only where its base control does: a person's ruling that the
+                # base does not apply rules out its enhancements too, with the same reason.
+                ov = dict(base_ov, reason=f"{base} does not apply: {base_ov['reason']}")
+            elif ov is not None and ov["applies"] is True and base_ov is not None and base_ov["applies"] is False:
+                problems.append(f"requirement_overrides: {fw} {e['id']} is said to apply, but its base control {base} "
+                                f"is said not to; an enhancement applies only where its base control does")
             if ov is not None:
                 row["override"] = {"from": applies, "reason": ov["reason"]}
                 # The result is the person's, not the facts': no fact is credited with it.

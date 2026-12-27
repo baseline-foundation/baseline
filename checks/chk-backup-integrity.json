@@ -1,0 +1,14 @@
+{
+  "id": "chk-backup-integrity",
+  "title": "Backups are tested for integrity, encrypted, and transactions can be recovered",
+  "kind": "judgment",
+  "controls": [
+    "BL-CP-01"
+  ],
+  "question": "Are backups tested on a set cadence to verify the media are reliable and the information intact; are backups protected by encryption against unauthorized disclosure and change; and can transactions be recovered when the system is restored, for systems that process transactions?",
+  "evidence": {
+    "expect": "Backup test records, the backup encryption configuration, and the transaction recovery procedure and test.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-backup-integrity.json"
+}

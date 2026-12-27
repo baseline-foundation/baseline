@@ -126,6 +126,19 @@
   {
    "framework": "nist_800_53_r5",
    "ids": [
+    "AC-18(3)"
+   ],
+   "when": {
+    "any": [
+     "endpoints.devices",
+     "hardware.org_managed"
+    ]
+   },
+   "why": "the organization manages no devices or hardware whose built-in wireless could be turned on"
+  },
+  {
+   "framework": "nist_800_53_r5",
+   "ids": [
     "AC-19",
     "SC-15"
    ],

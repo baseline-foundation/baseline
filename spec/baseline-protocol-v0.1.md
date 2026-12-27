@@ -1,6 +1,6 @@
 # The Baseline Protocol
 
-**Version 0.5.0 · 2026-12-25 · Status: draft for public comment**
+**Version 0.5.1 · 2026-12-26 · Status: draft for public comment**
 Published by the Baseline Foundation · <https://thebaselinefoundation.org>
 Licensed CC BY 4.0. Implementations are not required to be licensed to anyone.
 
@@ -132,7 +132,8 @@ of the work is still a decision, and stating the limit is what keeps it honest.
 3.10 **What applies to the system.** Before reporting results, an implementation MUST work
 out which requirements in each mapped framework apply to the system, from facts about what
 the system uses. The requirements decided are those the published requirements list counts
-(for SP 800-53, the moderate baseline's base controls), plus SOC 2's optional categories.
+(for SP 800-53, the moderate baseline's controls and their enhancements; for SOC 2, every
+criterion, its optional categories included).
 
 - A fact is *detected* in the system itself, *answered* by a person in the scope file with a
   written reason, or *derived* from other facts. Otherwise it is *unknown*. An unknown fact
@@ -412,7 +413,7 @@ denotes Attested; the two-check mark denotes Certified.
 
 ## 9. Conformance
 
-An implementation conforms to Protocol 0.5.0 when it:
+An implementation conforms to Protocol 0.5.1 when it:
 
 1. resolves controls from a published catalog and states the crosswalk version used;
 2. distinguishes deterministic from judgment checks, and never converts one to the other;

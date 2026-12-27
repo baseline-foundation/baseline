@@ -1,7 +1,7 @@
 {
   "schema": "https://thebaselinefoundation.org/schema/crosswalk.schema.json",
-  "crosswalk_version": "0.10.0",
-  "protocol_version": "0.5.0",
+  "crosswalk_version": "0.11.0",
+  "protocol_version": "0.5.1",
   "generated": "2026-12-26",
   "license": "CC-BY-4.0",
   "status": "seed",
@@ -34,7 +34,17 @@
           "AC-2",
           "PS-4",
           "PS-5",
-          "IA-12"
+          "IA-12",
+          "AC-2(1)",
+          "AC-2(2)",
+          "AC-2(3)",
+          "AC-2(4)",
+          "AC-2(5)",
+          "AC-2(13)",
+          "IA-12(2)",
+          "IA-12(3)",
+          "IA-12(5)",
+          "IA-4(4)"
         ],
         "nist_800_171_r3": [
           "03.01.01",
@@ -62,7 +72,9 @@
       "checks": [
         "chk-access-review-recorded",
         "chk-joiners-movers-leavers",
-        "chk-identity-proofing"
+        "chk-identity-proofing",
+        "chk-account-management-automated",
+        "chk-identity-evidence"
       ]
     },
     {
@@ -73,7 +85,13 @@
       "maps": {
         "nist_800_53_r5": [
           "AC-3",
-          "AC-6"
+          "AC-6",
+          "AC-6(1)",
+          "AC-6(2)",
+          "AC-6(5)",
+          "AC-6(7)",
+          "AC-6(9)",
+          "AC-6(10)"
         ],
         "nist_800_171_r3": [
           "03.01.02",
@@ -93,18 +111,27 @@
         ]
       },
       "checks": [
-        "chk-authorization-enforced"
+        "chk-authorization-enforced",
+        "chk-least-privilege-depth"
       ]
     },
     {
       "id": "BL-IA-01",
       "title": "Multi-factor authentication for privileged and remote access",
-      "intent": "Privileged and externally reachable access paths require more than one factor.",
-      "verifiability": "deterministic",
+      "intent": "Privileged and externally reachable access paths require more than one factor. Authentication resists replay; outside authenticators are accepted only at the required assurance level and through defined federation profiles; password authentication meets current rules; and public-key authentication is validated.",
+      "verifiability": "mixed",
       "maps": {
         "nist_800_53_r5": [
           "IA-2(1)",
-          "IA-2(2)"
+          "IA-2(2)",
+          "IA-2(8)",
+          "IA-2(12)",
+          "IA-8(1)",
+          "SA-4(10)",
+          "IA-8(2)",
+          "IA-8(4)",
+          "IA-5(1)",
+          "IA-5(2)"
         ],
         "nist_800_171_r3": [
           "03.05.03"
@@ -120,7 +147,11 @@
         ]
       },
       "checks": [
-        "chk-mfa-enforced"
+        "chk-mfa-enforced",
+        "chk-replay-resistant-authentication",
+        "chk-pki-authentication",
+        "chk-external-authenticators",
+        "chk-password-authentication"
       ]
     },
     {
@@ -161,7 +192,8 @@
         "nist_800_53_r5": [
           "AU-2",
           "AU-3",
-          "AU-12"
+          "AU-12",
+          "AU-3(1)"
         ],
         "nist_800_171_r3": [
           "03.03.01",
@@ -180,7 +212,8 @@
       },
       "checks": [
         "chk-audit-logging-configured",
-        "chk-audit-record-generation"
+        "chk-audit-record-generation",
+        "chk-audit-additional-content"
       ]
     },
     {
@@ -192,7 +225,13 @@
         "nist_800_53_r5": [
           "AU-6",
           "SI-4",
-          "AU-7"
+          "AU-7",
+          "AU-6(1)",
+          "AU-6(3)",
+          "AU-7(1)",
+          "SI-4(2)",
+          "SI-4(4)",
+          "SI-4(5)"
         ],
         "nist_800_171_r3": [
           "03.03.05",
@@ -213,7 +252,8 @@
       },
       "checks": [
         "chk-log-review-cadence",
-        "chk-audit-reduction"
+        "chk-audit-reduction",
+        "chk-monitoring-automation"
       ]
     },
     {
@@ -224,7 +264,9 @@
       "maps": {
         "nist_800_53_r5": [
           "CA-7",
-          "AU-5"
+          "AU-5",
+          "CA-7(1)",
+          "CA-7(4)"
         ],
         "nist_800_171_r3": [
           "03.12.03",
@@ -239,7 +281,8 @@
       },
       "checks": [
         "chk-control-heartbeats",
-        "chk-logging-failure-alerts"
+        "chk-logging-failure-alerts",
+        "chk-continuous-monitoring-independence"
       ]
     },
     {
@@ -282,7 +325,10 @@
         "nist_800_53_r5": [
           "CM-2",
           "CM-6",
-          "CM-9"
+          "CM-9",
+          "CM-2(2)",
+          "CM-2(3)",
+          "CM-2(7)"
         ],
         "nist_800_171_r3": [
           "03.04.01",
@@ -300,7 +346,8 @@
       },
       "checks": [
         "chk-iac-present",
-        "chk-configuration-plan"
+        "chk-configuration-plan",
+        "chk-baseline-configuration-maintained"
       ]
     },
     {
@@ -314,7 +361,10 @@
           "SA-11",
           "CM-5",
           "SA-10",
-          "CM-4"
+          "CM-4",
+          "CM-3(2)",
+          "CM-3(4)",
+          "CM-4(2)"
         ],
         "nist_800_171_r3": [
           "03.04.03",
@@ -336,17 +386,21 @@
       "checks": [
         "chk-branch-protection",
         "chk-source-and-change-access",
-        "chk-change-impact-analysed"
+        "chk-change-impact-analysed",
+        "chk-change-testing-representation"
       ]
     },
     {
       "id": "BL-CM-03",
       "title": "Least functionality — unused services and ports are off",
       "intent": "Only the services the system needs are exposed.",
-      "verifiability": "deterministic",
+      "verifiability": "mixed",
       "maps": {
         "nist_800_53_r5": [
-          "CM-7"
+          "CM-7",
+          "CM-7(1)",
+          "CM-7(2)",
+          "CM-7(5)"
         ],
         "nist_800_171_r3": [
           "03.04.06"
@@ -363,7 +417,8 @@
         ]
       },
       "checks": [
-        "chk-least-functionality"
+        "chk-least-functionality",
+        "chk-software-allowlist"
       ]
     },
     {
@@ -432,11 +487,14 @@
       "id": "BL-RA-01",
       "title": "Dependencies are scanned and known vulnerabilities are tracked",
       "intent": "Third-party components are inventoried and checked against vulnerability data.",
-      "verifiability": "deterministic",
+      "verifiability": "mixed",
       "maps": {
         "nist_800_53_r5": [
           "RA-5",
-          "SR-3"
+          "SR-3",
+          "RA-5(2)",
+          "RA-5(5)",
+          "RA-5(11)"
         ],
         "nist_800_171_r3": [
           "03.11.02"
@@ -452,7 +510,8 @@
         ]
       },
       "checks": [
-        "chk-dependency-scan"
+        "chk-dependency-scan",
+        "chk-vulnerability-scanning-scope"
       ]
     },
     {
@@ -488,7 +547,8 @@
       "maps": {
         "nist_800_53_r5": [
           "SI-2",
-          "SI-5"
+          "SI-5",
+          "SI-2(2)"
         ],
         "nist_800_171_r3": [
           "03.14.01",
@@ -508,7 +568,8 @@
       },
       "checks": [
         "chk-remediation-sla",
-        "chk-threat-intelligence"
+        "chk-threat-intelligence",
+        "chk-flaw-remediation-status-automated"
       ]
     },
     {
@@ -519,7 +580,10 @@
       "maps": {
         "nist_800_53_r5": [
           "CP-9",
-          "CP-10"
+          "CP-10",
+          "CP-9(1)",
+          "CP-9(8)",
+          "CP-10(2)"
         ],
         "nist_800_171_r3": [
           "03.08.09"
@@ -540,7 +604,8 @@
       },
       "checks": [
         "chk-restore-test-evidence",
-        "chk-backup-before-moving"
+        "chk-backup-before-moving",
+        "chk-backup-integrity"
       ]
     },
     {
@@ -552,7 +617,10 @@
         "nist_800_53_r5": [
           "IR-4",
           "IR-8",
-          "IR-3"
+          "IR-3",
+          "IR-3(2)",
+          "IR-4(1)",
+          "SI-7(7)"
         ],
         "nist_800_171_r3": [
           "03.06.01",
@@ -575,7 +643,8 @@
       },
       "checks": [
         "chk-ir-exercise-evidence",
-        "chk-incident-response-plan"
+        "chk-incident-response-plan",
+        "chk-incident-handling-integration"
       ]
     },
     {
@@ -1039,7 +1108,8 @@
           "AU-4",
           "AU-8",
           "AU-9",
-          "AU-11"
+          "AU-11",
+          "AU-9(4)"
         ],
         "nist_800_171_r3": [
           "03.03.07",
@@ -1064,7 +1134,8 @@
           "SC-2",
           "SC-4",
           "SC-7",
-          "SC-39"
+          "SC-39",
+          "SC-7(5)"
         ],
         "nist_800_171_r3": [
           "03.13.01",
@@ -1146,7 +1217,8 @@
       "maps": {
         "nist_800_53_r5": [
           "IA-3",
-          "IA-4"
+          "IA-4",
+          "IA-5(6)"
         ],
         "nist_800_171_r3": [
           "03.05.01",
@@ -1172,7 +1244,11 @@
       "maps": {
         "nist_800_53_r5": [
           "AC-17",
-          "MA-4"
+          "MA-4",
+          "AC-17(1)",
+          "AC-17(2)",
+          "AC-17(3)",
+          "AC-17(4)"
         ],
         "nist_800_171_r3": [
           "03.01.12",
@@ -1279,6 +1355,23 @@
       ]
     },
     {
+      "id": "BL-SC-09",
+      "title": "Connections to outside networks are controlled",
+      "intent": "The system has few external connections, each listed and reached through a managed interface; each external telecommunications service has a traffic flow policy, with exceptions reviewed and removed when no longer needed and unauthorized control-plane traffic kept out; remote devices cannot split their traffic between the system and other networks; and traffic the organization names is routed through authenticated proxies.",
+      "verifiability": "judgment",
+      "maps": {
+        "nist_800_53_r5": [
+          "SC-7(4)",
+          "SC-7(7)",
+          "SC-7(8)",
+          "SC-7(3)"
+        ]
+      },
+      "checks": [
+        "chk-external-connections"
+      ]
+    },
+    {
       "id": "BL-SC-07",
       "title": "Sensitive data is masked where it need not be seen, and test data is protected",
       "intent": "People and tools see only as much personal or confidential data as their work needs, and data used for testing is chosen, protected and removed with the same care as production data.",
@@ -1301,7 +1394,8 @@
       "verifiability": "mixed",
       "maps": {
         "nist_800_53_r5": [
-          "SI-8"
+          "SI-8",
+          "SI-8(2)"
         ]
       },
       "checks": [
@@ -1317,7 +1411,9 @@
       "maps": {
         "nist_800_53_r5": [
           "CP-6",
-          "CP-7"
+          "CP-7",
+          "CP-6(1)",
+          "CP-7(1)"
         ],
         "iso_27001_2022": [
           "A.8.14"
@@ -1378,7 +1474,8 @@
         "nist_800_53_r5": [
           "SI-7",
           "SR-10",
-          "SR-11"
+          "SR-11",
+          "SI-7(1)"
         ],
         "hipaa_security_rule": [
           "164.312(c)(1)",
@@ -1541,7 +1638,10 @@
       "maps": {
         "nist_800_53_r5": [
           "IR-6",
-          "IR-7"
+          "IR-7",
+          "IR-6(1)",
+          "IR-6(3)",
+          "IR-7(1)"
         ],
         "iso_27001_2022": [
           "A.5.5"
@@ -1551,7 +1651,8 @@
         ]
       },
       "checks": [
-        "chk-incident-reporting"
+        "chk-incident-reporting",
+        "chk-incident-reporting-support"
       ]
     },
     {
@@ -1587,7 +1688,8 @@
       "maps": {
         "nist_800_53_r5": [
           "PL-4",
-          "PS-6"
+          "PS-6",
+          "PL-4(1)"
         ],
         "nist_800_171_r3": [
           "03.15.03"
@@ -1598,7 +1700,8 @@
         ]
       },
       "checks": [
-        "chk-access-agreements"
+        "chk-access-agreements",
+        "chk-social-media-rules"
       ]
     },
     {
@@ -1616,7 +1719,11 @@
           "MP-4",
           "MP-5",
           "MP-7",
-          "SC-15"
+          "SC-15",
+          "AC-18(1)",
+          "AC-18(3)",
+          "AC-19(5)",
+          "AC-11(1)"
         ],
         "nist_800_171_r3": [
           "03.01.16",
@@ -1645,7 +1752,8 @@
       },
       "checks": [
         "chk-endpoints-managed",
-        "chk-media-and-labelling"
+        "chk-media-and-labelling",
+        "chk-wireless-and-device-encryption"
       ]
     },
     {
@@ -1658,7 +1766,9 @@
           "RA-2",
           "RA-3",
           "RA-7",
-          "RA-9"
+          "RA-9",
+          "RA-3(1)",
+          "SA-15(3)"
         ],
         "nist_800_171_r3": [
           "03.11.01",
@@ -1685,7 +1795,8 @@
       "checks": [
         "chk-risk-assessment",
         "chk-information-classified",
-        "chk-confidential-information-identified"
+        "chk-confidential-information-identified",
+        "chk-supply-chain-and-criticality"
       ]
     },
     {
@@ -1699,7 +1810,10 @@
           "AC-21",
           "CA-3",
           "PS-7",
-          "SA-9"
+          "SA-9",
+          "AC-20(1)",
+          "AC-20(2)",
+          "SA-9(2)"
         ],
         "nist_800_171_r3": [
           "03.01.20",
@@ -1728,7 +1842,8 @@
       "checks": [
         "chk-supplier-agreements",
         "chk-cloud-services",
-        "chk-information-exchange"
+        "chk-information-exchange",
+        "chk-external-systems-use"
       ]
     },
     {
@@ -1740,7 +1855,16 @@
         "nist_800_53_r5": [
           "CP-2",
           "CP-4",
-          "CP-8"
+          "CP-8",
+          "CP-2(1)",
+          "CP-2(3)",
+          "CP-2(8)",
+          "CP-4(1)",
+          "CP-6(3)",
+          "CP-7(2)",
+          "CP-7(3)",
+          "CP-8(1)",
+          "CP-8(2)"
         ],
         "iso_27001_2022": [
           "A.5.30",
@@ -1757,7 +1881,8 @@
         ]
       },
       "checks": [
-        "chk-continuity-plan"
+        "chk-continuity-plan",
+        "chk-continuity-plan-depth"
       ]
     },
     {
@@ -1958,7 +2083,9 @@
           "PE-14",
           "PE-15",
           "PE-16",
-          "PE-17"
+          "PE-17",
+          "PE-6(1)",
+          "PE-13(1)"
         ],
         "nist_800_171_r3": [
           "03.04.12",
@@ -1997,7 +2124,8 @@
       },
       "checks": [
         "chk-physical-provider",
-        "chk-physical-premises"
+        "chk-physical-premises",
+        "chk-physical-monitoring-alarms"
       ]
     },
     {
@@ -2011,7 +2139,13 @@
           "SR-2",
           "SR-5",
           "SR-6",
-          "SR-8"
+          "SR-8",
+          "SA-4(1)",
+          "SA-4(2)",
+          "SA-4(9)",
+          "SR-2(1)",
+          "SR-11(1)",
+          "SR-11(2)"
         ],
         "nist_800_171_r3": [
           "03.17.01",
@@ -2024,7 +2158,8 @@
         ]
       },
       "checks": [
-        "chk-supply-chain-risk"
+        "chk-supply-chain-risk",
+        "chk-acquisition-and-scrm"
       ]
     },
     {
@@ -2201,7 +2336,9 @@
           "AT-3",
           "AT-4",
           "CP-3",
-          "IR-2"
+          "IR-2",
+          "AT-2(2)",
+          "AT-2(3)"
         ],
         "nist_800_171_r3": [
           "03.02.01",
@@ -2220,7 +2357,8 @@
         ]
       },
       "checks": [
-        "chk-security-training"
+        "chk-security-training",
+        "chk-awareness-insider-social"
       ]
     },
     {
@@ -2245,7 +2383,10 @@
       "maps": {
         "nist_800_53_r5": [
           "CM-8",
-          "CM-12"
+          "CM-12",
+          "CM-8(1)",
+          "CM-8(3)",
+          "CM-12(1)"
         ],
         "nist_800_171_r3": [
           "03.04.10",
@@ -2256,7 +2397,8 @@
         ]
       },
       "checks": [
-        "chk-information-location"
+        "chk-information-location",
+        "chk-inventory-automation"
       ]
     },
     {
@@ -2268,7 +2410,10 @@
         "nist_800_53_r5": [
           "MA-2",
           "MA-3",
-          "MA-6"
+          "MA-6",
+          "MA-3(1)",
+          "MA-3(2)",
+          "MA-3(3)"
         ],
         "nist_800_171_r3": [
           "03.07.04",
@@ -2276,7 +2421,8 @@
         ]
       },
       "checks": [
-        "chk-maintenance-controlled"
+        "chk-maintenance-controlled",
+        "chk-maintenance-tools-inspected"
       ]
     }
   ]

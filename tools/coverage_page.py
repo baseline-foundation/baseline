@@ -199,8 +199,8 @@ applicable. Clauses that need a person's judgment are never Met by software alon
 </div>
 
 <p class="note">The mappings are Baseline's {e(f['status'])} proposals, open for review. Some were drafted with an AI agent,
-and they should be checked against each standard's own text. "Counted" means the part of each framework Baseline maps in full: the SP 800-53 moderate baseline's base
-controls and the current SP 800-171 requirements; every requirement of the other frameworks is counted, including the
+and they should be checked against each standard's own text. "Counted" means the part of each framework Baseline maps in full: the SP 800-53 moderate baseline's
+controls and control enhancements, and the current SP 800-171 requirements; every requirement of the other frameworks is counted, including the
 optional SOC 2 categories. A Baseline record shows evidence. It is not a certification:
 only an accredited body certifies. Every number on this page is generated from the published catalog
 (<a href="/catalog/coverage.json">coverage.json</a>, <a href="/catalog/crosswalk.json">crosswalk.json</a>,
@@ -212,7 +212,7 @@ only an accredited body certifies. Every number on this page is generated from t
 
 
 WORDS = {44: "Forty-four", 70: "seventy", 71: "seventy-one", 72: "seventy-two", 73: "seventy-three", 74: "seventy-four",
-         80: "eighty", 81: "eighty-one", 82: "eighty-two"}
+         80: "eighty", 81: "eighty-one", 82: "eighty-two", 107: "a hundred and seven", 108: "a hundred and eight", 109: "a hundred and nine"}
 
 
 def typed_counts(f: dict) -> list:
@@ -224,6 +224,7 @@ def typed_counts(f: dict) -> list:
         except OSError:
             return ""
     want = [("index.html", f"<p>{f['controls']} Baseline controls"), ("index.html", f"Registry · {f['checks']} checks"),
+            ("index.html", f"works out which of {f['evaluated']} requirements"),
             ("README.md", f"{f['controls']} controls covering"), ("checks/index.html", f"<span>{f['checks']} checks ·")]
     for n, key in ((f["deterministic"], "deterministic checks"), (f["judgment"], "judgment checks")):
         w = WORDS.get(n)

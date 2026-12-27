@@ -41,7 +41,7 @@ LISTED = {"nist_800_53_r5": 1196, "nist_800_171_r3": 130, "iso_27001_2022": 93, 
           "hipaa_security_rule": 65, "iso_42001": 38, "nist_ai_rmf": 72}
 # How many of those count, and how many are withdrawn, pinned for the same reason: flipping a
 # flag (withdrawn, moderate) would otherwise shrink the denominator unseen.
-COUNTED = {"nist_800_53_r5": 177, "nist_800_171_r3": 97, "iso_27001_2022": 93, "soc2_tsc": 61,
+COUNTED = {"nist_800_53_r5": 287, "nist_800_171_r3": 97, "iso_27001_2022": 93, "soc2_tsc": 61,
            "hipaa_security_rule": 65, "iso_42001": 38, "nist_ai_rmf": 72}
 WITHDRAWN = {"nist_800_53_r5": 182, "nist_800_171_r3": 33}
 
@@ -54,15 +54,16 @@ def counted(fw: str, entry: dict) -> bool:
     if entry.get("withdrawn"):
         return False
     if fw == "nist_800_53_r5":
-        return bool(entry.get("moderate")) and "(" not in entry["id"]
+        return bool(entry.get("moderate"))
     return True
 
 
-def unit(fw: str, ref: str) -> str:
-    """The counted requirement a crosswalk reference covers."""
-    if fw == "nist_800_53_r5":
-        return ref.split("(")[0]
-    return ref
+def units(fw: str, ref: str) -> list[str]:
+    """The counted requirements a crosswalk reference covers: itself, and for an SP 800-53 control
+    enhancement also its base control (a control is met through its enhancements)."""
+    if fw == "nist_800_53_r5" and "(" in ref:
+        return [ref, ref.split("(")[0]]
+    return [ref]
 
 
 CONTROL_ID = re.compile(r"^BL-[A-Z]{2}-\d{2}$")
@@ -113,6 +114,7 @@ def compute(crosswalk: dict, req: dict) -> tuple[dict, list[str]]:
             problems.append(f"{fw}: a requirement id is listed twice")
         aliases = spec.get("aliases") or {}
         mapped: dict[str, list[str]] = {}
+        via: dict[str, list[str]] = {}  # a base control mapped only through its enhancements
         for c in crosswalk["controls"]:
             for ref in c.get("maps", {}).get(fw, []):
                 target = aliases.get(ref, ref)
@@ -124,7 +126,10 @@ def compute(crosswalk: dict, req: dict) -> tuple[dict, list[str]]:
                     into = ", ".join(e.get("replaced_by") or [])
                     problems.append(f"{c['id']}: {fw} {ref} was withdrawn" + (f"; it was replaced by {into}" if into else ""))
                     continue
-                mapped.setdefault(unit(fw, target), []).append(c["id"])
+                for u in units(fw, target):
+                    (mapped if u == target else via).setdefault(u, []).append(c["id"])
+        for k, v in via.items():
+            mapped.setdefault(k, v)
         rows, kinds = [], {"script": 0, "judgment": 0, "organizational": 0}
         n_counted = n_mapped = 0
         for e in entries:

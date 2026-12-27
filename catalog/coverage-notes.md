@@ -26,7 +26,7 @@ without its mappings being accounted for.
 
 | Framework | Counted | Source of the list |
 |---|---|---|
-| NIST SP 800-53 r5 | base controls in the moderate baseline; a mapping to an enhancement counts for its control | NIST's OSCAL catalog and resolved moderate profile (usnistgov/oscal-content) |
+| NIST SP 800-53 r5 | controls and control enhancements in the moderate baseline; a mapping to an enhancement also counts for its base control | NIST's OSCAL catalog and resolved moderate profile (usnistgov/oscal-content) |
 | NIST SP 800-171 r3 | requirements not withdrawn | NIST's OSCAL catalog |
 | ISO/IEC 27001:2022 | Annex A controls | Annex A numbering; titles abbreviated |
 | SOC 2 (TSC 2017) | every criterion: the common criteria CC1–CC9 and the optional categories A, C, PI and P (each decided per system) | TSC numbering; titles abbreviated |

@@ -3,6 +3,26 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.22.0] — 2026-12-26
+
+**SP 800-53 enhancements.** Protocol 0.5.1 (editorial), crosswalk 0.11.0 and validator 0.18.0.
+
+- **The moderate baseline's control enhancements are counted and mapped.** All 110 enhancements, such as AC-2(1) and SC-7(5), now count alongside the 177 base controls. The 105 that had no Baseline control now have one. SP 800-53 is 287 of 287, and every counted requirement in the seven frameworks is mapped: 713 of 713.
+- **An enhancement follows its base control unless a rule names it.** The applicability rules decide an enhancement by its base control's rule: AC-18(1) follows AC-18, which applies where wireless networking is in use. AC-18(3) has a rule of its own: turning off unused built-in wireless matters most where no wireless network is run. A mapping to an enhancement still also counts for its base control.
+- **How they are evidenced:**
+  - Where the control that covers the base control is a settings control, an existing setting that does what the enhancement asks now serves it. For example, `remote.encrypted` serves AC-17(2), and `network.deny_by_default` serves SC-7(5).
+  - Elsewhere, a new judgment check names the enhancement's elements. There are 29 of them, such as account management automation, least privilege, monitoring automation, backup integrity, continuity planning, password and outside authenticators, acquisition and supply chain.
+  - One control is new: BL-SC-09, connections to outside networks (SC-7(3), (4), (7) and (8)).
+  - There are now 84 controls and 153 checks: 44 deterministic and 109 judgment. Three controls that had only scripted checks are now mixed: BL-IA-01, BL-CM-03 and BL-RA-01.
+- **An enhancement credits its base control only where nothing maps the base.** A control that maps an enhancement no longer counts as testing the base control too, unless no control maps the base directly (IA-2 is tested through IA-2(1) and its siblings). Otherwise an unrelated control could keep a base control "checked" after the controls that test it were scoped out.
+- **A person's ruling reaches the enhancements.** An override saying a base control does not apply rules out its enhancements too, with the same reason, except one that a rule of its own decides. An enhancement with no rule of its own that is said to apply under a base said not to is reported.
+- **AC-18(3)** (turn off unused built-in wireless) has its own rule. It applies where the organization manages devices or hardware, not only where it runs a wireless network. There are now 75 rules.
+- **Validator 0.18.0.** The record decides each enhancement in its own right, and a finding's references follow that.
+- **Protocol 0.5.1, editorial.** §3.10 described the requirements list as "the moderate baseline's base controls, plus SOC 2's optional categories". It now says what the list counts: the moderate baseline's controls and their enhancements, and every SOC 2 criterion. The rule itself is unchanged.
+- **Proposals, not reviewed mappings.** An AI agent drafted these mappings, and they are published for review in `catalog/crosswalk-0.11.0-notes.md`.
+- **Self-test gates 18 and 19** now take an enhancement's mappings out with its base control when they open a gap. Gate 19 checks an enhancement's rule, a base control's override and how base controls are credited, and that the validator resolves an enhancement decided in its own right to itself. It has five new mutations, each of which must be caught. Gate 18 stops with a message if another control comes to map its gap requirements.
+- **The pricing page** showed crosswalk 0.6.0. It now shows the current versions.
+
 ## [0.21.0] — 2026-12-26
 
 **All of SOC 2.** Crosswalk 0.10.0 and validator 0.17.0. Protocol 0.5.0 is unchanged.

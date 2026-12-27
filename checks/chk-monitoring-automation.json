@@ -1,0 +1,14 @@
+{
+  "id": "chk-monitoring-automation",
+  "title": "Log review and monitoring are automated, correlated and alerting",
+  "kind": "judgment",
+  "controls": [
+    "BL-AU-02"
+  ],
+  "question": "Is log review, analysis and reporting supported by automated mechanisms built into the organization's processes; are records from different log stores correlated; can records be searched, sorted and processed automatically for events of interest; are automated tools used to analyze events in near real time; is inbound and outbound traffic monitored at a set frequency for unusual or unauthorized activity; and do alerts on defined signs of compromise reach named people?",
+  "evidence": {
+    "expect": "The monitoring and log analysis tooling, its correlation and alert rules with who receives them, and records of alerts handled.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-monitoring-automation.json"
+}

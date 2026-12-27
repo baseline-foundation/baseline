@@ -1,10 +1,10 @@
 {
   "assessment-plan": {
-    "uuid": "4c5b4d48-c441-51b7-88fa-876297eeeeaf",
+    "uuid": "c61e8722-ffce-5d09-86c7-1a05fe5d5261",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-27T00:15:07+00:00",
-      "version": "0.10.0",
+      "last-modified": "2026-12-27T01:23:41+00:00",
+      "version": "0.11.0",
       "oscal-version": "1.2.3"
     },
     "import-ssp": {
@@ -47,6 +47,9 @@
                   },
                   {
                     "control-id": "ps-6"
+                  },
+                  {
+                    "control-id": "pl-4.1"
                   }
                 ]
               }
@@ -94,6 +97,181 @@
                   },
                   {
                     "control-id": "ia-12"
+                  },
+                  {
+                    "control-id": "ac-2.1"
+                  },
+                  {
+                    "control-id": "ac-2.2"
+                  },
+                  {
+                    "control-id": "ac-2.3"
+                  },
+                  {
+                    "control-id": "ac-2.4"
+                  },
+                  {
+                    "control-id": "ac-2.5"
+                  },
+                  {
+                    "control-id": "ac-2.13"
+                  },
+                  {
+                    "control-id": "ia-12.2"
+                  },
+                  {
+                    "control-id": "ia-12.3"
+                  },
+                  {
+                    "control-id": "ia-12.5"
+                  },
+                  {
+                    "control-id": "ia-4.4"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "07a7ed46-0d73-5d60-af15-491b356add58",
+          "title": "Account management is automated, and accounts are disabled when they should be",
+          "description": "Are accounts managed with automated support; are temporary and emergency accounts removed or disabled automatically after a set time; are accounts disabled when they expire, are no longer associated with a user or function, break policy, or go unused for a set time; are account creation, change, enabling, disabling and removal audited automatically; are users required to log out when a set period of inactivity is expected (for example at the end of the day or when leaving their workstation); and are the accounts of people found to pose significant risk disabled promptly?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-account-management-automated"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "66bab085-b380-533c-81ae-c7faa4774155",
+              "title": "Obtain attestation",
+              "description": "Are accounts managed with automated support; are temporary and emergency accounts removed or disabled automatically after a set time; are accounts disabled when they expire, are no longer associated with a user or function, break policy, or go unused for a set time; are account creation, change, enabling, disabling and removal audited automatically; are users required to log out when a set period of inactivity is expected (for example at the end of the day or when leaving their workstation); and are the accounts of people found to pose significant risk disabled promptly?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-2"
+                  },
+                  {
+                    "control-id": "ps-4"
+                  },
+                  {
+                    "control-id": "ps-5"
+                  },
+                  {
+                    "control-id": "ia-12"
+                  },
+                  {
+                    "control-id": "ac-2.1"
+                  },
+                  {
+                    "control-id": "ac-2.2"
+                  },
+                  {
+                    "control-id": "ac-2.3"
+                  },
+                  {
+                    "control-id": "ac-2.4"
+                  },
+                  {
+                    "control-id": "ac-2.5"
+                  },
+                  {
+                    "control-id": "ac-2.13"
+                  },
+                  {
+                    "control-id": "ia-12.2"
+                  },
+                  {
+                    "control-id": "ia-12.3"
+                  },
+                  {
+                    "control-id": "ia-12.5"
+                  },
+                  {
+                    "control-id": "ia-4.4"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "a2c7a6c3-8922-5573-aafa-ce36b087ef0d",
+          "title": "Developers describe their controls and services, a supply chain team exists, and counterfeits are guarded against",
+          "description": "Are developers of the system or its components required to describe the functional properties of the controls they build, give design and implementation information for them, and identify the functions, ports, protocols and services they intend to use; is there a team responsible for supply chain risk management; are people trained to detect counterfeit components; and are components kept under configuration control while being serviced or repaired?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-acquisition-and-scrm"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "a26ed1d7-c675-5741-b1fd-432ce68b9e04",
+              "title": "Obtain attestation",
+              "description": "Are developers of the system or its components required to describe the functional properties of the controls they build, give design and implementation information for them, and identify the functions, ports, protocols and services they intend to use; is there a team responsible for supply chain risk management; are people trained to detect counterfeit components; and are components kept under configuration control while being serviced or repaired?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "sa-4"
+                  },
+                  {
+                    "control-id": "sr-2"
+                  },
+                  {
+                    "control-id": "sr-5"
+                  },
+                  {
+                    "control-id": "sr-6"
+                  },
+                  {
+                    "control-id": "sr-8"
+                  },
+                  {
+                    "control-id": "sa-4.1"
+                  },
+                  {
+                    "control-id": "sa-4.2"
+                  },
+                  {
+                    "control-id": "sa-4.9"
+                  },
+                  {
+                    "control-id": "sr-2.1"
+                  },
+                  {
+                    "control-id": "sr-11.1"
+                  },
+                  {
+                    "control-id": "sr-11.2"
                   }
                 ]
               }
@@ -854,6 +1032,12 @@
                   },
                   {
                     "control-id": "cp-7"
+                  },
+                  {
+                    "control-id": "cp-6.1"
+                  },
+                  {
+                    "control-id": "cp-7.1"
                   }
                 ]
               }
@@ -949,6 +1133,53 @@
           }
         },
         {
+          "uuid": "8eb86723-94a4-5675-94c2-ec81903253cd",
+          "title": "Audit records carry the additional information the organization requires",
+          "description": "Has the organization defined the additional information audit records must hold beyond the basic content (for example the full text of privileged commands, or the person behind a shared account), and do the records hold it?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-audit-additional-content"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "c3273ed2-c6db-51bf-8f6d-5c495dcb985c",
+              "title": "Obtain attestation",
+              "description": "Has the organization defined the additional information audit records must hold beyond the basic content (for example the full text of privileged commands, or the person behind a shared account), and do the records hold it?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "au-2"
+                  },
+                  {
+                    "control-id": "au-3"
+                  },
+                  {
+                    "control-id": "au-12"
+                  },
+                  {
+                    "control-id": "au-3.1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "e9617e8d-00e3-54fb-90a8-1eaed5cc035b",
           "title": "Security-relevant events are logged with actor, action, object and time",
           "description": "A tracked logging configuration emits structured events carrying actor, action, object and timestamp fields.",
@@ -986,6 +1217,9 @@
                   },
                   {
                     "control-id": "au-12"
+                  },
+                  {
+                    "control-id": "au-3.1"
                   }
                 ]
               }
@@ -1030,6 +1264,9 @@
                   },
                   {
                     "control-id": "au-12"
+                  },
+                  {
+                    "control-id": "au-3.1"
                   }
                 ]
               }
@@ -1074,6 +1311,24 @@
                   },
                   {
                     "control-id": "au-7"
+                  },
+                  {
+                    "control-id": "au-6.1"
+                  },
+                  {
+                    "control-id": "au-6.3"
+                  },
+                  {
+                    "control-id": "au-7.1"
+                  },
+                  {
+                    "control-id": "si-4.2"
+                  },
+                  {
+                    "control-id": "si-4.4"
+                  },
+                  {
+                    "control-id": "si-4.5"
                   }
                 ]
               }
@@ -1197,6 +1452,24 @@
                   },
                   {
                     "control-id": "ac-6"
+                  },
+                  {
+                    "control-id": "ac-6.1"
+                  },
+                  {
+                    "control-id": "ac-6.2"
+                  },
+                  {
+                    "control-id": "ac-6.5"
+                  },
+                  {
+                    "control-id": "ac-6.7"
+                  },
+                  {
+                    "control-id": "ac-6.9"
+                  },
+                  {
+                    "control-id": "ac-6.10"
                   }
                 ]
               }
@@ -1280,6 +1553,62 @@
           }
         },
         {
+          "uuid": "0d26ed8f-ce41-581a-9573-9240817658ea",
+          "title": "Training covers insider threat and social engineering",
+          "description": "Does literacy training teach people to recognize and report potential indicators of insider threat, and to recognize and report social engineering and social mining?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-awareness-insider-social"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "3c21e32d-93fe-57d8-aea3-fd1d89444bfd",
+              "title": "Obtain attestation",
+              "description": "Does literacy training teach people to recognize and report potential indicators of insider threat, and to recognize and report social engineering and social mining?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "at-2"
+                  },
+                  {
+                    "control-id": "at-3"
+                  },
+                  {
+                    "control-id": "at-4"
+                  },
+                  {
+                    "control-id": "cp-3"
+                  },
+                  {
+                    "control-id": "ir-2"
+                  },
+                  {
+                    "control-id": "at-2.2"
+                  },
+                  {
+                    "control-id": "at-2.3"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "baa13f8c-c404-5ad0-8371-4f2835d776f7",
           "title": "A retrievable exact copy is made before equipment holding health information is moved",
           "description": "Before equipment that holds electronic protected health information is moved, is a retrievable, exact copy of that information made when it is needed? If no such equipment is ever moved (for example, because the information lives only with a cloud provider), say so.",
@@ -1314,6 +1643,118 @@
                   },
                   {
                     "control-id": "cp-10"
+                  },
+                  {
+                    "control-id": "cp-9.1"
+                  },
+                  {
+                    "control-id": "cp-9.8"
+                  },
+                  {
+                    "control-id": "cp-10.2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "d4a46c47-9423-54a4-a52b-5fb30bbfc538",
+          "title": "Backups are tested for integrity, encrypted, and transactions can be recovered",
+          "description": "Are backups tested on a set cadence to verify the media are reliable and the information intact; are backups protected by encryption against unauthorized disclosure and change; and can transactions be recovered when the system is restored, for systems that process transactions?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-backup-integrity"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "f7b16f8d-1aca-5348-b136-16fbd76ec29f",
+              "title": "Obtain attestation",
+              "description": "Are backups tested on a set cadence to verify the media are reliable and the information intact; are backups protected by encryption against unauthorized disclosure and change; and can transactions be recovered when the system is restored, for systems that process transactions?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cp-9"
+                  },
+                  {
+                    "control-id": "cp-10"
+                  },
+                  {
+                    "control-id": "cp-9.1"
+                  },
+                  {
+                    "control-id": "cp-9.8"
+                  },
+                  {
+                    "control-id": "cp-10.2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "2e893410-6e51-5419-b72f-0ab8ab4f66a1",
+          "title": "The baseline configuration is kept current by automation, previous versions are kept, and devices for high-risk areas are configured specially",
+          "description": "Is the baseline configuration kept complete, accurate and current with automated support; are previous versions kept so a rollback is possible; and are devices taken to high-risk areas (for example on travel) issued with a configuration set for that, and checked or reset when they return?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-baseline-configuration-maintained"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "b978c995-0fa0-5d05-ae28-9757dff25366",
+              "title": "Obtain attestation",
+              "description": "Is the baseline configuration kept complete, accurate and current with automated support; are previous versions kept so a rollback is possible; and are devices taken to high-risk areas (for example on travel) issued with a configuration set for that, and checked or reset when they return?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cm-2"
+                  },
+                  {
+                    "control-id": "cm-6"
+                  },
+                  {
+                    "control-id": "cm-9"
+                  },
+                  {
+                    "control-id": "cm-2.2"
+                  },
+                  {
+                    "control-id": "cm-2.3"
+                  },
+                  {
+                    "control-id": "cm-2.7"
                   }
                 ]
               }
@@ -1361,6 +1802,9 @@
                   },
                   {
                     "control-id": "sc-39"
+                  },
+                  {
+                    "control-id": "sc-7.5"
                   }
                 ]
               }
@@ -1411,6 +1855,15 @@
                   },
                   {
                     "control-id": "cm-4"
+                  },
+                  {
+                    "control-id": "cm-3.2"
+                  },
+                  {
+                    "control-id": "cm-3.4"
+                  },
+                  {
+                    "control-id": "cm-4.2"
                   }
                 ]
               }
@@ -1546,6 +1999,74 @@
                   },
                   {
                     "control-id": "cm-4"
+                  },
+                  {
+                    "control-id": "cm-3.2"
+                  },
+                  {
+                    "control-id": "cm-3.4"
+                  },
+                  {
+                    "control-id": "cm-4.2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "9dbfad39-ac77-508e-9247-461c28a181a0",
+          "title": "Changes are tested and validated, security is represented in change control, and controls are verified after a change",
+          "description": "Are changes tested, validated and documented before they are put into operation; is someone responsible for security (and privacy) a member of the change control body; and after a change, are the affected controls checked to confirm they are implemented correctly, operate as intended and produce the desired outcome?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-change-testing-representation"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "f02fcdc6-d0e4-5f69-9a9f-1307bc9b1936",
+              "title": "Obtain attestation",
+              "description": "Are changes tested, validated and documented before they are put into operation; is someone responsible for security (and privacy) a member of the change control body; and after a change, are the affected controls checked to confirm they are implemented correctly, operate as intended and produce the desired outcome?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cm-3"
+                  },
+                  {
+                    "control-id": "sa-11"
+                  },
+                  {
+                    "control-id": "cm-5"
+                  },
+                  {
+                    "control-id": "sa-10"
+                  },
+                  {
+                    "control-id": "cm-4"
+                  },
+                  {
+                    "control-id": "cm-3.2"
+                  },
+                  {
+                    "control-id": "cm-3.4"
+                  },
+                  {
+                    "control-id": "cm-4.2"
                   }
                 ]
               }
@@ -1596,6 +2117,15 @@
                   },
                   {
                     "control-id": "sa-9"
+                  },
+                  {
+                    "control-id": "ac-20.1"
+                  },
+                  {
+                    "control-id": "ac-20.2"
+                  },
+                  {
+                    "control-id": "sa-9.2"
                   }
                 ]
               }
@@ -1684,6 +2214,12 @@
                   },
                   {
                     "control-id": "ra-9"
+                  },
+                  {
+                    "control-id": "ra-3.1"
+                  },
+                  {
+                    "control-id": "sa-15.3"
                   }
                 ]
               }
@@ -1728,6 +2264,86 @@
                   },
                   {
                     "control-id": "cm-9"
+                  },
+                  {
+                    "control-id": "cm-2.2"
+                  },
+                  {
+                    "control-id": "cm-2.3"
+                  },
+                  {
+                    "control-id": "cm-2.7"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "d9bdd253-fe9e-5be1-acef-a13b831e1096",
+          "title": "The continuity plan is coordinated, identifies critical assets, and covers alternate sites and telecommunications",
+          "description": "Is the continuity plan developed and tested in coordination with the plans it depends on (incident response, recovery, supplier and facility plans); does it plan to resume essential functions within a set time and identify the critical assets that support them; are problems reaching alternate storage and processing sites in a wide-area disruption identified, with actions planned; do agreements give priority of service at the alternate processing site and from telecommunications providers, with Telecommunications Service Priority requested where a common carrier provides the service; and are single points of failure in telecommunications avoided?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-continuity-plan-depth"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "9ec9f28d-5ccf-5321-95a7-53478919068a",
+              "title": "Obtain attestation",
+              "description": "Is the continuity plan developed and tested in coordination with the plans it depends on (incident response, recovery, supplier and facility plans); does it plan to resume essential functions within a set time and identify the critical assets that support them; are problems reaching alternate storage and processing sites in a wide-area disruption identified, with actions planned; do agreements give priority of service at the alternate processing site and from telecommunications providers, with Telecommunications Service Priority requested where a common carrier provides the service; and are single points of failure in telecommunications avoided?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cp-2"
+                  },
+                  {
+                    "control-id": "cp-4"
+                  },
+                  {
+                    "control-id": "cp-8"
+                  },
+                  {
+                    "control-id": "cp-2.1"
+                  },
+                  {
+                    "control-id": "cp-2.3"
+                  },
+                  {
+                    "control-id": "cp-2.8"
+                  },
+                  {
+                    "control-id": "cp-4.1"
+                  },
+                  {
+                    "control-id": "cp-6.3"
+                  },
+                  {
+                    "control-id": "cp-7.2"
+                  },
+                  {
+                    "control-id": "cp-7.3"
+                  },
+                  {
+                    "control-id": "cp-8.1"
+                  },
+                  {
+                    "control-id": "cp-8.2"
                   }
                 ]
               }
@@ -1772,6 +2388,80 @@
                   },
                   {
                     "control-id": "cp-8"
+                  },
+                  {
+                    "control-id": "cp-2.1"
+                  },
+                  {
+                    "control-id": "cp-2.3"
+                  },
+                  {
+                    "control-id": "cp-2.8"
+                  },
+                  {
+                    "control-id": "cp-4.1"
+                  },
+                  {
+                    "control-id": "cp-6.3"
+                  },
+                  {
+                    "control-id": "cp-7.2"
+                  },
+                  {
+                    "control-id": "cp-7.3"
+                  },
+                  {
+                    "control-id": "cp-8.1"
+                  },
+                  {
+                    "control-id": "cp-8.2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "6560dca0-5de7-5f7c-a557-3742ada79781",
+          "title": "Continuous monitoring is assessed independently and monitors risk",
+          "description": "Are the controls monitored on an ongoing basis by assessors independent of the people who run them, and does continuous monitoring include risk monitoring: of control effectiveness, of compliance, and of changes that affect risk?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-continuous-monitoring-independence"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "6a8429f3-786f-5a7f-a94e-06c481009b08",
+              "title": "Obtain attestation",
+              "description": "Are the controls monitored on an ongoing basis by assessors independent of the people who run them, and does continuous monitoring include risk monitoring: of control effectiveness, of compliance, and of changes that affect risk?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ca-7"
+                  },
+                  {
+                    "control-id": "au-5"
+                  },
+                  {
+                    "control-id": "ca-7.1"
+                  },
+                  {
+                    "control-id": "ca-7.4"
                   }
                 ]
               }
@@ -1813,6 +2503,12 @@
                   },
                   {
                     "control-id": "au-5"
+                  },
+                  {
+                    "control-id": "ca-7.1"
+                  },
+                  {
+                    "control-id": "ca-7.4"
                   }
                 ]
               }
@@ -1996,6 +2692,15 @@
                   },
                   {
                     "control-id": "sr-3"
+                  },
+                  {
+                    "control-id": "ra-5.2"
+                  },
+                  {
+                    "control-id": "ra-5.5"
+                  },
+                  {
+                    "control-id": "ra-5.11"
                   }
                 ]
               }
@@ -2253,6 +2958,18 @@
                   },
                   {
                     "control-id": "sc-15"
+                  },
+                  {
+                    "control-id": "ac-18.1"
+                  },
+                  {
+                    "control-id": "ac-18.3"
+                  },
+                  {
+                    "control-id": "ac-19.5"
+                  },
+                  {
+                    "control-id": "ac-11.1"
                   }
                 ]
               }
@@ -2369,6 +3086,177 @@
           }
         },
         {
+          "uuid": "af8ce46c-bbd7-508c-b8cd-4abf3d89d8f3",
+          "title": "Outside authenticators meet the required assurance level and federation follows defined profiles",
+          "description": "Does the system accept only outside authenticators that meet the assurance level it requires (for example under NIST SP 800-63), with a list of those accepted kept current, and does its federation with outside identity providers conform to the identity management profiles it names (for example SAML or OpenID Connect profiles)?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-external-authenticators"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "637a07fd-33aa-574b-886c-7ee3fbfb386b",
+              "title": "Obtain attestation",
+              "description": "Does the system accept only outside authenticators that meet the assurance level it requires (for example under NIST SP 800-63), with a list of those accepted kept current, and does its federation with outside identity providers conform to the identity management profiles it names (for example SAML or OpenID Connect profiles)?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ia-2.1"
+                  },
+                  {
+                    "control-id": "ia-2.2"
+                  },
+                  {
+                    "control-id": "ia-2.8"
+                  },
+                  {
+                    "control-id": "ia-2.12"
+                  },
+                  {
+                    "control-id": "ia-8.1"
+                  },
+                  {
+                    "control-id": "sa-4.10"
+                  },
+                  {
+                    "control-id": "ia-8.2"
+                  },
+                  {
+                    "control-id": "ia-8.4"
+                  },
+                  {
+                    "control-id": "ia-5.1"
+                  },
+                  {
+                    "control-id": "ia-5.2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "cbf374ed-e577-5b0d-a7e2-f55ba770c0d8",
+          "title": "External connections are few and managed, each service has a traffic policy, split tunneling is prevented, and named traffic goes through authenticated proxies",
+          "description": "Is the number of external network connections to the system limited, with each listed; does each external telecommunications service reach the system through its own managed interface, with a traffic flow policy, the confidentiality and integrity of what it carries protected, exceptions documented, reviewed and removed when no longer needed, unauthorized exchange of control-plane traffic with external networks prevented, information published so remote networks can detect unauthorized control-plane traffic from the system, and unauthorized control-plane traffic from external networks filtered; are remote devices prevented from splitting traffic between the system and other networks; and is the traffic the organization names routed through authenticated proxy servers at managed interfaces?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-external-connections"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "54614118-fda4-5f6b-918d-351080653a62",
+              "title": "Obtain attestation",
+              "description": "Is the number of external network connections to the system limited, with each listed; does each external telecommunications service reach the system through its own managed interface, with a traffic flow policy, the confidentiality and integrity of what it carries protected, exceptions documented, reviewed and removed when no longer needed, unauthorized exchange of control-plane traffic with external networks prevented, information published so remote networks can detect unauthorized control-plane traffic from the system, and unauthorized control-plane traffic from external networks filtered; are remote devices prevented from splitting traffic between the system and other networks; and is the traffic the organization names routed through authenticated proxy servers at managed interfaces?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "sc-7.4"
+                  },
+                  {
+                    "control-id": "sc-7.7"
+                  },
+                  {
+                    "control-id": "sc-7.8"
+                  },
+                  {
+                    "control-id": "sc-7.3"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "c42481d5-915e-52ef-96f2-7942633bc34e",
+          "title": "Use of outside systems and portable storage is limited, and outside services' functions, ports and protocols are known",
+          "description": "Are people allowed to use outside systems to reach or handle the organization's information only after the outside system's controls are verified or an agreement is in place; is the use of portable storage devices on outside systems restricted; and do the providers of outside services identify the functions, ports, protocols and other services they need?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-external-systems-use"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "b34f4ea7-0cc9-5d13-8414-8264a69479f5",
+              "title": "Obtain attestation",
+              "description": "Are people allowed to use outside systems to reach or handle the organization's information only after the outside system's controls are verified or an agreement is in place; is the use of portable storage devices on outside systems restricted; and do the providers of outside services identify the functions, ports, protocols and other services they need?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-20"
+                  },
+                  {
+                    "control-id": "ac-21"
+                  },
+                  {
+                    "control-id": "ca-3"
+                  },
+                  {
+                    "control-id": "ps-7"
+                  },
+                  {
+                    "control-id": "sa-9"
+                  },
+                  {
+                    "control-id": "ac-20.1"
+                  },
+                  {
+                    "control-id": "ac-20.2"
+                  },
+                  {
+                    "control-id": "sa-9.2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "5916a5c4-7611-5801-9e28-0d6eb531b77a",
           "title": "The outside user settings are recorded, complete, and meet Baseline's floors",
           "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
@@ -2400,6 +3288,50 @@
                 "include-controls": [
                   {
                     "control-id": "ia-8"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "e7a470bd-db08-5180-bc92-aba916a3e73d",
+          "title": "Whether components have their security updates is determined automatically",
+          "description": "Are automated mechanisms used, at a set frequency, to determine whether the system's components have the security-relevant software and firmware updates they should?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-flaw-remediation-status-automated"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "ddc26137-90a9-54f9-89a9-06d6f56c99c2",
+              "title": "Obtain attestation",
+              "description": "Are automated mechanisms used, at a set frequency, to determine whether the system's components have the security-relevant software and firmware updates they should?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "si-2"
+                  },
+                  {
+                    "control-id": "si-5"
+                  },
+                  {
+                    "control-id": "si-2.2"
                   }
                 ]
               }
@@ -2488,6 +3420,15 @@
                   },
                   {
                     "control-id": "cm-9"
+                  },
+                  {
+                    "control-id": "cm-2.2"
+                  },
+                  {
+                    "control-id": "cm-2.3"
+                  },
+                  {
+                    "control-id": "cm-2.7"
                   }
                 ]
               }
@@ -2529,6 +3470,86 @@
                   },
                   {
                     "control-id": "ia-4"
+                  },
+                  {
+                    "control-id": "ia-5.6"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "3ec91f05-d52a-521b-a551-9fae3b14d0b8",
+          "title": "Identity evidence is required, validated and confirmed, and each person's status is identified",
+          "description": "Before an account is given, is evidence of identity required, and is that evidence validated and verified; is the person's address confirmed by sending a registration code or notice to it through a channel separate from the registration (out of band); and is each person's status (for example contractor or employee) identified in how they are named or recorded?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-identity-evidence"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "77d82fdc-10c8-509e-928c-89f1633aeecd",
+              "title": "Obtain attestation",
+              "description": "Before an account is given, is evidence of identity required, and is that evidence validated and verified; is the person's address confirmed by sending a registration code or notice to it through a channel separate from the registration (out of band); and is each person's status (for example contractor or employee) identified in how they are named or recorded?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-2"
+                  },
+                  {
+                    "control-id": "ps-4"
+                  },
+                  {
+                    "control-id": "ps-5"
+                  },
+                  {
+                    "control-id": "ia-12"
+                  },
+                  {
+                    "control-id": "ac-2.1"
+                  },
+                  {
+                    "control-id": "ac-2.2"
+                  },
+                  {
+                    "control-id": "ac-2.3"
+                  },
+                  {
+                    "control-id": "ac-2.4"
+                  },
+                  {
+                    "control-id": "ac-2.5"
+                  },
+                  {
+                    "control-id": "ac-2.13"
+                  },
+                  {
+                    "control-id": "ia-12.2"
+                  },
+                  {
+                    "control-id": "ia-12.3"
+                  },
+                  {
+                    "control-id": "ia-12.5"
+                  },
+                  {
+                    "control-id": "ia-4.4"
                   }
                 ]
               }
@@ -2576,6 +3597,139 @@
                   },
                   {
                     "control-id": "ia-12"
+                  },
+                  {
+                    "control-id": "ac-2.1"
+                  },
+                  {
+                    "control-id": "ac-2.2"
+                  },
+                  {
+                    "control-id": "ac-2.3"
+                  },
+                  {
+                    "control-id": "ac-2.4"
+                  },
+                  {
+                    "control-id": "ac-2.5"
+                  },
+                  {
+                    "control-id": "ac-2.13"
+                  },
+                  {
+                    "control-id": "ia-12.2"
+                  },
+                  {
+                    "control-id": "ia-12.3"
+                  },
+                  {
+                    "control-id": "ia-12.5"
+                  },
+                  {
+                    "control-id": "ia-4.4"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "1a6833a6-af67-50ba-b218-ba1a0c07173c",
+          "title": "Incident handling is automated, coordinated with related plans, and receives integrity violations",
+          "description": "Is incident response testing coordinated with the plans it depends on; is incident handling supported by automated mechanisms; and are detected unauthorized changes to software, firmware and information fed into the incident response process?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-incident-handling-integration"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "08c63a63-6cea-51e7-a1fa-550e1f6c57dc",
+              "title": "Obtain attestation",
+              "description": "Is incident response testing coordinated with the plans it depends on; is incident handling supported by automated mechanisms; and are detected unauthorized changes to software, firmware and information fed into the incident response process?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ir-4"
+                  },
+                  {
+                    "control-id": "ir-8"
+                  },
+                  {
+                    "control-id": "ir-3"
+                  },
+                  {
+                    "control-id": "ir-3.2"
+                  },
+                  {
+                    "control-id": "ir-4.1"
+                  },
+                  {
+                    "control-id": "si-7.7"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "e363e275-9aee-5f29-a1be-8b2c00bdf44a",
+          "title": "Incident reporting is automated, reaches the supply chain, and support is readily available",
+          "description": "Are incidents reported through automated mechanisms; is incident information shared with the providers of affected products and services in the supply chain; and is incident response information and support made available to users through automated means?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-incident-reporting-support"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "4f824f3b-0342-59f1-8542-7f53e3e71883",
+              "title": "Obtain attestation",
+              "description": "Are incidents reported through automated mechanisms; is incident information shared with the providers of affected products and services in the supply chain; and is incident response information and support made available to users through automated means?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ir-6"
+                  },
+                  {
+                    "control-id": "ir-7"
+                  },
+                  {
+                    "control-id": "ir-6.1"
+                  },
+                  {
+                    "control-id": "ir-6.3"
+                  },
+                  {
+                    "control-id": "ir-7.1"
                   }
                 ]
               }
@@ -2617,6 +3771,15 @@
                   },
                   {
                     "control-id": "ir-7"
+                  },
+                  {
+                    "control-id": "ir-6.1"
+                  },
+                  {
+                    "control-id": "ir-6.3"
+                  },
+                  {
+                    "control-id": "ir-7.1"
                   }
                 ]
               }
@@ -2661,6 +3824,15 @@
                   },
                   {
                     "control-id": "ir-3"
+                  },
+                  {
+                    "control-id": "ir-3.2"
+                  },
+                  {
+                    "control-id": "ir-4.1"
+                  },
+                  {
+                    "control-id": "si-7.7"
                   }
                 ]
               }
@@ -2752,6 +3924,12 @@
                   },
                   {
                     "control-id": "ra-9"
+                  },
+                  {
+                    "control-id": "ra-3.1"
+                  },
+                  {
+                    "control-id": "sa-15.3"
                   }
                 ]
               }
@@ -2846,6 +4024,15 @@
                   },
                   {
                     "control-id": "sa-9"
+                  },
+                  {
+                    "control-id": "ac-20.1"
+                  },
+                  {
+                    "control-id": "ac-20.2"
+                  },
+                  {
+                    "control-id": "sa-9.2"
                   }
                 ]
               }
@@ -2931,6 +4118,15 @@
                   },
                   {
                     "control-id": "cm-12"
+                  },
+                  {
+                    "control-id": "cm-8.1"
+                  },
+                  {
+                    "control-id": "cm-8.3"
+                  },
+                  {
+                    "control-id": "cm-12.1"
                   }
                 ]
               }
@@ -2975,6 +4171,59 @@
                   },
                   {
                     "control-id": "sr-11"
+                  },
+                  {
+                    "control-id": "si-7.1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "6f2d07fa-e461-50e4-be50-0bfc3888e04e",
+          "title": "The inventory is updated as components change, and unauthorized components and information locations are found automatically",
+          "description": "Is the component inventory updated as part of installing, removing and updating components; are unauthorized hardware, software and firmware detected automatically at a set frequency, with someone told or the component disabled; and are automated tools used to find where the organization's information is, so it is protected wherever it lives?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-inventory-automation"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "0204ca08-83e6-597e-9063-962e2c377aca",
+              "title": "Obtain attestation",
+              "description": "Is the component inventory updated as part of installing, removing and updating components; are unauthorized hardware, software and firmware detected automatically at a set frequency, with someone told or the component disabled; and are automated tools used to find where the organization's information is, so it is protected wherever it lives?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cm-8"
+                  },
+                  {
+                    "control-id": "cm-12"
+                  },
+                  {
+                    "control-id": "cm-8.1"
+                  },
+                  {
+                    "control-id": "cm-8.3"
+                  },
+                  {
+                    "control-id": "cm-12.1"
                   }
                 ]
               }
@@ -3019,6 +4268,15 @@
                   },
                   {
                     "control-id": "ir-3"
+                  },
+                  {
+                    "control-id": "ir-3.2"
+                  },
+                  {
+                    "control-id": "ir-4.1"
+                  },
+                  {
+                    "control-id": "si-7.7"
                   }
                 ]
               }
@@ -3066,6 +4324,36 @@
                   },
                   {
                     "control-id": "ia-12"
+                  },
+                  {
+                    "control-id": "ac-2.1"
+                  },
+                  {
+                    "control-id": "ac-2.2"
+                  },
+                  {
+                    "control-id": "ac-2.3"
+                  },
+                  {
+                    "control-id": "ac-2.4"
+                  },
+                  {
+                    "control-id": "ac-2.5"
+                  },
+                  {
+                    "control-id": "ac-2.13"
+                  },
+                  {
+                    "control-id": "ia-12.2"
+                  },
+                  {
+                    "control-id": "ia-12.3"
+                  },
+                  {
+                    "control-id": "ia-12.5"
+                  },
+                  {
+                    "control-id": "ia-4.4"
                   }
                 ]
               }
@@ -3104,6 +4392,74 @@
                 "include-controls": [
                   {
                     "control-id": "cm-7"
+                  },
+                  {
+                    "control-id": "cm-7.1"
+                  },
+                  {
+                    "control-id": "cm-7.2"
+                  },
+                  {
+                    "control-id": "cm-7.5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "44ce1543-7272-5ecd-9a08-a40e9f7ebc77",
+          "title": "Privileges are limited, separated from everyday work, reviewed and logged",
+          "description": "Is access to security functions and security-relevant information authorized explicitly for named roles; do people with privileged access use a non-privileged account for other work; are privileged accounts limited to named people or roles; are users' privileges reviewed on a set cadence and removed or reassigned when no longer needed; is use of privileged functions logged; and are non-privileged users prevented from running privileged functions?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-least-privilege-depth"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "cf1bd76d-1387-534f-81fc-67e8c52b5294",
+              "title": "Obtain attestation",
+              "description": "Is access to security functions and security-relevant information authorized explicitly for named roles; do people with privileged access use a non-privileged account for other work; are privileged accounts limited to named people or roles; are users' privileges reviewed on a set cadence and removed or reassigned when no longer needed; is use of privileged functions logged; and are non-privileged users prevented from running privileged functions?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-3"
+                  },
+                  {
+                    "control-id": "ac-6"
+                  },
+                  {
+                    "control-id": "ac-6.1"
+                  },
+                  {
+                    "control-id": "ac-6.2"
+                  },
+                  {
+                    "control-id": "ac-6.5"
+                  },
+                  {
+                    "control-id": "ac-6.7"
+                  },
+                  {
+                    "control-id": "ac-6.9"
+                  },
+                  {
+                    "control-id": "ac-6.10"
                   }
                 ]
               }
@@ -3178,6 +4534,9 @@
                   },
                   {
                     "control-id": "au-11"
+                  },
+                  {
+                    "control-id": "au-9.4"
                   }
                 ]
               }
@@ -3222,6 +4581,24 @@
                   },
                   {
                     "control-id": "au-7"
+                  },
+                  {
+                    "control-id": "au-6.1"
+                  },
+                  {
+                    "control-id": "au-6.3"
+                  },
+                  {
+                    "control-id": "au-7.1"
+                  },
+                  {
+                    "control-id": "si-4.2"
+                  },
+                  {
+                    "control-id": "si-4.4"
+                  },
+                  {
+                    "control-id": "si-4.5"
                   }
                 ]
               }
@@ -3263,6 +4640,12 @@
                   },
                   {
                     "control-id": "au-5"
+                  },
+                  {
+                    "control-id": "ca-7.1"
+                  },
+                  {
+                    "control-id": "ca-7.4"
                   }
                 ]
               }
@@ -3307,6 +4690,68 @@
                   },
                   {
                     "control-id": "ma-6"
+                  },
+                  {
+                    "control-id": "ma-3.1"
+                  },
+                  {
+                    "control-id": "ma-3.2"
+                  },
+                  {
+                    "control-id": "ma-3.3"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "899031b6-eda2-5db7-8529-5b34c11403d9",
+          "title": "Maintenance tools and media are inspected, and equipment with organizational information is not removed without approval",
+          "description": "Are maintenance tools brought in by maintenance staff inspected for improper or unauthorized changes; is media holding diagnostic or test programs checked for malicious code before use; and is maintenance equipment able to hold organizational information prevented from leaving unless it is verified to hold none, sanitized, kept, or its removal approved?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-maintenance-tools-inspected"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "b8fa36af-89bd-5c20-9252-d7e4be347b9a",
+              "title": "Obtain attestation",
+              "description": "Are maintenance tools brought in by maintenance staff inspected for improper or unauthorized changes; is media holding diagnostic or test programs checked for malicious code before use; and is maintenance equipment able to hold organizational information prevented from leaving unless it is verified to hold none, sanitized, kept, or its removal approved?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ma-2"
+                  },
+                  {
+                    "control-id": "ma-3"
+                  },
+                  {
+                    "control-id": "ma-6"
+                  },
+                  {
+                    "control-id": "ma-3.1"
+                  },
+                  {
+                    "control-id": "ma-3.2"
+                  },
+                  {
+                    "control-id": "ma-3.3"
                   }
                 ]
               }
@@ -3445,6 +4890,18 @@
                   },
                   {
                     "control-id": "sc-15"
+                  },
+                  {
+                    "control-id": "ac-18.1"
+                  },
+                  {
+                    "control-id": "ac-18.3"
+                  },
+                  {
+                    "control-id": "ac-19.5"
+                  },
+                  {
+                    "control-id": "ac-11.1"
                   }
                 ]
               }
@@ -3486,6 +4943,30 @@
                   },
                   {
                     "control-id": "ia-2.2"
+                  },
+                  {
+                    "control-id": "ia-2.8"
+                  },
+                  {
+                    "control-id": "ia-2.12"
+                  },
+                  {
+                    "control-id": "ia-8.1"
+                  },
+                  {
+                    "control-id": "sa-4.10"
+                  },
+                  {
+                    "control-id": "ia-8.2"
+                  },
+                  {
+                    "control-id": "ia-8.4"
+                  },
+                  {
+                    "control-id": "ia-5.1"
+                  },
+                  {
+                    "control-id": "ia-5.2"
                   }
                 ]
               }
@@ -3534,6 +5015,68 @@
           }
         },
         {
+          "uuid": "7dede720-6b30-54ed-b2aa-2e8d13f6237a",
+          "title": "Log review and monitoring are automated, correlated and alerting",
+          "description": "Is log review, analysis and reporting supported by automated mechanisms built into the organization's processes; are records from different log stores correlated; can records be searched, sorted and processed automatically for events of interest; are automated tools used to analyze events in near real time; is inbound and outbound traffic monitored at a set frequency for unusual or unauthorized activity; and do alerts on defined signs of compromise reach named people?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-monitoring-automation"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "601ce08d-4576-54c9-b1fa-001fe5b33398",
+              "title": "Obtain attestation",
+              "description": "Is log review, analysis and reporting supported by automated mechanisms built into the organization's processes; are records from different log stores correlated; can records be searched, sorted and processed automatically for events of interest; are automated tools used to analyze events in near real time; is inbound and outbound traffic monitored at a set frequency for unusual or unauthorized activity; and do alerts on defined signs of compromise reach named people?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "au-6"
+                  },
+                  {
+                    "control-id": "si-4"
+                  },
+                  {
+                    "control-id": "au-7"
+                  },
+                  {
+                    "control-id": "au-6.1"
+                  },
+                  {
+                    "control-id": "au-6.3"
+                  },
+                  {
+                    "control-id": "au-7.1"
+                  },
+                  {
+                    "control-id": "si-4.2"
+                  },
+                  {
+                    "control-id": "si-4.4"
+                  },
+                  {
+                    "control-id": "si-4.5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "c8f92f35-28d3-522c-9a68-c1081edeca24",
           "title": "No credentials, keys or tokens committed to the repository",
           "description": "No credential in tracked files: a private key header of any type, in any case (including PKCS#8, OPENSSH, EC, encrypted and PGP); an AWS (AKIA, ASIA), GitHub, Slack or Stripe token; an sk- key (OpenAI, Anthropic, OpenRouter) or Google AIza key; or a value assigned in code, JSON, YAML, INI or .env form to a name whose last word is password, passwd, pwd, passphrase, secret, token, apikey or credential(s), or key after api, secret, private, access, auth, client, master, signing, encryption, app, service, account or license. A quoted value assigned to a credential name counts when it is 12 or more characters with no whitespace. In configuration, .env, shell and other non-code files an unquoted value counts too, when nothing but a comment follows it; in source-code files (.py, .js, .ts, .go, .java and similar), and in JavaScript inside an open script element in a web page (.html, .htm, .xhtml), an unquoted value is code and does not count; comments, self-closing script tags, scripts whose type is not JavaScript, textarea content and markup around a script are not code. A value does not count when it is made only of letters, is a constant name, a path, a URL, an environment or template reference ($VAR, ${...}, $(...), {{...}}, os.environ, getenv), a format string, lower-case words joined by - _ . # : / with no letter-and-digit run of five or more, a placeholder (EXAMPLE, PLACEHOLDER, CHANGEME, REDACTED, xxx, your_, <...>, dummy), or a detection pattern: a value holding two different pieces of regular-expression syntax (a range class such as [A-Za-z0-9], a class of three or more lower-case letters such as [pousr], \\d \\D \\s \\S \\w \\W \\b \\B, a count such as {30} or {30,}, (?: (?= (?! (?<= (?<!, or .* .+ .*? .+?), or one of them in a value wrapped in /\u2026/, #\u2026# or ~\u2026~, and whose letters and digits, once that syntax is removed, are fewer than eight or do not mix letters and digits. Not matched: values containing whitespace, names with a further suffix (DB_PASSWORD_PROD), credentials inside URLs, and other providers' token shapes. Searched: the staged content of every tracked file (so a file deleted or cleaned in the work tree is still searched), read by the check itself, with git's replace objects switched off, so neither .gitattributes nor other repository settings can hide a file. UTF-8 text, and UTF-16 or UTF-32 with a byte-order mark. Not searched: binary files (a NUL byte in the first 8000 bytes), empty and intent-to-add files, submodules, untracked files, history before the current index, and files ending .lock, .sum, .min.js or .map, the top-level attestations/ and evidence/ folders, and declared output paths. Inconclusive when git cannot list or read the files, when a merge is unresolved, or when nothing in scope could be searched. A finding names the file, line and kind, and shows only the first four characters of the value.",
@@ -3568,6 +5111,71 @@
                   },
                   {
                     "control-id": "sa-15"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "c507122c-3b5f-5726-8580-cfce2093136b",
+          "title": "Password authentication follows current rules",
+          "description": "Where passwords are used, is a list of commonly used, expected or compromised passwords kept current and checked against when a password is set; are passwords sent only over protected channels and stored only salted and hashed; is a new password required when an account is recovered; are long passphrases allowed, including spaces and all printable characters; are automated tools used to help people choose strong passwords; and are any further composition and lifetime rules the organization sets enforced?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-password-authentication"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "c3e5e242-fb7e-5711-b867-248f85dd2521",
+              "title": "Obtain attestation",
+              "description": "Where passwords are used, is a list of commonly used, expected or compromised passwords kept current and checked against when a password is set; are passwords sent only over protected channels and stored only salted and hashed; is a new password required when an account is recovered; are long passphrases allowed, including spaces and all printable characters; are automated tools used to help people choose strong passwords; and are any further composition and lifetime rules the organization sets enforced?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ia-2.1"
+                  },
+                  {
+                    "control-id": "ia-2.2"
+                  },
+                  {
+                    "control-id": "ia-2.8"
+                  },
+                  {
+                    "control-id": "ia-2.12"
+                  },
+                  {
+                    "control-id": "ia-8.1"
+                  },
+                  {
+                    "control-id": "sa-4.10"
+                  },
+                  {
+                    "control-id": "ia-8.2"
+                  },
+                  {
+                    "control-id": "ia-8.4"
+                  },
+                  {
+                    "control-id": "ia-5.1"
+                  },
+                  {
+                    "control-id": "ia-5.2"
                   }
                 ]
               }
@@ -3679,6 +5287,92 @@
           }
         },
         {
+          "uuid": "437ad1a7-9e4c-55e6-b9f3-7f34e6eed733",
+          "title": "Physical intrusion alarms, surveillance and fire detection alert someone automatically",
+          "description": "Are physical intrusion alarms and surveillance equipment monitored at the places that hold the system, and do fire detection systems activate automatically and notify named people and emergency responders, at those places or under the provider's attested controls?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-physical-monitoring-alarms"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "ca92ea48-6b20-5ca4-b374-3de98787b619",
+              "title": "Obtain attestation",
+              "description": "Are physical intrusion alarms and surveillance equipment monitored at the places that hold the system, and do fire detection systems activate automatically and notify named people and emergency responders, at those places or under the provider's attested controls?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "pe-2"
+                  },
+                  {
+                    "control-id": "pe-3"
+                  },
+                  {
+                    "control-id": "pe-4"
+                  },
+                  {
+                    "control-id": "pe-5"
+                  },
+                  {
+                    "control-id": "pe-6"
+                  },
+                  {
+                    "control-id": "pe-8"
+                  },
+                  {
+                    "control-id": "pe-9"
+                  },
+                  {
+                    "control-id": "pe-10"
+                  },
+                  {
+                    "control-id": "pe-11"
+                  },
+                  {
+                    "control-id": "pe-12"
+                  },
+                  {
+                    "control-id": "pe-13"
+                  },
+                  {
+                    "control-id": "pe-14"
+                  },
+                  {
+                    "control-id": "pe-15"
+                  },
+                  {
+                    "control-id": "pe-16"
+                  },
+                  {
+                    "control-id": "pe-17"
+                  },
+                  {
+                    "control-id": "pe-6.1"
+                  },
+                  {
+                    "control-id": "pe-13.1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "a7b82b07-2879-5cee-9296-ca25a1e5ab50",
           "title": "The organization's own premises and off-site work are protected",
           "description": "Where the system's equipment or information is in places the organization controls (offices, homes, equipment taken off-site or travelling): are entry, visitors, monitoring, repairs to physical security components (recorded), equipment siting, clear desks and screens, storage media, secure disposal or reuse of the organization's own equipment, and off-site and travelling equipment (including devices taken to high-risk places) protected in proportion to the risk? If the organization has no premises of its own that hold the system's equipment or information, say so.",
@@ -3752,6 +5446,12 @@
                   },
                   {
                     "control-id": "pe-17"
+                  },
+                  {
+                    "control-id": "pe-6.1"
+                  },
+                  {
+                    "control-id": "pe-13.1"
                   }
                 ]
               }
@@ -3832,6 +5532,77 @@
                   },
                   {
                     "control-id": "pe-17"
+                  },
+                  {
+                    "control-id": "pe-6.1"
+                  },
+                  {
+                    "control-id": "pe-13.1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "7bfb51be-4276-5f67-8091-8fc16b2d78a2",
+          "title": "Public-key authentication is validated and its private keys protected",
+          "description": "Where public keys authenticate, are certificates validated by building a path to an accepted trust anchor and checking their status, is access to the private keys controlled, is each authenticated identity mapped to its account, and is revocation data available when the network is not?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-pki-authentication"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "3b9112fb-d666-5bb1-b689-ac1b5e3a83b4",
+              "title": "Obtain attestation",
+              "description": "Where public keys authenticate, are certificates validated by building a path to an accepted trust anchor and checking their status, is access to the private keys controlled, is each authenticated identity mapped to its account, and is revocation data available when the network is not?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ia-2.1"
+                  },
+                  {
+                    "control-id": "ia-2.2"
+                  },
+                  {
+                    "control-id": "ia-2.8"
+                  },
+                  {
+                    "control-id": "ia-2.12"
+                  },
+                  {
+                    "control-id": "ia-8.1"
+                  },
+                  {
+                    "control-id": "sa-4.10"
+                  },
+                  {
+                    "control-id": "ia-8.2"
+                  },
+                  {
+                    "control-id": "ia-8.4"
+                  },
+                  {
+                    "control-id": "ia-5.1"
+                  },
+                  {
+                    "control-id": "ia-5.2"
                   }
                 ]
               }
@@ -4258,6 +6029,9 @@
                   },
                   {
                     "control-id": "si-5"
+                  },
+                  {
+                    "control-id": "si-2.2"
                   }
                 ]
               }
@@ -4299,6 +6073,83 @@
                   },
                   {
                     "control-id": "ma-4"
+                  },
+                  {
+                    "control-id": "ac-17.1"
+                  },
+                  {
+                    "control-id": "ac-17.2"
+                  },
+                  {
+                    "control-id": "ac-17.3"
+                  },
+                  {
+                    "control-id": "ac-17.4"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "8e17aecd-de31-5d39-b116-76b825b759dc",
+          "title": "Authentication resists replay, and PIV credentials are accepted where required",
+          "description": "Is authentication to privileged and non-privileged accounts resistant to replay (for example one-time codes, challenge-response or phishing-resistant keys); and, where the system must accept them, are Personal Identity Verification credentials, including those of other federal agencies, accepted and verified, with only approved PIV products used?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-replay-resistant-authentication"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "c0e9acd0-f18c-56db-858f-8da54615b049",
+              "title": "Obtain attestation",
+              "description": "Is authentication to privileged and non-privileged accounts resistant to replay (for example one-time codes, challenge-response or phishing-resistant keys); and, where the system must accept them, are Personal Identity Verification credentials, including those of other federal agencies, accepted and verified, with only approved PIV products used?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ia-2.1"
+                  },
+                  {
+                    "control-id": "ia-2.2"
+                  },
+                  {
+                    "control-id": "ia-2.8"
+                  },
+                  {
+                    "control-id": "ia-2.12"
+                  },
+                  {
+                    "control-id": "ia-8.1"
+                  },
+                  {
+                    "control-id": "sa-4.10"
+                  },
+                  {
+                    "control-id": "ia-8.2"
+                  },
+                  {
+                    "control-id": "ia-8.4"
+                  },
+                  {
+                    "control-id": "ia-5.1"
+                  },
+                  {
+                    "control-id": "ia-5.2"
                   }
                 ]
               }
@@ -4340,6 +6191,15 @@
                   },
                   {
                     "control-id": "cp-10"
+                  },
+                  {
+                    "control-id": "cp-9.1"
+                  },
+                  {
+                    "control-id": "cp-9.8"
+                  },
+                  {
+                    "control-id": "cp-10.2"
                   }
                 ]
               }
@@ -4387,6 +6247,12 @@
                   },
                   {
                     "control-id": "ra-9"
+                  },
+                  {
+                    "control-id": "ra-3.1"
+                  },
+                  {
+                    "control-id": "sa-15.3"
                   }
                 ]
               }
@@ -4647,6 +6513,9 @@
                     "control-id": "au-11"
                   },
                   {
+                    "control-id": "au-9.4"
+                  },
+                  {
                     "control-id": "sc-2"
                   },
                   {
@@ -4657,6 +6526,9 @@
                   },
                   {
                     "control-id": "sc-39"
+                  },
+                  {
+                    "control-id": "sc-7.5"
                   },
                   {
                     "control-id": "ac-8"
@@ -4686,10 +6558,25 @@
                     "control-id": "ia-4"
                   },
                   {
+                    "control-id": "ia-5.6"
+                  },
+                  {
                     "control-id": "ac-17"
                   },
                   {
                     "control-id": "ma-4"
+                  },
+                  {
+                    "control-id": "ac-17.1"
+                  },
+                  {
+                    "control-id": "ac-17.2"
+                  },
+                  {
+                    "control-id": "ac-17.3"
+                  },
+                  {
+                    "control-id": "ac-17.4"
                   },
                   {
                     "control-id": "si-3"
@@ -4713,10 +6600,19 @@
                     "control-id": "si-8"
                   },
                   {
+                    "control-id": "si-8.2"
+                  },
+                  {
                     "control-id": "cp-6"
                   },
                   {
                     "control-id": "cp-7"
+                  },
+                  {
+                    "control-id": "cp-6.1"
+                  },
+                  {
+                    "control-id": "cp-7.1"
                   },
                   {
                     "control-id": "sc-5"
@@ -4735,6 +6631,9 @@
                   },
                   {
                     "control-id": "sr-11"
+                  },
+                  {
+                    "control-id": "si-7.1"
                   },
                   {
                     "control-id": "cm-10"
@@ -4812,6 +6711,12 @@
                   },
                   {
                     "control-id": "ir-2"
+                  },
+                  {
+                    "control-id": "at-2.2"
+                  },
+                  {
+                    "control-id": "at-2.3"
                   }
                 ]
               }
@@ -4948,6 +6853,97 @@
           }
         },
         {
+          "uuid": "6c8e0f3c-290a-5e6c-8c55-21858dc70c17",
+          "title": "The rules of behavior cover social media and outside sites",
+          "description": "Do the rules of behavior restrict the use of social media, social networking sites and outside sites or applications: what organizational information may be posted on public sites, and the use of organization-provided identifiers and authenticators to create accounts on outside sites?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-social-media-rules"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "edb2ecf1-d968-5de7-bd81-27ae31095b07",
+              "title": "Obtain attestation",
+              "description": "Do the rules of behavior restrict the use of social media, social networking sites and outside sites or applications: what organizational information may be posted on public sites, and the use of organization-provided identifiers and authenticators to create accounts on outside sites?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "pl-4"
+                  },
+                  {
+                    "control-id": "ps-6"
+                  },
+                  {
+                    "control-id": "pl-4.1"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "c7a9a792-4e8b-55ab-8c38-ff9e765d411c",
+          "title": "Functions are reviewed, and only authorized software can run",
+          "description": "Is the system reviewed on a set cadence to find and remove unnecessary or insecure functions, ports, protocols and services; is the running of programs the organization forbids prevented; and is software allowed to run only if it is on an authorized list (allow by exception), with that list reviewed and updated?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-software-allowlist"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "3db14b18-976b-5aa2-8e0b-e11536949d31",
+              "title": "Obtain attestation",
+              "description": "Is the system reviewed on a set cadence to find and remove unnecessary or insecure functions, ports, protocols and services; is the running of programs the organization forbids prevented; and is software allowed to run only if it is on an authorized list (allow by exception), with that list reviewed and updated?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "cm-7"
+                  },
+                  {
+                    "control-id": "cm-7.1"
+                  },
+                  {
+                    "control-id": "cm-7.2"
+                  },
+                  {
+                    "control-id": "cm-7.5"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "9b740597-972a-50e2-8055-838bf41e78bb",
           "title": "Access to the source code and to make changes is limited and analysed",
           "description": "Is write access to the system's source code, configuration and deployment limited to named people and reviewed; are changes analysed for their security impact before they are made and checked afterwards; and does whoever develops the system (in-house or a supplier) manage its configuration and control the integrity of changes?",
@@ -4991,6 +6987,15 @@
                   },
                   {
                     "control-id": "cm-4"
+                  },
+                  {
+                    "control-id": "cm-3.2"
+                  },
+                  {
+                    "control-id": "cm-3.4"
+                  },
+                  {
+                    "control-id": "cm-4.2"
                   }
                 ]
               }
@@ -5029,6 +7034,9 @@
                 "include-controls": [
                   {
                     "control-id": "si-8"
+                  },
+                  {
+                    "control-id": "si-8.2"
                   }
                 ]
               }
@@ -5079,6 +7087,68 @@
                   },
                   {
                     "control-id": "sa-9"
+                  },
+                  {
+                    "control-id": "ac-20.1"
+                  },
+                  {
+                    "control-id": "ac-20.2"
+                  },
+                  {
+                    "control-id": "sa-9.2"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "bc4d7ce8-cd88-5559-8a5a-250da49b511a",
+          "title": "Supply chain risks are assessed, and critical components are identified",
+          "description": "Are the supply chain risks of the system's components and services assessed, and the assessment updated when they change; and is the developer of the system or its components required to do a criticality analysis, at the life-cycle decision points and to the level of rigor the organization sets, to identify the critical components and functions?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-supply-chain-and-criticality"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "21d06110-e139-5cb2-9377-d8c3c9f0e839",
+              "title": "Obtain attestation",
+              "description": "Are the supply chain risks of the system's components and services assessed, and the assessment updated when they change; and is the developer of the system or its components required to do a criticality analysis, at the life-cycle decision points and to the level of rigor the organization sets, to identify the critical components and functions?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ra-2"
+                  },
+                  {
+                    "control-id": "ra-3"
+                  },
+                  {
+                    "control-id": "ra-7"
+                  },
+                  {
+                    "control-id": "ra-9"
+                  },
+                  {
+                    "control-id": "ra-3.1"
+                  },
+                  {
+                    "control-id": "sa-15.3"
                   }
                 ]
               }
@@ -5129,6 +7199,24 @@
                   },
                   {
                     "control-id": "sr-8"
+                  },
+                  {
+                    "control-id": "sa-4.1"
+                  },
+                  {
+                    "control-id": "sa-4.2"
+                  },
+                  {
+                    "control-id": "sa-4.9"
+                  },
+                  {
+                    "control-id": "sr-2.1"
+                  },
+                  {
+                    "control-id": "sr-11.1"
+                  },
+                  {
+                    "control-id": "sr-11.2"
                   }
                 ]
               }
@@ -5246,6 +7334,9 @@
                   },
                   {
                     "control-id": "si-5"
+                  },
+                  {
+                    "control-id": "si-2.2"
                   }
                 ]
               }
@@ -5298,6 +7389,130 @@
               }
             ]
           }
+        },
+        {
+          "uuid": "cf71d58d-3f68-54c3-b0d0-14d6489d7b8e",
+          "title": "Scanning knows current vulnerabilities, reaches deep enough, and outsiders can report vulnerabilities",
+          "description": "Are the vulnerabilities scanned for updated before each scan and at a set frequency; do scans use privileged access where that is needed to find vulnerabilities; and is there a public channel through which outsiders can report vulnerabilities, with how reports are handled?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-vulnerability-scanning-scope"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "d2a3cf4a-12ab-5e3a-b49e-f068eba3f00b",
+              "title": "Obtain attestation",
+              "description": "Are the vulnerabilities scanned for updated before each scan and at a set frequency; do scans use privileged access where that is needed to find vulnerabilities; and is there a public channel through which outsiders can report vulnerabilities, with how reports are handled?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ra-5"
+                  },
+                  {
+                    "control-id": "sr-3"
+                  },
+                  {
+                    "control-id": "ra-5.2"
+                  },
+                  {
+                    "control-id": "ra-5.5"
+                  },
+                  {
+                    "control-id": "ra-5.11"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "uuid": "166cacb4-5bf8-5e15-8ce0-806c213dca10",
+          "title": "Wireless access is authenticated and encrypted or turned off, mobile devices are fully encrypted, and locked screens are concealed",
+          "description": "Is wireless access protected by authentication of users and devices and by encryption; are wireless networking capabilities embedded in components disabled where they are not intended for use; is the information on mobile devices protected by full-device or container encryption; and when a device locks, does the lock hide what was on the screen behind a publicly viewable image?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-wireless-and-device-encryption"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "ace848ec-0783-5326-a97f-4cd29d75dfb9",
+              "title": "Obtain attestation",
+              "description": "Is wireless access protected by authentication of users and devices and by encryption; are wireless networking capabilities embedded in components disabled where they are not intended for use; is the information on mobile devices protected by full-device or container encryption; and when a device locks, does the lock hide what was on the screen behind a publicly viewable image?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ac-18"
+                  },
+                  {
+                    "control-id": "ac-19"
+                  },
+                  {
+                    "control-id": "cm-11"
+                  },
+                  {
+                    "control-id": "mp-2"
+                  },
+                  {
+                    "control-id": "mp-3"
+                  },
+                  {
+                    "control-id": "mp-4"
+                  },
+                  {
+                    "control-id": "mp-5"
+                  },
+                  {
+                    "control-id": "mp-7"
+                  },
+                  {
+                    "control-id": "sc-15"
+                  },
+                  {
+                    "control-id": "ac-18.1"
+                  },
+                  {
+                    "control-id": "ac-18.3"
+                  },
+                  {
+                    "control-id": "ac-19.5"
+                  },
+                  {
+                    "control-id": "ac-11.1"
+                  }
+                ]
+              }
+            ]
+          }
         }
       ]
     },
@@ -5314,13 +7529,16 @@
     "reviewed-controls": {
       "control-selections": [
         {
-          "description": "Controls reachable through the Baseline crosswalk at the version named in metadata. Excluded as not applicable \u2014 BL-CP-01 (cp-10, cp-9): No persistent state is held in this boundary; the datastore is assessed under a separate boundary with its own artifact.",
+          "description": "Controls reachable through the Baseline crosswalk at the version named in metadata. Excluded as not applicable \u2014 BL-CP-01 (cp-10, cp-10.2, cp-9, cp-9.1, cp-9.8): No persistent state is held in this boundary; the datastore is assessed under a separate boundary with its own artifact.",
           "include-controls": [
             {
               "control-id": "ac-1"
             },
             {
               "control-id": "ac-11"
+            },
+            {
+              "control-id": "ac-11.1"
             },
             {
               "control-id": "ac-12"
@@ -5332,16 +7550,61 @@
               "control-id": "ac-17"
             },
             {
+              "control-id": "ac-17.1"
+            },
+            {
+              "control-id": "ac-17.2"
+            },
+            {
+              "control-id": "ac-17.3"
+            },
+            {
+              "control-id": "ac-17.4"
+            },
+            {
               "control-id": "ac-18"
+            },
+            {
+              "control-id": "ac-18.1"
+            },
+            {
+              "control-id": "ac-18.3"
             },
             {
               "control-id": "ac-19"
             },
             {
+              "control-id": "ac-19.5"
+            },
+            {
               "control-id": "ac-2"
             },
             {
+              "control-id": "ac-2.1"
+            },
+            {
+              "control-id": "ac-2.13"
+            },
+            {
+              "control-id": "ac-2.2"
+            },
+            {
+              "control-id": "ac-2.3"
+            },
+            {
+              "control-id": "ac-2.4"
+            },
+            {
+              "control-id": "ac-2.5"
+            },
+            {
               "control-id": "ac-20"
+            },
+            {
+              "control-id": "ac-20.1"
+            },
+            {
+              "control-id": "ac-20.2"
             },
             {
               "control-id": "ac-21"
@@ -5362,6 +7625,24 @@
               "control-id": "ac-6"
             },
             {
+              "control-id": "ac-6.1"
+            },
+            {
+              "control-id": "ac-6.10"
+            },
+            {
+              "control-id": "ac-6.2"
+            },
+            {
+              "control-id": "ac-6.5"
+            },
+            {
+              "control-id": "ac-6.7"
+            },
+            {
+              "control-id": "ac-6.9"
+            },
+            {
               "control-id": "ac-7"
             },
             {
@@ -5372,6 +7653,12 @@
             },
             {
               "control-id": "at-2"
+            },
+            {
+              "control-id": "at-2.2"
+            },
+            {
+              "control-id": "at-2.3"
             },
             {
               "control-id": "at-3"
@@ -5395,6 +7682,9 @@
               "control-id": "au-3"
             },
             {
+              "control-id": "au-3.1"
+            },
+            {
               "control-id": "au-4"
             },
             {
@@ -5404,13 +7694,25 @@
               "control-id": "au-6"
             },
             {
+              "control-id": "au-6.1"
+            },
+            {
+              "control-id": "au-6.3"
+            },
+            {
               "control-id": "au-7"
+            },
+            {
+              "control-id": "au-7.1"
             },
             {
               "control-id": "au-8"
             },
             {
               "control-id": "au-9"
+            },
+            {
+              "control-id": "au-9.4"
             },
             {
               "control-id": "ca-1"
@@ -5434,6 +7736,12 @@
               "control-id": "ca-7"
             },
             {
+              "control-id": "ca-7.1"
+            },
+            {
+              "control-id": "ca-7.4"
+            },
+            {
               "control-id": "ca-8"
             },
             {
@@ -5452,13 +7760,34 @@
               "control-id": "cm-12"
             },
             {
+              "control-id": "cm-12.1"
+            },
+            {
               "control-id": "cm-2"
+            },
+            {
+              "control-id": "cm-2.2"
+            },
+            {
+              "control-id": "cm-2.3"
+            },
+            {
+              "control-id": "cm-2.7"
             },
             {
               "control-id": "cm-3"
             },
             {
+              "control-id": "cm-3.2"
+            },
+            {
+              "control-id": "cm-3.4"
+            },
+            {
               "control-id": "cm-4"
+            },
+            {
+              "control-id": "cm-4.2"
             },
             {
               "control-id": "cm-5"
@@ -5470,7 +7799,22 @@
               "control-id": "cm-7"
             },
             {
+              "control-id": "cm-7.1"
+            },
+            {
+              "control-id": "cm-7.2"
+            },
+            {
+              "control-id": "cm-7.5"
+            },
+            {
               "control-id": "cm-8"
+            },
+            {
+              "control-id": "cm-8.1"
+            },
+            {
+              "control-id": "cm-8.3"
             },
             {
               "control-id": "cm-9"
@@ -5482,19 +7826,52 @@
               "control-id": "cp-2"
             },
             {
+              "control-id": "cp-2.1"
+            },
+            {
+              "control-id": "cp-2.3"
+            },
+            {
+              "control-id": "cp-2.8"
+            },
+            {
               "control-id": "cp-3"
             },
             {
               "control-id": "cp-4"
             },
             {
+              "control-id": "cp-4.1"
+            },
+            {
               "control-id": "cp-6"
+            },
+            {
+              "control-id": "cp-6.1"
+            },
+            {
+              "control-id": "cp-6.3"
             },
             {
               "control-id": "cp-7"
             },
             {
+              "control-id": "cp-7.1"
+            },
+            {
+              "control-id": "cp-7.2"
+            },
+            {
+              "control-id": "cp-7.3"
+            },
+            {
               "control-id": "cp-8"
+            },
+            {
+              "control-id": "cp-8.1"
+            },
+            {
+              "control-id": "cp-8.2"
             },
             {
               "control-id": "ia-1"
@@ -5506,10 +7883,25 @@
               "control-id": "ia-12"
             },
             {
+              "control-id": "ia-12.2"
+            },
+            {
+              "control-id": "ia-12.3"
+            },
+            {
+              "control-id": "ia-12.5"
+            },
+            {
               "control-id": "ia-2.1"
             },
             {
+              "control-id": "ia-2.12"
+            },
+            {
               "control-id": "ia-2.2"
+            },
+            {
+              "control-id": "ia-2.8"
             },
             {
               "control-id": "ia-3"
@@ -5518,7 +7910,19 @@
               "control-id": "ia-4"
             },
             {
+              "control-id": "ia-4.4"
+            },
+            {
               "control-id": "ia-5"
+            },
+            {
+              "control-id": "ia-5.1"
+            },
+            {
+              "control-id": "ia-5.2"
+            },
+            {
+              "control-id": "ia-5.6"
             },
             {
               "control-id": "ia-6"
@@ -5530,6 +7934,15 @@
               "control-id": "ia-8"
             },
             {
+              "control-id": "ia-8.1"
+            },
+            {
+              "control-id": "ia-8.2"
+            },
+            {
+              "control-id": "ia-8.4"
+            },
+            {
               "control-id": "ir-1"
             },
             {
@@ -5539,7 +7952,13 @@
               "control-id": "ir-3"
             },
             {
+              "control-id": "ir-3.2"
+            },
+            {
               "control-id": "ir-4"
+            },
+            {
+              "control-id": "ir-4.1"
             },
             {
               "control-id": "ir-5"
@@ -5548,7 +7967,16 @@
               "control-id": "ir-6"
             },
             {
+              "control-id": "ir-6.1"
+            },
+            {
+              "control-id": "ir-6.3"
+            },
+            {
               "control-id": "ir-7"
+            },
+            {
+              "control-id": "ir-7.1"
             },
             {
               "control-id": "ir-8"
@@ -5561,6 +7989,15 @@
             },
             {
               "control-id": "ma-3"
+            },
+            {
+              "control-id": "ma-3.1"
+            },
+            {
+              "control-id": "ma-3.2"
+            },
+            {
+              "control-id": "ma-3.3"
             },
             {
               "control-id": "ma-4"
@@ -5608,6 +8045,9 @@
               "control-id": "pe-13"
             },
             {
+              "control-id": "pe-13.1"
+            },
+            {
               "control-id": "pe-14"
             },
             {
@@ -5635,6 +8075,9 @@
               "control-id": "pe-6"
             },
             {
+              "control-id": "pe-6.1"
+            },
+            {
               "control-id": "pe-8"
             },
             {
@@ -5654,6 +8097,9 @@
             },
             {
               "control-id": "pl-4"
+            },
+            {
+              "control-id": "pl-4.1"
             },
             {
               "control-id": "pl-8"
@@ -5701,7 +8147,19 @@
               "control-id": "ra-3"
             },
             {
+              "control-id": "ra-3.1"
+            },
+            {
               "control-id": "ra-5"
+            },
+            {
+              "control-id": "ra-5.11"
+            },
+            {
+              "control-id": "ra-5.2"
+            },
+            {
+              "control-id": "ra-5.5"
             },
             {
               "control-id": "ra-7"
@@ -5725,6 +8183,9 @@
               "control-id": "sa-15"
             },
             {
+              "control-id": "sa-15.3"
+            },
+            {
               "control-id": "sa-2"
             },
             {
@@ -5737,6 +8198,18 @@
               "control-id": "sa-4"
             },
             {
+              "control-id": "sa-4.1"
+            },
+            {
+              "control-id": "sa-4.10"
+            },
+            {
+              "control-id": "sa-4.2"
+            },
+            {
+              "control-id": "sa-4.9"
+            },
+            {
               "control-id": "sa-5"
             },
             {
@@ -5744,6 +8217,9 @@
             },
             {
               "control-id": "sa-9"
+            },
+            {
+              "control-id": "sa-9.2"
             },
             {
               "control-id": "sc-1"
@@ -5800,6 +8276,21 @@
               "control-id": "sc-7"
             },
             {
+              "control-id": "sc-7.3"
+            },
+            {
+              "control-id": "sc-7.4"
+            },
+            {
+              "control-id": "sc-7.5"
+            },
+            {
+              "control-id": "sc-7.7"
+            },
+            {
+              "control-id": "sc-7.8"
+            },
+            {
               "control-id": "sc-8"
             },
             {
@@ -5824,10 +8315,22 @@
               "control-id": "si-2"
             },
             {
+              "control-id": "si-2.2"
+            },
+            {
               "control-id": "si-3"
             },
             {
               "control-id": "si-4"
+            },
+            {
+              "control-id": "si-4.2"
+            },
+            {
+              "control-id": "si-4.4"
+            },
+            {
+              "control-id": "si-4.5"
             },
             {
               "control-id": "si-5"
@@ -5836,7 +8339,16 @@
               "control-id": "si-7"
             },
             {
+              "control-id": "si-7.1"
+            },
+            {
+              "control-id": "si-7.7"
+            },
+            {
               "control-id": "si-8"
+            },
+            {
+              "control-id": "si-8.2"
             },
             {
               "control-id": "sr-1"
@@ -5848,10 +8360,19 @@
               "control-id": "sr-11"
             },
             {
+              "control-id": "sr-11.1"
+            },
+            {
+              "control-id": "sr-11.2"
+            },
+            {
               "control-id": "sr-12"
             },
             {
               "control-id": "sr-2"
+            },
+            {
+              "control-id": "sr-2.1"
             },
             {
               "control-id": "sr-3"
@@ -5871,7 +8392,16 @@
               "control-id": "cp-10"
             },
             {
+              "control-id": "cp-10.2"
+            },
+            {
               "control-id": "cp-9"
+            },
+            {
+              "control-id": "cp-9.1"
+            },
+            {
+              "control-id": "cp-9.8"
             }
           ]
         }

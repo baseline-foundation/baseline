@@ -164,9 +164,9 @@
       "status": "partial"
     },
     "BL-AC-02": {
-      "statement": "Access is decided by GitHub organization membership and repository role, not by convention. The system itself makes no runtime authorization decision: it is a static site and a repository, with no authenticated users of its own.",
+      "statement": "Access is decided by GitHub organization membership and repository role, not by convention. The system itself makes no runtime authorization decision: it is a static site and a repository, with no authenticated users of its own. The finer points of least privilege the SP 800-53 enhancements ask for (privileged accounts limited and reviewed, a non-privileged account for everyday work, privileged functions logged) are not yet answered for chk-least-privilege-depth.",
       "responsible_role": "maintainer",
-      "status": "implemented"
+      "status": "partial"
     },
     "BL-AI-03": {
       "statement": "No AI credential exists in the system, because nothing in the boundary calls a model: no file imports a model SDK or calls a model provider's API. chk-ai-keys-not-in-source passes. The tests that plant fake keys build them at run time, so no tracked file holds a key the check matches, and the published examples show only redacted copies. The check has no exception for test files; exactly what it matches, and what it does not search, is stated in its definition. The deviation recorded on 11 December 2026 is withdrawn in 0.7.4.",
@@ -270,6 +270,11 @@
     },
     "BL-CM-04": {
       "statement": "Planned. The toolkit uses only the Python standard library and named, pinned tools in CI; an approved-software list for the maintainer's computer and a licence record are not yet kept. No security settings record exists yet.",
+      "responsible_role": "maintainer",
+      "status": "planned"
+    },
+    "BL-SC-09": {
+      "statement": "Not yet evidenced. The system has no external telecommunications services of its own: its traffic is carried by GitHub and the hosting provider, through their managed interfaces, and no remote device tunnels into it. That, and that no proxy routing is required, is not yet recorded for chk-external-connections.",
       "responsible_role": "maintainer",
       "status": "planned"
     },
@@ -388,9 +393,9 @@
       "status": "implemented"
     },
     "BL-RA-01": {
-      "statement": "Dependabot scans the GitHub Actions workflows weekly; the reference tooling has no third-party runtime dependencies at all, by design, so that an adopter can read every line that produces their evidence.",
+      "statement": "Dependabot scans the GitHub Actions workflows weekly; the reference tooling has no third-party runtime dependencies at all, by design, so that an adopter can read every line that produces their evidence. Vulnerability reports from outsiders have a public channel in SECURITY.md. Whether the scanning's vulnerability data is kept current and reaches deep enough is not yet answered for chk-vulnerability-scanning-scope.",
       "responsible_role": "maintainer",
-      "status": "implemented",
+      "status": "partial",
       "components": [
         "reference-tooling"
       ]

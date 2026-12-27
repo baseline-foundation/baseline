@@ -1,0 +1,14 @@
+{
+  "id": "chk-least-privilege-depth",
+  "title": "Privileges are limited, separated from everyday work, reviewed and logged",
+  "kind": "judgment",
+  "controls": [
+    "BL-AC-02"
+  ],
+  "question": "Is access to security functions and security-relevant information authorized explicitly for named roles; do people with privileged access use a non-privileged account for other work; are privileged accounts limited to named people or roles; are users' privileges reviewed on a set cadence and removed or reassigned when no longer needed; is use of privileged functions logged; and are non-privileged users prevented from running privileged functions?",
+  "evidence": {
+    "expect": "The list of privileged roles and accounts, the review records, the logging of privileged functions, and how non-privileged users are prevented from running them.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-least-privilege-depth.json"
+}

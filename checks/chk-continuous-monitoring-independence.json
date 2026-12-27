@@ -1,0 +1,14 @@
+{
+  "id": "chk-continuous-monitoring-independence",
+  "title": "Continuous monitoring is assessed independently and monitors risk",
+  "kind": "judgment",
+  "controls": [
+    "BL-CA-01"
+  ],
+  "question": "Are the controls monitored on an ongoing basis by assessors independent of the people who run them, and does continuous monitoring include risk monitoring: of control effectiveness, of compliance, and of changes that affect risk?",
+  "evidence": {
+    "expect": "The continuous monitoring strategy naming its assessors and their independence, and records of risk monitoring.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-continuous-monitoring-independence.json"
+}

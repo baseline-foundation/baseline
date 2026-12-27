@@ -1,0 +1,14 @@
+{
+  "id": "chk-physical-monitoring-alarms",
+  "title": "Physical intrusion alarms, surveillance and fire detection alert someone automatically",
+  "kind": "judgment",
+  "controls": [
+    "BL-PE-01"
+  ],
+  "question": "Are physical intrusion alarms and surveillance equipment monitored at the places that hold the system, and do fire detection systems activate automatically and notify named people and emergency responders, at those places or under the provider's attested controls?",
+  "evidence": {
+    "expect": "The provider's attestation covering intrusion alarms, surveillance and fire detection, or the organization's own records for its premises.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-physical-monitoring-alarms.json"
+}

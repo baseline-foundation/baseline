@@ -1,10 +1,10 @@
 {
   "plan-of-action-and-milestones": {
-    "uuid": "00e1c6a0-5f7e-5293-a002-ccfbb7e5299b",
+    "uuid": "b0e3f88d-e0d9-53f6-ab5b-7515819a739e",
     "metadata": {
       "title": "acme-api \u2014 plan of action and milestones (Baseline)",
-      "last-modified": "2026-12-27T00:15:07+00:00",
-      "version": "0.10.0",
+      "last-modified": "2026-12-27T01:23:41+00:00",
+      "version": "0.11.0",
       "oscal-version": "1.2.3",
       "roles": [
         {
@@ -47,7 +47,7 @@
     },
     "poam-items": [
       {
-        "uuid": "a26bd0a1-1bed-557b-afd7-8313667460da",
+        "uuid": "54fc47e2-049e-5a17-b806-fcf0ec81b622",
         "title": "F-001 \u2014 BL-IA-01",
         "description": "Multi-factor authentication is enforced for privileged access Remediate and re-run the validator. Severity high; due 2027-01-26.",
         "props": [
@@ -86,17 +86,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "7de76ade-0f78-5124-b192-662edfd39394"
+            "observation-uuid": "0863b029-9fa3-5f02-aabf-011166f88557"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "174a0ab2-cc2e-577a-abf9-697d4fa517e7"
+            "risk-uuid": "5a3f3f8e-16eb-59eb-b7e0-e5898775a214"
           }
         ]
       },
       {
-        "uuid": "f0ddeb2c-bd33-5c7e-a64f-5fa0c1f383fe",
+        "uuid": "5c9618a6-a424-5571-8cfc-468eb656796d",
         "title": "F-002 \u2014 BL-AU-02",
         "description": "Security events are reviewed on the stated cadence Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -125,17 +125,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "7fa8ce45-7ae2-5456-a050-21fd263922e8"
+            "observation-uuid": "c2721032-d6c7-5c68-981d-e27a298753fd"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "f4962063-be8b-5742-a503-0089a8ee0299"
+            "risk-uuid": "60b74ac8-90dc-5f03-bd28-2ce86b852c1c"
           }
         ]
       },
       {
-        "uuid": "f30b67f1-aaed-5904-b031-470ddae25257",
+        "uuid": "3554917d-82b2-5d25-85e1-62a5ae893e8e",
         "title": "F-003 \u2014 BL-CA-02",
         "description": "The system was assessed recently and its open findings are tracked; Someone independent of the work has reviewed the system's security Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -164,20 +164,20 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "2d951898-d550-5c12-bd94-ec10408d03e9"
+            "observation-uuid": "c214244f-cd27-5df8-83a4-5746bf88ac14"
           },
           {
-            "observation-uuid": "39c983da-4993-5c9a-93fd-355eca64296b"
+            "observation-uuid": "6e63ba9d-51e2-5345-bbf1-7828de51b31d"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "b0a555f1-86b4-564e-b02d-cd4ac714655f"
+            "risk-uuid": "630bfea6-45e7-5fc0-a90f-76f313d560fe"
           }
         ]
       },
       {
-        "uuid": "5f2210a2-374c-5441-8807-67b4720f41aa",
+        "uuid": "26bae8f4-bb5c-5c52-bd36-717feb6428b9",
         "title": "F-004 \u2014 BL-CM-02",
         "description": "The default branch requires review before merge Remediate and re-run the validator. Severity high; due 2027-01-26.",
         "props": [
@@ -216,17 +216,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "d90b478d-3cd2-52ea-9852-093c683a4c2e"
+            "observation-uuid": "f2ca3e25-ae39-5829-9e4f-c3920bbd6997"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "54be5d1c-6562-59e7-91a5-5bab3935b0a8"
+            "risk-uuid": "46bd23b6-4b8a-500c-b9ab-25dd4667536c"
           }
         ]
       },
       {
-        "uuid": "75398e78-a90f-5104-8529-6a863c8715cf",
+        "uuid": "9503724e-b2bd-5897-af54-50e1fcb38bcb",
         "title": "F-005 \u2014 BL-SI-01",
         "description": "Findings are remediated within the defined window Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -255,17 +255,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "9e2c479a-3bc2-5960-8ff8-91b8fb67d75f"
+            "observation-uuid": "a8bb36c0-23c6-5a6e-bbae-c9d4be4f079c"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "21d2ed7f-d00a-5fbe-9ab4-72a926b1c97f"
+            "risk-uuid": "bde2eca7-e1b1-5692-8f5f-0c092e6877af"
           }
         ]
       },
       {
-        "uuid": "4c5d69f9-9da9-5e2a-a238-07ffe17416ea",
+        "uuid": "5e93566e-1e38-5d9a-972b-6156e04b264b",
         "title": "F-006 \u2014 BL-IR-01",
         "description": "The incident response process has been exercised Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -294,17 +294,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "885b3790-89ed-5834-9f20-774dee3ebd63"
+            "observation-uuid": "ed9204e1-b4de-5827-bf16-1ef5b63524b3"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "65aa79b8-3403-5313-9dde-4622d8348f8c"
+            "risk-uuid": "64ad85d3-77d8-5e22-9af9-7761cb32112d"
           }
         ]
       },
       {
-        "uuid": "ecefb6bd-6b1a-556f-b85c-002e6635ae74",
+        "uuid": "f56656bd-79aa-598b-b67f-994ee01924a9",
         "title": "F-007 \u2014 BL-IR-02",
         "description": "Security events were recorded, assessed and closed only on evidence Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -333,17 +333,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "4e09bd13-8e89-588d-817d-ad681c1d27e0"
+            "observation-uuid": "212ab83f-5b80-50d3-9587-73caab1dae3a"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "3a012fd2-4b5e-5121-b097-9406ed15f13a"
+            "risk-uuid": "fc5433ec-c497-5673-affa-82eacab1af38"
           }
         ]
       },
       {
-        "uuid": "ee771ca0-0d57-5ccd-a992-553f99496199",
+        "uuid": "782c4989-0c2d-5989-b0ad-05221b1a531b",
         "title": "F-008 \u2014 BL-PL-02",
         "description": "A policy and procedures cover every control family Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -372,17 +372,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "94da049b-70a1-52b7-9ea6-404a81d275f4"
+            "observation-uuid": "ad44e55d-3bf5-59b2-9c85-ad926638c6b0"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "5e44aa0d-dc6e-5842-ac4f-5d0df6eb1d63"
+            "risk-uuid": "7de74155-fd34-566c-8857-a001dfc2ff57"
           }
         ]
       },
       {
-        "uuid": "5ce140f3-ce19-537a-ac76-2c9f31958f7e",
+        "uuid": "750122d1-2f36-5a51-b2ff-683935ce4213",
         "title": "F-009 \u2014 BL-PL-03",
         "description": "The system security plan states every control Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -411,17 +411,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "d1f2b74b-c013-5570-bef2-ba70c047120f"
+            "observation-uuid": "fa5cd403-a083-50d9-85cd-88df5da445b3"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "026e5899-eb13-54b5-bebf-ee66da35a61a"
+            "risk-uuid": "d8f0da55-fd05-5a65-8c81-34d747b47234"
           }
         ]
       },
       {
-        "uuid": "cd438c45-411a-5343-bf91-3adc6bd4678c",
+        "uuid": "af52711a-3213-5512-a585-bdaf701deea8",
         "title": "F-010 \u2014 BL-AI-01",
         "description": "An AI system and agent inventory is maintained in source Remediate and re-run the validator. Severity high; due 2027-01-26.",
         "props": [
@@ -450,17 +450,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "cbf7f305-9e9c-567b-92cc-ddc935793eb0"
+            "observation-uuid": "2beb12e9-1c57-56a8-9544-00ada7f85527"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "b5e08fde-2b85-5171-ac34-39e799a4f9a2"
+            "risk-uuid": "ab182b78-ca36-5c1b-971c-de9eb0f48e03"
           }
         ]
       },
       {
-        "uuid": "3b37bc9d-7086-5544-9307-03c8c1bb81ac",
+        "uuid": "70636b99-8bf1-50a7-a2ee-f87e85681f08",
         "title": "F-011 \u2014 BL-AI-10",
         "description": "Training and fine-tuning data provenance is recorded Remediate and re-run the validator. Severity high; due 2027-01-26.",
         "props": [
@@ -489,17 +489,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "1c959c03-7bbb-5f17-b2df-095db6155bdc"
+            "observation-uuid": "c62f98d1-14f3-5024-8adf-605335e8a733"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "cb4b87fe-56be-5eee-955b-f3342b47e723"
+            "risk-uuid": "0ebaa021-77ed-5c18-95bc-a36c9bcf085b"
           }
         ]
       },
       {
-        "uuid": "5b1f8d6e-fdc0-5819-a585-b4c874f3cff0",
+        "uuid": "62593bde-46eb-5d1e-aa34-d3c743b71700",
         "title": "F-012 \u2014 BL-AU-03",
         "description": "The log retention, protection and time settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -528,17 +528,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "98624bc1-6c2d-5c47-af39-105a3cc0a3d6"
+            "observation-uuid": "10f49a3d-601f-53b4-a1a6-5d0ac1471802"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "ce0dc4d4-8d23-5268-a840-92a36ebdaf6e"
+            "risk-uuid": "25044896-0317-5354-a555-01d97d396c71"
           }
         ]
       },
       {
-        "uuid": "885cbe17-cf76-5bcc-b45d-fd14c7351f7a",
+        "uuid": "e725b008-66c7-5e48-af73-9b45335f0f29",
         "title": "F-013 \u2014 BL-SC-03",
         "description": "The network boundary and isolation settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity high; due 2027-01-26.",
         "props": [
@@ -567,17 +567,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "a8e54286-a3c4-5093-9ccb-1b3ebd33d50b"
+            "observation-uuid": "03f4bf38-e0a7-5b57-9640-ff2170030ffd"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "42cad84b-6d8b-5998-97dc-1ea19a0d3a65"
+            "risk-uuid": "6008d0e0-9360-51d0-abcb-7677902fbb00"
           }
         ]
       },
       {
-        "uuid": "fff90d2c-bdf3-546a-83d6-a7ebcaaf82b5",
+        "uuid": "89528175-ce8c-595a-b4e3-defb09fd86f4",
         "title": "F-014 \u2014 BL-AC-06",
         "description": "The session and device-lock settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -606,17 +606,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "c29e3576-db10-5bdf-8311-9af4b4e9287a"
+            "observation-uuid": "637cbb5f-3ffe-5d6c-bd5c-fd7d7fd2095a"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "bf8d88e0-1b16-56ec-880f-132218a22fc2"
+            "risk-uuid": "65ea9504-7a7d-5b7f-a7d1-245ecdc4713c"
           }
         ]
       },
       {
-        "uuid": "a4294127-2f15-534e-be4e-6632aba818ed",
+        "uuid": "6d573c16-5e07-5753-b549-74ec637d3f69",
         "title": "F-015 \u2014 BL-IA-03",
         "description": "The sign-in hardening settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity high; due 2027-01-26.",
         "props": [
@@ -645,17 +645,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "1c253af4-0677-5c98-a720-f7d1ff880d28"
+            "observation-uuid": "e1351b64-7ff1-53c6-ba52-8b9b87c0fca9"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "7651bf66-7090-53fb-b0c7-1a8f92734c40"
+            "risk-uuid": "367e5a07-349e-5925-9da9-7e72ddaf715c"
           }
         ]
       },
       {
-        "uuid": "1943be7c-0f43-5dd8-bc51-a036a5784017",
+        "uuid": "c901b89f-727b-5a7e-9dc1-1aa91bb97fc1",
         "title": "F-016 \u2014 BL-IA-04",
         "description": "The account and authenticator settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity high; due 2027-01-26.",
         "props": [
@@ -684,17 +684,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "b0ca781b-cead-5239-9d22-e0f52bf157f2"
+            "observation-uuid": "1c67c654-5e78-577a-a886-c9e2605fdd3f"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "51204f50-38c1-5583-afda-3975a93ca7a4"
+            "risk-uuid": "9533a91a-9d10-5fc1-9f27-21a098ce1cb8"
           }
         ]
       },
       {
-        "uuid": "2babd021-8d94-5a5a-8822-f69093e0099b",
+        "uuid": "c9950e88-dade-557a-a4ce-c2b4c0173bc7",
         "title": "F-017 \u2014 BL-AC-07",
         "description": "The remote access settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity high; due 2027-01-26.",
         "props": [
@@ -723,17 +723,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "749117f6-2873-5cb7-ac19-ed60a5219467"
+            "observation-uuid": "f507defc-f0aa-5de0-8594-89878b233198"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "8ae6af1e-ba0b-5d46-afc8-b21b0db02b1c"
+            "risk-uuid": "b5f14a26-e1a1-5243-9768-8bbb22ba3f45"
           }
         ]
       },
       {
-        "uuid": "05a0227f-9fc5-500d-8e60-6bf4a16d5b84",
+        "uuid": "807ad169-ff14-5995-8018-9ff51ad17240",
         "title": "F-018 \u2014 BL-AC-05",
         "description": "The privileged account settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity high; due 2027-01-26.",
         "props": [
@@ -762,17 +762,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "1152a24c-80e8-56b6-a6ea-b65ada54c001"
+            "observation-uuid": "9e377a37-48af-5bf1-bd22-3547c01582d5"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "dfb41905-f0b9-53a8-b62c-a75fda741589"
+            "risk-uuid": "0f63d1dc-a52c-54a8-ae84-3fea59ccb0d6"
           }
         ]
       },
       {
-        "uuid": "666e9c45-8055-527d-9e37-2f12eb381d56",
+        "uuid": "954d83ee-e13e-5c64-b576-dd14ba6e576b",
         "title": "F-019 \u2014 BL-SI-02",
         "description": "The malicious-code protection settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity high; due 2027-01-26.",
         "props": [
@@ -801,17 +801,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "4502e9ed-b46b-50d4-a19e-e5babdf1c87c"
+            "observation-uuid": "ed8edc0c-5277-594a-b9a9-d2519cb01560"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "b17388cf-ffa2-50f3-aede-212d10906fb2"
+            "risk-uuid": "f8f252e5-6d46-5a80-aca6-6cb3842bea83"
           }
         ]
       },
       {
-        "uuid": "0e369bd5-9f11-5e62-aa30-b1451fe2817d",
+        "uuid": "f806a0ed-2df1-54ff-a29b-005f46f3f7b0",
         "title": "F-020 \u2014 BL-SA-03",
         "description": "The supported component settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity high; due 2027-01-26.",
         "props": [
@@ -840,17 +840,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "08d6ef34-ad57-51fb-a897-edd40169b94b"
+            "observation-uuid": "1241ff80-6069-594f-bb68-59d1863773a2"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "22407604-fd2e-5edf-ba0c-477bc9d2bcad"
+            "risk-uuid": "203027fd-1d58-529a-a23c-3bb937802664"
           }
         ]
       },
       {
-        "uuid": "ecd09934-f31f-5ef6-ab4c-477b132390c5",
+        "uuid": "c69d1002-ca92-514f-a4c0-039d90333796",
         "title": "F-021 \u2014 BL-SC-06",
         "description": "The certificate and DNS settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -879,17 +879,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "5cf4a1ca-8c31-5aba-9d1a-ef1c501b7ba3"
+            "observation-uuid": "dcb9bb56-e849-5559-a9b0-c411bcc6398e"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "f280f76d-78bc-5819-a2eb-4f0e689c5da6"
+            "risk-uuid": "854a725e-0739-5651-96bd-f7f1370cae11"
           }
         ]
       },
       {
-        "uuid": "9547a01f-7022-5f9b-bdb7-f4340fcf5675",
+        "uuid": "e5d85e99-2961-5dc2-a342-131db672db20",
         "title": "F-022 \u2014 BL-SC-08",
         "description": "The environment separation settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -918,17 +918,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "7fd4f0af-4808-57cb-bd91-fee4232029ee"
+            "observation-uuid": "42764434-9088-587a-b354-2a443def90b1"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "43c60e4f-f12e-54cb-b0fe-a69d2875df79"
+            "risk-uuid": "9e06177e-f4b8-5828-8c07-ad859ed7e147"
           }
         ]
       },
       {
-        "uuid": "cc6e3da7-47eb-51d5-943e-d4d311e1b0fa",
+        "uuid": "40bbec84-0ba1-5e94-9ebd-bc23ff886bd6",
         "title": "F-023 \u2014 BL-SC-07",
         "description": "The masking and test data settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -957,17 +957,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "d40fa77f-0837-531d-9665-b3c40fb2b512"
+            "observation-uuid": "f695fbb7-6177-5671-a925-4d05704c9183"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "b0bcd58e-785d-5254-81ed-571ddb96fd95"
+            "risk-uuid": "51e3a353-f23c-56c8-bff2-a9acad10b943"
           }
         ]
       },
       {
-        "uuid": "9f7bdccc-cd81-5acc-a043-077414f3c8cb",
+        "uuid": "ff1119e2-d18c-5b79-8f85-6f7d8dee74d0",
         "title": "F-024 \u2014 BL-SI-04",
         "description": "The spam filtering settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -996,17 +996,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "f46b5185-06b5-57ba-a8ba-679c9b139d38"
+            "observation-uuid": "8577a2ab-7232-5098-980d-b8ce4b457e6a"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "35bff999-cda7-5710-92ec-64c530d867d5"
+            "risk-uuid": "5ef458b4-1eaa-5751-bb37-41023dd91a1f"
           }
         ]
       },
       {
-        "uuid": "10ed684c-394e-5e0a-a007-4fec7ffb66d7",
+        "uuid": "39b7a53e-0aa5-5820-967f-635dc732ede4",
         "title": "F-025 \u2014 BL-CP-03",
         "description": "The alternate storage and processing settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -1035,17 +1035,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "5d82211a-d892-59b2-ad44-54c0a3f0607f"
+            "observation-uuid": "b8f24632-772f-5de1-9765-d968869b8c41"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "898f4167-e32e-534a-98b2-58c05d7880f6"
+            "risk-uuid": "53ea6f70-3d83-5b2b-b655-cb71d49d06d3"
           }
         ]
       },
       {
-        "uuid": "1d527a79-b1e9-57c0-ae26-5914bb8e5cc6",
+        "uuid": "ad66a19d-0307-5a9c-b96f-6bbef2bda9fa",
         "title": "F-026 \u2014 BL-SC-05",
         "description": "The capacity and flood protection settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -1074,17 +1074,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "c64ae945-162a-52ea-b684-99870c29acc3"
+            "observation-uuid": "5c53e1bc-a182-52e7-aa4c-8edb7c37eea7"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "e44e6bdc-f3d3-5a62-9341-885b5cb6fe26"
+            "risk-uuid": "cb183822-d5bb-5946-81ab-c24930423406"
           }
         ]
       },
       {
-        "uuid": "6794a87d-37b5-59f5-a95e-d095fc0e8346",
+        "uuid": "97a57402-3a1b-54ad-ab9a-369e2a308600",
         "title": "F-027 \u2014 BL-SC-04",
         "description": "The browser session and mobile code settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -1113,17 +1113,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "c376c639-1734-544d-aa42-eaa11ae98056"
+            "observation-uuid": "2912ee52-3a52-5a11-b28a-4c032c409394"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "38cabe62-96d9-5782-9808-c7e291e6bce2"
+            "risk-uuid": "14e73291-7fa2-5148-964e-e0d3cec0e6e5"
           }
         ]
       },
       {
-        "uuid": "61109fe8-30f5-52cf-9446-8d577dc7ebf3",
+        "uuid": "eed29e41-9353-50de-b684-21d203c7bef6",
         "title": "F-028 \u2014 BL-SI-03",
         "description": "The integrity settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity high; due 2027-01-26.",
         "props": [
@@ -1152,17 +1152,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "20cfc2c4-65dd-591a-be58-3230e26089c9"
+            "observation-uuid": "f4828d76-f06c-5c9c-8e81-09838d7827fb"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "1eee278f-f29d-5a6e-8374-43b52c07b9aa"
+            "risk-uuid": "1a11fd99-1adc-5ca8-ae1f-71686923d2de"
           }
         ]
       },
       {
-        "uuid": "d810f6db-373e-5076-b5c2-5ebeec56038c",
+        "uuid": "21ced4e0-f1b6-5d82-bdf9-1af981dafddb",
         "title": "F-029 \u2014 BL-CM-04",
         "description": "The authorized software and licence settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -1191,17 +1191,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "bd67f974-6530-5c04-b52b-0285a26a6705"
+            "observation-uuid": "6bdbc870-6100-5a19-840e-24a9c02ad926"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "8559f6ae-ac9c-5a94-8311-c04b5891e348"
+            "risk-uuid": "e8cbd091-69b1-5a39-a879-f5e83f53ff84"
           }
         ]
       },
       {
-        "uuid": "69d3e170-2728-5598-8389-115e78b85021",
+        "uuid": "fcdb2e93-6fd8-5c5a-a92d-6097418e75f4",
         "title": "F-030 \u2014 BL-IA-05",
         "description": "The outside user settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity high; due 2027-01-26.",
         "props": [
@@ -1230,17 +1230,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "2c61774e-ddfd-52c0-9d84-798e7116ac31"
+            "observation-uuid": "1279247c-533b-558b-b4a8-bb7dc1e94a16"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "3d3dee2a-432c-5726-9f34-630c0278b88b"
+            "risk-uuid": "fd0af81d-8ecd-5028-972c-1d3e3425a92a"
           }
         ]
       },
       {
-        "uuid": "0dd74d83-e2fd-5809-91dc-690379e46adb",
+        "uuid": "15d7f422-dbbe-5f66-a143-2e5e3cc09491",
         "title": "F-031 \u2014 BL-AC-03",
         "description": "The information flow settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -1269,17 +1269,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "fb9f6af2-72b7-54ff-b6c2-63aec4332b3d"
+            "observation-uuid": "845519c4-e654-5765-b492-b493c05ba23e"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "431a3207-056c-5196-8484-a2b0787b20ee"
+            "risk-uuid": "f8b44489-d234-58cc-80ea-86a181147c6a"
           }
         ]
       },
       {
-        "uuid": "d982402b-fd0f-5672-9f81-871451fdc3af",
+        "uuid": "0add2074-8fdb-5381-86cb-d0eb688e0783",
         "title": "F-032 \u2014 BL-SI-05",
         "description": "The application safety settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -1308,17 +1308,17 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "c1a30c0b-a40c-55b4-a76f-b64557d79d58"
+            "observation-uuid": "07e07918-06a3-51b7-9ac0-daf82802619b"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "3d62a859-eb20-5342-9dc1-0ae22adc58e9"
+            "risk-uuid": "98c3c459-9053-548e-817d-560d865b5131"
           }
         ]
       },
       {
-        "uuid": "8bc01f01-9b6f-550f-8a4d-9237374b6ad4",
+        "uuid": "1f91d49e-31aa-59d9-8b19-4db16f393d62",
         "title": "F-033 \u2014 BL-SA-04",
         "description": "The system documentation settings are recorded, complete, and meet Baseline's floors Remediate and re-run the validator. Severity moderate; due 2027-03-27.",
         "props": [
@@ -1347,25 +1347,25 @@
         ],
         "related-observations": [
           {
-            "observation-uuid": "e04f2904-b59f-56ed-852c-5d717045178c"
+            "observation-uuid": "8c241e05-fddf-595c-8b54-188e25115d33"
           }
         ],
         "related-risks": [
           {
-            "risk-uuid": "cb00f402-7b24-5486-a2a7-30cf031f7205"
+            "risk-uuid": "cad4dc3f-f742-5058-808c-c89b3cdb8e8a"
           }
         ]
       }
     ],
     "observations": [
       {
-        "uuid": "7de76ade-0f78-5124-b192-662edfd39394",
+        "uuid": "0863b029-9fa3-5f02-aabf-011166f88557",
         "title": "chk-mfa-enforced",
         "description": "Check chk-mfa-enforced reported a failure for BL-IA-01.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/mfa_enforced.sh\"",
@@ -1373,7 +1373,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-087"
+                "value": "E-106"
               },
               {
                 "name": "sha-256",
@@ -1387,7 +1387,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-088"
+                "value": "E-107"
               },
               {
                 "name": "sha-256",
@@ -1398,13 +1398,13 @@
         ]
       },
       {
-        "uuid": "7fa8ce45-7ae2-5456-a050-21fd263922e8",
+        "uuid": "c2721032-d6c7-5c68-981d-e27a298753fd",
         "title": "chk-log-review-cadence",
         "description": "Check chk-log-review-cadence reported a failure for BL-AU-02.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "attestation from attestations/chk-log-review-cadence.json",
@@ -1412,7 +1412,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-081"
+                "value": "E-099"
               },
               {
                 "name": "sha-256",
@@ -1423,13 +1423,13 @@
         ]
       },
       {
-        "uuid": "2d951898-d550-5c12-bd94-ec10408d03e9",
+        "uuid": "c214244f-cd27-5df8-83a4-5746bf88ac14",
         "title": "chk-assessment-current",
         "description": "Check chk-assessment-current reported a failure for BL-CA-02.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/assessment_current.sh\"",
@@ -1437,7 +1437,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-026"
+                "value": "E-028"
               },
               {
                 "name": "sha-256",
@@ -1448,13 +1448,13 @@
         ]
       },
       {
-        "uuid": "39c983da-4993-5c9a-93fd-355eca64296b",
+        "uuid": "6e63ba9d-51e2-5345-bbf1-7828de51b31d",
         "title": "chk-independent-review",
         "description": "Check chk-independent-review reported a failure for BL-CA-02.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "attestation from attestations/chk-independent-review.json",
@@ -1462,7 +1462,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-069"
+                "value": "E-085"
               },
               {
                 "name": "sha-256",
@@ -1473,13 +1473,13 @@
         ]
       },
       {
-        "uuid": "d90b478d-3cd2-52ea-9852-093c683a4c2e",
+        "uuid": "f2ca3e25-ae39-5829-9e4f-c3920bbd6997",
         "title": "chk-branch-protection",
         "description": "Check chk-branch-protection reported a failure for BL-CM-02.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/branch_protection.sh\"",
@@ -1487,7 +1487,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-038"
+                "value": "E-044"
               },
               {
                 "name": "sha-256",
@@ -1501,7 +1501,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-039"
+                "value": "E-045"
               },
               {
                 "name": "sha-256",
@@ -1512,13 +1512,13 @@
         ]
       },
       {
-        "uuid": "9e2c479a-3bc2-5960-8ff8-91b8fb67d75f",
+        "uuid": "a8bb36c0-23c6-5a6e-bbae-c9d4be4f079c",
         "title": "chk-remediation-sla",
         "description": "Check chk-remediation-sla reported a failure for BL-SI-01.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "attestation from attestations/chk-remediation-sla.json",
@@ -1526,7 +1526,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-106"
+                "value": "E-129"
               },
               {
                 "name": "sha-256",
@@ -1537,13 +1537,13 @@
         ]
       },
       {
-        "uuid": "885b3790-89ed-5834-9f20-774dee3ebd63",
+        "uuid": "ed9204e1-b4de-5827-bf16-1ef5b63524b3",
         "title": "chk-ir-exercise-evidence",
         "description": "Check chk-ir-exercise-evidence reported a failure for BL-IR-01.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "attestation from attestations/chk-ir-exercise-evidence.json",
@@ -1551,7 +1551,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-076"
+                "value": "E-093"
               },
               {
                 "name": "sha-256",
@@ -1562,13 +1562,13 @@
         ]
       },
       {
-        "uuid": "4e09bd13-8e89-588d-817d-ad681c1d27e0",
+        "uuid": "212ab83f-5b80-50d3-9587-73caab1dae3a",
         "title": "chk-event-closure-evidence",
         "description": "Check chk-event-closure-evidence reported a failure for BL-IR-02.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "attestation from attestations/chk-event-closure-evidence.json",
@@ -1576,7 +1576,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-060"
+                "value": "E-069"
               },
               {
                 "name": "sha-256",
@@ -1587,13 +1587,13 @@
         ]
       },
       {
-        "uuid": "94da049b-70a1-52b7-9ea6-404a81d275f4",
+        "uuid": "ad44e55d-3bf5-59b2-9c85-ad926638c6b0",
         "title": "chk-policy-coverage",
         "description": "Check chk-policy-coverage reported a failure for BL-PL-02.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/policy_coverage.sh\"",
@@ -1601,7 +1601,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-097"
+                "value": "E-120"
               },
               {
                 "name": "sha-256",
@@ -1612,13 +1612,13 @@
         ]
       },
       {
-        "uuid": "d1f2b74b-c013-5570-bef2-ba70c047120f",
+        "uuid": "fa5cd403-a083-50d9-85cd-88df5da445b3",
         "title": "chk-security-plan-complete",
         "description": "Check chk-security-plan-complete reported a failure for BL-PL-03.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/security_plan_complete.sh\"",
@@ -1626,24 +1626,24 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-113"
+                "value": "E-137"
               },
               {
                 "name": "sha-256",
-                "value": "16f989bc3cd14270470ee19376c3743e2d0e87a1f07734569f3c1c36ebdbe531"
+                "value": "f7a5f860abfa085d6db5e47fcfac9ec9976d8221d38a888b1163bdfec87cc47b"
               }
             ]
           }
         ]
       },
       {
-        "uuid": "cbf7f305-9e9c-567b-92cc-ddc935793eb0",
+        "uuid": "2beb12e9-1c57-56a8-9544-00ada7f85527",
         "title": "chk-ai-inventory-present",
         "description": "Check chk-ai-inventory-present reported a failure for BL-AI-01.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/ai_inventory_present.sh\"",
@@ -1651,24 +1651,24 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-014"
+                "value": "E-016"
               },
               {
                 "name": "sha-256",
-                "value": "aebf00d1b682f78194176260bf370f075eb7904926efd0bb5077d0ba8557ff78"
+                "value": "e73045496737c43e12fc22c4c48926a71335e69b2d8d664daa3e3b1a3e152446"
               }
             ]
           }
         ]
       },
       {
-        "uuid": "1c959c03-7bbb-5f17-b2df-095db6155bdc",
+        "uuid": "c62f98d1-14f3-5024-8adf-605335e8a733",
         "title": "chk-data-provenance-recorded",
         "description": "Check chk-data-provenance-recorded reported a failure for BL-AI-10.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/data_provenance_recorded.sh\"",
@@ -1676,7 +1676,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-051"
+                "value": "E-060"
               },
               {
                 "name": "sha-256",
@@ -1687,13 +1687,13 @@
         ]
       },
       {
-        "uuid": "98624bc1-6c2d-5c47-af39-105a3cc0a3d6",
+        "uuid": "10f49a3d-601f-53b4-a1a6-5d0ac1471802",
         "title": "chk-log-protection",
         "description": "Check chk-log-protection reported a failure for BL-AU-03.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/log_protection.sh\"",
@@ -1701,7 +1701,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-080"
+                "value": "E-098"
               },
               {
                 "name": "sha-256",
@@ -1712,13 +1712,13 @@
         ]
       },
       {
-        "uuid": "a8e54286-a3c4-5093-9ccb-1b3ebd33d50b",
+        "uuid": "03f4bf38-e0a7-5b57-9640-ff2170030ffd",
         "title": "chk-boundary-protection",
         "description": "Check chk-boundary-protection reported a failure for BL-SC-03.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/boundary_protection.sh\"",
@@ -1726,7 +1726,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-037"
+                "value": "E-043"
               },
               {
                 "name": "sha-256",
@@ -1737,13 +1737,13 @@
         ]
       },
       {
-        "uuid": "c29e3576-db10-5bdf-8311-9af4b4e9287a",
+        "uuid": "637cbb5f-3ffe-5d6c-bd5c-fd7d7fd2095a",
         "title": "chk-session-controls",
         "description": "Check chk-session-controls reported a failure for BL-AC-06.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/session_controls.sh\"",
@@ -1751,7 +1751,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-117"
+                "value": "E-141"
               },
               {
                 "name": "sha-256",
@@ -1762,13 +1762,13 @@
         ]
       },
       {
-        "uuid": "1c253af4-0677-5c98-a720-f7d1ff880d28",
+        "uuid": "e1351b64-7ff1-53c6-ba52-8b9b87c0fca9",
         "title": "chk-auth-hardening",
         "description": "Check chk-auth-hardening reported a failure for BL-IA-03.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/auth_hardening.sh\"",
@@ -1776,7 +1776,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-031"
+                "value": "E-034"
               },
               {
                 "name": "sha-256",
@@ -1787,13 +1787,13 @@
         ]
       },
       {
-        "uuid": "b0ca781b-cead-5239-9d22-e0f52bf157f2",
+        "uuid": "1c67c654-5e78-577a-a886-c9e2605fdd3f",
         "title": "chk-identifiers",
         "description": "Check chk-identifiers reported a failure for BL-IA-04.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/identifiers.sh\"",
@@ -1801,7 +1801,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-065"
+                "value": "E-078"
               },
               {
                 "name": "sha-256",
@@ -1812,13 +1812,13 @@
         ]
       },
       {
-        "uuid": "749117f6-2873-5cb7-ac19-ed60a5219467",
+        "uuid": "f507defc-f0aa-5de0-8594-89878b233198",
         "title": "chk-remote-access",
         "description": "Check chk-remote-access reported a failure for BL-AC-07.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/remote_access.sh\"",
@@ -1826,7 +1826,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-107"
+                "value": "E-130"
               },
               {
                 "name": "sha-256",
@@ -1837,13 +1837,13 @@
         ]
       },
       {
-        "uuid": "1152a24c-80e8-56b6-a6ea-b65ada54c001",
+        "uuid": "9e377a37-48af-5bf1-bd22-3547c01582d5",
         "title": "chk-privileged-accounts",
         "description": "Check chk-privileged-accounts reported a failure for BL-AC-05.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/privileged_accounts.sh\"",
@@ -1851,7 +1851,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-100"
+                "value": "E-123"
               },
               {
                 "name": "sha-256",
@@ -1862,13 +1862,13 @@
         ]
       },
       {
-        "uuid": "4502e9ed-b46b-50d4-a19e-e5babdf1c87c",
+        "uuid": "ed8edc0c-5277-594a-b9a9-d2519cb01560",
         "title": "chk-malicious-code",
         "description": "Check chk-malicious-code reported a failure for BL-SI-02.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/malicious_code.sh\"",
@@ -1876,7 +1876,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-084"
+                "value": "E-103"
               },
               {
                 "name": "sha-256",
@@ -1887,13 +1887,13 @@
         ]
       },
       {
-        "uuid": "08d6ef34-ad57-51fb-a897-edd40169b94b",
+        "uuid": "1241ff80-6069-594f-bb68-59d1863773a2",
         "title": "chk-supported-components",
         "description": "Check chk-supported-components reported a failure for BL-SA-03.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/supported_components.sh\"",
@@ -1901,7 +1901,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-124"
+                "value": "E-151"
               },
               {
                 "name": "sha-256",
@@ -1912,13 +1912,13 @@
         ]
       },
       {
-        "uuid": "5cf4a1ca-8c31-5aba-9d1a-ef1c501b7ba3",
+        "uuid": "dcb9bb56-e849-5559-a9b0-c411bcc6398e",
         "title": "chk-certificates-dns",
         "description": "Check chk-certificates-dns reported a failure for BL-SC-06.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/certificates_dns.sh\"",
@@ -1926,7 +1926,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-041"
+                "value": "E-047"
               },
               {
                 "name": "sha-256",
@@ -1937,13 +1937,13 @@
         ]
       },
       {
-        "uuid": "7fd4f0af-4808-57cb-bd91-fee4232029ee",
+        "uuid": "42764434-9088-587a-b354-2a443def90b1",
         "title": "chk-environment-separation",
         "description": "Check chk-environment-separation reported a failure for BL-SC-08.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/environment_separation.sh\"",
@@ -1951,7 +1951,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-059"
+                "value": "E-068"
               },
               {
                 "name": "sha-256",
@@ -1962,13 +1962,13 @@
         ]
       },
       {
-        "uuid": "d40fa77f-0837-531d-9665-b3c40fb2b512",
+        "uuid": "f695fbb7-6177-5671-a925-4d05704c9183",
         "title": "chk-data-in-use",
         "description": "Check chk-data-in-use reported a failure for BL-SC-07.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/data_in_use.sh\"",
@@ -1976,7 +1976,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-050"
+                "value": "E-059"
               },
               {
                 "name": "sha-256",
@@ -1987,13 +1987,13 @@
         ]
       },
       {
-        "uuid": "f46b5185-06b5-57ba-a8ba-679c9b139d38",
+        "uuid": "8577a2ab-7232-5098-980d-b8ce4b457e6a",
         "title": "chk-spam-protection",
         "description": "Check chk-spam-protection reported a failure for BL-SI-04.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/spam_protection.sh\"",
@@ -2001,7 +2001,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-121"
+                "value": "E-147"
               },
               {
                 "name": "sha-256",
@@ -2012,13 +2012,13 @@
         ]
       },
       {
-        "uuid": "5d82211a-d892-59b2-ad44-54c0a3f0607f",
+        "uuid": "b8f24632-772f-5de1-9765-d968869b8c41",
         "title": "chk-alternate-sites",
         "description": "Check chk-alternate-sites reported a failure for BL-CP-03.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/alternate_sites.sh\"",
@@ -2026,7 +2026,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-024"
+                "value": "E-026"
               },
               {
                 "name": "sha-256",
@@ -2037,13 +2037,13 @@
         ]
       },
       {
-        "uuid": "c64ae945-162a-52ea-b684-99870c29acc3",
+        "uuid": "5c53e1bc-a182-52e7-aa4c-8edb7c37eea7",
         "title": "chk-capacity",
         "description": "Check chk-capacity reported a failure for BL-SC-05.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/capacity.sh\"",
@@ -2051,7 +2051,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-040"
+                "value": "E-046"
               },
               {
                 "name": "sha-256",
@@ -2062,13 +2062,13 @@
         ]
       },
       {
-        "uuid": "c376c639-1734-544d-aa42-eaa11ae98056",
+        "uuid": "2912ee52-3a52-5a11-b28a-4c032c409394",
         "title": "chk-sessions-and-code",
         "description": "Check chk-sessions-and-code reported a failure for BL-SC-04.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/sessions_and_code.sh\"",
@@ -2076,7 +2076,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-118"
+                "value": "E-142"
               },
               {
                 "name": "sha-256",
@@ -2087,13 +2087,13 @@
         ]
       },
       {
-        "uuid": "20cfc2c4-65dd-591a-be58-3230e26089c9",
+        "uuid": "f4828d76-f06c-5c9c-8e81-09838d7827fb",
         "title": "chk-integrity",
         "description": "Check chk-integrity reported a failure for BL-SI-03.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/integrity.sh\"",
@@ -2101,7 +2101,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-075"
+                "value": "E-091"
               },
               {
                 "name": "sha-256",
@@ -2112,13 +2112,13 @@
         ]
       },
       {
-        "uuid": "bd67f974-6530-5c04-b52b-0285a26a6705",
+        "uuid": "6bdbc870-6100-5a19-840e-24a9c02ad926",
         "title": "chk-authorized-software",
         "description": "Check chk-authorized-software reported a failure for BL-CM-04.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/authorized_software.sh\"",
@@ -2126,7 +2126,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-035"
+                "value": "E-038"
               },
               {
                 "name": "sha-256",
@@ -2137,13 +2137,13 @@
         ]
       },
       {
-        "uuid": "2c61774e-ddfd-52c0-9d84-798e7116ac31",
+        "uuid": "1279247c-533b-558b-b4a8-bb7dc1e94a16",
         "title": "chk-external-users",
         "description": "Check chk-external-users reported a failure for BL-IA-05.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/external_users.sh\"",
@@ -2151,7 +2151,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-062"
+                "value": "E-074"
               },
               {
                 "name": "sha-256",
@@ -2162,13 +2162,13 @@
         ]
       },
       {
-        "uuid": "fb9f6af2-72b7-54ff-b6c2-63aec4332b3d",
+        "uuid": "845519c4-e654-5765-b492-b493c05ba23e",
         "title": "chk-information-flow",
         "description": "Check chk-information-flow reported a failure for BL-AC-03.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/information_flow.sh\"",
@@ -2176,7 +2176,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-073"
+                "value": "E-089"
               },
               {
                 "name": "sha-256",
@@ -2187,13 +2187,13 @@
         ]
       },
       {
-        "uuid": "c1a30c0b-a40c-55b4-a76f-b64557d79d58",
+        "uuid": "07e07918-06a3-51b7-9ac0-daf82802619b",
         "title": "chk-application-safety",
         "description": "Check chk-application-safety reported a failure for BL-SI-05.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/application_safety.sh\"",
@@ -2201,7 +2201,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-025"
+                "value": "E-027"
               },
               {
                 "name": "sha-256",
@@ -2212,13 +2212,13 @@
         ]
       },
       {
-        "uuid": "e04f2904-b59f-56ed-852c-5d717045178c",
+        "uuid": "8c241e05-fddf-595c-8b54-188e25115d33",
         "title": "chk-system-documentation",
         "description": "Check chk-system-documentation reported a failure for BL-SA-04.",
         "methods": [
           "TEST"
         ],
-        "collected": "2026-12-27T00:15:07+00:00",
+        "collected": "2026-12-27T01:23:41+00:00",
         "relevant-evidence": [
           {
             "description": "command-output from bash \"$BASELINE_HOME/tools/checks/system_documentation.sh\"",
@@ -2226,7 +2226,7 @@
               {
                 "name": "evidence-id",
                 "ns": "https://thebaselinefoundation.org/ns/oscal",
-                "value": "E-125"
+                "value": "E-152"
               },
               {
                 "name": "sha-256",
@@ -2239,10 +2239,10 @@
     ],
     "risks": [
       {
-        "uuid": "174a0ab2-cc2e-577a-abf9-697d4fa517e7",
+        "uuid": "5a3f3f8e-16eb-59eb-b7e0-e5898775a214",
         "title": "BL-IA-01 \u2014 Multi-factor authentication for privileged and remote access",
         "description": "Multi-factor authentication is enforced for privileged access",
-        "statement": "Affected references: iso_27001_2022: A.8.5; nist_800_171_r3: 03.05.03; nist_800_53_r5: IA-2(1), IA-2(2); soc2_tsc: CC6.1. Ruled out by the system's facts: hipaa_security_rule: 164.312(d).",
+        "statement": "Affected references: iso_27001_2022: A.8.5; nist_800_171_r3: 03.05.03; nist_800_53_r5: IA-2(1), IA-2(2), IA-2(8), IA-2(12), IA-8(1), SA-4(10), IA-8(2), IA-8(4), IA-5(1), IA-5(2); soc2_tsc: CC6.1. Ruled out by the system's facts: hipaa_security_rule: 164.312(d).",
         "props": [
           {
             "name": "severity",
@@ -2253,10 +2253,10 @@
         "deadline": "2027-01-26T00:00:00Z"
       },
       {
-        "uuid": "f4962063-be8b-5742-a503-0089a8ee0299",
+        "uuid": "60b74ac8-90dc-5f03-bd28-2ce86b852c1c",
         "title": "BL-AU-02 \u2014 Logs are reviewed and anomalies are actioned",
         "description": "Security events are reviewed on the stated cadence",
-        "statement": "Affected references: iso_27001_2022: A.8.15, A.8.16; nist_800_171_r3: 03.03.05, 03.14.06, 03.03.06; nist_800_53_r5: AU-6, SI-4, AU-7; soc2_tsc: CC7.2, CC7.3. Ruled out by the system's facts: hipaa_security_rule: 164.308(a)(1)(ii)(D).",
+        "statement": "Affected references: iso_27001_2022: A.8.15, A.8.16; nist_800_171_r3: 03.03.05, 03.14.06, 03.03.06; nist_800_53_r5: AU-6, SI-4, AU-7, AU-6(1), AU-6(3), AU-7(1), SI-4(2), SI-4(4), SI-4(5); soc2_tsc: CC7.2, CC7.3. Ruled out by the system's facts: hipaa_security_rule: 164.308(a)(1)(ii)(D).",
         "props": [
           {
             "name": "severity",
@@ -2267,7 +2267,7 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "b0a555f1-86b4-564e-b02d-cd4ac714655f",
+        "uuid": "630bfea6-45e7-5fc0-a90f-76f313d560fe",
         "title": "BL-CA-02 \u2014 The system is assessed and open findings are tracked to closure",
         "description": "The system was assessed recently and its open findings are tracked; Someone independent of the work has reviewed the system's security",
         "statement": "Affected references: iso_27001_2022: A.5.35, A.5.36; nist_800_171_r3: 03.12.01, 03.12.02; nist_800_53_r5: CA-2, CA-2(1), CA-5; soc2_tsc: CC4.2. Ruled out by the system's facts: hipaa_security_rule: 164.308(a)(8).",
@@ -2281,10 +2281,10 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "54be5d1c-6562-59e7-91a5-5bab3935b0a8",
+        "uuid": "46bd23b6-4b8a-500c-b9ab-25dd4667536c",
         "title": "BL-CM-02 \u2014 Changes are reviewed before they reach production",
         "description": "The default branch requires review before merge",
-        "statement": "Affected references: iso_27001_2022: A.8.32, A.8.29, A.8.4; nist_800_171_r3: 03.04.03, 03.04.04, 03.04.05; nist_800_53_r5: CM-3, SA-11, CM-5, SA-10, CM-4; soc2_tsc: CC8.1. Ruled out by the system's facts: hipaa_security_rule: 164.308(a)(8).",
+        "statement": "Affected references: iso_27001_2022: A.8.32, A.8.29, A.8.4; nist_800_171_r3: 03.04.03, 03.04.04, 03.04.05; nist_800_53_r5: CM-3, SA-11, CM-5, SA-10, CM-4, CM-3(2), CM-3(4), CM-4(2); soc2_tsc: CC8.1. Ruled out by the system's facts: hipaa_security_rule: 164.308(a)(8).",
         "props": [
           {
             "name": "severity",
@@ -2295,10 +2295,10 @@
         "deadline": "2027-01-26T00:00:00Z"
       },
       {
-        "uuid": "21d2ed7f-d00a-5fbe-9ab4-72a926b1c97f",
+        "uuid": "bde2eca7-e1b1-5692-8f5f-0c092e6877af",
         "title": "BL-SI-01 \u2014 Flaws are remediated within a defined window",
         "description": "Findings are remediated within the defined window",
-        "statement": "Affected references: iso_27001_2022: A.8.8, A.5.6, A.5.7; nist_800_171_r3: 03.14.01, 03.14.03; nist_800_53_r5: SI-2, SI-5; soc2_tsc: CC7.1. Ruled out by the system's facts: hipaa_security_rule: 164.308(a)(5)(ii)(B).",
+        "statement": "Affected references: iso_27001_2022: A.8.8, A.5.6, A.5.7; nist_800_171_r3: 03.14.01, 03.14.03; nist_800_53_r5: SI-2, SI-5, SI-2(2); soc2_tsc: CC7.1. Ruled out by the system's facts: hipaa_security_rule: 164.308(a)(5)(ii)(B).",
         "props": [
           {
             "name": "severity",
@@ -2309,10 +2309,10 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "65aa79b8-3403-5313-9dde-4622d8348f8c",
+        "uuid": "64ad85d3-77d8-5e22-9af9-7761cb32112d",
         "title": "BL-IR-01 \u2014 An incident response process exists and has been exercised",
         "description": "The incident response process has been exercised",
-        "statement": "Affected references: iso_27001_2022: A.5.24, A.5.26, A.5.27; nist_800_171_r3: 03.06.01, 03.06.03, 03.06.05; nist_800_53_r5: IR-4, IR-8, IR-3; soc2_tsc: CC7.4, CC7.5. Ruled out by the system's facts: hipaa_security_rule: 164.308(a)(6)(ii), 164.308(a)(6)(i).",
+        "statement": "Affected references: iso_27001_2022: A.5.24, A.5.26, A.5.27; nist_800_171_r3: 03.06.01, 03.06.03, 03.06.05; nist_800_53_r5: IR-4, IR-8, IR-3, IR-3(2), IR-4(1), SI-7(7); soc2_tsc: CC7.4, CC7.5. Ruled out by the system's facts: hipaa_security_rule: 164.308(a)(6)(ii), 164.308(a)(6)(i).",
         "props": [
           {
             "name": "severity",
@@ -2323,7 +2323,7 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "3a012fd2-4b5e-5121-b097-9406ed15f13a",
+        "uuid": "fc5433ec-c497-5673-affa-82eacab1af38",
         "title": "BL-IR-02 \u2014 Security events are assessed and closed only with evidence",
         "description": "Security events were recorded, assessed and closed only on evidence",
         "statement": "Affected references: iso_27001_2022: A.5.25, A.5.26, A.5.28, A.6.8; nist_800_171_r3: 03.06.01, 03.06.02; nist_800_53_r5: IR-4, IR-5; nist_ai_rmf: MANAGE 4.3; soc2_tsc: CC7.3, CC7.4. Ruled out by the system's facts: hipaa_security_rule: 164.308(a)(6)(ii).",
@@ -2337,7 +2337,7 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "5e44aa0d-dc6e-5842-ac4f-5d0df6eb1d63",
+        "uuid": "7de74155-fd34-566c-8857-a001dfc2ff57",
         "title": "BL-PL-02 \u2014 A policy and procedures cover every control family",
         "description": "A policy and procedures cover every control family",
         "statement": "Affected references: nist_800_171_r3: 03.15.01; nist_800_53_r5: AC-1, AT-1, AU-1, CA-1, CM-1, CP-1, IA-1, IR-1, MA-1, MP-1, PS-1, RA-1, SA-1, SC-1, SI-1, SR-1. Ruled out by the system's facts: hipaa_security_rule: 164.316(b)(2)(ii), 164.316(b)(2)(iii), 164.316(b)(2)(i); nist_800_53_r5: PE-1.",
@@ -2351,7 +2351,7 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "026e5899-eb13-54b5-bebf-ee66da35a61a",
+        "uuid": "d8f0da55-fd05-5a65-8c81-34d747b47234",
         "title": "BL-PL-03 \u2014 The system security plan states every control",
         "description": "The system security plan states every control",
         "statement": "Affected references: nist_800_171_r3: 03.15.02; nist_800_53_r5: PL-2, PL-10, PL-11.",
@@ -2365,7 +2365,7 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "b5e08fde-2b85-5171-ac34-39e799a4f9a2",
+        "uuid": "ab182b78-ca36-5c1b-971c-de9eb0f48e03",
         "title": "BL-AI-01 \u2014 AI systems and agents are inventoried",
         "description": "An AI system and agent inventory is maintained in source",
         "statement": "Affected references: iso_27001_2022: A.5.9; iso_42001: A.4.2, A.6.2.7, A.4.4; nist_800_53_r5: CM-8, PM-5; nist_ai_rmf: MAP 1.1, MAP 2.1, GOVERN 1.6; soc2_tsc: CC6.1, CC3.2.",
@@ -2379,7 +2379,7 @@
         "deadline": "2027-01-26T00:00:00Z"
       },
       {
-        "uuid": "cb4b87fe-56be-5eee-955b-f3342b47e723",
+        "uuid": "0ebaa021-77ed-5c18-95bc-a36c9bcf085b",
         "title": "BL-AI-10 \u2014 Training and fine-tuning data provenance is recorded",
         "description": "Training and fine-tuning data provenance is recorded",
         "statement": "Affected references: iso_27001_2022: A.5.34, A.8.12; iso_42001: A.7.3, A.7.4, A.7.5, A.4.3, A.7.2, A.7.6; nist_800_53_r5: SI-12, PM-5; nist_ai_rmf: MAP 2.3, MEASURE 2.2; soc2_tsc: CC3.2, P4.1.",
@@ -2393,10 +2393,10 @@
         "deadline": "2027-01-26T00:00:00Z"
       },
       {
-        "uuid": "ce0dc4d4-8d23-5268-a840-92a36ebdaf6e",
+        "uuid": "25044896-0317-5354-a555-01d97d396c71",
         "title": "BL-AU-03 \u2014 Security logs are kept long enough, protected from change and correctly timed",
         "description": "The log retention, protection and time settings are recorded, complete, and meet Baseline's floors",
-        "statement": "Affected references: iso_27001_2022: A.8.17; nist_800_171_r3: 03.03.07, 03.03.08; nist_800_53_r5: AU-4, AU-8, AU-9, AU-11.",
+        "statement": "Affected references: iso_27001_2022: A.8.17; nist_800_171_r3: 03.03.07, 03.03.08; nist_800_53_r5: AU-4, AU-8, AU-9, AU-11, AU-9(4).",
         "props": [
           {
             "name": "severity",
@@ -2407,10 +2407,10 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "42cad84b-6d8b-5998-97dc-1ea19a0d3a65",
+        "uuid": "6008d0e0-9360-51d0-abcb-7677902fbb00",
         "title": "BL-SC-03 \u2014 No administrative interface is open to the internet, and workloads are isolated",
         "description": "The network boundary and isolation settings are recorded, complete, and meet Baseline's floors",
-        "statement": "Affected references: iso_27001_2022: A.8.20, A.8.21, A.8.22; nist_800_171_r3: 03.13.01, 03.13.04, 03.13.06; nist_800_53_r5: SC-2, SC-4, SC-7, SC-39. Ruled out by the system's facts: hipaa_security_rule: 164.308(a)(4)(ii)(A).",
+        "statement": "Affected references: iso_27001_2022: A.8.20, A.8.21, A.8.22; nist_800_171_r3: 03.13.01, 03.13.04, 03.13.06; nist_800_53_r5: SC-2, SC-4, SC-7, SC-39, SC-7(5). Ruled out by the system's facts: hipaa_security_rule: 164.308(a)(4)(ii)(A).",
         "props": [
           {
             "name": "severity",
@@ -2421,7 +2421,7 @@
         "deadline": "2027-01-26T00:00:00Z"
       },
       {
-        "uuid": "bf8d88e0-1b16-56ec-880f-132218a22fc2",
+        "uuid": "65ea9504-7a7d-5b7f-a7d1-245ecdc4713c",
         "title": "BL-AC-06 \u2014 Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use",
         "description": "The session and device-lock settings are recorded, complete, and meet Baseline's floors",
         "statement": "Affected references: nist_800_171_r3: 03.01.09, 03.01.10, 03.01.11, 03.13.09; nist_800_53_r5: AC-8, AC-11, AC-12, SC-10. Ruled out by the system's facts: hipaa_security_rule: 164.312(a)(2)(iii).",
@@ -2435,7 +2435,7 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "7651bf66-7090-53fb-b0c7-1a8f92734c40",
+        "uuid": "367e5a07-349e-5925-9da9-7e72ddaf715c",
         "title": "BL-IA-03 \u2014 Sign-in resists guessing and replay, and failed sign-ins are watched",
         "description": "The sign-in hardening settings are recorded, complete, and meet Baseline's floors",
         "statement": "Affected references: nist_800_171_r3: 03.01.08, 03.05.01, 03.05.04, 03.05.11; nist_800_53_r5: AC-7, IA-6, IA-11. Ruled out by the system's facts: hipaa_security_rule: 164.308(a)(5)(ii)(C).",
@@ -2449,10 +2449,10 @@
         "deadline": "2027-01-26T00:00:00Z"
       },
       {
-        "uuid": "51204f50-38c1-5583-afda-3975a93ca7a4",
+        "uuid": "9533a91a-9d10-5fc1-9f27-21a098ce1cb8",
         "title": "BL-IA-04 \u2014 Every person has their own account, and authenticators are managed",
         "description": "The account and authenticator settings are recorded, complete, and meet Baseline's floors",
-        "statement": "Affected references: nist_800_171_r3: 03.05.01, 03.05.02, 03.05.05, 03.05.07, 03.05.12; nist_800_53_r5: IA-3, IA-4. Ruled out by the system's facts: hipaa_security_rule: 164.312(a)(2)(i).",
+        "statement": "Affected references: nist_800_171_r3: 03.05.01, 03.05.02, 03.05.05, 03.05.07, 03.05.12; nist_800_53_r5: IA-3, IA-4, IA-5(6). Ruled out by the system's facts: hipaa_security_rule: 164.312(a)(2)(i).",
         "props": [
           {
             "name": "severity",
@@ -2463,10 +2463,10 @@
         "deadline": "2027-01-26T00:00:00Z"
       },
       {
-        "uuid": "8ae6af1e-ba0b-5d46-afc8-b21b0db02b1c",
+        "uuid": "b5f14a26-e1a1-5243-9768-8bbb22ba3f45",
         "title": "BL-AC-07 \u2014 Remote access is authorized, encrypted, routed through managed points and monitored",
         "description": "The remote access settings are recorded, complete, and meet Baseline's floors",
-        "statement": "Affected references: iso_27001_2022: A.6.7; nist_800_171_r3: 03.01.12, 03.07.05; nist_800_53_r5: AC-17, MA-4.",
+        "statement": "Affected references: iso_27001_2022: A.6.7; nist_800_171_r3: 03.01.12, 03.07.05; nist_800_53_r5: AC-17, MA-4, AC-17(1), AC-17(2), AC-17(3), AC-17(4).",
         "props": [
           {
             "name": "severity",
@@ -2477,7 +2477,7 @@
         "deadline": "2027-01-26T00:00:00Z"
       },
       {
-        "uuid": "dfb41905-f0b9-53a8-b62c-a75fda741589",
+        "uuid": "0f63d1dc-a52c-54a8-ae84-3fea59ccb0d6",
         "title": "BL-AC-05 \u2014 Privileged accounts and functions are limited to the people who need them",
         "description": "The privileged account settings are recorded, complete, and meet Baseline's floors",
         "statement": "Affected references: iso_27001_2022: A.8.18; nist_800_171_r3: 03.01.06, 03.01.07.",
@@ -2491,7 +2491,7 @@
         "deadline": "2027-01-26T00:00:00Z"
       },
       {
-        "uuid": "b17388cf-ffa2-50f3-aede-212d10906fb2",
+        "uuid": "f8f252e5-6d46-5a80-aca6-6cb3842bea83",
         "title": "BL-SI-02 \u2014 Malicious code is detected and stopped where it can enter",
         "description": "The malicious-code protection settings are recorded, complete, and meet Baseline's floors",
         "statement": "Affected references: iso_27001_2022: A.8.7; nist_800_171_r3: 03.14.02; nist_800_53_r5: SI-3.",
@@ -2505,7 +2505,7 @@
         "deadline": "2027-01-26T00:00:00Z"
       },
       {
-        "uuid": "22407604-fd2e-5edf-ba0c-477bc9d2bcad",
+        "uuid": "203027fd-1d58-529a-a23c-3bb937802664",
         "title": "BL-SA-03 \u2014 Components are still supported by their makers",
         "description": "The supported component settings are recorded, complete, and meet Baseline's floors",
         "statement": "Affected references: nist_800_171_r3: 03.16.02; nist_800_53_r5: SA-22.",
@@ -2519,7 +2519,7 @@
         "deadline": "2027-01-26T00:00:00Z"
       },
       {
-        "uuid": "f280f76d-78bc-5819-a2eb-4f0e689c5da6",
+        "uuid": "854a725e-0739-5651-96bd-f7f1370cae11",
         "title": "BL-SC-06 \u2014 Certificates and DNS are trustworthy",
         "description": "The certificate and DNS settings are recorded, complete, and meet Baseline's floors",
         "statement": "Affected references: nist_800_53_r5: SC-17, SC-20, SC-21, SC-22.",
@@ -2533,7 +2533,7 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "43c60e4f-f12e-54cb-b0fe-a69d2875df79",
+        "uuid": "9e06177e-f4b8-5828-8c07-ad859ed7e147",
         "title": "BL-SC-08 \u2014 Development, test and production are kept apart",
         "description": "The environment separation settings are recorded, complete, and meet Baseline's floors",
         "statement": "Affected references: iso_27001_2022: A.8.31.",
@@ -2547,7 +2547,7 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "b0bcd58e-785d-5254-81ed-571ddb96fd95",
+        "uuid": "51e3a353-f23c-56c8-bff2-a9acad10b943",
         "title": "BL-SC-07 \u2014 Sensitive data is masked where it need not be seen, and test data is protected",
         "description": "The masking and test data settings are recorded, complete, and meet Baseline's floors",
         "statement": "Affected references: iso_27001_2022: A.8.11, A.8.33.",
@@ -2561,10 +2561,10 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "35bff999-cda7-5710-92ec-64c530d867d5",
+        "uuid": "5ef458b4-1eaa-5751-bb37-41023dd91a1f",
         "title": "BL-SI-04 \u2014 Email the organization runs, or has hosted in its domain, is filtered for spam",
         "description": "The spam filtering settings are recorded, complete, and meet Baseline's floors",
-        "statement": "Affected references: nist_800_53_r5: SI-8.",
+        "statement": "Affected references: nist_800_53_r5: SI-8, SI-8(2).",
         "props": [
           {
             "name": "severity",
@@ -2575,10 +2575,10 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "898f4167-e32e-534a-98b2-58c05d7880f6",
+        "uuid": "53ea6f70-3d83-5b2b-b655-cb71d49d06d3",
         "title": "BL-CP-03 \u2014 Backups and processing can continue somewhere else",
         "description": "The alternate storage and processing settings are recorded, complete, and meet Baseline's floors",
-        "statement": "Affected references: iso_27001_2022: A.8.14; nist_800_53_r5: CP-6, CP-7.",
+        "statement": "Affected references: iso_27001_2022: A.8.14; nist_800_53_r5: CP-6, CP-7, CP-6(1), CP-7(1).",
         "props": [
           {
             "name": "severity",
@@ -2589,7 +2589,7 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "e44e6bdc-f3d3-5a62-9341-885b5cb6fe26",
+        "uuid": "cb183822-d5bb-5946-81ab-c24930423406",
         "title": "BL-SC-05 \u2014 The system withstands floods of traffic and does not run out of capacity",
         "description": "The capacity and flood protection settings are recorded, complete, and meet Baseline's floors",
         "statement": "Affected references: iso_27001_2022: A.8.6; nist_800_53_r5: SC-5; soc2_tsc: A1.1.",
@@ -2603,7 +2603,7 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "38cabe62-96d9-5782-9808-c7e291e6bce2",
+        "uuid": "14e73291-7fa2-5148-964e-e0d3cec0e6e5",
         "title": "BL-SC-04 \u2014 Browser sessions are authentic and mobile code is controlled",
         "description": "The browser session and mobile code settings are recorded, complete, and meet Baseline's floors",
         "statement": "Affected references: nist_800_171_r3: 03.13.13, 03.13.15; nist_800_53_r5: SC-18, SC-23.",
@@ -2617,10 +2617,10 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "1eee278f-f29d-5a6e-8374-43b52c07b9aa",
+        "uuid": "1a11fd99-1adc-5ca8-ae1f-71686923d2de",
         "title": "BL-SI-03 \u2014 Software, components and protected health information are checked for tampering",
         "description": "The integrity settings are recorded, complete, and meet Baseline's floors",
-        "statement": "Affected references: nist_800_53_r5: SI-7, SR-10, SR-11. Ruled out by the system's facts: hipaa_security_rule: 164.312(c)(1), 164.312(c)(2), 164.312(e)(2)(i).",
+        "statement": "Affected references: nist_800_53_r5: SI-7, SR-10, SR-11, SI-7(1). Ruled out by the system's facts: hipaa_security_rule: 164.312(c)(1), 164.312(c)(2), 164.312(e)(2)(i).",
         "props": [
           {
             "name": "severity",
@@ -2631,7 +2631,7 @@
         "deadline": "2027-01-26T00:00:00Z"
       },
       {
-        "uuid": "8559f6ae-ac9c-5a94-8311-c04b5891e348",
+        "uuid": "e8cbd091-69b1-5a39-a879-f5e83f53ff84",
         "title": "BL-CM-04 \u2014 Only authorized software runs, used within its licences",
         "description": "The authorized software and licence settings are recorded, complete, and meet Baseline's floors",
         "statement": "Affected references: iso_27001_2022: A.5.32; nist_800_171_r3: 03.04.08; nist_800_53_r5: CM-10.",
@@ -2645,7 +2645,7 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "3d3dee2a-432c-5726-9f34-630c0278b88b",
+        "uuid": "fd0af81d-8ecd-5028-972c-1d3e3425a92a",
         "title": "BL-IA-05 \u2014 Users from outside the organization are identified and authenticated",
         "description": "The outside user settings are recorded, complete, and meet Baseline's floors",
         "statement": "Affected references: nist_800_53_r5: IA-8.",
@@ -2659,7 +2659,7 @@
         "deadline": "2027-01-26T00:00:00Z"
       },
       {
-        "uuid": "431a3207-056c-5196-8484-a2b0787b20ee",
+        "uuid": "f8b44489-d234-58cc-80ea-86a181147c6a",
         "title": "BL-AC-03 \u2014 Information flows only where it is allowed",
         "description": "The information flow settings are recorded, complete, and meet Baseline's floors",
         "statement": "Affected references: nist_800_171_r3: 03.01.03; nist_800_53_r5: AC-4, AC-14, CA-9.",
@@ -2673,7 +2673,7 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "3d62a859-eb20-5342-9dc1-0ae22adc58e9",
+        "uuid": "98c3c459-9053-548e-817d-560d865b5131",
         "title": "BL-SI-05 \u2014 Applications check their input, fail safely and protect memory",
         "description": "The application safety settings are recorded, complete, and meet Baseline's floors",
         "statement": "Affected references: iso_27001_2022: A.8.26; nist_800_53_r5: SI-10, SI-11, SI-16.",
@@ -2687,7 +2687,7 @@
         "deadline": "2027-03-27T00:00:00Z"
       },
       {
-        "uuid": "cb00f402-7b24-5486-a2a7-30cf031f7205",
+        "uuid": "cad4dc3f-f742-5058-808c-c89b3cdb8e8a",
         "title": "BL-SA-04 \u2014 Administrators and users have documentation for using the system securely",
         "description": "The system documentation settings are recorded, complete, and meet Baseline's floors",
         "statement": "Affected references: nist_800_53_r5: SA-5.",

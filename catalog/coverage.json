@@ -1,12 +1,12 @@
 {
- "crosswalk_version": "0.10.0",
+ "crosswalk_version": "0.11.0",
  "generated_from": "catalog/requirements.json",
  "frameworks": {
   "nist_800_53_r5": {
    "name": "NIST SP 800-53 Rev. 5",
-   "counted": "base controls in the moderate baseline; a mapping to an enhancement counts for its control",
-   "requirements": 177,
-   "mapped": 177,
+   "counted": "controls and control enhancements in the moderate baseline; a mapping to an enhancement also counts for its base control",
+   "requirements": 287,
+   "mapped": 287,
    "unmapped": 0,
    "unmapped_by_kind": {
     "script": 0,
@@ -25,6 +25,42 @@
      "mapped_by": [
       "BL-AC-01",
       "BL-AI-03"
+     ]
+    },
+    {
+     "id": "AC-2(1)",
+     "mapped_by": [
+      "BL-AC-01"
+     ]
+    },
+    {
+     "id": "AC-2(2)",
+     "mapped_by": [
+      "BL-AC-01"
+     ]
+    },
+    {
+     "id": "AC-2(3)",
+     "mapped_by": [
+      "BL-AC-01"
+     ]
+    },
+    {
+     "id": "AC-2(4)",
+     "mapped_by": [
+      "BL-AC-01"
+     ]
+    },
+    {
+     "id": "AC-2(5)",
+     "mapped_by": [
+      "BL-AC-01"
+     ]
+    },
+    {
+     "id": "AC-2(13)",
+     "mapped_by": [
+      "BL-AC-01"
      ]
     },
     {
@@ -53,6 +89,42 @@
      ]
     },
     {
+     "id": "AC-6(1)",
+     "mapped_by": [
+      "BL-AC-02"
+     ]
+    },
+    {
+     "id": "AC-6(2)",
+     "mapped_by": [
+      "BL-AC-02"
+     ]
+    },
+    {
+     "id": "AC-6(5)",
+     "mapped_by": [
+      "BL-AC-02"
+     ]
+    },
+    {
+     "id": "AC-6(7)",
+     "mapped_by": [
+      "BL-AC-02"
+     ]
+    },
+    {
+     "id": "AC-6(9)",
+     "mapped_by": [
+      "BL-AC-02"
+     ]
+    },
+    {
+     "id": "AC-6(10)",
+     "mapped_by": [
+      "BL-AC-02"
+     ]
+    },
+    {
      "id": "AC-7",
      "mapped_by": [
       "BL-IA-03"
@@ -68,6 +140,12 @@
      "id": "AC-11",
      "mapped_by": [
       "BL-AC-06"
+     ]
+    },
+    {
+     "id": "AC-11(1)",
+     "mapped_by": [
+      "BL-MP-02"
      ]
     },
     {
@@ -89,7 +167,43 @@
      ]
     },
     {
+     "id": "AC-17(1)",
+     "mapped_by": [
+      "BL-AC-07"
+     ]
+    },
+    {
+     "id": "AC-17(2)",
+     "mapped_by": [
+      "BL-AC-07"
+     ]
+    },
+    {
+     "id": "AC-17(3)",
+     "mapped_by": [
+      "BL-AC-07"
+     ]
+    },
+    {
+     "id": "AC-17(4)",
+     "mapped_by": [
+      "BL-AC-07"
+     ]
+    },
+    {
      "id": "AC-18",
+     "mapped_by": [
+      "BL-MP-02"
+     ]
+    },
+    {
+     "id": "AC-18(1)",
+     "mapped_by": [
+      "BL-MP-02"
+     ]
+    },
+    {
+     "id": "AC-18(3)",
      "mapped_by": [
       "BL-MP-02"
      ]
@@ -101,7 +215,25 @@
      ]
     },
     {
+     "id": "AC-19(5)",
+     "mapped_by": [
+      "BL-MP-02"
+     ]
+    },
+    {
      "id": "AC-20",
+     "mapped_by": [
+      "BL-SR-01"
+     ]
+    },
+    {
+     "id": "AC-20(1)",
+     "mapped_by": [
+      "BL-SR-01"
+     ]
+    },
+    {
+     "id": "AC-20(2)",
      "mapped_by": [
       "BL-SR-01"
      ]
@@ -128,6 +260,18 @@
      "id": "AT-2",
      "mapped_by": [
       "BL-AI-09",
+      "BL-AT-01"
+     ]
+    },
+    {
+     "id": "AT-2(2)",
+     "mapped_by": [
+      "BL-AT-01"
+     ]
+    },
+    {
+     "id": "AT-2(3)",
+     "mapped_by": [
       "BL-AT-01"
      ]
     },
@@ -164,6 +308,12 @@
      ]
     },
     {
+     "id": "AU-3(1)",
+     "mapped_by": [
+      "BL-AU-01"
+     ]
+    },
+    {
      "id": "AU-4",
      "mapped_by": [
       "BL-AU-03"
@@ -182,7 +332,25 @@
      ]
     },
     {
+     "id": "AU-6(1)",
+     "mapped_by": [
+      "BL-AU-02"
+     ]
+    },
+    {
+     "id": "AU-6(3)",
+     "mapped_by": [
+      "BL-AU-02"
+     ]
+    },
+    {
      "id": "AU-7",
+     "mapped_by": [
+      "BL-AU-02"
+     ]
+    },
+    {
+     "id": "AU-7(1)",
      "mapped_by": [
       "BL-AU-02"
      ]
@@ -195,6 +363,12 @@
     },
     {
      "id": "AU-9",
+     "mapped_by": [
+      "BL-AU-03"
+     ]
+    },
+    {
+     "id": "AU-9(4)",
      "mapped_by": [
       "BL-AU-03"
      ]
@@ -224,6 +398,12 @@
      ]
     },
     {
+     "id": "CA-2(1)",
+     "mapped_by": [
+      "BL-CA-02"
+     ]
+    },
+    {
      "id": "CA-3",
      "mapped_by": [
       "BL-SR-01"
@@ -248,6 +428,18 @@
      ]
     },
     {
+     "id": "CA-7(1)",
+     "mapped_by": [
+      "BL-CA-01"
+     ]
+    },
+    {
+     "id": "CA-7(4)",
+     "mapped_by": [
+      "BL-CA-01"
+     ]
+    },
+    {
      "id": "CA-9",
      "mapped_by": [
       "BL-AC-03"
@@ -266,6 +458,24 @@
      ]
     },
     {
+     "id": "CM-2(2)",
+     "mapped_by": [
+      "BL-CM-01"
+     ]
+    },
+    {
+     "id": "CM-2(3)",
+     "mapped_by": [
+      "BL-CM-01"
+     ]
+    },
+    {
+     "id": "CM-2(7)",
+     "mapped_by": [
+      "BL-CM-01"
+     ]
+    },
+    {
      "id": "CM-3",
      "mapped_by": [
       "BL-AI-02",
@@ -273,9 +483,27 @@
      ]
     },
     {
+     "id": "CM-3(2)",
+     "mapped_by": [
+      "BL-CM-02"
+     ]
+    },
+    {
+     "id": "CM-3(4)",
+     "mapped_by": [
+      "BL-CM-02"
+     ]
+    },
+    {
      "id": "CM-4",
      "mapped_by": [
       "BL-AI-02",
+      "BL-CM-02"
+     ]
+    },
+    {
+     "id": "CM-4(2)",
+     "mapped_by": [
       "BL-CM-02"
      ]
     },
@@ -299,10 +527,40 @@
      ]
     },
     {
+     "id": "CM-7(1)",
+     "mapped_by": [
+      "BL-CM-03"
+     ]
+    },
+    {
+     "id": "CM-7(2)",
+     "mapped_by": [
+      "BL-CM-03"
+     ]
+    },
+    {
+     "id": "CM-7(5)",
+     "mapped_by": [
+      "BL-CM-03"
+     ]
+    },
+    {
      "id": "CM-8",
      "mapped_by": [
       "BL-AI-01",
       "BL-AI-07",
+      "BL-CM-05"
+     ]
+    },
+    {
+     "id": "CM-8(1)",
+     "mapped_by": [
+      "BL-CM-05"
+     ]
+    },
+    {
+     "id": "CM-8(3)",
+     "mapped_by": [
       "BL-CM-05"
      ]
     },
@@ -331,6 +589,12 @@
      ]
     },
     {
+     "id": "CM-12(1)",
+     "mapped_by": [
+      "BL-CM-05"
+     ]
+    },
+    {
      "id": "CP-1",
      "mapped_by": [
       "BL-PL-02"
@@ -338,6 +602,24 @@
     },
     {
      "id": "CP-2",
+     "mapped_by": [
+      "BL-CP-02"
+     ]
+    },
+    {
+     "id": "CP-2(1)",
+     "mapped_by": [
+      "BL-CP-02"
+     ]
+    },
+    {
+     "id": "CP-2(3)",
+     "mapped_by": [
+      "BL-CP-02"
+     ]
+    },
+    {
+     "id": "CP-2(8)",
      "mapped_by": [
       "BL-CP-02"
      ]
@@ -355,9 +637,27 @@
      ]
     },
     {
+     "id": "CP-4(1)",
+     "mapped_by": [
+      "BL-CP-02"
+     ]
+    },
+    {
      "id": "CP-6",
      "mapped_by": [
       "BL-CP-03"
+     ]
+    },
+    {
+     "id": "CP-6(1)",
+     "mapped_by": [
+      "BL-CP-03"
+     ]
+    },
+    {
+     "id": "CP-6(3)",
+     "mapped_by": [
+      "BL-CP-02"
      ]
     },
     {
@@ -367,7 +667,37 @@
      ]
     },
     {
+     "id": "CP-7(1)",
+     "mapped_by": [
+      "BL-CP-03"
+     ]
+    },
+    {
+     "id": "CP-7(2)",
+     "mapped_by": [
+      "BL-CP-02"
+     ]
+    },
+    {
+     "id": "CP-7(3)",
+     "mapped_by": [
+      "BL-CP-02"
+     ]
+    },
+    {
      "id": "CP-8",
+     "mapped_by": [
+      "BL-CP-02"
+     ]
+    },
+    {
+     "id": "CP-8(1)",
+     "mapped_by": [
+      "BL-CP-02"
+     ]
+    },
+    {
+     "id": "CP-8(2)",
      "mapped_by": [
       "BL-CP-02"
      ]
@@ -379,7 +709,25 @@
      ]
     },
     {
+     "id": "CP-9(1)",
+     "mapped_by": [
+      "BL-CP-01"
+     ]
+    },
+    {
+     "id": "CP-9(8)",
+     "mapped_by": [
+      "BL-CP-01"
+     ]
+    },
+    {
      "id": "CP-10",
+     "mapped_by": [
+      "BL-CP-01"
+     ]
+    },
+    {
+     "id": "CP-10(2)",
      "mapped_by": [
       "BL-CP-01"
      ]
@@ -397,6 +745,30 @@
      ]
     },
     {
+     "id": "IA-2(1)",
+     "mapped_by": [
+      "BL-IA-01"
+     ]
+    },
+    {
+     "id": "IA-2(2)",
+     "mapped_by": [
+      "BL-IA-01"
+     ]
+    },
+    {
+     "id": "IA-2(8)",
+     "mapped_by": [
+      "BL-IA-01"
+     ]
+    },
+    {
+     "id": "IA-2(12)",
+     "mapped_by": [
+      "BL-IA-01"
+     ]
+    },
+    {
      "id": "IA-3",
      "mapped_by": [
       "BL-IA-04"
@@ -409,10 +781,34 @@
      ]
     },
     {
+     "id": "IA-4(4)",
+     "mapped_by": [
+      "BL-AC-01"
+     ]
+    },
+    {
      "id": "IA-5",
      "mapped_by": [
       "BL-AI-03",
       "BL-IA-02"
+     ]
+    },
+    {
+     "id": "IA-5(1)",
+     "mapped_by": [
+      "BL-IA-01"
+     ]
+    },
+    {
+     "id": "IA-5(2)",
+     "mapped_by": [
+      "BL-IA-01"
+     ]
+    },
+    {
+     "id": "IA-5(6)",
+     "mapped_by": [
+      "BL-IA-04"
      ]
     },
     {
@@ -434,6 +830,24 @@
      ]
     },
     {
+     "id": "IA-8(1)",
+     "mapped_by": [
+      "BL-IA-01"
+     ]
+    },
+    {
+     "id": "IA-8(2)",
+     "mapped_by": [
+      "BL-IA-01"
+     ]
+    },
+    {
+     "id": "IA-8(4)",
+     "mapped_by": [
+      "BL-IA-01"
+     ]
+    },
+    {
      "id": "IA-11",
      "mapped_by": [
       "BL-IA-03"
@@ -441,6 +855,24 @@
     },
     {
      "id": "IA-12",
+     "mapped_by": [
+      "BL-AC-01"
+     ]
+    },
+    {
+     "id": "IA-12(2)",
+     "mapped_by": [
+      "BL-AC-01"
+     ]
+    },
+    {
+     "id": "IA-12(3)",
+     "mapped_by": [
+      "BL-AC-01"
+     ]
+    },
+    {
+     "id": "IA-12(5)",
      "mapped_by": [
       "BL-AC-01"
      ]
@@ -464,11 +896,23 @@
      ]
     },
     {
+     "id": "IR-3(2)",
+     "mapped_by": [
+      "BL-IR-01"
+     ]
+    },
+    {
      "id": "IR-4",
      "mapped_by": [
       "BL-AI-08",
       "BL-IR-01",
       "BL-IR-02"
+     ]
+    },
+    {
+     "id": "IR-4(1)",
+     "mapped_by": [
+      "BL-IR-01"
      ]
     },
     {
@@ -484,7 +928,25 @@
      ]
     },
     {
+     "id": "IR-6(1)",
+     "mapped_by": [
+      "BL-IR-03"
+     ]
+    },
+    {
+     "id": "IR-6(3)",
+     "mapped_by": [
+      "BL-IR-03"
+     ]
+    },
+    {
      "id": "IR-7",
+     "mapped_by": [
+      "BL-IR-03"
+     ]
+    },
+    {
+     "id": "IR-7(1)",
      "mapped_by": [
       "BL-IR-03"
      ]
@@ -510,6 +972,24 @@
     },
     {
      "id": "MA-3",
+     "mapped_by": [
+      "BL-MA-01"
+     ]
+    },
+    {
+     "id": "MA-3(1)",
+     "mapped_by": [
+      "BL-MA-01"
+     ]
+    },
+    {
+     "id": "MA-3(2)",
+     "mapped_by": [
+      "BL-MA-01"
+     ]
+    },
+    {
+     "id": "MA-3(3)",
      "mapped_by": [
       "BL-MA-01"
      ]
@@ -611,6 +1091,12 @@
      ]
     },
     {
+     "id": "PE-6(1)",
+     "mapped_by": [
+      "BL-PE-01"
+     ]
+    },
+    {
      "id": "PE-8",
      "mapped_by": [
       "BL-PE-01"
@@ -642,6 +1128,12 @@
     },
     {
      "id": "PE-13",
+     "mapped_by": [
+      "BL-PE-01"
+     ]
+    },
+    {
+     "id": "PE-13(1)",
      "mapped_by": [
       "BL-PE-01"
      ]
@@ -686,6 +1178,12 @@
      "id": "PL-4",
      "mapped_by": [
       "BL-AI-09",
+      "BL-PS-01"
+     ]
+    },
+    {
+     "id": "PL-4(1)",
+     "mapped_by": [
       "BL-PS-01"
      ]
     },
@@ -780,9 +1278,33 @@
      ]
     },
     {
+     "id": "RA-3(1)",
+     "mapped_by": [
+      "BL-RA-02"
+     ]
+    },
+    {
      "id": "RA-5",
      "mapped_by": [
       "BL-AI-04",
+      "BL-RA-01"
+     ]
+    },
+    {
+     "id": "RA-5(2)",
+     "mapped_by": [
+      "BL-RA-01"
+     ]
+    },
+    {
+     "id": "RA-5(5)",
+     "mapped_by": [
+      "BL-RA-01"
+     ]
+    },
+    {
+     "id": "RA-5(11)",
+     "mapped_by": [
       "BL-RA-01"
      ]
     },
@@ -823,6 +1345,30 @@
      ]
     },
     {
+     "id": "SA-4(1)",
+     "mapped_by": [
+      "BL-SR-02"
+     ]
+    },
+    {
+     "id": "SA-4(2)",
+     "mapped_by": [
+      "BL-SR-02"
+     ]
+    },
+    {
+     "id": "SA-4(9)",
+     "mapped_by": [
+      "BL-SR-02"
+     ]
+    },
+    {
+     "id": "SA-4(10)",
+     "mapped_by": [
+      "BL-IA-01"
+     ]
+    },
+    {
      "id": "SA-5",
      "mapped_by": [
       "BL-SA-04"
@@ -838,6 +1384,12 @@
      "id": "SA-9",
      "mapped_by": [
       "BL-AI-06",
+      "BL-SR-01"
+     ]
+    },
+    {
+     "id": "SA-9(2)",
+     "mapped_by": [
       "BL-SR-01"
      ]
     },
@@ -859,6 +1411,12 @@
      "id": "SA-15",
      "mapped_by": [
       "BL-IA-02"
+     ]
+    },
+    {
+     "id": "SA-15(3)",
+     "mapped_by": [
+      "BL-RA-02"
      ]
     },
     {
@@ -898,7 +1456,43 @@
      ]
     },
     {
+     "id": "SC-7(3)",
+     "mapped_by": [
+      "BL-SC-09"
+     ]
+    },
+    {
+     "id": "SC-7(4)",
+     "mapped_by": [
+      "BL-SC-09"
+     ]
+    },
+    {
+     "id": "SC-7(5)",
+     "mapped_by": [
+      "BL-SC-03"
+     ]
+    },
+    {
+     "id": "SC-7(7)",
+     "mapped_by": [
+      "BL-SC-09"
+     ]
+    },
+    {
+     "id": "SC-7(8)",
+     "mapped_by": [
+      "BL-SC-09"
+     ]
+    },
+    {
      "id": "SC-8",
+     "mapped_by": [
+      "BL-SC-01"
+     ]
+    },
+    {
+     "id": "SC-8(1)",
      "mapped_by": [
       "BL-SC-01"
      ]
@@ -970,6 +1564,12 @@
      ]
     },
     {
+     "id": "SC-28(1)",
+     "mapped_by": [
+      "BL-SC-02"
+     ]
+    },
+    {
      "id": "SC-39",
      "mapped_by": [
       "BL-SC-03"
@@ -988,6 +1588,12 @@
      ]
     },
     {
+     "id": "SI-2(2)",
+     "mapped_by": [
+      "BL-SI-01"
+     ]
+    },
+    {
      "id": "SI-3",
      "mapped_by": [
       "BL-SI-02"
@@ -997,6 +1603,24 @@
      "id": "SI-4",
      "mapped_by": [
       "BL-AI-05",
+      "BL-AU-02"
+     ]
+    },
+    {
+     "id": "SI-4(2)",
+     "mapped_by": [
+      "BL-AU-02"
+     ]
+    },
+    {
+     "id": "SI-4(4)",
+     "mapped_by": [
+      "BL-AU-02"
+     ]
+    },
+    {
+     "id": "SI-4(5)",
+     "mapped_by": [
       "BL-AU-02"
      ]
     },
@@ -1013,7 +1637,25 @@
      ]
     },
     {
+     "id": "SI-7(1)",
+     "mapped_by": [
+      "BL-SI-03"
+     ]
+    },
+    {
+     "id": "SI-7(7)",
+     "mapped_by": [
+      "BL-IR-01"
+     ]
+    },
+    {
      "id": "SI-8",
+     "mapped_by": [
+      "BL-SI-04"
+     ]
+    },
+    {
+     "id": "SI-8(2)",
      "mapped_by": [
       "BL-SI-04"
      ]
@@ -1056,6 +1698,12 @@
      ]
     },
     {
+     "id": "SR-2(1)",
+     "mapped_by": [
+      "BL-SR-02"
+     ]
+    },
+    {
      "id": "SR-3",
      "mapped_by": [
       "BL-AI-06",
@@ -1090,6 +1738,18 @@
      "id": "SR-11",
      "mapped_by": [
       "BL-SI-03"
+     ]
+    },
+    {
+     "id": "SR-11(1)",
+     "mapped_by": [
+      "BL-SR-02"
+     ]
+    },
+    {
+     "id": "SR-11(2)",
+     "mapped_by": [
+      "BL-SR-02"
      ]
     },
     {

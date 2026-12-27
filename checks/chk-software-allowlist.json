@@ -1,0 +1,14 @@
+{
+  "id": "chk-software-allowlist",
+  "title": "Functions are reviewed, and only authorized software can run",
+  "kind": "judgment",
+  "controls": [
+    "BL-CM-03"
+  ],
+  "question": "Is the system reviewed on a set cadence to find and remove unnecessary or insecure functions, ports, protocols and services; is the running of programs the organization forbids prevented; and is software allowed to run only if it is on an authorized list (allow by exception), with that list reviewed and updated?",
+  "evidence": {
+    "expect": "The periodic review records, the list of authorized software and how execution is enforced, and its review history.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-software-allowlist.json"
+}

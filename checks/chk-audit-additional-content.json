@@ -1,0 +1,14 @@
+{
+  "id": "chk-audit-additional-content",
+  "title": "Audit records carry the additional information the organization requires",
+  "kind": "judgment",
+  "controls": [
+    "BL-AU-01"
+  ],
+  "question": "Has the organization defined the additional information audit records must hold beyond the basic content (for example the full text of privileged commands, or the person behind a shared account), and do the records hold it?",
+  "evidence": {
+    "expect": "The definition of the additional audit content, and sample records showing it.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-audit-additional-content.json"
+}

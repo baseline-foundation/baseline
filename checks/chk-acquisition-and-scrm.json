@@ -1,0 +1,14 @@
+{
+  "id": "chk-acquisition-and-scrm",
+  "title": "Developers describe their controls and services, a supply chain team exists, and counterfeits are guarded against",
+  "kind": "judgment",
+  "controls": [
+    "BL-SR-02"
+  ],
+  "question": "Are developers of the system or its components required to describe the functional properties of the controls they build, give design and implementation information for them, and identify the functions, ports, protocols and services they intend to use; is there a team responsible for supply chain risk management; are people trained to detect counterfeit components; and are components kept under configuration control while being serviced or repaired?",
+  "evidence": {
+    "expect": "Acquisition requirements given to developers and what they supplied, the supply chain risk team's membership and charter, anti-counterfeit training records, and the configuration control of components under repair.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-acquisition-and-scrm.json"
+}

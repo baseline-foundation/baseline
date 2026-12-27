@@ -1,0 +1,14 @@
+{
+  "id": "chk-change-testing-representation",
+  "title": "Changes are tested and validated, security is represented in change control, and controls are verified after a change",
+  "kind": "judgment",
+  "controls": [
+    "BL-CM-02"
+  ],
+  "question": "Are changes tested, validated and documented before they are put into operation; is someone responsible for security (and privacy) a member of the change control body; and after a change, are the affected controls checked to confirm they are implemented correctly, operate as intended and produce the desired outcome?",
+  "evidence": {
+    "expect": "Change records showing testing and validation, the membership of the change control body, and post-change control verification records.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-change-testing-representation.json"
+}

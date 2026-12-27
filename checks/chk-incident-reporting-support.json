@@ -1,0 +1,14 @@
+{
+  "id": "chk-incident-reporting-support",
+  "title": "Incident reporting is automated, reaches the supply chain, and support is readily available",
+  "kind": "judgment",
+  "controls": [
+    "BL-IR-03"
+  ],
+  "question": "Are incidents reported through automated mechanisms; is incident information shared with the providers of affected products and services in the supply chain; and is incident response information and support made available to users through automated means?",
+  "evidence": {
+    "expect": "The automated reporting path, records of incident information shared with suppliers, and the self-service support resources.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-incident-reporting-support.json"
+}

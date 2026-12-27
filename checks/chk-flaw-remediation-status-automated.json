@@ -1,0 +1,14 @@
+{
+  "id": "chk-flaw-remediation-status-automated",
+  "title": "Whether components have their security updates is determined automatically",
+  "kind": "judgment",
+  "controls": [
+    "BL-SI-01"
+  ],
+  "question": "Are automated mechanisms used, at a set frequency, to determine whether the system's components have the security-relevant software and firmware updates they should?",
+  "evidence": {
+    "expect": "The tooling that reports update status across components, and its recent reports.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-flaw-remediation-status-automated.json"
+}
