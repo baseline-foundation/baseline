@@ -51,8 +51,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-27T20:03:03Z",
-     "endTimeUtc": "2026-12-27T20:03:05Z"
+     "startTimeUtc": "2026-12-27T20:06:19Z",
+     "endTimeUtc": "2026-12-27T20:06:22Z"
     }
    ],
    "results": [
@@ -1693,7 +1693,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1129
+         "startLine": 1157
         }
        }
       }
@@ -1722,7 +1722,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1129
+         "startLine": 1157
         }
        }
       }
@@ -1751,7 +1751,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1131
+         "startLine": 1159
         }
        }
       }
@@ -1780,7 +1780,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1131
+         "startLine": 1159
         }
        }
       }
@@ -1809,7 +1809,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1132
+         "startLine": 1160
         }
        }
       }
@@ -1838,7 +1838,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1132
+         "startLine": 1160
         }
        }
       }
@@ -1867,7 +1867,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1136
+         "startLine": 1164
         }
        }
       }
@@ -7448,8 +7448,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-27T20:03:05Z",
-     "endTimeUtc": "2026-12-27T20:03:07Z"
+     "startTimeUtc": "2026-12-27T20:06:22Z",
+     "endTimeUtc": "2026-12-27T20:06:23Z"
     }
    ],
    "results": [

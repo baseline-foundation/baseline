@@ -739,13 +739,18 @@ def _gate_rollup(rows):
     """The gate's own reading of 164.306(c): a standard that applies reads no better than its required
     specifications that apply; one scoped out here counts as not assessed; one waiting on a decision is named."""
     for e in rows:
+        if _gate_kind(e["id"]) in ("Standard", "Required") and e["level"] == "deviation-accepted":
+            e.update(result="Not fully implemented: a standard or required", level="exception")
+    for e in rows:
         e.update(through=[], waiting=[])
         if e["id"] not in HIPAA_STD_GATE or e["applies"] != "Yes":
             continue
         parent = e["id"][:-3] if e["id"].endswith(("(1)", "(i)")) else None
         specs = [x for x in rows if parent and x["id"] != e["id"] and x["id"].startswith(parent)
-                 and _gate_kind(x["id"]) == "Required" and x["applies"] in ("Yes", "Decision needed")]
-        lv = {x["id"]: "no-check-defined" if x["level"] == "scoped-out" else x["level"] for x in specs}
+                 and _gate_kind(x["id"]) in ("Required", "Addressable") and x["applies"] in ("Yes", "Decision needed")]
+        lv = {x["id"]: "no-check-defined" if x["level"] == "scoped-out" else
+              "satisfied" if _gate_kind(x["id"]) == "Addressable" and x["level"] == "deviation-accepted" else x["level"]
+              for x in specs}
         own = "no-check-defined" if e["level"] == "scoped-out" else e["level"]
         worse = []
         if own in SEV:
@@ -760,9 +765,9 @@ def _gate_rollup(rows):
 
 def _rollup_ok(text, w):
     """Whether a result cell says exactly what the rollup expects: its start, and the specifications it names."""
-    thr = f"(through its required specifications: {', '.join(w['through'])})" if w.get("through") else ""
-    wai = f"(required specifications waiting on a decision: {', '.join(w['waiting'])})" if w.get("waiting") else ""
-    return (text.startswith(w["result"]) and (thr in text if thr else "through its required" not in text)
+    thr = f"(through its implementation specifications: {', '.join(w['through'])})" if w.get("through") else ""
+    wai = f"(implementation specifications waiting on a decision: {', '.join(w['waiting'])})" if w.get("waiting") else ""
+    return (text.startswith(w["result"]) and (thr in text if thr else "through its implementation" not in text)
             and (wai in text if wai else "waiting on a decision:" not in text))
 
 
@@ -996,7 +1001,30 @@ _rf = next(f for f in ruled["findings"] if (f.get("affects") or {}).get("soc2_ts
 _rf.setdefault("affects_ruled_out", {})["soc2_tsc"] = _rf["affects"].pop("soc2_tsc")
 issues = verify_soc2(A, ruled)
 ok("...and a finding ruled out of SOC 2 is not listed among its other open findings", not issues, "; ".join(issues[:4]))
-POS_MATRIX = [(hipaa_on, "hipaa"), (rollup, "hipaa"), (stated_mix, "nist_800_53"), (none_yet, "nist_800_53")]
+# Addressable specifications and accepted risks: a failed addressable specification pulls its standard down; an
+# addressable one whose risk is accepted is a documented decision and does not; a required one cannot be accepted.
+rollup2 = json.loads(json.dumps(hipaa_on))
+rollup2["controls"].append({"id": "BL-ZZ-01", "title": "accepted for the test", "status_detail": "deviation-accepted",
+                            "checks": [], "evidence_ids": []})
+_h2 = {x["id"]: x for x in rollup2["applicability"]["frameworks"]["hipaa_security_rule"]["detail"]}
+_bad_ctl = next(c for x in _h2.values() if x["state"] == "checked" for c in x["controls"] if c["status"] == "exception")
+_acc = {"id": "BL-ZZ-01", "status": "deviation-accepted"}
+for _k, _v in (("164.310(a)(1)", [dict(_ok_ctl)]), ("164.310(a)(2)(i)", [dict(_acc)]), ("164.310(a)(2)(ii)", [dict(_bad_ctl)]),
+               ("164.310(a)(2)(iii)", [dict(_ok_ctl)]), ("164.310(a)(2)(iv)", [dict(_ok_ctl)]),
+               ("164.308(a)(1)(ii)(A)", [dict(_acc)])):
+    _h2[_k].update(state="checked", controls=_v)
+for _f in rollup2["findings"]:
+    _a = _f.get("affects", {})
+    if "hipaa_security_rule" in _a:
+        _a["hipaa_security_rule"] = [i for i in _a["hipaa_security_rule"] if not i.startswith(("164.310(a)", "164.308(a)(1)(ii)(A)"))]
+issues = verify_matrix(A, rollup2, "hipaa")
+_r2 = {r["id"]: r for r in A.hipaa_rows(rollup2)}
+ok("...where a failed addressable specification pulls its standard down, a documented one does not, and a required "
+   "one cannot be risk-accepted",
+   not issues and "164.310(a)(2)(ii)" in _r2["164.310(a)(1)"]["result"] and "164.310(a)(2)(i)," not in _r2["164.310(a)(1)"]["result"]
+   and _r2["164.308(a)(1)(ii)(A)"]["result"].startswith("Not fully implemented: a standard or required"),
+   "; ".join(issues[:4]) or f'{_r2["164.310(a)(1)"]["result"]} / {_r2["164.308(a)(1)(ii)(A)"]["result"]}')
+POS_MATRIX = [(hipaa_on, "hipaa"), (rollup, "hipaa"), (rollup2, "hipaa"), (stated_mix, "nist_800_53"), (none_yet, "nist_800_53")]
 for out_ in MATRIX:
     issues = verify_matrix(A, ART, out_)
     ok(f"the {out_} output follows the example record requirement by requirement, as Markdown and as a workbook",
@@ -1015,7 +1043,7 @@ ok("...and a standard whose controls pass reads no better than a required specif
 _rr = {r["id"]: r for r in A.hipaa_rows(rollup)}
 ok("...where a standard that passes over an undecided specification needs a decision, a scoped-out standard still "
    "names its failing specification, and a finding citing a paragraph shows on its section",
-   _rr["164.308(b)(1)"]["result"].startswith("Decision needed") and "through its required" in _rr["164.312(a)(1)"]["result"]
+   _rr["164.308(b)(1)"]["result"].startswith("Decision needed") and "through its implementation" in _rr["164.312(a)(1)"]["result"]
    and "F-900" in _rr["164.308(a)(3)(i)"]["findings"],
    f'{_rr["164.308(b)(1)"]["result"]} / {_rr["164.312(a)(1)"]["result"]} / {_rr["164.308(a)(3)(i)"]["findings"]}')
 ok("...and rows with no control yet read as not stated, never as planned",
@@ -1200,15 +1228,21 @@ MUTATIONS = [
      '    if False:'),
     ("the rollup covers only (1) standards", '    parent = sid[:-3] if sid.endswith(("(1)", "(i)")) else None',
      '    parent = sid[:-3] if sid.endswith("(1)") else None'),
-    ("the rollup counts addressable specifications", '            and x["kind"] == "required" and x["applies"] in ("Yes", "Decision needed")]',
-     '            and x["kind"] in ("required", "addressable") and x["applies"] in ("Yes", "Decision needed")]'),
+    ("the rollup ignores addressable specifications", '            and x["kind"] in ("required", "addressable") and x["applies"] in ("Yes", "Decision needed")]',
+     '            and x["kind"] == "required" and x["applies"] in ("Yes", "Decision needed")]'),
+    ("a required specification may be risk-accepted",
+     '        if r["kind"] in ("standard", "required") and r["result_detail"] == "deviation-accepted":',
+     '        if False:'),
+    ("an addressable specification's documented decision counts as a failure",
+     '                           "satisfied" if x["kind"] == "addressable" and x["result_detail"] == "deviation-accepted"',
+     '                           "exception" if x["kind"] == "addressable" and x["result_detail"] == "deviation-accepted"'),
     ("a scoped-out required specification lets its standard read implemented",
-     '        level = {x["id"]: ("no-check-defined" if x["result_detail"] == "scoped-out" else x["result_detail"])',
-     '        level = {x["id"]: x["result_detail"]'),
-    ("the rollup does not name its specifications", "+ f\" (through its required specifications: {', '.join(x['id'] for x in worse)})\",",
+     '        level = {x["id"]: ("no-check-defined" if x["result_detail"] == "scoped-out" else\n',
+     '        level = {x["id"]: ("scoped-out" if x["result_detail"] == "scoped-out" else\n'),
+    ("the rollup does not name its specifications", "+ f\" (through its implementation specifications: {', '.join(x['id'] for x in worse)})\",",
      ","),
     ("specifications waiting on a decision are not named",
-     '            r["result"] += f" (required specifications waiting on a decision: {\', \'.join(waiting)})"',
+     '            r["result"] += f" (implementation specifications waiting on a decision: {\', \'.join(waiting)})"',
      '            pass'),
     ("the HIPAA Markdown asks column is fixed", "{_md(r['result'])} | {_md(r['asks'])} | ", "{_md(r['result'])} | Assess it. | "),
     ("the NIST Markdown stated column is fixed", "{(': ' + _md(r['why'])) if r['why'] else ''} | {_md(r['stated'])} | ",

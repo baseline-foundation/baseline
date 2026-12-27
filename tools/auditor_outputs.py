@@ -843,11 +843,17 @@ def _contradiction(rid: str, state: str, listed: list) -> str:
 
 
 def hipaa_required_specs(sid: str, rows: list[dict]) -> list[dict]:
-    """The required implementation specifications that apply under a standard: those whose section number
-    continues the standard's (164.308(a)(1)(ii)(A) under 164.308(a)(1)(i); 164.316(b)(2)(i) under 164.316(b)(1))."""
+    """The implementation specifications that apply under a standard, required and addressable: those whose
+    section number continues the standard's (164.308(a)(1)(ii)(A) under 164.308(a)(1)(i); 164.316(b)(2)(i)
+    under 164.316(b)(1)). An addressable one counts too: it is met by implementing it, or by documenting why
+    not and implementing an equivalent (164.306(d)(3)); a record that shows neither leaves the standard unmet."""
     parent = sid[:-3] if sid.endswith(("(1)", "(i)")) else None
     return [x for x in rows if parent and x["id"] != sid and x["id"].startswith(parent)
-            and x["kind"] == "required" and x["applies"] in ("Yes", "Decision needed")]
+            and x["kind"] in ("required", "addressable") and x["applies"] in ("Yes", "Decision needed")]
+
+
+NOT_ACCEPTABLE = ("Not fully implemented: a standard or required implementation specification cannot be accepted "
+                  "as a risk; it must be implemented (45 CFR 164.306(d)(2))")
 
 
 def hipaa_rows(artifact: dict) -> list[dict]:
@@ -932,8 +938,14 @@ def hipaa_rows(artifact: dict) -> list[dict]:
         else:
             raise ValueError(f"{rid}: unknown applicability state {state!r}")
         rows.append(row)
-    # A standard is met only with its required implementation specifications (45 CFR 164.306(c)-(d)): a
-    # standard whose own controls pass reads no better than its required specifications that apply.
+    # A standard and a required implementation specification must be implemented: HIPAA has no risk acceptance
+    # for them (45 CFR 164.306(d)(2)). An accepted risk there is shown as not implemented. For an addressable
+    # specification, a recorded acceptance is the documented decision 164.306(d)(3) asks for.
+    for r in rows:
+        if r["kind"] in ("standard", "required") and r["result_detail"] == "deviation-accepted":
+            r.update(result=NOT_ACCEPTABLE, result_detail="exception")
+    # A standard is met only with its implementation specifications (45 CFR 164.306(c)-(d)): a standard whose own
+    # controls pass reads no better than the specifications under it that apply.
     for r in rows:
         if r["kind"] != "standard" or r["applies"] != "Yes":
             continue
@@ -941,20 +953,21 @@ def hipaa_rows(artifact: dict) -> list[dict]:
         # A requirement nobody tests here (scoped out, or no control yet) is at best not assessed: that holds for
         # the standard's own reading and for each required specification under it.
         own = "no-check-defined" if r["result_detail"] == "scoped-out" else r["result_detail"]
-        level = {x["id"]: ("no-check-defined" if x["result_detail"] == "scoped-out" else x["result_detail"])
-                 for x in specs}
+        level = {x["id"]: ("no-check-defined" if x["result_detail"] == "scoped-out" else
+                           "satisfied" if x["kind"] == "addressable" and x["result_detail"] == "deviation-accepted"
+                           else x["result_detail"]) for x in specs}
         worse = [x for x in specs if level[x["id"]] in SEVERITY and own in SEVERITY
                  and SEVERITY.index(level[x["id"]]) < SEVERITY.index(own)]
         waiting = [x["id"] for x in specs if x["result_detail"] == "question"]
         if worse:
             w = worst([level[x["id"]] for x in worse])
-            r.update(result=HIPAA_RESULT[w] + f" (through its required specifications: {', '.join(x['id'] for x in worse)})",
-                     result_detail=w, asks=HIPAA_ASKS["standard"] + " Its required specifications are part of it.")
+            r.update(result=HIPAA_RESULT[w] + f" (through its implementation specifications: {', '.join(x['id'] for x in worse)})",
+                     result_detail=w, asks=HIPAA_ASKS["standard"] + " Its implementation specifications are part of it.")
         if waiting:
             if r["result_detail"] == "satisfied":  # its own controls pass, but the standard is not met until they are decided
                 r.update(result="Decision needed: its own controls pass",
-                         asks=HIPAA_ASKS["standard"] + " Its required specifications are part of it.")
-            r["result"] += f" (required specifications waiting on a decision: {', '.join(waiting)})"
+                         asks=HIPAA_ASKS["standard"] + " Its implementation specifications are part of it.")
+            r["result"] += f" (implementation specifications waiting on a decision: {', '.join(waiting)})"
     return rows
 
 
