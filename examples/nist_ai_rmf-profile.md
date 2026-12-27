@@ -2,7 +2,7 @@
 
 - **Requirements:** NIST AI RMF 1.0 (AI 100-1), its 72 subcategories.
 - **System and boundary:** acme-api. The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics.
-- **Record:** 2026-12-27, commit a249c83bd53e, run and reported by the organization itself.
+- **Record:** 2026-12-27, commit 758ede9df17d, run and reported by the organization itself.
 - **What this is:** a current profile: for each subcategory, whether it applies and how far the organization's AI risk management meets it. The AI RMF is voluntary; there is nothing to certify against it. It is generated from the record, so it cannot disagree with it, and it is a draft for the organization to adopt, not an assessment or an authorization. The mappings are Baseline's proposals.
 
 72 requirements: 61 apply, 0 do not, 11 wait on a decision.
@@ -103,8 +103,8 @@
 
 Each finding in the record that bears on these requirements: the weakness, who owns it, and when it is due.
 
-| Item | Baseline control | Requirements | Weakness | Severity | Point of contact | Detected | Scheduled completion | Status |
+| Item | Baseline control | Requirements | Weakness (not met) | Severity | Point of contact | Detected | Scheduled completion | Status |
 |---|---|---|---|---|---|---|---|---|
-| F-007 | BL-IR-02 | MANAGE 4.3 | Security events were recorded, assessed and closed only on evidence | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
-| F-010 | BL-AI-01 | MAP 1.1, MAP 2.1, GOVERN 1.6 | An AI system and agent inventory is maintained in source | high | unassigned | 2026-12-27 | 2027-01-26 | open |
-| F-011 | BL-AI-10 | MAP 2.3, MEASURE 2.2 | Training and fine-tuning data provenance is recorded | high | unassigned | 2026-12-27 | 2027-01-26 | open |
+| F-007 | BL-IR-02 | MANAGE 4.3 | Not met: Security events were recorded, assessed and closed only on evidence | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
+| F-010 | BL-AI-01 | MAP 1.1, MAP 2.1, GOVERN 1.6 | Not met: An AI system and agent inventory is maintained in source | high | unassigned | 2026-12-27 | 2027-01-26 | open |
+| F-011 | BL-AI-10 | MAP 2.3, MEASURE 2.2 | Not met: Training and fine-tuning data provenance is recorded | high | unassigned | 2026-12-27 | 2027-01-26 | open |

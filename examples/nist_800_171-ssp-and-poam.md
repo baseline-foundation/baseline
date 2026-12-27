@@ -2,7 +2,7 @@
 
 - **Requirements:** NIST SP 800-171 Rev. 3.
 - **System and boundary:** acme-api. The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics.
-- **Record:** 2026-12-27, commit a249c83bd53e, run and reported by the organization itself.
+- **Record:** 2026-12-27, commit 758ede9df17d, run and reported by the organization itself.
 - **What this is:** a summary of the system security plan (requirement 03.15.02) and a plan of action and milestones (03.12.02). It gives no SPRS score: the DoD Assessment Methodology scores SP 800-171 Rev. 2, which DoD contracts still require, and this record assesses Rev. 3; a Rev. 3 score would not be the one DoD accepts. It is generated from the record, so it cannot disagree with it, and it is a draft for the organization to adopt, not an assessment or an authorization. The mappings are Baseline's proposals.
 
 97 requirements: 89 apply, 4 do not, 4 wait on a decision.
@@ -193,26 +193,26 @@
 
 Each finding in the record that bears on these requirements: the weakness, who owns it, and when it is due.
 
-| Item | Baseline control | Requirements | Weakness | Severity | Point of contact | Detected | Scheduled completion | Status |
+| Item | Baseline control | Requirements | Weakness (not met) | Severity | Point of contact | Detected | Scheduled completion | Status |
 |---|---|---|---|---|---|---|---|---|
-| F-001 | BL-IA-01 | 03.05.03 | Multi-factor authentication is enforced for privileged access | high | security-lead | 2026-12-27 | 2027-01-26 | open |
-| F-002 | BL-AU-02 | 03.03.05, 03.14.06, 03.03.06 | Security events are reviewed on the stated cadence | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
-| F-003 | BL-CA-02 | 03.12.01, 03.12.02 | The system was assessed recently and its open findings are tracked; Someone independent of the work has reviewed the system's security | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
-| F-004 | BL-CM-02 | 03.04.03, 03.04.04, 03.04.05 | The default branch requires review before merge | high | eng-manager | 2026-12-27 | 2027-01-26 | open |
-| F-005 | BL-SI-01 | 03.14.01, 03.14.03 | Findings are remediated within the defined window | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
-| F-006 | BL-IR-01 | 03.06.01, 03.06.03, 03.06.05 | The incident response process has been exercised | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
-| F-007 | BL-IR-02 | 03.06.01, 03.06.02 | Security events were recorded, assessed and closed only on evidence | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
-| F-008 | BL-PL-02 | 03.15.01 | A policy and procedures cover every control family | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
-| F-009 | BL-PL-03 | 03.15.02 | The system security plan states every control | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
-| F-012 | BL-AU-03 | 03.03.07, 03.03.08 | The log retention, protection and time settings are recorded, complete, and meet Baseline's floors | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
-| F-013 | BL-SC-03 | 03.13.01, 03.13.04, 03.13.06 | The network boundary and isolation settings are recorded, complete, and meet Baseline's floors | high | unassigned | 2026-12-27 | 2027-01-26 | open |
-| F-014 | BL-AC-06 | 03.01.09, 03.01.10, 03.01.11, 03.13.09 | The session and device-lock settings are recorded, complete, and meet Baseline's floors | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
-| F-015 | BL-IA-03 | 03.01.08, 03.05.01, 03.05.04, 03.05.11 | The sign-in hardening settings are recorded, complete, and meet Baseline's floors | high | unassigned | 2026-12-27 | 2027-01-26 | open |
-| F-016 | BL-IA-04 | 03.05.01, 03.05.02, 03.05.05, 03.05.07, 03.05.12 | The account and authenticator settings are recorded, complete, and meet Baseline's floors | high | unassigned | 2026-12-27 | 2027-01-26 | open |
-| F-017 | BL-AC-07 | 03.01.12, 03.07.05 | The remote access settings are recorded, complete, and meet Baseline's floors | high | unassigned | 2026-12-27 | 2027-01-26 | open |
-| F-018 | BL-AC-05 | 03.01.06, 03.01.07 | The privileged account settings are recorded, complete, and meet Baseline's floors | high | unassigned | 2026-12-27 | 2027-01-26 | open |
-| F-019 | BL-SI-02 | 03.14.02 | The malicious-code protection settings are recorded, complete, and meet Baseline's floors | high | unassigned | 2026-12-27 | 2027-01-26 | open |
-| F-020 | BL-SA-03 | 03.16.02 | The supported component settings are recorded, complete, and meet Baseline's floors | high | unassigned | 2026-12-27 | 2027-01-26 | open |
-| F-027 | BL-SC-04 | 03.13.13, 03.13.15 | The browser session and mobile code settings are recorded, complete, and meet Baseline's floors | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
-| F-029 | BL-CM-04 | 03.04.08 | The authorized software and licence settings are recorded, complete, and meet Baseline's floors | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
-| F-031 | BL-AC-03 | 03.01.03 | The information flow settings are recorded, complete, and meet Baseline's floors | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
+| F-001 | BL-IA-01 | 03.05.03 | Not met: Multi-factor authentication is enforced for privileged access | high | security-lead | 2026-12-27 | 2027-01-26 | open |
+| F-002 | BL-AU-02 | 03.03.05, 03.14.06, 03.03.06 | Not met: Security events are reviewed on the stated cadence | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
+| F-003 | BL-CA-02 | 03.12.01, 03.12.02 | Not met: The system was assessed recently and its open findings are tracked; Someone independent of the work has reviewed the system's security | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
+| F-004 | BL-CM-02 | 03.04.03, 03.04.04, 03.04.05 | Not met: The default branch requires review before merge | high | eng-manager | 2026-12-27 | 2027-01-26 | open |
+| F-005 | BL-SI-01 | 03.14.01, 03.14.03 | Not met: Findings are remediated within the defined window | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
+| F-006 | BL-IR-01 | 03.06.01, 03.06.03, 03.06.05 | Not met: The incident response process has been exercised | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
+| F-007 | BL-IR-02 | 03.06.01, 03.06.02 | Not met: Security events were recorded, assessed and closed only on evidence | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
+| F-008 | BL-PL-02 | 03.15.01 | Not met: A policy and procedures cover every control family | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
+| F-009 | BL-PL-03 | 03.15.02 | Not met: The system security plan states every control | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
+| F-012 | BL-AU-03 | 03.03.07, 03.03.08 | Not met: The log retention, protection and time settings are recorded, complete, and meet Baseline's floors | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
+| F-013 | BL-SC-03 | 03.13.01, 03.13.04, 03.13.06 | Not met: The network boundary and isolation settings are recorded, complete, and meet Baseline's floors | high | unassigned | 2026-12-27 | 2027-01-26 | open |
+| F-014 | BL-AC-06 | 03.01.09, 03.01.10, 03.01.11, 03.13.09 | Not met: The session and device-lock settings are recorded, complete, and meet Baseline's floors | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
+| F-015 | BL-IA-03 | 03.01.08, 03.05.01, 03.05.04, 03.05.11 | Not met: The sign-in hardening settings are recorded, complete, and meet Baseline's floors | high | unassigned | 2026-12-27 | 2027-01-26 | open |
+| F-016 | BL-IA-04 | 03.05.01, 03.05.02, 03.05.05, 03.05.07, 03.05.12 | Not met: The account and authenticator settings are recorded, complete, and meet Baseline's floors | high | unassigned | 2026-12-27 | 2027-01-26 | open |
+| F-017 | BL-AC-07 | 03.01.12, 03.07.05 | Not met: The remote access settings are recorded, complete, and meet Baseline's floors | high | unassigned | 2026-12-27 | 2027-01-26 | open |
+| F-018 | BL-AC-05 | 03.01.06, 03.01.07 | Not met: The privileged account settings are recorded, complete, and meet Baseline's floors | high | unassigned | 2026-12-27 | 2027-01-26 | open |
+| F-019 | BL-SI-02 | 03.14.02 | Not met: The malicious-code protection settings are recorded, complete, and meet Baseline's floors | high | unassigned | 2026-12-27 | 2027-01-26 | open |
+| F-020 | BL-SA-03 | 03.16.02 | Not met: The supported component settings are recorded, complete, and meet Baseline's floors | high | unassigned | 2026-12-27 | 2027-01-26 | open |
+| F-027 | BL-SC-04 | 03.13.13, 03.13.15 | Not met: The browser session and mobile code settings are recorded, complete, and meet Baseline's floors | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
+| F-029 | BL-CM-04 | 03.04.08 | Not met: The authorized software and licence settings are recorded, complete, and meet Baseline's floors | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
+| F-031 | BL-AC-03 | 03.01.03 | Not met: The information flow settings are recorded, complete, and meet Baseline's floors | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
