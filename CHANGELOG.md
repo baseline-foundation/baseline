@@ -29,7 +29,7 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
 - **Self-tests:**
   - Gate 13 adds seven cases, one for each false pass or false fail.
   - Gate 19 adds the new signs and warnings (161 cases, 27 mutations).
-  - Gate 22 checks the other open findings and the HIPAA rules (100 cases, 92 mutations).
+  - Gate 22 checks the other open findings and the HIPAA rules (101 cases, 92 mutations).
   - Gate 23 checks the clause rules (82 cases, 21 mutations).
 
 ## [0.24.1] — 2026-12-27

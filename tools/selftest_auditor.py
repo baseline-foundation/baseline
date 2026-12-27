@@ -368,10 +368,20 @@ for x in good42["applicability"]["frameworks"]["iso_42001"]["detail"]:
     if x["state"] == "question":
         x["state"] = "no-check-yet"
 g42 = {c["clause"]: c for c in A.clause_rows(good42, "iso_42001")}
-ok("an ISO 42001 clause backed by satisfied AI controls is Met", g42["6.1.4"]["result"] == "Met", g42["6.1.4"])
+_kinds42 = sorted({k for c in CATALOG["standards"]["iso_42001"]["clauses"] for k in c["kinds"]})
+REG42 = {"items": [{"id": f"D{i}", "kind": k, "title": k, "systems": ["ai"], "location": f"https://docs.example.org/ai/{k}",
+                    "owner_role": ART["subject"]["roles"][0]["id"],
+                    "approved_by": {"kind": "human", "role": ART["subject"]["roles"][0]["id"]},
+                    "approved_on": ART["run"]["finished"][:10], "review_months": 12,
+                    **({"latest_record_on": ART["run"]["finished"][:10]} if k in A.RECORD_KINDS else {})}
+                   for i, k in enumerate(_kinds42)]}
+g42r = {c["clause"]: c for c in A.clause_rows(good42, "iso_42001", REG42)}
+ok("an ISO 42001 clause backed by satisfied AI controls and a current document is Met", g42r["6.1.4"]["result"] == "Met",
+   g42r["6.1.4"])
+ok("...and not without a document for it in the register", g42["6.1.4"]["result"] == "Partial", g42["6.1.4"])
 ok("clause 6.1.3 is not Met while Annex A controls wait on a decision",
    {c["clause"]: c for c in A.clause_rows(json.loads(json.dumps(good42 | {"applicability": ART["applicability"]})),
-                                         "iso_42001")}["6.1.3"]["result"] == "Partial")
+                                         "iso_42001", REG42)}["6.1.3"]["result"] == "Partial")
 ok("scope and documented information are not met by an AI control alone",
    g42["4.3"]["result"] == "Missing" and g42["7.5"]["result"] == "Missing")
 regai = {"items": [{"id": "AIS", "kind": "context", "title": "AI context", "systems": ["ai"],
@@ -1408,7 +1418,7 @@ for what, old, new in MUTATIONS:
                        or M.clause_result([ctl("BL-X", "satisfied", "deterministic")], True)[0] == "Met"
                        or {c["clause"]: c for c in M.clause_rows(allna)}["9.3"]["result"] == "Not applicable"
                        or {c["clause"]: c for c in M.clause_rows(json.loads(json.dumps(
-                           good42 | {"applicability": ART["applicability"]})), "iso_42001")}["6.1.3"]["result"] == "Met")
+                           good42 | {"applicability": ART["applicability"]})), "iso_42001", REG42)}["6.1.3"]["result"] == "Met")
         except Exception:
             noticed = True
     if not noticed:
