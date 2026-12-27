@@ -575,6 +575,9 @@ def _force(rec):
                 f["affects"]["soc2_tsc"].remove(checked[2 + n]["id"])
     opt = next(x for x in det if x["state"] == "question")
     opt.update(state="not-applicable", why="the organization has not included this category in the examination")
+    for f in rec.get("findings", []):  # a finding cannot stand on a criterion that does not apply
+        if opt["id"] in f.get("affects", {}).get("soc2_tsc", []):
+            f["affects"]["soc2_tsc"].remove(opt["id"])
 
 
 def _hostile(rec):
@@ -630,7 +633,8 @@ def _satisfied_but_failed(rec):
 
 REFUSE = [
     ("an unknown SOC 2 criterion", lambda r: SOC2(r).append({"id": "ZZ1.1", "title": "x", "state": "checked",
-                                                             "controls": []})),
+                                                             "controls": json.loads(json.dumps(next(
+                                                                 x for x in SOC2(r) if x["state"] == "checked")["controls"]))})),
     ("a check result the tool does not know", lambda r: next(c for c in r["checks"] if c["status"] == "pass")
      .update(status="skipped")),
     ("a criterion not applicable with no reason", lambda r: next(x for x in SOC2(r) if x["state"] == "not-applicable")
@@ -704,6 +708,36 @@ def matrix_expected(artifact, std):
     return out
 
 
+HIPAA_STD_GATE = {"164.308(a)(1)(i)", "164.308(a)(2)", "164.308(a)(3)(i)", "164.308(a)(4)(i)", "164.308(a)(5)(i)",
+                  "164.308(a)(6)(i)", "164.308(a)(7)(i)", "164.308(a)(8)", "164.308(b)(1)", "164.310(a)(1)", "164.310(b)",
+                  "164.310(c)", "164.310(d)(1)", "164.312(a)(1)", "164.312(b)", "164.312(c)(1)", "164.312(d)",
+                  "164.312(e)(1)", "164.314(a)(1)", "164.314(b)(1)", "164.316(a)", "164.316(b)(1)"}
+HIPAA_ADDR_GATE = {"164.308(a)(3)(ii)(A)", "164.308(a)(3)(ii)(B)", "164.308(a)(3)(ii)(C)", "164.308(a)(4)(ii)(B)",
+                   "164.308(a)(4)(ii)(C)", "164.308(a)(5)(ii)(A)", "164.308(a)(5)(ii)(B)", "164.308(a)(5)(ii)(C)",
+                   "164.308(a)(5)(ii)(D)", "164.308(a)(7)(ii)(D)", "164.308(a)(7)(ii)(E)", "164.310(a)(2)(i)",
+                   "164.310(a)(2)(ii)", "164.310(a)(2)(iii)", "164.310(a)(2)(iv)", "164.310(d)(2)(iii)", "164.310(d)(2)(iv)",
+                   "164.312(a)(2)(iii)", "164.312(a)(2)(iv)", "164.312(c)(2)", "164.312(e)(2)(i)", "164.312(e)(2)(ii)"}
+GROUP_GATE = {"164.308": "Administrative safeguards", "164.310": "Physical safeguards", "164.312": "Technical safeguards",
+              "164.314": "Organizational requirements", "164.316": "Policies, procedures and documentation",
+              "AC": "Access Control", "CM": "Configuration Management", "SC": "System and Communications Protection",
+              "03.01": "Access Control", "03.13": "System and Communications Protection", "03.17": "Supply Chain Risk Management",
+              "GOVERN": "Govern", "MAP": "Map", "MEASURE": "Measure", "MANAGE": "Manage"}
+STATED_GATE = ["planned", "partial", "alternative", "implemented", "not-applicable"]
+STATED_WORDS = {"implemented": "Implemented", "alternative": "Alternative implementation", "partial": "Partially implemented",
+                "planned": "Planned", "not-applicable": "Not applicable"}
+
+
+def _gate_group(rid):
+    for k in (rid[:7], rid[:5], rid.split("-")[0], rid.split(" ")[0]):
+        if k in GROUP_GATE:
+            return GROUP_GATE[k]
+    return None
+
+
+def _gate_kind(rid):
+    return "Standard" if rid in HIPAA_STD_GATE else "Addressable" if rid in HIPAA_ADDR_GATE else "Required"
+
+
 def verify_matrix(mod, artifact, output) -> list[str]:
     std, stem, rcol = MATRIX[output]
     bad = []
@@ -735,15 +769,80 @@ def verify_matrix(mod, artifact, output) -> list[str]:
             bad.append(f"{output} {w['id']}: Markdown title {r[1]!r}")
         if not r[a_col].startswith(w["applies"]) or (w["why"] and _clean_text(w["why"]) not in r[a_col]):
             bad.append(f"{output} {w['id']}: Markdown applies {r[a_col][:50]!r}, expected {w['applies']!r} with its reason")
-        if not r[res_col].startswith(w["result"]):
+        if not r[res_col].startswith(w["result"]) and not (
+                output == "hipaa" and w["id"] in HIPAA_STD_GATE and "through its required specifications" in r[res_col]):
             bad.append(f"{output} {w['id']}: Markdown result {r[res_col]!r}, expected {w['result']!r}")
         if any(c not in r[c_col] for c in w["controls"]):
             bad.append(f"{output} {w['id']}: Markdown does not name its controls")
         if [re.sub(r" \(.*?\):", ":", t, count=1) for t in r[t_col].split("; ") if t] != w["tests"]:
             bad.append(f"{output} {w['id']}: Markdown tests do not follow the record")
     if [c[0] for c in cells[1:]] != [w["id"] for w in want] or any(
-            not c[rcol].startswith(w["result"]) for c, w in zip(cells[1:], want)):
+            not c[rcol].startswith(w["result"]) and not (output == "hipaa" and "through its required" in c[rcol])
+            for c, w in zip(cells[1:], want)):
         bad.append(f"{output}: the workbook does not read back row for row")
+    refs_ = artifact.get("standards", {}).get(std, {}).get("references", {})
+    ctl_ = {c["id"]: c for c in artifact["controls"]}
+    ev_col, grp_col = (10, 2) if output == "hipaa" else (10, 2)
+    for c, x in zip(cells[1:], artifact["applicability"]["frameworks"][std]["detail"]):
+        ev = sorted({e for k, v in refs_.items() if _aliases.get(std, {}).get(k, k) == x["id"] for e in v.get("evidence_ids", [])})
+        if output != "hipaa":
+            ev = refs_.get(x["id"], {}).get("evidence_ids", [])
+        if c[ev_col] != ", ".join(ev):
+            bad.append(f"{output} {c[0]}: evidence {c[ev_col]!r}, the record's references hold {ev}")
+        g = _gate_group(c[0])
+        if g and c[grp_col] != g:
+            bad.append(f"{output} {c[0]}: filed under {c[grp_col]!r}, not {g!r}")
+        if output == "hipaa":
+            if c[3] != _gate_kind(c[0]):
+                bad.append(f"hipaa {c[0]}: type {c[3]!r}, the rule says {_gate_kind(c[0])!r}")
+            if c[4] != "Yes" and c[9]:
+                bad.append(f"hipaa {c[0]}: asks something of a row that does not apply")
+            if c[4] == "Yes" and not c[8].startswith("Implemented"):
+                want_ask = {"Standard": "Meet the standard.", "Required": "Implement it.", "Addressable": "Assess it."}[c[3]]
+                if not c[9].startswith(want_ask):
+                    bad.append(f"hipaa {c[0]}: asks {c[9]!r}, expected {want_ask!r}")
+        else:
+            listed = [ctl_[d_["id"]] for d_ in x.get("controls", []) if d_["id"] in ctl_]
+            st = [(cc.get("implementation") or {}).get("status") for cc in listed]
+            known = [k for k in st if k in STATED_WORDS]
+            if x["state"] in ("checked", "scoped-out") and known:
+                exp = STATED_WORDS[min(known, key=STATED_GATE.index)]
+                if not c[5].startswith(exp):
+                    bad.append(f"{output} {c[0]}: stated {c[5]!r}, the statements say {exp!r}")
+            roles = []
+            for cc in listed:
+                r_ = (cc.get("implementation") or {}).get("responsible_role")
+                if r_ and r_ not in roles:
+                    roles.append(r_)
+            if c[7] != ", ".join(roles):
+                bad.append(f"{output} {c[0]}: responsible {c[7]!r}, the statements say {roles}")
+    if output == "hipaa":
+        rows_ = {c[0]: c for c in cells[1:]}
+        for sid in HIPAA_STD_GATE:
+            parent = sid[:-3] if sid.endswith(("(1)", "(i)")) else None
+            if not parent or sid not in rows_ or rows_[sid][4] != "Yes":
+                continue
+            failing = [k for k, c in rows_.items() if k.startswith(parent) and k != sid and c[3] == "Required"
+                       and c[4] == "Yes" and c[8].startswith("Not fully implemented")]
+            if failing and rows_[sid][8].startswith("Implemented"):
+                bad.append(f"hipaa {sid}: the standard reads Implemented while its required {failing[0]} is not")
+        line = next((l for l in md.splitlines() if "standards and implementation specifications:" in l), "")
+        ys = [c for c in cells[1:] if c[4] == "Yes"]
+        exp_line = (f"{len(ys)} apply ({sum(c[3] == 'Standard' for c in ys)} standards, "
+                    f"{sum(c[3] == 'Required' for c in ys)} required and {sum(c[3] == 'Addressable' for c in ys)} addressable")
+        if exp_line not in line:
+            bad.append(f"hipaa: the summary line does not count what applies ({exp_line!r})")
+    fcol = 11
+    md_rows = {r[0]: r for r in rows if len(r) == 10}
+    for c in cells[1:]:
+        if c[0] in md_rows and md_rows[c[0]][9] != c[fcol]:
+            bad.append(f"{output} {c[0]}: the Markdown findings column says {md_rows[c[0]][9]!r}, the workbook {c[fcol]!r}")
+    tail = md.split("## Risk findings" if output == "hipaa" else "## Plan of action", 1)[-1]
+    table = [md_cells(l) for l in tail.splitlines() if l.startswith("| ") and not l.startswith(("| Finding", "| Item"))]
+    on_ = [f for f in artifact.get("findings", []) if f.get("affects", {}).get(std)]
+    if [r[0] for r in table if r and r[0] != "none"] != [f["id"] for f in on_] or any(
+            not r[3].startswith("Not met: ") for r in table if r and r[0] != "none"):
+        bad.append(f"{output}: the Markdown findings table does not list the record's findings as not met")
     decided_ = {w["id"] for w in want}
     attached = {}
     for f in artifact.get("findings", []):
@@ -781,6 +880,10 @@ def _applies_everywhere(rec, std):
     cat = _app.load_catalogs(HOME)
     maps = _app.mapping(cat["crosswalk"], cat["requirements"])[std]
     status = {c["id"]: c["status_detail"] for c in rec["controls"]}
+    for fd in rec.get("findings", []):  # the findings that the facts had ruled out now count again
+        back = (fd.get("affects_ruled_out") or {}).pop(std, [])
+        if back:
+            fd.setdefault("affects", {})[std] = fd["affects"].get(std, []) + back
     f = rec["applicability"]["frameworks"][std]
     f["applies"] = True
     for x in f["detail"]:
@@ -793,6 +896,10 @@ def _applies_everywhere(rec, std):
 
 
 hipaa_on = _applies_everywhere(json.loads(json.dumps(ART)), "hipaa_security_rule")
+stated_mix = json.loads(json.dumps(ART))  # statement statuses of every kind, so worst-of is tested
+for _i, _c in enumerate(stated_mix["controls"]):
+    _c["implementation"] = {**(_c.get("implementation") or {"statement": "stated for the test", "responsible_role": "owner"}),
+                            "status": ["implemented", "planned", "alternative", "partial", "implemented"][_i % 5]}
 for out_ in MATRIX:
     issues = verify_matrix(A, ART, out_)
     ok(f"the {out_} output follows the example record requirement by requirement, as Markdown and as a workbook",
@@ -801,7 +908,8 @@ issues = verify_matrix(A, hipaa_on, "hipaa")
 ok("...and the HIPAA matrix where the Security Rule applies, saying what each addressable specification asks",
    not issues and any(r["kind"] == "addressable" and r["applies"] == "Yes" and r["result_detail"] != "satisfied"
                       for r in A.hipaa_rows(hipaa_on)), "; ".join(issues[:4]))
-issues = verify_matrix(A, hostile, "nist_800_53") + verify_matrix(A, indep, "nist_800_171")
+issues = (verify_matrix(A, hostile, "nist_800_53") + verify_matrix(A, indep, "nist_800_171")
+          + verify_matrix(A, stated_mix, "nist_800_53"))
 ok("...and the NIST outputs for the hostile record and the independent tier", not issues, "; ".join(issues[:4]))
 _mx_ref = [
     ("hipaa", lambda r: r["applicability"]["frameworks"]["hipaa_security_rule"]["detail"].append(
@@ -812,6 +920,40 @@ _mx_ref = [
     ("nist_800_53", lambda r: next(x for x in r["applicability"]["frameworks"]["nist_800_53_r5"]["detail"]
                                    if x["state"] == "not-applicable").update(why="")),
 ]
+def _first_checked(r, std, pred=lambda x: True):
+    return next(x for x in r["applicability"]["frameworks"][std]["detail"] if x["state"] == "checked" and pred(x))
+
+
+def _mismatch(r, std):
+    x = _first_checked(r, std)
+    x["controls"][0]["status"] = "satisfied" if x["controls"][0]["status"] != "satisfied" else "exception"
+
+
+def _sat_but_failed(r, std):
+    ctl = next(c for c in r["controls"] if any(ch == k["id"] and k["status"] == "fail" for ch in c["checks"] for k in r["checks"]))
+    x = _first_checked(r, std, lambda x: any(c["id"] == ctl["id"] for c in x["controls"]))
+    for c in x["controls"]:
+        c["status"] = "satisfied"
+        next(cc for cc in r["controls"] if cc["id"] == c["id"])["status_detail"] = "satisfied"
+    for y in r["applicability"]["frameworks"][std]["detail"]:
+        for c in y.get("controls", []):
+            c["status"] = next(cc for cc in r["controls"] if cc["id"] == c["id"])["status_detail"]
+
+
+def _scoped_not(r, std):
+    _first_checked(r, std)["state"] = "scoped-out"
+
+
+def _finding_on_na(r, std):
+    x = next(x for x in r["applicability"]["frameworks"][std]["detail"] if x["state"] == "not-applicable")
+    r["findings"][0].setdefault("affects", {}).setdefault(std, []).append(x["id"])
+
+
+for _std, _out in (("hipaa_security_rule", "hipaa"), ("nist_800_53_r5", "nist_800_53")):
+    for _fn in (_mismatch, _sat_but_failed, _scoped_not):
+        _mx_ref.append((_out, (lambda fn, st: lambda r: fn(_applies_everywhere(r, st) if st == "hipaa_security_rule" else r, st))(_fn, _std)))
+_mx_ref.append(("nist_800_53", lambda r: _finding_on_na(r, "nist_800_53_r5")))
+_mx_ref.append(("nist_800_171", lambda r: next(c for c in r["checks"] if c["status"] == "pass").update(status="skipped")))
 MATRIX_REFUSE = [(o, soc2_record(fn)) for o, fn in _mx_ref]
 for o, rec in MATRIX_REFUSE:
     try:
@@ -945,7 +1087,8 @@ MUTATIONS = [
      '            if False:'),
     ("an addressable specification not implemented asks nothing",
      '            asks = "Implemented." if w == "satisfied" else HIPAA_ASKS[kind]', '            asks = "Implemented."'),
-    ("HIPAA types are not read", '    return {e["id"]: e.get("type") for e in req}', '    return {e["id"]: "required" for e in req}'),
+    ("HIPAA types are not read", '    return {e["id"]: e.get("type") for e in _framework("hipaa_security_rule")["requirements"]}',
+     '    return {e["id"]: "required" for e in _framework("hipaa_security_rule")["requirements"]}'),
     ("a NIST exception reads as implemented", 'NIST_RESULT = {**IMPLEMENTED, "exception": "Not fully implemented: see the POA&M",',
      'NIST_RESULT = {**IMPLEMENTED, "exception": "Implemented",'),
     ("the SPRS caveat is dropped", '"(03.12.02). It gives no SPRS score:', '"(03.12.02). It gives an SPRS score:'),
@@ -953,6 +1096,23 @@ MUTATIONS = [
     ("a NIST control the record does not hold is shown", '@nist_rows@            if cid not in controls:\n                raise',
      '            if cid not in controls:\n                continue\n                raise'),
     ("a NIST requirement is dropped", '@nist_rows@        rows.append(row)', '        if rid != "AC-2":\n            rows.append(row)'),
+    ("HIPAA findings are not attached", '            findings.setdefault(target, []).append(f["id"])', '            pass'),
+    ("HIPAA aliases are not read", '    aliases = _framework("hipaa_security_rule").get("aliases") or {}', '    aliases = {}'),
+    ("HIPAA evidence is dropped", '"evidence_ids": _evidence(refs, rid, aliases),', '"evidence_ids": [],'),
+    ("a standard ignores its required specifications", '        if worse:\n            w = worst(', '        if False:\n            w = worst('),
+    ("164.310 is filed as technical", '"164.310": "Physical safeguards"', '"164.310": "Technical safeguards"'),
+    ("a required specification asks nothing", '"standard": "Meet the standard.", "required": "Implement it.",', '"standard": "Meet the standard.", "required": "",'),
+    ("the stated status is the best, not the worst", 'STATED_ORDER = ["planned", "partial", "alternative", "implemented", "not-applicable"]',
+     'STATED_ORDER = ["not-applicable", "implemented", "alternative", "partial", "planned"]'),
+    ("roles are dropped", '            if imp.get("responsible_role") and imp["responsible_role"] not in row["roles"]:',
+     '            if False:'),
+    ("the families are wrong", '"AC": "Access Control", "AT": "Awareness and Training"', '"AC": "Audit and Accountability", "AT": "Awareness and Training"'),
+    ("AI RMF functions all read Govern", 'AI_RMF_FUNCTION = {"GOVERN": "Govern", "MAP": "Map",', 'AI_RMF_FUNCTION = {"GOVERN": "Govern", "MAP": "Govern",'),
+    ("a contradictory state is shown", '        why_not = _contradiction(rid, state, d.get("controls", []))\n        if why_not:\n            raise ValueError(why_not)\n        if state == "not-applicable" and row["poam"]:',
+     '        why_not = ""\n        if why_not:\n            raise ValueError(why_not)\n        if state == "not-applicable" and row["poam"]:'),
+    ("a weakness reads as the control's goal", "f\"{_md('Not met: ' + p['condition'])} | \"", "f\"{_md(p['condition'])} | \""),
+    ("NIST satisfied beside a POA&M item is shown", '@nist_rows@            if w == "satisfied" and (failed or row["poam"]):', '            if False:'),
+    ("HIPAA satisfied beside a finding is shown", '@hipaa_rows@            if w == "satisfied" and (failed or row["findings"]):', '            if False:'),
     ("the workbook carries a timestamp", "date_time=(2026, 1, 1, 0, 0, 0)",
      "date_time=__import__('time').localtime()[:5] + (__import__('time').time_ns() % 60,)"),
 ]
@@ -972,7 +1132,8 @@ for what, old, new in MUTATIONS:
     if not noticed:
         noticed = bool(verify_soc2(M, soc_forced)) or bool(verify_soc2(M, soc_hostile)) or bool(verify_soc2(M, indep))
     if not noticed:
-        noticed = any(verify_matrix(M, ART, o_) for o_ in MATRIX) or bool(verify_matrix(M, hipaa_on, "hipaa"))
+        noticed = (any(verify_matrix(M, ART, o_) for o_ in MATRIX) or bool(verify_matrix(M, hipaa_on, "hipaa"))
+                   or bool(verify_matrix(M, stated_mix, "nist_800_53")))
     for o_, rec_ in ([] if noticed else MATRIX_REFUSE):
         try:
             M.write(rec_, o_, tempfile.mkdtemp(prefix="bl-gate22-mxm-"))

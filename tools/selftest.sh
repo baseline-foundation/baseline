@@ -724,7 +724,7 @@ python3 tools/selftest_settings.py || fail=1
 step "21. the Registry keeps organizations confidential: sealed entries open only with their ID, and only a count is public"
 python3 tools/selftest_registry.py || fail=1
 
-step "22. auditor outputs say what the record says (ISO 27001 Statement of Applicability, risk treatment plan, clauses 4 to 10)"
+step "22. auditor outputs say what the record says (ISO 27001, ISO 42001 and ISO 9001, SOC 2, HIPAA, SP 800-53, SP 800-171, AI RMF)"
 python3 tools/selftest_auditor.py || fail=1
 
 step "23. the management-system register and the ISO 9001 evidence map keep to their rules"

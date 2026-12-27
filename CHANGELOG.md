@@ -13,11 +13,26 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
   - how it is met and tested, and the result;
   - what the rule asks. An addressable specification not yet implemented must be assessed, and either implemented or its reason documented, with an equivalent measure where reasonable and appropriate (45 CFR 164.306(d)(3)).
 
-  A second sheet lists the findings, as input to the organization's own risk analysis. The catalog now records each HIPAA entry's type: 22 standards, 21 required and 22 addressable specifications. HHS's January 2025 proposal to remove the addressable category is not final, so the matrix follows the rule in force.
+  A standard reads no better than its required specifications that apply, because it is met only with them (164.306(c)). Evidence recorded against a standard by its paragraph, such as 164.308(a)(3), is shown on the standard's row. A second sheet lists the findings as conditions not met, as input to the organization's own risk analysis. The catalog now records each HIPAA entry's type: 22 standards, 21 required and 22 addressable specifications. HHS's January 2025 proposal to remove the addressable category is not final, so the matrix follows the rule in force.
 - **`--auditor-output nist_800_53` and `nist_800_171`: a system security plan summary and POA&M** for the SP 800-53 moderate baseline (enhancements included) and for SP 800-171 Rev. 3. Each requirement shows whether it applies, the stated implementation status, the controls that meet it and who is responsible, how it was tested and the result, and its POA&M items. There is no SPRS score: DoD scores SP 800-171 Rev. 2, which its contracts still require, and Baseline assesses Rev. 3.
 - **`--auditor-output nist_ai_rmf`: an AI RMF current profile** for its 72 subcategories.
-- **Every output refuses a record that disagrees with itself,** as the SOC 2 matrix does. That covers a control or check the record does not hold, a status that differs from the control's, a requirement shown as implemented beside a failed test or an open finding, and a reason missing where one is needed. An SP 800-53 finding on a control outside the moderate baseline is listed in the POA&M, on no row.
-- **Self-test gate 22** reads every new output back, as Markdown and as a workbook, against the example record. It also uses a record in which the Security Rule applies, the hostile record and the independent tier, plus refusals. It now has 75 cases and catches 50 of 50 mutations. A mutation can now be aimed at one function, where several outputs share a line.
+- **The stated status** covers every status a statement can give: implemented, alternative implementation, partially implemented, planned and not applicable. Each row shows the worst among its controls. A requirement with no Baseline control yet reads "not stated", never "planned". The POA&M's weakness column says what is not met.
+- **Every output refuses a record that disagrees with itself,** as the SOC 2 matrix does. The SOC 2 matrix now refuses the new cases too. It refuses:
+  - a control or check the record does not hold;
+  - a status that differs from the control's;
+  - a requirement shown as implemented beside a failed test or an open finding;
+  - a reason missing where one is needed;
+  - a requirement shown as scoped out while its controls apply;
+  - one shown as untested while it lists controls;
+  - one shown as tested while all of its controls are declared not applicable;
+  - a finding on a requirement that does not apply. An SP 800-53 finding on a control outside the moderate baseline is listed in the POA&M, on no row.
+- **Self-test gate 22** reads every new output back, as Markdown and as a workbook, against the example record. It works out what each column should say on its own: types and safeguard groups from its own lists, evidence through the aliases, stated status, roles, what the rule asks, and the findings. It also tests:
+  - a record in which the Security Rule applies, with its findings;
+  - a record whose statements give every status;
+  - the hostile record and the independent tier;
+  - refusals for each output.
+
+  It now has 83 cases and catches 64 of 64 mutations. A mutation can now be aimed at one function, where several outputs share a line.
 - **Examples** of all four are published as Markdown and as readable pages. The coverage page lists each framework's output.
 
 ## [0.23.0] — 2026-12-27

@@ -652,6 +652,11 @@ def soc2_rows(artifact: dict) -> list[dict]:
         row = {"id": rid, "title": d.get("title", ""), "category": category, "baseline_controls": bl,
                "controls": [], "tests": [], "evidence_ids": refs.get(rid, {}).get("evidence_ids", []),
                "exceptions": exceptions.get(rid, [])}
+        why_not = _contradiction(rid, state, d.get("controls", []))
+        if why_not:
+            raise ValueError(why_not)
+        if state == "not-applicable" and row["exceptions"]:
+            raise ValueError(f"{rid}: does not apply, yet {', '.join(row['exceptions'])} is a finding on it")
         failed = False
         for dc in d.get("controls", []):
             cid = dc["id"]
@@ -765,10 +770,33 @@ HIPAA_ASKS = {"standard": "Meet the standard.", "required": "Implement it.",
                              "an equivalent measure if that is reasonable and appropriate (45 CFR 164.306(d)(3))."}
 
 
-def hipaa_types() -> dict:
+def _framework(std: str) -> dict:
     with open(os.path.join(HERE, "..", "catalog", "requirements.json"), encoding="utf-8") as fh:
-        req = json.load(fh)["frameworks"]["hipaa_security_rule"]["requirements"]
-    return {e["id"]: e.get("type") for e in req}
+        return json.load(fh)["frameworks"][std]
+
+
+def hipaa_types() -> dict:
+    return {e["id"]: e.get("type") for e in _framework("hipaa_security_rule")["requirements"]}
+
+
+def _evidence(refs: dict, rid: str, aliases: dict) -> list:
+    """Evidence for a requirement from every reference key that resolves to it (164.308(a)(3) holds the
+    evidence for 164.308(a)(3)(i))."""
+    return sorted({e for k, v in refs.items() if aliases.get(k, k) == rid for e in (v or {}).get("evidence_ids", [])})
+
+
+def _contradiction(rid: str, state: str, listed: list) -> str:
+    """Why a row's state disagrees with the statuses of the controls it lists, or ''."""
+    na = [c for c in listed if c.get("status") == "not-applicable"]
+    if state == "scoped-out" and (not listed or len(na) != len(listed)):
+        return f"{rid}: shown as scoped out, but not every control that tests it is declared not applicable"
+    if state == "no-check-yet" and listed:
+        return f"{rid}: shown as having no control yet, but it lists controls"
+    if state == "checked" and listed and len(na) == len(listed):
+        return f"{rid}: shown as tested, but every control that tests it is declared not applicable"
+    if state == "checked" and not listed:
+        return f"{rid}: shown as tested, but it lists no control"
+    return ""
 
 
 def hipaa_rows(artifact: dict) -> list[dict]:
@@ -780,6 +808,7 @@ def hipaa_rows(artifact: dict) -> list[dict]:
     if not appl or not appl.get("detail"):
         raise ValueError("the record has no applicability for hipaa_security_rule; it cannot give a HIPAA safeguard matrix")
     types = hipaa_types()
+    aliases = _framework("hipaa_security_rule").get("aliases") or {}
     controls = {c["id"]: c for c in artifact.get("controls", [])}
     checks = {c["id"]: c for c in artifact.get("checks", [])}
     refs = artifact.get("standards", {}).get("hipaa_security_rule", {}).get("references", {})
@@ -787,9 +816,7 @@ def hipaa_rows(artifact: dict) -> list[dict]:
     findings = {}
     for f in artifact.get("findings", []):
         for rid in (f.get("affects") or {}).get("hipaa_security_rule", []):
-            target = {"164.308(a)(1)": "164.308(a)(1)(i)", "164.308(a)(3)": "164.308(a)(3)(i)",
-                      "164.308(a)(4)": "164.308(a)(4)(i)", "164.308(a)(5)": "164.308(a)(5)(i)",
-                      "164.308(a)(6)": "164.308(a)(6)(i)", "164.308(a)(7)": "164.308(a)(7)(i)"}.get(rid, rid)
+            target = aliases.get(rid, rid)
             if target not in decided:
                 raise ValueError(f"{f.get('id')}: a finding on HIPAA {rid}, which the record's applicability does not decide")
             findings.setdefault(target, []).append(f["id"])
@@ -803,8 +830,13 @@ def hipaa_rows(artifact: dict) -> list[dict]:
         if not group:
             raise ValueError(f"{rid}: not in a Security Rule section this tool knows")
         row = {"id": rid, "title": d.get("title", ""), "group": group, "type": HIPAA_TYPE[kind], "kind": kind,
-               "controls": [], "tests": [], "evidence_ids": (refs.get(rid) or {}).get("evidence_ids", []),
-               "findings": findings.get(rid, [])}
+               "controls": [], "tests": [], "evidence_ids": _evidence(refs, rid, aliases),
+               "findings": sorted(set(findings.get(rid, [])))}
+        why_not = _contradiction(rid, state, d.get("controls", []))
+        if why_not:
+            raise ValueError(why_not)
+        if state == "not-applicable" and row["findings"]:
+            raise ValueError(f"{rid}: does not apply, yet {', '.join(row['findings'])} is a finding on it")
         failed = False
         for dc in d.get("controls", []):
             cid = dc["id"]
@@ -849,6 +881,21 @@ def hipaa_rows(artifact: dict) -> list[dict]:
         else:
             raise ValueError(f"{rid}: unknown applicability state {state!r}")
         rows.append(row)
+    # A standard is met only with its required implementation specifications (45 CFR 164.306(c)-(d)): a
+    # standard whose own controls pass reads no better than its required specifications that apply.
+    for r in rows:
+        if r["kind"] != "standard" or r["applies"] != "Yes":
+            continue
+        parent = r["id"][:-3] if r["id"].endswith(("(1)", "(i)")) else None
+        specs = [x for x in rows if parent and x["id"] != r["id"] and x["id"].startswith(parent)
+                 and x["kind"] == "required" and x["applies"] == "Yes"]
+        own = r["result_detail"]
+        worse = [x for x in specs if x["result_detail"] in SEVERITY and own in SEVERITY
+                 and SEVERITY.index(x["result_detail"]) < SEVERITY.index(own)]
+        if worse:
+            w = worst([x["result_detail"] for x in worse])
+            r.update(result=HIPAA_RESULT[w] + f" (through its required specifications: {', '.join(x['id'] for x in worse)})",
+                     result_detail=w, asks=HIPAA_ASKS["standard"] + " Its required specifications are part of it.")
     return rows
 
 
@@ -892,11 +939,12 @@ def hipaa_markdown(artifact: dict, rows: list[dict], plan: list[dict]) -> str:
     L += ["## Risk findings\n", "The findings in the record that bear on the Security Rule, with the sections they "
           "affect: an input to the organization's risk analysis and risk management (164.308(a)(1)(ii)(A) and (B)), "
           "not a substitute for them.\n",
-          "| Finding | Baseline control | Sections | Condition | Severity | Owner | Opened | Due | State |",
+          "| Finding | Baseline control | Sections | Not met | Severity | Owner | Opened | Due | State |",
           "|---|---|---|---|---|---|---|---|---|"]
     shown = [p for p in plan if p["annex_a"]]
     for p in shown:
-        L.append(f"| {_md(p['id'])} | {_md(p['control'])} | {_md(', '.join(p['annex_a']))} | {_md(p['condition'])} | "
+        not_met = _md("Not met: " + p["condition"])
+        L.append(f"| {_md(p['id'])} | {_md(p['control'])} | {_md(', '.join(p['annex_a']))} | {not_met} | "
                  f"{_md(p['severity'])} | {_md(p['owner'])} | {_md(p['opened'])} | {_md(p['due'])} | {_md(p['state'])} |")
     if not shown:
         L.append("| none | | | | | | | | |")
@@ -920,8 +968,9 @@ NIST_FAMILY_171 = {"01": "Access Control", "02": "Awareness and Training", "03":
                    "13": "System and Communications Protection", "14": "System and Information Integrity",
                    "15": "Planning", "16": "System and Services Acquisition", "17": "Supply Chain Risk Management"}
 AI_RMF_FUNCTION = {"GOVERN": "Govern", "MAP": "Map", "MEASURE": "Measure", "MANAGE": "Manage"}
-STATED = {"implemented": "Implemented", "partial": "Partially implemented", "planned": "Planned"}
-STATED_ORDER = ["planned", "partial", "implemented"]
+STATED = {"implemented": "Implemented", "alternative": "Alternative implementation", "partial": "Partially implemented",
+          "planned": "Planned", "not-applicable": "Not applicable"}
+STATED_ORDER = ["planned", "partial", "alternative", "implemented", "not-applicable"]
 NIST_RESULT = {**IMPLEMENTED, "exception": "Not fully implemented: see the POA&M",
                "partial": "Not fully implemented: see the POA&M"}
 
@@ -943,7 +992,9 @@ def nist_group(std: str, rid: str) -> str:
 
 
 def _outside_moderate(rid: str) -> bool:
-    """An SP 800-53 control the catalog lists but the moderate baseline does not select (PM-5, CA-8)."""
+    """An SP 800-53 control the catalog lists but the moderate baseline does not select (PM-1, PM-5, CA-8). A
+    finding on one is listed in the POA&M on no row, unless it is an enhancement of a control the record
+    decides (SA-11(1)), which, as in the validator, is attached to its base control's row."""
     with open(os.path.join(HERE, "..", "catalog", "requirements.json"), encoding="utf-8") as fh:
         req = {e["id"]: e for e in json.load(fh)["frameworks"]["nist_800_53_r5"]["requirements"]}
     e = req.get(rid) or req.get(rid.split("(")[0])
@@ -977,6 +1028,11 @@ def nist_rows(artifact: dict, std: str) -> list[dict]:
         row = {"id": rid, "title": d.get("title", ""), "group": nist_group(std, rid), "controls": [], "roles": [],
                "tests": [], "evidence_ids": (refs.get(rid) or {}).get("evidence_ids", []),
                "poam": sorted(set(poam.get(rid, [])))}
+        why_not = _contradiction(rid, state, d.get("controls", []))
+        if why_not:
+            raise ValueError(why_not)
+        if state == "not-applicable" and row["poam"]:
+            raise ValueError(f"{rid}: does not apply, yet {', '.join(row['poam'])} is a POA&M item on it")
         failed, stated = False, []
         for dc in d.get("controls", []):
             cid = dc["id"]
@@ -1011,7 +1067,7 @@ def nist_rows(artifact: dict, std: str) -> list[dict]:
                 raise ValueError(f"{rid}: every control is satisfied, yet a test failed or a POA&M item is open on it")
             row.update(applies="Yes", stated=status_stated, result=NIST_RESULT[w], result_detail=w, why="")
         elif state == "no-check-yet":
-            row.update(applies="Yes", stated="Planned (no Baseline control yet)",
+            row.update(applies="Yes", stated="Not stated (no Baseline control yet)",
                        result="No Baseline control yet: the organization must evidence it directly",
                        result_detail="no-check-defined", why="")
         elif state == "scoped-out":
@@ -1082,11 +1138,12 @@ def nist_markdown(artifact: dict, rows: list[dict], plan: list[dict], output: st
         L.append("")
     L += ["## Plan of action and milestones\n", "Each finding in the record that bears on these requirements: the "
           "weakness, who owns it, and when it is due.\n",
-          "| Item | Baseline control | Requirements | Weakness | Severity | Point of contact | Detected | Scheduled completion | Status |",
+          "| Item | Baseline control | Requirements | Weakness (not met) | Severity | Point of contact | Detected | Scheduled completion | Status |",
           "|---|---|---|---|---|---|---|---|---|"]
     shown = [p for p in plan if p["annex_a"]]
     for p in shown:
-        L.append(f"| {_md(p['id'])} | {_md(p['control'])} | {_md(', '.join(p['annex_a']))} | {_md(p['condition'])} | "
+        L.append(f"| {_md(p['id'])} | {_md(p['control'])} | {_md(', '.join(p['annex_a']))} | "
+                 f"{_md('Not met: ' + p['condition'])} | "
                  f"{_md(p['severity'])} | {_md(p['owner'])} | {_md(p['opened'])} | {_md(p['due'])} | {_md(p['state'])} |")
     if not shown:
         L.append("| none | | | | | | | | |")
@@ -1279,9 +1336,9 @@ def write(artifact: dict, standard: str, out_dir: str, register_path: str | None
                ", ".join(r["poam"])] for r in rows],
              [14, 34, 26, 14, 40, 22, 70, 16, 60, 34, 18, 14]),
             ("POA&M",
-             ["Item", "Baseline control", "Requirements", "Weakness", "Severity", "Point of contact", "Detected",
-              "Scheduled completion", "Status"],
-             [[p["id"], p["control"], ", ".join(p["annex_a"]), p["condition"], p["severity"], p["owner"],
+             ["Item", "Baseline control", "Requirements", "Weakness (not met)", "Severity", "Point of contact",
+              "Detected", "Scheduled completion", "Status"],
+             [[p["id"], p["control"], ", ".join(p["annex_a"]), "Not met: " + p["condition"], p["severity"], p["owner"],
                p["opened"], p["due"], p["state"]] for p in plan if p["annex_a"]],
              [9, 14, 30, 60, 10, 22, 12, 14, 10]),
         ])
@@ -1301,8 +1358,8 @@ def write(artifact: dict, standard: str, out_dir: str, register_path: str | None
               for r in rows],
              [18, 34, 22, 12, 14, 40, 70, 60, 34, 50, 18, 14]),
             ("Risk findings",
-             ["Finding", "Baseline control", "Sections", "Condition", "Severity", "Owner", "Opened", "Due", "State"],
-             [[p["id"], p["control"], ", ".join(p["annex_a"]), p["condition"], p["severity"], p["owner"],
+             ["Finding", "Baseline control", "Sections", "Not met", "Severity", "Owner", "Opened", "Due", "State"],
+             [[p["id"], p["control"], ", ".join(p["annex_a"]), "Not met: " + p["condition"], p["severity"], p["owner"],
                p["opened"], p["due"], p["state"]] for p in plan if p["annex_a"]],
              [9, 14, 30, 60, 10, 22, 12, 12, 10]),
         ])
