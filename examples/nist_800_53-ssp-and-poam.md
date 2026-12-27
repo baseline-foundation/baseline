@@ -2,7 +2,7 @@
 
 - **Requirements:** NIST SP 800-53 Rev. 5, the moderate baseline's controls and their enhancements.
 - **System and boundary:** acme-api. The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics.
-- **Record:** 2026-12-27, commit ff73d5181050, run and reported by the organization itself.
+- **Record:** 2026-12-27, commit 5a7a98a76247, run and reported by the organization itself.
 - **What this is:** a summary of the system security plan's control implementation and a plan of action and milestones, as workbook tables. The OSCAL system security plan, assessment results and POA&M from the same record (--oscal-dir) are the machine-readable versions. An authorization to operate is the authorizing official's decision, which no record makes. It is generated from the record, so it cannot disagree with it, and it is a draft for the organization to adopt, not an assessment or an authorization. The mappings are Baseline's proposals.
 
 287 requirements: 261 apply, 17 do not, 9 wait on a decision.
@@ -420,3 +420,13 @@ Each finding in the record that bears on these requirements: the weakness, who o
 | F-031 | BL-AC-03 | AC-4, AC-14, CA-9 | Not met: The information flow settings are recorded, complete, and meet Baseline's floors | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
 | F-032 | BL-SI-05 | SI-10, SI-11, SI-16 | Not met: The application safety settings are recorded, complete, and meet Baseline's floors | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
 | F-033 | BL-SA-04 | SA-5 | Not met: The system documentation settings are recorded, complete, and meet Baseline's floors | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
+
+## Other open findings
+
+Open findings in the same record whose Baseline controls map to no requirement of SP 800-53. No row above carries them, but they are open weaknesses of the same system, and an auditor should see every one.
+
+| Finding | Baseline control | Not met | Severity | Owner | Opened | Due | State |
+|---|---|---|---|---|---|---|---|
+| F-018 | BL-AC-05 | Not met: The privileged account settings are recorded, complete, and meet Baseline's floors | high | unassigned | 2026-12-27 | 2027-01-26 | open |
+| F-022 | BL-SC-08 | Not met: The environment separation settings are recorded, complete, and meet Baseline's floors | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
+| F-023 | BL-SC-07 | Not met: The masking and test data settings are recorded, complete, and meet Baseline's floors | moderate | unassigned | 2026-12-27 | 2027-03-27 | open |
