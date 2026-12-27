@@ -67,8 +67,8 @@ Before reporting results, the validator reads your repository to see what is in 
 packages, AI models and agents, infrastructure code and cloud providers, databases, web
 frameworks, sign-in libraries, CI. From that it works out which requirements in each framework
 apply to you. For SP 800-53 those are the moderate baseline's base controls; for every
-framework, the requirements `catalog/requirements.json` counts, plus SOC 2's optional
-categories (603 in all). §4a of the report lists every one as:
+framework, the requirements `catalog/requirements.json` counts (603 in all), with each optional
+SOC 2 category decided by whether your examination includes it. §4a of the report lists every one as:
 
 - *checked*: a control tests it;
 - *scoped out*: it applies, but every control that would test it is declared not applicable;

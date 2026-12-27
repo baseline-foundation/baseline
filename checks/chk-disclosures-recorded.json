@@ -1,0 +1,14 @@
+{
+  "id": "chk-disclosures-recorded",
+  "title": "Disclosures of personal information are authorized, bound by commitments, and recorded",
+  "kind": "judgment",
+  "controls": [
+    "BL-PT-04"
+  ],
+  "question": "Is personal information disclosed to others only with the person's consent or for a stated purpose; are those receiving it bound by commitments to protect it, with their compliance assessed periodically and as needed and corrected where it falls short; are authorized and unauthorized disclosures recorded; and is a person given an accounting of the disclosures of their information when they ask?",
+  "evidence": {
+    "expect": "The list of parties personal information is disclosed to, their commitments and the assessments of their compliance, the record of disclosures, and accountings given on request.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-disclosures-recorded.json"
+}

@@ -1,10 +1,10 @@
 {
   "system-security-plan": {
-    "uuid": "cf43f0b0-936c-54d4-adc8-40dae1f1027e",
+    "uuid": "721af4e6-740d-5ef1-b881-00478fc40f31",
     "metadata": {
       "title": "acme-api \u2014 system security plan (Baseline-generated)",
-      "last-modified": "2026-12-26T22:31:46+00:00",
-      "version": "0.9.0",
+      "last-modified": "2026-12-27T00:15:07+00:00",
+      "version": "0.10.0",
       "oscal-version": "1.2.3",
       "roles": [
         {
@@ -9973,6 +9973,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "SC-5",
               "class": "nist_800_53_r5"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "A1.1",
+              "class": "soc2_tsc"
             }
           ],
           "remarks": "No implementation statement recorded for BL-SC-05 (The system withstands floods of traffic and does not run out of capacity). The Baseline artifact records how it was tested, not how it is implemented."
@@ -12565,6 +12571,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC5.2",
               "class": "soc2_tsc"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "C1.1",
+              "class": "soc2_tsc"
             }
           ],
           "remarks": "No implementation statement recorded for BL-RA-02 (Risks to the system are assessed and treated, and its information is classified). The Baseline artifact records how it was tested, not how it is implemented."
@@ -12672,6 +12684,12 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC5.2",
+              "class": "soc2_tsc"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "C1.1",
               "class": "soc2_tsc"
             }
           ],
@@ -12781,6 +12799,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC5.2",
               "class": "soc2_tsc"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "C1.1",
+              "class": "soc2_tsc"
             }
           ],
           "remarks": "No implementation statement recorded for BL-RA-02 (Risks to the system are assessed and treated, and its information is classified). The Baseline artifact records how it was tested, not how it is implemented."
@@ -12888,6 +12912,12 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC5.2",
+              "class": "soc2_tsc"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "C1.1",
               "class": "soc2_tsc"
             }
           ],
@@ -13849,6 +13879,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC6.5",
               "class": "soc2_tsc"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "C1.2",
+              "class": "soc2_tsc"
             }
           ],
           "remarks": "No implementation statement recorded for BL-MP-01 (Records are kept as long as required and information is deleted when it is not). The Baseline artifact records how it was tested, not how it is implemented."
@@ -13933,6 +13969,12 @@
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC6.5",
               "class": "soc2_tsc"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "C1.2",
+              "class": "soc2_tsc"
             }
           ],
           "remarks": "No implementation statement recorded for BL-MP-01 (Records are kept as long as required and information is deleted when it is not). The Baseline artifact records how it was tested, not how it is implemented."
@@ -14016,6 +14058,12 @@
               "name": "framework-reference",
               "ns": "https://thebaselinefoundation.org/ns/oscal",
               "value": "CC6.5",
+              "class": "soc2_tsc"
+            },
+            {
+              "name": "framework-reference",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "C1.2",
               "class": "soc2_tsc"
             }
           ],

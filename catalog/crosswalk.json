@@ -1,8 +1,8 @@
 {
   "schema": "https://thebaselinefoundation.org/schema/crosswalk.schema.json",
-  "crosswalk_version": "0.9.0",
+  "crosswalk_version": "0.10.0",
   "protocol_version": "0.5.0",
-  "generated": "2026-12-24",
+  "generated": "2026-12-26",
   "license": "CC-BY-4.0",
   "status": "seed",
   "review_required": true,
@@ -11,7 +11,7 @@
     "nist_800_53_r5": "Rev. 5.2.0",
     "nist_800_171_r3": "Rev. 3 (03.xx.xx numbering)",
     "iso_27001_2022": "ISO/IEC 27001:2022 Annex A",
-    "soc2_tsc": "AICPA TSC 2017 (2022 points of focus), common criteria only",
+    "soc2_tsc": "AICPA TSC 2017 (2022 points of focus), every criterion: the common criteria and the optional categories, each decided per system",
     "hipaa_security_rule": "45 CFR Part 164 Subpart C",
     "scf": "2026.3",
     "see": "catalog/upstream.json",
@@ -1339,6 +1339,9 @@
         ],
         "iso_27001_2022": [
           "A.8.6"
+        ],
+        "soc2_tsc": [
+          "A1.1"
         ]
       },
       "checks": [
@@ -1648,7 +1651,7 @@
     {
       "id": "BL-RA-02",
       "title": "Risks to the system are assessed and treated, and its information is classified",
-      "intent": "The system's risks are assessed at least yearly and each has a recorded treatment that chooses the controls; findings from assessments are responded to; and the information it holds is classified and the system categorized.",
+      "intent": "The system's risks are assessed at least yearly and each has a recorded treatment that chooses the controls; findings from assessments are responded to; and the information it holds is classified and the system categorized. Information the organization has committed to keep confidential is identified when it is received or created, and protected from disclosure and from erasure or destruction for as long as it must be kept.",
       "verifiability": "judgment",
       "maps": {
         "nist_800_53_r5": [
@@ -1670,7 +1673,8 @@
           "CC3.3",
           "CC3.4",
           "CC5.1",
-          "CC5.2"
+          "CC5.2",
+          "C1.1"
         ],
         "hipaa_security_rule": [
           "164.308(a)(1)(i)",
@@ -1680,7 +1684,8 @@
       },
       "checks": [
         "chk-risk-assessment",
-        "chk-information-classified"
+        "chk-information-classified",
+        "chk-confidential-information-identified"
       ]
     },
     {
@@ -1776,24 +1781,101 @@
     {
       "id": "BL-PT-01",
       "title": "Personal information is protected, and its use is limited",
-      "intent": "Where the system holds personal information, the organization knows what it holds and why, protects it as its privacy obligations require, and uses it only for the purposes it has stated.",
+      "intent": "Where the system holds personal information, the organization knows what it holds and why, protects it as its privacy obligations require, and uses it only for the purposes it has stated. Only the personal information needed for those purposes is collected, from reliable sources and with people told when more is acquired; it is kept only as long as stated; and it is disposed of securely, including when someone asks for it to be deleted.",
       "verifiability": "judgment",
       "maps": {
         "iso_27001_2022": [
           "A.5.34"
         ],
         "soc2_tsc": [
-          "P4.1"
+          "P4.1",
+          "P3.1",
+          "P4.2",
+          "P4.3"
         ]
       },
       "checks": [
-        "chk-personal-information-protected"
+        "chk-personal-information-protected",
+        "chk-personal-information-lifecycle"
+      ]
+    },
+    {
+      "id": "BL-PI-01",
+      "title": "Processing is specified, and its inputs, processing, outputs and stored data are complete and accurate",
+      "intent": "The organization defines what the system processes and the specifications its products and services must meet, and tells the people who use them, and its inputs, processing, outputs and stored data are checked so they are complete, accurate, timely and authorized, as committed to the people relying on them.",
+      "verifiability": "judgment",
+      "maps": {
+        "soc2_tsc": [
+          "PI1.1",
+          "PI1.2",
+          "PI1.3",
+          "PI1.4",
+          "PI1.5"
+        ]
+      },
+      "checks": [
+        "chk-processing-specified",
+        "chk-processing-integrity"
+      ]
+    },
+    {
+      "id": "BL-PT-02",
+      "title": "People are told how their personal information is used, and choose",
+      "intent": "A privacy notice, kept current with changes communicated, tells people what personal information is collected, why, how it is used, kept, shared and disposed of, and how to reach the organization; people are offered the choices they are owed and told what each means; and explicit consent is obtained before collection where it is required, with the need for it and the consequence of refusing explained.",
+      "verifiability": "judgment",
+      "maps": {
+        "soc2_tsc": [
+          "P1.1",
+          "P2.1",
+          "P3.2"
+        ]
+      },
+      "checks": [
+        "chk-privacy-notice-and-consent"
+      ]
+    },
+    {
+      "id": "BL-PT-03",
+      "title": "People can see, correct and ask about their personal information",
+      "intent": "People can see the personal information held about them, once they are identified, and have it corrected, with corrections passed on as committed and any denial explained; the information is kept accurate, complete and relevant; their inquiries, complaints and disputes are answered and resolved; and compliance with privacy commitments is monitored and deficiencies corrected.",
+      "verifiability": "judgment",
+      "maps": {
+        "soc2_tsc": [
+          "P5.1",
+          "P5.2",
+          "P7.1",
+          "P8.1"
+        ]
+      },
+      "checks": [
+        "chk-data-subject-requests"
+      ]
+    },
+    {
+      "id": "BL-PT-04",
+      "title": "Disclosures of personal information are authorized and recorded, and breaches are notified",
+      "intent": "Personal information is disclosed to others only with consent or for a stated purpose, under commitments that bind them to protect it, with their compliance assessed and corrected; authorized and unauthorized disclosures are recorded and an accounting is given on request; and breaches are reported by those holding it and notified to the people affected.",
+      "verifiability": "judgment",
+      "maps": {
+        "soc2_tsc": [
+          "P6.1",
+          "P6.2",
+          "P6.3",
+          "P6.4",
+          "P6.5",
+          "P6.6",
+          "P6.7"
+        ]
+      },
+      "checks": [
+        "chk-disclosures-recorded",
+        "chk-privacy-breach-notification"
       ]
     },
     {
       "id": "BL-MP-01",
       "title": "Records are kept as long as required and information is deleted when it is not",
-      "intent": "Records are protected and kept for their required periods; information is deleted when no longer needed; and media and components are sanitized before disposal or reuse.",
+      "intent": "Records are protected and kept for their required periods; information is deleted when no longer needed; and media and components are sanitized before disposal or reuse. Confidential information is disposed of when its retention period ends, as committed.",
       "verifiability": "judgment",
       "maps": {
         "nist_800_53_r5": [
@@ -1812,7 +1894,8 @@
           "A.7.14"
         ],
         "soc2_tsc": [
-          "CC6.5"
+          "CC6.5",
+          "C1.2"
         ],
         "hipaa_security_rule": [
           "164.310(d)(2)(i)",

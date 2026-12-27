@@ -41,7 +41,7 @@ import shutil
 import subprocess
 import sys
 
-VALIDATOR_VERSION = "0.16.0"
+VALIDATOR_VERSION = "0.17.0"
 OSCAL_TARGET = "1.2.3"
 
 # worst-wins ordering for check results
@@ -1171,6 +1171,41 @@ def main():
         except OSError:
             pass
 
+    # A framework requirement applicability rules out is not applicable to this system, whatever
+    # the result of the Baseline controls that map it: say so in the per-standard results, and keep
+    # it out of what a finding affects, so a criterion outside the system's scope never reads as an
+    # exception. (An enhancement such as IA-2(1) follows its base control's decision.)
+    ruled_out = {std: {d["id"]: d.get("why", "") for d in f.get("detail", []) if d.get("state") == "not-applicable"}
+                 for std, f in (applicability_out.get("frameworks") or {}).items()}
+    try:
+        _aliases = {std: spec.get("aliases") or {} for std, spec in _cat["requirements"]["frameworks"].items()}
+    except Exception:  # noqa: BLE001 - no catalog, no aliases: nothing is ruled out through one
+        _aliases = {}
+
+    def _requirement(std, ref):
+        """The requirement applicability decides for a crosswalk reference: a HIPAA standard named by
+        its paragraph resolves through the catalog's aliases, and an SP 800-53 enhancement follows its
+        base control."""
+        ref = _aliases.get(std, {}).get(ref, ref)
+        return ref.split("(")[0] if std == "nist_800_53_r5" else ref
+
+    def _ruled_out(std, ref):
+        return _requirement(std, ref) in ruled_out.get(std, {})
+
+    for std, bucket in standards.items():
+        for ref, entry in bucket["references"].items():
+            if _ruled_out(std, ref):
+                entry["status_detail"] = "not-applicable"
+                entry["status"] = DETAIL_LABEL["not-applicable"]
+                entry["not_applicable_because"] = ruled_out[std][_requirement(std, ref)]
+    for f in findings:
+        gone = {std: [r for r in refs if _ruled_out(std, r)] for std, refs in f["affects"].items()}
+        f["affects"] = {std: [r for r in refs if not _ruled_out(std, r)] for std, refs in f["affects"].items()}
+        f["affects"] = {std: refs for std, refs in f["affects"].items() if refs}
+        gone = {std: refs for std, refs in gone.items() if refs}
+        if gone:
+            f["affects_ruled_out"] = gone
+
     artifact = {
         "baseline": {
             "protocol_version": crosswalk.get("protocol_version", "0.1.0"),
@@ -1668,15 +1703,16 @@ def render_report(a):
         L.append("No exceptions were identified in the controls that were tested.\n")
 
     L.append("### 2.1 Coverage by framework\n")
-    L.append("| Framework | References touched | Satisfied | Exceptions | Not tested |")
-    L.append("|---|---|---|---|---|")
+    L.append("| Framework | References touched | Satisfied | Exceptions | Not tested | Not applicable |")
+    L.append("|---|---|---|---|---|---|")
     for std in sorted(a["standards"]):
         refs = a["standards"][std]["references"]
         sat = sum(1 for r in refs.values() if r["status_detail"] == "satisfied")
         exc = sum(1 for r in refs.values() if r["status_detail"] in ("exception", "partial"))
-        nt = len(refs) - sat - exc
+        na = sum(1 for r in refs.values() if r["status_detail"] == "not-applicable")
+        nt = len(refs) - sat - exc - na
         name = STANDARD_META.get(std, (std, "Control"))[0]
-        L.append(f"| {name} | {len(refs)} | {sat} | {exc} | {nt} |")
+        L.append(f"| {name} | {len(refs)} | {sat} | {exc} | {nt} | {na} |")
     L.append("")
     L.append("> Coverage is not compliance. These counts describe the control references this "
              "assessment reached, not an opinion on the framework as a whole.\n")
@@ -1781,8 +1817,13 @@ def render_report(a):
         for f in a["findings"]:
             affected = "; ".join(f"{STANDARD_META.get(k,(k,''))[0]}: {', '.join(v)}"
                                  for k, v in sorted(f["affects"].items()))
+            ruled = "; ".join(f"{STANDARD_META.get(k,(k,''))[0]}: {', '.join(v)}"
+                              for k, v in sorted((f.get("affects_ruled_out") or {}).items()))
             L.append(f"**{f['id']} — {f['control_title']}**  ")
-            L.append(f"Affects {affected}.  ")
+            L.append(f"Affects {affected}.  " if affected else
+                     "Affects no requirement that applies to this system; the control's check still failed.  ")
+            if ruled:
+                L.append(f"Not counted against requirements this system's facts rule out: {ruled}.  ")
             L.append(f"Remediation due {f['due']} ({REMEDIATION_DAYS[f['severity']]} days, "
                      f"{f['severity']} severity). Owner: {f['owner']}.\n")
 

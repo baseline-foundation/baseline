@@ -1114,7 +1114,8 @@
    "control": "BL-SC-05",
    "what": "Use of processing, storage and network is monitored, with alerts before it runs out.",
    "serves": [
-    "ISO 27001 A.8.6"
+    "ISO 27001 A.8.6",
+    "SOC 2 A1.1"
    ],
    "applies": "always",
    "test": {
@@ -1126,7 +1127,8 @@
    "control": "BL-SC-05",
    "what": "Future capacity needs are projected from use and plans, and met before they are reached.",
    "serves": [
-    "ISO 27001 A.8.6"
+    "ISO 27001 A.8.6",
+    "SOC 2 A1.1"
    ],
    "applies": "always",
    "test": {

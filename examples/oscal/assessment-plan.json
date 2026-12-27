@@ -1,10 +1,10 @@
 {
   "assessment-plan": {
-    "uuid": "6764b755-0034-5b60-a237-8c030ead6382",
+    "uuid": "4c5b4d48-c441-51b7-88fa-876297eeeeaf",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-26T22:31:46+00:00",
-      "version": "0.9.0",
+      "last-modified": "2026-12-27T00:15:07+00:00",
+      "version": "0.10.0",
       "oscal-version": "1.2.3"
     },
     "import-ssp": {
@@ -1644,6 +1644,53 @@
           }
         },
         {
+          "uuid": "1d48c52d-bb92-52de-9f67-fe98f426a02d",
+          "title": "Confidential information is identified and protected as confidential",
+          "description": "Is the information the organization has committed to keep confidential identified when it is received or created, recorded with how long it must be kept, and protected from disclosure, and from erasure or destruction, for as long as it must be kept?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-confidential-information-identified"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "62b4511a-b895-5e80-bcbc-531ab43f9643",
+              "title": "Obtain attestation",
+              "description": "Is the information the organization has committed to keep confidential identified when it is received or created, recorded with how long it must be kept, and protected from disclosure, and from erasure or destruction, for as long as it must be kept?"
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "ra-2"
+                  },
+                  {
+                    "control-id": "ra-3"
+                  },
+                  {
+                    "control-id": "ra-7"
+                  },
+                  {
+                    "control-id": "ra-9"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
           "uuid": "59487e8f-e18b-55ce-ad56-eaad9f159429",
           "title": "A configuration management plan sets out roles, items and how they are controlled",
           "description": "Is there an approved, protected configuration management plan for the system that sets out roles and responsibilities, how configuration items are identified and managed through the life cycle, and which items are under configuration management?",
@@ -1888,6 +1935,33 @@
           }
         },
         {
+          "uuid": "90e1e9c2-209c-5cf8-b39e-8905683360a6",
+          "title": "People can see and correct their information, and their inquiries and complaints are resolved",
+          "description": "Once a person is identified and authenticated, can they receive a copy of the personal information held about them and have it corrected or annotated within a set time, with corrections passed on to third parties as committed and any denial given with its reason; is the information kept accurate, complete and relevant; are inquiries, complaints and disputes recorded, answered and resolved; and is compliance with the organization's privacy commitments monitored periodically, with deficiencies corrected in time?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-data-subject-requests"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "a4aace66-c762-59c9-b97e-b0ff367f0fa4",
+              "title": "Obtain attestation",
+              "description": "Once a person is identified and authenticated, can they receive a copy of the personal information held about them and have it corrected or annotated within a set time, with corrections passed on to third parties as committed and any denial given with its reason; is the information kept accurate, complete and relevant; are inquiries, complaints and disputes recorded, answered and resolved; and is compliance with the organization's privacy commitments monitored periodically, with deficiencies corrected in time?"
+            }
+          ]
+        },
+        {
           "uuid": "51a2fa11-8914-524c-9d14-903b90f3b26a",
           "title": "Dependencies are inventoried and scanned for known vulnerabilities",
           "description": "A lockfile is tracked and a dependency scan report exists at evidence/dependency-scan.json. The validator requires the report to be no more than 30 days old (Protocol \u00a73.7): for a committed, unchanged file, the earlier of a date inside it (generated_at, CreatedAt, date, timestamp or similar) and its last commit; otherwise the date inside it.",
@@ -1927,6 +2001,33 @@
               }
             ]
           }
+        },
+        {
+          "uuid": "68eab661-2cf1-5e93-9fba-121353a6ddcc",
+          "title": "Disclosures of personal information are authorized, bound by commitments, and recorded",
+          "description": "Is personal information disclosed to others only with the person's consent or for a stated purpose; are those receiving it bound by commitments to protect it, with their compliance assessed periodically and as needed and corrected where it falls short; are authorized and unauthorized disclosures recorded; and is a person given an accounting of the disclosures of their information when they ask?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-disclosures-recorded"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "b747e727-4d3a-5485-8ac0-4fb8fd054e9b",
+              "title": "Obtain attestation",
+              "description": "Is personal information disclosed to others only with the person's consent or for a stated purpose; are those receiving it bound by commitments to protect it, with their compliance assessed periodically and as needed and corrected where it falls short; are authorized and unauthorized disclosures recorded; and is a person given an accounting of the disclosures of their information when they ask?"
+            }
+          ]
         },
         {
           "uuid": "ef279b45-eec4-5838-a0d8-87c5cc938d10",
@@ -3474,6 +3575,33 @@
           }
         },
         {
+          "uuid": "4fff2916-5279-5ad4-845c-c0799365f7d7",
+          "title": "Personal information is collected only as needed, kept only as long as stated, and disposed of securely",
+          "description": "Is personal information collected only for the purposes the organization has stated, by fair and lawful means and from reliable sources, with people told when more is acquired about them; kept no longer than its stated retention period; and then disposed of securely, including when someone asks for it to be deleted, with each disposal recorded?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-personal-information-lifecycle"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "f7acbed5-3f2d-5cf8-b525-895306746f45",
+              "title": "Obtain attestation",
+              "description": "Is personal information collected only for the purposes the organization has stated, by fair and lawful means and from reliable sources, with people told when more is acquired about them; kept no longer than its stated retention period; and then disposed of securely, including when someone asks for it to be deleted, with each disposal recorded?"
+            }
+          ]
+        },
+        {
           "uuid": "b4e44a4f-980e-5b0f-850d-8bd265a15fd9",
           "title": "Personal information is identified, protected, and used only for stated purposes",
           "description": "Does the organization know what personal information the system holds and why, protect it as the laws, regulations and contracts that apply to it require, and use it only for the purposes it has told people about?",
@@ -3838,6 +3966,60 @@
           }
         },
         {
+          "uuid": "24c9a718-6914-5762-9793-ccf179230b16",
+          "title": "Breaches of personal information are reported by those holding it and notified to the people affected",
+          "description": "Are the parties holding personal information for the organization committed to report breaches to it, and does the organization notify the people affected, and others it must, within the time its commitments and the law require?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-privacy-breach-notification"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "bf6bc568-e700-5998-abee-f322fa0239ae",
+              "title": "Obtain attestation",
+              "description": "Are the parties holding personal information for the organization committed to report breaches to it, and does the organization notify the people affected, and others it must, within the time its commitments and the law require?"
+            }
+          ]
+        },
+        {
+          "uuid": "a40f9582-3eb7-5381-b01a-cb15e0eecb26",
+          "title": "A privacy notice is given, and people's choices and consent are obtained and kept",
+          "description": "Is a current privacy notice given to people before or when their personal information is collected, saying what is collected, why, how it is used, kept, shared and disposed of and how to reach the organization, with changes to it communicated in time; are people offered the choices they are owed and told what each choice means, with any reliance on implicit consent documented; and is explicit consent obtained before collection wherever it is required, with the need for it and the consequence of refusing explained?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-privacy-notice-and-consent"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "880f51b5-62bc-5840-be0e-8e7d73dff98e",
+              "title": "Obtain attestation",
+              "description": "Is a current privacy notice given to people before or when their personal information is collected, saying what is collected, why, how it is used, kept, shared and disposed of and how to reach the organization, with changes to it communicated in time; are people offered the choices they are owed and told what each choice means, with any reliance on implicit consent documented; and is explicit consent obtained before collection wherever it is required, with the need for it and the consequence of refusing explained?"
+            }
+          ]
+        },
+        {
           "uuid": "542f7b9e-058a-57c1-bb23-75cc103eaac5",
           "title": "The privileged account settings are recorded, complete, and meet Baseline's floors",
           "description": "evidence/security-settings.json is committed, has reviewed_at (a time with a time-zone offset, not in the future) and settings keyed by the ids in catalog/settings.json. Each applicable setting has a value passing its test (the weakest value where it is set in several places; a maximum of at least 1 unless the catalog says what 0 means) and names where it is set, checked_on (within 366 days, not in the future), checked_by (kind human, and a role the scope file declares) and evidence (committed files of at least 16 bytes, or https addresses). Every setting rests on chk-security-settings-attested. Only a setting whose 'applies' is not always, and whose facts are not all true, may be declared not_applicable, with a reason of at least 20 characters. Malformed input fails. The validator requires reviewed_at to be no more than 366 days old (Protocol \u00a73.7).",
@@ -3861,6 +4043,60 @@
               "uuid": "50815090-c9f5-51c6-8dd2-dbf48359aff5",
               "title": "Execute",
               "description": "bash \"$BASELINE_HOME/tools/checks/privileged_accounts.sh\""
+            }
+          ]
+        },
+        {
+          "uuid": "0e378024-4b20-5841-bd68-04ebb97e0ce8",
+          "title": "Inputs, processing, outputs and stored data are checked for completeness and accuracy",
+          "description": "Are the system's inputs checked for completeness and accuracy when they arrive, its processing checked to run completely, accurately and on time, its outputs checked before they are delivered only to the intended recipients, and its stored inputs, work in progress and outputs protected so they stay complete and accurate, with errors found and corrected?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-processing-integrity"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "c7099c89-e49e-5bf2-bf48-bc2f2b8ed0a0",
+              "title": "Obtain attestation",
+              "description": "Are the system's inputs checked for completeness and accuracy when they arrive, its processing checked to run completely, accurately and on time, its outputs checked before they are delivered only to the intended recipients, and its stored inputs, work in progress and outputs protected so they stay complete and accurate, with errors found and corrected?"
+            }
+          ]
+        },
+        {
+          "uuid": "fd013922-6a4d-540c-8dc9-4a65a658011e",
+          "title": "What the system processes, and the specifications it must meet, are defined",
+          "description": "Has the organization defined the data the system processes, and the specifications of the products and services it delivers, well enough that someone can tell whether processing met them, and are these communicated to the people who use those products and services?",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-processing-specified"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "ef2d792a-c80f-5a98-b380-f09d394cb9cc",
+              "title": "Obtain attestation",
+              "description": "Has the organization defined the data the system processes, and the specifications of the products and services it delivers, well enough that someone can tell whether processing met them, and are these communicated to the people who use those products and services?"
             }
           ]
         },

@@ -31,6 +31,11 @@ import sys
 import tempfile
 import zipfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import selftest_clock  # noqa: E402
+
+selftest_clock.steady_day()
+
 HOME = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 problems: list[str] = []
 count = 0

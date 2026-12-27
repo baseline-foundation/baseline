@@ -1,0 +1,14 @@
+{
+  "id": "chk-data-subject-requests",
+  "title": "People can see and correct their information, and their inquiries and complaints are resolved",
+  "kind": "judgment",
+  "controls": [
+    "BL-PT-03"
+  ],
+  "question": "Once a person is identified and authenticated, can they receive a copy of the personal information held about them and have it corrected or annotated within a set time, with corrections passed on to third parties as committed and any denial given with its reason; is the information kept accurate, complete and relevant; are inquiries, complaints and disputes recorded, answered and resolved; and is compliance with the organization's privacy commitments monitored periodically, with deficiencies corrected in time?",
+  "evidence": {
+    "expect": "The procedure for access, correction and complaints, its response times, records of requests and their outcomes (including denials and their reasons), and the record of privacy compliance monitoring and the corrections made.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-data-subject-requests.json"
+}

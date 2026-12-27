@@ -1,0 +1,14 @@
+{
+  "id": "chk-processing-integrity",
+  "title": "Inputs, processing, outputs and stored data are checked for completeness and accuracy",
+  "kind": "judgment",
+  "controls": [
+    "BL-PI-01"
+  ],
+  "question": "Are the system's inputs checked for completeness and accuracy when they arrive, its processing checked to run completely, accurately and on time, its outputs checked before they are delivered only to the intended recipients, and its stored inputs, work in progress and outputs protected so they stay complete and accurate, with errors found and corrected?",
+  "evidence": {
+    "expect": "The controls over inputs, processing, outputs and storage, and records showing they ran and that errors were corrected.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-processing-integrity.json"
+}

@@ -3,6 +3,32 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.21.0] — 2026-12-26
+
+**All of SOC 2.** Crosswalk 0.10.0 and validator 0.17.0. Protocol 0.5.0 is unchanged.
+
+- **The optional SOC 2 categories are mapped.** The 25 optional criteria with no Baseline control now have one:
+  - availability, A1.1;
+  - confidentiality, C1.1 and C1.2;
+  - processing integrity, PI1.1 to PI1.5;
+  - privacy, P1.1 to P8.1.
+- **All 61 SOC 2 criteria are now counted,** not only the 33 common criteria. Every counted requirement in the seven frameworks has a Baseline control: 603 of 603. Each optional category still applies only when the organization includes it in its examination. The scope file's facts record that.
+- **Four new controls, all judgment:**
+  - BL-PI-01: processing is specified, and its inputs, processing, outputs and stored data are complete and accurate.
+  - BL-PT-02: people are told how their personal information is used, and choose.
+  - BL-PT-03: people can see, correct and ask about their personal information.
+  - BL-PT-04: disclosures of personal information are authorized and recorded, and breaches are notified.
+- **Four controls extended:**
+  - BL-SC-05: capacity, A1.1. It is served by its existing capacity settings.
+  - BL-RA-02: confidential information identified and protected from disclosure, erasure and destruction, C1.1.
+  - BL-MP-01: confidential information disposed of, C1.2.
+  - BL-PT-01: collection, retention and disposal of personal information, P3.1, P4.2 and P4.3.
+- **Eight new judgment checks,** for 124 in all: 44 deterministic and 80 judgment. There are now 83 controls.
+- **Proposals, not reviewed mappings.** An AI agent drafted these mappings, and they are published as proposals for review in `catalog/crosswalk-0.10.0-notes.md`.
+- **Self-tests that compare dates stay inside one UTC day.** Five gates work out "today" once and compare it with dates the validator writes. A run that crossed midnight UTC failed for no fault in the product, as this release's first CI run did. Each gate now waits until just after midnight if it starts within 30 minutes of it (`tools/selftest_clock.py`).
+- **The Foundation's own record** scopes out the four new controls. Its system processes nothing for others and holds no personal information.
+- **A requirement the system's facts rule out now reads "Not applicable"** in the record's per-standard results, with the reason, whatever its controls' results. A finding no longer lists it among what it affects; it keeps it under `affects_ruled_out`, and says so. The OSCAL assessment results assess no SP 800-53 objective the facts rule out, and report section 2.1 counts such requirements as Not applicable. Until now, a SOC 2 criterion outside a system's scope could show as an exception. Validator 0.17.0. The artifact schema documents the new `not_applicable_because` field. Self-test gate 22 checks this on the example record, including HIPAA paragraph names and the OSCAL results. The gate now has 65 cases.
+
 ## [0.20.0] — 2026-12-26
 
 **A SOC 2 controls matrix.** Validator 0.16.0. Protocol 0.5.0 and crosswalk 0.9.0 are unchanged.

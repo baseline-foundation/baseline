@@ -1,5 +1,5 @@
 {
- "crosswalk_version": "0.9.0",
+ "crosswalk_version": "0.10.0",
  "generated_from": "catalog/requirements.json",
  "frameworks": {
   "nist_800_53_r5": {
@@ -2303,9 +2303,9 @@
   },
   "soc2_tsc": {
    "name": "AICPA Trust Services Criteria 2017 (2022 points of focus)",
-   "counted": "common criteria CC1-CC9; the optional categories (A, C, PI, P) are listed, and a mapping to them is checked, but they are not counted",
-   "requirements": 33,
-   "mapped": 33,
+   "counted": "every criterion: the common criteria CC1-CC9 and the optional categories (A, C, PI, P); a system decides which optional categories its examination includes",
+   "requirements": 61,
+   "mapped": 61,
    "unmapped": 0,
    "unmapped_by_kind": {
     "script": 0,
@@ -2537,6 +2537,175 @@
      "mapped_by": [
       "BL-AI-06",
       "BL-SR-01"
+     ]
+    },
+    {
+     "id": "A1.1",
+     "mapped_by": [
+      "BL-SC-05"
+     ]
+    },
+    {
+     "id": "A1.2",
+     "mapped_by": [
+      "BL-CP-01"
+     ]
+    },
+    {
+     "id": "A1.3",
+     "mapped_by": [
+      "BL-CP-01"
+     ]
+    },
+    {
+     "id": "C1.1",
+     "mapped_by": [
+      "BL-RA-02"
+     ]
+    },
+    {
+     "id": "C1.2",
+     "mapped_by": [
+      "BL-MP-01"
+     ]
+    },
+    {
+     "id": "PI1.1",
+     "mapped_by": [
+      "BL-PI-01"
+     ]
+    },
+    {
+     "id": "PI1.2",
+     "mapped_by": [
+      "BL-PI-01"
+     ]
+    },
+    {
+     "id": "PI1.3",
+     "mapped_by": [
+      "BL-PI-01"
+     ]
+    },
+    {
+     "id": "PI1.4",
+     "mapped_by": [
+      "BL-PI-01"
+     ]
+    },
+    {
+     "id": "PI1.5",
+     "mapped_by": [
+      "BL-PI-01"
+     ]
+    },
+    {
+     "id": "P1.1",
+     "mapped_by": [
+      "BL-PT-02"
+     ]
+    },
+    {
+     "id": "P2.1",
+     "mapped_by": [
+      "BL-PT-02"
+     ]
+    },
+    {
+     "id": "P3.1",
+     "mapped_by": [
+      "BL-PT-01"
+     ]
+    },
+    {
+     "id": "P3.2",
+     "mapped_by": [
+      "BL-PT-02"
+     ]
+    },
+    {
+     "id": "P4.1",
+     "mapped_by": [
+      "BL-AI-10",
+      "BL-PT-01"
+     ]
+    },
+    {
+     "id": "P4.2",
+     "mapped_by": [
+      "BL-PT-01"
+     ]
+    },
+    {
+     "id": "P4.3",
+     "mapped_by": [
+      "BL-PT-01"
+     ]
+    },
+    {
+     "id": "P5.1",
+     "mapped_by": [
+      "BL-PT-03"
+     ]
+    },
+    {
+     "id": "P5.2",
+     "mapped_by": [
+      "BL-PT-03"
+     ]
+    },
+    {
+     "id": "P6.1",
+     "mapped_by": [
+      "BL-PT-04"
+     ]
+    },
+    {
+     "id": "P6.2",
+     "mapped_by": [
+      "BL-PT-04"
+     ]
+    },
+    {
+     "id": "P6.3",
+     "mapped_by": [
+      "BL-PT-04"
+     ]
+    },
+    {
+     "id": "P6.4",
+     "mapped_by": [
+      "BL-PT-04"
+     ]
+    },
+    {
+     "id": "P6.5",
+     "mapped_by": [
+      "BL-PT-04"
+     ]
+    },
+    {
+     "id": "P6.6",
+     "mapped_by": [
+      "BL-PT-04"
+     ]
+    },
+    {
+     "id": "P6.7",
+     "mapped_by": [
+      "BL-PT-04"
+     ]
+    },
+    {
+     "id": "P7.1",
+     "mapped_by": [
+      "BL-PT-03"
+     ]
+    },
+    {
+     "id": "P8.1",
+     "mapped_by": [
+      "BL-PT-03"
      ]
     }
    ]

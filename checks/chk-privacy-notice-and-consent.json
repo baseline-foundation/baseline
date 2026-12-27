@@ -1,0 +1,14 @@
+{
+  "id": "chk-privacy-notice-and-consent",
+  "title": "A privacy notice is given, and people's choices and consent are obtained and kept",
+  "kind": "judgment",
+  "controls": [
+    "BL-PT-02"
+  ],
+  "question": "Is a current privacy notice given to people before or when their personal information is collected, saying what is collected, why, how it is used, kept, shared and disposed of and how to reach the organization, with changes to it communicated in time; are people offered the choices they are owed and told what each choice means, with any reliance on implicit consent documented; and is explicit consent obtained before collection wherever it is required, with the need for it and the consequence of refusing explained?",
+  "evidence": {
+    "expect": "The privacy notice and its change history, how changes were communicated, the basis for any implicit consent, and records of the choices and consents people gave.",
+    "cite": "record"
+  },
+  "attestation_path": "attestations/chk-privacy-notice-and-consent.json"
+}
