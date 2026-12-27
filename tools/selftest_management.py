@@ -231,6 +231,18 @@ ip = json.loads(json.dumps(GOOD))
 ip["items"].append(item("IP", "interested-parties", "qms/scope.md", systems=("security",)))
 ok("an ISO 27001 clause whose Baseline control is missing stays Missing, whatever the register says",
    {c["clause"]: c for c in A.clause_rows(gone, "iso_27001", ip, REPO)}["4.2"]["result"] == "Missing")
+# A clause a Baseline control answers still carries the register's problems with its documents
+art_sat = json.loads(json.dumps(ART))
+for _c in art_sat["controls"]:
+    if _c["id"] == "BL-PL-03":
+        _c["status_detail"] = "satisfied"
+sc_ok = json.loads(json.dumps(GOOD))
+sc_ok["items"].append(item("SC", "scope", "qms/scope.md", systems=("security",)))
+sc_stale = json.loads(json.dumps(sc_ok))
+sc_stale["items"][-1]["approved_on"] = "2020-01-01"
+_ok43, _st43 = rows(sc_ok, art_sat, "iso_27001")["4.3"], rows(sc_stale, art_sat, "iso_27001")["4.3"]
+ok("an ISO 27001 clause its control answers is not Met while the register's document for it is stale",
+   _ok43["result"] == "Met" and _st43["result"] == "Partial" and "SC:" in _st43["gap"], f"{_ok43['result']} / {_st43}")
 dep = json.loads(json.dumps(GOOD))
 dep["items"].append(item("AU", "internal-audit", "qms/audit.md", auditor_independent=False))
 ok("an internal audit by someone not independent of the work is not Met", rows(dep)["9.2.2"]["result"] == "Partial")
@@ -421,6 +433,7 @@ def broken(mod) -> bool:
         return (r["9.3.2"]["result"] != "Needs a person" or sec["5.2.1"]["result"] != "Missing"
                 or rows(stale, mod=mod)["6.2"]["result"] == "Met" or rows(aiap, mod=mod)["6.2"]["result"] == "Met"
                 or rows(dep, mod=mod)["9.2.2"]["result"] == "Met"
+                or rows(sc_stale, art_sat, "iso_27001", mod=mod)["4.3"]["result"] == "Met"
                 or rows(na, mod=mod)["9.3.2"]["result"] == "Not applicable"
                 or rows(GOOD, passing, mod=mod)["8.5.6"]["result"] != "Missing"
                 or rows(chg, failing, mod=mod)["8.5.6"]["result"] != "Partial"
@@ -441,6 +454,8 @@ def broken(mod) -> bool:
 
 
 MUTATIONS = [
+    ("a clause a control answers ignores the register", '            if register_gaps:\n                gaps += register_gaps',
+     '            if False:\n                gaps += register_gaps'),
     ("a clause needing a person is Met without one", '                if c["needs_a_person"] and result == "Met":',
      '                if False:'),
     ("an item counts for every management system",

@@ -505,7 +505,14 @@ def clause_rows(artifact: dict, standard: str = "iso_27001", register: dict | No
             if len(present) < len(bl):
                 result, gap = "Missing", "A Baseline control it names is not in this record: " + ", ".join(
                     x for x in bl if x not in controls) + "."
+            # The register's own problems with the documents this clause names still count: a stale or unapproved
+            # document is a gap in the clause, whatever the controls say.
+            register_gaps = gaps
             gaps = [gap] if gap else []
+            if register_gaps:
+                gaps += register_gaps
+                if result == "Met":
+                    result = "Partial"
             if c.get("needs_soa_resolved") and result == "Met" and undecided:
                 result = "Partial"
                 gaps.append(f"{undecided} Annex A control(s) in the Statement of Applicability wait on a decision.")
