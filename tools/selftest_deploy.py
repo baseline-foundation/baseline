@@ -432,7 +432,7 @@ with tempfile.TemporaryDirectory() as tmp:
                                 not_found)) == 0:
             problems.append("verify-deployment PASSED a site missing one bundle file")
         for target in ("pricing/index.html", "checks/chk-iac-present.json",
-                       "brand/baseline-verified-attested.svg"):
+                       "brand/baseline-self-run.svg"):
             if verify_with(tamper(fake_site(not_found), target, "bytes")) == 0:
                 problems.append(f"verify-deployment PASSED different bytes for {target}")
         if verify_with(override(fake_site(not_found), ".github/workflows/self-validate.yml",

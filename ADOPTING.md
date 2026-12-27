@@ -582,7 +582,7 @@ The clause numbers follow published summaries of the 2026 edition. Check them ag
 
 ## 8. Claiming a tier
 
-Running this yourself supports **Baseline Verified — Attested**, and you may use the
+Running this yourself supports the Attested tier and its **Baseline Self-run** mark, and you may use the
 single-check mark. Publishing the artifact alongside it is what makes the claim
 checkable.
 

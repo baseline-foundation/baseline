@@ -7,9 +7,9 @@
 <title>Adopting Baseline — Baseline</title>
 <link rel="canonical" href="https://thebaselinefoundation.org/adopting/">
 <link rel="alternate" type="text/markdown" href="/ADOPTING.md">
-<link rel="icon" href="/brand/baseline-verified-attested.svg" type="image/svg+xml">
+<link rel="icon" href="/brand/baseline-self-run.svg" type="image/svg+xml">
 <style>
-:root{--paper:#F7F4ED;--card:#FCFAF5;--ink:#161D2B;--soft:#3F4859;--mute:#6B7486;--accent:#9A6230;--rule:#DCD5C6;
+:root{--paper:#F7F4ED;--card:#FCFAF5;--ink:#161D2B;--soft:#3F4859;--mute:#5F6878;--accent:#9A6230;--rule:#DCD5C6;
 --code:#EFE9DC;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
 --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root{--paper:#12161F;--card:#1A2030;--ink:#ECE7DC;--soft:#CFC9BC;--mute:#9AA2B2;
@@ -38,6 +38,8 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--accent);col
 th,td{border:1px solid var(--rule);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--card)}
 ul,ol{padding-left:1.4em}li{margin:.2em 0}hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
 hr+h2{border-top:0;margin-top:0;padding-top:0}
+.fictional{margin:0 0 18px;padding:10px 14px;border:1px solid var(--rule);border-left:3px solid var(--accent);
+background:var(--card);font-family:var(--mono);font-size:13px;color:var(--soft)}
 .source{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
 @media (max-width:900px){.layout{grid-template-columns:1fr;gap:12px}nav.toc{position:static;max-height:none;
 border-right:0;border-bottom:1px solid var(--rule);padding:0 0 12px}}
@@ -323,7 +325,7 @@ for a record, the date of its latest entry.
 <p>The same register feeds <code>--auditor-output iso_27001</code>, for clauses no Baseline control tests. <code>--management-register</code> reads a register from another path inside the target repository. Wherever it is, it counts only when it is committed and unchanged since the last commit.</p>
 <p>The clause numbers follow published summaries of the 2026 edition. Check them against your licensed copy.</p>
 <h2 id="8-claiming-a-tier">8. Claiming a tier<a class="anchor" href="#8-claiming-a-tier" aria-label="Link to this section">#</a></h2>
-<p>Running this yourself supports <strong>Baseline Verified — Attested</strong>, and you may use the single-check mark. Publishing the artifact alongside it is what makes the claim checkable.</p>
+<p>Running this yourself supports the Attested tier and its <strong>Baseline Self-run</strong> mark, and you may use the single-check mark. Publishing the artifact alongside it is what makes the claim checkable.</p>
 <p><strong>Certified</strong> requires execution and reporting controlled by someone other than you, plus assessor sign-off where a standard legally requires it. You cannot self-issue it. See <a href="/brand/BRAND.md"><code>brand/BRAND.md</code></a>.</p>
 <h2 id="8b-when-a-check-fails-for-the-wrong-reason">8b. When a check fails for the wrong reason<a class="anchor" href="#8b-when-a-check-fails-for-the-wrong-reason" aria-label="Link to this section">#</a></h2>
 <p>A credential pattern matching a fixture in a redaction test, a port opened only in a test harness — a real failure of the check, not a defect in the system. Do not teach the check to skip test paths: a real key in a test file is still a real leaked key, and that is a common way credentials escape.</p>

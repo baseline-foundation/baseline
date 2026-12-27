@@ -79,7 +79,7 @@ REACHABLE = [
     ("examples/management-system.example.json", "application/json"),
     ("templates/management-system/README.md", "text/plain"),
     ("checks/", "text/html"),
-    ("brand/baseline-verified-attested.svg", "image/svg+xml"),
+    ("brand/baseline-self-run.svg", "image/svg+xml"),
 ]
 
 # Must NOT be published. The check scripts contain the credential patterns they hunt

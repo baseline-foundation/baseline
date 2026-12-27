@@ -1,6 +1,6 @@
 # The Baseline Protocol
 
-**Version 0.5.1 · 2026-12-26 · Status: draft for public comment**
+**Version 0.5.2 · 2026-12-27 · Status: draft for public comment**
 Published by the Baseline Foundation · <https://thebaselinefoundation.org>
 Licensed CC BY 4.0. Implementations are not required to be licensed to anyone.
 
@@ -394,7 +394,7 @@ Approving a request to generate policy is not approval of the policy.
 
 ## 8. Verification tiers
 
-| | **Baseline Verified — Attested** | **Baseline Verified — Certified** |
+| | **Attested** (mark: Baseline Self-run) | **Certified** (mark: Baseline Verified — Certified) |
 |---|---|---|
 | Execution | Self-run with any conforming implementation | Executed and reported by an independent operator |
 | Human sign-off | Self-attested judgment checks | Licensed assessor sign-off where a standard legally requires it |
@@ -407,13 +407,14 @@ Approving a request to generate policy is not approval of the policy.
 other body. Baseline is not an accreditation body and MUST NOT present itself as one.
 
 8.3 Use of the Baseline marks is governed by `brand/BRAND.md`. The single-check mark
-denotes Attested; the two-check mark denotes Certified.
+denotes Attested and is named "Baseline Self-run"; the two-check mark denotes Certified and is named
+"Baseline Verified — Certified". A self-run result MUST NOT be described as verified.
 
 ---
 
 ## 9. Conformance
 
-An implementation conforms to Protocol 0.5.1 when it:
+An implementation conforms to Protocol 0.5.2 when it:
 
 1. resolves controls from a published catalog and states the crosswalk version used;
 2. distinguishes deterministic from judgment checks, and never converts one to the other;

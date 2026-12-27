@@ -259,7 +259,7 @@ def render(md: str, src: str) -> tuple[str, list]:
 
 
 CSS = """
-:root{--paper:#F7F4ED;--card:#FCFAF5;--ink:#161D2B;--soft:#3F4859;--mute:#6B7486;--accent:#9A6230;--rule:#DCD5C6;
+:root{--paper:#F7F4ED;--card:#FCFAF5;--ink:#161D2B;--soft:#3F4859;--mute:#5F6878;--accent:#9A6230;--rule:#DCD5C6;
 --code:#EFE9DC;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
 --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root{--paper:#12161F;--card:#1A2030;--ink:#ECE7DC;--soft:#CFC9BC;--mute:#9AA2B2;
@@ -288,6 +288,8 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--accent);col
 th,td{border:1px solid var(--rule);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--card)}
 ul,ol{padding-left:1.4em}li{margin:.2em 0}hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
 hr+h2{border-top:0;margin-top:0;padding-top:0}
+.fictional{margin:0 0 18px;padding:10px 14px;border:1px solid var(--rule);border-left:3px solid var(--accent);
+background:var(--card);font-family:var(--mono);font-size:13px;color:var(--soft)}
 .source{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
 @media (max-width:900px){.layout{grid-template-columns:1fr;gap:12px}nav.toc{position:static;max-height:none;
 border-right:0;border-bottom:1px solid var(--rule);padding:0 0 12px}}
@@ -301,6 +303,8 @@ def page(src: str, title: str, url: str) -> str:
         body, toc = render(fh.read(), src)
     nav = "".join(f'<a class="l{lvl}" href="#{hid}">{re.sub(r"<[^>]+>", "", text)}</a>' for lvl, hid, text in toc)
     e = html.escape
+    banner = ('<p class="fictional">Example: a fictional system, acme-api. Its results show what the output looks '
+              'like; they say nothing about any real organization.</p>\n') if src.startswith("examples/") else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -310,14 +314,14 @@ def page(src: str, title: str, url: str) -> str:
 <title>{e(title)} — Baseline</title>
 <link rel="canonical" href="https://thebaselinefoundation.org{e(url)}">
 <link rel="alternate" type="text/markdown" href="/{e(src)}">
-<link rel="icon" href="/brand/baseline-verified-attested.svg" type="image/svg+xml">
+<link rel="icon" href="/brand/baseline-self-run.svg" type="image/svg+xml">
 <style>{CSS}</style>
 </head>
 <body>
 <div class="layout">
 <nav class="toc" aria-label="Contents"><div class="eyebrow"><a href="/">Baseline</a></div>{nav}</nav>
 <article>
-{body}
+{banner}{body}
 <p class="source">This page is rendered from <a href="/{e(src)}">{e(src)}</a>, which is the source: tools and agents
 read that file, and it is the version that counts.</p>
 </article>

@@ -3,6 +3,32 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.24.1] — 2026-12-27
+
+**The site says what Baseline is, and what it is not yet.** Protocol 0.5.2 (an editorial change to §8: the self-run mark's name). Crosswalk 0.11.0 and validator 0.19.0 are unchanged. The wording follows an independent review of the site, and the maintainer approved it.
+
+- **A new home page opening.** "One run. Seven standards. Every answer cited." It says what the toolkit does and that it shows evidence rather than certifying. Calls to action lead to running it and to the auditor outputs.
+- **New sections on the home page:**
+  - *What you get*, with a link to each auditor output;
+  - *Scale and scope*: 7 standards, 713 requirements linked to a control, 84 controls, 153 checks (44 automatic, 109 answered by a person), and what discovery can and cannot see;
+  - *Where Baseline stands*: the mappings are AI-drafted proposals not yet independently reviewed, there is one maintainer, no outside adopter is on the current version yet, the record format may still change, and it is not a certification.
+- **Claims corrected.**
+  - "Compliant with security standards" is gone from the home page, its description and the README.
+  - The FedRAMP chip is removed: FedRAMP is not mapped. "800-171 → CMMC" now reads "Rev 3", since CMMC assesses Rev 2.
+  - The unsourced cost figure is removed.
+  - "Verified independently" now reads "Checkable by anyone".
+  - The ISO/IEC 42006 and AICPA TQA 9561 statements are attributed to secondary sources.
+  - The GenAI Profile is no longer listed, because none of it is mapped.
+  - The Partner Network, Baseline Cloud and the Certified tier are described as planned.
+  - The coverage page says "linked to a control" and "have a check defined" rather than "tested". It says how many facts discovery can detect (12 of 32, with 3 more following from others) instead of "32 facts found".
+- **The self-run mark is renamed "Baseline Self-run".** It was "Baseline Verified — Attested", and "Verified" suggested that someone other than the organization had checked the result. The tier is still called Attested. New mark files replace the old ones in `brand/`, and Protocol §8 says a self-run result must not be described as verified.
+- **Plain words.** "Deterministic" and "judgment" checks are now "automatic" and "a person's answer" on the site.
+- **Every example page** carries a banner saying it is a fictional system.
+- **Navigation.** The same menu on the home page, pricing and Registry: Coverage, Try it, For auditors, Registry, Status, Pricing, GitHub. On phones the menu wraps below the name instead of disappearing.
+- **Readability.**
+  - Muted text now has at least 4.5:1 contrast, and the accent colour used for text was darkened to match.
+  - The home page, pricing, check registry and Registry pages follow the system's dark mode, as the other pages already did.
+
 ## [0.24.0] — 2026-12-27
 
 **An auditor's output for every standard.** Validator 0.19.0. Protocol 0.5.1 and crosswalk 0.11.0 are unchanged. Every framework Baseline maps now has an output in the form its auditor or reviewer works from: ISO 27001, ISO 42001, ISO 9001 and SOC 2 already had one, and this release adds the rest.

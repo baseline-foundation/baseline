@@ -7,7 +7,7 @@
 <link rel="icon" href="/brand/baseline-verified-attested.svg" type="image/svg+xml">
 <style>
   :root{--paper:#F7F4ED;--paper2:#FCFAF5;--paper3:#F1ECE1;--ink:#161D2B;--ink2:#2B3444;--soft:#4C5566;
-    --mute:#7A8496;--rule:#DCD5C6;--accent:#B5763A;--verify:#1E6B4B;--bronze:#A9782A;
+    --mute:#5F6878;--rule:#DCD5C6;--accent:#9A6230;--verify:#1E6B4B;--bronze:#A9782A;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
     --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
   *{box-sizing:border-box}
@@ -63,15 +63,23 @@
   #found dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-top:3px}
   #found dd{margin:0;color:var(--ink)}
   #found code{word-break:break-all}
-  @media(max-width:760px){td,th{padding:11px 8px;font-size:14px}nav{display:none}}
+  @media(max-width:760px){td,th{padding:11px 8px;font-size:14px}.bar{flex-wrap:wrap}nav{width:100%;margin-left:0;flex-wrap:wrap;gap:6px 16px}}
+
+  @media (prefers-color-scheme:dark){
+    :root{--paper:#12161F;--paper2:#1A2030;--paper3:#161B27;--ink:#ECE7DC;--ink2:#D6D0C4;--soft:#C3BDB0;--mute:#9AA2B2;
+      --rule:#2E3647;--accent:#E0A868;--verify:#5FC598;--bronze:#C2913C}
+    .ex,#err{color:#F08A80}
+    input{background:var(--paper2);color:var(--ink)}
+  }
 </style>
 </head>
 <body>
 <header><div class="wrap bar">
   <a class="mark" href="/"><span class="d">—</span> Baseline</a>
   <nav>
-    <a href="/#architecture">Architecture</a><a href="/#tiers">Verification</a>
-    <a href="/#adopt">Adopt</a><a href="/pricing/">Current</a>
+    <a href="/coverage/">Coverage</a><a href="/#try">Try it</a><a href="/#outputs">For auditors</a>
+    <a href="/registry/">Registry</a><a href="/#status">Status</a><a href="/pricing/">Pricing</a>
+    <a href="https://github.com/baseline-foundation/baseline">GitHub</a>
   </nav>
 </div></header>
 
@@ -118,7 +126,7 @@
     </p>
     <p>
       <b>It does not say</b> the system is compliant with any framework, that the Foundation
-      vouches for it, or that anything was certified. An Attested entry is self-run and
+      vouches for it, or that anything was certified. An Attested entry (Baseline Self-run) is self-run and
       self-reported; that is stated on its face. A Certified entry additionally carries the
       assessor who signed and under what licence, and cannot be self-issued.
     </p>

@@ -6,10 +6,10 @@
 <meta name="color-scheme" content="light dark">
 <title>Baseline — what it covers</title>
 <link rel="canonical" href="https://thebaselinefoundation.org/coverage/">
-<link rel="icon" href="/brand/baseline-verified-attested.svg" type="image/svg+xml">
-<meta name="description" content="Baseline maps 713 requirements across 7 frameworks to 84 controls and 153 checks, and decides from the system itself which ones apply.">
+<link rel="icon" href="/brand/baseline-self-run.svg" type="image/svg+xml">
+<meta name="description" content="Baseline links 713 requirements across 7 frameworks to 84 controls and 153 checks, and works out which apply from the repository and a person's answers.">
 <style>
-:root{--paper:#F7F4ED;--card:#FCFAF5;--ink:#161D2B;--soft:#4C5566;--mute:#6B7486;--accent:#9A6230;--verify:#1E6B4B;
+:root{--paper:#F7F4ED;--card:#FCFAF5;--ink:#161D2B;--soft:#4C5566;--mute:#5F6878;--accent:#9A6230;--verify:#1E6B4B;
 --rule:#DCD5C6;--bar:#E7E0D2;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
 --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root{--paper:#12161F;--card:#1A2030;--ink:#ECE7DC;--soft:#C3BDB0;--mute:#9AA2B2;
@@ -54,7 +54,7 @@ padding:2px 9px;margin:3px 4px 0 0;color:var(--soft)}
 <h1>One run. 7 frameworks. 713 requirements.</h1>
 <p class="lede">Baseline maps every requirement it counts in the frameworks below (the part each row names) to its own
 controls and checks, then reads
-the system it runs on to decide which ones apply. One set of evidence answers all of them, and auditors get their
+the repository it runs on, and asks a person what it cannot see, to decide which ones apply. One set of evidence answers all of them, and auditors get their
 own formats.</p>
 
 <div class="stats">
@@ -65,14 +65,16 @@ own formats.</p>
 </div>
 
 <h2>What it covers</h2>
-<div class="fw"><div><span class="n">NIST SP 800-53 Rev. 5</span><span class="p">moderate baseline</span></div><div><div class="track" role="img" aria-label="287 of 287 mapped"><div class="fill" style="width:100%"></div></div><div class="meta">287 of 287 requirements mapped · 70 Baseline controls · OSCAL package, SSP summary and POA&amp;M</div><div class="meta">In the example system: 261 apply and 256 are tested by Baseline; 9 more wait on an answer to decide</div></div><div class="r"><b>100%</b>mapped</div></div><div class="fw"><div><span class="n">NIST SP 800-171 Rev. 3</span><span class="p">CUI requirements</span></div><div><div class="track" role="img" aria-label="97 of 97 mapped"><div class="fill" style="width:100%"></div></div><div class="meta">97 of 97 requirements mapped · 47 Baseline controls · SSP summary and POA&amp;M</div><div class="meta">In the example system: 89 apply and 89 are tested by Baseline; 4 more wait on an answer to decide</div></div><div class="r"><b>100%</b>mapped</div></div><div class="fw"><div><span class="n">ISO/IEC 27001:2022</span><span class="p">Annex A</span></div><div><div class="track" role="img" aria-label="93 of 93 mapped"><div class="fill" style="width:100%"></div></div><div class="meta">93 of 93 requirements mapped · 57 Baseline controls · Statement of Applicability</div><div class="meta">In the example system: 80 apply and 79 are tested by Baseline; 4 more wait on an answer to decide</div></div><div class="r"><b>100%</b>mapped</div></div><div class="fw"><div><span class="n">SOC 2</span><span class="p">all Trust Services Criteria</span></div><div><div class="track" role="img" aria-label="61 of 61 mapped"><div class="fill" style="width:100%"></div></div><div class="meta">61 of 61 requirements mapped · 44 Baseline controls · controls matrix</div><div class="meta">In the example system: 32 apply and 32 are tested by Baseline; 28 more wait on an answer to decide</div></div><div class="r"><b>100%</b>mapped</div></div><div class="fw"><div><span class="n">HIPAA Security Rule</span><span class="p">45 CFR 164 Subpart C</span></div><div><div class="track" role="img" aria-label="65 of 65 mapped"><div class="fill" style="width:100%"></div></div><div class="meta">65 of 65 requirements mapped · 36 Baseline controls · safeguard matrix</div><div class="meta">In the example system: does not apply</div></div><div class="r"><b>100%</b>mapped</div></div><div class="fw"><div><span class="n">ISO/IEC 42001:2023</span><span class="p">AI management, Annex A</span></div><div><div class="track" role="img" aria-label="38 of 38 mapped"><div class="fill" style="width:100%"></div></div><div class="meta">38 of 38 requirements mapped · 15 Baseline controls · Statement of Applicability</div><div class="meta">In the example system: 20 apply and 20 are tested by Baseline; 18 more wait on an answer to decide</div></div><div class="r"><b>100%</b>mapped</div></div><div class="fw"><div><span class="n">NIST AI RMF 1.0</span><span class="p">subcategories</span></div><div><div class="track" role="img" aria-label="72 of 72 mapped"><div class="fill" style="width:100%"></div></div><div class="meta">72 of 72 requirements mapped · 16 Baseline controls · profile</div><div class="meta">In the example system: 61 apply and 61 are tested by Baseline; 11 more wait on an answer to decide</div></div><div class="r"><b>100%</b>mapped</div></div>
+<div class="fw"><div><span class="n">NIST SP 800-53 Rev. 5</span><span class="p">moderate baseline</span></div><div><div class="track" role="img" aria-label="287 of 287 mapped"><div class="fill" style="width:100%"></div></div><div class="meta">287 of 287 requirements mapped · 70 Baseline controls · OSCAL package, SSP summary and POA&amp;M</div><div class="meta">In the example system: 261 apply and 256 have a Baseline check defined; 9 more wait on an answer to decide</div></div><div class="r"><b>100%</b>mapped</div></div><div class="fw"><div><span class="n">NIST SP 800-171 Rev. 3</span><span class="p">CUI requirements</span></div><div><div class="track" role="img" aria-label="97 of 97 mapped"><div class="fill" style="width:100%"></div></div><div class="meta">97 of 97 requirements mapped · 47 Baseline controls · SSP summary and POA&amp;M</div><div class="meta">In the example system: 89 apply and 89 have a Baseline check defined; 4 more wait on an answer to decide</div></div><div class="r"><b>100%</b>mapped</div></div><div class="fw"><div><span class="n">ISO/IEC 27001:2022</span><span class="p">Annex A</span></div><div><div class="track" role="img" aria-label="93 of 93 mapped"><div class="fill" style="width:100%"></div></div><div class="meta">93 of 93 requirements mapped · 57 Baseline controls · Statement of Applicability</div><div class="meta">In the example system: 80 apply and 79 have a Baseline check defined; 4 more wait on an answer to decide</div></div><div class="r"><b>100%</b>mapped</div></div><div class="fw"><div><span class="n">SOC 2</span><span class="p">all Trust Services Criteria</span></div><div><div class="track" role="img" aria-label="61 of 61 mapped"><div class="fill" style="width:100%"></div></div><div class="meta">61 of 61 requirements mapped · 44 Baseline controls · controls matrix</div><div class="meta">In the example system: 32 apply and 32 have a Baseline check defined; 28 more wait on an answer to decide</div></div><div class="r"><b>100%</b>mapped</div></div><div class="fw"><div><span class="n">HIPAA Security Rule</span><span class="p">45 CFR 164 Subpart C</span></div><div><div class="track" role="img" aria-label="65 of 65 mapped"><div class="fill" style="width:100%"></div></div><div class="meta">65 of 65 requirements mapped · 36 Baseline controls · safeguard matrix</div><div class="meta">In the example system: does not apply</div></div><div class="r"><b>100%</b>mapped</div></div><div class="fw"><div><span class="n">ISO/IEC 42001:2023</span><span class="p">AI management, Annex A</span></div><div><div class="track" role="img" aria-label="38 of 38 mapped"><div class="fill" style="width:100%"></div></div><div class="meta">38 of 38 requirements mapped · 15 Baseline controls · Statement of Applicability</div><div class="meta">In the example system: 20 apply and 20 have a Baseline check defined; 18 more wait on an answer to decide</div></div><div class="r"><b>100%</b>mapped</div></div><div class="fw"><div><span class="n">NIST AI RMF 1.0</span><span class="p">subcategories</span></div><div><div class="track" role="img" aria-label="72 of 72 mapped"><div class="fill" style="width:100%"></div></div><div class="meta">72 of 72 requirements mapped · 16 Baseline controls · profile</div><div class="meta">In the example system: 61 apply and 61 have a Baseline check defined; 11 more wait on an answer to decide</div></div><div class="r"><b>100%</b>mapped</div></div>
 
 <div class="cols">
 <section>
 <h2>How it knows what applies</h2>
 <div class="steps">
-<div class="step"><div class="k">1 · DISCOVER</div><h3>Reads the system</h3><p>32 facts found from the
-repository itself: code, packages, pipelines, hosting, data, AI agents. Each one cites where it was seen.</p></div>
+<div class="step"><div class="k">1 · DISCOVER</div><h3>Reads the system</h3><p>Of 32 facts, 12 can be
+detected from the repository itself (code, packages, pipelines, hosting, data stores, AI agents), citing where each was
+seen, and 3 follow from others. The rest are asked. It cannot see live cloud consoles, identity providers,
+endpoints or people.</p></div>
 <div class="step"><div class="k">2 · DECIDE</div><h3>Rules, not guesses</h3><p>75 rules decide, for each
 of 713 requirements, whether it applies. An unknown fact is never taken as no: Baseline asks.</p></div>
 <div class="step"><div class="k">3 · TEST</div><h3>Only what applies</h3><p>Checks run for what applies, and the
@@ -91,8 +93,9 @@ applicable. Clauses that need a person's judgment are never Met by software alon
 </section>
 </div>
 
-<p class="note">The mappings are Baseline's seed proposals, open for review. Some were drafted with an AI agent,
-and they should be checked against each standard's own text. "Counted" means the part of each framework Baseline maps in full: the SP 800-53 moderate baseline's
+<p class="note">The mappings are Baseline's seed proposals, open for review. The mappings were drafted with AI
+assistance and are not yet independently reviewed; check them against each standard's own text. "Mapped" means a
+requirement is linked to a Baseline control. It does not mean a system meets it; a run shows that. "Counted" means the part of each framework Baseline maps in full: the SP 800-53 moderate baseline's
 controls and control enhancements, and the current SP 800-171 requirements; every requirement of the other frameworks is counted, including the
 optional SOC 2 categories. A Baseline record shows evidence. It is not a certification:
 only an accredited body certifies. Every number on this page is generated from the published catalog

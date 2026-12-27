@@ -10,8 +10,8 @@
 <style>
   :root{
     --paper:#F7F4ED; --paper-2:#FCFAF5; --paper-3:#F1ECE1;
-    --ink:#161D2B; --ink-2:#2B3444; --ink-soft:#4C5566; --ink-mute:#7A8496;
-    --accent:#B5763A; --accent-soft:#D9A468; --verify:#1E6B4B; --bronze:#A9782A;
+    --ink:#161D2B; --ink-2:#2B3444; --ink-soft:#4C5566; --ink-mute:#5F6878;
+    --accent:#9A6230; --accent-soft:#D9A468; --verify:#1E6B4B; --bronze:#A9782A;
     --rule:#DCD5C6; --rule-strong:#161D2B;
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
     --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
@@ -34,6 +34,7 @@
     -webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
   header.is-stuck{border-bottom-color:var(--rule)}
   .bar{display:flex;align-items:center;gap:30px;height:66px}
+  nav a{white-space:nowrap}
   .mark{display:flex;align-items:baseline;gap:.42em;font-size:19px;font-weight:700;text-decoration:none}
   .mark .dash{color:var(--accent)}
   .mark .word{text-transform:uppercase;letter-spacing:.055em;font-size:17px}
@@ -159,7 +160,8 @@
     .posture .units{grid-template-columns:1fr}
   }
   @media (max-width:820px){
-    nav{display:none}
+    .bar{flex-wrap:wrap;height:auto;padding:12px 0 4px;gap:12px 20px}
+    nav{order:3;width:100%;margin-left:0;flex-wrap:wrap;gap:6px 18px;padding:10px 0 4px}
     .wrap{padding:0 22px}
     section{padding:64px 0}
     .fields{grid-template-columns:1fr}
@@ -167,6 +169,17 @@
     .get .idx{padding-top:0}
   }
   @media (max-width:520px){body{font-size:16px}.lede{font-size:18px}}
+
+  @media (prefers-color-scheme:dark){
+    :root{--paper:#12161F;--paper-2:#1A2030;--paper-3:#161B27;--ink:#ECE7DC;--ink-2:#D6D0C4;--ink-soft:#C3BDB0;--ink-mute:#9AA2B2;
+      --accent:#E0A868;--accent-soft:#E0A868;--verify:#5FC598;--bronze:#C2913C;--rule:#2E3647;--rule-strong:#5A6375}
+    header{background:rgba(18,22,31,.86)}
+    .plan--mid{background:var(--paper-2)}
+    .btn:not(.btn--ghost){color:#12161F}
+    .btn--ghost{color:var(--ink);border-color:var(--ink)}
+    .btn--ghost:hover{color:#12161F}
+    input,select,textarea{background:var(--paper-2);color:var(--ink)}
+  }
 </style>
 </head>
 <body>
@@ -175,12 +188,13 @@
   <div class="wrap bar">
     <a class="mark" href="/"><span class="dash">—</span><span class="word">Baseline</span></a>
     <nav>
-      <a href="/#concept">Concept</a>
-      <a href="/#architecture">Architecture</a>
-      <a href="/#tiers">Verification</a>
-      <a href="/#adopt">Adopt</a>
+      <a href="/coverage/">Coverage</a>
+      <a href="/#try">Try it</a>
+      <a href="/#outputs">For auditors</a>
       <a href="/registry/">Registry</a>
-      <a class="here" href="/pricing/">Current</a>
+      <a href="/#status">Status</a>
+      <a class="here" href="/pricing/">Pricing</a>
+      <a href="https://github.com/baseline-foundation/baseline">GitHub</a>
     </nav>
     <a class="btn btn--ghost btn--sm" href="#design-partner">Design partner</a>
   </div>
@@ -222,13 +236,13 @@
           <p class="eyebrow eyebrow--mute">Open</p>
           <h3>Run it yourself</h3>
           <p class="price">Free — permanently, no account</p>
-          <p>Everything needed to evidence your own system and claim the Attested mark.</p>
+          <p>Everything needed to evidence your own system and claim the Self-run mark.</p>
           <ul>
             <li>Baseline Protocol and the control crosswalk</li>
             <li>Check and artifact schemas</li>
             <li>Check registry and reference validator</li>
             <li>Upstream version pins, re-verified monthly</li>
-            <li>The Attested mark for systems that run it</li>
+            <li>The Self-run mark for systems that run it</li>
           </ul>
           <div class="foot"><a class="btn btn--ghost" href="/#adopt">Get the files</a>
             <p class="unit">No cost barrier to entry — by design</p></div>
@@ -465,7 +479,7 @@
         </details>
         <details class="rv">
           <summary>Why would an assessor cooperate with this?</summary>
-          <p>Because it removes the part of the job that is transcription and leaves the part that is judgment. An assessor working from a Baseline artifact starts with every control's evidence already cited to a file, a line and a date. The Partner Network is built on assessors billing for opinion rather than for translation — and the tooling seats are theirs, not something their clients have to buy.</p>
+          <p>Because it removes the part of the job that is transcription and leaves the part that is judgment. An assessor working from a Baseline artifact starts with every control's evidence already cited to a file, a line and a date. The Partner Network, once formed, is meant for assessors billing for opinion rather than for translation — and the tooling seats are theirs, not something their clients have to buy.</p>
         </details>
       </div>
     </div>
@@ -480,7 +494,7 @@
       <span>Built on OSCAL &amp; the Secure Controls Framework</span>
     </div>
     <div class="frow">
-      <span>Protocol 0.5.1 · Crosswalk 0.11.0 (seed)</span>
+      <span>Release 0.24.1 (pre-1.0) · Protocol 0.5.2 · Crosswalk 0.11.0 (seed)</span>
       <span>Spec CC BY 4.0 · Code Apache-2.0 · Marks reserved</span>
       <span><a class="site-link" href="/.well-known/baseline.json">/.well-known/baseline.json</a></span>
     </div>
