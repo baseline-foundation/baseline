@@ -73,6 +73,8 @@ def facts() -> dict:
         "requirements": sum(f["requirements"] for f in fws), "mapped": sum(f["mapped"] for f in fws),
         "frameworks": fws,
         "facts": len(disc["facts"]), "rules": len(appl["rules"]),
+        "detected": sum("detect" in x for x in disc["facts"]),
+        "derived": sum("derived_from" in x and "detect" not in x for x in disc["facts"]),
         "evaluated": evaluated_count(),
         "clauses": {k: len(v["clauses"]) for k, v in ms["standards"].items()},
         "ex_questions": len(example.get("questions", [])),
@@ -82,7 +84,7 @@ def facts() -> dict:
 
 
 CSS = """
-:root{--paper:#F7F4ED;--card:#FCFAF5;--ink:#161D2B;--soft:#4C5566;--mute:#6B7486;--accent:#9A6230;--verify:#1E6B4B;
+:root{--paper:#F7F4ED;--card:#FCFAF5;--ink:#161D2B;--soft:#4C5566;--mute:#5F6878;--accent:#9A6230;--verify:#1E6B4B;
 --rule:#DCD5C6;--bar:#E7E0D2;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
 --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root{--paper:#12161F;--card:#1A2030;--ink:#ECE7DC;--soft:#C3BDB0;--mute:#9AA2B2;
@@ -129,8 +131,8 @@ def page(f: dict) -> str:
     rows = []
     for fw in f["frameworks"]:
         ex = fw["example"]
-        exline = (f"In the example system: {ex.get('applicable', 0)} apply and {ex.get('checked', 0)} are tested by "
-                  f"Baseline" + (f"; {ex['question']} more wait on an answer to decide" if ex.get("question") else "")
+        exline = (f"In the example system: {ex.get('applicable', 0)} apply and {ex.get('checked', 0)} have a Baseline "
+                  f"check defined" + (f"; {ex['question']} more wait on an answer to decide" if ex.get("question") else "")
                   if ex.get("evaluated") else "")
         if ex and ex.get("applies") is False:
             exline = "In the example system: does not apply"
@@ -151,8 +153,8 @@ def page(f: dict) -> str:
 <meta name="color-scheme" content="light dark">
 <title>Baseline — what it covers</title>
 <link rel="canonical" href="https://thebaselinefoundation.org/coverage/">
-<link rel="icon" href="/brand/baseline-verified-attested.svg" type="image/svg+xml">
-<meta name="description" content="Baseline maps {f['mapped']} requirements across {len(f['frameworks'])} frameworks to {f['controls']} controls and {f['checks']} checks, and decides from the system itself which ones apply.">
+<link rel="icon" href="/brand/baseline-self-run.svg" type="image/svg+xml">
+<meta name="description" content="Baseline links {f['mapped']} requirements across {len(f['frameworks'])} frameworks to {f['controls']} controls and {f['checks']} checks, and works out which apply from the repository and a person's answers.">
 <style>{CSS}</style>
 </head>
 <body>
@@ -161,7 +163,7 @@ def page(f: dict) -> str:
 <h1>One run. {len(f['frameworks'])} frameworks. {f['mapped']} requirements.</h1>
 <p class="lede">Baseline maps every requirement it counts in the frameworks below (the part each row names) to its own
 controls and checks, then reads
-the system it runs on to decide which ones apply. One set of evidence answers all of them, and auditors get their
+the repository it runs on, and asks a person what it cannot see, to decide which ones apply. One set of evidence answers all of them, and auditors get their
 own formats.</p>
 
 <div class="stats">
@@ -178,8 +180,10 @@ own formats.</p>
 <section>
 <h2>How it knows what applies</h2>
 <div class="steps">
-<div class="step"><div class="k">1 · DISCOVER</div><h3>Reads the system</h3><p>{f['facts']} facts found from the
-repository itself: code, packages, pipelines, hosting, data, AI agents. Each one cites where it was seen.</p></div>
+<div class="step"><div class="k">1 · DISCOVER</div><h3>Reads the system</h3><p>Of {f['facts']} facts, {f['detected']} can be
+detected from the repository itself (code, packages, pipelines, hosting, data stores, AI agents), citing where each was
+seen, and {f['derived']} follow from others. The rest are asked. It cannot see live cloud consoles, identity providers,
+endpoints or people.</p></div>
 <div class="step"><div class="k">2 · DECIDE</div><h3>Rules, not guesses</h3><p>{f['rules']} rules decide, for each
 of {f['evaluated']} requirements, whether it applies. An unknown fact is never taken as no: Baseline asks.</p></div>
 <div class="step"><div class="k">3 · TEST</div><h3>Only what applies</h3><p>Checks run for what applies, and the
@@ -198,8 +202,9 @@ applicable. Clauses that need a person's judgment are never Met by software alon
 </section>
 </div>
 
-<p class="note">The mappings are Baseline's {e(f['status'])} proposals, open for review. Some were drafted with an AI agent,
-and they should be checked against each standard's own text. "Counted" means the part of each framework Baseline maps in full: the SP 800-53 moderate baseline's
+<p class="note">The mappings are Baseline's {e(f['status'])} proposals, open for review. The mappings were drafted with AI
+assistance and are not yet independently reviewed; check them against each standard's own text. "Mapped" means a
+requirement is linked to a Baseline control. It does not mean a system meets it; a run shows that. "Counted" means the part of each framework Baseline maps in full: the SP 800-53 moderate baseline's
 controls and control enhancements, and the current SP 800-171 requirements; every requirement of the other frameworks is counted, including the
 optional SOC 2 categories. A Baseline record shows evidence. It is not a certification:
 only an accredited body certifies. Every number on this page is generated from the published catalog
@@ -226,9 +231,10 @@ def typed_counts(f: dict) -> list:
     want = [("index.html", f"<p>{f['controls']} Baseline controls"), ("index.html", f"Registry · {f['checks']} checks"),
             ("index.html", f"works out which of {f['evaluated']} requirements"),
             ("README.md", f"{f['controls']} controls covering"), ("checks/index.html", f"<span>{f['checks']} checks ·")]
-    for n, key in ((f["deterministic"], "deterministic checks"), (f["judgment"], "judgment checks")):
+    for n, key in ((f["deterministic"], "automatic checks"), (f["judgment"], "answered by a person")):
         w = WORDS.get(n)
-        want.append(("index.html", f"{w.lower() if w else n} {key}" if key.startswith("judgment") else f"{w or n} {key}"))
+        want.append(("index.html", f"{w.lower() if w else n} {key}" if key.startswith("answered") else f"{w or n} {key}"))
+    want.append(("index.html", f"{f['detected']} of {f['facts']} facts can be detected"))
     return [f"{rel} does not say {text!r}" for rel, text in want if text not in read(rel)]
 
 

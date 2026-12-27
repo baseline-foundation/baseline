@@ -7,9 +7,9 @@
 <title>Changelog — Baseline</title>
 <link rel="canonical" href="https://thebaselinefoundation.org/changelog/">
 <link rel="alternate" type="text/markdown" href="/CHANGELOG.md">
-<link rel="icon" href="/brand/baseline-verified-attested.svg" type="image/svg+xml">
+<link rel="icon" href="/brand/baseline-self-run.svg" type="image/svg+xml">
 <style>
-:root{--paper:#F7F4ED;--card:#FCFAF5;--ink:#161D2B;--soft:#3F4859;--mute:#6B7486;--accent:#9A6230;--rule:#DCD5C6;
+:root{--paper:#F7F4ED;--card:#FCFAF5;--ink:#161D2B;--soft:#3F4859;--mute:#5F6878;--accent:#9A6230;--rule:#DCD5C6;
 --code:#EFE9DC;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
 --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root{--paper:#12161F;--card:#1A2030;--ink:#ECE7DC;--soft:#CFC9BC;--mute:#9AA2B2;
@@ -38,6 +38,8 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--accent);col
 th,td{border:1px solid var(--rule);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--card)}
 ul,ol{padding-left:1.4em}li{margin:.2em 0}hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
 hr+h2{border-top:0;margin-top:0;padding-top:0}
+.fictional{margin:0 0 18px;padding:10px 14px;border:1px solid var(--rule);border-left:3px solid var(--accent);
+background:var(--card);font-family:var(--mono);font-size:13px;color:var(--soft)}
 .source{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
 @media (max-width:900px){.layout{grid-template-columns:1fr;gap:12px}nav.toc{position:static;max-height:none;
 border-right:0;border-bottom:1px solid var(--rule);padding:0 0 12px}}
@@ -47,10 +49,58 @@ a{color:#000}.anchor{display:none}h2{break-after:avoid}pre,table{break-inside:av
 </head>
 <body>
 <div class="layout">
-<nav class="toc" aria-label="Contents"><div class="eyebrow"><a href="/">Baseline</a></div><a class="l2" href="#0-24-0-2026-12-27">[0.24.0] — 2026-12-27</a><a class="l2" href="#0-23-0-2026-12-27">[0.23.0] — 2026-12-27</a><a class="l2" href="#0-22-0-2026-12-26">[0.22.0] — 2026-12-26</a><a class="l2" href="#0-21-0-2026-12-26">[0.21.0] — 2026-12-26</a><a class="l2" href="#0-20-0-2026-12-26">[0.20.0] — 2026-12-26</a><a class="l2" href="#0-19-0-2026-12-26">[0.19.0] — 2026-12-26</a><a class="l2" href="#0-18-0-2026-12-26">[0.18.0] — 2026-12-26</a><a class="l2" href="#0-17-0-2026-12-26">[0.17.0] — 2026-12-26</a><a class="l2" href="#0-16-0-2026-12-26">[0.16.0] — 2026-12-26</a><a class="l2" href="#0-15-0-2026-12-26">[0.15.0] — 2026-12-26</a><a class="l2" href="#0-14-0-2026-12-25">[0.14.0] — 2026-12-25</a><a class="l2" href="#0-13-0-2026-12-25">[0.13.0] — 2026-12-25</a><a class="l2" href="#0-12-0-2026-12-24">[0.12.0] — 2026-12-24</a><a class="l2" href="#0-11-0-2026-12-24">[0.11.0] — 2026-12-24</a><a class="l2" href="#0-10-0-2026-12-24">[0.10.0] — 2026-12-24</a><a class="l2" href="#0-9-0-2026-12-24">[0.9.0] — 2026-12-24</a><a class="l2" href="#0-8-2-2026-12-22">[0.8.2] — 2026-12-22</a><a class="l2" href="#0-8-1-2026-12-20">[0.8.1] — 2026-12-20</a><a class="l2" href="#0-8-0-2026-12-20">[0.8.0] — 2026-12-20</a><a class="l2" href="#0-7-5-2026-12-20">[0.7.5] — 2026-12-20</a><a class="l2" href="#0-7-4-2026-12-14">[0.7.4] — 2026-12-14</a><a class="l2" href="#0-7-3-2026-12-12">[0.7.3] — 2026-12-12</a><a class="l2" href="#0-7-2-2026-12-12">[0.7.2] — 2026-12-12</a><a class="l2" href="#0-7-1-2026-12-12">[0.7.1] — 2026-12-12</a><a class="l2" href="#0-7-0-2026-12-12">[0.7.0] — 2026-12-12</a><a class="l2" href="#0-6-1-2026-12-11">[0.6.1] — 2026-12-11</a><a class="l2" href="#0-6-0-2026-12-11">[0.6.0] — 2026-12-11</a><a class="l2" href="#0-5-0-2026-12-11">[0.5.0] — 2026-12-11</a><a class="l2" href="#0-4-0-2026-12-11">[0.4.0] — 2026-12-11</a><a class="l2" href="#0-3-1-2026-12-11">[0.3.1] — 2026-12-11</a><a class="l2" href="#0-3-0-2026-12-11">[0.3.0] — 2026-12-11</a><a class="l2" href="#0-2-0-2026-12-11">[0.2.0] — 2026-12-11</a><a class="l2" href="#0-1-1-2026-12-11">[0.1.1] — 2026-12-11</a><a class="l2" href="#0-1-0-2026-12-07">[0.1.0] — 2026-12-07</a></nav>
+<nav class="toc" aria-label="Contents"><div class="eyebrow"><a href="/">Baseline</a></div><a class="l2" href="#0-24-1-2026-12-27">[0.24.1] — 2026-12-27</a><a class="l2" href="#0-24-0-2026-12-27">[0.24.0] — 2026-12-27</a><a class="l2" href="#0-23-0-2026-12-27">[0.23.0] — 2026-12-27</a><a class="l2" href="#0-22-0-2026-12-26">[0.22.0] — 2026-12-26</a><a class="l2" href="#0-21-0-2026-12-26">[0.21.0] — 2026-12-26</a><a class="l2" href="#0-20-0-2026-12-26">[0.20.0] — 2026-12-26</a><a class="l2" href="#0-19-0-2026-12-26">[0.19.0] — 2026-12-26</a><a class="l2" href="#0-18-0-2026-12-26">[0.18.0] — 2026-12-26</a><a class="l2" href="#0-17-0-2026-12-26">[0.17.0] — 2026-12-26</a><a class="l2" href="#0-16-0-2026-12-26">[0.16.0] — 2026-12-26</a><a class="l2" href="#0-15-0-2026-12-26">[0.15.0] — 2026-12-26</a><a class="l2" href="#0-14-0-2026-12-25">[0.14.0] — 2026-12-25</a><a class="l2" href="#0-13-0-2026-12-25">[0.13.0] — 2026-12-25</a><a class="l2" href="#0-12-0-2026-12-24">[0.12.0] — 2026-12-24</a><a class="l2" href="#0-11-0-2026-12-24">[0.11.0] — 2026-12-24</a><a class="l2" href="#0-10-0-2026-12-24">[0.10.0] — 2026-12-24</a><a class="l2" href="#0-9-0-2026-12-24">[0.9.0] — 2026-12-24</a><a class="l2" href="#0-8-2-2026-12-22">[0.8.2] — 2026-12-22</a><a class="l2" href="#0-8-1-2026-12-20">[0.8.1] — 2026-12-20</a><a class="l2" href="#0-8-0-2026-12-20">[0.8.0] — 2026-12-20</a><a class="l2" href="#0-7-5-2026-12-20">[0.7.5] — 2026-12-20</a><a class="l2" href="#0-7-4-2026-12-14">[0.7.4] — 2026-12-14</a><a class="l2" href="#0-7-3-2026-12-12">[0.7.3] — 2026-12-12</a><a class="l2" href="#0-7-2-2026-12-12">[0.7.2] — 2026-12-12</a><a class="l2" href="#0-7-1-2026-12-12">[0.7.1] — 2026-12-12</a><a class="l2" href="#0-7-0-2026-12-12">[0.7.0] — 2026-12-12</a><a class="l2" href="#0-6-1-2026-12-11">[0.6.1] — 2026-12-11</a><a class="l2" href="#0-6-0-2026-12-11">[0.6.0] — 2026-12-11</a><a class="l2" href="#0-5-0-2026-12-11">[0.5.0] — 2026-12-11</a><a class="l2" href="#0-4-0-2026-12-11">[0.4.0] — 2026-12-11</a><a class="l2" href="#0-3-1-2026-12-11">[0.3.1] — 2026-12-11</a><a class="l2" href="#0-3-0-2026-12-11">[0.3.0] — 2026-12-11</a><a class="l2" href="#0-2-0-2026-12-11">[0.2.0] — 2026-12-11</a><a class="l2" href="#0-1-1-2026-12-11">[0.1.1] — 2026-12-11</a><a class="l2" href="#0-1-0-2026-12-07">[0.1.0] — 2026-12-07</a></nav>
 <article>
 <h1 id="changelog">Changelog<a class="anchor" href="#changelog" aria-label="Link to this section">#</a></h1>
 <p>All notable changes to the Baseline Protocol, crosswalk and reference tooling. Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.</p>
+<h2 id="0-24-1-2026-12-27">[0.24.1] — 2026-12-27<a class="anchor" href="#0-24-1-2026-12-27" aria-label="Link to this section">#</a></h2>
+<p><strong>The site says what Baseline is, and what it is not yet.</strong> Protocol 0.5.2 (an editorial change to §8: the self-run mark's name). Crosswalk 0.11.0 and validator 0.19.0 are unchanged. The wording follows an independent review of the site, and the maintainer approved it.</p>
+<ul><li>
+<strong>A new home page opening.</strong> "One run. Seven standards. Every answer cited." It says what the toolkit does and that it shows evidence rather than certifying. Calls to action lead to running it and to the auditor outputs.
+</li><li>
+<strong>New sections on the home page:</strong>
+<ul><li>
+<em>What you get</em>, with a link to each auditor output;
+</li><li>
+<em>Scale and scope</em>: 7 standards, 713 requirements linked to a control, 84 controls, 153 checks (44 automatic, 109 answered by a person), and what discovery can and cannot see;
+</li><li>
+<em>Where Baseline stands</em>: the mappings are AI-drafted proposals not yet independently reviewed, there is one maintainer, no outside adopter is on the current version yet, the record format may still change, and it is not a certification.
+</li></ul>
+</li><li>
+<strong>Claims corrected.</strong>
+<ul><li>
+"Compliant with security standards" is gone from the home page, its description and the README.
+</li><li>
+The FedRAMP chip is removed: FedRAMP is not mapped. "800-171 → CMMC" now reads "Rev 3", since CMMC assesses Rev 2.
+</li><li>
+The unsourced cost figure is removed.
+</li><li>
+"Verified independently" now reads "Checkable by anyone".
+</li><li>
+The ISO/IEC 42006 and AICPA TQA 9561 statements are attributed to secondary sources.
+</li><li>
+The GenAI Profile is no longer listed, because none of it is mapped.
+</li><li>
+The Partner Network, Baseline Cloud and the Certified tier are described as planned.
+</li><li>
+The coverage page says "linked to a control" and "have a check defined" rather than "tested". It says how many facts discovery can detect (12 of 32, with 3 more following from others) instead of "32 facts found".
+</li></ul>
+</li><li>
+<strong>The self-run mark is renamed "Baseline Self-run".</strong> It was "Baseline Verified — Attested", and "Verified" suggested that someone other than the organization had checked the result. The tier is still called Attested. New mark files replace the old ones in <code>brand/</code>, and Protocol §8 says a self-run result must not be described as verified.
+</li><li>
+<strong>Plain words.</strong> "Deterministic" and "judgment" checks are now "automatic" and "a person's answer" on the site.
+</li><li>
+<strong>Every example page</strong> carries a banner saying it is a fictional system.
+</li><li>
+<strong>Navigation.</strong> The same menu on the home page, pricing and Registry: Coverage, Try it, For auditors, Registry, Status, Pricing, GitHub. On phones the menu wraps below the name instead of disappearing.
+</li><li>
+<strong>Readability.</strong>
+<ul><li>
+Muted text now has at least 4.5:1 contrast, and the accent colour used for text was darkened to match.
+</li><li>
+The home page, pricing, check registry and Registry pages follow the system's dark mode, as the other pages already did.
+</li></ul>
+</li></ul>
 <h2 id="0-24-0-2026-12-27">[0.24.0] — 2026-12-27<a class="anchor" href="#0-24-0-2026-12-27" aria-label="Link to this section">#</a></h2>
 <p><strong>An auditor's output for every standard.</strong> Validator 0.19.0. Protocol 0.5.1 and crosswalk 0.11.0 are unchanged. Every framework Baseline maps now has an output in the form its auditor or reviewer works from: ISO 27001, ISO 42001, ISO 9001 and SOC 2 already had one, and this release adds the rest.</p>
 <ul><li>

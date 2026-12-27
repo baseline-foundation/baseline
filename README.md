@@ -1,11 +1,13 @@
 # Baseline
 
-**Compliance by construction.** An open methodology and reference tooling for building
-software that is compliant with security standards from the moment it is architected —
-not assessed after the fact.
+**One run. Seven standards. Every answer cited.** Baseline is a free, open-source toolkit.
+It reads your code repository, works out which security and AI-governance requirements apply
+to you, checks what a script can check, asks a person the rest, and writes the record each
+auditor expects. It shows your evidence; it doesn't certify you.
 
-One control, mapped once against every applicable standard, generates its own
-audit-ready artifact as a byproduct of the build itself.
+**Status:** pre-1.0. The mappings are AI-drafted proposals, not yet reviewed by an
+independent, qualified assessor. There is one maintainer, and no outside adopter is on the
+current version yet. The record format may still change before 1.0.
 
 This repository is both the published site at <https://thebaselinefoundation.org> and
 the adoption kit. Everything here is free to use, fork and run. Nothing in it requires
@@ -85,9 +87,9 @@ it does not certify them.
 ## What is free, and what is not
 
 Free, forever, no account required: the Protocol, the crosswalk, the schemas, the check
-registry, the reference validator, and the **Attested** mark for systems that run it.
+registry, the reference validator, and the **Baseline Self-run** mark for systems that run it.
 
-Commercial, and what funds the Foundation: **Baseline Cloud** (execution and reporting
+Commercial and planned, not yet available, and meant to fund the Foundation: **Baseline Cloud** (execution and reporting
 from infrastructure the assessed organization does not control — the structural basis
 for an independence claim), **Partner Network** assessor sign-off where a standard
 legally requires a human opinion, and enterprise Registry services. Those buy

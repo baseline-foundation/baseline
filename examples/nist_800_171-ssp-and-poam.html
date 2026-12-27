@@ -7,9 +7,9 @@
 <title>Example: SP 800-171 SSP summary and POA&amp;M — Baseline</title>
 <link rel="canonical" href="https://thebaselinefoundation.org/examples/nist_800_171-ssp-and-poam.html">
 <link rel="alternate" type="text/markdown" href="/examples/nist_800_171-ssp-and-poam.md">
-<link rel="icon" href="/brand/baseline-verified-attested.svg" type="image/svg+xml">
+<link rel="icon" href="/brand/baseline-self-run.svg" type="image/svg+xml">
 <style>
-:root{--paper:#F7F4ED;--card:#FCFAF5;--ink:#161D2B;--soft:#3F4859;--mute:#6B7486;--accent:#9A6230;--rule:#DCD5C6;
+:root{--paper:#F7F4ED;--card:#FCFAF5;--ink:#161D2B;--soft:#3F4859;--mute:#5F6878;--accent:#9A6230;--rule:#DCD5C6;
 --code:#EFE9DC;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
 --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root{--paper:#12161F;--card:#1A2030;--ink:#ECE7DC;--soft:#CFC9BC;--mute:#9AA2B2;
@@ -38,6 +38,8 @@ blockquote{margin:1em 0;padding:.2em 1em;border-left:3px solid var(--accent);col
 th,td{border:1px solid var(--rule);padding:6px 9px;text-align:left;vertical-align:top}th{background:var(--card)}
 ul,ol{padding-left:1.4em}li{margin:.2em 0}hr{border:0;border-top:1px solid var(--rule);margin:2em 0}
 hr+h2{border-top:0;margin-top:0;padding-top:0}
+.fictional{margin:0 0 18px;padding:10px 14px;border:1px solid var(--rule);border-left:3px solid var(--accent);
+background:var(--card);font-family:var(--mono);font-size:13px;color:var(--soft)}
 .source{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
 @media (max-width:900px){.layout{grid-template-columns:1fr;gap:12px}nav.toc{position:static;max-height:none;
 border-right:0;border-bottom:1px solid var(--rule);padding:0 0 12px}}
@@ -49,6 +51,7 @@ a{color:#000}.anchor{display:none}h2{break-after:avoid}pre,table{break-inside:av
 <div class="layout">
 <nav class="toc" aria-label="Contents"><div class="eyebrow"><a href="/">Baseline</a></div><a class="l2" href="#access-control">Access Control</a><a class="l2" href="#awareness-and-training">Awareness and Training</a><a class="l2" href="#audit-and-accountability">Audit and Accountability</a><a class="l2" href="#configuration-management">Configuration Management</a><a class="l2" href="#identification-and-authentication">Identification and Authentication</a><a class="l2" href="#incident-response">Incident Response</a><a class="l2" href="#maintenance">Maintenance</a><a class="l2" href="#media-protection">Media Protection</a><a class="l2" href="#personnel-security">Personnel Security</a><a class="l2" href="#physical-protection">Physical Protection</a><a class="l2" href="#risk-assessment">Risk Assessment</a><a class="l2" href="#security-assessment-and-monitoring">Security Assessment and Monitoring</a><a class="l2" href="#system-and-communications-protection">System and Communications Protection</a><a class="l2" href="#system-and-information-integrity">System and Information Integrity</a><a class="l2" href="#planning">Planning</a><a class="l2" href="#system-and-services-acquisition">System and Services Acquisition</a><a class="l2" href="#supply-chain-risk-management">Supply Chain Risk Management</a><a class="l2" href="#plan-of-action-and-milestones">Plan of action and milestones</a></nav>
 <article>
+<p class="fictional">Example: a fictional system, acme-api. Its results show what the output looks like; they say nothing about any real organization.</p>
 <h1 id="sp-800-171-system-security-plan-summary-and-poa-m">SP 800-171 system security plan summary and POA&amp;M<a class="anchor" href="#sp-800-171-system-security-plan-summary-and-poa-m" aria-label="Link to this section">#</a></h1>
 <ul><li>
 <strong>Requirements:</strong> NIST SP 800-171 Rev. 3.
