@@ -127,6 +127,8 @@ BL-PT-01: collection, retention and disposal of personal information, P3.1, P4.2
 </li><li>
 <strong>Proposals, not reviewed mappings.</strong> An AI agent drafted these mappings, and they are published as proposals for review in <code>catalog/crosswalk-0.10.0-notes.md</code>.
 </li><li>
+<strong>Self-tests that compare dates stay inside one UTC day.</strong> Five gates work out "today" once and compare it with dates the validator writes. A run that crossed midnight UTC failed for no fault in the product, as this release's first CI run did. Each gate now waits until just after midnight if it starts within 30 minutes of it (<code>tools/selftest_clock.py</code>).
+</li><li>
 <strong>The Foundation's own record</strong> scopes out the four new controls. Its system processes nothing for others and holds no personal information.
 </li><li>
 <strong>A requirement the system's facts rule out now reads "Not applicable"</strong> in the record's per-standard results, with the reason, whatever its controls' results. A finding no longer lists it among what it affects; it keeps it under <code>affects_ruled_out</code>, and says so. The OSCAL assessment results assess no SP 800-53 objective the facts rule out, and report section 2.1 counts such requirements as Not applicable. Until now, a SOC 2 criterion outside a system's scope could show as an exception. Validator 0.17.0. The artifact schema documents the new <code>not_applicable_because</code> field. Self-test gate 22 checks this on the example record, including HIPAA paragraph names and the OSCAL results. The gate now has 65 cases.

@@ -23,6 +23,11 @@ import subprocess
 import sys
 import tempfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import selftest_clock  # noqa: E402
+
+selftest_clock.steady_day()
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Mixes letters and digits, as a real key does: the scanner ignores "sk-aaaa…", which
 # reads as a word, not a key.

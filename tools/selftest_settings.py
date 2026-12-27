@@ -23,6 +23,11 @@ import subprocess
 import sys
 import tempfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import selftest_clock  # noqa: E402
+
+selftest_clock.steady_day()
+
 HOME = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def _scripts():
     """Each settings control and its wrapper, read from the checks that run one."""
