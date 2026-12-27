@@ -3,6 +3,35 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.25.0] — 2026-12-27
+
+**Results that were hidden or faked are fixed.** Validator 0.20.0, discovery 0.2.0. Protocol 0.5.2 and crosswalk 0.11.0 are unchanged. Every item comes from the independent review of 0.24.0, and each one was reproduced before it was fixed.
+
+- **Every open finding reaches every output.** A finding reached a standard only through its control's mappings, so 23 of the example's 33 open findings were missing from the SOC 2 matrix: the open admin interface, malware and remote access among them. The SOC 2, HIPAA and NIST outputs now list them in a table and a sheet of their own, "Other open findings". A finding that bears on a standard only through a requirement the record rules out is not listed there.
+- **Four check scripts no longer pass falsely:**
+  - *Encryption at rest* judges each datastore by its own declaration. One encrypted bucket in a file no longer vouches for an unencrypted database beside it. Stores the provider always encrypts (DynamoDB, Cloud SQL, Azure Storage, and S3 since 2023) are named as encrypted by default. A volume whose encryption is set by its storage class is inconclusive.
+  - *Least functionality* reads each world-open rule with its own ports. A trailing comment no longer hides one, and public HTTP and HTTPS (ports 80 and 443) no longer fail.
+  - *Audit logging* needs the actor, action and time fields in one file. It no longer counts CHANGELOG, catalog or blog files as logging configuration.
+  - *Authorization* counts a YAML or JSON file under policies/ only when it is in a policy engine's own format (Cerbos, Cedar, Casbin), not because of the folder's name.
+
+  Reading resources one at a time is done by a new helper, `tools/checks/infra_scan.py`.
+- **Two detection fixes.**
+  - *Data provenance* reads words in file names, so `constraints.txt` is no longer a training artefact.
+  - *AI detection.* The AI checks now take their library list from discovery's catalog, so the two can no longer disagree; ollama and google-genai, for example, are now seen by both. Model files (.onnx, .gguf, .safetensors, .pt and others) are detected, including large ones by name. A pickle or joblib file is a sign, so the question is still asked.
+- **HIPAA:**
+  - A failed addressable specification now pulls its standard down. A recorded acceptance of an addressable specification is the documented decision 164.306(d)(3) asks for, so it does not.
+  - A standard or required specification cannot be accepted as a risk, so an accepted deviation on one now reads as not implemented (164.306(d)(2)).
+- **ISO 27001 and ISO 42001 clauses.** A clause that a Baseline control answers now also carries the register's problems with the documents it names, such as a stale approval. With no document for it in the register, it is not Met.
+- **Discovery:**
+  - An answer of no beside signs that the fact may be true is now marked, in the record and in the report, and the signs are kept. A patients table with medical record or diagnosis columns is now a sign of health information.
+  - `discovery_exclude` that hides the system's own source code is reported.
+- **AI RMF titles.** The NIST AI RMF profile now shows a short title for each of the 72 subcategories, paraphrased from the AI RMF 1.0 core.
+- **Self-tests:**
+  - Gate 13 adds seven cases, one for each false pass or false fail.
+  - Gate 19 adds the new signs and warnings (161 cases, 27 mutations).
+  - Gate 22 checks the other open findings and the HIPAA rules (100 cases, 92 mutations).
+  - Gate 23 checks the clause rules (82 cases, 21 mutations).
+
 ## [0.24.1] — 2026-12-27
 
 **The site says what Baseline is, and what it is not yet.** Protocol 0.5.2 (an editorial change to §8: the self-run mark's name). Crosswalk 0.11.0 and validator 0.19.0 are unchanged. The wording follows an independent review of the site, and the maintainer approved it.

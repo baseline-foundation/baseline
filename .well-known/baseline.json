@@ -2,7 +2,7 @@
   "$comment": "Machine-readable entry point for the Baseline methodology. Stable path; fetch this first.",
   "organization": "Baseline Foundation",
   "site": "https://thebaselinefoundation.org",
-  "release": "0.24.1",
+  "release": "0.25.0",
   "protocol_version": "0.5.2",
   "crosswalk_version": "0.11.0",
   "crosswalk_status": "seed",
@@ -92,7 +92,7 @@
     "ISO/IEC 42001:2023 (AI management)",
     "NIST AI RMF 1.0"
   ],
-  "validator_version": "0.19.0",
+  "validator_version": "0.20.0",
   "oscal": {
     "version": "1.2.3",
     "documents": [

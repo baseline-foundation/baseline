@@ -7648,291 +7648,291 @@
    "requirements": [
     {
      "id": "GOVERN 1.1",
-     "title": ""
+     "title": "Legal and regulatory requirements for AI are understood, managed and documented"
     },
     {
      "id": "GOVERN 1.2",
-     "title": ""
+     "title": "Trustworthy AI characteristics are built into policies and practices"
     },
     {
      "id": "GOVERN 1.3",
-     "title": ""
+     "title": "The level of risk management is set by the organization's risk tolerance"
     },
     {
      "id": "GOVERN 1.4",
-     "title": ""
+     "title": "The risk management process is set by transparent policies and controls"
     },
     {
      "id": "GOVERN 1.5",
-     "title": ""
+     "title": "Ongoing monitoring and periodic review are planned, with roles and frequency"
     },
     {
      "id": "GOVERN 1.6",
-     "title": ""
+     "title": "An inventory of AI systems is kept, resourced by risk priority"
     },
     {
      "id": "GOVERN 1.7",
-     "title": ""
+     "title": "AI systems are decommissioned safely"
     },
     {
      "id": "GOVERN 2.1",
-     "title": ""
+     "title": "Roles, responsibilities and reporting lines for AI risk are documented"
     },
     {
      "id": "GOVERN 2.2",
-     "title": ""
+     "title": "Personnel and partners are trained in AI risk management"
     },
     {
      "id": "GOVERN 2.3",
-     "title": ""
+     "title": "Executive leadership takes responsibility for AI risk decisions"
     },
     {
      "id": "GOVERN 3.1",
-     "title": ""
+     "title": "Diverse teams inform AI risk decisions across the lifecycle"
     },
     {
      "id": "GOVERN 3.2",
-     "title": ""
+     "title": "Roles for human-AI configurations and oversight are defined"
     },
     {
      "id": "GOVERN 4.1",
-     "title": ""
+     "title": "A critical-thinking, safety-first culture is fostered"
     },
     {
      "id": "GOVERN 4.2",
-     "title": ""
+     "title": "AI risks and impacts are documented and communicated"
     },
     {
      "id": "GOVERN 4.3",
-     "title": ""
+     "title": "Practices exist for AI testing, incident identification and information sharing"
     },
     {
      "id": "GOVERN 5.1",
-     "title": ""
+     "title": "External feedback on AI impacts is collected and acted on"
     },
     {
      "id": "GOVERN 5.2",
-     "title": ""
+     "title": "Adjudicated feedback is regularly incorporated into system design"
     },
     {
      "id": "GOVERN 6.1",
-     "title": ""
+     "title": "Third-party AI risks, including intellectual property, are addressed"
     },
     {
      "id": "GOVERN 6.2",
-     "title": ""
+     "title": "Contingency processes cover failures in high-risk third-party data or AI"
     },
     {
      "id": "MAP 1.1",
-     "title": ""
+     "title": "Intended purposes, uses, laws, expectations and settings are documented"
     },
     {
      "id": "MAP 1.2",
-     "title": ""
+     "title": "Those who establish context are diverse and interdisciplinary"
     },
     {
      "id": "MAP 1.3",
-     "title": ""
+     "title": "The organization's mission and goals for AI are documented"
     },
     {
      "id": "MAP 1.4",
-     "title": ""
+     "title": "The business value or use context is defined"
     },
     {
      "id": "MAP 1.5",
-     "title": ""
+     "title": "Organizational risk tolerances are determined and documented"
     },
     {
      "id": "MAP 1.6",
-     "title": ""
+     "title": "System requirements are elicited, with sociotechnical implications considered"
     },
     {
      "id": "MAP 2.1",
-     "title": ""
+     "title": "The tasks and methods the AI system supports are defined"
     },
     {
      "id": "MAP 2.2",
-     "title": ""
+     "title": "Knowledge limits and human use and oversight of outputs are documented"
     },
     {
      "id": "MAP 2.3",
-     "title": ""
+     "title": "Scientific integrity and TEVV considerations are identified and documented"
     },
     {
      "id": "MAP 3.1",
-     "title": ""
+     "title": "Potential benefits of the intended functionality are documented"
     },
     {
      "id": "MAP 3.2",
-     "title": ""
+     "title": "Potential costs, including from errors, are documented"
     },
     {
      "id": "MAP 3.3",
-     "title": ""
+     "title": "The targeted application scope is specified and documented"
     },
     {
      "id": "MAP 3.4",
-     "title": ""
+     "title": "Operator and practitioner proficiency is defined and assessed"
     },
     {
      "id": "MAP 3.5",
-     "title": ""
+     "title": "Human oversight processes are defined, assessed and documented"
     },
     {
      "id": "MAP 4.1",
-     "title": ""
+     "title": "Legal and technology risks of components, including third parties, are mapped"
     },
     {
      "id": "MAP 4.2",
-     "title": ""
+     "title": "Internal risk controls for components are identified and documented"
     },
     {
      "id": "MAP 5.1",
-     "title": ""
+     "title": "The likelihood and magnitude of each impact are identified and documented"
     },
     {
      "id": "MAP 5.2",
-     "title": ""
+     "title": "Engagement with AI actors and handling of their feedback are documented"
     },
     {
      "id": "MEASURE 1.1",
-     "title": ""
+     "title": "Metrics are chosen for the most significant risks; unmeasured risks are documented"
     },
     {
      "id": "MEASURE 1.2",
-     "title": ""
+     "title": "Metrics and controls are regularly reassessed"
     },
     {
      "id": "MEASURE 1.3",
-     "title": ""
+     "title": "Independent assessors and domain experts take part in assessments"
     },
     {
      "id": "MEASURE 2.1",
-     "title": ""
+     "title": "Test sets, metrics and TEVV tools are documented"
     },
     {
      "id": "MEASURE 2.2",
-     "title": ""
+     "title": "Human-subject evaluations meet protection requirements and are representative"
     },
     {
      "id": "MEASURE 2.3",
-     "title": ""
+     "title": "Performance is measured in conditions like deployment"
     },
     {
      "id": "MEASURE 2.4",
-     "title": ""
+     "title": "The system and its components are monitored in production"
     },
     {
      "id": "MEASURE 2.5",
-     "title": ""
+     "title": "Validity and reliability are shown, and limits of generalization documented"
     },
     {
      "id": "MEASURE 2.6",
-     "title": ""
+     "title": "Safety is evaluated regularly, and the system fails safely"
     },
     {
      "id": "MEASURE 2.7",
-     "title": ""
+     "title": "Security and resilience are evaluated and documented"
     },
     {
      "id": "MEASURE 2.8",
-     "title": ""
+     "title": "Transparency and accountability risks are examined and documented"
     },
     {
      "id": "MEASURE 2.9",
-     "title": ""
+     "title": "The model is explained and validated, and outputs interpreted in context"
     },
     {
      "id": "MEASURE 2.10",
-     "title": ""
+     "title": "Privacy risk is examined and documented"
     },
     {
      "id": "MEASURE 2.11",
-     "title": ""
+     "title": "Fairness and bias are evaluated and documented"
     },
     {
      "id": "MEASURE 2.12",
-     "title": ""
+     "title": "Environmental impact and sustainability are assessed and documented"
     },
     {
      "id": "MEASURE 2.13",
-     "title": ""
+     "title": "The effectiveness of TEVV metrics and processes is evaluated"
     },
     {
      "id": "MEASURE 3.1",
-     "title": ""
+     "title": "Existing, unanticipated and emergent risks are tracked after deployment"
     },
     {
      "id": "MEASURE 3.2",
-     "title": ""
+     "title": "Risk tracking is considered where risks are hard to measure"
     },
     {
      "id": "MEASURE 3.3",
-     "title": ""
+     "title": "Users and affected communities can report problems and appeal outcomes"
     },
     {
      "id": "MEASURE 4.1",
-     "title": ""
+     "title": "Measurement is connected to deployment context, with experts and users"
     },
     {
      "id": "MEASURE 4.2",
-     "title": ""
+     "title": "Trustworthiness results are validated against deployment context"
     },
     {
      "id": "MEASURE 4.3",
-     "title": ""
+     "title": "Performance changes from consultation and field data are documented"
     },
     {
      "id": "MANAGE 1.1",
-     "title": ""
+     "title": "Whether the system meets its purpose, and should proceed, is decided"
     },
     {
      "id": "MANAGE 1.2",
-     "title": ""
+     "title": "Treatment of documented risks is prioritized"
     },
     {
      "id": "MANAGE 1.3",
-     "title": ""
+     "title": "Responses to high-priority risks are planned and documented"
     },
     {
      "id": "MANAGE 1.4",
-     "title": ""
+     "title": "Negative residual risks are documented for acquirers and end users"
     },
     {
      "id": "MANAGE 2.1",
-     "title": ""
+     "title": "Resources and non-AI alternatives are considered when reducing impacts"
     },
     {
      "id": "MANAGE 2.2",
-     "title": ""
+     "title": "Mechanisms sustain the value of deployed systems"
     },
     {
      "id": "MANAGE 2.3",
-     "title": ""
+     "title": "Procedures respond to and recover from previously unknown risks"
     },
     {
      "id": "MANAGE 2.4",
-     "title": ""
+     "title": "Systems acting outside intended use can be superseded, disengaged or deactivated"
     },
     {
      "id": "MANAGE 3.1",
-     "title": ""
+     "title": "Third-party risks and benefits are monitored and controls documented"
     },
     {
      "id": "MANAGE 3.2",
-     "title": ""
+     "title": "Pre-trained models are monitored as part of maintenance"
     },
     {
      "id": "MANAGE 4.1",
-     "title": ""
+     "title": "Post-deployment monitoring covers input, appeals, incidents and change"
     },
     {
      "id": "MANAGE 4.2",
-     "title": ""
+     "title": "Continual improvement is built into updates"
     },
     {
      "id": "MANAGE 4.3",
-     "title": ""
+     "title": "Incidents and errors are communicated and their recovery documented"
     }
    ],
    "listed": 72

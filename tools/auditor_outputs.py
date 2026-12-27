@@ -513,6 +513,13 @@ def clause_rows(artifact: dict, standard: str = "iso_27001", register: dict | No
                 gaps += register_gaps
                 if result == "Met":
                     result = "Partial"
+            # A management-system clause asks for documented information the organization keeps. A Baseline
+            # control can evidence part of it, but without a document for it in the register it is not Met.
+            if not mine and c["kinds"]:
+                gaps.append("no document for it (" + ", ".join(c["kinds"]) + ") is listed in the register for the "
+                            + system + " management system")
+                if result == "Met":
+                    result = "Partial"
             if c.get("needs_soa_resolved") and result == "Met" and undecided:
                 result = "Partial"
                 gaps.append(f"{undecided} Annex A control(s) in the Statement of Applicability wait on a decision.")

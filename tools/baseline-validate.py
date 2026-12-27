@@ -41,7 +41,7 @@ import shutil
 import subprocess
 import sys
 
-VALIDATOR_VERSION = "0.19.0"
+VALIDATOR_VERSION = "0.20.0"
 OSCAL_TARGET = "1.2.3"
 
 # worst-wins ordering for check results

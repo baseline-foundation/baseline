@@ -243,6 +243,9 @@ sc_stale["items"][-1]["approved_on"] = "2020-01-01"
 _ok43, _st43 = rows(sc_ok, art_sat, "iso_27001")["4.3"], rows(sc_stale, art_sat, "iso_27001")["4.3"]
 ok("an ISO 27001 clause its control answers is not Met while the register's document for it is stale",
    _ok43["result"] == "Met" and _st43["result"] == "Partial" and "SC:" in _st43["gap"], f"{_ok43['result']} / {_st43}")
+_none43 = rows({"items": []}, art_sat, "iso_27001")["4.3"]
+ok("an ISO 27001 clause its control answers is not Met with no document for it in the register",
+   _none43["result"] == "Partial" and "no document for it" in _none43["gap"], str(_none43))
 dep = json.loads(json.dumps(GOOD))
 dep["items"].append(item("AU", "internal-audit", "qms/audit.md", auditor_independent=False))
 ok("an internal audit by someone not independent of the work is not Met", rows(dep)["9.2.2"]["result"] == "Partial")
@@ -434,6 +437,7 @@ def broken(mod) -> bool:
                 or rows(stale, mod=mod)["6.2"]["result"] == "Met" or rows(aiap, mod=mod)["6.2"]["result"] == "Met"
                 or rows(dep, mod=mod)["9.2.2"]["result"] == "Met"
                 or rows(sc_stale, art_sat, "iso_27001", mod=mod)["4.3"]["result"] == "Met"
+                or rows({"items": []}, art_sat, "iso_27001", mod=mod)["4.3"]["result"] == "Met"
                 or rows(na, mod=mod)["9.3.2"]["result"] == "Not applicable"
                 or rows(GOOD, passing, mod=mod)["8.5.6"]["result"] != "Missing"
                 or rows(chg, failing, mod=mod)["8.5.6"]["result"] != "Partial"
@@ -454,6 +458,7 @@ def broken(mod) -> bool:
 
 
 MUTATIONS = [
+    ("a clause a control answers needs no document", '            if not mine and c["kinds"]:', '            if False:'),
     ("a clause a control answers ignores the register", '            if register_gaps:\n                gaps += register_gaps',
      '            if False:\n                gaps += register_gaps'),
     ("a clause needing a person is Met without one", '                if c["needs_a_person"] and result == "Met":',
