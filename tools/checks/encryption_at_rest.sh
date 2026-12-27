@@ -7,7 +7,7 @@ iac=$(git -c core.quotePath=false ls-files | grep -E '(\.tf$|\.ya?ml$|\.json$)' 
 iac=$(baseline_drop_toolkit_copies "$iac")
 [ -z "$iac" ] && { echo "INCONCLUSIVE: no tracked infrastructure declarations"; exit 2; }
 
-stores=$(baseline_search "$iac" -rIlEi '(aws_db_instance|aws_rds_cluster|aws_s3_bucket|aws_ebs_volume|aws_dynamodb_table|google_sql_database_instance|azurerm_storage_account|persistentvolumeclaim)') \
+stores=$(baseline_search "$iac" -rIlEi '(aws_db_instance|aws_rds_cluster|aws_s3_bucket|aws_ebs_volume|aws_efs_file_system|aws_elasticache_replication_group|aws_redshift_cluster|aws_docdb_cluster|aws_dynamodb_table|google_sql_database_instance|azurerm_storage_account|persistentvolumeclaim|AWS::RDS::DB(Instance|Cluster)|AWS::EC2::Volume|AWS::EFS::FileSystem|AWS::ElastiCache::ReplicationGroup|AWS::Redshift::Cluster|AWS::DocDB::DBCluster|AWS::S3::Bucket|AWS::DynamoDB::Table)') \
   || baseline_search_failed
 if [ -z "$stores" ]; then
   echo "INCONCLUSIVE: no datastore or bucket is declared in the tracked infrastructure."

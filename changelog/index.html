@@ -54,56 +54,75 @@ a{color:#000}.anchor{display:none}h2{break-after:avoid}pre,table{break-inside:av
 <h1 id="changelog">Changelog<a class="anchor" href="#changelog" aria-label="Link to this section">#</a></h1>
 <p>All notable changes to the Baseline Protocol, crosswalk and reference tooling. Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.</p>
 <h2 id="0-25-0-2026-12-27">[0.25.0] — 2026-12-27<a class="anchor" href="#0-25-0-2026-12-27" aria-label="Link to this section">#</a></h2>
-<p><strong>Results that were hidden or faked are fixed.</strong> Validator 0.20.0, discovery 0.2.0. Protocol 0.5.2 and crosswalk 0.11.0 are unchanged. Every item comes from the independent review of 0.24.0, and each one was reproduced before it was fixed.</p>
+<p><strong>Results that were hidden or faked are fixed.</strong> Validator 0.20.0, discovery 0.2.0. Protocol 0.5.2 and crosswalk 0.11.0 are unchanged. Every item comes from the independent review of 0.24.0. Each was reproduced before it was fixed, and a second review of the fixes found more, which are fixed here too.</p>
 <ul><li>
-<strong>Every open finding reaches every output.</strong> A finding reached a standard only through its control's mappings, so 23 of the example's 33 open findings were missing from the SOC 2 matrix: the open admin interface, malware and remote access among them. The SOC 2, HIPAA and NIST outputs now list them in a table and a sheet of their own, "Other open findings". A finding that bears on a standard only through a requirement the record rules out is not listed there.
+<strong>Every open finding reaches the SOC 2, HIPAA and NIST outputs.</strong> A finding reached a standard only through its control's mappings, so 23 of the example's 33 open findings were missing from the SOC 2 matrix: the open admin interface, malware and remote access among them. A finding whose control maps nothing in the standard, or only requirements the record rules out, is now listed in a table and a sheet of its own, "Other open findings". (The ISO 27001 and ISO 42001 risk treatment plans already listed every finding.)
 </li><li>
-<strong>Four check scripts no longer pass falsely:</strong>
+<strong>Four check scripts no longer pass falsely.</strong> Each now reads one resource at a time, with comments, tag maps and non-resource blocks set aside, through a new helper, <code>tools/checks/infra_scan.py</code>.
 <ul><li>
-<em>Encryption at rest</em> judges each datastore by its own declaration. One encrypted bucket in a file no longer vouches for an unencrypted database beside it. Stores the provider always encrypts (DynamoDB, Cloud SQL, Azure Storage, and S3 since 2023) are named as encrypted by default. A volume whose encryption is set by its storage class is inconclusive.
+<em>Encryption at rest</em> judges each datastore by its own declaration:
+<ul><li>
+Another resource's KMS key, a longer attribute such as <code>performance_insights_kms_key_id</code>, a tag, a comment and an output block no longer count.
 </li><li>
-<em>Least functionality</em> reads each world-open rule with its own ports. A trailing comment no longer hides one, and public HTTP and HTTPS (ports 80 and 443) no longer fail.
+CloudFormation is read by its structure, so Properties written before Type belong to the right resource. EFS, ElastiCache, Redshift and DocumentDB are now read.
 </li><li>
-<em>Audit logging</em> needs the actor, action and time fields in one file. It no longer counts CHANGELOG, catalog or blog files as logging configuration.
+Encryption set by a variable or reference is inconclusive.
 </li><li>
-<em>Authorization</em> counts a YAML or JSON file under policies/ only when it is in a policy engine's own format (Cerbos, Cedar, Casbin), not because of the folder's name.
-<p>Reading resources one at a time is done by a new helper, <code>tools/checks/infra_scan.py</code>.</p>
+Stores the provider always encrypts (DynamoDB, Cloud SQL, Azure Storage, and S3 since 2023) are named as encrypted by default.
 </li></ul>
 </li><li>
-<strong>Two detection fixes.</strong>
+<em>Least functionality</em> reads each world-open rule with its own ports:
+<ul><li>
+A trailing comment no longer hides one.
+</li><li>
+Only single ports 80 and 443 count as public web. A range such as 80–443, every protocol, or ports set by a variable or loop all fail.
+</li><li>
+Outbound rules are recognized in their common forms: egress blocks, <code>type = "egress"</code> rules, egress-rule resources, CloudFormation and Kubernetes egress, and GCP <code>direction = "EGRESS"</code>.
+</li><li>
+Azure rules open to <code>*</code> or <code>Internet</code> are read.
+</li></ul>
+</li><li>
+<em>Audit logging</em> needs an actor, an action and a time in one file, outside comments, in any letter case. It reads logger and logging code too. It no longer counts CHANGELOG, catalog or blog files, or prose documentation.
+</li><li>
+<em>Authorization</em> counts a configuration file only when it is written in a policy engine's own format: a Cerbos policy, Cedar's JSON form or a Casbin model. A keyword in a comment, a folder called policies and repository settings under <code>.github/</code> no longer count.
+</li></ul>
+</li><li>
+<strong>Detection.</strong>
 <ul><li>
 <em>Data provenance</em> reads words in file names, so <code>constraints.txt</code> is no longer a training artefact.
 </li><li>
-<em>AI detection.</em> The AI checks now take their library list from discovery's catalog, so the two can no longer disagree; ollama and google-genai, for example, are now seen by both. Model files (.onnx, .gguf, .safetensors, .pt and others) are detected, including large ones by name. A pickle or joblib file is a sign, so the question is still asked.
+When the validator runs them, the <em>AI checks</em> read discovery's own answer, so the two cannot disagree. Run on their own, they search for the names discovery detects, less a few that are also ordinary words.
+</li><li>
+Model files (.onnx, .gguf, .safetensors, .pth, .tflite, .mlmodel, .keras) are detected, large ones by name. A .pt, pickle or joblib file is a sign, so the question is still asked.
 </li></ul>
 </li><li>
 <strong>HIPAA:</strong>
 <ul><li>
-A failed addressable specification now pulls its standard down. A recorded acceptance of an addressable specification is the documented decision 164.306(d)(3) asks for, so it does not.
+A failed addressable specification now pulls its standard down. A recorded acceptance of an addressable specification is the documented decision 164.306(d)(3) asks for, so it does not. The record cannot show the equivalent measure (d)(3) also asks for; the accountable person records that.
 </li><li>
-A standard or required specification cannot be accepted as a risk, so an accepted deviation on one now reads as not implemented (164.306(d)(2)).
+A standard or required specification cannot be accepted as a risk, so an accepted deviation on one reads as not implemented (164.306(d)(2)).
 </li></ul>
 </li><li>
 <strong>ISO 27001 and ISO 42001 clauses.</strong> A clause that a Baseline control answers now also carries the register's problems with the documents it names, such as a stale approval. With no document for it in the register, it is not Met.
 </li><li>
 <strong>Discovery:</strong>
 <ul><li>
-An answer of no beside signs that the fact may be true is now marked, in the record and in the report, and the signs are kept. A patients table with medical record or diagnosis columns is now a sign of health information.
+An answer of no beside signs that the fact may be true is now marked in the record and the report, which cite the signs. A table named patients, and medical record, diagnosis or ICD-10 columns, are now signs of health information.
 </li><li>
-<code>discovery_exclude</code> that hides the system's own source code is reported.
+A <code>discovery_exclude</code> entry that hides the system's own source code is reported. <code>output_paths</code> is not.
 </li></ul>
 </li><li>
 <strong>AI RMF titles.</strong> The NIST AI RMF profile now shows a short title for each of the 72 subcategories, paraphrased from the AI RMF 1.0 core.
 </li><li>
 <strong>Self-tests:</strong>
 <ul><li>
-Gate 13 adds seven cases, one for each false pass or false fail.
+Gate 13 has 32 cases, one for each false pass or false fail found.
 </li><li>
-Gate 19 adds the new signs and warnings (161 cases, 27 mutations).
+Gate 19 adds the new signs and warnings: 164 cases, 27 mutations.
 </li><li>
-Gate 22 checks the other open findings and the HIPAA rules (101 cases, 92 mutations).
+Gate 22 checks the other open findings and the HIPAA rules: 101 cases, 92 mutations.
 </li><li>
-Gate 23 checks the clause rules (82 cases, 21 mutations).
+Gate 23 checks the clause rules: 82 cases, 21 mutations.
 </li></ul>
 </li></ul>
 <h2 id="0-24-1-2026-12-27">[0.24.1] — 2026-12-27<a class="anchor" href="#0-24-1-2026-12-27" aria-label="Link to this section">#</a></h2>

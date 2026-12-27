@@ -153,14 +153,13 @@ def treatment_rows(artifact: dict, std: str) -> list[dict]:
 
 
 def other_rows(artifact: dict, std: str, applies: bool) -> list[dict]:
-    """The record's open findings that no requirement of std carries: their Baseline control maps to nothing in
-    std, so no row of its output names them. They are still open weaknesses of the same system, so an auditor of
-    std sees them too, in their own table. A finding that bears on std only through a requirement the record rules
-    out is not listed. Nothing is listed when std does not apply to the system at all."""
+    """The record's open findings that no requirement row of std carries: their Baseline control maps to nothing
+    in std, or only to requirements the record rules out. They are still open weaknesses of the same system, so an
+    auditor of std sees them too, in their own table. Nothing is listed when std does not apply at all."""
     if not applies:
         return []
     return [p for p, f in zip(treatment_rows(artifact, std), artifact.get("findings", []))
-            if not (f.get("affects") or {}).get(std) and not (f.get("affects_ruled_out") or {}).get(std)]
+            if not (f.get("affects") or {}).get(std)]
 
 
 OTHER_HEAD = ["Finding", "Baseline control", "Not met", "Severity", "Owner", "Opened", "Due", "State"]

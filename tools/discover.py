@@ -669,7 +669,10 @@ def discover(target: str, scope: dict | None = None, catalog: dict | None = None
     # what discovery would otherwise see, so the record says what was left out.
     code_fact = next((f for f in catalog["facts"] if f["id"] == "code.present"), {})
     code_patterns = [p for d in code_fact.get("detect") or [] if d.get("kind") == "path" for p in d["patterns"]]
-    hidden = [p for p in files.excluded_paths if path_matches(p, code_patterns)]
+    asked = [e.strip("/") for e in (scope.get("discovery_exclude") or []) if isinstance(e, str)] \
+        if isinstance(scope.get("discovery_exclude"), list) else []
+    hidden = [p for p in files.excluded_paths if path_matches(p, code_patterns)
+              and any(p == e or p.startswith(e + "/") or glob_match(e, p) for e in asked)]
     if hidden:
         problems.append(f"discovery_exclude leaves out {len(hidden)} source file(s), for example "
                         f"{', '.join(hidden[:3])}: discovery cannot see what they use, so facts they would "

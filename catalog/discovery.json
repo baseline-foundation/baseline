@@ -646,7 +646,6 @@
             "**/*.onnx",
             "**/*.gguf",
             "**/*.safetensors",
-            "**/*.pt",
             "**/*.pth",
             "**/*.tflite",
             "**/*.mlmodel",
@@ -675,7 +674,8 @@
             "**/*.joblib",
             "**/*.pkl",
             "**/*.pickle",
-            "**/*.h5"
+            "**/*.h5",
+            "**/*.pt"
           ]
         }
       ]
@@ -843,7 +843,7 @@
             "**/models.py",
             "**/db/migrate/*.rb"
           ],
-          "regex": "(?i)\\b(patients?|medical_record_number|mrn|diagnos[ei]s|icd_?10|prescriptions?)\\b"
+          "regex": "(?i)(create\\s+table\\s+[\"'`]?(?:\\w+\\.)?patients?\\b|\\b(?:medical_record_number|mrn|diagnos[ei]s|icd_?10_?codes?)\\b\\s*[\"'`]?\\s*(?:text|varchar|char|int|integer|string|bigint|uuid|jsonb?|date|[,)]|=|:))"
         }
       ]
     },

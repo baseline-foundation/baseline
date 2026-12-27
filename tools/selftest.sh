@@ -633,7 +633,9 @@ REGISTRY = {"ml config/model-registry.json": json.dumps({"models": [{
 INCON = "INCONCLUSIVE"
 # (check script, files, exit when grep works, exit with failing grep, text that run must show)
 cases = [
-    ("audit_logging_configured", {"logging/audit config.yaml": "fields: [actor, action, timestamp]\n"}, 0, 2, INCON),
+    # Audit logging reads its files itself (tools/checks/infra_scan.py), not through grep, so a failing grep
+    # leaves its answer unchanged; a file it cannot read is inconclusive there.
+    ("audit_logging_configured", {"logging/audit config.yaml": "fields: [actor, action, timestamp]\n"}, 0, 0, "PASS"),
     ("authorization_enforced", {"policies/auth z.rego": "package authz\ndeny[msg] { true }\n"}, 0, 0, "could not be listed"),
     ("dependency_scan", {"site/index page.html": "<p>no third-party code</p>\n"}, 0, 2, INCON),
     ("encryption_at_rest", {"infra/main store.tf": 'resource "aws_s3_bucket" "b" {}\nsse_algorithm = "aws:kms"\n'}, 0, 2, INCON),
@@ -643,7 +645,7 @@ cases = [
     ("model_registry_versioned", AI_APP, 1, 2, INCON),
     ("model_registry_versioned", {**AI_APP, **REGISTRY}, 0, 2, INCON),
     ("prompts_version_controlled", AI_APP, 1, 2, INCON),
-    ("audit_logging_configured", {"logging/café audit.yaml": "fields: [actor, action, timestamp]\n"}, 0, 2, INCON),
+    ("audit_logging_configured", {"logging/café audit.yaml": "fields: [actor, action, timestamp]\n"}, 0, 0, "PASS"),
     # 0.25.0: false passes the independent review reproduced, each now decided correctly.
     ("encryption_at_rest", {"infra/a b.tf": 'resource "aws_s3_bucket" "logs" {\n  kms_key_id = "k"\n}\n'
                             'resource "aws_db_instance" "patients" {\n  engine = "postgres"\n}\n'}, 1, 2, INCON),
@@ -652,9 +654,40 @@ cases = [
     ("least_functionality", {"infra/w eb.tf": 'resource "aws_security_group" "w" {\n  ingress {\n    from_port = 443\n'
                              '    to_port = 443\n    cidr_blocks = ["0.0.0.0/0"]\n  }\n}\n'}, 0, 2, INCON),
     ("audit_logging_configured", {"CHANGELOG.md": "actor action timestamp\n"}, 1, 1, "no logging or audit configuration"),
-    ("audit_logging_configured", {"logging/a.yaml": "actor: x\n", "logging/b.yaml": "action at timestamp\n"}, 1, 2, INCON),
+    ("audit_logging_configured", {"logging/a.yaml": "actor: x\n", "logging/b.yaml": "action at timestamp\n"}, 1, 1,
+     "not all evidenced"),
     ("authorization_enforced", {"policies/settings.yaml": "name: x\nrules: []\n"}, 2, 2, INCON),
     ("data_provenance_recorded", {"constraints.txt": "x<2\n"}, 2, 2, INCON),
+    # 0.25.0, after its own review: the cases that still fooled the first fixes.
+    ("encryption_at_rest", {"infra/s3 enc.tf": 'resource "aws_s3_bucket" "b" {\n  bucket = "b"\n}\n'
+                            'resource "aws_s3_bucket_server_side_encryption_configuration" "e" {\n  bucket = aws_s3_bucket.b.id\n}\n'
+                            'resource "aws_db_instance" "d" {\n  storage_encrypted = true\n}\n'}, 0, 2, INCON),
+    ("encryption_at_rest", {"infra/pi kms.tf": 'resource "aws_db_instance" "d" {\n  performance_insights_kms_key_id = "k"\n'
+                            '  /* storage_encrypted = true */\n  tags = { encrypted = "true" }\n}\noutput "kms_key_id" { value = "x" }\n'},
+     1, 2, INCON),
+    ("encryption_at_rest", {"cloudformation/t pl.yaml": "Resources:\n  Db:\n    Properties:\n      Engine: postgres\n"
+                            "    Type: AWS::RDS::DBInstance\n  Db2:\n    Properties:\n      StorageEncrypted: true\n"
+                            "    Type: AWS::RDS::DBInstance\n"}, 1, 2, INCON),
+    ("encryption_at_rest", {"k8s/p vc.yaml": "apiVersion: v1\nkind: PersistentVolumeClaim\nmetadata: {name: x}\n"}, 2, 2, INCON),
+    ("least_functionality", {"infra/e gress.tf": 'resource "aws_security_group_rule" "o" {\n  type = "egress"\n'
+                             '  from_port = 0\n  to_port = 0\n  protocol = "-1"\n  cidr_blocks = ["0.0.0.0/0"]\n}\n'}, 0, 2, INCON),
+    ("least_functionality", {"infra/r ange.tf": 'resource "aws_security_group" "s" {\n  ingress {\n    from_port = 80\n'
+                             '    to_port = 443\n    protocol = "tcp"\n    cidr_blocks = ["0.0.0.0/0"]\n  }\n}\n'}, 1, 2, INCON),
+    ("least_functionality", {"infra/d yn.tf": 'resource "aws_security_group" "s" {\n  ingress {\n    from_port = 443\n'
+                             '    to_port = 443\n    cidr_blocks = ["0.0.0.0/0"]\n  }\n  dynamic "ingress" {\n    for_each = [22]\n'
+                             '    content {\n      cidr_blocks = ["0.0.0.0/0"]\n    }\n  }\n}\n'}, 1, 2, INCON),
+    ("least_functionality", {"infra/v6.tf": 'resource "aws_security_group" "s" {\n  ingress {\n    from_port = 22\n'
+                             '    to_port = 22\n    ipv6_cidr_blocks = ["::/0"] # ssh\n  }\n}\n'}, 1, 2, INCON),
+    ("audit_logging_configured", {"pkg/audit.go": "type Event struct { Actor string; Action string; Time time.Time }\n"}, 0, 0,
+     "PASS"),
+    ("audit_logging_configured", {"docs/logs/READ ME.md": "We do not log the actor, action or time.\n"}, 1, 1,
+     "no logging or audit configuration"),
+    ("authorization_enforced", {"policies/life cycle.yaml": "# see resourcePolicy at api.cerbos.dev\nexpire_days: 30\n"},
+     2, 2, INCON),
+    ("authorization_enforced", {"auth/mo del.conf": "[request_definition]\nr = sub, obj, act\n[policy_definition]\n"
+                                "p = sub, obj, act\n[matchers]\nm = r.sub == p.sub\n"}, 0, 0, "could not be listed"),
+    ("ai_inventory_present", {"requirements.txt": "oll" + "ama==0.3\n"}, 1, 2, INCON),
+    ("ai_inventory_present", {"models/m.onnx": "x"}, 1, 2, INCON),
 ]
 problems = []
 def run(check, files, path=None, remove=()):

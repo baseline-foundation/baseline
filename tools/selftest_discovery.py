@@ -271,8 +271,13 @@ r = p["facts"]["data.ephi"]
 ok("an answer of no beside signs of health data is marked, and what was found is kept",
    r["value"] is False and r.get("overrides", {}).get("how") == "hinted" and r.get("hints")
    and any("data.ephi" in x and "db/schema.sql" in x for x in p["problems"]))
+p = facts(repo({"db/notes.sql": "-- be patient while this loads\nSELECT 1;\n"}),
+          {"facts": {"data.ephi": {"value": False, "reason": "we keep no health information here"}}})
+ok("the word patient alone is not a sign of health information", not p["facts"]["data.ephi"].get("overrides"))
 hid = repo({"app/main.py": "print(1)\n", "infra/x.tf": "x = 1\n"})
 p = facts(hid, {"discovery_exclude": ["app/"]})
+p_out = facts(hid, {"output_paths": ["app/"]})
+ok("output_paths is not reported as hiding source", not any("discovery_exclude" in x for x in p_out["problems"]))
 ok("discovery_exclude that hides the system's own source is reported", any("discovery_exclude" in x and "app/main.py" in x
                                                                           for x in p["problems"]))
 agents = repo({"CLAUDE.md": "notes"})
@@ -643,6 +648,14 @@ ok("the report has its applicability section", "## 4a. What applies to this syst
 ok("neither record nor report copies the secret on a matched line", CANARY not in json.dumps(art.get("applicability"))
    and CANARY not in rep.split("## 4a.", 1)[-1].split("## 5.", 1)[0])
 ok("the console says what applies", "applies to this system:" in r.stderr)
+hrepo = repo({"db/schema.sql": "CREATE TABLE patients (id int, mrn text, diagnosis text);\n",
+              "baseline-scope.json": {"facts": {"data.ephi": {"value": False, "reason": "we keep no health information here"}}}})
+r = subprocess.run([sys.executable, VALIDATOR, "--target", hrepo, "--no-previous", "--fail-on", "never",
+                    "--scope", os.path.join(hrepo, "baseline-scope.json"),
+                    "--out", os.path.join(out, "h.json"), "--report", os.path.join(out, "h.md")], capture_output=True, text=True)
+rep_h = open(os.path.join(out, "h.md")).read() if os.path.exists(os.path.join(out, "h.md")) else ""
+ok("the report marks an answer of no beside signs that it may be yes, and cites them",
+   "answered no, though signs were found that it may be yes" in rep_h and "db/schema.sql" in rep_h, r.stderr[-300:])
 esc = repo({"requirements.txt": "flask\n", "baseline-scope.json": {"requirement_overrides": [{"framework": "nist_800_53_r5",
       "id": "AU-5", "applies": False, "reason": "<script>alert(1)</script>\n\n# Fake heading | x"}]}})
 r = subprocess.run([sys.executable, VALIDATOR, "--target", esc, "--no-previous", "--fail-on", "never",

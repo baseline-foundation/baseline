@@ -141,8 +141,27 @@ baseline_drop_toolkit_copies() {
 
 baseline_uses_ai() {
   local files="$1" hits=""
-  # The names come from discovery's own list (catalog/discovery.json, ai.in_product), so a check and discovery
-  # cannot disagree about which libraries are AI. A few names that are also ordinary words are left out.
+  # Run by the validator, a check reads discovery's own answer (BASELINE_DISCOVERY), so the check and
+  # discovery cannot disagree about whether the product uses AI. Discovery parses manifests; a search
+  # cannot do that as well.
+  if [ -n "${BASELINE_DISCOVERY:-}" ] && [ -s "${BASELINE_DISCOVERY}" ]; then
+    local found rc=0
+    found=$(python3 -I - "$BASELINE_DISCOVERY" <<'PY'
+import json, sys
+try:
+    r = json.load(open(sys.argv[1], encoding="utf-8"))["facts"]["ai.in_product"]
+except Exception:
+    sys.exit(3)   # unreadable: the search below decides instead
+if r.get("value") is True:
+    paths = [e["path"] for e in (r.get("evidence") or []) if "path" in e]
+    print("\n".join(paths[:5]) if paths else "the scope file's facts: ai.in_product answered yes")
+PY
+) || rc=$?
+    [ "$rc" -eq 0 ] && { printf '%s\n' "$found" | awk 'NF'; return 0; }
+  fi
+  # Run on its own, a check searches for the names discovery detects (catalog/discovery.json,
+  # ai.in_product), less a few that are also ordinary words. A search reads text, so it can be fooled
+  # where discovery's parsing is not; the validator's run is the one that counts.
   local names
   names=$(python3 -I - "${BASELINE_HOME}/catalog/discovery.json" <<'PY'
 import json, re, sys
@@ -150,14 +169,14 @@ GENERIC = {"ai", "together", "replicate", "instructor", "guidance", "OpenAI", "j
 d = json.load(open(sys.argv[1], encoding="utf-8"))
 f = next(x for x in d["facts"] if x["id"] == "ai.in_product")
 out = []
-for det in (f.get("detect") or []) + (f.get("hints") or []):
+for det in f.get("detect") or []:
     if det.get("kind") != "dependency":
         continue
     for n in det["names"]:
         if n in GENERIC:
             continue
         out.append(re.escape(n).replace("\\*", "[A-Za-z0-9_.-]*").replace("\\-", "-").replace("\\@", "@").replace("\\/", "/"))
-out += ["sklearn", "google\\.genai"]  # import names that differ from the package names
+out += ["google\\.genai"]  # an import name that differs from its package name
 print("|".join(sorted(set(out))))
 PY
 ) || return 2
@@ -189,7 +208,7 @@ aiplatform\.|azure\.ai\.(inference|openai)") || return 2
 
   # 3. A model file is tracked: the system loads a model, whatever library it uses.
   local models
-  models=$(printf '%s\n' "$files" | grep -iE '\.(onnx|gguf|safetensors|pt|pth|tflite|mlmodel|keras)$' | sed -n '1,5p' || true)
+  models=$(printf '%s\n' "$files" | grep -iE '\.(onnx|gguf|safetensors|pth|tflite|mlmodel|keras)$' | sed -n '1,5p' || true)
   code=$(printf '%s\n%s\n' "$code" "$models")
 
   # awk and sed read all their input, so nothing here can be stopped by SIGPIPE.

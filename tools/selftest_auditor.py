@@ -485,8 +485,7 @@ def soc2_expected(artifact) -> list[dict]:
 def other_problems(artifact, std, applies_any, md, xlsx, sheet_no, label) -> list[str]:
     """Every open finding of the record is in the output: on a requirement row and in the findings table, or in the
     table of other open findings when its control maps nothing in std. Worked out here, not by the tool."""
-    exp = [f["id"] for f in artifact.get("findings", []) if applies_any
-           and not (f.get("affects") or {}).get(std) and not (f.get("affects_ruled_out") or {}).get(std)]
+    exp = [f["id"] for f in artifact.get("findings", []) if applies_any and not (f.get("affects") or {}).get(std)]
     sec = md.split("## Other open findings", 1)
     md_ids = [md_cells(l)[0] for l in sec[1].splitlines() if l.startswith("| ") and not l.startswith("| Finding")] \
         if len(sec) == 2 else []
@@ -1010,7 +1009,8 @@ ruled = json.loads(json.dumps(ART))  # a finding that bears on SOC 2 only throug
 _rf = next(f for f in ruled["findings"] if (f.get("affects") or {}).get("soc2_tsc"))
 _rf.setdefault("affects_ruled_out", {})["soc2_tsc"] = _rf["affects"].pop("soc2_tsc")
 issues = verify_soc2(A, ruled)
-ok("...and a finding ruled out of SOC 2 is not listed among its other open findings", not issues, "; ".join(issues[:4]))
+ok("...and a finding that bears on SOC 2 only through a criterion ruled out is still listed among its other open findings",
+   not issues, "; ".join(issues[:4]))
 # Addressable specifications and accepted risks: a failed addressable specification pulls its standard down; an
 # addressable one whose risk is accepted is a documented decision and does not; a required one cannot be accepted.
 rollup2 = json.loads(json.dumps(hipaa_on))
@@ -1215,9 +1215,9 @@ MUTATIONS = [
      '    L += [] or ('),
     ("the other open findings say only the condition", '            [[p["id"], p["control"], "Not met: " + p["condition"], p["severity"], p["owner"], p["opened"], p["due"],',
      '            [[p["id"], p["control"], p["condition"], p["severity"], p["owner"], p["opened"], p["due"],'),
-    ("a finding ruled out of a standard is listed as outside it",
-     '            if not (f.get("affects") or {}).get(std) and not (f.get("affects_ruled_out") or {}).get(std)]',
-     '            if not (f.get("affects") or {}).get(std)]'),
+    ("a finding ruled out of a standard is dropped from it",
+     '            if not (f.get("affects") or {}).get(std)]',
+     '            if not (f.get("affects") or {}).get(std) and not (f.get("affects_ruled_out") or {}).get(std)]'),
     ("a HIPAA finding citing a paragraph is not resolved", '@hipaa_rows@            target = aliases.get(rid, rid)', '            target = rid'),
     ("every SP 800-53 finding off the record reads as outside moderate",
      '    return e is not None and not e.get("moderate") and not e.get("withdrawn")', '    return True'),
