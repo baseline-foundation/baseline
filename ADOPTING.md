@@ -507,6 +507,32 @@ python3 baseline/tools/baseline-validate.py --target . --auditor-output iso_4200
 
 This writes the same three things for ISO/IEC 42001:2023 as for ISO 27001: a Statement of Applicability for its 38 Annex A controls, the risk treatment plan, and the clauses 4 to 10. The clauses include the AI risk assessment, AI risk treatment and AI system impact assessment (6.1.2 to 6.1.4 and 8.2 to 8.4). Baseline's AI controls (BL-AI-01 to BL-AI-15) are their main evidence. Register items that serve `ai` count for clauses no AI control tests. If your system uses AI only as a development tool, as many do, answer discovery's AI questions in the scope file: they decide which Annex A controls apply.
 
+#### HIPAA Security Rule
+
+```bash
+python3 baseline/tools/baseline-validate.py --target . --auditor-output hipaa
+```
+
+This writes a safeguard matrix (`hipaa-safeguard-matrix.md` and `.xlsx`). It has a row for each of the Security Rule's 65 standards and implementation specifications, grouped as administrative, physical and technical safeguards, organizational requirements, and policies and documentation. Each row says:
+- whether it is a standard, a required specification or an addressable one;
+- whether it applies, and why not;
+- the controls that meet it, how they were tested, and the result;
+- what the rule asks of you. An addressable specification that is not yet implemented has to be assessed: implement it if reasonable and appropriate, or document why not and implement an equivalent measure if that is reasonable and appropriate (45 CFR 164.306(d)(3)).
+
+A second sheet lists the findings that bear on the rule, as input to the risk analysis and risk management the rule requires. That analysis is yours; the matrix is evidence for it, not a substitute. HHS proposed removing the addressable category in January 2025; that rule is not final, so the matrix follows the rule in force. An example is at [`examples/hipaa-safeguard-matrix.md`](examples/hipaa-safeguard-matrix.md).
+
+#### SP 800-53, SP 800-171 and the NIST AI RMF
+
+```bash
+python3 baseline/tools/baseline-validate.py --target . --auditor-output nist_800_53 --auditor-output nist_800_171 --auditor-output nist_ai_rmf
+```
+
+For SP 800-53 (the moderate baseline, enhancements included) and SP 800-171 Rev. 3, this writes a system security plan summary and a plan of action and milestones as workbook tables. Each requirement shows whether it applies, the implementation status your statements give, the controls that meet it and who is responsible, how it was tested and the result, and its POA&M items. For SP 800-53 the OSCAL package (`--oscal-dir`) is the machine-readable version of the same record.
+
+There is no SPRS score. DoD's assessment methodology scores SP 800-171 Rev. 2, which DoD contracts still require, and Baseline assesses Rev. 3; a Rev. 3 score would not be the one DoD accepts.
+
+For the NIST AI RMF it writes a current profile: for each of the 72 subcategories, whether it applies and how far your AI risk management meets it. Examples are at [`examples/nist_800_53-ssp-and-poam.md`](examples/nist_800_53-ssp-and-poam.md), [`examples/nist_800_171-ssp-and-poam.md`](examples/nist_800_171-ssp-and-poam.md) and [`examples/nist_ai_rmf-profile.md`](examples/nist_ai_rmf-profile.md).
+
 #### SOC 2 (Trust Services Criteria)
 
 ```bash

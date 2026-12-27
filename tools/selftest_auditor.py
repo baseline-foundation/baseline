@@ -668,6 +668,158 @@ A.write(ART, "soc2", d_soc)
 ok("the SOC 2 workbook is reproducible byte for byte",
    first == open(os.path.join(d_soc, "soc2-controls-matrix.xlsx"), "rb").read())
 
+# --- HIPAA safeguard matrix and the NIST outputs ------------------------------------------------------
+MATRIX = {  # output: (framework, file stem, workbook column of the result)
+    "hipaa": ("hipaa_security_rule", "hipaa-safeguard-matrix", 8),
+    "nist_800_53": ("nist_800_53_r5", "nist_800_53-ssp-and-poam", 9),
+    "nist_800_171": ("nist_800_171_r3", "nist_800_171-ssp-and-poam", 9),
+    "nist_ai_rmf": ("nist_ai_rmf", "nist_ai_rmf-profile", 9),
+}
+MATRIX_START = {"satisfied": "Implemented", "exception": "Not fully implemented: see", "partial": "Not fully implemented: see",
+                "awaiting-attestation": "Awaiting", "undetermined": "Not determined", "no-check-defined": "Not assessed",
+                "deviation-accepted": "Not fully implemented: the risk is accepted"}
+
+
+def matrix_expected(artifact, std):
+    controls = {c["id"]: c for c in artifact["controls"]}
+    checks = {c["id"]: c for c in artifact["checks"]}
+    out = []
+    for x in artifact["applicability"]["frameworks"][std]["detail"]:
+        st = x["state"]
+        e = {"id": x["id"], "controls": [c["id"] for c in x.get("controls", [])],
+             "tests": [f"{k}: {SOC2_WORDS[checks[k]['status']]}" for c in x.get("controls", [])
+                       for k in controls[c["id"]].get("checks", [])], "why": x.get("why", "")}
+        if st == "checked":
+            w = next(s_ for s_ in SEV if s_ in [c["status"] for c in x["controls"]])
+            e.update(applies="Yes", result=MATRIX_START[w])
+        elif st == "no-check-yet":
+            e.update(applies="Yes", result="No Baseline control yet")
+        elif st == "scoped-out":
+            e.update(applies="Yes", result="Not tested here")
+        elif st == "not-applicable":
+            e.update(applies="No", result="Does not apply")
+        else:
+            e.update(applies="Decision needed", result="Decision needed")
+        out.append(e)
+    return out
+
+
+def verify_matrix(mod, artifact, output) -> list[str]:
+    std, stem, rcol = MATRIX[output]
+    bad = []
+    try:
+        d = tempfile.mkdtemp(prefix="bl-gate22-mx-")
+        names = mod.write(artifact, output, d)
+        md = open(os.path.join(d, stem + ".md"), encoding="utf-8").read()
+        cells = sheet_cells(os.path.join(d, stem + ".xlsx"), 1)
+        plan = sheet_cells(os.path.join(d, stem + ".xlsx"), 2)
+    except Exception as e:  # noqa: BLE001 - any failure is a problem to report
+        return [f"{output}: could not be written: {e!r}"]
+    if names != [stem + ".md", stem + ".xlsx"]:
+        bad.append(f"{output}: names {names}")
+    want = matrix_expected(artifact, std)
+    titles = {x["id"]: _clean_text(x.get("title", "")) for x in artifact["applicability"]["frameworks"][std]["detail"]}
+    body = md.split("\n## ", 1)[1] if "\n## " in md else ""
+    rows = [md_cells(line) for sec in re.split(r"^## ", "## " + body, flags=re.M)
+            if not sec.startswith(("Risk findings", "Plan of action")) for line in sec.splitlines()
+            if line.startswith("| ") and not line.startswith(("| Section", "| Requirement"))]
+    if any(len(r) != 10 for r in rows):
+        bad.append(f"{output}: a Markdown row does not have its 10 cells")
+    if [r[0] for r in rows] != [w["id"] for w in want]:
+        bad.append(f"{output}: the Markdown does not have every requirement once, in the record's order")
+    a_col, c_col, t_col, res_col = (3, 4, 5, 6) if output == "hipaa" else (2, 4, 6, 7)
+    for r, w in zip(rows, want):
+        if len(r) != 10:
+            continue
+        if r[1] != titles[w["id"]]:
+            bad.append(f"{output} {w['id']}: Markdown title {r[1]!r}")
+        if not r[a_col].startswith(w["applies"]) or (w["why"] and _clean_text(w["why"]) not in r[a_col]):
+            bad.append(f"{output} {w['id']}: Markdown applies {r[a_col][:50]!r}, expected {w['applies']!r} with its reason")
+        if not r[res_col].startswith(w["result"]):
+            bad.append(f"{output} {w['id']}: Markdown result {r[res_col]!r}, expected {w['result']!r}")
+        if any(c not in r[c_col] for c in w["controls"]):
+            bad.append(f"{output} {w['id']}: Markdown does not name its controls")
+        if [re.sub(r" \(.*?\):", ":", t, count=1) for t in r[t_col].split("; ") if t] != w["tests"]:
+            bad.append(f"{output} {w['id']}: Markdown tests do not follow the record")
+    if [c[0] for c in cells[1:]] != [w["id"] for w in want] or any(
+            not c[rcol].startswith(w["result"]) for c, w in zip(cells[1:], want)):
+        bad.append(f"{output}: the workbook does not read back row for row")
+    decided_ = {w["id"] for w in want}
+    attached = {}
+    for f in artifact.get("findings", []):
+        for rid in f.get("affects", {}).get(std, []):
+            t = _aliases.get(std, {}).get(rid, rid)
+            if t not in decided_ and std == "nist_800_53_r5":
+                t = t.split("(")[0]
+            if t in decided_:
+                attached.setdefault(t, set()).add(f["id"])
+    if any(set(x for x in c[11].split(", ") if x) != attached.get(c[0], set()) for c in cells[1:]):
+        bad.append(f"{output}: the findings column does not follow the record's findings")
+    on = [f for f in artifact.get("findings", []) if f.get("affects", {}).get(std)]
+    if [r[0] for r in plan[1:]] != [f["id"] for f in on]:
+        bad.append(f"{output}: the findings sheet does not list the record's findings on {std}")
+    low = md.lower()
+    for word in ("compliant", "certified", "authorized to operate", "no exceptions noted"):
+        if word in low:
+            bad.append(f"{output}: says {word!r}")
+    if output == "nist_800_171" and ("no sprs score" not in low or "rev. 2" not in low):
+        bad.append("nist_800_171: does not say why it gives no SPRS score")
+    if output == "hipaa":
+        kinds = [c[3] for c in cells[1:]]
+        if (kinds.count("Standard"), kinds.count("Required"), kinds.count("Addressable")) != (22, 21, 22):
+            bad.append("hipaa: the types do not read back as 22 standards, 21 required and 22 addressable")
+        for c in cells[1:]:
+            if c[4] == "Yes" and c[3] == "Addressable" and not c[8].startswith("Implemented") and "164.306(d)(3)" not in c[9]:
+                bad.append(f"hipaa {c[0]}: an addressable specification not implemented does not say what the rule asks")
+    return bad
+
+
+def _applies_everywhere(rec, std):
+    """The record as if every requirement of std applied, tested by the controls the crosswalk maps to it."""
+    sys.path.insert(0, os.path.join(HOME, "tools"))
+    import applicability as _app  # noqa: E402 - the toolkit's own module
+    cat = _app.load_catalogs(HOME)
+    maps = _app.mapping(cat["crosswalk"], cat["requirements"])[std]
+    status = {c["id"]: c["status_detail"] for c in rec["controls"]}
+    f = rec["applicability"]["frameworks"][std]
+    f["applies"] = True
+    for x in f["detail"]:
+        ctl = [c for c in maps.get(x["id"], []) if c in status]
+        x.pop("why", None)
+        st = ("no-check-yet" if not ctl else
+              "scoped-out" if all(status[c] == "not-applicable" for c in ctl) else "checked")
+        x.update(state=st, controls=[{"id": c, "status": status[c]} for c in ctl])
+    return rec
+
+
+hipaa_on = _applies_everywhere(json.loads(json.dumps(ART)), "hipaa_security_rule")
+for out_ in MATRIX:
+    issues = verify_matrix(A, ART, out_)
+    ok(f"the {out_} output follows the example record requirement by requirement, as Markdown and as a workbook",
+       not issues, "; ".join(issues[:4]))
+issues = verify_matrix(A, hipaa_on, "hipaa")
+ok("...and the HIPAA matrix where the Security Rule applies, saying what each addressable specification asks",
+   not issues and any(r["kind"] == "addressable" and r["applies"] == "Yes" and r["result_detail"] != "satisfied"
+                      for r in A.hipaa_rows(hipaa_on)), "; ".join(issues[:4]))
+issues = verify_matrix(A, hostile, "nist_800_53") + verify_matrix(A, indep, "nist_800_171")
+ok("...and the NIST outputs for the hostile record and the independent tier", not issues, "; ".join(issues[:4]))
+_mx_ref = [
+    ("hipaa", lambda r: r["applicability"]["frameworks"]["hipaa_security_rule"]["detail"].append(
+        {"id": "164.999(z)", "title": "x", "state": "not-applicable", "why": "a reason that is given here"})),
+    ("nist_800_171", lambda r: next(x for x in r["applicability"]["frameworks"]["nist_800_171_r3"]["detail"]
+                                    if x["state"] == "checked")["controls"].append({"id": "BL-NOPE-01", "status": "satisfied"})),
+    ("nist_ai_rmf", lambda r: r["applicability"]["frameworks"]["nist_ai_rmf"]["detail"].clear()),
+    ("nist_800_53", lambda r: next(x for x in r["applicability"]["frameworks"]["nist_800_53_r5"]["detail"]
+                                   if x["state"] == "not-applicable").update(why="")),
+]
+MATRIX_REFUSE = [(o, soc2_record(fn)) for o, fn in _mx_ref]
+for o, rec in MATRIX_REFUSE:
+    try:
+        A.write(rec, o, tempfile.mkdtemp(prefix="bl-gate22-mxr-"))
+        ok(f"{o}: a record that disagrees with itself is refused", False)
+    except ValueError:
+        ok(f"{o}: a record that disagrees with itself is refused", True)
+
 # --- end to end: the validator's flag, the artifact field and the report appendix ----------------------
 e2e = tempfile.mkdtemp(prefix="bl-gate22-e2e-")
 subprocess.run(["git", "init", "-q", e2e], check=True)
@@ -698,6 +850,19 @@ shutil.rmtree(e2e, ignore_errors=True)
 
 # --- the checks are load-bearing -------------------------------------------------------------------
 SRC = open(os.path.join(HOME, "tools", "auditor_outputs.py"), encoding="utf-8").read()
+
+
+def mutate(src, old, new):
+    """The source with old replaced by new, or None unless old occurs exactly once. "@name@" before old
+    limits the search to the function called name, where several outputs share a line."""
+    if old.startswith("@"):
+        name, old = old[1:].split("@", 1)
+        a = src.find(f"\ndef {name}(")
+        b = src.find("\ndef ", a + 1)
+        if a < 0 or b < 0 or src[a:b].count(old) != 1:
+            return None
+        return src[:a] + src[a:b].replace(old, new) + src[b:]
+    return src.replace(old, new) if src.count(old) == 1 else None
 MUTATIONS = [
     ("an exception reads as implemented", '    "exception": "Not fully implemented: see the risk treatment plan",',
      '    "exception": "Implemented",'),
@@ -738,10 +903,10 @@ MUTATIONS = [
     ("a SOC 2 criterion is dropped", "        rows.append(row)\n    return rows\n\n\ndef soc2_markdown",
      "        if rid != 'CC9.2':\n            rows.append(row)\n    return rows\n\n\ndef soc2_markdown"),
     ("a scoped-out criterion reads as implemented",
-     'result="Not tested here: its Baseline controls are declared not applicable",\n                       result_detail="scoped-out"',
+     '@soc2_rows@result="Not tested here: its Baseline controls are declared not applicable",\n                       result_detail="scoped-out"',
      'result="Implemented",\n                       result_detail="scoped-out"'),
     ("a criterion with no control reads as implemented",
-     'result="No Baseline control yet: the organization must evidence it directly"', 'result="Implemented"'),
+     '@soc2_rows@result="No Baseline control yet: the organization must evidence it directly"', 'result="Implemented"'),
     ("the Markdown result is fixed", "{_md('; '.join(r['tests']))} | {_md(r['result'])} | \"",
      "{_md('; '.join(r['tests']))} | Implemented | \""),
     ("the Markdown hides failing criteria", '            if r["category"] != cat:\n                continue',
@@ -749,9 +914,9 @@ MUTATIONS = [
     ("a SOC 2 title is not escaped", "L.append(f\"| {_md(r['id'])} | {_md(r['title'])} | {_md(r['in_scope'])}\"",
      "L.append(f\"| {_md(r['id'])} | {r['title']} | {_md(r['in_scope'])}\""),
     ("the reason is dropped", "f\"{(': ' + _md(r['why'])) if r['why'] else ''} | \"", "f\" | \""),
-    ("the exceptions table lists every finding", '    shown = [p for p in plan if p["annex_a"]]', '    shown = list(plan)'),
-    ("the exceptions table lists none", '    shown = [p for p in plan if p["annex_a"]]', '    shown = []'),
-    ("the controls column is emptied", '            row["controls"].append(', '            [].append('),
+    ("the exceptions table lists every finding", '@soc2_markdown@    shown = [p for p in plan if p["annex_a"]]', '    shown = list(plan)'),
+    ("the exceptions table lists none", '@soc2_markdown@    shown = [p for p in plan if p["annex_a"]]', '    shown = []'),
+    ("the controls column is emptied", '@soc2_rows@            row["controls"].append(', '            [].append('),
     ("the workbook's exceptions are blanked", '", ".join(r["evidence_ids"]), ", ".join(r["exceptions"])]',
      '", ".join(r["evidence_ids"]), ""]'),
     ("an unknown criterion is filed as a common criterion",
@@ -759,11 +924,11 @@ MUTATIONS = [
     ("the Type 1 and Type 2 limits are dropped",
      '"and report. One record shows one point in time (a Type 1 view). A Type 2 examination tests how the "',
      '"and report. "'),
-    ("a control the record does not hold is shown", '            if cid not in controls:\n                raise',
+    ("a control the record does not hold is shown", '@soc2_rows@            if cid not in controls:\n                raise',
      '            if cid not in controls:\n                continue\n                raise'),
-    ("a check the record does not hold is skipped", '                if k is None:\n                    raise',
+    ("a check the record does not hold is skipped", '@soc2_rows@                if k is None:\n                    raise',
      '                if k is None:\n                    continue\n                    raise'),
-    ("a criterion's status may differ from its control's", 'if dc.get("status") != c.get("status_detail"):', 'if False:'),
+    ("a criterion's status may differ from its control's", '@soc2_rows@if dc.get("status") != c.get("status_detail"):', 'if False:'),
     ("a criterion may be implemented beside a failed test", 'if w == "satisfied" and (failed or row["exceptions"]):',
      'if False:'),
     ("a finding may sit on a criterion the record does not decide", '            if rid not in decided:\n', '            if False:\n'),
@@ -778,23 +943,46 @@ MUTATIONS = [
      '            else "run and reported by the organization itself."),\n         "- **Limits:** a readiness'),
     ("a common criterion not applicable reads as out of scope", '            if category == "Common criteria":',
      '            if False:'),
+    ("an addressable specification not implemented asks nothing",
+     '            asks = "Implemented." if w == "satisfied" else HIPAA_ASKS[kind]', '            asks = "Implemented."'),
+    ("HIPAA types are not read", '    return {e["id"]: e.get("type") for e in req}', '    return {e["id"]: "required" for e in req}'),
+    ("a NIST exception reads as implemented", 'NIST_RESULT = {**IMPLEMENTED, "exception": "Not fully implemented: see the POA&M",',
+     'NIST_RESULT = {**IMPLEMENTED, "exception": "Implemented",'),
+    ("the SPRS caveat is dropped", '"(03.12.02). It gives no SPRS score:', '"(03.12.02). It gives an SPRS score:'),
+    ("NIST POA&M items are not attached", '            poam.setdefault(target, []).append(f["id"])', '            pass'),
+    ("a NIST control the record does not hold is shown", '@nist_rows@            if cid not in controls:\n                raise',
+     '            if cid not in controls:\n                continue\n                raise'),
+    ("a NIST requirement is dropped", '@nist_rows@        rows.append(row)', '        if rid != "AC-2":\n            rows.append(row)'),
     ("the workbook carries a timestamp", "date_time=(2026, 1, 1, 0, 0, 0)",
      "date_time=__import__('time').localtime()[:5] + (__import__('time').time_ns() % 60,)"),
 ]
 caught = 0
 for what, old, new in MUTATIONS:
-    if SRC.count(old) != 1:
+    mutated = mutate(SRC, old, new)
+    if mutated is None:
         problems.append(f"mutation '{what}': its target is not in auditor_outputs.py exactly once")
         continue
     d = tempfile.mkdtemp(prefix="bl-gate22-mut-")
     os.makedirs(os.path.join(d, "tools"))
     shutil.copytree(os.path.join(HOME, "catalog"), os.path.join(d, "catalog"))
     path = os.path.join(d, "tools", "auditor_outputs.py")
-    open(path, "w", encoding="utf-8").write(SRC.replace(old, new))
+    open(path, "w", encoding="utf-8").write(mutated)
     M = load(path)
     noticed = bool(verify(M, ART)) or bool(verify(M, forced)) or bool(verify(M, hostile)) or bool(verify_soc2(M, ART))
     if not noticed:
         noticed = bool(verify_soc2(M, soc_forced)) or bool(verify_soc2(M, soc_hostile)) or bool(verify_soc2(M, indep))
+    if not noticed:
+        noticed = any(verify_matrix(M, ART, o_) for o_ in MATRIX) or bool(verify_matrix(M, hipaa_on, "hipaa"))
+    for o_, rec_ in ([] if noticed else MATRIX_REFUSE):
+        try:
+            M.write(rec_, o_, tempfile.mkdtemp(prefix="bl-gate22-mxm-"))
+            noticed = True
+            break
+        except ValueError:
+            pass
+        except Exception:  # noqa: BLE001 - a crash in place of a refusal is also a change
+            noticed = True
+            break
     for _, refuse in REFUSE_RECORDS:
         if not noticed:
             try:
@@ -832,6 +1020,6 @@ if problems:
     for p in problems:
         print(f"  FAIL {p}")
     sys.exit(1)
-print(f"  ok   {count} cases: the Statement of Applicability, risk treatment plan, clause table and SOC 2 matrix follow the "
+print(f"  ok   {count} cases: the Statement of Applicability, risk treatment plan, clause table, SOC 2 matrix, HIPAA matrix and NIST outputs follow the "
       f"record row for row, as Markdown and as a workbook that reads back exactly and is reproducible; "
       f"{caught} of {len(MUTATIONS)} mutations caught")

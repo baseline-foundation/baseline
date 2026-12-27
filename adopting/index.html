@@ -267,6 +267,24 @@ Not applicable: only with your reason, and never for ISO 27001, which allows no 
 <h4 id="iso-iec-42001-ai-management">ISO/IEC 42001 (AI management)<a class="anchor" href="#iso-iec-42001-ai-management" aria-label="Link to this section">#</a></h4>
 <pre><code>python3 baseline/tools/baseline-validate.py --target . --auditor-output iso_42001</code></pre>
 <p>This writes the same three things for ISO/IEC 42001:2023 as for ISO 27001: a Statement of Applicability for its 38 Annex A controls, the risk treatment plan, and the clauses 4 to 10. The clauses include the AI risk assessment, AI risk treatment and AI system impact assessment (6.1.2 to 6.1.4 and 8.2 to 8.4). Baseline's AI controls (BL-AI-01 to BL-AI-15) are their main evidence. Register items that serve <code>ai</code> count for clauses no AI control tests. If your system uses AI only as a development tool, as many do, answer discovery's AI questions in the scope file: they decide which Annex A controls apply.</p>
+<h4 id="hipaa-security-rule">HIPAA Security Rule<a class="anchor" href="#hipaa-security-rule" aria-label="Link to this section">#</a></h4>
+<pre><code>python3 baseline/tools/baseline-validate.py --target . --auditor-output hipaa</code></pre>
+<p>This writes a safeguard matrix (<code>hipaa-safeguard-matrix.md</code> and <code>.xlsx</code>). It has a row for each of the Security Rule's 65 standards and implementation specifications, grouped as administrative, physical and technical safeguards, organizational requirements, and policies and documentation. Each row says:</p>
+<ul><li>
+whether it is a standard, a required specification or an addressable one;
+</li><li>
+whether it applies, and why not;
+</li><li>
+the controls that meet it, how they were tested, and the result;
+</li><li>
+what the rule asks of you. An addressable specification that is not yet implemented has to be assessed: implement it if reasonable and appropriate, or document why not and implement an equivalent measure if that is reasonable and appropriate (45 CFR 164.306(d)(3)).
+</li></ul>
+<p>A second sheet lists the findings that bear on the rule, as input to the risk analysis and risk management the rule requires. That analysis is yours; the matrix is evidence for it, not a substitute. HHS proposed removing the addressable category in January 2025; that rule is not final, so the matrix follows the rule in force. An example is at <a href="/examples/hipaa-safeguard-matrix.html"><code>examples/hipaa-safeguard-matrix.md</code></a>.</p>
+<h4 id="sp-800-53-sp-800-171-and-the-nist-ai-rmf">SP 800-53, SP 800-171 and the NIST AI RMF<a class="anchor" href="#sp-800-53-sp-800-171-and-the-nist-ai-rmf" aria-label="Link to this section">#</a></h4>
+<pre><code>python3 baseline/tools/baseline-validate.py --target . --auditor-output nist_800_53 --auditor-output nist_800_171 --auditor-output nist_ai_rmf</code></pre>
+<p>For SP 800-53 (the moderate baseline, enhancements included) and SP 800-171 Rev. 3, this writes a system security plan summary and a plan of action and milestones as workbook tables. Each requirement shows whether it applies, the implementation status your statements give, the controls that meet it and who is responsible, how it was tested and the result, and its POA&amp;M items. For SP 800-53 the OSCAL package (<code>--oscal-dir</code>) is the machine-readable version of the same record.</p>
+<p>There is no SPRS score. DoD's assessment methodology scores SP 800-171 Rev. 2, which DoD contracts still require, and Baseline assesses Rev. 3; a Rev. 3 score would not be the one DoD accepts.</p>
+<p>For the NIST AI RMF it writes a current profile: for each of the 72 subcategories, whether it applies and how far your AI risk management meets it. Examples are at <a href="/examples/nist_800_53-ssp-and-poam.html"><code>examples/nist_800_53-ssp-and-poam.md</code></a>, <a href="/examples/nist_800_171-ssp-and-poam.html"><code>examples/nist_800_171-ssp-and-poam.md</code></a> and <a href="/examples/nist_ai_rmf-profile.html"><code>examples/nist_ai_rmf-profile.md</code></a>.</p>
 <h4 id="soc-2-trust-services-criteria">SOC 2 (Trust Services Criteria)<a class="anchor" href="#soc-2-trust-services-criteria" aria-label="Link to this section">#</a></h4>
 <pre><code>python3 baseline/tools/baseline-validate.py --target . --auditor-output soc2</code></pre>
 <p>This writes a SOC 2 controls matrix, as Markdown and as a workbook (<code>soc2-controls-matrix.md</code> and <code>.xlsx</code>). It has a row for each Trust Services Criterion the record decides: the common criteria, then each optional category (availability, confidentiality, processing integrity, privacy). Each row says:</p>

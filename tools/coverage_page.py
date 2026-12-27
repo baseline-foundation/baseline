@@ -21,13 +21,13 @@ HOME = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(HOME, "coverage", "index.html")
 
 SHORT = {  # how each framework is named on the page, and the auditor output for it, if any
-    "nist_800_53_r5": ("NIST SP 800-53 Rev. 5", "moderate baseline", "OSCAL package"),
-    "nist_800_171_r3": ("NIST SP 800-171 Rev. 3", "CUI requirements", "OSCAL package"),
+    "nist_800_53_r5": ("NIST SP 800-53 Rev. 5", "moderate baseline", "OSCAL package, SSP summary and POA&M"),
+    "nist_800_171_r3": ("NIST SP 800-171 Rev. 3", "CUI requirements", "SSP summary and POA&M"),
     "iso_27001_2022": ("ISO/IEC 27001:2022", "Annex A", "Statement of Applicability"),
     "soc2_tsc": ("SOC 2", "all Trust Services Criteria", "controls matrix"),
-    "hipaa_security_rule": ("HIPAA Security Rule", "45 CFR 164 Subpart C", ""),
+    "hipaa_security_rule": ("HIPAA Security Rule", "45 CFR 164 Subpart C", "safeguard matrix"),
     "iso_42001": ("ISO/IEC 42001:2023", "AI management, Annex A", "Statement of Applicability"),
-    "nist_ai_rmf": ("NIST AI RMF 1.0", "subcategories", ""),
+    "nist_ai_rmf": ("NIST AI RMF 1.0", "subcategories", "profile"),
 }
 
 

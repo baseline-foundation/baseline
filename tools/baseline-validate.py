@@ -41,7 +41,7 @@ import shutil
 import subprocess
 import sys
 
-VALIDATOR_VERSION = "0.18.0"
+VALIDATOR_VERSION = "0.19.0"
 OSCAL_TARGET = "1.2.3"
 
 # worst-wins ordering for check results
@@ -808,10 +808,13 @@ def main():
     ap.add_argument("--executor-id", default="")
     ap.add_argument("--period-start", default="", help="start of the coverage period, if this run closes one")
     ap.add_argument("--oscal-dir", default="", help="also emit OSCAL 1.2.x SSP, assessment-plan and assessment-results here")
-    ap.add_argument("--auditor-output", action="append", default=[], choices=["iso_27001", "iso_9001", "iso_42001", "soc2"],
+    ap.add_argument("--auditor-output", action="append", default=[], choices=["iso_27001", "iso_9001", "iso_42001", "soc2", "hipaa", "nist_800_53", "nist_800_171",
+                             "nist_ai_rmf"],
                     help="also write what an auditor of STANDARD expects, as Markdown and a workbook: iso_27001 "
                          "or iso_42001 (Statement of Applicability, risk treatment plan, clauses 4 to 10) or "
-                         "iso_9001 (evidence map and gap report, clause by clause) or soc2 (SOC 2 controls matrix); "
+                         "iso_9001 (evidence map and gap report, clause by clause), soc2 (SOC 2 controls matrix) or "
+                         "hipaa (HIPAA safeguard matrix), nist_800_53 or nist_800_171 (system security plan summary and "
+                         "POA&M) or nist_ai_rmf (AI RMF profile); "
                          "repeatable")
     ap.add_argument("--management-register", default="",
                     help="the management-system register (default: <target>/evidence/management-system.json)")

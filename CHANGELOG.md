@@ -3,6 +3,23 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.24.0] — 2026-12-27
+
+**An auditor's output for every standard.** Validator 0.19.0. Protocol 0.5.1 and crosswalk 0.11.0 are unchanged. Every framework Baseline maps now has an output in the form its auditor or reviewer works from: ISO 27001, ISO 42001, ISO 9001 and SOC 2 already had one, and this release adds the rest.
+
+- **`--auditor-output hipaa`: a HIPAA safeguard matrix.** One row for each of the Security Rule's 65 standards and implementation specifications. Each row says:
+  - whether it is a standard, or a required or addressable specification;
+  - whether it applies;
+  - how it is met and tested, and the result;
+  - what the rule asks. An addressable specification not yet implemented must be assessed, and either implemented or its reason documented, with an equivalent measure where reasonable and appropriate (45 CFR 164.306(d)(3)).
+
+  A second sheet lists the findings, as input to the organization's own risk analysis. The catalog now records each HIPAA entry's type: 22 standards, 21 required and 22 addressable specifications. HHS's January 2025 proposal to remove the addressable category is not final, so the matrix follows the rule in force.
+- **`--auditor-output nist_800_53` and `nist_800_171`: a system security plan summary and POA&M** for the SP 800-53 moderate baseline (enhancements included) and for SP 800-171 Rev. 3. Each requirement shows whether it applies, the stated implementation status, the controls that meet it and who is responsible, how it was tested and the result, and its POA&M items. There is no SPRS score: DoD scores SP 800-171 Rev. 2, which its contracts still require, and Baseline assesses Rev. 3.
+- **`--auditor-output nist_ai_rmf`: an AI RMF current profile** for its 72 subcategories.
+- **Every output refuses a record that disagrees with itself,** as the SOC 2 matrix does. That covers a control or check the record does not hold, a status that differs from the control's, a requirement shown as implemented beside a failed test or an open finding, and a reason missing where one is needed. An SP 800-53 finding on a control outside the moderate baseline is listed in the POA&M, on no row.
+- **Self-test gate 22** reads every new output back, as Markdown and as a workbook, against the example record. It also uses a record in which the Security Rule applies, the hostile record and the independent tier, plus refusals. It now has 75 cases and catches 50 of 50 mutations. A mutation can now be aimed at one function, where several outputs share a line.
+- **Examples** of all four are published as Markdown and as readable pages. The coverage page lists each framework's output.
+
 ## [0.23.0] — 2026-12-27
 
 **The Foundation's own facts made consistent.** Protocol 0.5.1, crosswalk 0.11.0 and validator 0.18.0 are unchanged.

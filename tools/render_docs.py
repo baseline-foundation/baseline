@@ -32,6 +32,14 @@ DOCS = [
      "Example: ISO 9001 evidence map", "/examples/iso_9001-evidence-map.html"),
     ("examples/soc2-controls-matrix.md", "examples/soc2-controls-matrix.html",
      "Example: SOC 2 controls matrix", "/examples/soc2-controls-matrix.html"),
+    ("examples/hipaa-safeguard-matrix.md", "examples/hipaa-safeguard-matrix.html",
+     "Example: HIPAA safeguard matrix", "/examples/hipaa-safeguard-matrix.html"),
+    ("examples/nist_800_53-ssp-and-poam.md", "examples/nist_800_53-ssp-and-poam.html",
+     "Example: SP 800-53 SSP summary and POA&M", "/examples/nist_800_53-ssp-and-poam.html"),
+    ("examples/nist_800_171-ssp-and-poam.md", "examples/nist_800_171-ssp-and-poam.html",
+     "Example: SP 800-171 SSP summary and POA&M", "/examples/nist_800_171-ssp-and-poam.html"),
+    ("examples/nist_ai_rmf-profile.md", "examples/nist_ai_rmf-profile.html",
+     "Example: NIST AI RMF profile", "/examples/nist_ai_rmf-profile.html"),
 ]
 RENDERED = {src: url for src, _, _, url in DOCS}
 
