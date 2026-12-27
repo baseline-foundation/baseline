@@ -3,6 +3,13 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.23.0] — 2026-12-27
+
+**The Foundation's own facts made consistent.** Protocol 0.5.1, crosswalk 0.11.0 and validator 0.18.0 are unchanged.
+
+- **Vulnerability reports are inside the Foundation's boundary.** SECURITY.md takes reports two ways: by email, and as a private GitHub security advisory. A private advisory is held in this repository, which is inside the boundary, with the reporter's GitHub identity. The Foundation's record said its system holds confidential information (the reports) but no personal information (because reports "arrive by email"). The maintainer now answers that personal information is held too. This puts ISO 27001 A.5.34 and BL-PT-01 in scope. Its statement says what is held and that how it is protected and kept is not yet recorded. The SOC 2 privacy criteria stay out of scope: the Foundation has made no privacy commitments for a SOC 2 report to cover.
+- **The Foundation's statements** for BL-RA-02 and BL-PT-02 to BL-PT-04 now describe both reporting routes.
+
 ## [0.22.0] — 2026-12-26
 
 **SP 800-53 enhancements.** Protocol 0.5.1 (editorial), crosswalk 0.11.0 and validator 0.18.0.
