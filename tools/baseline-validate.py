@@ -1496,7 +1496,10 @@ def render_applicability(ap) -> list[str]:
                 h += ": asked once a question it depends on is answered"
             else:
                 h += ": recorded for information; no requirement turns on it here"
-        if r.get("overrides"):
+        if r.get("overrides") and r["overrides"].get("how") == "hinted":
+            h += (" (**answered no, though signs were found that it may be yes: "
+                  + "; ".join(_cite(x) for x in (r.get("hints") or [])[:3]) + "**)")
+        elif r.get("overrides"):
             h += (f" (**overrides what was {'found' if r['overrides']['how'] == 'detected' else 'worked out'}: "
                   f"{word[r['overrides']['found']]}**)")
         L.append(f"| {_md(r['title'])} | {word[r['value']]} | {h} | {where} |")

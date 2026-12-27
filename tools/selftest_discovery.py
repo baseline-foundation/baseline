@@ -265,6 +265,16 @@ ok("an answer that is not true or false is reported", p["facts"]["data.ephi"]["v
    and any("data.ephi" in x for x in p["problems"]))
 p = facts(d, {"facts": []})
 ok("a facts entry that is not an object is reported", p["problems"])
+health = repo({"db/schema.sql": "CREATE TABLE patients (id int, mrn text, diagnosis text);\n"})
+p = facts(health, {"facts": {"data.ephi": {"value": False, "reason": "we keep no health information here"}}})
+r = p["facts"]["data.ephi"]
+ok("an answer of no beside signs of health data is marked, and what was found is kept",
+   r["value"] is False and r.get("overrides", {}).get("how") == "hinted" and r.get("hints")
+   and any("data.ephi" in x and "db/schema.sql" in x for x in p["problems"]))
+hid = repo({"app/main.py": "print(1)\n", "infra/x.tf": "x = 1\n"})
+p = facts(hid, {"discovery_exclude": ["app/"]})
+ok("discovery_exclude that hides the system's own source is reported", any("discovery_exclude" in x and "app/main.py" in x
+                                                                          for x in p["problems"]))
 agents = repo({"CLAUDE.md": "notes"})
 p = facts(agents, {"facts": {"ai.in_use": {"value": False, "reason": "we say AI is not part of how this is built"}}})
 r = p["facts"]["ai.in_use"]
@@ -704,6 +714,12 @@ def dec(m, scope=None, d=None, **kw):
 
 big_model = repo({"models/big.gguf": "x" * (2 * 1024 * 1024 + 10)})
 MUTATIONS = [
+    ("an answer of no beside health-data signs is not marked", "discover.py",
+     'if found is None and a["value"] is False and hint_hits:', "if False:",
+     lambda m: held(m, health, {"facts": {"data.ephi": {"value": False, "reason": "we keep no health information here"}}},
+                    lambda p: p["facts"]["data.ephi"].get("overrides", {}).get("how") == "hinted")),
+    ("hidden source files are not reported", "discover.py", "    if hidden:\n", "    if False:\n",
+     lambda m: held(m, hid, {"discovery_exclude": ["app/"]}, lambda p: any("discovery_exclude" in x for x in p["problems"]))),
     ("a large model file's name is not read", "discover.py", "for p in self.files.paths + self.files.large_paths:",
      "for p in self.files.paths:",
      lambda m: held(m, big_model, {}, lambda p: p["facts"]["ai.in_product"]["value"] is True)),
