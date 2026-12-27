@@ -1,9 +1,9 @@
 {
   "assessment-plan": {
-    "uuid": "0cd039c1-08a1-55ba-952c-ce9095f0cdbc",
+    "uuid": "b702746a-e4a8-5ca6-b79c-7e961d559707",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-26T23:24:56+00:00",
+      "last-modified": "2026-12-27T00:15:46+00:00",
       "version": "0.11.0",
       "oscal-version": "1.2.3"
     },
