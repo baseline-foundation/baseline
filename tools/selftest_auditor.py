@@ -472,6 +472,29 @@ def soc2_expected(artifact) -> list[dict]:
     return out
 
 
+def other_problems(artifact, std, applies_any, md, xlsx, sheet_no, label) -> list[str]:
+    """Every open finding of the record is in the output: on a requirement row and in the findings table, or in the
+    table of other open findings when its control maps nothing in std. Worked out here, not by the tool."""
+    exp = [f["id"] for f in artifact.get("findings", []) if applies_any
+           and not (f.get("affects") or {}).get(std) and not (f.get("affects_ruled_out") or {}).get(std)]
+    sec = md.split("## Other open findings", 1)
+    md_ids = [md_cells(l)[0] for l in sec[1].splitlines() if l.startswith("| ") and not l.startswith("| Finding")] \
+        if len(sec) == 2 else []
+    try:
+        wb = sheet_cells(xlsx, sheet_no)
+    except KeyError:
+        wb = []
+    wb_ids = [r[0] for r in wb[1:]]
+    bad = []
+    if md_ids != exp:
+        bad.append(f"{label}: the Markdown's other open findings are {md_ids}, the record's are {exp}")
+    if wb_ids != exp:
+        bad.append(f"{label}: the workbook's other open findings are {wb_ids}, the record's are {exp}")
+    if any(not (r[2] if len(r) > 2 else "").startswith("Not met: ") for r in wb[1:]):
+        bad.append(f"{label}: an other open finding does not say what is not met")
+    return bad
+
+
 def verify_soc2(mod, artifact) -> list[str]:
     """Everything that must hold of the SOC 2 matrix for this record; the list of what does not."""
     bad = []
@@ -488,7 +511,7 @@ def verify_soc2(mod, artifact) -> list[str]:
     want = soc2_expected(artifact)
     # The Markdown, read back cell by cell.
     sections = re.split(r"^## ", md, flags=re.M)
-    mdrows = [md_cells(line) for sec in sections[1:] if not sec.startswith("Exceptions")
+    mdrows = [md_cells(line) for sec in sections[1:] if not sec.startswith(("Exceptions", "Other open findings"))
               for line in sec.splitlines() if line.startswith("| ") and not line.startswith("| Criterion")]
     if any(len(r) != 8 for r in mdrows):
         bad.append("a Markdown row does not have its 8 cells (a cell broke the table)")
@@ -523,7 +546,7 @@ def verify_soc2(mod, artifact) -> list[str]:
     on_soc2 = [f for f in artifact.get("findings", []) if f.get("affects", {}).get("soc2_tsc")]
     if [(r[0], r[2]) for r in exc[1:]] != [(f["id"], ", ".join(f["affects"]["soc2_tsc"])) for f in on_soc2]:
         bad.append("the exceptions sheet does not list the record's findings on SOC 2, with their criteria")
-    exc_md = [md_cells(line) for line in md.split("## Exceptions", 1)[-1].splitlines()
+    exc_md = [md_cells(line) for line in md.split("## Exceptions", 1)[-1].split("## Other open findings")[0].splitlines()
               if line.startswith("| ") and not line.startswith("| Finding")]
     if [(r[0], r[2]) for r in exc_md if r and r[0] != "none"] != \
             [(f["id"], ", ".join(f["affects"]["soc2_tsc"])) for f in on_soc2]:
@@ -535,12 +558,14 @@ def verify_soc2(mod, artifact) -> list[str]:
     for word in ("compliant", "certified", "no exceptions noted", "unqualified"):
         if word in low:
             bad.append(f"the matrix says {word!r}")
-    cats = [h for h in re.findall(r"^## (.+)$", md, re.M) if h != "Exceptions"]
+    cats = [h for h in re.findall(r"^## (.+)$", md, re.M) if h not in ("Exceptions", "Other open findings")]
     want_cats = list(dict.fromkeys({"CC": "Common criteria", "A": "Availability", "C": "Confidentiality",
                                     "PI": "Processing integrity", "P": "Privacy"}[re.match(r"[A-Z]+", w["id"]).group(0)]
                                    for w in want))
     if cats != want_cats:
         bad.append(f"the matrix sections {cats} do not follow the categories in order")
+    bad += other_problems(artifact, "soc2_tsc", any(w.get("in_scope") == "Yes" for w in want), md,
+                          os.path.join(d, "soc2-controls-matrix.xlsx"), 4, "soc2")
     return bad
 
 
@@ -788,7 +813,7 @@ def verify_matrix(mod, artifact, output) -> list[str]:
     titles = {x["id"]: _clean_text(x.get("title", "")) for x in artifact["applicability"]["frameworks"][std]["detail"]}
     body = md.split("\n## ", 1)[1] if "\n## " in md else ""
     rows = [md_cells(line) for sec in re.split(r"^## ", "## " + body, flags=re.M)
-            if not sec.startswith(("Risk findings", "Plan of action")) for line in sec.splitlines()
+            if not sec.startswith(("Risk findings", "Plan of action", "Other open findings")) for line in sec.splitlines()
             if line.startswith("| ") and not line.startswith(("| Section", "| Requirement"))]
     if any(len(r) != 10 for r in rows):
         bad.append(f"{output}: a Markdown row does not have its 10 cells")
@@ -875,7 +900,9 @@ def verify_matrix(mod, artifact, output) -> list[str]:
     for c in cells[1:]:
         if c[0] in md_rows and md_rows[c[0]][9] != c[fcol]:
             bad.append(f"{output} {c[0]}: the Markdown findings column says {md_rows[c[0]][9]!r}, the workbook {c[fcol]!r}")
-    tail = md.split("## Risk findings" if output == "hipaa" else "## Plan of action", 1)[-1]
+    tail = md.split("## Risk findings" if output == "hipaa" else "## Plan of action", 1)[-1].split("## Other open findings")[0]
+    bad += other_problems(artifact, std, any(w["applies"] == "Yes" for w in want), md,
+                          os.path.join(d, stem + ".xlsx"), 3, output)
     table = [md_cells(l) for l in tail.splitlines() if l.startswith("| ") and not l.startswith(("| Finding", "| Item"))]
     on_ = [f for f in artifact.get("findings", []) if f.get("affects", {}).get(std)]
     if [r[0] for r in table if r and r[0] != "none"] != [f["id"] for f in on_] or any(
@@ -964,6 +991,11 @@ for _f in rollup["findings"]:
     if "hipaa_security_rule" in _a:
         _a["hipaa_security_rule"] = [i for i in _a["hipaa_security_rule"] if i not in (
             "164.308(a)(7)(i)", "164.308(a)(7)(ii)(B)", "164.308(b)(1)", "164.308(b)(3)", "164.312(a)(1)")]
+ruled = json.loads(json.dumps(ART))  # a finding that bears on SOC 2 only through a criterion the record rules out
+_rf = next(f for f in ruled["findings"] if (f.get("affects") or {}).get("soc2_tsc"))
+_rf.setdefault("affects_ruled_out", {})["soc2_tsc"] = _rf["affects"].pop("soc2_tsc")
+issues = verify_soc2(A, ruled)
+ok("...and a finding ruled out of SOC 2 is not listed among its other open findings", not issues, "; ".join(issues[:4]))
 POS_MATRIX = [(hipaa_on, "hipaa"), (rollup, "hipaa"), (stated_mix, "nist_800_53"), (none_yet, "nist_800_53")]
 for out_ in MATRIX:
     issues = verify_matrix(A, ART, out_)
@@ -1136,6 +1168,18 @@ def mutate(src, old, new):
         return src[:a] + src[a:b].replace(old, new) + src[b:]
     return src.replace(old, new) if src.count(old) == 1 else None
 MUTATIONS = [
+    ("findings outside a standard's mapping are dropped", '    if not applies:\n        return []\n    return [p for p, f',
+     '    if True:\n        return []\n    return [p for p, f'),
+    ("the SOC 2 Markdown leaves out the other open findings",
+     '    L += other_markdown(other_rows(artifact, "soc2_tsc", any(r["in_scope"] == "Yes" for r in rows)), "SOC 2")', '    pass'),
+    ("the HIPAA Markdown leaves out the other open findings",
+     '    L += other_markdown(other_rows(artifact, "hipaa_security_rule", any(r["applies"] == "Yes" for r in rows)),',
+     '    L += [] or ('),
+    ("the other open findings say only the condition", '            [[p["id"], p["control"], "Not met: " + p["condition"], p["severity"], p["owner"], p["opened"], p["due"],',
+     '            [[p["id"], p["control"], p["condition"], p["severity"], p["owner"], p["opened"], p["due"],'),
+    ("a finding ruled out of a standard is listed as outside it",
+     '            if not (f.get("affects") or {}).get(std) and not (f.get("affects_ruled_out") or {}).get(std)]',
+     '            if not (f.get("affects") or {}).get(std)]'),
     ("a HIPAA finding citing a paragraph is not resolved", '@hipaa_rows@            target = aliases.get(rid, rid)', '            target = rid'),
     ("every SP 800-53 finding off the record reads as outside moderate",
      '    return e is not None and not e.get("moderate") and not e.get("withdrawn")', '    return True'),
@@ -1300,7 +1344,8 @@ for what, old, new in MUTATIONS:
     M = load(path)
     noticed = bool(verify(M, ART)) or bool(verify(M, forced)) or bool(verify(M, hostile)) or bool(verify_soc2(M, ART))
     if not noticed:
-        noticed = bool(verify_soc2(M, soc_forced)) or bool(verify_soc2(M, soc_hostile)) or bool(verify_soc2(M, indep))
+        noticed = (bool(verify_soc2(M, soc_forced)) or bool(verify_soc2(M, soc_hostile)) or bool(verify_soc2(M, indep))
+                   or bool(verify_soc2(M, ruled)))
     if not noticed:
         noticed = (any(verify_matrix(M, ART, o_) for o_ in MATRIX)
                    or any(verify_matrix(M, r_, o_) for r_, o_ in POS_MATRIX))

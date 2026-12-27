@@ -152,6 +152,41 @@ def treatment_rows(artifact: dict, std: str) -> list[dict]:
     return out
 
 
+def other_rows(artifact: dict, std: str, applies: bool) -> list[dict]:
+    """The record's open findings that no requirement of std carries: their Baseline control maps to nothing in
+    std, so no row of its output names them. They are still open weaknesses of the same system, so an auditor of
+    std sees them too, in their own table. A finding that bears on std only through a requirement the record rules
+    out is not listed. Nothing is listed when std does not apply to the system at all."""
+    if not applies:
+        return []
+    return [p for p, f in zip(treatment_rows(artifact, std), artifact.get("findings", []))
+            if not (f.get("affects") or {}).get(std) and not (f.get("affects_ruled_out") or {}).get(std)]
+
+
+OTHER_HEAD = ["Finding", "Baseline control", "Not met", "Severity", "Owner", "Opened", "Due", "State"]
+
+
+def other_sheet(others: list[dict]) -> tuple:
+    return ("Other open findings", OTHER_HEAD,
+            [[p["id"], p["control"], "Not met: " + p["condition"], p["severity"], p["owner"], p["opened"], p["due"],
+              p["state"]] for p in others],
+            [9, 14, 60, 10, 22, 12, 12, 10])
+
+
+def other_markdown(others: list[dict], name: str) -> list[str]:
+    """The table of open findings outside the standard's mapping, or nothing when there are none."""
+    if not others:
+        return []
+    L = ["", "## Other open findings\n",
+         f"Open findings in the same record whose Baseline controls map to no requirement of {name}. No row above "
+         "carries them, but they are open weaknesses of the same system, and an auditor should see every one.\n",
+         "| " + " | ".join(OTHER_HEAD) + " |", "|" + "---|" * len(OTHER_HEAD)]
+    for p in others:
+        L.append(f"| {_md(p['id'])} | {_md(p['control'])} | {_md('Not met: ' + p['condition'])} | {_md(p['severity'])} | "
+                 f"{_md(p['owner'])} | {_md(p['opened'])} | {_md(p['due'])} | {_md(p['state'])} |")
+    return L
+
+
 CLAUSE_RANK = ["Missing", "Partial", "Needs a person", "Not applicable", "Met"]
 NEXT_STEP = {
     "Met": "Keep the evidence current; it is checked again on every run.",
@@ -755,6 +790,7 @@ def soc2_markdown(artifact: dict, rows: list[dict], plan: list[dict]) -> str:
                  f"{_md(p['severity'])} | {_md(p['owner'])} | {_md(p['opened'])} | {_md(p['due'])} | {_md(p['state'])} |")
     if not shown:
         L.append("| none | | | | | | | | |")
+    L += other_markdown(other_rows(artifact, "soc2_tsc", any(r["in_scope"] == "Yes" for r in rows)), "SOC 2")
     return "\n".join(L) + "\n"
 
 
@@ -964,6 +1000,8 @@ def hipaa_markdown(artifact: dict, rows: list[dict], plan: list[dict]) -> str:
                  f"{_md(p['severity'])} | {_md(p['owner'])} | {_md(p['opened'])} | {_md(p['due'])} | {_md(p['state'])} |")
     if not shown:
         L.append("| none | | | | | | | | |")
+    L += other_markdown(other_rows(artifact, "hipaa_security_rule", any(r["applies"] == "Yes" for r in rows)),
+                        "the Security Rule")
     return "\n".join(L) + "\n"
 
 
@@ -1163,6 +1201,8 @@ def nist_markdown(artifact: dict, rows: list[dict], plan: list[dict], output: st
                  f"{_md(p['severity'])} | {_md(p['owner'])} | {_md(p['opened'])} | {_md(p['due'])} | {_md(p['state'])} |")
     if not shown:
         L.append("| none | | | | | | | | |")
+    L += other_markdown(other_rows(artifact, STANDARDS[output], any(r["applies"] == "Yes" for r in rows)),
+                        {"nist_800_53": "SP 800-53", "nist_800_171": "SP 800-171"}.get(output, "the AI RMF"))
     return "\n".join(L) + "\n"
 
 
@@ -1357,6 +1397,7 @@ def write(artifact: dict, standard: str, out_dir: str, register_path: str | None
              [[p["id"], p["control"], ", ".join(p["annex_a"]), "Not met: " + p["condition"], p["severity"], p["owner"],
                p["opened"], p["due"], p["state"]] for p in plan if p["annex_a"]],
              [9, 14, 30, 60, 10, 22, 12, 14, 10]),
+            other_sheet(other_rows(artifact, std, any(r["applies"] == "Yes" for r in rows))),
         ])
         return [os.path.basename(base + ".md"), os.path.basename(base + ".xlsx")]
     if standard == "hipaa":
@@ -1378,6 +1419,7 @@ def write(artifact: dict, standard: str, out_dir: str, register_path: str | None
              [[p["id"], p["control"], ", ".join(p["annex_a"]), "Not met: " + p["condition"], p["severity"], p["owner"],
                p["opened"], p["due"], p["state"]] for p in plan if p["annex_a"]],
              [9, 14, 30, 60, 10, 22, 12, 12, 10]),
+            other_sheet(other_rows(artifact, std, any(r["applies"] == "Yes" for r in rows))),
         ])
         return [os.path.basename(base + ".md"), os.path.basename(base + ".xlsx")]
     if standard == "soc2":
@@ -1405,6 +1447,7 @@ def write(artifact: dict, standard: str, out_dir: str, register_path: str | None
              [[c.get("name", ""), c.get("type", ""), c.get("description", "")] for c in subj.get("components", [])]
              + [["Boundary", "", subj.get("boundary", "")]],
              [24, 14, 90]),
+            other_sheet(other_rows(artifact, std, any(r["in_scope"] == "Yes" for r in rows))),
         ])
         return [os.path.basename(base + ".md"), os.path.basename(base + ".xlsx")]
     rows, plan = soa_rows(artifact, std), treatment_rows(artifact, std)
