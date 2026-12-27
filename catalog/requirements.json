@@ -7146,263 +7146,328 @@
    "requirements": [
     {
      "id": "164.308(a)(1)(i)",
-     "title": "Security management process"
+     "title": "Security management process",
+     "type": "standard"
     },
     {
      "id": "164.308(a)(1)(ii)(A)",
-     "title": "Risk analysis"
+     "title": "Risk analysis",
+     "type": "required"
     },
     {
      "id": "164.308(a)(1)(ii)(B)",
-     "title": "Risk management"
+     "title": "Risk management",
+     "type": "required"
     },
     {
      "id": "164.308(a)(1)(ii)(C)",
-     "title": "Sanction policy"
+     "title": "Sanction policy",
+     "type": "required"
     },
     {
      "id": "164.308(a)(1)(ii)(D)",
-     "title": "Information system activity review"
+     "title": "Information system activity review",
+     "type": "required"
     },
     {
      "id": "164.308(a)(2)",
-     "title": "Assigned security responsibility"
+     "title": "Assigned security responsibility",
+     "type": "standard"
     },
     {
      "id": "164.308(a)(3)(i)",
-     "title": "Workforce security"
+     "title": "Workforce security",
+     "type": "standard"
     },
     {
      "id": "164.308(a)(3)(ii)(A)",
-     "title": "Authorization and/or supervision"
+     "title": "Authorization and/or supervision",
+     "type": "addressable"
     },
     {
      "id": "164.308(a)(3)(ii)(B)",
-     "title": "Workforce clearance procedure"
+     "title": "Workforce clearance procedure",
+     "type": "addressable"
     },
     {
      "id": "164.308(a)(3)(ii)(C)",
-     "title": "Termination procedures"
+     "title": "Termination procedures",
+     "type": "addressable"
     },
     {
      "id": "164.308(a)(4)(i)",
-     "title": "Information access management"
+     "title": "Information access management",
+     "type": "standard"
     },
     {
      "id": "164.308(a)(4)(ii)(A)",
-     "title": "Isolating health care clearinghouse functions"
+     "title": "Isolating health care clearinghouse functions",
+     "type": "required"
     },
     {
      "id": "164.308(a)(4)(ii)(B)",
-     "title": "Access authorization"
+     "title": "Access authorization",
+     "type": "addressable"
     },
     {
      "id": "164.308(a)(4)(ii)(C)",
-     "title": "Access establishment and modification"
+     "title": "Access establishment and modification",
+     "type": "addressable"
     },
     {
      "id": "164.308(a)(5)(i)",
-     "title": "Security awareness and training"
+     "title": "Security awareness and training",
+     "type": "standard"
     },
     {
      "id": "164.308(a)(5)(ii)(A)",
-     "title": "Security reminders"
+     "title": "Security reminders",
+     "type": "addressable"
     },
     {
      "id": "164.308(a)(5)(ii)(B)",
-     "title": "Protection from malicious software"
+     "title": "Protection from malicious software",
+     "type": "addressable"
     },
     {
      "id": "164.308(a)(5)(ii)(C)",
-     "title": "Log-in monitoring"
+     "title": "Log-in monitoring",
+     "type": "addressable"
     },
     {
      "id": "164.308(a)(5)(ii)(D)",
-     "title": "Password management"
+     "title": "Password management",
+     "type": "addressable"
     },
     {
      "id": "164.308(a)(6)(i)",
-     "title": "Security incident procedures"
+     "title": "Security incident procedures",
+     "type": "standard"
     },
     {
      "id": "164.308(a)(6)(ii)",
-     "title": "Response and reporting"
+     "title": "Response and reporting",
+     "type": "required"
     },
     {
      "id": "164.308(a)(7)(i)",
-     "title": "Contingency plan"
+     "title": "Contingency plan",
+     "type": "standard"
     },
     {
      "id": "164.308(a)(7)(ii)(A)",
-     "title": "Data backup plan"
+     "title": "Data backup plan",
+     "type": "required"
     },
     {
      "id": "164.308(a)(7)(ii)(B)",
-     "title": "Disaster recovery plan"
+     "title": "Disaster recovery plan",
+     "type": "required"
     },
     {
      "id": "164.308(a)(7)(ii)(C)",
-     "title": "Emergency mode operation plan"
+     "title": "Emergency mode operation plan",
+     "type": "required"
     },
     {
      "id": "164.308(a)(7)(ii)(D)",
-     "title": "Testing and revision procedures"
+     "title": "Testing and revision procedures",
+     "type": "addressable"
     },
     {
      "id": "164.308(a)(7)(ii)(E)",
-     "title": "Applications and data criticality analysis"
+     "title": "Applications and data criticality analysis",
+     "type": "addressable"
     },
     {
      "id": "164.308(a)(8)",
-     "title": "Evaluation"
+     "title": "Evaluation",
+     "type": "standard"
     },
     {
      "id": "164.308(b)(1)",
-     "title": "Business associate contracts"
+     "title": "Business associate contracts",
+     "type": "standard"
     },
     {
      "id": "164.308(b)(3)",
-     "title": "Written contract or other arrangement"
+     "title": "Written contract or other arrangement",
+     "type": "required"
     },
     {
      "id": "164.310(a)(1)",
-     "title": "Facility access controls"
+     "title": "Facility access controls",
+     "type": "standard"
     },
     {
      "id": "164.310(a)(2)(i)",
-     "title": "Contingency operations"
+     "title": "Contingency operations",
+     "type": "addressable"
     },
     {
      "id": "164.310(a)(2)(ii)",
-     "title": "Facility security plan"
+     "title": "Facility security plan",
+     "type": "addressable"
     },
     {
      "id": "164.310(a)(2)(iii)",
-     "title": "Access control and validation procedures"
+     "title": "Access control and validation procedures",
+     "type": "addressable"
     },
     {
      "id": "164.310(a)(2)(iv)",
-     "title": "Maintenance records"
+     "title": "Maintenance records",
+     "type": "addressable"
     },
     {
      "id": "164.310(b)",
-     "title": "Workstation use"
+     "title": "Workstation use",
+     "type": "standard"
     },
     {
      "id": "164.310(c)",
-     "title": "Workstation security"
+     "title": "Workstation security",
+     "type": "standard"
     },
     {
      "id": "164.310(d)(1)",
-     "title": "Device and media controls"
+     "title": "Device and media controls",
+     "type": "standard"
     },
     {
      "id": "164.310(d)(2)(i)",
-     "title": "Disposal"
+     "title": "Disposal",
+     "type": "required"
     },
     {
      "id": "164.310(d)(2)(ii)",
-     "title": "Media re-use"
+     "title": "Media re-use",
+     "type": "required"
     },
     {
      "id": "164.310(d)(2)(iii)",
-     "title": "Accountability"
+     "title": "Accountability",
+     "type": "addressable"
     },
     {
      "id": "164.310(d)(2)(iv)",
-     "title": "Data backup and storage"
+     "title": "Data backup and storage",
+     "type": "addressable"
     },
     {
      "id": "164.312(a)(1)",
-     "title": "Access control"
+     "title": "Access control",
+     "type": "standard"
     },
     {
      "id": "164.312(a)(2)(i)",
-     "title": "Unique user identification"
+     "title": "Unique user identification",
+     "type": "required"
     },
     {
      "id": "164.312(a)(2)(ii)",
-     "title": "Emergency access procedure"
+     "title": "Emergency access procedure",
+     "type": "required"
     },
     {
      "id": "164.312(a)(2)(iii)",
-     "title": "Automatic logoff"
+     "title": "Automatic logoff",
+     "type": "addressable"
     },
     {
      "id": "164.312(a)(2)(iv)",
-     "title": "Encryption and decryption"
+     "title": "Encryption and decryption",
+     "type": "addressable"
     },
     {
      "id": "164.312(b)",
-     "title": "Audit controls"
+     "title": "Audit controls",
+     "type": "standard"
     },
     {
      "id": "164.312(c)(1)",
-     "title": "Integrity"
+     "title": "Integrity",
+     "type": "standard"
     },
     {
      "id": "164.312(c)(2)",
-     "title": "Mechanism to authenticate ePHI"
+     "title": "Mechanism to authenticate ePHI",
+     "type": "addressable"
     },
     {
      "id": "164.312(d)",
-     "title": "Person or entity authentication"
+     "title": "Person or entity authentication",
+     "type": "standard"
     },
     {
      "id": "164.312(e)(1)",
-     "title": "Transmission security"
+     "title": "Transmission security",
+     "type": "standard"
     },
     {
      "id": "164.312(e)(2)(i)",
-     "title": "Integrity controls"
+     "title": "Integrity controls",
+     "type": "addressable"
     },
     {
      "id": "164.312(e)(2)(ii)",
-     "title": "Encryption"
+     "title": "Encryption",
+     "type": "addressable"
     },
     {
      "id": "164.314(a)(1)",
-     "title": "Business associate contracts or other arrangements"
+     "title": "Business associate contracts or other arrangements",
+     "type": "standard"
     },
     {
      "id": "164.314(a)(2)(i)",
-     "title": "Business associate contracts"
+     "title": "Business associate contracts",
+     "type": "required"
     },
     {
      "id": "164.314(a)(2)(ii)",
-     "title": "Other arrangements"
+     "title": "Other arrangements",
+     "type": "required"
     },
     {
      "id": "164.314(a)(2)(iii)",
-     "title": "Business associate contracts with subcontractors"
+     "title": "Business associate contracts with subcontractors",
+     "type": "required"
     },
     {
      "id": "164.314(b)(1)",
-     "title": "Requirements for group health plans"
+     "title": "Requirements for group health plans",
+     "type": "standard"
     },
     {
      "id": "164.314(b)(2)",
-     "title": "Implementation specifications (group health plans)"
+     "title": "Implementation specifications (group health plans)",
+     "type": "required"
     },
     {
      "id": "164.316(a)",
-     "title": "Policies and procedures"
+     "title": "Policies and procedures",
+     "type": "standard"
     },
     {
      "id": "164.316(b)(1)",
-     "title": "Documentation"
+     "title": "Documentation",
+     "type": "standard"
     },
     {
      "id": "164.316(b)(2)(i)",
-     "title": "Time limit (retain 6 years)"
+     "title": "Time limit (retain 6 years)",
+     "type": "required"
     },
     {
      "id": "164.316(b)(2)(ii)",
-     "title": "Availability"
+     "title": "Availability",
+     "type": "required"
     },
     {
      "id": "164.316(b)(2)(iii)",
-     "title": "Updates"
+     "title": "Updates",
+     "type": "required"
     }
    ],
    "aliases": {
@@ -7413,7 +7478,8 @@
     "164.308(a)(6)": "164.308(a)(6)(i)",
     "164.308(a)(7)": "164.308(a)(7)(i)"
    },
-   "listed": 65
+   "listed": 65,
+   "types": "Under 45 CFR 164.306(d): a standard must be met; a required implementation specification must be implemented; an addressable one must be assessed, and implemented if reasonable and appropriate, or the reason documented and an equivalent measure implemented if reasonable and appropriate. HHS proposed removing the addressable category in January 2025; that rule is not final (as of December 2026)."
   },
   "iso_42001": {
    "name": "ISO/IEC 42001:2023 Annex A",

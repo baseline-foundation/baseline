@@ -2,7 +2,7 @@
   "$comment": "Machine-readable entry point for the Baseline methodology. Stable path; fetch this first.",
   "organization": "Baseline Foundation",
   "site": "https://thebaselinefoundation.org",
-  "release": "0.23.0",
+  "release": "0.24.0",
   "protocol_version": "0.5.1",
   "crosswalk_version": "0.11.0",
   "crosswalk_status": "seed",
@@ -53,6 +53,10 @@
     "example_iso_9001_evidence_map": "https://thebaselinefoundation.org/examples/iso_9001-evidence-map.md",
     "example_iso_42001_statement_of_applicability": "https://thebaselinefoundation.org/examples/iso_42001-statement-of-applicability.md",
     "example_soc2_controls_matrix": "https://thebaselinefoundation.org/examples/soc2-controls-matrix.md",
+    "example_hipaa_safeguard_matrix": "https://thebaselinefoundation.org/examples/hipaa-safeguard-matrix.md",
+    "example_nist_800_53_ssp_and_poam": "https://thebaselinefoundation.org/examples/nist_800_53-ssp-and-poam.md",
+    "example_nist_800_171_ssp_and_poam": "https://thebaselinefoundation.org/examples/nist_800_171-ssp-and-poam.md",
+    "example_nist_ai_rmf_profile": "https://thebaselinefoundation.org/examples/nist_ai_rmf-profile.md",
     "example_management_register": "https://thebaselinefoundation.org/examples/management-system.example.json",
     "management_system_templates": "https://thebaselinefoundation.org/templates/management-system/README.md",
     "auditor_outputs_tool": "https://raw.githubusercontent.com/baseline-foundation/baseline/main/tools/auditor_outputs.py",
@@ -88,7 +92,7 @@
     "ISO/IEC 42001:2023 (AI management)",
     "NIST AI RMF 1.0"
   ],
-  "validator_version": "0.18.0",
+  "validator_version": "0.19.0",
   "oscal": {
     "version": "1.2.3",
     "documents": [

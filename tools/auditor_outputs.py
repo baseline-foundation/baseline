@@ -8,7 +8,11 @@ or, from the validator, --auditor-output iso_27001 (repeatable). For ISO/IEC 270
 below; for ISO/IEC 42001:2023 the same three, named iso_42001-...; for ISO 9001:2026 an evidence map and gap
 report (iso_9001-evidence-map.md and .xlsx), judged from the organization's management-system register; for
 SOC 2 a controls matrix (soc2-controls-matrix.md and .xlsx): each Trust Services Criterion the record decides,
-whether it is in scope, the controls that meet it, how each was tested, the result and the exceptions.
+whether it is in scope, the controls that meet it, how each was tested, the result and the exceptions; for the
+HIPAA Security Rule a safeguard matrix (hipaa-safeguard-matrix.md and .xlsx): each standard and required or
+addressable specification, whether it applies, how it is met and tested, and what the rule asks; for SP 800-53
+and SP 800-171 a system security plan summary and POA&M (nist_800_53-ssp-and-poam, nist_800_171-ssp-and-poam);
+and for the NIST AI RMF a current profile (nist_ai_rmf-profile).
 
   iso_27001-statement-of-applicability.md    the Statement of Applicability (clause 6.1.3 d) and
                                              the risk treatment plan (6.1.3 e), for reading
@@ -45,7 +49,9 @@ def escape(text: str) -> str:
     """XML-escape text for an element or attribute value."""
     return (text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
             .replace('"', "&quot;"))
-STANDARDS = {"iso_27001": "iso_27001_2022", "iso_9001": "iso_9001_2026", "iso_42001": "iso_42001", "soc2": "soc2_tsc"}
+STANDARDS = {"iso_27001": "iso_27001_2022", "iso_9001": "iso_9001_2026", "iso_42001": "iso_42001", "soc2": "soc2_tsc",
+             "hipaa": "hipaa_security_rule", "nist_800_53": "nist_800_53_r5", "nist_800_171": "nist_800_171_r3",
+             "nist_ai_rmf": "nist_ai_rmf"}
 
 # Implementation status, from the worst status among the Baseline controls that map the requirement.
 IMPLEMENTED = {
@@ -646,6 +652,11 @@ def soc2_rows(artifact: dict) -> list[dict]:
         row = {"id": rid, "title": d.get("title", ""), "category": category, "baseline_controls": bl,
                "controls": [], "tests": [], "evidence_ids": refs.get(rid, {}).get("evidence_ids", []),
                "exceptions": exceptions.get(rid, [])}
+        why_not = _contradiction(rid, state, d.get("controls", []))
+        if why_not:
+            raise ValueError(why_not)
+        if state == "not-applicable" and row["exceptions"]:
+            raise ValueError(f"{rid}: does not apply, yet {', '.join(row['exceptions'])} is a finding on it")
         failed = False
         for dc in d.get("controls", []):
             cid = dc["id"]
@@ -741,6 +752,414 @@ def soc2_markdown(artifact: dict, rows: list[dict], plan: list[dict]) -> str:
     shown = [p for p in plan if p["annex_a"]]
     for p in shown:
         L.append(f"| {_md(p['id'])} | {_md(p['control'])} | {_md(', '.join(p['annex_a']))} | {_md(p['condition'])} | "
+                 f"{_md(p['severity'])} | {_md(p['owner'])} | {_md(p['opened'])} | {_md(p['due'])} | {_md(p['state'])} |")
+    if not shown:
+        L.append("| none | | | | | | | | |")
+    return "\n".join(L) + "\n"
+
+
+# ---------------------------------------------------------------- HIPAA safeguard matrix
+
+HIPAA_GROUP = {"164.308": "Administrative safeguards", "164.310": "Physical safeguards", "164.312": "Technical safeguards",
+               "164.314": "Organizational requirements", "164.316": "Policies, procedures and documentation"}
+HIPAA_TYPE = {"standard": "Standard", "required": "Required", "addressable": "Addressable"}
+HIPAA_RESULT = {**IMPLEMENTED, "exception": "Not fully implemented: see the risk findings",
+                "partial": "Not fully implemented: see the risk findings"}
+HIPAA_ASKS = {"standard": "Meet the standard.", "required": "Implement it.",
+              "addressable": "Assess it. Implement it if reasonable and appropriate; if not, document why, and implement "
+                             "an equivalent measure if that is reasonable and appropriate (45 CFR 164.306(d)(3))."}
+
+
+def _framework(std: str) -> dict:
+    with open(os.path.join(HERE, "..", "catalog", "requirements.json"), encoding="utf-8") as fh:
+        return json.load(fh)["frameworks"][std]
+
+
+def hipaa_types() -> dict:
+    return {e["id"]: e.get("type") for e in _framework("hipaa_security_rule")["requirements"]}
+
+
+def _evidence(refs: dict, rid: str, aliases: dict) -> list:
+    """Evidence for a requirement from every reference key that resolves to it (164.308(a)(3) holds the
+    evidence for 164.308(a)(3)(i))."""
+    return sorted({e for k, v in refs.items() if aliases.get(k, k) == rid for e in (v or {}).get("evidence_ids", [])})
+
+
+def _contradiction(rid: str, state: str, listed: list) -> str:
+    """Why a row's state disagrees with the statuses of the controls it lists, or ''."""
+    na = [c for c in listed if c.get("status") == "not-applicable"]
+    if state == "scoped-out" and (not listed or len(na) != len(listed)):
+        return f"{rid}: shown as scoped out, but not every control that tests it is declared not applicable"
+    if state == "no-check-yet" and listed:
+        return f"{rid}: shown as having no control yet, but it lists controls"
+    if state == "checked" and listed and len(na) == len(listed):
+        return f"{rid}: shown as tested, but every control that tests it is declared not applicable"
+    if state == "checked" and not listed:
+        return f"{rid}: shown as tested, but it lists no control"
+    return ""
+
+
+def hipaa_required_specs(sid: str, rows: list[dict]) -> list[dict]:
+    """The required implementation specifications that apply under a standard: those whose section number
+    continues the standard's (164.308(a)(1)(ii)(A) under 164.308(a)(1)(i); 164.316(b)(2)(i) under 164.316(b)(1))."""
+    parent = sid[:-3] if sid.endswith(("(1)", "(i)")) else None
+    return [x for x in rows if parent and x["id"] != sid and x["id"].startswith(parent)
+            and x["kind"] == "required" and x["applies"] in ("Yes", "Decision needed")]
+
+
+def hipaa_rows(artifact: dict) -> list[dict]:
+    """One row per Security Rule standard and implementation specification the record decides, in order.
+    Each row says whether it is a standard or a required or addressable specification, whether it applies,
+    which controls meet it, how each was tested and with what result, what the rule asks of the organization,
+    the evidence, and the findings against it. A row that disagrees with the rest of the record is refused."""
+    appl = (artifact.get("applicability") or {}).get("frameworks", {}).get("hipaa_security_rule")
+    if not appl or not appl.get("detail"):
+        raise ValueError("the record has no applicability for hipaa_security_rule; it cannot give a HIPAA safeguard matrix")
+    types = hipaa_types()
+    aliases = _framework("hipaa_security_rule").get("aliases") or {}
+    controls = {c["id"]: c for c in artifact.get("controls", [])}
+    checks = {c["id"]: c for c in artifact.get("checks", [])}
+    refs = artifact.get("standards", {}).get("hipaa_security_rule", {}).get("references", {})
+    decided = {d["id"] for d in appl["detail"]}
+    findings = {}
+    for f in artifact.get("findings", []):
+        for rid in (f.get("affects") or {}).get("hipaa_security_rule", []):
+            target = aliases.get(rid, rid)
+            if target not in decided:
+                raise ValueError(f"{f.get('id')}: a finding on HIPAA {rid}, which the record's applicability does not decide")
+            findings.setdefault(target, []).append(f["id"])
+    rows = []
+    for d in appl["detail"]:
+        rid, state = d["id"], d["state"]
+        kind = types.get(rid)
+        if kind not in HIPAA_TYPE:
+            raise ValueError(f"{rid}: not a HIPAA Security Rule standard or specification this tool knows")
+        group = HIPAA_GROUP.get(rid[:7])
+        if not group:
+            raise ValueError(f"{rid}: not in a Security Rule section this tool knows")
+        row = {"id": rid, "title": d.get("title", ""), "group": group, "type": HIPAA_TYPE[kind], "kind": kind,
+               "controls": [], "tests": [], "evidence_ids": _evidence(refs, rid, aliases),
+               "findings": sorted(set(findings.get(rid, [])))}
+        why_not = _contradiction(rid, state, d.get("controls", []))
+        if why_not:
+            raise ValueError(why_not)
+        if state == "not-applicable" and row["findings"]:
+            raise ValueError(f"{rid}: does not apply, yet {', '.join(row['findings'])} is a finding on it")
+        failed = False
+        for dc in d.get("controls", []):
+            cid = dc["id"]
+            if cid not in controls:
+                raise ValueError(f"{rid}: names {cid}, which the record's controls do not hold")
+            c = controls[cid]
+            if dc.get("status") != c.get("status_detail"):
+                raise ValueError(f"{rid}: says {cid} is {dc.get('status')!r}, but the control's result is "
+                                 f"{c.get('status_detail')!r}")
+            stmt = ((c.get("implementation") or {}).get("statement") or "").strip()
+            row["controls"].append(f"{cid} {c.get('title', '')}".strip() + (f": {stmt}" if stmt else
+                                                                              ": no statement of how it is met"))
+            for chk in c.get("checks", []):
+                k = checks.get(chk)
+                if k is None:
+                    raise ValueError(f"{cid}: lists {chk}, which the record's checks do not hold")
+                if k.get("status") not in CHECK_RESULT:
+                    raise ValueError(f"{chk}: the record has a check status this tool does not know: {k.get('status')!r}")
+                failed = failed or k["status"] == "fail"
+                how = "script" if k.get("kind") == "deterministic" else "a person's attested answer"
+                row["tests"].append(f"{chk} ({how}, {k.get('method', '')}): {CHECK_RESULT[k['status']]}")
+        if state == "checked":
+            w = worst([c.get("status", "") for c in d.get("controls", [])])
+            if w == "satisfied" and (failed or row["findings"]):
+                raise ValueError(f"{rid}: every control is satisfied, yet a test failed or a finding is open on it")
+            asks = "Implemented." if w == "satisfied" else HIPAA_ASKS[kind]
+            row.update(applies="Yes", result=HIPAA_RESULT[w], result_detail=w, why="", asks=asks)
+        elif state == "no-check-yet":
+            row.update(applies="Yes", result="No Baseline control yet: the organization must evidence it directly",
+                       result_detail="no-check-defined", why="", asks=HIPAA_ASKS[kind])
+        elif state == "scoped-out":
+            row.update(applies="Yes", result="Not tested here: its Baseline controls are declared not applicable",
+                       result_detail="scoped-out", why="", asks=HIPAA_ASKS[kind])
+        elif state == "not-applicable":
+            why = (d.get("why") or "").strip()
+            if not why:
+                raise ValueError(f"{rid}: the record says it does not apply but gives no reason")
+            row.update(applies="No", result="Does not apply", result_detail="not-applicable", why=why, asks="")
+        elif state == "question":
+            row.update(applies="Decision needed", result="Decision needed: answer " + ", ".join(d.get("waiting_on", []))
+                       + " in the scope file", result_detail="question", why="", asks="")
+        else:
+            raise ValueError(f"{rid}: unknown applicability state {state!r}")
+        rows.append(row)
+    # A standard is met only with its required implementation specifications (45 CFR 164.306(c)-(d)): a
+    # standard whose own controls pass reads no better than its required specifications that apply.
+    for r in rows:
+        if r["kind"] != "standard" or r["applies"] != "Yes":
+            continue
+        specs = hipaa_required_specs(r["id"], rows)
+        # A requirement nobody tests here (scoped out, or no control yet) is at best not assessed: that holds for
+        # the standard's own reading and for each required specification under it.
+        own = "no-check-defined" if r["result_detail"] == "scoped-out" else r["result_detail"]
+        level = {x["id"]: ("no-check-defined" if x["result_detail"] == "scoped-out" else x["result_detail"])
+                 for x in specs}
+        worse = [x for x in specs if level[x["id"]] in SEVERITY and own in SEVERITY
+                 and SEVERITY.index(level[x["id"]]) < SEVERITY.index(own)]
+        waiting = [x["id"] for x in specs if x["result_detail"] == "question"]
+        if worse:
+            w = worst([level[x["id"]] for x in worse])
+            r.update(result=HIPAA_RESULT[w] + f" (through its required specifications: {', '.join(x['id'] for x in worse)})",
+                     result_detail=w, asks=HIPAA_ASKS["standard"] + " Its required specifications are part of it.")
+        if waiting:
+            if r["result_detail"] == "satisfied":  # its own controls pass, but the standard is not met until they are decided
+                r.update(result="Decision needed: its own controls pass",
+                         asks=HIPAA_ASKS["standard"] + " Its required specifications are part of it.")
+            r["result"] += f" (required specifications waiting on a decision: {', '.join(waiting)})"
+    return rows
+
+
+def hipaa_markdown(artifact: dict, rows: list[dict], plan: list[dict]) -> str:
+    subj, run = artifact.get("subject", {}), artifact.get("run", {})
+    applies = (artifact.get("applicability") or {}).get("frameworks", {}).get("hipaa_security_rule", {}).get("applies")
+    counts = {}
+    for r in rows:
+        counts[(r["applies"], r["type"])] = counts.get((r["applies"], r["type"]), 0) + 1
+    n = lambda a, t=None: sum(v for (x, y), v in counts.items() if x == a and (t is None or y == t))
+    L = ["# HIPAA Security Rule safeguard matrix\n",
+         "- **Rule:** 45 CFR Part 164 Subpart C, the Security Rule as in force. HHS proposed in January 2025 to remove "
+         "the addressable category; that rule is not final, and the matrix follows the current one.",
+         f"- **System and boundary:** {_md(subj.get('name', ''))}. {_md(subj.get('boundary', ''))}",
+         f"- **Record:** {_md(run.get('finished', '')[:10])}, commit {_md(str(subj.get('commit', ''))[:12])}, "
+         + ("run by an independent party." if (artifact.get("baseline") or {}).get("tier") == "certified"
+            else "run and reported by the organization itself."),
+         "- **Limits:** a safeguard matrix generated by Baseline from one record. It is not a risk analysis, a legal "
+         "opinion or a finding of compliance; HHS does not certify compliance or recognize any outside certification of it. The risk "
+         "analysis the rule requires (164.308(a)(1)(ii)(A)) is the organization's own; this record is evidence for it. "
+         "The mappings are Baseline's proposals.\n"]
+    if applies is False:
+        L.append("**The Security Rule does not apply to this system, by the record's facts.** Each row says why.\n")
+    L.append(f"{len(rows)} standards and implementation specifications: {n('Yes')} apply "
+             f"({n('Yes', 'Standard')} standards, {n('Yes', 'Required')} required and {n('Yes', 'Addressable')} "
+             f"addressable specifications), {n('No')} do not, {n('Decision needed')} wait on a decision. A standard must be "
+             "met and a required specification implemented. An addressable specification must be assessed: implemented "
+             "if reasonable and appropriate, or its reason documented and an equivalent measure implemented if that is "
+             "reasonable and appropriate.\n")
+    for group in dict.fromkeys(r["group"] for r in rows):
+        L += [f"## {group}\n", "| Section | Title | Type | Applies | Controls and how they are met | How tested | Result | "
+              "What the rule asks | Evidence | Findings |", "|---|---|---|---|---|---|---|---|---|---|"]
+        for r in rows:
+            if r["group"] != group:
+                continue
+            L.append(f"| {_md(r['id'])} | {_md(r['title'])} | {_md(r['type'])} | {_md(r['applies'])}"
+                     f"{(': ' + _md(r['why'])) if r['why'] else ''} | {_md('; '.join(r['controls']))} | "
+                     f"{_md('; '.join(r['tests']))} | {_md(r['result'])} | {_md(r['asks'])} | "
+                     f"{_md(', '.join(r['evidence_ids']))} | {_md(', '.join(r['findings']))} |")
+        L.append("")
+    L += ["## Risk findings\n", "The findings in the record that bear on the Security Rule, with the sections they "
+          "affect: an input to the organization's risk analysis and risk management (164.308(a)(1)(ii)(A) and (B)), "
+          "not a substitute for them.\n",
+          "| Finding | Baseline control | Sections | Not met | Severity | Owner | Opened | Due | State |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    shown = [p for p in plan if p["annex_a"]]
+    for p in shown:
+        not_met = _md("Not met: " + p["condition"])
+        L.append(f"| {_md(p['id'])} | {_md(p['control'])} | {_md(', '.join(p['annex_a']))} | {not_met} | "
+                 f"{_md(p['severity'])} | {_md(p['owner'])} | {_md(p['opened'])} | {_md(p['due'])} | {_md(p['state'])} |")
+    if not shown:
+        L.append("| none | | | | | | | | |")
+    return "\n".join(L) + "\n"
+
+
+# ---------------------------------------------------------------- NIST: system security plan, POA&M, AI RMF profile
+
+NIST_FAMILY_53 = {"AC": "Access Control", "AT": "Awareness and Training", "AU": "Audit and Accountability",
+                  "CA": "Assessment, Authorization, and Monitoring", "CM": "Configuration Management",
+                  "CP": "Contingency Planning", "IA": "Identification and Authentication", "IR": "Incident Response",
+                  "MA": "Maintenance", "MP": "Media Protection", "PE": "Physical and Environmental Protection",
+                  "PL": "Planning", "PM": "Program Management", "PS": "Personnel Security",
+                  "PT": "PII Processing and Transparency", "RA": "Risk Assessment",
+                  "SA": "System and Services Acquisition", "SC": "System and Communications Protection",
+                  "SI": "System and Information Integrity", "SR": "Supply Chain Risk Management"}
+NIST_FAMILY_171 = {"01": "Access Control", "02": "Awareness and Training", "03": "Audit and Accountability",
+                   "04": "Configuration Management", "05": "Identification and Authentication", "06": "Incident Response",
+                   "07": "Maintenance", "08": "Media Protection", "09": "Personnel Security", "10": "Physical Protection",
+                   "11": "Risk Assessment", "12": "Security Assessment and Monitoring",
+                   "13": "System and Communications Protection", "14": "System and Information Integrity",
+                   "15": "Planning", "16": "System and Services Acquisition", "17": "Supply Chain Risk Management"}
+AI_RMF_FUNCTION = {"GOVERN": "Govern", "MAP": "Map", "MEASURE": "Measure", "MANAGE": "Manage"}
+STATED = {"implemented": "Implemented", "alternative": "Alternative implementation", "partial": "Partially implemented",
+          "planned": "Planned", "not-applicable": "Not applicable"}
+STATED_ORDER = ["planned", "partial", "alternative", "implemented", "not-applicable"]
+NIST_RESULT = {**IMPLEMENTED, "exception": "Not fully implemented: see the POA&M",
+               "partial": "Not fully implemented: see the POA&M"}
+
+
+def nist_group(std: str, rid: str) -> str:
+    import re as _re
+    if std == "nist_800_53_r5":
+        m = _re.match(r"^([A-Z]{2})-\d+(\(\d+\))?$", rid)
+        g = NIST_FAMILY_53.get(m.group(1)) if m else None
+    elif std == "nist_800_171_r3":
+        m = _re.match(r"^03\.(\d{2})\.\d{2}$", rid)
+        g = NIST_FAMILY_171.get(m.group(1)) if m else None
+    else:
+        m = _re.match(r"^([A-Z]+) \d+\.\d+$", rid)
+        g = AI_RMF_FUNCTION.get(m.group(1)) if m else None
+    if not g:
+        raise ValueError(f"{rid}: not a {std} requirement this tool knows")
+    return g
+
+
+def _outside_moderate(rid: str) -> bool:
+    """An SP 800-53 control the catalog lists but the moderate baseline does not select (PM-1, PM-5, CA-8). A
+    finding on one is listed in the POA&M on no row, unless it is an enhancement of a control the record
+    decides (SA-11(1)), which, as in the validator, is attached to its base control's row."""
+    with open(os.path.join(HERE, "..", "catalog", "requirements.json"), encoding="utf-8") as fh:
+        req = {e["id"]: e for e in json.load(fh)["frameworks"]["nist_800_53_r5"]["requirements"]}
+    e = req.get(rid) or req.get(rid.split("(")[0])
+    return e is not None and not e.get("moderate") and not e.get("withdrawn")
+
+
+def nist_rows(artifact: dict, std: str) -> list[dict]:
+    """One row per requirement the record decides, in order: whether it applies, the implementation status the
+    organization states, the controls that meet it and who is responsible, how each was tested and with what
+    result, the evidence, and the POA&M items against it. A row that disagrees with the rest of the record is
+    refused, as for the SOC 2 and HIPAA outputs."""
+    appl = (artifact.get("applicability") or {}).get("frameworks", {}).get(std)
+    if not appl or not appl.get("detail"):
+        raise ValueError(f"the record has no applicability for {std}; it cannot give this output")
+    controls = {c["id"]: c for c in artifact.get("controls", [])}
+    checks = {c["id"]: c for c in artifact.get("checks", [])}
+    refs = artifact.get("standards", {}).get(std, {}).get("references", {})
+    decided = {d["id"] for d in appl["detail"]}
+    poam = {}
+    for f in artifact.get("findings", []):
+        for rid in (f.get("affects") or {}).get(std, []):
+            target = rid if rid in decided or std != "nist_800_53_r5" else rid.split("(")[0]
+            if target not in decided:
+                if std == "nist_800_53_r5" and _outside_moderate(rid):
+                    continue  # outside the moderate baseline: listed in the POA&M, on no row
+                raise ValueError(f"{f.get('id')}: a finding on {std} {rid}, which the record's applicability does not decide")
+            poam.setdefault(target, []).append(f["id"])
+    rows = []
+    for d in appl["detail"]:
+        rid, state = d["id"], d["state"]
+        row = {"id": rid, "title": d.get("title", ""), "group": nist_group(std, rid), "controls": [], "roles": [],
+               "tests": [], "evidence_ids": (refs.get(rid) or {}).get("evidence_ids", []),
+               "poam": sorted(set(poam.get(rid, [])))}
+        why_not = _contradiction(rid, state, d.get("controls", []))
+        if why_not:
+            raise ValueError(why_not)
+        if state == "not-applicable" and row["poam"]:
+            raise ValueError(f"{rid}: does not apply, yet {', '.join(row['poam'])} is a POA&M item on it")
+        failed, stated = False, []
+        for dc in d.get("controls", []):
+            cid = dc["id"]
+            if cid not in controls:
+                raise ValueError(f"{rid}: names {cid}, which the record's controls do not hold")
+            c = controls[cid]
+            if dc.get("status") != c.get("status_detail"):
+                raise ValueError(f"{rid}: says {cid} is {dc.get('status')!r}, but the control's result is "
+                                 f"{c.get('status_detail')!r}")
+            imp = c.get("implementation") or {}
+            stmt = (imp.get("statement") or "").strip()
+            row["controls"].append(f"{cid} {c.get('title', '')}".strip() + (f": {stmt}" if stmt else
+                                                                              ": no statement of how it is met"))
+            if imp.get("responsible_role") and imp["responsible_role"] not in row["roles"]:
+                row["roles"].append(imp["responsible_role"])
+            stated.append(imp.get("status"))
+            for chk in c.get("checks", []):
+                k = checks.get(chk)
+                if k is None:
+                    raise ValueError(f"{cid}: lists {chk}, which the record's checks do not hold")
+                if k.get("status") not in CHECK_RESULT:
+                    raise ValueError(f"{chk}: the record has a check status this tool does not know: {k.get('status')!r}")
+                failed = failed or k["status"] == "fail"
+                how = "script" if k.get("kind") == "deterministic" else "a person's attested answer"
+                row["tests"].append(f"{chk} ({how}, {k.get('method', '')}): {CHECK_RESULT[k['status']]}")
+        known = [x for x in stated if x in STATED]
+        status_stated = (STATED[min(known, key=STATED_ORDER.index)] + ("" if len(known) == len(stated) else
+                         "; some controls state none") if known else ("Not stated" if stated else ""))
+        if state == "checked":
+            w = worst([c.get("status", "") for c in d.get("controls", [])])
+            if w == "satisfied" and (failed or row["poam"]):
+                raise ValueError(f"{rid}: every control is satisfied, yet a test failed or a POA&M item is open on it")
+            row.update(applies="Yes", stated=status_stated, result=NIST_RESULT[w], result_detail=w, why="")
+        elif state == "no-check-yet":
+            row.update(applies="Yes", stated="Not stated (no Baseline control yet)",
+                       result="No Baseline control yet: the organization must evidence it directly",
+                       result_detail="no-check-defined", why="")
+        elif state == "scoped-out":
+            row.update(applies="Yes", stated=status_stated,
+                       result="Not tested here: its Baseline controls are declared not applicable",
+                       result_detail="scoped-out", why="")
+        elif state == "not-applicable":
+            why = (d.get("why") or "").strip()
+            if not why:
+                raise ValueError(f"{rid}: the record says it does not apply but gives no reason")
+            row.update(applies="No", stated="Not applicable", result="Does not apply", result_detail="not-applicable",
+                       why=why)
+        elif state == "question":
+            row.update(applies="Decision needed", stated="",
+                       result="Decision needed: answer " + ", ".join(d.get("waiting_on", [])) + " in the scope file",
+                       result_detail="question", why="")
+        else:
+            raise ValueError(f"{rid}: unknown applicability state {state!r}")
+        rows.append(row)
+    return rows
+
+
+NIST_OUTPUT = {
+    "nist_800_53": ("nist_800_53-ssp-and-poam", "SP 800-53 system security plan summary and POA&M",
+                    "NIST SP 800-53 Rev. 5, the moderate baseline's controls and their enhancements",
+                    "a summary of the system security plan's control implementation and a plan of action and "
+                    "milestones, as workbook tables. The OSCAL system security plan, assessment results and POA&M "
+                    "from the same record (--oscal-dir) are the machine-readable versions. An authorization to operate "
+                    "is the authorizing official's decision, which no record makes."),
+    "nist_800_171": ("nist_800_171-ssp-and-poam", "SP 800-171 system security plan summary and POA&M",
+                     "NIST SP 800-171 Rev. 3",
+                     "a summary of the system security plan (requirement 03.15.02) and a plan of action and milestones "
+                     "(03.12.02). It gives no SPRS score: the DoD Assessment Methodology scores SP 800-171 Rev. 2, "
+                     "which DoD contracts still require, and this record assesses Rev. 3; a Rev. 3 score would not be "
+                     "the one DoD accepts."),
+    "nist_ai_rmf": ("nist_ai_rmf-profile", "NIST AI RMF profile", "NIST AI RMF 1.0 (AI 100-1), its 72 subcategories",
+                    "a current profile: for each subcategory, whether it applies and how far the organization's AI "
+                    "risk management meets it. The AI RMF is voluntary; there is nothing to certify against it."),
+}
+
+
+def nist_markdown(artifact: dict, rows: list[dict], plan: list[dict], output: str) -> str:
+    _, title, scope, what = NIST_OUTPUT[output]
+    subj, run = artifact.get("subject", {}), artifact.get("run", {})
+    counts = {}
+    for r in rows:
+        counts[r["applies"]] = counts.get(r["applies"], 0) + 1
+    L = [f"# {title}\n", f"- **Requirements:** {scope}.",
+         f"- **System and boundary:** {_md(subj.get('name', ''))}. {_md(subj.get('boundary', ''))}",
+         f"- **Record:** {_md(run.get('finished', '')[:10])}, commit {_md(str(subj.get('commit', ''))[:12])}, "
+         + ("run by an independent party." if (artifact.get("baseline") or {}).get("tier") == "certified"
+            else "run and reported by the organization itself."),
+         f"- **What this is:** {what} It is generated from the record, so it cannot disagree with it, and it is a "
+         "draft for the organization to adopt, not an assessment or an authorization. The mappings are Baseline's "
+         "proposals.\n",
+         f"{len(rows)} requirements: {counts.get('Yes', 0)} apply, {counts.get('No', 0)} do not, "
+         f"{counts.get('Decision needed', 0)} wait on a decision.\n"]
+    for group in dict.fromkeys(r["group"] for r in rows):
+        L += [f"## {group}\n", "| Requirement | Title | Applies | Stated status | Controls and how they are met | "
+              "Responsible | How tested | Result | Evidence | POA&M |", "|---|---|---|---|---|---|---|---|---|---|"]
+        for r in rows:
+            if r["group"] != group:
+                continue
+            L.append(f"| {_md(r['id'])} | {_md(r['title'])} | {_md(r['applies'])}"
+                     f"{(': ' + _md(r['why'])) if r['why'] else ''} | {_md(r['stated'])} | "
+                     f"{_md('; '.join(r['controls']))} | {_md(', '.join(r['roles']))} | {_md('; '.join(r['tests']))} | "
+                     f"{_md(r['result'])} | {_md(', '.join(r['evidence_ids']))} | {_md(', '.join(r['poam']))} |")
+        L.append("")
+    L += ["## Plan of action and milestones\n", "Each finding in the record that bears on these requirements: the "
+          "weakness, who owns it, and when it is due.\n",
+          "| Item | Baseline control | Requirements | Weakness (not met) | Severity | Point of contact | Detected | Scheduled completion | Status |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    shown = [p for p in plan if p["annex_a"]]
+    for p in shown:
+        L.append(f"| {_md(p['id'])} | {_md(p['control'])} | {_md(', '.join(p['annex_a']))} | "
+                 f"{_md('Not met: ' + p['condition'])} | "
                  f"{_md(p['severity'])} | {_md(p['owner'])} | {_md(p['opened'])} | {_md(p['due'])} | {_md(p['state'])} |")
     if not shown:
         L.append("| none | | | | | | | | |")
@@ -916,6 +1335,49 @@ def write(artifact: dict, standard: str, out_dir: str, register_path: str | None
                i.get("approved_on", ""), i.get("latest_record_on", ""), i.get("review_months", 12)]
               for i in register["items"] if isinstance(i, dict)],
              [14, 20, 40, 14, 50, 14, 14, 12, 12, 10]),
+        ])
+        return [os.path.basename(base + ".md"), os.path.basename(base + ".xlsx")]
+    if standard in NIST_OUTPUT:
+        rows, plan = nist_rows(artifact, std), treatment_rows(artifact, std)
+        os.makedirs(out_dir, exist_ok=True)
+        base = os.path.join(out_dir, NIST_OUTPUT[standard][0])
+        with open(base + ".md", "w", encoding="utf-8") as fh:
+            fh.write(nist_markdown(artifact, rows, plan, standard))
+        workbook(base + ".xlsx", [
+            ("Requirements",
+             ["Requirement", "Title", "Family or function", "Applies", "Why it does not apply", "Stated status",
+              "Controls and how they are met", "Responsible", "How tested", "Result", "Evidence", "POA&M"],
+             [[r["id"], r["title"], r["group"], r["applies"], r["why"], r["stated"], "\n".join(r["controls"]),
+               ", ".join(r["roles"]), "\n".join(r["tests"]), r["result"], ", ".join(r["evidence_ids"]),
+               ", ".join(r["poam"])] for r in rows],
+             [14, 34, 26, 14, 40, 22, 70, 16, 60, 34, 18, 14]),
+            ("POA&M",
+             ["Item", "Baseline control", "Requirements", "Weakness (not met)", "Severity", "Point of contact",
+              "Detected", "Scheduled completion", "Status"],
+             [[p["id"], p["control"], ", ".join(p["annex_a"]), "Not met: " + p["condition"], p["severity"], p["owner"],
+               p["opened"], p["due"], p["state"]] for p in plan if p["annex_a"]],
+             [9, 14, 30, 60, 10, 22, 12, 14, 10]),
+        ])
+        return [os.path.basename(base + ".md"), os.path.basename(base + ".xlsx")]
+    if standard == "hipaa":
+        rows, plan = hipaa_rows(artifact), treatment_rows(artifact, std)
+        os.makedirs(out_dir, exist_ok=True)
+        base = os.path.join(out_dir, "hipaa-safeguard-matrix")
+        with open(base + ".md", "w", encoding="utf-8") as fh:
+            fh.write(hipaa_markdown(artifact, rows, plan))
+        workbook(base + ".xlsx", [
+            ("Safeguard matrix",
+             ["Section", "Title", "Safeguard", "Type", "Applies", "Why it does not apply",
+              "Controls and how they are met", "How tested", "Result", "What the rule asks", "Evidence", "Findings"],
+             [[r["id"], r["title"], r["group"], r["type"], r["applies"], r["why"], "\n".join(r["controls"]),
+               "\n".join(r["tests"]), r["result"], r["asks"], ", ".join(r["evidence_ids"]), ", ".join(r["findings"])]
+              for r in rows],
+             [18, 34, 22, 12, 14, 40, 70, 60, 34, 50, 18, 14]),
+            ("Risk findings",
+             ["Finding", "Baseline control", "Sections", "Not met", "Severity", "Owner", "Opened", "Due", "State"],
+             [[p["id"], p["control"], ", ".join(p["annex_a"]), "Not met: " + p["condition"], p["severity"], p["owner"],
+               p["opened"], p["due"], p["state"]] for p in plan if p["annex_a"]],
+             [9, 14, 30, 60, 10, 22, 12, 12, 10]),
         ])
         return [os.path.basename(base + ".md"), os.path.basename(base + ".xlsx")]
     if standard == "soc2":
