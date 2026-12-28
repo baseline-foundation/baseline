@@ -55,8 +55,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-28T00:03:34Z",
-     "endTimeUtc": "2026-12-28T00:03:36Z"
+     "startTimeUtc": "2026-12-28T00:24:51Z",
+     "endTimeUtc": "2026-12-28T00:24:54Z"
     }
    ],
    "results": [
@@ -740,7 +740,7 @@
          "uri": "tools/baseline_dashboard.py"
         },
         "region": {
-         "startLine": 148
+         "startLine": 167
         }
        }
       }
@@ -1407,7 +1407,7 @@
          "uri": "tools/csp.py"
         },
         "region": {
-         "startLine": 17
+         "startLine": 19
         }
        }
       }
@@ -1436,7 +1436,7 @@
          "uri": "tools/csp.py"
         },
         "region": {
-         "startLine": 27
+         "startLine": 30
         }
        }
       }
@@ -1465,7 +1465,7 @@
          "uri": "tools/csp.py"
         },
         "region": {
-         "startLine": 27
+         "startLine": 30
         }
        }
       }
@@ -1478,6 +1478,35 @@
        "kind": "external",
        "status": "accepted",
        "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B310",
+     "level": "warning",
+     "message": {
+      "text": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected. (severity medium, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/csp.py"
+        },
+        "region": {
+         "startLine": 91
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "92714ba55b2aeb6b89b25432f3a84092"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "--live opens only an address that starts with https:// (checked before the loop), with the paths fixed in the code; no file: or custom scheme can reach urlopen."
       }
      ]
     },
@@ -2828,7 +2857,7 @@
          "uri": "tools/selftest_checks.py"
         },
         "region": {
-         "startLine": 108
+         "startLine": 176
         }
        }
       }
@@ -2857,7 +2886,7 @@
          "uri": "tools/selftest_checks.py"
         },
         "region": {
-         "startLine": 108
+         "startLine": 176
         }
        }
       }
@@ -7573,7 +7602,7 @@
     }
    ],
    "properties": {
-    "configDigest": "24f812cadbc39bc1a1098adfa3f7c7994e0a2b879c06bad86dac683d96270f42"
+    "configDigest": "9a8ec808e4ab58b92b719e3bac172c2af3297f2afacf95950d21d4f4f62f57cc"
    }
   },
   {
@@ -7597,8 +7626,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-28T00:03:37Z",
-     "endTimeUtc": "2026-12-28T00:03:38Z"
+     "startTimeUtc": "2026-12-28T00:24:54Z",
+     "endTimeUtc": "2026-12-28T00:24:55Z"
     }
    ],
    "results": [
@@ -7720,7 +7749,7 @@
     }
    ],
    "properties": {
-    "configDigest": "24f812cadbc39bc1a1098adfa3f7c7994e0a2b879c06bad86dac683d96270f42"
+    "configDigest": "9a8ec808e4ab58b92b719e3bac172c2af3297f2afacf95950d21d4f4f62f57cc"
    }
   }
  ]

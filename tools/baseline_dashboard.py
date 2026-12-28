@@ -45,21 +45,25 @@ def summarize(a: dict):
             st = x.get("state")
             if st == "not-applicable":
                 c["not_applicable"] += 1
+            elif st == "question":
+                c["question"] += 1   # whether it applies is still to be decided: not counted as applying
             elif st != "checked":
                 c["not_tested" if st in ("scoped-out", "no-check-yet") else "undecided"] += 1
             else:
                 live = [k.get("status") for k in x.get("controls", []) if k.get("status") != "not-applicable"]
                 buckets = [BUCKET.get(s, "undecided") for s in live] or ["not_tested"]
                 c[min(buckets, key=ORDER.index)] += 1
-        applies = sum(v for k, v in c.items() if k != "not_applicable")
+        applies = sum(v for k, v in c.items() if k not in ("not_applicable", "question"))
         stds.append({"name": name, "applies": applies, "not_applicable": c["not_applicable"],
+                     "question": c["question"], "total": len(detail),
                      **{k: c[k] for k in ORDER}})
     serves = collections.Counter()
     for f in fw.values():
         for x in f.get("detail", []):
-            if x.get("state") != "not-applicable":
-                for k in x.get("controls", []):
-                    serves[k.get("id")] += 1
+            if x.get("state") not in ("not-applicable", "question"):
+                for k in x.get("controls", []) if isinstance(x.get("controls"), list) else []:
+                    if isinstance(k, dict):
+                        serves[k.get("id")] += 1
     checks = {k.get("id"): k for k in a.get("checks", [])}
     ctl = []
     for c in a.get("controls", []):
@@ -110,7 +114,7 @@ font-variant-numeric:tabular-nums}.card .s{font-size:13px;color:var(--muted);mar
 border-top:1px solid var(--line)}.std:first-child{border-top:0}.std .n{font-weight:600}
 .std .m{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}.std .p{text-align:right;font-family:Georgia,serif;
 font-size:22px;font-variant-numeric:tabular-nums}
-@media (max-width:560px){.std{grid-template-columns:1fr 56px}.std .b{grid-column:1/-1;grid-row:2}}
+@media (max-width:560px){.nums{grid-template-columns:repeat(2,1fr)}.std{grid-template-columns:1fr 56px}.std .b{grid-column:1/-1;grid-row:2}}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
 select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg)}
 .tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:13px;color:var(--muted);
@@ -118,21 +122,36 @@ font-weight:600;padding:8px;border-bottom:1px solid var(--line);white-space:nowr
 vertical-align:top;font-variant-numeric:tabular-nums}.num{text-align:right}
 .chip{display:inline-block;padding:2px 8px;border-radius:10px;font-size:13px;white-space:nowrap;border:1px solid var(--line)}
 .chip.ok{color:var(--ok);border-color:var(--ok)}.chip.warn{color:var(--warn);border-color:var(--warn)}.chip.bad{color:var(--bad);border-color:var(--bad)}
+.score{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:24px}.score .panel{margin:0}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 14px}.nums .k{font-size:12px;color:var(--muted)}
+.nums .v{font-family:Georgia,serif;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.mt{margin:10px 0 0}
 .foot{font-size:13px;color:var(--muted);max-width:80ch}
 """
 
 
 def page(a: dict) -> str:
     stds, ctl = summarize(a)
-    t = {k: sum(s[k] for s in stds) for k in ORDER + ["applies", "not_applicable"]}
+    t = {k: sum(s[k] for s in stds) for k in ORDER + ["applies", "not_applicable", "question", "total"]}
     pct = round(100 * t["met"] / t["applies"], 1) if t["applies"] else 0
+    cc = collections.Counter(r["status"] for r in ctl)
+    c_total = len(ctl)
+    c_apply = c_total - cc["Does not apply"]
+    c_pass = cc["Passes"]
+    c_wait = cc["Waiting on an answer"]
+    c_fail = cc["Failing"] + cc["Partly failing"]
+    c_pct = round(100 * c_pass / c_apply, 1) if c_apply else 0
+    links = sum(r["serves"] for r in ctl)
+    cbar = {"applies": c_apply, "met": c_pass, "waiting": c_wait, "failing": c_fail,
+            "undecided": cc["Could not decide"], "accepted": cc["Risk accepted"], "not_tested": cc["No check yet"]}
+    maybe = (f' {t["question"]} more may apply, once a question about the system is answered.' if t["question"] else "")
     e = html.escape
     subj, run = a.get("subject") or {}, a.get("run") or {}
     system = e(str(subj.get("name", "this system")))
     when = e(str(run.get("finished", ""))[:10])
     rows = []
     for s in stds:
-        m = (f'{s["met"]} met · {s["waiting"]} waiting · {s["failing"]} failing · {s["applies"]} apply' if s["applies"]
+        m = (f'{s["met"]} met of {s["applies"]} that apply ({s["total"]} in the standard) · {s["waiting"]} waiting · {s["failing"]} failing'
+             + (f' · {s["question"]} may apply' if s["question"] else "") if s["applies"]
              else f'Does not apply: all {s["not_applicable"]} ruled out')
         p = f'{round(100 * s["met"] / s["applies"], 1)}%' if s["applies"] else "n/a"
         rows.append(f'<div class="std"><div><div class="n">{e(s["name"])}</div><div class="m">{m}</div></div>'
@@ -144,22 +163,36 @@ def page(a: dict) -> str:
     counts = collections.Counter(r["status"] for r in ctl)
     opts = '<option value="">All statuses</option>' + "".join(
         f'<option value="{e(s)}">{e(s)} ({counts[s]})</option>' for s in STATUS_ORDER if counts[s])
-    legend = "".join(f'<span><i class="c-{k}"></i>{LABEL[k]}</span>' for k in ["met", "waiting", "failing", "undecided", "accepted"])
+    legend = "".join(f'<span><i class="c-{k}"></i>{LABEL[k]}</span>' for k in ["met", "waiting", "failing", "undecided", "not_tested", "accepted"])
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark"><title>Baseline dashboard: {system}</title><style>{CSS}</style></head>
 <body><main class="wrap">
 <div class="top"><h1>Baseline dashboard</h1><span class="sys">System: {system} · record of {when}</span></div>
-<p class="lede">{t["met"]} of the {t["applies"]} requirements that apply to this system are evidenced as met. {t["waiting"]} wait only
-on a person's answer, and {t["failing"]} are held back by a control that fails.</p>
-<div class="cards">
-<div class="card"><div class="k">Evidenced as met</div><div class="v">{pct}%</div><div class="s">{t["met"]} of {t["applies"]} requirements that apply</div></div>
-<div class="card"><div class="k">Waiting on a person's answer</div><div class="v">{t["waiting"]}</div><div class="s">Questions only the accountable person can answer</div></div>
-<div class="card"><div class="k">Held back by a failing control</div><div class="v">{t["failing"]}</div><div class="s">Fix the control, then run again</div></div>
-<div class="card"><div class="k">Do not apply</div><div class="v">{t["not_applicable"]}</div><div class="s">Each ruled out with a reason</div></div>
+<p class="lede">The seven standards hold {t["total"]} requirements. {t["applies"]} apply to this system, and {t["met"]} of them
+are evidenced as met.{maybe} Baseline answers them with {c_total} controls: {c_apply} apply here, and {c_pass} pass.</p>
+<div class="score">
+<section class="panel sc"><h2>Requirements</h2><p class="sub">Across all seven standards</p>
+<div class="nums"><div><div class="k">In the standards</div><div class="v">{t["total"]}</div></div>
+<div><div class="k">Apply here</div><div class="v">{t["applies"]}</div></div>
+<div><div class="k">Met</div><div class="v">{t["met"]}</div></div>
+<div><div class="k">Share met</div><div class="v">{pct}%</div></div></div>
+{bar(t, True)}
+<p class="sub mt">{t["waiting"]} wait on a person's answer · {t["failing"]} held back by a failing control · {t["not_applicable"]} do not apply</p></section>
+<section class="panel sc"><h2>Baseline controls</h2><p class="sub">What the requirements map to</p>
+<div class="nums"><div><div class="k">Controls</div><div class="v">{c_total}</div></div>
+<div><div class="k">Apply here</div><div class="v">{c_apply}</div></div>
+<div><div class="k">Passing</div><div class="v">{c_pass}</div></div>
+<div><div class="k">Share passing</div><div class="v">{c_pct}%</div></div></div>
+{bar(cbar, True)}
+<p class="sub mt">{c_wait} wait on a person's answer · {c_fail} failing · {cc["Does not apply"]} do not apply</p></section>
 </div>
-<section class="panel"><h2>How much is done</h2><p class="sub">Every requirement that applies, across all seven standards, by where it stands.</p>
-{bar(t, True)}<div class="legend">{legend}</div></section>
+<section class="panel"><h2>How the requirements map to the controls</h2><p class="sub">One control can answer requirements in
+several standards at once, so fixing one control can move many requirements.</p>
+<p>The {t["applies"]} requirements that apply are answered by {c_apply} controls, through {links} links between a requirement and a
+control: on average {round(links / c_apply, 1) if c_apply else 0} requirements per control. A requirement counts as met only when every
+control behind it passes. The table below shows how many requirements each control serves.</p>
+<div class="legend">{legend}</div></section>
 <section class="panel"><h2>By standard</h2><p class="sub">The share on the right is evidenced as met. It is not a compliance score: only an auditor decides that.</p>
 {''.join(rows)}</section>
 <section class="panel"><h2>Control by control</h2><p class="sub">Baseline's {len(ctl)} controls, failing first. Each one answers requirements in several standards at once.</p>
@@ -183,8 +216,13 @@ def main(argv):
         return 2
     with open(argv[1], encoding="utf-8") as fh:
         a = json.load(fh)
+    try:
+        out = page(a)
+    except (AttributeError, TypeError, KeyError, ValueError) as exc:
+        print(f"baseline_dashboard: {argv[1]} is not a Baseline record this tool can read ({exc.__class__.__name__})", file=sys.stderr)
+        return 1
     with open(argv[2], "w", encoding="utf-8") as fh:
-        fh.write(page(a))
+        fh.write(out)
     print(f"wrote {argv[2]}")
     return 0
 

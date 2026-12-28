@@ -109,6 +109,13 @@
       "path": "tools/baseline_dashboard.py",
       "count": 1,
       "justification": "A false positive: Bandit reads the HTML page's text (it holds the words 'select' and 'from') as a SQL query. The tool builds an HTML page; there is no database and no SQL anywhere in it."
+    },
+    {
+      "tool": "Bandit",
+      "rule": "B310",
+      "path": "tools/csp.py",
+      "count": 1,
+      "justification": "--live opens only an address that starts with https:// (checked before the loop), with the paths fixed in the code; no file: or custom scheme can reach urlopen."
     }
   ]
 }

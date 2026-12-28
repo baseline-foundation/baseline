@@ -36,7 +36,7 @@ def hashes():
     for p in pages():
         with open(os.path.join(HOME, p), encoding="utf-8") as fh:
             text = fh.read()
-        for body in re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", text, flags=re.S | re.I):
+        for body in re.findall(r"<script(?![^>]*(?<![-\w])src=)[^>]*>(.*?)</script>", text, flags=re.S | re.I):
             found.add("'sha256-" + base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode() + "'")
     return sorted(found)
 
@@ -94,8 +94,9 @@ def live(base):
             problems.append(f"{url}: could not be fetched ({exc})"); continue
         checked += 1
         for name, value in want.items():
-            if got.get(name) != value:
-                problems.append(f"{url}: {name} is {got.get(name)!r}, expected {value!r}")
+            sent = got.get_all(name) or []
+            if sent != [value]:
+                problems.append(f"{url}: {name} is sent as {sent!r}, expected exactly {value!r} once")
     for p_ in problems:
         print("FAIL: " + p_)
     if problems:

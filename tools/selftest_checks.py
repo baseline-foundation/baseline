@@ -128,6 +128,41 @@ esac
     if rc != 2:
         problems.append(f"TLS, a client that could not offer TLS 1.1: exit {rc}, expected 2 (inconclusive); "
                         f"got: {out.strip()[:200]}")
+    # A server that refuses TLS 1.0 and 1.1, with OpenSSL 3's real refusal transcript: it says
+    # "Secure Renegotiation IS NOT supported", which a loose "not supported" read as unprobeable.
+    bindir4 = tmp / "bin-openssl3-refused"
+    bindir4.mkdir()
+    shim(bindir4, "openssl", r'''
+cat >/dev/null
+echo "CONNECTED(00000003)"
+case "$*" in
+  *-tls1_2*) echo "New, TLSv1.2, Cipher is ECDHE-RSA-AES128-GCM-SHA256" ;;
+  *) echo "error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version"
+     echo "New, (NONE), Cipher is (NONE)"
+     echo "Secure Renegotiation IS NOT supported" ;;
+esac
+''')
+    shim(bindir4, "timeout", 'shift; exec "$@"\n')
+    rc, out = run("tls_minimum_version.sh", str(work), bindir4)
+    if rc != 0 or "PASS" not in out:
+        problems.append(f"TLS, a server that refuses TLS 1.0 and 1.1 (real OpenSSL 3 transcript): exit {rc}, "
+                        f"expected 0; got: {out.strip()[:200]}")
+    # A server that refuses TLS 1.1 but completes TLS 1.0 is no better.
+    bindir5 = tmp / "bin-openssl3-tls10"
+    bindir5.mkdir()
+    shim(bindir5, "openssl", r'''
+cat >/dev/null
+echo "CONNECTED(00000003)"
+case "$*" in
+  *-tls1_2*) echo "New, TLSv1.2, Cipher is ECDHE-RSA-AES128-GCM-SHA256" ;;
+  *-tls1_1*) echo "New, (NONE), Cipher is (NONE)"; echo "Secure Renegotiation IS NOT supported" ;;
+  *"-tls1 "*) echo "New, TLSv1.0, Cipher is ECDHE-RSA-AES256-SHA" ;;
+esac
+''')
+    shim(bindir5, "timeout", 'shift; exec "$@"\n')
+    rc, out = run("tls_minimum_version.sh", str(work), bindir5)
+    if rc != 1 or "completed a TLS 1.0 handshake" not in out:
+        problems.append(f"TLS, a server that completes TLS 1.0: exit {rc}, expected 1; got: {out.strip()[:200]}")
     return problems
 
 

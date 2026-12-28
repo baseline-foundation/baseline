@@ -8,7 +8,8 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
 **A dashboard, security headers, the Foundation's AI inventory, and two checks that answered wrongly.** Validator 0.21.0. Protocol 0.5.2 and crosswalk 0.11.0 are unchanged.
 
 - **`tools/baseline_dashboard.py`** writes one HTML page from a record:
-  - how many of the requirements that apply are evidenced as met, waiting on a person's answer or held back by a failing control, for each standard and in all, as colored bars;
+  - a scorecard of requirements (in the standards, apply here, met) beside one of Baseline's controls (in all, apply here, passing), and how the requirements map onto the controls;
+  - how many of the requirements that apply are evidenced as met, waiting on a person's answer or held back by a failing control, for each standard, as colored bars;
   - each control's status, failing first, with a status filter.
 
   The page loads nothing from anywhere and the tool makes no network call, so it can stay wherever the record is kept. Its percentage is the share evidenced as met, not a compliance score. An example is at `examples/example-dashboard.html`. Self-test step 27 checks that the example is reproducible and self-contained.
@@ -18,8 +19,14 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
   - nosniff, a strict referrer policy, no framing, and no camera, microphone, location or payment access.
 
   They sit inside `<IfModule mod_headers.c>`, so a host without that module serves the site as before. Self-test step 26 fails when a page's inline script changes until the headers are written again. Every page was loaded under the policy with no violation.
-- **chk-tls-minimum-version could pass a server it never asked.** OpenSSL 3, the version on current Linux and CI runners, will not offer TLS 1.1 at its default security level. It stops with "no protocols available" before sending anything, and the check read that as the server refusing TLS 1.1. The probe now lowers the client's level so TLS 1.1 is really offered, and a client that still cannot offer it gives an inconclusive result.
-- **chk-data-provenance-recorded failed on people's training.** A file named for security or awareness training (the Foundation's own `checks/chk-security-training.json`, say) was read as model training data. Training programme records are now left out; a real training or dataset file still counts.
+- **chk-tls-minimum-version could not conclude on OpenSSL 3, and did not test TLS 1.0.** OpenSSL 3, on current Linux and CI runners, prints "Secure Renegotiation IS NOT supported" when a server refuses an old handshake, and the check read those words as its own client being unable to probe. So every server came out inconclusive. OpenSSL 3 also will not offer TLS 1.1 at its default security level. Now:
+  - TLS 1.1 and TLS 1.0 are each really offered, at a lowered client security level, and either completing is a failure;
+  - only OpenSSL's own messages for an option or protocol it cannot use mean "unable to probe";
+  - TLS 1.2 or TLS 1.3 completing passes, so a TLS 1.3-only server passes.
+
+  Tested against local servers: TLS 1.2/1.3 and TLS 1.3-only pass; TLS 1.0-only, TLS 1.1-only, and TLS 1.0 with 1.2 fail.
+- **chk-data-provenance-recorded failed on people's training.** A document named for people's training (the Foundation's own `checks/chk-security-training.json`, say) was read as model training data. Such a document is now left out, but only when nothing else in its path points at data: `data/phishing_training.csv` or a file under `datasets/` still counts.
+- **The dashboard counts a requirement as applying only once that is decided.** A requirement whose applicability waits on a question about the system is shown as "may apply", not as applying.
 - **The daily live site check now tests TLS and the security headers** from a GitHub runner that can reach the site: TLS 1.1 refused and TLS 1.2 or higher accepted, and every page sending each header exactly as `.htaccess` sets it (`tools/csp.py --live`). A failure opens an issue.
 - **The Foundation's AI inventory.** `ai-inventory.json` names the development agent and the review agent, with their purpose, owner, data and autonomy. BL-AI-01's statement is updated to match, as a draft for the maintainer's approval.
 
