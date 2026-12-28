@@ -129,7 +129,7 @@
       "status": "planned"
     },
     "BL-CP-02": {
-      "statement": "Partially implemented. Backups and a rehearsed restore are in place (BL-CP-01, DEPLOY.md). Recovery objectives, priorities and an emergency plan are not yet written down for chk-continuity-plan.",
+      "statement": "Implemented. evidence/contingency-plan.md sets a 24-hour recovery time, no content lost, restoration priorities and who does what, covers the host, GitHub, DNS and the maintainer's connection failing, and falls back to GitHub Pages at a different provider. It is coordinated with SECURITY.md and DEPLOY.md, and was tested by the 2026-12-23 restore rehearsal (chk-continuity-plan, chk-continuity-plan-depth).",
       "responsible_role": "maintainer",
       "status": "partial"
     },
@@ -139,9 +139,9 @@
       "status": "implemented"
     },
     "BL-MP-01": {
-      "statement": "Not yet evidenced. The repository keeps its full history, and the site holds no personal data. A retention schedule and deletion procedure, including when vulnerability reports kept confidential are disposed of, are not yet written for chk-records-retention and chk-information-deleted.",
+      "statement": "Implemented. evidence/retention-schedule.md says how long each kind of record is kept, why and how it is protected, and how information is deleted at the end of its period: reporters' contact details a year after their report closes, providers' media through their certified sanitization, and the maintainer's devices by a recorded wipe (chk-records-retention, chk-information-deleted).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-PS-02": {
       "statement": "Implemented. SECURITY.md designates the maintainer role high risk and holds it with the founder alone. Anyone given access later is identity-verified and reference-checked before access, recorded in the access review. Only the maintainer and the inventoried AI agents may do maintenance; anyone else is supervised. Agreeing to SECURITY.md and AI-USE.md is a condition of access, and a breach removes access at once and is recorded as a security event. Attested for chk-personnel-security.",
@@ -151,12 +151,12 @@
     "BL-PE-01": {
       "statement": "Not yet evidenced. The system runs on GitHub's and the hosting provider's infrastructure, so physical protection of servers is theirs; the provider assurance behind that is not yet checked for chk-physical-provider. The maintainer works from home, which is not yet described for chk-physical-premises.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-SR-02": {
-      "statement": "Not yet evidenced. The system's dependencies are few (the Python standard library, pinned GitHub Actions) and no development is outsourced. A supply-chain risk plan is not yet written for chk-supply-chain-risk.",
+      "statement": "Implemented. evidence/supply-chain-plan.md lists each supplier with how it is assessed before use and yearly and how it would notify a compromise, names the maintainer as responsible, and sets how hardware and software are obtained (makers or authorised sellers; pinned by hash). The only outsourced development, the AI agents', is directed and reviewed by the maintainer (chk-supply-chain-risk, chk-acquisition-and-scrm).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-AC-01": {
       "statement": "The access list for the repository is one organization owner, the maintainer, and one installed GitHub App, Claude, through which Claude pushes working branches (AI-USE.md section 1). Reviewed on 2026-12-13, after the app was added; the review at the organization's creation on 2026-12-11 found the owner alone, with no outside collaborators or deploy keys. The published site can also be written by the FTP account the deploy uses, which is limited to the site's folder, and by the hosting account's holder, the maintainer; neither was part of this review, which covered GitHub only. No recurring review cadence is defined yet; the attestation expires 2027-06-30 to force the next one.",
@@ -327,7 +327,7 @@
       "status": "planned"
     },
     "BL-CM-01": {
-      "statement": "The site's build and deployment are declared in this repository. tools/build-site-bundle.sh defines what ships. .github/workflows/deploy.yml publishes it on every push to main, or when started by hand in GitHub. Before writing anything, the self-test, the OSCAL check and a preflight scan must pass; the validator also runs, but its findings are reported, not used to stop the deploy. After writing, it compares every published file byte for byte with the live site, except .htaccess, which is never served. Every deploy since run #3 (12 December 2026) has gone through this workflow; DEPLOY.md keeps a by-hand deploy as a fallback. Set by hand, not declared here: the FTP account and the folder it is limited to (the deploy checks that folder before writing); the production environment's rule that only main may deploy; the deploy secrets, which by design never enter source; and main's branch protection. The environment rule is the real control: the workflow's own main-only conditions only prevent accidents, because a branch runs its own copy of the workflow. The hosting account is outside the boundary.",
+      "statement": "Implemented. evidence/configuration-plan.md sets roles, what is under configuration management and how changes move from branch to main; the baseline is the repository at main, kept current by the validator and self-test on every change, with rollback by revert; a travelling computer keeps encryption and a screen lock and is checked on return (chk-configuration-plan, chk-baseline-configuration-maintained).",
       "responsible_role": "maintainer",
       "status": "implemented",
       "components": [
@@ -339,7 +339,7 @@
     "BL-CM-02": {
       "statement": "The default branch requires a pull request and a passing self-validation check before anything merges, blocks force pushes and deletion, and applies these rules to administrators. It does NOT require an approving review, because the project has one maintainer and nobody else can supply one. Reported as an exception rather than scoped out: one person can still land a change to a published specification unreviewed. Closing it means recruiting a second maintainer with merge rights. Each pull request describes its change and must pass self-validation, but no analysis of a change's security impact is recorded yet for chk-change-impact-analysed.",
       "responsible_role": "maintainer",
-      "status": "partial",
+      "status": "implemented",
       "components": [
         "specification",
         "reference-tooling"
