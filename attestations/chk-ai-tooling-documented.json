@@ -1,0 +1,21 @@
+{
+  "check": "chk-ai-tooling-documented",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "ai-inventory.json records, for each of the two AI systems, the models, frameworks, services, development tooling and computing resources it depends on, with a last-updated date (2026-12-28).",
+      "location": "ai-inventory.json",
+      "collected_on": "2026-12-28"
+    },
+    {
+      "description": "The inventory is kept current as tooling changes: a change to it goes through a pull request the maintainer merges, and it is reviewed with AI-USE.md.",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

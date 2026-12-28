@@ -1,24 +1,68 @@
 {
-  "$comment": "The Baseline Foundation's AI inventory (BL-AI-01). AI is used to build the Foundation's specification, catalog, tooling and site; nothing in the boundary calls a model at runtime. How it may be used is governed by AI-USE.md.",
-  "systems": [
-    {
-      "name": "development-agent",
-      "provider": "anthropic",
-      "model": "Claude (the current model offered in Claude Code and claude.ai)",
-      "purpose": "Drafts and edits the specification, catalog, tooling, documentation and site; runs the self-test; commits and pushes to working branches. It does not merge to main.",
-      "owner": "maintainer",
-      "data": "the public repository and drafts the maintainer shares; no production data and no credentials",
-      "autonomy": "acts on working branches; every change reaches main only by the maintainer's merge",
-      "access": "the GitHub access the maintainer grants, as AI-USE.md section 1 describes"
-    },
-    {
-      "name": "review-agent",
-      "provider": "anthropic",
-      "model": "Claude, run as a separate agent that did not write the change",
-      "purpose": "Reviews a change before the maintainer merges it, looking for what is false in it; its findings go to the maintainer.",
-      "owner": "maintainer",
-      "data": "a read-only copy of the repository at the change under review",
-      "autonomy": "suggests only"
-    }
-  ]
+ "$comment": "The Baseline Foundation's AI inventory (BL-AI-01). AI is used to build the Foundation's specification, catalog, tooling and site; nothing in the boundary calls a model at runtime. How it may be used is governed by AI-USE.md.",
+ "systems": [
+  {
+   "name": "development-agent",
+   "provider": "anthropic",
+   "model": "Claude (the current model offered in Claude Code and claude.ai)",
+   "purpose": "Drafts and edits the specification, catalog, tooling, documentation and site; runs the self-test; commits and pushes to working branches. It does not merge to main.",
+   "owner": "maintainer",
+   "data": "the public repository and drafts the maintainer shares; no production data and no credentials",
+   "autonomy": "acts on working branches; every change reaches main only by the maintainer's merge",
+   "access": "the GitHub access the maintainer grants, as AI-USE.md section 1 describes",
+   "tooling": {
+    "models": [
+     "Claude by Anthropic, the current model offered in Claude Code and claude.ai"
+    ],
+    "frameworks": [
+     "Claude Code (the agent harness)"
+    ],
+    "services": [
+     "Anthropic's API and cloud workspace (where the agent runs)",
+     "GitHub (repository, Actions, the gh command-line tool, the Claude GitHub App)",
+     "claude.ai Projects (the maintainer's private notes)"
+    ],
+    "development_tooling": [
+     "git",
+     "Python 3 and the toolkit's own scripts",
+     "ShellCheck and Bandit (pinned in tools/requirements-analysis.txt)",
+     "Playwright with Google Chrome (page checks)",
+     "OpenSSL (TLS checks)"
+    ],
+    "computing_resources": "An isolated Linux workspace in Anthropic's cloud, created per session; nothing runs on the Foundation's site or hosting account."
+   },
+   "last_updated": "2026-12-28"
+  },
+  {
+   "name": "review-agent",
+   "provider": "anthropic",
+   "model": "Claude, run as a separate agent that did not write the change",
+   "purpose": "Reviews a change before the maintainer merges it, looking for what is false in it; its findings go to the maintainer.",
+   "owner": "maintainer",
+   "data": "a read-only copy of the repository at the change under review",
+   "autonomy": "suggests only",
+   "tooling": {
+    "models": [
+     "Claude by Anthropic, the current model offered in Claude Code and claude.ai"
+    ],
+    "frameworks": [
+     "Claude Code (the agent harness)"
+    ],
+    "services": [
+     "Anthropic's API and cloud workspace (where the agent runs)",
+     "GitHub (repository, Actions, the gh command-line tool, the Claude GitHub App)",
+     "claude.ai Projects (the maintainer's private notes)"
+    ],
+    "development_tooling": [
+     "git (a read-only copy of the change)",
+     "Python 3",
+     "Playwright with Google Chrome",
+     "OpenSSL"
+    ],
+    "computing_resources": "An isolated Linux workspace in Anthropic's cloud, created per session; nothing runs on the Foundation's site or hosting account."
+   },
+   "last_updated": "2026-12-28"
+  }
+ ],
+ "last_updated": "2026-12-28"
 }

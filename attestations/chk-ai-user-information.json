@@ -1,0 +1,26 @@
+{
+  "check": "chk-ai-user-information",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "The only user of the AI systems is the maintainer. AI-USE.md tells him what each is for, what it may not do, where his oversight applies (every merge, every decision on a control result or security event) and how a problem is recorded (the security event register).",
+      "location": "AI-USE.md",
+      "collected_on": "2026-12-28"
+    },
+    {
+      "description": "Interested parties are told: the site and CHANGELOG say the specification, catalog and mappings are drafted with AI assistance and reviewed by the maintainer; ai-inventory.json is public.",
+      "location": "index.html, CHANGELOG.md, ai-inventory.json",
+      "collected_on": "2026-12-28"
+    },
+    {
+      "description": "The Foundation makes no commitments about AI to customers in contracts or published terms; it has no customers' AI systems or data.",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

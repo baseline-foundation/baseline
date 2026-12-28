@@ -64,3 +64,20 @@ directory. Scripts shipped here are intended to be safe to run against untrusted
 they read, they do not write, and Python is invoked in isolated mode so a module planted
 in the assessed repository cannot be imported. If you find a way around that, it is
 exactly the kind of report this page is for.
+
+## Who may have access, and what is expected of them
+
+- **Roles and their risk.** The maintainer role is designated high risk: it can merge to
+  `main`, publish the site and change the record. Today it is held by one person, the
+  Foundation's founder.
+- **Screening.** Anyone given access later (a second maintainer, a contractor or someone
+  doing maintenance) has their identity verified and two references checked before access
+  is granted, recorded with the date in the access review.
+- **Who may do maintenance.** Only the maintainer, and the AI agents listed in
+  [`ai-inventory.json`](ai-inventory.json) under [AI-USE.md](AI-USE.md). Anyone else
+  works only while the maintainer supervises, and gets no standing access.
+- **Duties.** Anyone with access agrees to this page and to AI-USE.md before access is
+  granted. That is a condition of merge rights.
+- **Breaches.** A breach of these policies means access is removed at once, the event is
+  recorded and assessed as above, and access is restored only by the maintainer's decision,
+  recorded with the reason.

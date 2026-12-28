@@ -7,6 +7,15 @@
 
 AddDefaultCharset UTF-8
 
+# Plain HTTP is sent to HTTPS (BL-SC-01, BL-SC-09). The second condition stops a loop where a
+# proxy in front of the server ends TLS and says so in X-Forwarded-Proto.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
 AddType text/plain .md
 AddType text/plain .markdown
 AddType text/plain .txt

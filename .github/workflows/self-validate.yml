@@ -40,6 +40,17 @@ jobs:
         with:
           python-version: '3.12'
 
+      # BL-AC-08: nothing nonpublic is published. The terms are a repository secret, so a
+      # fork or a pull request from a fork has none: then this says "not checked" and does not
+      # block, while on this repository's own branches a term found fails the run.
+      - name: No nonpublic words in tracked files
+        env:
+          BASELINE_NONPUBLIC_TERMS: ${{ secrets.NONPUBLIC_TERMS }}
+        run: |
+          rc=0; python3 tools/nonpublic_scan.py || rc=$?
+          if [ "$rc" = 1 ]; then exit 1; fi
+          if [ "$rc" = 2 ]; then echo "::warning::NONPUBLIC_TERMS is not set, so tracked files were not searched for nonpublic words"; fi
+
       - name: Self-test
         run: bash tools/selftest.sh
 

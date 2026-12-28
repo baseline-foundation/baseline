@@ -796,7 +796,20 @@ if python3 tools/csp.py --check >/dev/null; then echo "  FAIL a changed inline s
 else echo "  ok   a changed inline script fails the header check until the headers are written again"; fi
 cp "$csp_tmp/index.html" index.html && cp "$csp_tmp/htaccess" .htaccess && rm -rf "$csp_tmp"
 
-step "27. the dashboard page is reproducible from its record, and makes no network call"
+step "27. the nonpublic-words scan finds a planted term, never prints it, and never passes with no terms"
+np_root=$PWD
+np_tmp=$(mktemp -d)
+( cd "$np_tmp" && /usr/bin/git init -q && echo "written by Zephyrine Quillfeather" > note.md && /usr/bin/git add note.md )
+np_out=$(cd "$np_tmp" && BASELINE_NONPUBLIC_TERMS="zephyrine quillfeather" python3 "$np_root/tools/nonpublic_scan.py"); np_rc=$?
+if [ "$np_rc" = 1 ] && ! grep -qi "zephyrine" <<< "$np_out"; then echo "  ok   a planted term fails the scan, and the term is not printed"
+else echo "  FAIL a planted term: exit $np_rc, or the term was printed"; fail=1; fi
+(cd "$np_tmp" && python3 "$np_root/tools/nonpublic_scan.py" >/dev/null); np_rc=$?
+if [ "$np_rc" = 2 ]; then echo "  ok   no terms given is 'not checked', not a pass"; else echo "  FAIL no terms given: exit $np_rc, expected 2"; fail=1; fi
+(cd "$np_tmp" && BASELINE_NONPUBLIC_TERMS="absentword" python3 "$np_root/tools/nonpublic_scan.py" >/dev/null); np_rc=$?
+if [ "$np_rc" = 0 ]; then echo "  ok   a clean tree passes"; else echo "  FAIL a clean tree: exit $np_rc"; fail=1; fi
+rm -rf "$np_tmp"
+
+step "28. the dashboard page is reproducible from its record, and makes no network call"
 dash_tmp=$(mktemp -d)
 python3 tools/baseline_dashboard.py examples/example-artifact.json "$dash_tmp/d.html" >/dev/null || fail=1
 if cmp -s "$dash_tmp/d.html" examples/example-dashboard.html; then echo "  ok   examples/example-dashboard.html is what the tool writes from the example record"

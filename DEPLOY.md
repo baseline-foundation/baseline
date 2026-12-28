@@ -330,6 +330,26 @@ or because `.nojekyll` is set on GitHub Pages. That is the right trade: adopters
 `/spec/...md` get the source text. If you would rather they render, do it with a client-side
 renderer rather than Jekyll, so `/.well-known/` and `/checks/*.json` keep serving.
 
+## External connections (BL-SC-09)
+
+The system has no network of its own: it is static files on a shared hosting account, built from a
+GitHub repository. These are every connection from outside, each through its provider's managed
+interface. Reviewed at each yearly policy review, and whenever one is added or removed.
+
+| Connection | Who connects | How it is protected |
+|---|---|---|
+| The website, port 443 | anyone | HTTPS only (HTTP redirects), TLS 1.2 or higher, HSTS; checked daily by the live site check |
+| The deploy | the GitHub Actions deploy job | FTPS to an FTP account limited to the site's folder, credential held as a GitHub environment secret |
+| Administration of the repository | the maintainer and the AI agents | GitHub over HTTPS, through GitHub's own sign-in and the Claude GitHub App |
+| Administration of the hosting account | the maintainer | cPanel over HTTPS, the host's own sign-in |
+| DNS | the registrar's name servers | managed at the registrar; changed only by the maintainer |
+| Mail to `hello@` and `security@` | anyone | the host's mail service. **Exception:** mail between servers uses TLS when the sender offers it, which cannot be required of senders; anything sensitive should come through a private GitHub security advisory instead, as SECURITY.md says |
+
+The Foundation runs no routing protocols and exchanges no control-plane traffic with any network;
+those are the providers'. No VPN or remote device tunnels into the system, so there is no split
+tunnelling to prevent, and no traffic is required to pass through a proxy. The design-partner form
+sends nothing to a third party while `ENDPOINT` below is empty, which it is: it opens an email.
+
 ## Wiring the design-partner form
 
 `pricing/index.html` posts the form as JSON to one endpoint, set at the bottom of the
