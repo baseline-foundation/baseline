@@ -1,0 +1,17 @@
+{
+  "check": "chk-security-architecture",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "The security architecture: what the system protects (integrity first, then the little that is confidential, then availability), its trust boundaries and their protections, what it depends on, and the engineering principles applied (least privilege, fail closed, no runtime inference, minimal dependencies, traceable claims, defence in depth). It is reviewed when the system changes substantially and yearly.",
+      "location": "evidence/security-architecture.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

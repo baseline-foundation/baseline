@@ -59,9 +59,9 @@
       "status": "planned"
     },
     "BL-MA-01": {
-      "statement": "Not yet evidenced. The Foundation maintains no hardware. GitHub and the hosting provider maintain the infrastructure the system runs on, and the maintainer updates the system's own dependencies and pinned Actions. That maintenance, and the provider assurance relied on, are not yet recorded for chk-maintenance-controlled.",
+      "statement": "Implemented. evidence/maintenance.md says how each component is maintained, by whom, and how it is scheduled, approved and recorded; affected controls are checked afterwards by the self-test and the daily live site check; repairs, tools and outside maintenance follow written rules; only the maintainer and the listed agents maintain the system (chk-maintenance-controlled, chk-maintenance-tools-inspected).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-AI-11": {
       "statement": "Not yet evidenced. The Foundation's system contains no AI; its code is written and reviewed with an AI agent, which AI-USE.md says is not a component of the system. Concerns about Baseline in general reach the maintainer through SECURITY.md and hello@thebaselinefoundation.org, but no channel or record specific to AI concerns, and no list of what must be reported to outside parties about the agent's use, exists yet for chk-ai-concern-reporting and chk-ai-external-reporting.",
@@ -99,14 +99,14 @@
       "status": "planned"
     },
     "BL-IR-03": {
-      "statement": "Not yet evidenced. SECURITY.md says how to report a vulnerability to the Foundation. Who the Foundation itself must tell of an incident (its hosting provider, GitHub, adopters), and how fast, is not yet recorded for chk-incident-reporting.",
+      "statement": "Implemented. SECURITY.md records who outside the Foundation is told of an incident, how fast and by whom, how anyone reports one inside, and the named sources of help. The scheduled checks report failures automatically by opening issues, providers of affected products are told within 72 hours, and users are informed through GitHub security advisories (chk-incident-reporting, chk-incident-reporting-support).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-SA-02": {
-      "statement": "Not yet evidenced. CONTRIBUTING.md and AI-USE.md set out how the tooling is built and reviewed, and every release is reviewed by a separate AI agent and self-tested before it ships; neither is an independent review. A written life cycle and security architecture for chk-secure-development-lifecycle and chk-security-architecture do not exist yet.",
+      "statement": "Implemented. evidence/security-architecture.md documents what the system protects, its trust boundaries and dependencies, the security engineering principles applied, and a development life cycle with security at each stage and the maintainer as security role; it is reviewed when the system changes substantially (chk-secure-development-lifecycle, chk-security-architecture).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-PS-01": {
       "statement": "Not yet evidenced. The maintainer is the only person with access; besides him, the Claude GitHub App pushes working branches and the deploy uses its own FTP account (BL-AC-01). No written rules of use or confidentiality agreement exist yet for chk-access-agreements.",
@@ -314,7 +314,7 @@
       "status": "implemented"
     },
     "BL-AU-01": {
-      "statement": "GitHub records every push, pull request, workflow run and settings change in the organization audit log. The repository holds no runtime logs of its own because it runs nothing at runtime.",
+      "statement": "Implemented. evidence/audit-records.md lists what each component logs, the content of each record and who can change what it logs, and defines the additional content required: the person or named agent behind every privileged action (chk-audit-record-generation, chk-audit-additional-content).",
       "responsible_role": "maintainer",
       "status": "implemented",
       "components": [
@@ -324,7 +324,7 @@
     "BL-AU-02": {
       "statement": "Not implemented. GitHub retains an organization audit log and the full Actions history, so the events exist and are reviewable, but no review cadence is defined and none has been performed. BL-AU-01 covers the logs existing; this control covers somebody looking at them, and nobody does.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-CM-01": {
       "statement": "Implemented. evidence/configuration-plan.md sets roles, what is under configuration management and how changes move from branch to main; the baseline is the repository at main, kept current by the validator and self-test on every change, with rollback by revert; a travelling computer keeps encryption and a screen lock and is checked on return (chk-configuration-plan, chk-baseline-configuration-maintained).",

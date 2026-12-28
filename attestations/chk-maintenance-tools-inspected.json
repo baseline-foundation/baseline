@@ -1,0 +1,18 @@
+{
+  "check": "chk-maintenance-tools-inspected",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "No outside maintenance staff bring tools or media. The rule for when one does: tools are inspected, media scanned for malicious code before use, and equipment holding the Foundation's information leaves only once checked, sanitized or approved.",
+      "location": "evidence/maintenance.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "scope_note": "No outside maintenance has happened; the rule applies to the first.",
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}
