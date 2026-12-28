@@ -94,7 +94,7 @@
     "ISO/IEC 42001:2023 (AI management)",
     "NIST AI RMF 1.0"
   ],
-  "validator_version": "0.20.0",
+  "validator_version": "0.21.0",
   "oscal": {
     "version": "1.2.3",
     "documents": [

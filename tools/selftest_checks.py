@@ -95,6 +95,39 @@ echo
             problems.append(f"TLS, a server that completes TLS 1.1 (try {i + 1}): exit {rc}, expected 1; "
                             f"got: {out.strip()[:200]}")
             break
+    # 0.26.0: a client that cannot offer TLS 1.1 at all (OpenSSL 3 at its default security
+    # level stops with "no protocols available") has not been refused by the server.
+    bindir2 = tmp / "bin-openssl3"
+    bindir2.mkdir()
+    shim(bindir2, "openssl", r'''
+cat >/dev/null
+echo "CONNECTED(00000003)"
+case "$*" in
+  *-tls1_1*SECLEVEL=0*) echo "New, TLSv1.0, Cipher is ECDHE-RSA-AES256-SHA" ;;
+  *-tls1_1*) echo "error:0A0000BF:SSL routines:tls_setup_handshake:no protocols available"; echo "New, (NONE), Cipher is (NONE)" ;;
+  *-tls1_2*) echo "New, TLSv1.2, Cipher is ECDHE-RSA-AES128-GCM-SHA256" ;;
+esac
+''')
+    shim(bindir2, "timeout", 'shift; exec "$@"\n')
+    rc, out = run("tls_minimum_version.sh", str(work), bindir2)
+    if rc != 1 or "completed a TLS 1.1 handshake" not in out:
+        problems.append(f"TLS, a server that accepts TLS 1.1 when the client is allowed to offer it: exit {rc}, "
+                        f"expected 1; got: {out.strip()[:200]}")
+    bindir3 = tmp / "bin-openssl3-noprobe"
+    bindir3.mkdir()
+    shim(bindir3, "openssl", r'''
+cat >/dev/null
+echo "CONNECTED(00000003)"
+case "$*" in
+  *-tls1_1*) echo "error:0A0000BF:SSL routines:tls_setup_handshake:no protocols available"; echo "New, (NONE), Cipher is (NONE)" ;;
+  *-tls1_2*) echo "New, TLSv1.2, Cipher is ECDHE-RSA-AES128-GCM-SHA256" ;;
+esac
+''')
+    shim(bindir3, "timeout", 'shift; exec "$@"\n')
+    rc, out = run("tls_minimum_version.sh", str(work), bindir3)
+    if rc != 2:
+        problems.append(f"TLS, a client that could not offer TLS 1.1: exit {rc}, expected 2 (inconclusive); "
+                        f"got: {out.strip()[:200]}")
     return problems
 
 

@@ -33,8 +33,13 @@ while read -r host; do
     continue
   fi
 
-  old=$(echo | timeout 15 openssl s_client -connect "$host:443" -tls1_1 2>&1 || true)
-  if grep -qiE 'unknown option|unrecognized|not supported' <<< "$old"; then
+  # OpenSSL 3 will not offer TLS 1.1 at its default security level: it stops with "no
+  # protocols available" before sending anything, which reads exactly like a server that
+  # refused. Until 0.26.0 that was a pass for a server that was never asked. The probe
+  # lowers the client's level so TLS 1.1 is really offered, and a client that still
+  # cannot offer it is reported as unable to probe.
+  old=$(echo | timeout 15 openssl s_client -connect "$host:443" -tls1_1 -cipher 'DEFAULT@SECLEVEL=0' 2>&1 || true)
+  if grep -qiE 'unknown option|unrecognized|not supported|no protocols available|no cipher(s)? (match|available)' <<< "$old"; then
     echo "INCONCLUSIVE: $host — this openssl build cannot offer TLS 1.1, so a refusal"
     echo "  cannot be distinguished from an unsupported probe"
     unreachable=$((unreachable+1))

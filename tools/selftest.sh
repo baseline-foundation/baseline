@@ -658,6 +658,10 @@ cases = [
      "not all evidenced"),
     ("authorization_enforced", {"policies/settings.yaml": "name: x\nrules: []\n"}, 2, 2, INCON),
     ("data_provenance_recorded", {"constraints.txt": "x<2\n"}, 2, 2, INCON),
+    # 0.26.0: a people-training record is not a model's training data, and a real one still counts.
+    ("data_provenance_recorded", {"checks/chk-security-training.json": "{}\n", "docs/awareness_training.md": "x\n"}, 2, 2, INCON),
+    ("data_provenance_recorded", {"data/train.csv": "a,b\n", "docs/security-training.md": "x\n"}, 1, 1,
+     "no provenance record"),
     # 0.25.0, after its own review: the cases that still fooled the first fixes.
     ("encryption_at_rest", {"infra/s3 enc.tf": 'resource "aws_s3_bucket" "b" {\n  bucket = "b"\n}\n'
                             'resource "aws_s3_bucket_server_side_encryption_configuration" "e" {\n  bucket = aws_s3_bucket.b.id\n}\n'

@@ -5,7 +5,7 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
 
 ## [0.26.0] — 2026-12-28
 
-**A dashboard, security headers, and the Foundation's AI inventory.** Validator 0.20.0, Protocol 0.5.2 and crosswalk 0.11.0 are unchanged.
+**A dashboard, security headers, the Foundation's AI inventory, and two checks that answered wrongly.** Validator 0.21.0. Protocol 0.5.2 and crosswalk 0.11.0 are unchanged.
 
 - **`tools/baseline_dashboard.py`** writes one HTML page from a record:
   - how many of the requirements that apply are evidenced as met, waiting on a person's answer or held back by a failing control, for each standard and in all, as colored bars;
@@ -18,6 +18,9 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
   - nosniff, a strict referrer policy, no framing, and no camera, microphone, location or payment access.
 
   They sit inside `<IfModule mod_headers.c>`, so a host without that module serves the site as before. Self-test step 26 fails when a page's inline script changes until the headers are written again. Every page was loaded under the policy with no violation.
+- **chk-tls-minimum-version could pass a server it never asked.** OpenSSL 3, the version on current Linux and CI runners, will not offer TLS 1.1 at its default security level. It stops with "no protocols available" before sending anything, and the check read that as the server refusing TLS 1.1. The probe now lowers the client's level so TLS 1.1 is really offered, and a client that still cannot offer it gives an inconclusive result.
+- **chk-data-provenance-recorded failed on people's training.** A file named for security or awareness training (the Foundation's own `checks/chk-security-training.json`, say) was read as model training data. Training programme records are now left out; a real training or dataset file still counts.
+- **The daily live site check now tests TLS and the security headers** from a GitHub runner that can reach the site: TLS 1.1 refused and TLS 1.2 or higher accepted, and every page sending each header exactly as `.htaccess` sets it (`tools/csp.py --live`). A failure opens an issue.
 - **The Foundation's AI inventory.** `ai-inventory.json` names the development agent and the review agent, with their purpose, owner, data and autonomy. BL-AI-01's statement is updated to match, as a draft for the maintainer's approval.
 
 ## [0.25.0] — 2026-12-27

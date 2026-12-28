@@ -3,6 +3,8 @@
 
     python3 tools/csp.py           rewrite the headers block in .htaccess
     python3 tools/csp.py --check   fail if the block is not what the pages need now
+    python3 tools/csp.py --live https://thebaselinefoundation.org/
+                                   fail if the live site does not send exactly those headers
 
 The Content Security Policy lets a page run only scripts from this site and the inline scripts the site itself
 ships, each named by its SHA-256 hash, so a script injected into a page would not run. The hashes are worked out
@@ -16,6 +18,7 @@ import os
 import re
 import subprocess  # nosec B404 - git ls-files, with a fixed argument list, to list the tracked pages
 import sys
+import urllib.request
 
 HOME = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 HTACCESS = os.path.join(HOME, ".htaccess")
@@ -71,7 +74,40 @@ def current(text):
     return m.group(0) if m else None
 
 
+def expected_headers():
+    return dict(re.findall(r'Header always set (\S+) "([^"]*)"', block()))
+
+
+def live(base):
+    """Ask the live site for its pages and compare each security header with what .htaccess sets."""
+    if not base.startswith("https://"):
+        print("FAIL: --live takes an https:// address"); return 1
+    want = expected_headers()
+    problems, checked = [], 0
+    for path in ["", "pricing/", "registry/", "coverage/", "checks/", "examples/example-dashboard.html"]:
+        url = base.rstrip("/") + "/" + path
+        req = urllib.request.Request(url, method="GET", headers={"User-Agent": "baseline-site-check"})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as resp:  # nosec B310 - https only, checked above
+                got = resp.headers
+        except Exception as exc:  # noqa: BLE001 - any failure to fetch is reported, not a pass
+            problems.append(f"{url}: could not be fetched ({exc})"); continue
+        checked += 1
+        for name, value in want.items():
+            if got.get(name) != value:
+                problems.append(f"{url}: {name} is {got.get(name)!r}, expected {value!r}")
+    for p_ in problems:
+        print("FAIL: " + p_)
+    if problems:
+        return 1
+    print(f"ok: {checked} live page(s) send all {len(want)} security headers exactly as .htaccess sets them")
+    return 0
+
+
 def main():
+    if "--live" in sys.argv[1:]:
+        i = sys.argv.index("--live")
+        return live(sys.argv[i + 1] if i + 1 < len(sys.argv) else "")
     with open(HTACCESS, encoding="utf-8") as fh:
         text = fh.read()
     want = block()

@@ -3,8 +3,12 @@ set -uo pipefail
 command -v git >/dev/null 2>&1 || { echo "INCONCLUSIVE: git not on PATH"; exit 2; }
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "INCONCLUSIVE: not a git work tree, so no file list can be read — an empty list is not an absence of files"; exit 2; }
 # A file counts by a word in its own name, not by holding the letters: constraints.txt held "train".
+# People's training is not a model's: security-training.md, awareness_training/ and the like
+# are a training programme's records, and are left out.
 train=$(git -c core.quotePath=false ls-files \
-  | grep -iE '(^|/|[._-])(train(ing)?|fine[-_]?tun(e|ed|ing)|datasets?|corpus|corpora)([._/-]|$)' | head -5 || true)
+  | grep -iE '(^|/|[._-])(train(ing)?|fine[-_]?tun(e|ed|ing)|datasets?|corpus|corpora)([._/-]|$)' \
+  | grep -viE '(security|awareness|staff|employee|compliance|privacy|onboarding|personnel|role[-_]based|phishing)[._-]?training' \
+  | head -5 || true)
 prov=$(git -c core.quotePath=false ls-files | grep -iE '((data[-_]provenance|datasets?|data[-_]cards?)\.(json|ya?ml)|DATASETS?\.md|data[-_]card.*\.md)$' || true)
 if [ -z "$train" ] && [ -z "$prov" ]; then
   echo "INCONCLUSIVE: no training, fine-tuning or dataset artefacts are tracked here."
