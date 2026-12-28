@@ -1,0 +1,84 @@
+name: fallback rehearsal
+
+# BL-CP-02: rehearses the contingency plan's alternate site. Run by hand. It publishes the same
+# bundle the deploy builds to GitHub Pages at the repository's default github.io address (no custom
+# domain, so DNS is never touched), then fetches every file back and compares it byte for byte with
+# the bundle. Record the result in evidence/, then unpublish Pages in Settings -> Pages.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deploy.outputs.page_url }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the site bundle, exactly as the deploy does
+        run: bash tools/build-site-bundle.sh "$RUNNER_TEMP/site"
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
+        with:
+          path: ${{ runner.temp }}/site
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
+
+  verify:
+    needs: publish
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Every file the bundle holds is served from the alternate site, byte for byte
+        env:
+          BASE: ${{ needs.publish.outputs.url }}
+        run: |
+          bash tools/build-site-bundle.sh "$RUNNER_TEMP/site"
+          python3 - "$RUNNER_TEMP/site" "$BASE" <<'PY'
+          import hashlib, os, sys, time, urllib.request
+          root, base = sys.argv[1], sys.argv[2].rstrip("/") + "/"
+          bad = n = 0
+          for d, _, fs in os.walk(root):
+              for f in fs:
+                  rel = os.path.relpath(os.path.join(d, f), root)
+                  if rel == ".htaccess":
+                      continue  # Apache's configuration; GitHub Pages neither serves nor uses it
+                  want = hashlib.sha256(open(os.path.join(d, f), "rb").read()).hexdigest()
+                  got = None
+                  for i in range(4):
+                      try:
+                          with urllib.request.urlopen(base + rel, timeout=30) as r:  # nosec B310 - the Pages URL GitHub returned
+                              got = hashlib.sha256(r.read()).hexdigest()
+                          break
+                      except Exception as e:  # noqa: BLE001
+                          err = e; time.sleep(10)
+                  n += 1
+                  if got != want:
+                      bad += 1
+                      print(f"FAIL {rel}: " + ("not served (%s)" % err if got is None else "differs"))
+          print(f"{n - bad} of {n} files served identically from {base}")
+          sys.exit(1 if bad else 0)
+          PY

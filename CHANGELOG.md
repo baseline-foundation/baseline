@@ -21,6 +21,7 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
 
 The Foundation's record moves from 6 to 21 of the 74 controls that apply passing, and from 18 to 148 of the 551 requirements that apply evidenced as met (3% to 27%).
 - **Nine answers are no, honestly.** An independent review found nine "yes" answers that the evidence did not fully support: terms accepted rather than signed, an authorization and an AI impact assessment made after the system was in use, account disabling that is reviewed rather than automated, no counterfeit-detection training, AI oversight by one person, an unrehearsed fallback, no proofing record for the founder, and a baseline that does not yet include outside settings. The maintainer changed each to no; each is a finding with a plan. Before that change the record read 240 of 551.
+- **Ready for the next answers:** `docs/remote-working.md` (approved), `evidence/counterfeit-awareness.md` (a training module, not yet recorded as taken) and a manual `fallback rehearsal` workflow that publishes the site to GitHub Pages at its github.io address and checks it byte for byte, without touching DNS.
 - **Review fixes:** the self-validation now opens an issue when it fails on main or on schedule; the nonpublic scan never prints a path that holds a term and matches whole words only; the planner's counts and gains are tested against the dashboard's.
 
 ## [0.26.0] — 2026-12-28
