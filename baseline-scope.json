@@ -49,9 +49,9 @@
       "status": "planned"
     },
     "BL-CA-03": {
-      "statement": "Not yet evidenced. The maintainer owns the system and decided to run it, but no written authorization to operate, naming the risk accepted and the controls inherited from GitHub and the hosting provider, exists yet for chk-authorization-to-operate.",
+      "statement": "Implemented. The maintainer, as authorizing official, authorized the system to operate in writing on 2026-12-28 (evidence/authorization-to-operate.md), accepting the controls inherited from GitHub, the hosting provider, the registrar and Anthropic and the residual risk with the open findings named. It is renewed yearly and when the risk changes (chk-authorization-to-operate).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-CM-05": {
       "statement": "Not yet evidenced. The system's components are its repository (on GitHub), its CI workflows, and the published site (on the hosting provider), named in the scope file. All of its information is public. A component and information-location record saying which provider and region holds what, and who can reach it, is not yet written for chk-information-location.",
