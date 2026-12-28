@@ -54,7 +54,7 @@ a{color:#000}.anchor{display:none}h2{break-after:avoid}pre,table{break-inside:av
 <h1 id="changelog">Changelog<a class="anchor" href="#changelog" aria-label="Link to this section">#</a></h1>
 <p>All notable changes to the Baseline Protocol, crosswalk and reference tooling. Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.</p>
 <h2 id="0-27-0-2026-12-28">[0.27.0] — 2026-12-28<a class="anchor" href="#0-27-0-2026-12-28" aria-label="Link to this section">#</a></h2>
-<p><strong>Raise your number five at a time, and the Foundation does it first: 22 more controls evidenced.</strong> Validator 0.21.0, Protocol 0.5.2 and crosswalk 0.11.0 are unchanged. The maintainer reviewed and approved each document below and gave each answer; the AI agent drafted them (AI-USE.md section 4).</p>
+<p><strong>Raise your number five at a time, and the Foundation does it first.</strong> Validator 0.21.0, Protocol 0.5.2 and crosswalk 0.11.0 are unchanged. The maintainer reviewed and approved each document below and gave each answer; the AI agent drafted them (AI-USE.md section 4).</p>
 <ul><li>
 <strong><code>tools/baseline_next.py</code></strong> reads any record and ranks the controls that do not pass yet by how many requirements each would make met, for each answer or fix it still needs. It prints the next five, with each check's question, the evidence it needs and a template to start from. It only reads and decides nothing. Self-test step 28.
 </li><li>
@@ -76,7 +76,12 @@ a{color:#000}.anchor{display:none}h2{break-after:avoid}pre,table{break-inside:av
 </li><li>
 <strong>Answers recorded:</strong> BL-RA-01, AI-01, AI-09, AI-15, PS-02, SC-09, PL-04, CA-03, CP-02, SR-02, MP-01, CM-01, AT-01, MA-01, IR-03, SA-02, AU-01, AI-06, AI-12, MP-02, AC-01 and PL-02 are now evidenced; the acceptable-use and policy approvals are renewed for the changed policies, with the earlier ones kept under <code>attestations/superseded/</code>.
 </li></ul>
-<p>The Foundation's record moves from 6 to 28 of the 74 controls that apply passing, and from 18 to 240 of the 551 requirements that apply evidenced as met (3% to 44%).</p>
+<p>The Foundation's record moves from 6 to 21 of the 74 controls that apply passing, and from 18 to 148 of the 551 requirements that apply evidenced as met (3% to 27%).</p>
+<ul><li>
+<strong>Nine answers are no, honestly.</strong> An independent review found nine "yes" answers that the evidence did not fully support: terms accepted rather than signed, an authorization and an AI impact assessment made after the system was in use, account disabling that is reviewed rather than automated, no counterfeit-detection training, AI oversight by one person, an unrehearsed fallback, no proofing record for the founder, and a baseline that does not yet include outside settings. The maintainer changed each to no; each is a finding with a plan. Before that change the record read 240 of 551.
+</li><li>
+<strong>Review fixes:</strong> the self-validation now opens an issue when it fails on main or on schedule; the nonpublic scan never prints a path that holds a term and matches whole words only; the planner's counts and gains are tested against the dashboard's.
+</li></ul>
 <h2 id="0-26-0-2026-12-28">[0.26.0] — 2026-12-28<a class="anchor" href="#0-26-0-2026-12-28" aria-label="Link to this section">#</a></h2>
 <p><strong>A dashboard, security headers, the Foundation's AI inventory, and two checks that answered wrongly.</strong> Validator 0.21.0. Protocol 0.5.2 and crosswalk 0.11.0 are unchanged.</p>
 <ul><li>
