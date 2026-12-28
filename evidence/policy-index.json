@@ -77,7 +77,7 @@
       "documents": [
         "SECURITY.md"
       ],
-      "approved_on": "2026-12-24",
+      "approved_on": "2026-12-28",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"
@@ -95,7 +95,8 @@
     },
     "MP": {
       "documents": [
-        "evidence/retention-schedule.md"
+        "evidence/retention-schedule.md",
+        "evidence/device-rules.md"
       ],
       "approved_on": "2026-12-28",
       "approved_by": {
@@ -140,9 +141,10 @@
     "SA": {
       "documents": [
         "CONTRIBUTING.md",
-        "AI-USE.md"
+        "AI-USE.md",
+        "evidence/security-architecture.md"
       ],
-      "approved_on": "2026-12-24",
+      "approved_on": "2026-12-28",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"

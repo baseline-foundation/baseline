@@ -49,9 +49,9 @@
       "status": "implemented"
     },
     "BL-CA-03": {
-      "statement": "Implemented. The maintainer, as authorizing official, authorized the system to operate in writing on 2026-12-28 (evidence/authorization-to-operate.md), accepting the controls inherited from GitHub, the hosting provider, the registrar and Anthropic and the residual risk with the open findings named. It is renewed yearly and when the risk changes (chk-authorization-to-operate).",
+      "statement": "Partly implemented. The maintainer, as authorizing official, authorized the system to operate in writing on 2026-12-28 (evidence/authorization-to-operate.md), accepting the controls inherited from GitHub, the hosting provider, the registrar and Anthropic and the residual risk with the open findings named. It is renewed yearly and when the risk changes (chk-authorization-to-operate). Not yet met: the authorization came after the system began operating (chk-authorization-to-operate is answered no).",
       "responsible_role": "maintainer",
-      "status": "implemented"
+      "status": "partial"
     },
     "BL-CM-05": {
       "statement": "Not yet evidenced. The system's components are its repository (on GitHub), its CI workflows, and the published site (on the hosting provider), named in the scope file. All of its information is public. A component and information-location record saying which provider and region holds what, and who can reach it, is not yet written for chk-information-location.",
@@ -69,9 +69,9 @@
       "status": "planned"
     },
     "BL-AI-12": {
-      "statement": "Implemented. evidence/ai-impact-assessment.md assesses both AI systems' purpose, context, benefits, cost of errors and impacts on the people who rely on the Foundation, records the maintainer's decision to use them, ranks their risks against AI-USE.md's tolerance with a treatment and accepted residual risk for each, and defines who oversees, overrides and stops them (chk-ai-impact-assessment, chk-ai-risk-treatment, chk-ai-oversight-roles).",
+      "statement": "Partly implemented. evidence/ai-impact-assessment.md assesses both AI systems' purpose, context, benefits, cost of errors and impacts on the people who rely on the Foundation, records the maintainer's decision to use them, ranks their risks against AI-USE.md's tolerance with a treatment and accepted residual risk for each, and defines who oversees, overrides and stops them (chk-ai-impact-assessment, chk-ai-risk-treatment, chk-ai-oversight-roles). Not yet met: the assessment came after the agents were in use, and decisions rest with one person (chk-ai-impact-assessment and chk-ai-oversight-roles are answered no).",
       "responsible_role": "maintainer",
-      "status": "implemented"
+      "status": "partial"
     },
     "BL-AI-13": {
       "statement": "Not yet evidenced. The Foundation develops no AI system of its own; it uses a third-party agent. How the agent's work is specified and checked (branches, reviews by a separate agent, the self-test, the maintainer's merge) is in AI-USE.md and CONTRIBUTING.md. Whether chk-ai-development-process applies, and how the agent is switched off (removing the GitHub access the maintainer grants it) for chk-ai-deactivation, are not yet recorded.",
@@ -129,14 +129,14 @@
       "status": "planned"
     },
     "BL-CP-02": {
-      "statement": "Implemented. evidence/contingency-plan.md sets a 24-hour recovery time, no content lost, restoration priorities and who does what, covers the host, GitHub, DNS and the maintainer's connection failing, and falls back to GitHub Pages at a different provider. It is coordinated with SECURITY.md and DEPLOY.md, and was tested by the 2026-12-23 restore rehearsal (chk-continuity-plan, chk-continuity-plan-depth).",
+      "statement": "Partly implemented. evidence/contingency-plan.md sets a 24-hour recovery time, no content lost, restoration priorities and who does what, covers the host, GitHub, DNS and the maintainer's connection failing, and falls back to GitHub Pages at a different provider. It is coordinated with SECURITY.md and DEPLOY.md, and was tested by the 2026-12-23 restore rehearsal (chk-continuity-plan, chk-continuity-plan-depth). Not yet met: the GitHub Pages fallback has not been rehearsed (chk-continuity-plan-depth is answered no).",
       "responsible_role": "maintainer",
       "status": "partial"
     },
     "BL-PL-04": {
       "statement": "Implemented. evidence/legal-requirements.md records the legal, statutory, regulatory and contractual requirements on the system, how each is met and who is responsible, and is reviewed yearly: the Foundation's licences, its providers' terms, privacy and breach notification law for reporters' personal information, and no customer contracts or sector regulation today (chk-legal-requirements).",
       "responsible_role": "maintainer",
-      "status": "implemented"
+      "status": "partial"
     },
     "BL-MP-01": {
       "statement": "Implemented. evidence/retention-schedule.md says how long each kind of record is kept, why and how it is protected, and how information is deleted at the end of its period: reporters' contact details a year after their report closes, providers' media through their certified sanitization, and the maintainer's devices by a recorded wipe (chk-records-retention, chk-information-deleted).",
@@ -154,14 +154,14 @@
       "status": "implemented"
     },
     "BL-SR-02": {
-      "statement": "Implemented. evidence/supply-chain-plan.md lists each supplier with how it is assessed before use and yearly and how it would notify a compromise, names the maintainer as responsible, and sets how hardware and software are obtained (makers or authorised sellers; pinned by hash). The only outsourced development, the AI agents', is directed and reviewed by the maintainer (chk-supply-chain-risk, chk-acquisition-and-scrm).",
+      "statement": "Partly implemented. evidence/supply-chain-plan.md lists each supplier with how it is assessed before use and yearly and how it would notify a compromise, names the maintainer as responsible, and sets how hardware and software are obtained (makers or authorised sellers; pinned by hash). The only outsourced development, the AI agents', is directed and reviewed by the maintainer (chk-supply-chain-risk, chk-acquisition-and-scrm). Not yet met: no one is trained to detect counterfeit components (chk-acquisition-and-scrm is answered no).",
       "responsible_role": "maintainer",
-      "status": "implemented"
+      "status": "partial"
     },
     "BL-AC-01": {
-      "statement": "Implemented. evidence/access-policy.md sets how anyone is identity-proofed before an account (a government ID over video, out-of-band address confirmation, status recorded), how accounts are managed with GitHub's automation and logs, and when accounts are reviewed, removed or disabled; the founder is the only person with an account today, alongside the agents' and deploy identities (chk-identity-proofing, chk-account-management-automated, chk-identity-evidence).",
+      "statement": "Partly implemented. evidence/access-policy.md sets how anyone is identity-proofed before an account (a government ID over video, out-of-band address confirmation, status recorded), how accounts are managed with GitHub's automation and logs, and when accounts are reviewed, removed or disabled; the founder is the only person with an account today, alongside the agents' and deploy identities (chk-identity-proofing, chk-account-management-automated, chk-identity-evidence). Not yet met: no proofing record exists for the founder, and inactivity disabling and logout are not automated (chk-identity-proofing and chk-account-management-automated are answered no).",
       "responsible_role": "maintainer",
-      "status": "implemented"
+      "status": "partial"
     },
     "BL-AC-02": {
       "statement": "Access is decided by GitHub organization membership and repository role, not by convention. The system itself makes no runtime authorization decision: it is a static site and a repository, with no authenticated users of its own. The finer points of least privilege the SP 800-53 enhancements ask for (privileged accounts limited and reviewed, a non-privileged account for everyday work, privileged functions logged) are not yet answered for chk-least-privilege-depth.",
@@ -179,9 +179,9 @@
       "status": "implemented"
     },
     "BL-AI-06": {
-      "statement": "Implemented. evidence/ai-suppliers.md classifies Anthropic, the only AI supplier, as a carved-out subservice organization under its consumer terms, with retention of up to 30 days and no use of the Foundation's data for training (the setting is off). It records the controls for the model's risks, its monitoring through review of every change, and the contingency if it fails (chk-ai-supplier-terms, chk-ai-third-party-components).",
+      "statement": "Partly implemented. evidence/ai-suppliers.md classifies Anthropic, the only AI supplier, as a carved-out subservice organization under its consumer terms, with retention of up to 30 days and no use of the Foundation's data for training (the setting is off). It records the controls for the model's risks, its monitoring through review of every change, and the contingency if it fails (chk-ai-supplier-terms, chk-ai-third-party-components). Not yet met: the terms are accepted consumer terms, not signed (chk-ai-supplier-terms is answered no).",
       "responsible_role": "maintainer",
-      "status": "implemented"
+      "status": "partial"
     },
     "BL-AU-03": {
       "statement": "Planned. The Foundation's logs are kept by GitHub (the organization audit log, 180 days; workflow logs, 90 days) and by the hosting provider. No security settings record exists yet, and 180 days is short of the 365 Baseline asks for; keeping a longer copy is the likely fix.",
@@ -327,9 +327,9 @@
       "status": "implemented"
     },
     "BL-CM-01": {
-      "statement": "Implemented. evidence/configuration-plan.md sets roles, what is under configuration management and how changes move from branch to main; the baseline is the repository at main, kept current by the validator and self-test on every change, with rollback by revert; a travelling computer keeps encryption and a screen lock and is checked on return (chk-configuration-plan, chk-baseline-configuration-maintained).",
+      "statement": "Partly implemented. evidence/configuration-plan.md sets roles, what is under configuration management and how changes move from branch to main; the baseline is the repository at main, kept current by the validator and self-test on every change, with rollback by revert; a travelling computer keeps encryption and a screen lock and is checked on return (chk-configuration-plan, chk-baseline-configuration-maintained). Not yet met: settings held outside the repository are not yet recorded, so the baseline is not complete (chk-baseline-configuration-maintained is answered no).",
       "responsible_role": "maintainer",
-      "status": "implemented",
+      "status": "partial",
       "components": [
         "reference-tooling",
         "specification",

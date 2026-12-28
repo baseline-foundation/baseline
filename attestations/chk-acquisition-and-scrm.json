@@ -1,6 +1,6 @@
 {
   "check": "chk-acquisition-and-scrm",
-  "answer": "yes",
+  "answer": "no",
   "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
   "attester_shown_as": "role",
   "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
@@ -12,7 +12,7 @@
       "collected_on": "2026-12-28"
     }
   ],
-  "scope_note": "With one person, the supply-chain team is that person, and counterfeit detection rests on the buying and pinning rule rather than formal training.",
+  "scope_note": "No: no one is trained to detect counterfeit components; the check asks for that. What is met: developers' functions and services are recorded, the maintainer is responsible for supply-chain risk, and components come from makers or authorised sellers and are pinned by hash. Plan: a short counterfeit-awareness module in the yearly training.",
   "expires": "2027-12-28",
   "attester_kind": "human"
 }

@@ -1,6 +1,6 @@
 {
   "check": "chk-account-management-automated",
-  "answer": "yes",
+  "answer": "no",
   "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
   "attester_shown_as": "role",
   "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
@@ -12,7 +12,7 @@
       "collected_on": "2026-12-28"
     }
   ],
-  "scope_note": "With no temporary or emergency accounts there is nothing to expire automatically; inactivity removal is the yearly and joiner-leaver review, not an automatic job.",
+  "scope_note": "No: inactivity disabling is a review, not an automatic job, and users are not required to log out at a set time; the check asks for both automated. What is met: GitHub's automation for invitations and logging, no temporary or emergency accounts. Plan: automate an inactivity check in the heartbeat watch, and set the logout rule.",
   "expires": "2027-12-28",
   "attester_kind": "human"
 }

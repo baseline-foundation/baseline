@@ -1,18 +1,18 @@
 {
   "check": "chk-ai-oversight-roles",
-  "answer": "yes",
+  "answer": "no",
   "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
   "attester_shown_as": "role",
   "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
   "attested_on": "2026-12-28",
   "evidence": [
     {
-      "description": "Oversight roles are defined and held: the maintainer reviews every output and merges, and can override or stop either agent at any time; the review agent checks changes it did not write. The maintainer is proficient as a systems security manager. Problems are raised and fixed in the open.",
+      "description": "Oversight roles are defined and held: the maintainer reviews every output and merges, and can override or stop either agent at any time; the review agent checks changes it did not write. The maintainer is proficient: experienced in information security. Problems are raised and fixed in the open.",
       "location": "evidence/ai-impact-assessment.md",
       "collected_on": "2026-12-28"
     }
   ],
-  "scope_note": "Decisions about the agents are taken by one person, so the range of backgrounds is limited; the planned external review (BL-CA-02) is the counterweight.",
+  "scope_note": "No: decisions about the AI systems are taken by one person, so not by people with a range of backgrounds, as the check asks. What is met: oversight roles are defined and held, and the maintainer can override or stop either agent. Plan: the external reviewer (BL-CA-02) and a second maintainer.",
   "expires": "2027-12-28",
   "attester_kind": "human"
 }

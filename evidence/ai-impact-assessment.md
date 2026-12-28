@@ -42,7 +42,7 @@ Ranked against the tolerance in AI-USE.md section 7.
 
 | Rank | Risk | Treatment | Residual risk, accepted by the maintainer |
 |---|---|---|---|
-| 1 | A false pass in a check | mutation tests in the self-test prove each check fails when it should; an independent review agent; public disclosure of any false pass found | low |
+| 1 | A false pass in a check | mutation tests in the self-test prove each gate fails when it should; an independent review agent; public disclosure of any false pass found | low |
 | 2 | A false or overstated statement | the maintainer adopts every statement; reviews look for overclaiming | low |
 | 3 | A false mapping | mappings labelled `seed` and `review_required` until expert review | moderate, disclosed |
 | 4 | The review agent misses what the development agent got wrong (they share a model) | the self-test and the maintainer's own reading as further layers; an external reviewer is the plan (BL-CA-02) | moderate, disclosed |
@@ -60,7 +60,7 @@ in reviews and in the event register.
 | Checks outputs | the review agent | looks for what is false in a change it did not write |
 | Can override or stop | the maintainer | can reject any change, and stop either agent at any time by ending its session or removing its access |
 
-The maintainer is proficient for the role: a systems security manager by profession. Decisions are
+The maintainer is proficient for the role: experienced in information security. Decisions are
 taken by one person, so the range of backgrounds is limited; the planned external review is the
 counterweight. Raising problems is encouraged: reviews look for faults, and every one found is fixed
 in the open.

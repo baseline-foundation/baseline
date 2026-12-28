@@ -7,22 +7,12 @@
   "attested_on": "2026-12-28",
   "evidence": [
     {
-      "description": "SECURITY.md: vulnerability reporting; how security events are recorded, assessed within 72 hours, closed only with evidence and decided by the maintainer; and (from 2026-12-28) who may have access and what is expected of them. Current, in version control, approved by the maintainer.",
-      "location": "SECURITY.md",
-      "collected_on": "2026-12-28"
-    },
-    {
-      "description": "CONTRIBUTING.md: how changes are proposed and what a crosswalk correction must carry.",
-      "location": "CONTRIBUTING.md",
-      "collected_on": "2026-12-11"
-    },
-    {
-      "description": "AI-USE.md version 1.3: AI acceptable use, approved 2026-12-28, review period 12 months. Drafted with AI assistance; the maintainer approved the final text.",
-      "location": "AI-USE.md",
+      "description": "The policy and procedure documents for every control family that applies, each approved by the maintainer and current: AI-USE.md, CONTRIBUTING.md, DEPLOY.md, SECURITY.md, baseline-scope.json, evidence/access-policy.md, evidence/audit-records.md, evidence/authorization-to-operate.md, evidence/configuration-plan.md, evidence/contingency-plan.md, evidence/device-rules.md, evidence/maintenance.md, evidence/retention-schedule.md, evidence/security-architecture.md, evidence/supply-chain-plan.md, evidence/training-records.md. Each is version controlled and named per family in evidence/policy-index.json, with PE scoped out with its reason.",
+      "location": "evidence/policy-index.json",
       "collected_on": "2026-12-28"
     }
   ],
-  "scope_note": "Three policies, all published, all version controlled, each approved by the maintainer, who is the accountable role for this system. None is older than its review period. What this does not claim: a wider information-security policy set of the kind a larger organization would hold.",
+  "scope_note": "Covers every document the policy index names. A material change to one of them makes this stale and it is renewed.",
   "expires": "2027-06-30",
   "attester_kind": "human",
   "supersedes": {

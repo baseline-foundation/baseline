@@ -1,6 +1,6 @@
 {
   "check": "chk-authorization-to-operate",
-  "answer": "yes",
+  "answer": "no",
   "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
   "attester_shown_as": "role",
   "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
@@ -12,7 +12,7 @@
       "collected_on": "2026-12-28"
     }
   ],
-  "scope_note": "The system began operating before this written authorization; the maintainer, who owns it, decided to run it from the start, and this records that decision with the risk accepted.",
+  "scope_note": "No: the written authorization was given on 2026-12-28, after the system began operating; the check asks for it before. What is met: a named official, inherited controls accepted, risk accepted, renewal set. This cannot be met retroactively; the plan is to record a deviation with that reason, and every renewal from now on comes before the change it authorizes.",
   "expires": "2027-12-28",
   "attester_kind": "human"
 }

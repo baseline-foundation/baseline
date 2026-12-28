@@ -14,7 +14,7 @@ Approved 2026-12-28 by the Maintainer · Reviewed every 12 months (policy for th
 ## Identity (IA)
 
 - **Before an account is given:** the person's identity is checked against a government ID over a
-  video call, and their email address is confirmed by a code sent to it separately (out of band). Their
+  video call, two references are checked, and their email address is confirmed by a code sent to it separately (out of band). Their
   status (maintainer, contributor, contractor) is recorded in the access review. The founder's own
   identity was established when the organization was created, by the maintainer creating it.
 - **Account management is automated** where the providers allow: GitHub invitations expire after
@@ -29,7 +29,7 @@ Approved 2026-12-28 by the Maintainer · Reviewed every 12 months (policy for th
 - **Flaws** are fixed by severity: a false pass at once; a critical or high one within 30 days; others within 90 days.
 - **Malicious code:** the providers' protection on their servers; the maintainer's devices as the
   device rules say; dependencies pinned and reviewed.
-- **Monitoring:** the scheduled checks (live site, heartbeat watch, self-validation, Dependabot) open
-  issues when they fail.
+- **Monitoring:** the scheduled checks (the live site check, the heartbeat watch and the self-validation)
+  open issues when they fail; Dependabot proposes dependency updates as pull requests.
 - **Integrity:** the deploy verifies the published files against the repository, and the live site
   check repeats that daily.

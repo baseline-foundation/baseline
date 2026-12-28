@@ -1,6 +1,6 @@
 {
   "check": "chk-ai-impact-assessment",
-  "answer": "yes",
+  "answer": "no",
   "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
   "attester_shown_as": "role",
   "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
@@ -12,7 +12,7 @@
       "collected_on": "2026-12-28"
     }
   ],
-  "scope_note": "The agents were in use before this written assessment; it records the assessment the maintainer applied from the start, and is repeated from now on.",
+  "scope_note": "No: the agents were in use before this written assessment; the check asks for one made before use. What is met: the assessment now exists and is repeated on substantial change and yearly. The plan is to record a deviation for the past, and to assess any new AI system before it is used.",
   "expires": "2027-12-28",
   "attester_kind": "human"
 }

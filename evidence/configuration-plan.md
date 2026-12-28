@@ -24,6 +24,6 @@ deploy.
 **This plan is protected** the same way: it is a tracked file, changed only through a merged pull
 request.
 
-**Devices taken somewhere riskier.** When the maintainer's computer travels (camping or abroad), it
+**Devices taken somewhere riskier.** When the maintainer's computer travels, it
 keeps FileVault on, a screen lock of at most 15 minutes and no saved passwords outside the password
 manager. When it comes back, it is updated and checked before Foundation work resumes.

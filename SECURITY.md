@@ -76,7 +76,7 @@ Outside the Foundation:
 
 | Who | When | By whom |
 |---|---|---|
-| People whose personal information was exposed (a reporter's contact details, say) | as soon as possible, aiming for 7 days and never later than the law allows (45 days under Tennessee Code § 47-18-2107, or the person's own state's limit if shorter) | the maintainer, by email |
+| People whose personal information was exposed (a reporter's contact details, say) | as soon as possible, aiming for 7 days and never later than the breach notification laws of the states where the affected people live allow | the maintainer, by email |
 | The provider whose product or service is involved (GitHub, the hosting provider, the registrar, Anthropic) | within 72 hours, through its security contact | the maintainer |
 | Adopters, when a result they rely on was affected | when it is fixed, by a public advisory and the CHANGELOG, as "What to report" says | the maintainer |
 | Law enforcement | when a crime is suspected | the maintainer |

@@ -10,8 +10,8 @@ Recorded 2026-12-28 · Reviewed every 12 months, next by 2027-12-28 · Responsib
 | The hosting provider's terms | lawful content; no abuse of the shared server | a static site; no server-side code of the Foundation's own |
 | The domain registration agreement and ICANN's rules | accurate registrant contact; respond to the registrar's verification | the registrant record is kept current by the maintainer |
 | AI providers' terms (Anthropic) | the usage policies of the AI service | AI-USE.md section 8 |
-| Privacy law on personal information received (US and Tennessee law, and the sender's own law where it applies) | use reporters' contact details only to handle their report; keep them private; protect them | reports come through private GitHub advisories or email; nothing about a reporter is published without consent; BL-PT-01 |
-| Security breach notification laws (Tennessee Code § 47-18-2107, and the reporter's own state's where it applies) | notify people whose personal information is breached | would apply only if reporters' personal information were exposed; handled through the security event register |
+| Privacy law on personal information received (US federal and state law, and the sender's own law where it applies) | use reporters' contact details only to handle their report; keep them private; protect them | reports come through private GitHub advisories or email; nothing about a reporter is published without consent; BL-PT-01 |
+| Security breach notification laws of the states where affected people live (most set a deadline; the shortest that applies is followed) | notify people whose personal information is breached | would apply only if reporters' personal information were exposed; handled through the security event register |
 | Contracts with customers or partners | none today | recorded here when the first one is signed |
 
 No regulation that sets security obligations for a sector (health, finance, government contracting)
