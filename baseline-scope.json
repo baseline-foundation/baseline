@@ -44,9 +44,9 @@
       "status": "partial"
     },
     "BL-AT-01": {
-      "statement": "Not yet evidenced. The Foundation is one person, the maintainer, who also holds the security role; nobody else has access. No security awareness or role-based training, and no training record, exists yet for chk-security-training.",
+      "statement": "Implemented. evidence/training-records.md sets the competence expected of the maintainer role and records the maintainer's annual security awareness training, including insider threat and social engineering (completed March 2026, due March 2027), and role training in the Foundation's own policies. Training comes before access and yearly, with reminders at each policy review and security event, and lessons from events update it (chk-security-training, chk-awareness-insider-social).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-CA-03": {
       "statement": "Implemented. The maintainer, as authorizing official, authorized the system to operate in writing on 2026-12-28 (evidence/authorization-to-operate.md), accepting the controls inherited from GitHub, the hosting provider, the registrar and Anthropic and the residual risk with the open findings named. It is renewed yearly and when the risk changes (chk-authorization-to-operate).",
