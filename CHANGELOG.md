@@ -5,7 +5,7 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
 
 ## [0.27.0] — 2026-12-28
 
-**Raise your number five at a time, and the Foundation does it first: 22 more controls evidenced.** Validator 0.21.0, Protocol 0.5.2 and crosswalk 0.11.0 are unchanged. The maintainer reviewed and approved each document below and gave each answer; the AI agent drafted them (AI-USE.md section 4).
+**Raise your number five at a time, and the Foundation does it first.** Validator 0.21.0, Protocol 0.5.2 and crosswalk 0.11.0 are unchanged. The maintainer reviewed and approved each document below and gave each answer; the AI agent drafted them (AI-USE.md section 4).
 
 - **`tools/baseline_next.py`** reads any record and ranks the controls that do not pass yet by how many requirements each would make met, for each answer or fix it still needs. It prints the next five, with each check's question, the evidence it needs and a template to start from. It only reads and decides nothing. Self-test step 28.
 - **`templates/remediation/`**: thirteen starting documents for the judgment checks most systems answer with a written plan or record (contingency, supply chain, retention, configuration, authorization to operate, legal register, training, maintenance, security architecture, audit records, incident reporting, external connections, personnel). The Foundation's own filled-in versions are in `evidence/` as worked examples.
@@ -19,7 +19,9 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
 - **`tools/nonpublic_scan.py`** searches every tracked file and file name for words held in a repository secret, which it never prints, on every pull request. Self-test step 27.
 - **Answers recorded:** BL-RA-01, AI-01, AI-09, AI-15, PS-02, SC-09, PL-04, CA-03, CP-02, SR-02, MP-01, CM-01, AT-01, MA-01, IR-03, SA-02, AU-01, AI-06, AI-12, MP-02, AC-01 and PL-02 are now evidenced; the acceptable-use and policy approvals are renewed for the changed policies, with the earlier ones kept under `attestations/superseded/`.
 
-The Foundation's record moves from 6 to 28 of the 74 controls that apply passing, and from 18 to 240 of the 551 requirements that apply evidenced as met (3% to 44%).
+The Foundation's record moves from 6 to 21 of the 74 controls that apply passing, and from 18 to 148 of the 551 requirements that apply evidenced as met (3% to 27%).
+- **Nine answers are no, honestly.** An independent review found nine "yes" answers that the evidence did not fully support: terms accepted rather than signed, an authorization and an AI impact assessment made after the system was in use, account disabling that is reviewed rather than automated, no counterfeit-detection training, AI oversight by one person, an unrehearsed fallback, no proofing record for the founder, and a baseline that does not yet include outside settings. The maintainer changed each to no; each is a finding with a plan. Before that change the record read 240 of 551.
+- **Review fixes:** the self-validation now opens an issue when it fails on main or on schedule; the nonpublic scan never prints a path that holds a term and matches whole words only; the planner's counts and gains are tested against the dashboard's.
 
 ## [0.26.0] — 2026-12-28
 
