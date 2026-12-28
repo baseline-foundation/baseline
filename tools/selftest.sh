@@ -869,7 +869,32 @@ r = run(t.name); os.unlink(t.name)
 sys.exit(bad)
 PY
 
-step "29. the dashboard page is reproducible from its record, and makes no network call"
+step "29. the settings questionnaire lists every setting, and its record holds only what a person answered"
+python3 - <<'PY' || fail=1
+import csv, io, json, subprocess, sys, tempfile, os
+bad = 0
+def ok(m): print("  ok   " + m)
+def no(m):
+    global bad; bad = 1; print("  FAIL " + m)
+q = subprocess.run([sys.executable, "tools/settings_sheet.py", "questions", "--scope", "examples/baseline-scope.example.json"],
+                   capture_output=True, text=True, check=True).stdout
+rows = list(csv.DictReader(io.StringIO(q)))
+n = len(json.load(open("catalog/settings.json"))["settings"])
+(ok if len(rows) == n else no)(f"one row for each of the {n} settings ({len(rows)})")
+rows[0]["answer"], rows[0]["where"] = "yes", "a console"
+t = tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, newline="")
+w = csv.DictWriter(t, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows); t.close()
+r = subprocess.run([sys.executable, "tools/settings_sheet.py", "record", t.name, "--role", "maintainer"],
+                   capture_output=True, text=True, check=True)
+os.unlink(t.name)
+rec = json.loads(r.stdout)
+(ok if list(rec["settings"]) == [rows[0]["setting"]] else no)("only the answered setting is in the record; nothing is filled in for the person")
+e = rec["settings"][rows[0]["setting"]]
+(ok if e["checked_by"] == {"kind": "human", "role": "maintainer"} and e["where"] == "a console" else no)("each entry names where it is set and who checked it")
+sys.exit(bad)
+PY
+
+step "30. the dashboard page is reproducible from its record, and makes no network call"
 dash_tmp=$(mktemp -d)
 python3 tools/baseline_dashboard.py examples/example-artifact.json "$dash_tmp/d.html" >/dev/null || fail=1
 if cmp -s "$dash_tmp/d.html" examples/example-dashboard.html; then echo "  ok   examples/example-dashboard.html is what the tool writes from the example record"

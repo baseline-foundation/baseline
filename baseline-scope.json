@@ -109,9 +109,9 @@
       "status": "implemented"
     },
     "BL-PS-01": {
-      "statement": "Not yet evidenced. The maintainer is the only person with access; besides him, the Claude GitHub App pushes working branches and the deploy uses its own FTP account (BL-AC-01). No written rules of use or confidentiality agreement exist yet for chk-access-agreements.",
+      "statement": "Partly implemented. The Foundation's outside users are anonymous readers with no accounts; their rules of use are the licences shown on the site, CC BY 4.0 and Apache 2.0 (chk-product-user-rules). The maintainer is the only person who works on the system; the Claude GitHub App pushes working branches and the deploy uses its own FTP account (BL-AC-01). No written confidentiality or access agreement exists yet for the people who work on the system (chk-access-agreements).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "partial"
     },
     "BL-MP-02": {
       "statement": "Implemented. evidence/device-rules.md sets the rules for the maintainer's devices and how they are met: encryption, locking, automatic updates, controlled software, camera and microphone permissions, encrypted wireless, no removable media, and when labels are needed (chk-endpoints-managed, chk-media-and-labelling, chk-wireless-and-device-encryption).",

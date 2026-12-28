@@ -1,0 +1,17 @@
+{
+  "check": "chk-product-user-rules",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "The Foundation's only users from outside it are anonymous readers of the public site and repository, with no accounts. Their rules of use are the licences shown on the site and in the repository: CC BY 4.0 for the specification (LICENSE-SPEC) and Apache 2.0 for the code (LICENSE). No signature is needed, and none is asked.",
+      "location": "index.html; LICENSE; LICENSE-SPEC",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

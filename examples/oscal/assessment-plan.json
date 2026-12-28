@@ -1,10 +1,10 @@
 {
   "assessment-plan": {
-    "uuid": "8f48cf56-4511-541d-949e-87adca83647a",
+    "uuid": "01e272f5-ccbc-50bb-a29c-0f5ca9b7d0fc",
     "metadata": {
       "title": "acme-api \u2014 assessment plan (Baseline check registry)",
-      "last-modified": "2026-12-28T18:46:39+00:00",
-      "version": "0.11.0",
+      "last-modified": "2026-12-28T21:49:03+00:00",
+      "version": "0.12.0",
       "oscal-version": "1.2.3"
     },
     "import-ssp": {
@@ -14,8 +14,8 @@
       "activities": [
         {
           "uuid": "a38309eb-e043-5436-a4e3-b3ed3c4f01ba",
-          "title": "Everyone with access has accepted the rules of use and a confidentiality agreement",
-          "description": "Has everyone with access to the system acknowledged rules for acceptable use of the system and its information, and signed a confidentiality, non-disclosure or access agreement, before being given access; are the agreements reviewed on a set cadence; and do people acknowledge them again when they change?",
+          "title": "People who work on the system have accepted the rules of use and a confidentiality agreement",
+          "description": "Has everyone who works on the system (staff, contractors, and anyone else who can run, change or administer it) acknowledged rules for acceptable use of the system and its information, and signed a confidentiality, non-disclosure or access agreement, before being given that access; are the agreements reviewed on a set cadence; and do those people acknowledge them again when they change? People who only use the product are asked about separately (chk-product-user-rules).",
           "props": [
             {
               "name": "method",
@@ -35,7 +35,7 @@
             {
               "uuid": "89a3525c-f59c-57e0-ab62-e827ce583b65",
               "title": "Obtain attestation",
-              "description": "Has everyone with access to the system acknowledged rules for acceptable use of the system and its information, and signed a confidentiality, non-disclosure or access agreement, before being given access; are the agreements reviewed on a set cadence; and do people acknowledge them again when they change?"
+              "description": "Has everyone who works on the system (staff, contractors, and anyone else who can run, change or administer it) acknowledged rules for acceptable use of the system and its information, and signed a confidentiality, non-disclosure or access agreement, before being given that access; are the agreements reviewed on a set cadence; and do those people acknowledge them again when they change? People who only use the product are asked about separately (chk-product-user-rules)."
             }
           ],
           "related-controls": {
@@ -5239,7 +5239,7 @@
         {
           "uuid": "2d946636-437b-55b0-858f-cd8b84d970b3",
           "title": "People are screened, their terms state their security duties, and breaches have consequences",
-          "description": "Are the people who get access to the system (including maintenance personnel and contractors) screened before access in proportion to the risk of their role, with each role's risk set, and is there a list of who is authorized to do maintenance, with anyone not on it escorted or supervised; do their position descriptions and terms of employment or engagement state their security responsibilities; and is there a sanctions or disciplinary process for breaching security policy?",
+          "description": "Are the people who work on the system (staff, contractors, maintenance personnel, and anyone else who can run, change or administer it) screened before access in proportion to the risk of their role, with each role's risk set, and is there a list of who is authorized to do maintenance, with anyone not on it escorted or supervised; do their position descriptions and terms of employment or engagement state their security responsibilities; and is there a sanctions or disciplinary process for breaching security policy?",
           "props": [
             {
               "name": "method",
@@ -5259,7 +5259,7 @@
             {
               "uuid": "ed65ee96-9c2b-5a0f-8f7a-59b007d6bfd0",
               "title": "Obtain attestation",
-              "description": "Are the people who get access to the system (including maintenance personnel and contractors) screened before access in proportion to the risk of their role, with each role's risk set, and is there a list of who is authorized to do maintenance, with anyone not on it escorted or supervised; do their position descriptions and terms of employment or engagement state their security responsibilities; and is there a sanctions or disciplinary process for breaching security policy?"
+              "description": "Are the people who work on the system (staff, contractors, maintenance personnel, and anyone else who can run, change or administer it) screened before access in proportion to the risk of their role, with each role's risk set, and is there a list of who is authorized to do maintenance, with anyone not on it escorted or supervised; do their position descriptions and terms of employment or engagement state their security responsibilities; and is there a sanctions or disciplinary process for breaching security policy?"
             }
           ],
           "related-controls": {
@@ -5870,6 +5870,50 @@
               "description": "Has the organization defined the data the system processes, and the specifications of the products and services it delivers, well enough that someone can tell whether processing met them, and are these communicated to the people who use those products and services?"
             }
           ]
+        },
+        {
+          "uuid": "e73715b7-a444-5e79-bd7b-8db100eeae33",
+          "title": "People who use the product are told its rules of use",
+          "description": "If people from outside the organization use the system (customers, members, the public), are they given its rules of use in plain words when they get access, for example in terms of use, a sign-up screen or a welcome email, and is it recorded how they get them? No signature is needed unless a law or contract asks for one. If the system has no users from outside the organization, say so.",
+          "props": [
+            {
+              "name": "method",
+              "value": "EXAMINE"
+            },
+            {
+              "name": "baseline-check",
+              "ns": "https://thebaselinefoundation.org/ns/oscal",
+              "value": "chk-product-user-rules"
+            },
+            {
+              "name": "severity",
+              "value": "moderate"
+            }
+          ],
+          "steps": [
+            {
+              "uuid": "93fc3680-05b9-5d63-b2ae-1ec0f680f906",
+              "title": "Obtain attestation",
+              "description": "If people from outside the organization use the system (customers, members, the public), are they given its rules of use in plain words when they get access, for example in terms of use, a sign-up screen or a welcome email, and is it recorded how they get them? No signature is needed unless a law or contract asks for one. If the system has no users from outside the organization, say so."
+            }
+          ],
+          "related-controls": {
+            "control-selections": [
+              {
+                "include-controls": [
+                  {
+                    "control-id": "pl-4"
+                  },
+                  {
+                    "control-id": "ps-6"
+                  },
+                  {
+                    "control-id": "pl-4.1"
+                  }
+                ]
+              }
+            ]
+          }
         },
         {
           "uuid": "31a09dc1-31f1-5789-82db-aea83402b8fa",
@@ -6670,7 +6714,7 @@
         {
           "uuid": "09fa953f-7c65-5660-b181-c603393bcc4a",
           "title": "People are trained in security for their role, with records kept",
-          "description": "Are the competence expectations for each role set, and does everyone with access to the system receive security awareness training before access and periodically after, with security reminders in between; do people with security, incident response and contingency roles receive training for those roles before taking them on, when the system changes, and periodically; is the training content updated with lessons from incidents; and are individual training records kept for a set period?",
+          "description": "Are the competence expectations for each role set, and does everyone who works on the system (staff, contractors, and anyone else who can run, change or administer it) receive security awareness training before access and periodically after, with security reminders in between; do people with security, incident response and contingency roles receive training for those roles before taking them on, when the system changes, and periodically; is the training content updated with lessons from incidents; and are individual training records kept for a set period?",
           "props": [
             {
               "name": "method",
@@ -6690,7 +6734,7 @@
             {
               "uuid": "0138c946-3486-5f73-b46e-323755519f00",
               "title": "Obtain attestation",
-              "description": "Are the competence expectations for each role set, and does everyone with access to the system receive security awareness training before access and periodically after, with security reminders in between; do people with security, incident response and contingency roles receive training for those roles before taking them on, when the system changes, and periodically; is the training content updated with lessons from incidents; and are individual training records kept for a set period?"
+              "description": "Are the competence expectations for each role set, and does everyone who works on the system (staff, contractors, and anyone else who can run, change or administer it) receive security awareness training before access and periodically after, with security reminders in between; do people with security, incident response and contingency roles receive training for those roles before taking them on, when the system changes, and periodically; is the training content updated with lessons from incidents; and are individual training records kept for a set period?"
             }
           ],
           "related-controls": {

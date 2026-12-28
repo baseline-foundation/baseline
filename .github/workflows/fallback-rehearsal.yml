@@ -36,9 +36,17 @@ jobs:
       - name: Build the site bundle, exactly as the deploy does
         run: bash tools/build-site-bundle.sh "$RUNNER_TEMP/site"
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
+      # upload-pages-artifact leaves out hidden files, which would drop /.well-known/ from the
+      # alternate site (the first rehearsal, 2026-12-28, found exactly that). So the bundle is
+      # packed here, hidden files included, in the form deploy-pages reads.
+      - name: Pack the bundle for Pages, hidden files included
+        run: tar --dereference --hard-dereference -cf "$RUNNER_TEMP/artifact.tar" -C "$RUNNER_TEMP/site" .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          path: ${{ runner.temp }}/site
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1
 

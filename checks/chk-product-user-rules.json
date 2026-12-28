@@ -1,0 +1,14 @@
+{
+  "id": "chk-product-user-rules",
+  "title": "People who use the product are told its rules of use",
+  "kind": "judgment",
+  "controls": [
+    "BL-PS-01"
+  ],
+  "question": "If people from outside the organization use the system (customers, members, the public), are they given its rules of use in plain words when they get access, for example in terms of use, a sign-up screen or a welcome email, and is it recorded how they get them? No signature is needed unless a law or contract asks for one. If the system has no users from outside the organization, say so.",
+  "evidence": {
+    "expect": "The rules users receive and where they receive them (terms of use, sign-up screen, welcome email), or the statement that the system has no users from outside the organization.",
+    "cite": "document"
+  },
+  "attestation_path": "attestations/chk-product-user-rules.json"
+}

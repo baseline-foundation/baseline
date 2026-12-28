@@ -3,6 +3,16 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.28.0] — 2026-12-28
+
+**People who work on the system, and people who use the product, are asked about separately.** Crosswalk 0.12.0. Validator 0.21.0 and Protocol 0.5.2 are unchanged. This change comes from an adopter's note.
+
+- **BL-PS-01 now has two questions.** `chk-access-agreements` asked whether "everyone with access to the system" had signed a confidentiality or access agreement. For a product with customers, that included every customer, so the honest answer was always no. It now asks about the people who work on the system: staff, contractors, and anyone who can run, change or administer it. The new `chk-product-user-rules` asks whether people from outside the organization are given the rules of use in plain words, with no signature unless a law or contract asks. A system with no outside users says so. The split follows SP 800-53: PL-4's discussion calls rules of behavior an access agreement for organizational users, says they are often not feasible for nonorganizational users, and points to AC-8 for them.
+- **Two other questions meant staff and now say so.** `chk-security-training` and `chk-personnel-security` ask about the people who work on the system, not everyone who can use it.
+- **`tools/settings_sheet.py`** writes the security settings questionnaire as a spreadsheet of every setting, with whether it applies. It then turns the filled-in answers into `evidence/security-settings.json`, holding only what the person answered, with where each setting is set and who checked it. Self-test step 29.
+- **The first fallback rehearsal found a real gap.** Publishing the site to GitHub Pages served 371 of 374 files identically, but `actions/upload-pages-artifact` leaves out hidden files, so `/.well-known/baseline.json` would have been missing from the alternate site. The workflow now packs the bundle itself, hidden files included. The run is recorded in `evidence/fallback-rehearsal-2026-12-28.md`, and the rehearsal is run again once this is on main.
+- Gate 14 holds the adopter's four cases for BL-PS-01. A staff gap and a product-user gap both leave the control partly met, and the record names which check failed.
+
 ## [0.27.0] — 2026-12-28
 
 **Raise your number five at a time, and the Foundation does it first.** Validator 0.21.0, Protocol 0.5.2 and crosswalk 0.11.0 are unchanged. The maintainer reviewed and approved each document below and gave each answer; the AI agent drafted them (AI-USE.md section 4).

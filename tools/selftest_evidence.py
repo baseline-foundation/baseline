@@ -378,6 +378,24 @@ fresh = validate(d, "--no-previous")
 expect("--no-previous opens it today", next(f for f in fresh["findings"] if f["control"] == "BL-RA-01")["opened"],
        TODAY.isoformat())
 
+# 0.28.0: BL-PS-01 separates people who work on the system from people who use the product
+# (an adopter's note). The four cases from that note, with the social media rule answered yes.
+def ps01(staff, users):
+    att = lambda c, ans: {**BASE_ATT, "check": c, "answer": ans}
+    files = {"attestations/chk-social-media-rules.json": att("chk-social-media-rules", "yes")}
+    if staff is not None:
+        files["attestations/chk-access-agreements.json"] = att("chk-access-agreements", staff)
+    if users is not None:
+        files["attestations/chk-product-user-rules.json"] = att("chk-product-user-rules", users)
+    a = validate(repo(files))
+    return next(c for c in a["controls"] if c["id"] == "BL-PS-01")["status_detail"]
+expect("staff all signed; product users get the rules in a welcome email", ps01("yes", "yes"), "satisfied")
+expect("staff all signed; product users are given no rules: partly met", ps01("yes", "no"), "partial")
+# Not met either way; the record says which check failed, so a staff gap is never hidden behind users' terms.
+expect("product users accepted terms; one contractor never signed: not met", ps01("no", "yes"), "partial")
+expect("internal system, no outside users (said so); all staff signed", ps01("yes", "yes"), "satisfied")
+expect("product users' rules not yet answered", ps01("yes", None), "awaiting-attestation")
+
 if problems:
     for p in problems:
         print(f"  FAIL {p}")
