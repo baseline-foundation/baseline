@@ -82,3 +82,28 @@ jobs:
             artifact.json
             report.md
             oscal/
+
+  # A failure on main or on the weekly run is a security-relevant event (the self-test or the
+  # validator no longer passes against what is published), so it opens an issue, as the live site
+  # check and the heartbeat watch do. A failing pull request is reported on the pull request itself.
+  alert:
+    needs: validate
+    if: failure() && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Open or update an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title="The self-validation is failing on main"
+          body="The baseline self-validation failed (${GITHUB_EVENT_NAME}): ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+
+          Record it in evidence/security-events.json if it could mean a published result is wrong, fix it, and close this issue when the run passes again."
+          existing=$(gh issue list --search "$title in:title" --state open --json number -q '.[0].number')
+          if [ -n "$existing" ]; then gh issue comment "$existing" --body "$body"; else gh issue create --title "$title" --body "$body"; fi

@@ -803,6 +803,13 @@ np_tmp=$(mktemp -d)
 np_out=$(cd "$np_tmp" && BASELINE_NONPUBLIC_TERMS="zephyrine quillfeather" python3 "$np_root/tools/nonpublic_scan.py"); np_rc=$?
 if [ "$np_rc" = 1 ] && ! grep -qi "zephyrine" <<< "$np_out"; then echo "  ok   a planted term fails the scan, and the term is not printed"
 else echo "  FAIL a planted term: exit $np_rc, or the term was printed"; fail=1; fi
+( cd "$np_tmp" && echo x > "notes-zephyrine.md" && /usr/bin/git add . )
+np_out=$(cd "$np_tmp" && BASELINE_NONPUBLIC_TERMS="zephyrine" python3 "$np_root/tools/nonpublic_scan.py"); np_rc=$?
+if [ "$np_rc" = 1 ] && ! grep -qi "zephyrine" <<< "$np_out"; then echo "  ok   a term in a file name fails the scan, and neither the term nor that name is printed"
+else echo "  FAIL a term in a file name: exit $np_rc, or the term was printed"; fail=1; fi
+( cd "$np_tmp" && /usr/bin/git rm -q --cached "notes-zephyrine.md" && rm -f notes-zephyrine.md && echo "a variable in the library" > word.md && /usr/bin/git add word.md && /usr/bin/git rm -q --cached note.md )
+(cd "$np_tmp" && BASELINE_NONPUBLIC_TERMS="ari" python3 "$np_root/tools/nonpublic_scan.py" >/dev/null); np_rc=$?
+if [ "$np_rc" = 0 ]; then echo "  ok   a short term matches whole words only, not inside 'variable'"; else echo "  FAIL a short term matched inside a word: exit $np_rc"; fail=1; fi
 (cd "$np_tmp" && python3 "$np_root/tools/nonpublic_scan.py" >/dev/null); np_rc=$?
 if [ "$np_rc" = 2 ]; then echo "  ok   no terms given is 'not checked', not a pass"; else echo "  FAIL no terms given: exit $np_rc, expected 2"; fail=1; fi
 (cd "$np_tmp" && BASELINE_NONPUBLIC_TERMS="absentword" python3 "$np_root/tools/nonpublic_scan.py" >/dev/null); np_rc=$?
@@ -831,6 +838,29 @@ unknown = [k for k in idx if not os.path.isfile(f"checks/{k}.json")]
 a = run("examples/example-artifact.json").stdout
 (ok if a == run("examples/example-artifact.json").stdout else no)("the same record gives the same plan")
 (ok if "may not approve or attest" in a else no)("the plan says a person approves and attests, and an AI may only draft")
+# The planner counts met requirements exactly as the dashboard does.
+sys.path.insert(0, "tools")
+import baseline_dashboard
+rec = json.load(open("examples/example-artifact.json"))
+stds, _ = baseline_dashboard.summarize(rec)[:2]
+(ok if j["met_now"] == sum(s_["met"] for s_ in stds) and j["applies"] == sum(s_["applies"] for s_ in stds) else no)(
+    "the planner's met and apply counts equal the dashboard's")
+# A gain is real: marking the top control satisfied in the record raises the met count by that much.
+import copy
+sys.path.insert(0, "tools"); import baseline_next
+top = nx[0]
+rec2 = copy.deepcopy(rec)
+for f in rec2["applicability"]["frameworks"].values():
+    for x in f.get("detail", []):
+        for c in x.get("controls", []):
+            if c.get("id") == top["control"]:
+                c["status"] = "satisfied"
+for c in rec2["controls"]:
+    if c["id"] == top["control"]:
+        c["status_detail"] = "satisfied"
+stds2, _ = baseline_dashboard.summarize(rec2)[:2]
+(ok if sum(s_["met"] for s_ in stds2) - j["met_now"] == top["gain"] else no)(
+    f"the top suggestion's gain ({top['gain']}) is what the dashboard shows once it passes")
 # A record with no applicability still reads, and a malformed one is refused, not guessed.
 import tempfile
 t = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False); t.write('{"controls": "x"}'); t.close()
