@@ -1,0 +1,18 @@
+{
+  "check": "chk-authorization-to-operate",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "The maintainer, as the system's authorizing official (named in the signatory record), authorized the system to operate in writing on 2026-12-28, accepting the controls it inherits from GitHub, the hosting provider, the registrar and Anthropic, and the residual risk with the open findings named. Renewed by 2027-12-28, or sooner when the boundary, the data, a provider or an incident changes the risk.",
+      "location": "evidence/authorization-to-operate.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "scope_note": "The system began operating before this written authorization; the maintainer, who owns it, decided to run it from the start, and this records that decision with the risk accepted.",
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

@@ -1,7 +1,7 @@
 # Authorization to operate — the Baseline Foundation's system
 
 **Authorizing official:** the Maintainer (name held in the Foundation's signatory record, disclosed on request)
-**Authorized:** (not yet signed) · **Renew by:** one year after signing, or sooner when the risk changes (BL-CA-03)
+**Authorized:** 2026-12-28 · **Renew by:** 2027-12-28, or sooner when the risk changes (BL-CA-03)
 
 ## The system
 
@@ -35,4 +35,4 @@ detect within a day.
 When the boundary changes, when an open finding becomes an incident, when a new kind of data enters
 the system, or when an inherited provider changes.
 
-DRAFT — not yet signed by the authorizing official.
+Signed by the authorizing official, 2026-12-28.
