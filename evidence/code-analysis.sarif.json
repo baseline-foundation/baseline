@@ -44,6 +44,10 @@
       {
        "id": "B607",
        "name": "start_process_with_partial_path"
+      },
+      {
+       "id": "B608",
+       "name": "hardcoded_sql_expressions"
       }
      ]
     }
@@ -51,8 +55,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-28T01:04:52Z",
-     "endTimeUtc": "2026-12-28T01:04:55Z"
+     "startTimeUtc": "2026-12-28T13:09:53Z",
+     "endTimeUtc": "2026-12-28T13:09:56Z"
     }
    ],
    "results": [
@@ -724,6 +728,35 @@
      ]
     },
     {
+     "ruleId": "B608",
+     "level": "warning",
+     "message": {
+      "text": "Possible SQL injection vector through string-based query construction. (severity medium, confidence low)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/baseline_dashboard.py"
+        },
+        "region": {
+         "startLine": 167
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "126987ac3cf7e6bbbdb153257c0ca0c1"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "A false positive: Bandit reads the HTML page's text (it holds the words 'select' and 'from') as a SQL query. The tool builds an HTML page; there is no database and no SQL anywhere in it."
+      }
+     ]
+    },
+    {
      "ruleId": "B104",
      "level": "warning",
      "message": {
@@ -1358,6 +1391,122 @@
        "kind": "external",
        "status": "accepted",
        "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, gates 22 and 23 build scratch git fixtures and run the validator on them, and auditor_outputs.py lists the target's committed files with git ls-files) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B404",
+     "level": "note",
+     "message": {
+      "text": "Consider possible security implications associated with the subprocess module. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/csp.py"
+        },
+        "region": {
+         "startLine": 19
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "d01c77953efc97b72182c4ce4b85cb90"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Importing subprocess is the purpose of this tooling: it runs git, the check scripts and the analysers. Each call is reviewed under B603."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/csp.py"
+        },
+        "region": {
+         "startLine": 30
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "6b23256c92c11c6fc25570808f7bc121"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, gates 22 and 23 build scratch git fixtures and run the validator on them, and auditor_outputs.py lists the target's committed files with git ls-files) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/csp.py"
+        },
+        "region": {
+         "startLine": 30
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "b7e1fb3531cf6dfcc61b1551ada6b280"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B310",
+     "level": "warning",
+     "message": {
+      "text": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected. (severity medium, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/csp.py"
+        },
+        "region": {
+         "startLine": 91
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "92714ba55b2aeb6b89b25432f3a84092"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "--live opens only an address that starts with https:// (checked before the loop), with the paths fixed in the code; no file: or custom scheme can reach urlopen."
       }
      ]
     },
@@ -2708,7 +2857,7 @@
          "uri": "tools/selftest_checks.py"
         },
         "region": {
-         "startLine": 108
+         "startLine": 176
         }
        }
       }
@@ -2737,7 +2886,7 @@
          "uri": "tools/selftest_checks.py"
         },
         "region": {
-         "startLine": 108
+         "startLine": 176
         }
        }
       }
@@ -7406,7 +7555,7 @@
          "uri": "tools/verify-deployment.py"
         },
         "region": {
-         "startLine": 97
+         "startLine": 99
         }
        }
       }
@@ -7435,7 +7584,7 @@
          "uri": "tools/verify-deployment.py"
         },
         "region": {
-         "startLine": 97
+         "startLine": 99
         }
        }
       }
@@ -7453,7 +7602,7 @@
     }
    ],
    "properties": {
-    "configDigest": "971908f503b1ec9e496a4e72d32f22ecd10b41ad7736cba1b253e4c0f3e1caf2"
+    "configDigest": "9a8ec808e4ab58b92b719e3bac172c2af3297f2afacf95950d21d4f4f62f57cc"
    }
   },
   {
@@ -7477,8 +7626,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-28T01:04:55Z",
-     "endTimeUtc": "2026-12-28T01:04:56Z"
+     "startTimeUtc": "2026-12-28T13:09:56Z",
+     "endTimeUtc": "2026-12-28T13:09:58Z"
     }
    ],
    "results": [
@@ -7600,7 +7749,7 @@
     }
    ],
    "properties": {
-    "configDigest": "971908f503b1ec9e496a4e72d32f22ecd10b41ad7736cba1b253e4c0f3e1caf2"
+    "configDigest": "9a8ec808e4ab58b92b719e3bac172c2af3297f2afacf95950d21d4f4f62f57cc"
    }
   }
  ]

@@ -33,25 +33,44 @@ while read -r host; do
     continue
   fi
 
-  old=$(echo | timeout 15 openssl s_client -connect "$host:443" -tls1_1 2>&1 || true)
-  if grep -qiE 'unknown option|unrecognized|not supported' <<< "$old"; then
-    echo "INCONCLUSIVE: $host — this openssl build cannot offer TLS 1.1, so a refusal"
-    echo "  cannot be distinguished from an unsupported probe"
-    unreachable=$((unreachable+1))
-    continue
-  fi
-  if grep -q 'Cipher is' <<< "$old" && ! grep -qi 'Cipher is (NONE)' <<< "$old"; then
-    echo "FAIL: $host completed a TLS 1.1 handshake"
-    fail=1
-    continue
-  fi
+  # Each old version is really offered. OpenSSL 3 will not offer TLS 1.1 or 1.0 at its
+  # default security level: it stops with "no protocols available" before sending
+  # anything, which reads like a server that refused. The probe lowers the client's level,
+  # and a client that still cannot offer the version is reported as unable to probe. The
+  # unprobeable patterns are exact: a refused handshake prints "Secure Renegotiation IS
+  # NOT supported", which a looser "not supported" read as unprobeable (until 0.26.0 the
+  # check could therefore never pass on OpenSSL 3).
+  verdict=""
+  for v in tls1_1:1.1 tls1:1.0; do
+    flag=${v%%:*}; name=${v##*:}
+    old=$(echo | timeout 15 openssl s_client -connect "$host:443" "-$flag" -cipher 'DEFAULT@SECLEVEL=0' 2>&1 || true)
+    if grep -qiE 'unknown option|unrecognized option|option not supported|no protocols available|no ciphers? (match|available)' <<< "$old"; then
+      verdict="unprobeable:$name"; break
+    fi
+    if grep -q 'Cipher is' <<< "$old" && ! grep -qi 'Cipher is (NONE)' <<< "$old"; then
+      verdict="accepted:$name"; break
+    fi
+  done
+  case "$verdict" in
+    unprobeable:*)
+      echo "INCONCLUSIVE: $host — this openssl build cannot offer TLS ${verdict#*:}, so a refusal"
+      echo "  cannot be distinguished from an unsupported probe"
+      unreachable=$((unreachable+1)); continue ;;
+    accepted:*)
+      echo "FAIL: $host completed a TLS ${verdict#*:} handshake"
+      fail=1; continue ;;
+  esac
 
-  new=$(echo | timeout 15 openssl s_client -connect "$host:443" -tls1_2 2>&1 || true)
-  if grep -q 'Cipher is' <<< "$new" && ! grep -qi 'Cipher is (NONE)' <<< "$new"; then
-    echo "ok: $host refuses TLS 1.1 and completes TLS 1.2 or higher"
+  ok=""
+  for flag in tls1_2 tls1_3; do
+    new=$(echo | timeout 15 openssl s_client -connect "$host:443" "-$flag" 2>&1 || true)
+    if grep -q 'Cipher is' <<< "$new" && ! grep -qi 'Cipher is (NONE)' <<< "$new"; then ok=$flag; break; fi
+  done
+  if [ -n "$ok" ]; then
+    echo "ok: $host refuses TLS 1.0 and 1.1 and completes TLS 1.2 or higher"
     passed=$((passed+1))
   else
-    echo "FAIL: $host is reachable but completed no TLS 1.2+ handshake"
+    echo "FAIL: $host is reachable but completed no TLS 1.2 or 1.3 handshake"
     fail=1
   fi
 done < "$list"
@@ -66,4 +85,4 @@ if [ "$unreachable" -gt 0 ]; then
   echo "could not be reached — a partial result is not a pass for the control"
   exit 2
 fi
-echo "PASS: $passed endpoint(s) refuse TLS 1.1 and negotiate TLS 1.2 or higher"
+echo "PASS: $passed endpoint(s) refuse TLS 1.0 and 1.1 and negotiate TLS 1.2 or higher"

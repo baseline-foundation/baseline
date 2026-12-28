@@ -174,9 +174,9 @@
       "status": "implemented"
     },
     "BL-AI-01": {
-      "statement": "Planned. Discovery found that AI agents write the Foundation's code (Claude, through the GitHub App AI-USE.md declares), so an AI inventory is in scope. None is tracked yet. chk-ai-inventory-present cannot tell on its own, because it looks for AI client libraries in the code and the agents work from outside it; ai-inventory.json is to name each agent, what it is used for and who owns it.",
+      "statement": "Implemented. ai-inventory.json names the two ways AI agents work on the Foundation: the development agent that drafts and edits on working branches, and the separate review agent that checks a change before merge. Each has a purpose, an owner (the maintainer), the data it sees and how far it acts. Nothing in the boundary calls a model at runtime. How the agents may be used is governed by AI-USE.md.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-AI-06": {
       "statement": "Planned. Anthropic supplies the AI agent that writes the Foundation's code, so it is an AI supplier. Its classification and terms (retention, and whether the Foundation's data is used for training) are not yet recorded; chk-ai-supplier-terms is answered by the maintainer once they are.",

@@ -5,7 +5,9 @@ name: live site check
 # once, at publish time; this catches anything that changes the site afterwards (a file
 # altered or added on the host, a restore from an old backup, a host-side cache). It is
 # also this control's heartbeat (BL-CA-01). It also checks the site's certificates (both
-# addresses valid, at least 21 days left). Holds no credential: it only reads the site.
+# addresses valid, at least 21 days left), that TLS 1.1 is refused and TLS 1.2 or higher
+# completes (BL-SC-01), and that every page sends the security headers .htaccess sets
+# (BL-SI-05, BL-SC-04). Holds no credential: it only reads the site.
 on:
   schedule:
     - cron: '23 9 * * *'    # 09:23 UTC daily
@@ -50,6 +52,19 @@ jobs:
         if: ${{ !cancelled() }}
         run: python3 tools/check-certificates.py
 
+      # The same check the validator runs for BL-SC-01, from a host that can reach the site.
+      - name: TLS 1.1 refused, TLS 1.2 or higher accepted
+        id: tls
+        if: ${{ !cancelled() }}
+        env:
+          BASELINE_HOME: ${{ github.workspace }}
+        run: bash tools/checks/tls_minimum_version.sh
+
+      - name: Security headers are sent
+        id: headers
+        if: ${{ !cancelled() }}
+        run: python3 tools/csp.py --live https://thebaselinefoundation.org/
+
       - name: Open or update an issue (site content)
         if: failure() && steps.content.outcome == 'failure'
         env:
@@ -73,5 +88,18 @@ jobs:
           body="The daily certificate check failed: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
 
           One of the site's addresses has a certificate a browser would reject, or one with fewer than 21 days left. DEPLOY.md, \"Certificate\", says how renewal works and how to renew by hand. Close this issue when the check passes again."
+          existing=$(gh issue list --search "$title in:title" --state open --json number -q '.[0].number')
+          if [ -n "$existing" ]; then gh issue comment "$existing" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
+
+      - name: Open or update an issue (TLS or security headers)
+        if: failure() && (steps.tls.outcome == 'failure' || steps.headers.outcome == 'failure')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title="The site's TLS or security headers are not what they should be"
+          body="The daily TLS and security header check failed: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+
+          Either TLS 1.1 was accepted or TLS 1.2 failed, or a page did not send a security header exactly as .htaccess sets it (tools/csp.py). Close this issue when the check passes again."
           existing=$(gh issue list --search "$title in:title" --state open --json number -q '.[0].number')
           if [ -n "$existing" ]; then gh issue comment "$existing" --body "$body"; else gh issue create --title "$title" --body "$body"; fi

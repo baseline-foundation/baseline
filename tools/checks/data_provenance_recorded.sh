@@ -3,8 +3,19 @@ set -uo pipefail
 command -v git >/dev/null 2>&1 || { echo "INCONCLUSIVE: git not on PATH"; exit 2; }
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "INCONCLUSIVE: not a git work tree, so no file list can be read — an empty list is not an absence of files"; exit 2; }
 # A file counts by a word in its own name, not by holding the letters: constraints.txt held "train".
+# People's training is not a model's. A document whose own name says it is a people-training
+# record (security-training.md, chk-security-training.json) is left out, but only when
+# nothing else in its path points at data: a folder named for datasets, a corpus or data,
+# or a data file's extension keeps it in (phishing_training.csv is a classifier's data).
+people='(security|awareness|staff|employee|compliance|privacy|onboarding|personnel|role[-_]based|phishing|hipaa|new[-_]hire|sales|safety|harassment|ethics)[._-]?training[^/]*\.(md|txt|pdf|docx?|html?|json|ya?ml|rst)$'
+dataish='(^|/)(datasets?|corpus|corpora|data)(/|$)|\.(csv|tsv|jsonl|parquet|arrow|tfrecords?|npy|npz|h5|pkl|pt)$'
 train=$(git -c core.quotePath=false ls-files \
-  | grep -iE '(^|/|[._-])(train(ing)?|fine[-_]?tun(e|ed|ing)|datasets?|corpus|corpora)([._/-]|$)' | head -5 || true)
+  | grep -iE '(^|/|[._-])(train(ing)?|fine[-_]?tun(e|ed|ing)|datasets?|corpus|corpora)([._/-]|$)' \
+  | while IFS= read -r f; do
+      base=${f##*/}
+      if grep -qiE "^[^/]*$people" <<< "$base" && ! grep -qiE "$dataish" <<< "$f"; then continue; fi
+      printf '%s\n' "$f"
+    done | head -5 || true)
 prov=$(git -c core.quotePath=false ls-files | grep -iE '((data[-_]provenance|datasets?|data[-_]cards?)\.(json|ya?ml)|DATASETS?\.md|data[-_]card.*\.md)$' || true)
 if [ -z "$train" ] && [ -z "$prov" ]; then
   echo "INCONCLUSIVE: no training, fine-tuning or dataset artefacts are tracked here."
