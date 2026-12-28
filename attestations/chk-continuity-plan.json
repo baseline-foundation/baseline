@@ -1,0 +1,22 @@
+{
+  "check": "chk-continuity-plan",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "The contingency plan, approved 2026-12-28: recovery time 24 hours, no content lost, restoration priorities, the essential functions and their assets, what happens if the host, GitHub, DNS or the maintainer's connection fails or there is a compromise, emergency access, alternate telecommunications through a fallback at another provider (GitHub Pages), and who does what.",
+      "location": "evidence/contingency-plan.md",
+      "collected_on": "2026-12-28"
+    },
+    {
+      "description": "Tested 2026-12-23 by restoring the site from its off-GitHub backup into an empty document root, verified byte for byte; the result was reviewed, and the plan's objective allows for the slow certificate step.",
+      "location": "evidence/restore-test-2026-12-23.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

@@ -1,0 +1,17 @@
+{
+  "check": "chk-baseline-configuration-maintained",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "The baseline configuration is the repository at main, kept current with automated support: the validator and self-test run on every change and weekly. Every previous version is kept in git, so rollback is a revert and a deploy. The maintainer's computer keeps FileVault and a screen lock when it travels, and is updated and checked on return.",
+      "location": "evidence/configuration-plan.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

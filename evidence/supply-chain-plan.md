@@ -1,6 +1,6 @@
 # Supply-chain risk plan — the Baseline Foundation's system
 
-DRAFT for the maintainer's approval · Reviewed every 12 months (BL-SR-02)
+Approved 2026-12-28 by the Maintainer · Reviewed every 12 months (BL-SR-02)
 
 **Responsible for supply-chain risk:** the maintainer.
 

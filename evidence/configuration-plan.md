@@ -1,6 +1,6 @@
 # Configuration management plan — the Baseline Foundation's system
 
-DRAFT for the maintainer's approval · Reviewed every 12 months (BL-CM-01)
+Approved 2026-12-28 by the Maintainer · Reviewed every 12 months (BL-CM-01)
 
 **Roles.** The maintainer approves every change, by merging it. The AI agents may propose changes on
 branches (AI-USE.md). No one else can change the system.
