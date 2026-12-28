@@ -26,7 +26,7 @@ DRAFT for the maintainer's approval · Reviewed every 12 months (policy for the 
 
 ## System integrity (SI)
 
-- **Flaws** are fixed by severity: a false pass at once, others within the times SECURITY.md sets.
+- **Flaws** are fixed by severity: a false pass at once; a critical or high one within 30 days; others within 90 days.
 - **Malicious code:** the providers' protection on their servers; the maintainer's devices as the
   device rules say; dependencies pinned and reviewed.
 - **Monitoring:** the scheduled checks (live site, heartbeat watch, self-validation, Dependabot) open
