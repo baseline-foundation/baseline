@@ -179,9 +179,9 @@
       "status": "implemented"
     },
     "BL-AI-06": {
-      "statement": "Planned. Anthropic supplies the AI agent that writes the Foundation's code, so it is an AI supplier. Its classification and terms (retention, and whether the Foundation's data is used for training) are not yet recorded; chk-ai-supplier-terms is answered by the maintainer once they are.",
+      "statement": "Implemented. evidence/ai-suppliers.md classifies Anthropic, the only AI supplier, as a carved-out subservice organization under its consumer terms, with retention of up to 30 days and no use of the Foundation's data for training (the setting is off). It records the controls for the model's risks, its monitoring through review of every change, and the contingency if it fails (chk-ai-supplier-terms, chk-ai-third-party-components).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-AU-03": {
       "statement": "Planned. The Foundation's logs are kept by GitHub (the organization audit log, 180 days; workflow logs, 90 days) and by the hosting provider. No security settings record exists yet, and 180 days is short of the 365 Baseline asks for; keeping a longer copy is the likely fix.",

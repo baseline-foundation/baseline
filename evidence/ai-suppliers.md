@@ -1,6 +1,6 @@
 # AI suppliers — the Baseline Foundation's system
 
-DRAFT for the maintainer's approval · Reviewed with AI-USE.md, and whenever a supplier's terms change (BL-AI-06)
+Approved 2026-12-28 by the Maintainer · Reviewed with AI-USE.md, and whenever a supplier's terms change (BL-AI-06)
 
 ## Classification and terms
 

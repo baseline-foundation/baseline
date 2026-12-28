@@ -1,0 +1,17 @@
+{
+  "check": "chk-ai-third-party-components",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "For the third-party model the Foundation uses (Claude), the risks and their controls are recorded; it is monitored in use because every change it makes is reviewed and self-tested before merge; and the contingency for its failure or an incident at Anthropic is recorded: the agents' work pauses, nothing in production depends on a model, and an incident that could touch the Foundation's material is recorded as a security event.",
+      "location": "evidence/ai-suppliers.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}
