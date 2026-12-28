@@ -3,6 +3,42 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.25.0] — 2026-12-27
+
+**Results that were hidden or faked are fixed.** Validator 0.20.0, discovery 0.2.0. Protocol 0.5.2 and crosswalk 0.11.0 are unchanged. Every item comes from the independent review of 0.24.0. Each was reproduced before it was fixed, and a second review of the fixes found more, which are fixed here too.
+
+- **Every open finding reaches the SOC 2, HIPAA and NIST outputs.** A finding reached a standard only through its control's mappings, so 23 of the example's 33 open findings were missing from the SOC 2 matrix: the open admin interface, malware and remote access among them. A finding whose control maps nothing in the standard, or only requirements the record rules out, is now listed in a table and a sheet of its own, "Other open findings". (The ISO 27001 and ISO 42001 risk treatment plans already listed every finding.)
+- **Four check scripts no longer pass falsely.** Each now reads one resource at a time, with comments, tag maps and non-resource blocks set aside, through a new helper, `tools/checks/infra_scan.py`.
+  - *Encryption at rest* judges each datastore by its own declaration:
+    - Another resource's KMS key, a longer attribute such as `performance_insights_kms_key_id`, a tag, a comment and an output block no longer count.
+    - CloudFormation is read by its structure, so Properties written before Type belong to the right resource. EFS, ElastiCache, Redshift and DocumentDB are now read.
+    - Encryption set by a variable or reference is inconclusive.
+    - Stores the provider always encrypts (DynamoDB, Cloud SQL, Azure Storage, and S3 since 2023) are named as encrypted by default.
+  - *Least functionality* reads each world-open rule with its own ports:
+    - A trailing comment no longer hides one.
+    - Only single ports 80 and 443 count as public web. A range such as 80–443, every protocol, or ports set by a variable or loop all fail.
+    - Outbound rules are recognized in their common forms: egress blocks, `type = "egress"` rules, egress-rule resources, CloudFormation and Kubernetes egress, and GCP `direction = "EGRESS"`.
+    - Azure rules open to `*` or `Internet` are read.
+  - *Audit logging* needs an actor, an action and a time in one file, outside comments, in any letter case. It reads logger and logging code too. It no longer counts CHANGELOG, catalog or blog files, or prose documentation.
+  - *Authorization* counts a configuration file only when it is written in a policy engine's own format: a Cerbos policy, Cedar's JSON form or a Casbin model. A keyword in a comment, a folder called policies and repository settings under `.github/` no longer count.
+- **Detection.**
+  - *Data provenance* reads words in file names, so `constraints.txt` is no longer a training artefact.
+  - When the validator runs them, the *AI checks* read discovery's own answer, so the two cannot disagree. Run on their own, they search for the names discovery detects, less a few that are also ordinary words.
+  - Model files (.onnx, .gguf, .safetensors, .pth, .tflite, .mlmodel, .keras) are detected, large ones by name. A .pt, pickle or joblib file is a sign, so the question is still asked.
+- **HIPAA:**
+  - A failed addressable specification now pulls its standard down. A recorded acceptance of an addressable specification is the documented decision 164.306(d)(3) asks for, so it does not. The record cannot show the equivalent measure (d)(3) also asks for; the accountable person records that.
+  - A standard or required specification cannot be accepted as a risk, so an accepted deviation on one reads as not implemented (164.306(d)(2)).
+- **ISO 27001 and ISO 42001 clauses.** A clause that a Baseline control answers now also carries the register's problems with the documents it names, such as a stale approval. With no document for it in the register, it is not Met.
+- **Discovery:**
+  - An answer of no beside signs that the fact may be true is now marked in the record and the report, which cite the signs. A table named patients, and medical record, diagnosis or ICD-10 columns, are now signs of health information.
+  - A `discovery_exclude` entry that hides the system's own source code is reported. `output_paths` is not.
+- **AI RMF titles.** The NIST AI RMF profile now shows a short title for each of the 72 subcategories, paraphrased from the AI RMF 1.0 core.
+- **Self-tests:**
+  - Gate 13 has 32 cases, one for each false pass or false fail found.
+  - Gate 19 adds the new signs and warnings: 164 cases, 27 mutations.
+  - Gate 22 checks the other open findings and the HIPAA rules: 101 cases, 92 mutations.
+  - Gate 23 checks the clause rules: 82 cases, 21 mutations.
+
 ## [0.24.1] — 2026-12-27
 
 **The site says what Baseline is, and what it is not yet.** Protocol 0.5.2 (an editorial change to §8: the self-run mark's name). Crosswalk 0.11.0 and validator 0.19.0 are unchanged. The wording follows an independent review of the site, and the maintainer approved it.

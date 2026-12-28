@@ -152,6 +152,40 @@ def treatment_rows(artifact: dict, std: str) -> list[dict]:
     return out
 
 
+def other_rows(artifact: dict, std: str, applies: bool) -> list[dict]:
+    """The record's open findings that no requirement row of std carries: their Baseline control maps to nothing
+    in std, or only to requirements the record rules out. They are still open weaknesses of the same system, so an
+    auditor of std sees them too, in their own table. Nothing is listed when std does not apply at all."""
+    if not applies:
+        return []
+    return [p for p, f in zip(treatment_rows(artifact, std), artifact.get("findings", []))
+            if not (f.get("affects") or {}).get(std)]
+
+
+OTHER_HEAD = ["Finding", "Baseline control", "Not met", "Severity", "Owner", "Opened", "Due", "State"]
+
+
+def other_sheet(others: list[dict]) -> tuple:
+    return ("Other open findings", OTHER_HEAD,
+            [[p["id"], p["control"], "Not met: " + p["condition"], p["severity"], p["owner"], p["opened"], p["due"],
+              p["state"]] for p in others],
+            [9, 14, 60, 10, 22, 12, 12, 10])
+
+
+def other_markdown(others: list[dict], name: str) -> list[str]:
+    """The table of open findings outside the standard's mapping, or nothing when there are none."""
+    if not others:
+        return []
+    L = ["", "## Other open findings\n",
+         f"Open findings in the same record whose Baseline controls map to no requirement of {name}. No row above "
+         "carries them, but they are open weaknesses of the same system, and an auditor should see every one.\n",
+         "| " + " | ".join(OTHER_HEAD) + " |", "|" + "---|" * len(OTHER_HEAD)]
+    for p in others:
+        L.append(f"| {_md(p['id'])} | {_md(p['control'])} | {_md('Not met: ' + p['condition'])} | {_md(p['severity'])} | "
+                 f"{_md(p['owner'])} | {_md(p['opened'])} | {_md(p['due'])} | {_md(p['state'])} |")
+    return L
+
+
 CLAUSE_RANK = ["Missing", "Partial", "Needs a person", "Not applicable", "Met"]
 NEXT_STEP = {
     "Met": "Keep the evidence current; it is checked again on every run.",
@@ -470,7 +504,21 @@ def clause_rows(artifact: dict, standard: str = "iso_27001", register: dict | No
             if len(present) < len(bl):
                 result, gap = "Missing", "A Baseline control it names is not in this record: " + ", ".join(
                     x for x in bl if x not in controls) + "."
+            # The register's own problems with the documents this clause names still count: a stale or unapproved
+            # document is a gap in the clause, whatever the controls say.
+            register_gaps = gaps
             gaps = [gap] if gap else []
+            if register_gaps:
+                gaps += register_gaps
+                if result == "Met":
+                    result = "Partial"
+            # A management-system clause asks for documented information the organization keeps. A Baseline
+            # control can evidence part of it, but without a document for it in the register it is not Met.
+            if not mine and c["kinds"]:
+                gaps.append("no document for it (" + ", ".join(c["kinds"]) + ") is listed in the register for the "
+                            + system + " management system")
+                if result == "Met":
+                    result = "Partial"
             if c.get("needs_soa_resolved") and result == "Met" and undecided:
                 result = "Partial"
                 gaps.append(f"{undecided} Annex A control(s) in the Statement of Applicability wait on a decision.")
@@ -755,6 +803,7 @@ def soc2_markdown(artifact: dict, rows: list[dict], plan: list[dict]) -> str:
                  f"{_md(p['severity'])} | {_md(p['owner'])} | {_md(p['opened'])} | {_md(p['due'])} | {_md(p['state'])} |")
     if not shown:
         L.append("| none | | | | | | | | |")
+    L += other_markdown(other_rows(artifact, "soc2_tsc", any(r["in_scope"] == "Yes" for r in rows)), "SOC 2")
     return "\n".join(L) + "\n"
 
 
@@ -800,11 +849,17 @@ def _contradiction(rid: str, state: str, listed: list) -> str:
 
 
 def hipaa_required_specs(sid: str, rows: list[dict]) -> list[dict]:
-    """The required implementation specifications that apply under a standard: those whose section number
-    continues the standard's (164.308(a)(1)(ii)(A) under 164.308(a)(1)(i); 164.316(b)(2)(i) under 164.316(b)(1))."""
+    """The implementation specifications that apply under a standard, required and addressable: those whose
+    section number continues the standard's (164.308(a)(1)(ii)(A) under 164.308(a)(1)(i); 164.316(b)(2)(i)
+    under 164.316(b)(1)). An addressable one counts too: it is met by implementing it, or by documenting why
+    not and implementing an equivalent (164.306(d)(3)); a record that shows neither leaves the standard unmet."""
     parent = sid[:-3] if sid.endswith(("(1)", "(i)")) else None
     return [x for x in rows if parent and x["id"] != sid and x["id"].startswith(parent)
-            and x["kind"] == "required" and x["applies"] in ("Yes", "Decision needed")]
+            and x["kind"] in ("required", "addressable") and x["applies"] in ("Yes", "Decision needed")]
+
+
+NOT_ACCEPTABLE = ("Not fully implemented: a standard or required implementation specification cannot be accepted "
+                  "as a risk; it must be implemented (45 CFR 164.306(d)(2))")
 
 
 def hipaa_rows(artifact: dict) -> list[dict]:
@@ -889,8 +944,14 @@ def hipaa_rows(artifact: dict) -> list[dict]:
         else:
             raise ValueError(f"{rid}: unknown applicability state {state!r}")
         rows.append(row)
-    # A standard is met only with its required implementation specifications (45 CFR 164.306(c)-(d)): a
-    # standard whose own controls pass reads no better than its required specifications that apply.
+    # A standard and a required implementation specification must be implemented: HIPAA has no risk acceptance
+    # for them (45 CFR 164.306(d)(2)). An accepted risk there is shown as not implemented. For an addressable
+    # specification, a recorded acceptance is the documented decision 164.306(d)(3) asks for.
+    for r in rows:
+        if r["kind"] in ("standard", "required") and r["result_detail"] == "deviation-accepted":
+            r.update(result=NOT_ACCEPTABLE, result_detail="exception")
+    # A standard is met only with its implementation specifications (45 CFR 164.306(c)-(d)): a standard whose own
+    # controls pass reads no better than the specifications under it that apply.
     for r in rows:
         if r["kind"] != "standard" or r["applies"] != "Yes":
             continue
@@ -898,20 +959,21 @@ def hipaa_rows(artifact: dict) -> list[dict]:
         # A requirement nobody tests here (scoped out, or no control yet) is at best not assessed: that holds for
         # the standard's own reading and for each required specification under it.
         own = "no-check-defined" if r["result_detail"] == "scoped-out" else r["result_detail"]
-        level = {x["id"]: ("no-check-defined" if x["result_detail"] == "scoped-out" else x["result_detail"])
-                 for x in specs}
+        level = {x["id"]: ("no-check-defined" if x["result_detail"] == "scoped-out" else
+                           "satisfied" if x["kind"] == "addressable" and x["result_detail"] == "deviation-accepted"
+                           else x["result_detail"]) for x in specs}
         worse = [x for x in specs if level[x["id"]] in SEVERITY and own in SEVERITY
                  and SEVERITY.index(level[x["id"]]) < SEVERITY.index(own)]
         waiting = [x["id"] for x in specs if x["result_detail"] == "question"]
         if worse:
             w = worst([level[x["id"]] for x in worse])
-            r.update(result=HIPAA_RESULT[w] + f" (through its required specifications: {', '.join(x['id'] for x in worse)})",
-                     result_detail=w, asks=HIPAA_ASKS["standard"] + " Its required specifications are part of it.")
+            r.update(result=HIPAA_RESULT[w] + f" (through its implementation specifications: {', '.join(x['id'] for x in worse)})",
+                     result_detail=w, asks=HIPAA_ASKS["standard"] + " Its implementation specifications are part of it.")
         if waiting:
             if r["result_detail"] == "satisfied":  # its own controls pass, but the standard is not met until they are decided
                 r.update(result="Decision needed: its own controls pass",
-                         asks=HIPAA_ASKS["standard"] + " Its required specifications are part of it.")
-            r["result"] += f" (required specifications waiting on a decision: {', '.join(waiting)})"
+                         asks=HIPAA_ASKS["standard"] + " Its implementation specifications are part of it.")
+            r["result"] += f" (implementation specifications waiting on a decision: {', '.join(waiting)})"
     return rows
 
 
@@ -964,6 +1026,8 @@ def hipaa_markdown(artifact: dict, rows: list[dict], plan: list[dict]) -> str:
                  f"{_md(p['severity'])} | {_md(p['owner'])} | {_md(p['opened'])} | {_md(p['due'])} | {_md(p['state'])} |")
     if not shown:
         L.append("| none | | | | | | | | |")
+    L += other_markdown(other_rows(artifact, "hipaa_security_rule", any(r["applies"] == "Yes" for r in rows)),
+                        "the Security Rule")
     return "\n".join(L) + "\n"
 
 
@@ -1163,6 +1227,8 @@ def nist_markdown(artifact: dict, rows: list[dict], plan: list[dict], output: st
                  f"{_md(p['severity'])} | {_md(p['owner'])} | {_md(p['opened'])} | {_md(p['due'])} | {_md(p['state'])} |")
     if not shown:
         L.append("| none | | | | | | | | |")
+    L += other_markdown(other_rows(artifact, STANDARDS[output], any(r["applies"] == "Yes" for r in rows)),
+                        {"nist_800_53": "SP 800-53", "nist_800_171": "SP 800-171"}.get(output, "the AI RMF"))
     return "\n".join(L) + "\n"
 
 
@@ -1357,6 +1423,7 @@ def write(artifact: dict, standard: str, out_dir: str, register_path: str | None
              [[p["id"], p["control"], ", ".join(p["annex_a"]), "Not met: " + p["condition"], p["severity"], p["owner"],
                p["opened"], p["due"], p["state"]] for p in plan if p["annex_a"]],
              [9, 14, 30, 60, 10, 22, 12, 14, 10]),
+            other_sheet(other_rows(artifact, std, any(r["applies"] == "Yes" for r in rows))),
         ])
         return [os.path.basename(base + ".md"), os.path.basename(base + ".xlsx")]
     if standard == "hipaa":
@@ -1378,6 +1445,7 @@ def write(artifact: dict, standard: str, out_dir: str, register_path: str | None
              [[p["id"], p["control"], ", ".join(p["annex_a"]), "Not met: " + p["condition"], p["severity"], p["owner"],
                p["opened"], p["due"], p["state"]] for p in plan if p["annex_a"]],
              [9, 14, 30, 60, 10, 22, 12, 12, 10]),
+            other_sheet(other_rows(artifact, std, any(r["applies"] == "Yes" for r in rows))),
         ])
         return [os.path.basename(base + ".md"), os.path.basename(base + ".xlsx")]
     if standard == "soc2":
@@ -1405,6 +1473,7 @@ def write(artifact: dict, standard: str, out_dir: str, register_path: str | None
              [[c.get("name", ""), c.get("type", ""), c.get("description", "")] for c in subj.get("components", [])]
              + [["Boundary", "", subj.get("boundary", "")]],
              [24, 14, 90]),
+            other_sheet(other_rows(artifact, std, any(r["in_scope"] == "Yes" for r in rows))),
         ])
         return [os.path.basename(base + ".md"), os.path.basename(base + ".xlsx")]
     rows, plan = soa_rows(artifact, std), treatment_rows(artifact, std)

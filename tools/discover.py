@@ -142,6 +142,8 @@ class Files:
             except OSError:
                 pass
         self.paths = []
+        self.large_paths = []  # too large to read, but their names still count: a model file is usually large
+        self.excluded_paths = []  # left out by discovery_exclude, so a warning can say what that hid
         for p in sorted(paths):
             if len(self.paths) >= MAX_FILES:
                 self.skipped["over_limit"] += 1
@@ -154,6 +156,7 @@ class Files:
                 continue
             if self._excluded(p):
                 self.skipped["excluded"] += 1
+                self.excluded_paths.append(p)
                 continue
             full = os.path.join(self.target, p)
             try:
@@ -175,6 +178,7 @@ class Files:
                 continue
             if st.st_size > MAX_BYTES:
                 self.skipped["large"] += 1
+                self.large_paths.append(p)
                 continue
             if p.rsplit("/", 1)[-1] in SELF_NAMES:
                 try:
@@ -462,7 +466,7 @@ class Detector:
         kind = det["kind"]
         hits: list[dict] = []
         if kind == "path":
-            for p in self.files.paths:
+            for p in self.files.paths + self.files.large_paths:
                 if path_matches(p, det["patterns"]):
                     hits.append({"path": p})
         elif kind == "content":
@@ -630,6 +634,13 @@ def discover(target: str, scope: dict | None = None, catalog: dict | None = None
         if f["id"] in answers:
             a = answers[f["id"]]
             row.update({"value": a["value"], "source": "answered", "answer": a})
+            if found is None and a["value"] is False and hint_hits:
+                # Nothing decides the fact, but something found suggests it may be true. The answer stands,
+                # and the record keeps what was found beside it, so a reader can see what the answer overrode.
+                row["overrides"] = {"found": None, "how": "hinted"}
+                problems.append(f"facts.{f['id']}: answered false, but discovery found signs that it may be "
+                                f"true ({', '.join(h['path'] for h in hint_hits[:3])}); the answer is used and "
+                                f"the report marks it")
             if found is not None and found != a["value"]:
                 # The answer contradicts what was found, or what follows from other facts. It
                 # stands (a person may know better), but the record says so plainly.
@@ -654,6 +665,18 @@ def discover(target: str, scope: dict | None = None, catalog: dict | None = None
         if hint_hits:
             row["hints"] = hint_hits[:MAX_EVIDENCE]
         out[f["id"]] = row
+    # discovery_exclude is for folders that are not the system. Leaving out the system's own source code hides
+    # what discovery would otherwise see, so the record says what was left out.
+    code_fact = next((f for f in catalog["facts"] if f["id"] == "code.present"), {})
+    code_patterns = [p for d in code_fact.get("detect") or [] if d.get("kind") == "path" for p in d["patterns"]]
+    asked = [e.strip("/") for e in (scope.get("discovery_exclude") or []) if isinstance(e, str)] \
+        if isinstance(scope.get("discovery_exclude"), list) else []
+    hidden = [p for p in files.excluded_paths if path_matches(p, code_patterns)
+              and any(p == e or p.startswith(e + "/") or glob_match(e, p) for e in asked)]
+    if hidden:
+        problems.append(f"discovery_exclude leaves out {len(hidden)} source file(s), for example "
+                        f"{', '.join(hidden[:3])}: discovery cannot see what they use, so facts they would "
+                        f"decide stay unknown or rest on answers")
     # Report facts in catalog order, not dependency order.
     ordered = {f["id"]: out[f["id"]] for f in catalog["facts"]}
     history = history_state(os.path.realpath(target))

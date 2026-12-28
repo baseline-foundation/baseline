@@ -132,6 +132,10 @@ cases = [
     ("psycopg2-binary is a data store", {"requirements.txt": "psycopg2-binary>=2.9\n"}, "data.store", True),
     ("Flask_Login matches flask-login (names normalized)", {"requirements.txt": "Flask_Login==0.6\n"}, "auth.users", True),
     ("a commented-out openai is not AI", {"requirements.txt": "# openai==1.0\nrequests\n"}, "ai.in_product", None),
+    ("an ONNX model file is AI in the product", {"models/m.onnx": "x"}, "ai.in_product", True),
+    ("a model file too large to read still counts by its name", {"models/big.gguf": "x" * (2 * 1024 * 1024 + 10)},
+     "ai.in_product", True),
+    ("a pickle file alone is only a hint, so the question is asked", {"data/m.pkl": "x"}, "ai.in_product", None),
     ("anthropic in pyproject dependencies", {"pyproject.toml": '[project]\nname="x"\ndependencies=["anthropic>=0.30"]\n'}, "ai.in_product", True),
     ("poetry dependencies are read", {"pyproject.toml": '[tool.poetry.dependencies]\npython="^3.11"\nfastapi="*"\n'}, "web.endpoint", True),
     ("gin in a go.mod require block", {"go.mod": "module x\n\nrequire (\n\tgithub.com/gin-gonic/gin v1.9.1\n)\n"}, "web.endpoint", True),
@@ -261,6 +265,21 @@ ok("an answer that is not true or false is reported", p["facts"]["data.ephi"]["v
    and any("data.ephi" in x for x in p["problems"]))
 p = facts(d, {"facts": []})
 ok("a facts entry that is not an object is reported", p["problems"])
+health = repo({"db/schema.sql": "CREATE TABLE patients (id int, mrn text, diagnosis text);\n"})
+p = facts(health, {"facts": {"data.ephi": {"value": False, "reason": "we keep no health information here"}}})
+r = p["facts"]["data.ephi"]
+ok("an answer of no beside signs of health data is marked, and what was found is kept",
+   r["value"] is False and r.get("overrides", {}).get("how") == "hinted" and r.get("hints")
+   and any("data.ephi" in x and "db/schema.sql" in x for x in p["problems"]))
+p = facts(repo({"db/notes.sql": "-- be patient while this loads\nSELECT 1;\n"}),
+          {"facts": {"data.ephi": {"value": False, "reason": "we keep no health information here"}}})
+ok("the word patient alone is not a sign of health information", not p["facts"]["data.ephi"].get("overrides"))
+hid = repo({"app/main.py": "print(1)\n", "infra/x.tf": "x = 1\n"})
+p = facts(hid, {"discovery_exclude": ["app/"]})
+p_out = facts(hid, {"output_paths": ["app/"]})
+ok("output_paths is not reported as hiding source", not any("discovery_exclude" in x for x in p_out["problems"]))
+ok("discovery_exclude that hides the system's own source is reported", any("discovery_exclude" in x and "app/main.py" in x
+                                                                          for x in p["problems"]))
 agents = repo({"CLAUDE.md": "notes"})
 p = facts(agents, {"facts": {"ai.in_use": {"value": False, "reason": "we say AI is not part of how this is built"}}})
 r = p["facts"]["ai.in_use"]
@@ -629,6 +648,14 @@ ok("the report has its applicability section", "## 4a. What applies to this syst
 ok("neither record nor report copies the secret on a matched line", CANARY not in json.dumps(art.get("applicability"))
    and CANARY not in rep.split("## 4a.", 1)[-1].split("## 5.", 1)[0])
 ok("the console says what applies", "applies to this system:" in r.stderr)
+hrepo = repo({"db/schema.sql": "CREATE TABLE patients (id int, mrn text, diagnosis text);\n",
+              "baseline-scope.json": {"facts": {"data.ephi": {"value": False, "reason": "we keep no health information here"}}}})
+r = subprocess.run([sys.executable, VALIDATOR, "--target", hrepo, "--no-previous", "--fail-on", "never",
+                    "--scope", os.path.join(hrepo, "baseline-scope.json"),
+                    "--out", os.path.join(out, "h.json"), "--report", os.path.join(out, "h.md")], capture_output=True, text=True)
+rep_h = open(os.path.join(out, "h.md")).read() if os.path.exists(os.path.join(out, "h.md")) else ""
+ok("the report marks an answer of no beside signs that it may be yes, and cites them",
+   "answered no, though signs were found that it may be yes" in rep_h and "db/schema.sql" in rep_h, r.stderr[-300:])
 esc = repo({"requirements.txt": "flask\n", "baseline-scope.json": {"requirement_overrides": [{"framework": "nist_800_53_r5",
       "id": "AU-5", "applies": False, "reason": "<script>alert(1)</script>\n\n# Fake heading | x"}]}})
 r = subprocess.run([sys.executable, VALIDATOR, "--target", esc, "--no-previous", "--fail-on", "never",
@@ -698,7 +725,17 @@ def dec(m, scope=None, d=None, **kw):
     return m.decide(m.discover.discover(d or empty, s, c["discovery"], toolkit_root=m.ROOT), c, s, **kw)
 
 
+big_model = repo({"models/big.gguf": "x" * (2 * 1024 * 1024 + 10)})
 MUTATIONS = [
+    ("an answer of no beside health-data signs is not marked", "discover.py",
+     'if found is None and a["value"] is False and hint_hits:', "if False:",
+     lambda m: held(m, health, {"facts": {"data.ephi": {"value": False, "reason": "we keep no health information here"}}},
+                    lambda p: p["facts"]["data.ephi"].get("overrides", {}).get("how") == "hinted")),
+    ("hidden source files are not reported", "discover.py", "    if hidden:\n", "    if False:\n",
+     lambda m: held(m, hid, {"discovery_exclude": ["app/"]}, lambda p: any("discovery_exclude" in x for x in p["problems"]))),
+    ("a large model file's name is not read", "discover.py", "for p in self.files.paths + self.files.large_paths:",
+     "for p in self.files.paths:",
+     lambda m: held(m, big_model, {}, lambda p: p["facts"]["ai.in_product"]["value"] is True)),
     ("discovery follows symbolic links", "discover.py", "if os.path.islink(full):", "if False:",
      lambda m: held(m, sym, {}, lambda p: p["facts"]["iac.present"]["value"] is None)),
     ("discovery copies the matched line", "discover.py", 'hits.append({"path": p, "line": i})',

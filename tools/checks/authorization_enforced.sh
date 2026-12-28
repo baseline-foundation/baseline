@@ -25,8 +25,17 @@ done <<< "$tracked"
 # Artifacts a policy engine loads at runtime. Their presence is structural evidence:
 # the file exists because something evaluates it.
 policy=$(printf '%s' "$files" | grep -iE \
-  '\.rego$|(^|/)casbin[^/]*\.(conf|csv)$|(^|/)model\.conf$|(^|/)cerbos/.*\.ya?ml$|(^|/)policies?/.*\.(ya?ml|json|rego)$|(^|/)authz/.*\.(ya?ml|json)$' \
+  '\.rego$|\.cedar$|(^|/)casbin[^/]*\.csv$' \
   || true)
+# A YAML, JSON or INI file anywhere counts only when it is written in a policy engine's own format (a Cerbos
+# policy, Cedar's JSON form, a Casbin model; tools/checks/infra_scan.py). Living in a folder called policies, or
+# mentioning a keyword in a comment, is not enough. Repository settings under .github/ are not authorization.
+maybe=$(printf '%s' "$files" | grep -iE '\.(ya?ml|json|ini|conf)$' | grep -vE '(^|/)\.github/' || true)
+if [ -n "$maybe" ] && command -v python3 >/dev/null 2>&1; then
+  engine=$(printf '%s\n' "$maybe" | tr '\n' '\0' | xargs -0 python3 -I "${BASELINE_HOME}/tools/checks/infra_scan.py" policyformat \
+    | grep -E '^(CERBOS|CASBIN|CEDAR) ' | sed 's/^[A-Z]* //') || engine=""
+  [ -n "$engine" ] && policy=$(printf '%s\n%s\n' "$policy" "$engine" | awk 'NF' | sort -u)
+fi
 
 if [ -n "$policy" ]; then
   # The result rests on the policy files existing; the denial rules are listed for the

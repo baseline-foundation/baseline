@@ -1,6 +1,6 @@
 {
   "$comment": "What Baseline can learn about a system before it checks anything (Protocol 0.4.0 section 3.10). Each fact is detected from the target's committed files, its git history or its scope file; derived from other facts; or, where nothing in the repository can show it, answered by a person in the scope file. Detection records where a fact was found (path, line and the detector that matched), never the text it matched. A fact that is not detected and not answered is unknown, never false; it becomes a question only if its answer would change which requirements apply. Weak signals are 'hints': shown beside the question, never decisive. catalog/applicability.json says which requirements each fact brings in.",
-  "discovery_version": "0.1.1",
+  "discovery_version": "0.2.0",
   "facts": [
     {
       "id": "code.present",
@@ -638,6 +638,19 @@
             "**/*.tf"
           ],
           "regex": "(bedrock-runtime|bedrock-agent-runtime|sagemaker-runtime|api\\.anthropic\\.com|api\\.openai\\.com|generativelanguage\\.googleapis\\.com|openai\\.azure\\.com|aws_bedrock_\\w+|AWS::Bedrock::|anthropic\\.claude-|aws_sagemaker_endpoint)"
+        },
+        {
+          "id": "model-file",
+          "kind": "path",
+          "patterns": [
+            "**/*.onnx",
+            "**/*.gguf",
+            "**/*.safetensors",
+            "**/*.pth",
+            "**/*.tflite",
+            "**/*.mlmodel",
+            "**/*.keras"
+          ]
         }
       ],
       "hints": [
@@ -652,6 +665,17 @@
             "xgboost",
             "lightgbm",
             "jax"
+          ]
+        },
+        {
+          "id": "serialized-model",
+          "kind": "path",
+          "patterns": [
+            "**/*.joblib",
+            "**/*.pkl",
+            "**/*.pickle",
+            "**/*.h5",
+            "**/*.pt"
           ]
         }
       ]
@@ -808,6 +832,18 @@
             "**/*.json"
           ],
           "regex": "(aws_healthlake_\\w+|AWS::HealthLake::|google_healthcare_\\w+|azurerm_healthcare_\\w+)"
+        },
+        {
+          "id": "health-data-schema",
+          "kind": "content",
+          "files": [
+            "**/*.sql",
+            "**/schema.prisma",
+            "**/migrations/*.py",
+            "**/models.py",
+            "**/db/migrate/*.rb"
+          ],
+          "regex": "(?i)(create\\s+table\\s+[\"'`]?(?:\\w+\\.)?patients?\\b|\\b(?:medical_record_number|mrn|diagnos[ei]s|icd_?10_?codes?)\\b\\s*[\"'`]?\\s*(?:text|varchar|char|int|integer|string|bigint|uuid|jsonb?|date|[,)]|=|:))"
         }
       ]
     },

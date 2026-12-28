@@ -368,10 +368,20 @@ for x in good42["applicability"]["frameworks"]["iso_42001"]["detail"]:
     if x["state"] == "question":
         x["state"] = "no-check-yet"
 g42 = {c["clause"]: c for c in A.clause_rows(good42, "iso_42001")}
-ok("an ISO 42001 clause backed by satisfied AI controls is Met", g42["6.1.4"]["result"] == "Met", g42["6.1.4"])
+_kinds42 = sorted({k for c in CATALOG["standards"]["iso_42001"]["clauses"] for k in c["kinds"]})
+REG42 = {"items": [{"id": f"D{i}", "kind": k, "title": k, "systems": ["ai"], "location": f"https://docs.example.org/ai/{k}",
+                    "owner_role": ART["subject"]["roles"][0]["id"],
+                    "approved_by": {"kind": "human", "role": ART["subject"]["roles"][0]["id"]},
+                    "approved_on": ART["run"]["finished"][:10], "review_months": 12,
+                    **({"latest_record_on": ART["run"]["finished"][:10]} if k in A.RECORD_KINDS else {})}
+                   for i, k in enumerate(_kinds42)]}
+g42r = {c["clause"]: c for c in A.clause_rows(good42, "iso_42001", REG42)}
+ok("an ISO 42001 clause backed by satisfied AI controls and a current document is Met", g42r["6.1.4"]["result"] == "Met",
+   g42r["6.1.4"])
+ok("...and not without a document for it in the register", g42["6.1.4"]["result"] == "Partial", g42["6.1.4"])
 ok("clause 6.1.3 is not Met while Annex A controls wait on a decision",
    {c["clause"]: c for c in A.clause_rows(json.loads(json.dumps(good42 | {"applicability": ART["applicability"]})),
-                                         "iso_42001")}["6.1.3"]["result"] == "Partial")
+                                         "iso_42001", REG42)}["6.1.3"]["result"] == "Partial")
 ok("scope and documented information are not met by an AI control alone",
    g42["4.3"]["result"] == "Missing" and g42["7.5"]["result"] == "Missing")
 regai = {"items": [{"id": "AIS", "kind": "context", "title": "AI context", "systems": ["ai"],
@@ -472,6 +482,28 @@ def soc2_expected(artifact) -> list[dict]:
     return out
 
 
+def other_problems(artifact, std, applies_any, md, xlsx, sheet_no, label) -> list[str]:
+    """Every open finding of the record is in the output: on a requirement row and in the findings table, or in the
+    table of other open findings when its control maps nothing in std. Worked out here, not by the tool."""
+    exp = [f["id"] for f in artifact.get("findings", []) if applies_any and not (f.get("affects") or {}).get(std)]
+    sec = md.split("## Other open findings", 1)
+    md_ids = [md_cells(l)[0] for l in sec[1].splitlines() if l.startswith("| ") and not l.startswith("| Finding")] \
+        if len(sec) == 2 else []
+    try:
+        wb = sheet_cells(xlsx, sheet_no)
+    except KeyError:
+        wb = []
+    wb_ids = [r[0] for r in wb[1:]]
+    bad = []
+    if md_ids != exp:
+        bad.append(f"{label}: the Markdown's other open findings are {md_ids}, the record's are {exp}")
+    if wb_ids != exp:
+        bad.append(f"{label}: the workbook's other open findings are {wb_ids}, the record's are {exp}")
+    if any(not (r[2] if len(r) > 2 else "").startswith("Not met: ") for r in wb[1:]):
+        bad.append(f"{label}: an other open finding does not say what is not met")
+    return bad
+
+
 def verify_soc2(mod, artifact) -> list[str]:
     """Everything that must hold of the SOC 2 matrix for this record; the list of what does not."""
     bad = []
@@ -488,7 +520,7 @@ def verify_soc2(mod, artifact) -> list[str]:
     want = soc2_expected(artifact)
     # The Markdown, read back cell by cell.
     sections = re.split(r"^## ", md, flags=re.M)
-    mdrows = [md_cells(line) for sec in sections[1:] if not sec.startswith("Exceptions")
+    mdrows = [md_cells(line) for sec in sections[1:] if not sec.startswith(("Exceptions", "Other open findings"))
               for line in sec.splitlines() if line.startswith("| ") and not line.startswith("| Criterion")]
     if any(len(r) != 8 for r in mdrows):
         bad.append("a Markdown row does not have its 8 cells (a cell broke the table)")
@@ -523,7 +555,7 @@ def verify_soc2(mod, artifact) -> list[str]:
     on_soc2 = [f for f in artifact.get("findings", []) if f.get("affects", {}).get("soc2_tsc")]
     if [(r[0], r[2]) for r in exc[1:]] != [(f["id"], ", ".join(f["affects"]["soc2_tsc"])) for f in on_soc2]:
         bad.append("the exceptions sheet does not list the record's findings on SOC 2, with their criteria")
-    exc_md = [md_cells(line) for line in md.split("## Exceptions", 1)[-1].splitlines()
+    exc_md = [md_cells(line) for line in md.split("## Exceptions", 1)[-1].split("## Other open findings")[0].splitlines()
               if line.startswith("| ") and not line.startswith("| Finding")]
     if [(r[0], r[2]) for r in exc_md if r and r[0] != "none"] != \
             [(f["id"], ", ".join(f["affects"]["soc2_tsc"])) for f in on_soc2]:
@@ -535,12 +567,14 @@ def verify_soc2(mod, artifact) -> list[str]:
     for word in ("compliant", "certified", "no exceptions noted", "unqualified"):
         if word in low:
             bad.append(f"the matrix says {word!r}")
-    cats = [h for h in re.findall(r"^## (.+)$", md, re.M) if h != "Exceptions"]
+    cats = [h for h in re.findall(r"^## (.+)$", md, re.M) if h not in ("Exceptions", "Other open findings")]
     want_cats = list(dict.fromkeys({"CC": "Common criteria", "A": "Availability", "C": "Confidentiality",
                                     "PI": "Processing integrity", "P": "Privacy"}[re.match(r"[A-Z]+", w["id"]).group(0)]
                                    for w in want))
     if cats != want_cats:
         bad.append(f"the matrix sections {cats} do not follow the categories in order")
+    bad += other_problems(artifact, "soc2_tsc", any(w.get("in_scope") == "Yes" for w in want), md,
+                          os.path.join(d, "soc2-controls-matrix.xlsx"), 4, "soc2")
     return bad
 
 
@@ -714,13 +748,18 @@ def _gate_rollup(rows):
     """The gate's own reading of 164.306(c): a standard that applies reads no better than its required
     specifications that apply; one scoped out here counts as not assessed; one waiting on a decision is named."""
     for e in rows:
+        if _gate_kind(e["id"]) in ("Standard", "Required") and e["level"] == "deviation-accepted":
+            e.update(result="Not fully implemented: a standard or required", level="exception")
+    for e in rows:
         e.update(through=[], waiting=[])
         if e["id"] not in HIPAA_STD_GATE or e["applies"] != "Yes":
             continue
         parent = e["id"][:-3] if e["id"].endswith(("(1)", "(i)")) else None
         specs = [x for x in rows if parent and x["id"] != e["id"] and x["id"].startswith(parent)
-                 and _gate_kind(x["id"]) == "Required" and x["applies"] in ("Yes", "Decision needed")]
-        lv = {x["id"]: "no-check-defined" if x["level"] == "scoped-out" else x["level"] for x in specs}
+                 and _gate_kind(x["id"]) in ("Required", "Addressable") and x["applies"] in ("Yes", "Decision needed")]
+        lv = {x["id"]: "no-check-defined" if x["level"] == "scoped-out" else
+              "satisfied" if _gate_kind(x["id"]) == "Addressable" and x["level"] == "deviation-accepted" else x["level"]
+              for x in specs}
         own = "no-check-defined" if e["level"] == "scoped-out" else e["level"]
         worse = []
         if own in SEV:
@@ -735,9 +774,9 @@ def _gate_rollup(rows):
 
 def _rollup_ok(text, w):
     """Whether a result cell says exactly what the rollup expects: its start, and the specifications it names."""
-    thr = f"(through its required specifications: {', '.join(w['through'])})" if w.get("through") else ""
-    wai = f"(required specifications waiting on a decision: {', '.join(w['waiting'])})" if w.get("waiting") else ""
-    return (text.startswith(w["result"]) and (thr in text if thr else "through its required" not in text)
+    thr = f"(through its implementation specifications: {', '.join(w['through'])})" if w.get("through") else ""
+    wai = f"(implementation specifications waiting on a decision: {', '.join(w['waiting'])})" if w.get("waiting") else ""
+    return (text.startswith(w["result"]) and (thr in text if thr else "through its implementation" not in text)
             and (wai in text if wai else "waiting on a decision:" not in text))
 
 
@@ -788,7 +827,7 @@ def verify_matrix(mod, artifact, output) -> list[str]:
     titles = {x["id"]: _clean_text(x.get("title", "")) for x in artifact["applicability"]["frameworks"][std]["detail"]}
     body = md.split("\n## ", 1)[1] if "\n## " in md else ""
     rows = [md_cells(line) for sec in re.split(r"^## ", "## " + body, flags=re.M)
-            if not sec.startswith(("Risk findings", "Plan of action")) for line in sec.splitlines()
+            if not sec.startswith(("Risk findings", "Plan of action", "Other open findings")) for line in sec.splitlines()
             if line.startswith("| ") and not line.startswith(("| Section", "| Requirement"))]
     if any(len(r) != 10 for r in rows):
         bad.append(f"{output}: a Markdown row does not have its 10 cells")
@@ -875,7 +914,9 @@ def verify_matrix(mod, artifact, output) -> list[str]:
     for c in cells[1:]:
         if c[0] in md_rows and md_rows[c[0]][9] != c[fcol]:
             bad.append(f"{output} {c[0]}: the Markdown findings column says {md_rows[c[0]][9]!r}, the workbook {c[fcol]!r}")
-    tail = md.split("## Risk findings" if output == "hipaa" else "## Plan of action", 1)[-1]
+    tail = md.split("## Risk findings" if output == "hipaa" else "## Plan of action", 1)[-1].split("## Other open findings")[0]
+    bad += other_problems(artifact, std, any(w["applies"] == "Yes" for w in want), md,
+                          os.path.join(d, stem + ".xlsx"), 3, output)
     table = [md_cells(l) for l in tail.splitlines() if l.startswith("| ") and not l.startswith(("| Finding", "| Item"))]
     on_ = [f for f in artifact.get("findings", []) if f.get("affects", {}).get(std)]
     if [r[0] for r in table if r and r[0] != "none"] != [f["id"] for f in on_] or any(
@@ -964,7 +1005,36 @@ for _f in rollup["findings"]:
     if "hipaa_security_rule" in _a:
         _a["hipaa_security_rule"] = [i for i in _a["hipaa_security_rule"] if i not in (
             "164.308(a)(7)(i)", "164.308(a)(7)(ii)(B)", "164.308(b)(1)", "164.308(b)(3)", "164.312(a)(1)")]
-POS_MATRIX = [(hipaa_on, "hipaa"), (rollup, "hipaa"), (stated_mix, "nist_800_53"), (none_yet, "nist_800_53")]
+ruled = json.loads(json.dumps(ART))  # a finding that bears on SOC 2 only through a criterion the record rules out
+_rf = next(f for f in ruled["findings"] if (f.get("affects") or {}).get("soc2_tsc"))
+_rf.setdefault("affects_ruled_out", {})["soc2_tsc"] = _rf["affects"].pop("soc2_tsc")
+issues = verify_soc2(A, ruled)
+ok("...and a finding that bears on SOC 2 only through a criterion ruled out is still listed among its other open findings",
+   not issues, "; ".join(issues[:4]))
+# Addressable specifications and accepted risks: a failed addressable specification pulls its standard down; an
+# addressable one whose risk is accepted is a documented decision and does not; a required one cannot be accepted.
+rollup2 = json.loads(json.dumps(hipaa_on))
+rollup2["controls"].append({"id": "BL-ZZ-01", "title": "accepted for the test", "status_detail": "deviation-accepted",
+                            "checks": [], "evidence_ids": []})
+_h2 = {x["id"]: x for x in rollup2["applicability"]["frameworks"]["hipaa_security_rule"]["detail"]}
+_bad_ctl = next(c for x in _h2.values() if x["state"] == "checked" for c in x["controls"] if c["status"] == "exception")
+_acc = {"id": "BL-ZZ-01", "status": "deviation-accepted"}
+for _k, _v in (("164.310(a)(1)", [dict(_ok_ctl)]), ("164.310(a)(2)(i)", [dict(_acc)]), ("164.310(a)(2)(ii)", [dict(_bad_ctl)]),
+               ("164.310(a)(2)(iii)", [dict(_ok_ctl)]), ("164.310(a)(2)(iv)", [dict(_ok_ctl)]),
+               ("164.308(a)(1)(ii)(A)", [dict(_acc)])):
+    _h2[_k].update(state="checked", controls=_v)
+for _f in rollup2["findings"]:
+    _a = _f.get("affects", {})
+    if "hipaa_security_rule" in _a:
+        _a["hipaa_security_rule"] = [i for i in _a["hipaa_security_rule"] if not i.startswith(("164.310(a)", "164.308(a)(1)(ii)(A)"))]
+issues = verify_matrix(A, rollup2, "hipaa")
+_r2 = {r["id"]: r for r in A.hipaa_rows(rollup2)}
+ok("...where a failed addressable specification pulls its standard down, a documented one does not, and a required "
+   "one cannot be risk-accepted",
+   not issues and "164.310(a)(2)(ii)" in _r2["164.310(a)(1)"]["result"] and "164.310(a)(2)(i)," not in _r2["164.310(a)(1)"]["result"]
+   and _r2["164.308(a)(1)(ii)(A)"]["result"].startswith("Not fully implemented: a standard or required"),
+   "; ".join(issues[:4]) or f'{_r2["164.310(a)(1)"]["result"]} / {_r2["164.308(a)(1)(ii)(A)"]["result"]}')
+POS_MATRIX = [(hipaa_on, "hipaa"), (rollup, "hipaa"), (rollup2, "hipaa"), (stated_mix, "nist_800_53"), (none_yet, "nist_800_53")]
 for out_ in MATRIX:
     issues = verify_matrix(A, ART, out_)
     ok(f"the {out_} output follows the example record requirement by requirement, as Markdown and as a workbook",
@@ -983,7 +1053,7 @@ ok("...and a standard whose controls pass reads no better than a required specif
 _rr = {r["id"]: r for r in A.hipaa_rows(rollup)}
 ok("...where a standard that passes over an undecided specification needs a decision, a scoped-out standard still "
    "names its failing specification, and a finding citing a paragraph shows on its section",
-   _rr["164.308(b)(1)"]["result"].startswith("Decision needed") and "through its required" in _rr["164.312(a)(1)"]["result"]
+   _rr["164.308(b)(1)"]["result"].startswith("Decision needed") and "through its implementation" in _rr["164.312(a)(1)"]["result"]
    and "F-900" in _rr["164.308(a)(3)(i)"]["findings"],
    f'{_rr["164.308(b)(1)"]["result"]} / {_rr["164.312(a)(1)"]["result"]} / {_rr["164.308(a)(3)(i)"]["findings"]}')
 ok("...and rows with no control yet read as not stated, never as planned",
@@ -1136,6 +1206,18 @@ def mutate(src, old, new):
         return src[:a] + src[a:b].replace(old, new) + src[b:]
     return src.replace(old, new) if src.count(old) == 1 else None
 MUTATIONS = [
+    ("findings outside a standard's mapping are dropped", '    if not applies:\n        return []\n    return [p for p, f',
+     '    if True:\n        return []\n    return [p for p, f'),
+    ("the SOC 2 Markdown leaves out the other open findings",
+     '    L += other_markdown(other_rows(artifact, "soc2_tsc", any(r["in_scope"] == "Yes" for r in rows)), "SOC 2")', '    pass'),
+    ("the HIPAA Markdown leaves out the other open findings",
+     '    L += other_markdown(other_rows(artifact, "hipaa_security_rule", any(r["applies"] == "Yes" for r in rows)),',
+     '    L += [] or ('),
+    ("the other open findings say only the condition", '            [[p["id"], p["control"], "Not met: " + p["condition"], p["severity"], p["owner"], p["opened"], p["due"],',
+     '            [[p["id"], p["control"], p["condition"], p["severity"], p["owner"], p["opened"], p["due"],'),
+    ("a finding ruled out of a standard is dropped from it",
+     '            if not (f.get("affects") or {}).get(std)]',
+     '            if not (f.get("affects") or {}).get(std) and not (f.get("affects_ruled_out") or {}).get(std)]'),
     ("a HIPAA finding citing a paragraph is not resolved", '@hipaa_rows@            target = aliases.get(rid, rid)', '            target = rid'),
     ("every SP 800-53 finding off the record reads as outside moderate",
      '    return e is not None and not e.get("moderate") and not e.get("withdrawn")', '    return True'),
@@ -1156,15 +1238,21 @@ MUTATIONS = [
      '    if False:'),
     ("the rollup covers only (1) standards", '    parent = sid[:-3] if sid.endswith(("(1)", "(i)")) else None',
      '    parent = sid[:-3] if sid.endswith("(1)") else None'),
-    ("the rollup counts addressable specifications", '            and x["kind"] == "required" and x["applies"] in ("Yes", "Decision needed")]',
-     '            and x["kind"] in ("required", "addressable") and x["applies"] in ("Yes", "Decision needed")]'),
+    ("the rollup ignores addressable specifications", '            and x["kind"] in ("required", "addressable") and x["applies"] in ("Yes", "Decision needed")]',
+     '            and x["kind"] == "required" and x["applies"] in ("Yes", "Decision needed")]'),
+    ("a required specification may be risk-accepted",
+     '        if r["kind"] in ("standard", "required") and r["result_detail"] == "deviation-accepted":',
+     '        if False:'),
+    ("an addressable specification's documented decision counts as a failure",
+     '                           "satisfied" if x["kind"] == "addressable" and x["result_detail"] == "deviation-accepted"',
+     '                           "exception" if x["kind"] == "addressable" and x["result_detail"] == "deviation-accepted"'),
     ("a scoped-out required specification lets its standard read implemented",
-     '        level = {x["id"]: ("no-check-defined" if x["result_detail"] == "scoped-out" else x["result_detail"])',
-     '        level = {x["id"]: x["result_detail"]'),
-    ("the rollup does not name its specifications", "+ f\" (through its required specifications: {', '.join(x['id'] for x in worse)})\",",
+     '        level = {x["id"]: ("no-check-defined" if x["result_detail"] == "scoped-out" else\n',
+     '        level = {x["id"]: ("scoped-out" if x["result_detail"] == "scoped-out" else\n'),
+    ("the rollup does not name its specifications", "+ f\" (through its implementation specifications: {', '.join(x['id'] for x in worse)})\",",
      ","),
     ("specifications waiting on a decision are not named",
-     '            r["result"] += f" (required specifications waiting on a decision: {\', \'.join(waiting)})"',
+     '            r["result"] += f" (implementation specifications waiting on a decision: {\', \'.join(waiting)})"',
      '            pass'),
     ("the HIPAA Markdown asks column is fixed", "{_md(r['result'])} | {_md(r['asks'])} | ", "{_md(r['result'])} | Assess it. | "),
     ("the NIST Markdown stated column is fixed", "{(': ' + _md(r['why'])) if r['why'] else ''} | {_md(r['stated'])} | ",
@@ -1300,7 +1388,8 @@ for what, old, new in MUTATIONS:
     M = load(path)
     noticed = bool(verify(M, ART)) or bool(verify(M, forced)) or bool(verify(M, hostile)) or bool(verify_soc2(M, ART))
     if not noticed:
-        noticed = bool(verify_soc2(M, soc_forced)) or bool(verify_soc2(M, soc_hostile)) or bool(verify_soc2(M, indep))
+        noticed = (bool(verify_soc2(M, soc_forced)) or bool(verify_soc2(M, soc_hostile)) or bool(verify_soc2(M, indep))
+                   or bool(verify_soc2(M, ruled)))
     if not noticed:
         noticed = (any(verify_matrix(M, ART, o_) for o_ in MATRIX)
                    or any(verify_matrix(M, r_, o_) for r_, o_ in POS_MATRIX))
@@ -1329,7 +1418,7 @@ for what, old, new in MUTATIONS:
                        or M.clause_result([ctl("BL-X", "satisfied", "deterministic")], True)[0] == "Met"
                        or {c["clause"]: c for c in M.clause_rows(allna)}["9.3"]["result"] == "Not applicable"
                        or {c["clause"]: c for c in M.clause_rows(json.loads(json.dumps(
-                           good42 | {"applicability": ART["applicability"]})), "iso_42001")}["6.1.3"]["result"] == "Met")
+                           good42 | {"applicability": ART["applicability"]})), "iso_42001", REG42)}["6.1.3"]["result"] == "Met")
         except Exception:
             noticed = True
     if not noticed:
