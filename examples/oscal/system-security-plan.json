@@ -1,10 +1,10 @@
 {
   "system-security-plan": {
-    "uuid": "5455c210-e69b-5b01-bd1e-a3587d648e38",
+    "uuid": "bcb53758-718f-5d8d-8a7e-c7ad24858fc8",
     "metadata": {
       "title": "acme-api \u2014 system security plan (Baseline-generated)",
-      "last-modified": "2026-12-28T18:46:39+00:00",
-      "version": "0.11.0",
+      "last-modified": "2026-12-28T20:06:57+00:00",
+      "version": "0.12.0",
       "oscal-version": "1.2.3",
       "roles": [
         {
@@ -18912,7 +18912,7 @@
               "class": "nist_800_53_r5"
             }
           ],
-          "remarks": "No implementation statement recorded for BL-PS-01 (People accept the rules of use and confidentiality before they get access). The Baseline artifact records how it was tested, not how it is implemented."
+          "remarks": "No implementation statement recorded for BL-PS-01 (People who work on the system accept the rules of use before access, and users are told them). The Baseline artifact records how it was tested, not how it is implemented."
         },
         {
           "uuid": "c9040ee4-5aa4-542c-9211-3eb777ad155a",
@@ -18960,7 +18960,7 @@
               "class": "nist_800_53_r5"
             }
           ],
-          "remarks": "No implementation statement recorded for BL-PS-01 (People accept the rules of use and confidentiality before they get access). The Baseline artifact records how it was tested, not how it is implemented."
+          "remarks": "No implementation statement recorded for BL-PS-01 (People who work on the system accept the rules of use before access, and users are told them). The Baseline artifact records how it was tested, not how it is implemented."
         },
         {
           "uuid": "fba3ad17-4a38-5f35-9b23-505ead19bbd2",
@@ -19008,7 +19008,7 @@
               "class": "nist_800_53_r5"
             }
           ],
-          "remarks": "No implementation statement recorded for BL-PS-01 (People accept the rules of use and confidentiality before they get access). The Baseline artifact records how it was tested, not how it is implemented."
+          "remarks": "No implementation statement recorded for BL-PS-01 (People who work on the system accept the rules of use before access, and users are told them). The Baseline artifact records how it was tested, not how it is implemented."
         },
         {
           "uuid": "138089b2-8da6-52b1-af42-d53bc4c09f8d",
