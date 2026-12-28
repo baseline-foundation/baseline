@@ -399,6 +399,34 @@ loads nothing from anywhere and makes no network call, so it can stay wherever t
 only statuses, counts and control titles. Its percentage is the share evidenced as met, not a compliance score.
 An example is at [`examples/example-dashboard.html`](examples/example-dashboard.html).
 
+### Raise your number five at a time
+
+Most of what keeps a new system's number low is waiting on a person's answer, not on a fix. To see
+what to work on next:
+
+```
+python3 baseline/tools/baseline_next.py artifact.json
+```
+
+It ranks the controls that do not pass yet by how many requirements each would make met, for each
+answer or fix it still needs, and prints the next five. For each one it gives every check's question
+in plain words, the evidence that would satisfy it, and, for the common written plans, a template in
+[`templates/remediation/`](templates/remediation/README.md) to start from. The dashboard shows the
+same five.
+
+Work the list a batch at a time:
+
+1. For each check, decide whether the honest answer is yes today. If it is not, fix the system or
+   write the plan that makes it so, starting from the template.
+2. The accountable person reads the final text of every document and approves it.
+3. Only then is the check answered, by that person, citing the approved document (Protocol §3.6).
+4. Re-run the validator and the planner, and take the next five.
+
+An AI assistant may do the ranking and the drafting. It may not approve a document or answer a
+check, and nothing should be recorded in a person's name before they have approved its final text
+(Protocol §3.9). A "no" is a good answer when it is the true one: it becomes a finding with a plan,
+which is worth more to an auditor than a "yes" that would not hold.
+
 ## 6. Wire it into CI
 
 ```yaml

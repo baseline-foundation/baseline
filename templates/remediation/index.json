@@ -1,0 +1,27 @@
+{
+ "$comment": "Which template in templates/remediation/ helps answer each judgment check. Read by tools/baseline_next.py.",
+ "checks": {
+  "chk-acquisition-and-scrm": "templates/remediation/supply-chain-plan.md",
+  "chk-audit-additional-content": "templates/remediation/audit-records.md",
+  "chk-audit-record-generation": "templates/remediation/audit-records.md",
+  "chk-authorization-to-operate": "templates/remediation/authorization-to-operate.md",
+  "chk-awareness-insider-social": "templates/remediation/training-records.md",
+  "chk-baseline-configuration-maintained": "templates/remediation/configuration-plan.md",
+  "chk-configuration-plan": "templates/remediation/configuration-plan.md",
+  "chk-continuity-plan": "templates/remediation/contingency-plan.md",
+  "chk-continuity-plan-depth": "templates/remediation/contingency-plan.md",
+  "chk-external-connections": "templates/remediation/external-connections.md",
+  "chk-incident-reporting": "templates/remediation/incident-reporting.md",
+  "chk-incident-reporting-support": "templates/remediation/incident-reporting.md",
+  "chk-information-deleted": "templates/remediation/retention-schedule.md",
+  "chk-legal-requirements": "templates/remediation/legal-requirements.md",
+  "chk-maintenance-controlled": "templates/remediation/maintenance.md",
+  "chk-maintenance-tools-inspected": "templates/remediation/maintenance.md",
+  "chk-personnel-security": "templates/remediation/personnel-security.md",
+  "chk-records-retention": "templates/remediation/retention-schedule.md",
+  "chk-secure-development-lifecycle": "templates/remediation/security-architecture.md",
+  "chk-security-architecture": "templates/remediation/security-architecture.md",
+  "chk-security-training": "templates/remediation/training-records.md",
+  "chk-supply-chain-risk": "templates/remediation/supply-chain-plan.md"
+ }
+}

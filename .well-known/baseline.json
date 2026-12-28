@@ -61,6 +61,7 @@
     "ai_inventory_of_this_project": "https://thebaselinefoundation.org/ai-inventory.json",
     "example_management_register": "https://thebaselinefoundation.org/examples/management-system.example.json",
     "management_system_templates": "https://thebaselinefoundation.org/templates/management-system/README.md",
+    "remediation_templates": "https://thebaselinefoundation.org/templates/remediation/README.md",
     "auditor_outputs_tool": "https://raw.githubusercontent.com/baseline-foundation/baseline/main/tools/auditor_outputs.py",
     "repository": "https://github.com/baseline-foundation/baseline",
     "scope_example": "https://thebaselinefoundation.org/examples/baseline-scope.example.json",

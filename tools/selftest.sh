@@ -809,7 +809,37 @@ if [ "$np_rc" = 2 ]; then echo "  ok   no terms given is 'not checked', not a pa
 if [ "$np_rc" = 0 ]; then echo "  ok   a clean tree passes"; else echo "  FAIL a clean tree: exit $np_rc"; fail=1; fi
 rm -rf "$np_tmp"
 
-step "28. the dashboard page is reproducible from its record, and makes no network call"
+step "28. the next-five planner ranks by requirements gained, names real templates, and decides nothing"
+python3 - <<'PY' || fail=1
+import json, os, subprocess, sys
+bad = 0
+def ok(m): print("  ok   " + m)
+def no(m):
+    global bad; bad = 1; print("  FAIL " + m)
+run = lambda *a: subprocess.run([sys.executable, "tools/baseline_next.py", *a], capture_output=True, text=True)
+j = json.loads(run("examples/example-artifact.json", "--format", "json").stdout)
+nx = j["next"]
+(ok if len(nx) == 5 else no)(f"five controls suggested ({len(nx)})")
+ratio = [r["gain"] / r["effort"] for r in nx]
+(ok if ratio == sorted(ratio, reverse=True) else no)("ranked by requirements gained for each answer or fix needed")
+(ok if all(r["checks"] for r in nx) else no)("each suggestion names the checks it still needs")
+idx = json.load(open("templates/remediation/index.json"))["checks"]
+missing = [v for v in idx.values() if not os.path.isfile(v)]
+(ok if not missing else no)(f"every template the planner names exists ({len(idx)} checks mapped)")
+unknown = [k for k in idx if not os.path.isfile(f"checks/{k}.json")]
+(ok if not unknown else no)("every mapped check is in the registry" + (f": not {unknown}" if unknown else ""))
+a = run("examples/example-artifact.json").stdout
+(ok if a == run("examples/example-artifact.json").stdout else no)("the same record gives the same plan")
+(ok if "may not approve or attest" in a else no)("the plan says a person approves and attests, and an AI may only draft")
+# A record with no applicability still reads, and a malformed one is refused, not guessed.
+import tempfile
+t = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False); t.write('{"controls": "x"}'); t.close()
+r = run(t.name); os.unlink(t.name)
+(ok if r.returncode == 1 else no)("a record it cannot read is refused (exit 1), not guessed")
+sys.exit(bad)
+PY
+
+step "29. the dashboard page is reproducible from its record, and makes no network call"
 dash_tmp=$(mktemp -d)
 python3 tools/baseline_dashboard.py examples/example-artifact.json "$dash_tmp/d.html" >/dev/null || fail=1
 if cmp -s "$dash_tmp/d.html" examples/example-dashboard.html; then echo "  ok   examples/example-dashboard.html is what the tool writes from the example record"

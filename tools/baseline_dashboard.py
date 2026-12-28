@@ -16,6 +16,7 @@ compliance score: only an auditor decides that. Python 3.9 or newer, standard li
 import collections
 import html
 import json
+import os
 import sys
 
 NAMES = {"nist_800_53_r5": "NIST SP 800-53 (moderate)", "nist_800_171_r3": "NIST SP 800-171 Rev 3",
@@ -125,8 +126,29 @@ vertical-align:top;font-variant-numeric:tabular-nums}.num{text-align:right}
 .score{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:24px}.score .panel{margin:0}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 14px}.nums .k{font-size:12px;color:var(--muted)}
 .nums .v{font-family:Georgia,serif;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.mt{margin:10px 0 0}
+.nx{margin:6px 0 0;padding-left:22px}.nx li{margin:6px 0}
 .foot{font-size:13px;color:var(--muted);max-width:80ch}
 """
+
+
+def next_panel(a: dict) -> str:
+    """The next five controls worth working on, as tools/baseline_next.py ranks them."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import baseline_next  # noqa: E402 - beside this file in the toolkit
+    except ImportError:
+        return ""
+    p = baseline_next.plan(a, 5)
+    if not p["next"]:
+        return ""
+    items = "".join(
+        f'<li><b>{html.escape(str(r["control"]))}</b> {html.escape(str(r["title"]))}<span class="foot"> · about {r["gain"]} more '
+        f'requirement{"s" if r["gain"] != 1 else ""} met · needs {r["needs"]} '
+        f'{"answer" if r["needs"] == 1 else "answers or fixes"}</span></li>' for r in p["next"])
+    return ('<section class="panel"><h2>Next five</h2><p class="sub">The controls that would raise the number most for '
+            'each answer or fix they still need. Run <code>tools/baseline_next.py</code> on this record for each '
+            'check\'s question, the evidence it needs and a template to start from. A person approves every document '
+            'and answers every judgment check; an AI may only draft.</p><ol class="nx">' + items + '</ol></section>')
 
 
 def page(a: dict) -> str:
@@ -193,6 +215,7 @@ several standards at once, so fixing one control can move many requirements.</p>
 control: on average {round(links / c_apply, 1) if c_apply else 0} requirements per control. A requirement counts as met only when every
 control behind it passes. The table below shows how many requirements each control serves.</p>
 <div class="legend">{legend}</div></section>
+{next_panel(a)}
 <section class="panel"><h2>By standard</h2><p class="sub">The share on the right is evidenced as met. It is not a compliance score: only an auditor decides that.</p>
 {''.join(rows)}</section>
 <section class="panel"><h2>Control by control</h2><p class="sub">Baseline's {len(ctl)} controls, failing first. Each one answers requirements in several standards at once.</p>
