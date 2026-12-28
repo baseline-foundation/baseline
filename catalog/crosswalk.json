@@ -1,6 +1,6 @@
 {
   "schema": "https://thebaselinefoundation.org/schema/crosswalk.schema.json",
-  "crosswalk_version": "0.11.0",
+  "crosswalk_version": "0.12.0",
   "protocol_version": "0.5.2",
   "generated": "2026-12-26",
   "license": "CC-BY-4.0",
@@ -1682,8 +1682,8 @@
     },
     {
       "id": "BL-PS-01",
-      "title": "People accept the rules of use and confidentiality before they get access",
-      "intent": "Everyone with access has acknowledged the rules for using the system and its information and signed a confidentiality or access agreement before access is granted, and does so again when the rules change.",
+      "title": "People who work on the system accept the rules of use before access, and users are told them",
+      "intent": "Everyone who works on the system has acknowledged the rules for using it and its information and signed a confidentiality or access agreement before access is granted, and does so again when the rules change. People who only use the product are given its rules of use in plain words; they sign nothing unless a law or contract asks.",
       "verifiability": "judgment",
       "maps": {
         "nist_800_53_r5": [
@@ -1701,6 +1701,7 @@
       },
       "checks": [
         "chk-access-agreements",
+        "chk-product-user-rules",
         "chk-social-media-rules"
       ]
     },

@@ -1,5 +1,5 @@
 {
- "crosswalk_version": "0.11.0",
+ "crosswalk_version": "0.12.0",
  "generated_from": "catalog/requirements.json",
  "frameworks": {
   "nist_800_53_r5": {
