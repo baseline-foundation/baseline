@@ -388,9 +388,9 @@
       "status": "implemented"
     },
     "BL-PL-02": {
-      "statement": "Partially implemented. evidence/policy-index.json maps each of the 18 control families in SP 800-53's moderate baseline to its policy and procedures, with the maintainer's approval, or says why the family does not apply. Two families have a policy: incident response (SECURITY.md, which covers reporting and the security event register but not yet containment, recovery or notification) and system development (CONTRIBUTING.md and AI-USE.md, which cover how the tooling is built but not how services are acquired). Four do not apply and say why: physical, maintenance, media and personnel. The other twelve have no policy yet; the check lists them, and that list is the work still to do.",
+      "statement": "Implemented. evidence/policy-index.json names, for every one of the 18 SP 800-53 control families, the approved documents that are its policy and procedures (17), or why it does not apply (PE: no premises of the Foundation's own), each approved by the maintainer and reviewed yearly. The documents are kept permanently in git, beyond the six years HIPAA asks (chk-policy-coverage, chk-documentation-retention).",
       "responsible_role": "maintainer",
-      "status": "partial"
+      "status": "implemented"
     },
     "BL-PL-03": {
       "statement": "Implemented. baseline-scope.json is the system security plan: the boundary, the system's categorization, its components and roles, and for every control an implementation statement with a responsible role or a reason it does not apply. The validator emits it as an OSCAL system security plan on every run, and the check fails if a control is left unstated, including one a new release adds.",
