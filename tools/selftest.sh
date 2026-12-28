@@ -796,7 +796,80 @@ if python3 tools/csp.py --check >/dev/null; then echo "  FAIL a changed inline s
 else echo "  ok   a changed inline script fails the header check until the headers are written again"; fi
 cp "$csp_tmp/index.html" index.html && cp "$csp_tmp/htaccess" .htaccess && rm -rf "$csp_tmp"
 
-step "27. the dashboard page is reproducible from its record, and makes no network call"
+step "27. the nonpublic-words scan finds a planted term, never prints it, and never passes with no terms"
+np_root=$PWD
+np_tmp=$(mktemp -d)
+( cd "$np_tmp" && /usr/bin/git init -q && echo "written by Zephyrine Quillfeather" > note.md && /usr/bin/git add note.md )
+np_out=$(cd "$np_tmp" && BASELINE_NONPUBLIC_TERMS="zephyrine quillfeather" python3 "$np_root/tools/nonpublic_scan.py"); np_rc=$?
+if [ "$np_rc" = 1 ] && ! grep -qi "zephyrine" <<< "$np_out"; then echo "  ok   a planted term fails the scan, and the term is not printed"
+else echo "  FAIL a planted term: exit $np_rc, or the term was printed"; fail=1; fi
+( cd "$np_tmp" && echo x > "notes-zephyrine.md" && /usr/bin/git add . )
+np_out=$(cd "$np_tmp" && BASELINE_NONPUBLIC_TERMS="zephyrine" python3 "$np_root/tools/nonpublic_scan.py"); np_rc=$?
+if [ "$np_rc" = 1 ] && ! grep -qi "zephyrine" <<< "$np_out"; then echo "  ok   a term in a file name fails the scan, and neither the term nor that name is printed"
+else echo "  FAIL a term in a file name: exit $np_rc, or the term was printed"; fail=1; fi
+( cd "$np_tmp" && /usr/bin/git rm -q --cached "notes-zephyrine.md" && rm -f notes-zephyrine.md && echo "a variable in the library" > word.md && /usr/bin/git add word.md && /usr/bin/git rm -q --cached note.md )
+(cd "$np_tmp" && BASELINE_NONPUBLIC_TERMS="ari" python3 "$np_root/tools/nonpublic_scan.py" >/dev/null); np_rc=$?
+if [ "$np_rc" = 0 ]; then echo "  ok   a short term matches whole words only, not inside 'variable'"; else echo "  FAIL a short term matched inside a word: exit $np_rc"; fail=1; fi
+(cd "$np_tmp" && python3 "$np_root/tools/nonpublic_scan.py" >/dev/null); np_rc=$?
+if [ "$np_rc" = 2 ]; then echo "  ok   no terms given is 'not checked', not a pass"; else echo "  FAIL no terms given: exit $np_rc, expected 2"; fail=1; fi
+(cd "$np_tmp" && BASELINE_NONPUBLIC_TERMS="absentword" python3 "$np_root/tools/nonpublic_scan.py" >/dev/null); np_rc=$?
+if [ "$np_rc" = 0 ]; then echo "  ok   a clean tree passes"; else echo "  FAIL a clean tree: exit $np_rc"; fail=1; fi
+rm -rf "$np_tmp"
+
+step "28. the next-five planner ranks by requirements gained, names real templates, and decides nothing"
+python3 - <<'PY' || fail=1
+import json, os, subprocess, sys
+bad = 0
+def ok(m): print("  ok   " + m)
+def no(m):
+    global bad; bad = 1; print("  FAIL " + m)
+run = lambda *a: subprocess.run([sys.executable, "tools/baseline_next.py", *a], capture_output=True, text=True)
+j = json.loads(run("examples/example-artifact.json", "--format", "json").stdout)
+nx = j["next"]
+(ok if len(nx) == 5 else no)(f"five controls suggested ({len(nx)})")
+ratio = [r["gain"] / r["effort"] for r in nx]
+(ok if ratio == sorted(ratio, reverse=True) else no)("ranked by requirements gained for each answer or fix needed")
+(ok if all(r["checks"] for r in nx) else no)("each suggestion names the checks it still needs")
+idx = json.load(open("templates/remediation/index.json"))["checks"]
+missing = [v for v in idx.values() if not os.path.isfile(v)]
+(ok if not missing else no)(f"every template the planner names exists ({len(idx)} checks mapped)")
+unknown = [k for k in idx if not os.path.isfile(f"checks/{k}.json")]
+(ok if not unknown else no)("every mapped check is in the registry" + (f": not {unknown}" if unknown else ""))
+a = run("examples/example-artifact.json").stdout
+(ok if a == run("examples/example-artifact.json").stdout else no)("the same record gives the same plan")
+(ok if "may not approve or attest" in a else no)("the plan says a person approves and attests, and an AI may only draft")
+# The planner counts met requirements exactly as the dashboard does.
+sys.path.insert(0, "tools")
+import baseline_dashboard
+rec = json.load(open("examples/example-artifact.json"))
+stds, _ = baseline_dashboard.summarize(rec)[:2]
+(ok if j["met_now"] == sum(s_["met"] for s_ in stds) and j["applies"] == sum(s_["applies"] for s_ in stds) else no)(
+    "the planner's met and apply counts equal the dashboard's")
+# A gain is real: marking the top control satisfied in the record raises the met count by that much.
+import copy
+sys.path.insert(0, "tools"); import baseline_next
+top = nx[0]
+rec2 = copy.deepcopy(rec)
+for f in rec2["applicability"]["frameworks"].values():
+    for x in f.get("detail", []):
+        for c in x.get("controls", []):
+            if c.get("id") == top["control"]:
+                c["status"] = "satisfied"
+for c in rec2["controls"]:
+    if c["id"] == top["control"]:
+        c["status_detail"] = "satisfied"
+stds2, _ = baseline_dashboard.summarize(rec2)[:2]
+(ok if sum(s_["met"] for s_ in stds2) - j["met_now"] == top["gain"] else no)(
+    f"the top suggestion's gain ({top['gain']}) is what the dashboard shows once it passes")
+# A record with no applicability still reads, and a malformed one is refused, not guessed.
+import tempfile
+t = tempfile.NamedTemporaryFile("w", suffix=".json", delete=False); t.write('{"controls": "x"}'); t.close()
+r = run(t.name); os.unlink(t.name)
+(ok if r.returncode == 1 else no)("a record it cannot read is refused (exit 1), not guessed")
+sys.exit(bad)
+PY
+
+step "29. the dashboard page is reproducible from its record, and makes no network call"
 dash_tmp=$(mktemp -d)
 python3 tools/baseline_dashboard.py examples/example-artifact.json "$dash_tmp/d.html" >/dev/null || fail=1
 if cmp -s "$dash_tmp/d.html" examples/example-dashboard.html; then echo "  ok   examples/example-dashboard.html is what the tool writes from the example record"

@@ -1,0 +1,33 @@
+{
+  "check": "chk-personnel-security",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "Role risk designation: the maintainer role is high risk (merge, publish, change the record) and is held by one person, the founder. No one else has access.",
+      "location": "SECURITY.md, \"Who may have access, and what is expected of them\"",
+      "collected_on": "2026-12-28"
+    },
+    {
+      "description": "Screening: anyone given access later has identity verified and two references checked before access, recorded with the date in the access review. The founder holds the role as the Foundation's owner; there is no one else to screen today.",
+      "location": "SECURITY.md",
+      "collected_on": "2026-12-28"
+    },
+    {
+      "description": "Who may do maintenance: only the maintainer and the AI agents listed in ai-inventory.json; anyone else only under the maintainer's supervision, with no standing access.",
+      "location": "SECURITY.md, ai-inventory.json",
+      "collected_on": "2026-12-28"
+    },
+    {
+      "description": "Security duties and sanctions: agreeing to SECURITY.md and AI-USE.md is a condition of access; a breach removes access at once, is recorded and assessed as a security event, and access is restored only by the maintainer's recorded decision.",
+      "location": "SECURITY.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "scope_note": "With one person in scope, screening has not yet been exercised on anyone; this yes rests on the written rule that applies to the next person, recorded in the access review when it happens.",
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

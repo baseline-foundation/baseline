@@ -1,0 +1,18 @@
+{
+  "check": "chk-ai-supplier-terms",
+  "answer": "no",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "Anthropic, the only AI supplier in the inventory, is classified as a carved-out subservice organization. Its terms are the Consumer Terms and Privacy Policy for a Pro/Max plan, accepted rather than signed, with no separate data processing agreement. Retention: up to 30 days, because the model-training setting is off (longer only for chats its safety classifiers flag). The Foundation's data is not used to train its models: the maintainer confirmed on 2026-12-28 that \"Help improve Claude\" is off.",
+      "location": "evidence/ai-suppliers.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "scope_note": "No: the terms are Anthropic's consumer terms, accepted rather than signed, with no data processing agreement; the check asks for signed terms. What is met: the classification, retention and training position are recorded. Plan: move the agents to a commercial account with signed terms and a DPA, or record a deviation.",
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

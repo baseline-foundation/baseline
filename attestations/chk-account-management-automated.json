@@ -1,0 +1,18 @@
+{
+  "check": "chk-account-management-automated",
+  "answer": "no",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "Accounts are managed with GitHub's automated support: invitations expire after seven days and every account and permission change is logged automatically. There are no temporary or emergency accounts. An account unused for 90 days is reviewed and removed, an account posing significant risk is disabled at once, and devices lock within 15 minutes when left.",
+      "location": "evidence/access-policy.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "scope_note": "No: inactivity disabling is a review, not an automatic job, and users are not required to log out at a set time; the check asks for both automated. What is met: GitHub's automation for invitations and logging, no temporary or emergency accounts. Plan: automate an inactivity check in the heartbeat watch, and set the logout rule.",
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

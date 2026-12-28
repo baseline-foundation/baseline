@@ -1,0 +1,21 @@
+# Records retention and deletion — the Baseline Foundation's system
+
+Approved 2026-12-28 by the Maintainer · Reviewed every 12 months (BL-MP-01)
+
+| Record | Kept for | Why | Protected by |
+|---|---|---|---|
+| The repository and its history (specification, catalog, tooling, statements) | permanently | it is the Foundation's record, and published versions are cited by adopters | git history on GitHub and in every clone; branch protection on `main` |
+| Attestations, the security event register, assessment records | permanently, in git | evidence for every published result | as above; superseded attestations are kept, not deleted |
+| Published site and releases | permanently | adopters cite specific releases | GitHub Releases; the off-GitHub backup |
+| Vulnerability reporters' contact details | until one year after their report is closed | needed only to handle the report | private GitHub advisories or the mailbox; never committed |
+| Provider logs (GitHub audit log, Actions logs, host logs) | as long as each provider keeps them | the providers set them | held read-only by the providers |
+
+## Deletion
+
+- A reporter's contact details are deleted one year after the report is closed: the advisory's
+  private details and the email are removed, and the deletion is recorded in the security event
+  register with its date.
+- Information at the providers (GitHub, the host) is deleted through their own deletion, and
+  their media are sanitized under their own certified practice, which the Foundation relies on.
+- The maintainer's own devices are wiped (a full erase of an encrypted disk) before disposal, sale
+  or reuse, and the wipe is recorded in the register.

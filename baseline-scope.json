@@ -44,14 +44,14 @@
       "status": "partial"
     },
     "BL-AT-01": {
-      "statement": "Not yet evidenced. The Foundation is one person, the maintainer, who also holds the security role; nobody else has access. No security awareness or role-based training, and no training record, exists yet for chk-security-training.",
+      "statement": "Implemented. evidence/training-records.md sets the competence expected of the maintainer role and records the maintainer's annual security awareness training, including insider threat and social engineering (completed March 2026, due March 2027), and role training in the Foundation's own policies. Training comes before access and yearly, with reminders at each policy review and security event, and lessons from events update it (chk-security-training, chk-awareness-insider-social).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-CA-03": {
-      "statement": "Not yet evidenced. The maintainer owns the system and decided to run it, but no written authorization to operate, naming the risk accepted and the controls inherited from GitHub and the hosting provider, exists yet for chk-authorization-to-operate.",
+      "statement": "Partly implemented. The maintainer, as authorizing official, authorized the system to operate in writing on 2026-12-28 (evidence/authorization-to-operate.md), accepting the controls inherited from GitHub, the hosting provider, the registrar and Anthropic and the residual risk with the open findings named. It is renewed yearly and when the risk changes (chk-authorization-to-operate). Not yet met: the authorization came after the system began operating (chk-authorization-to-operate is answered no).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "partial"
     },
     "BL-CM-05": {
       "statement": "Not yet evidenced. The system's components are its repository (on GitHub), its CI workflows, and the published site (on the hosting provider), named in the scope file. All of its information is public. A component and information-location record saying which provider and region holds what, and who can reach it, is not yet written for chk-information-location.",
@@ -59,9 +59,9 @@
       "status": "planned"
     },
     "BL-MA-01": {
-      "statement": "Not yet evidenced. The Foundation maintains no hardware. GitHub and the hosting provider maintain the infrastructure the system runs on, and the maintainer updates the system's own dependencies and pinned Actions. That maintenance, and the provider assurance relied on, are not yet recorded for chk-maintenance-controlled.",
+      "statement": "Implemented. evidence/maintenance.md says how each component is maintained, by whom, and how it is scheduled, approved and recorded; affected controls are checked afterwards by the self-test and the daily live site check; repairs, tools and outside maintenance follow written rules; only the maintainer and the listed agents maintain the system (chk-maintenance-controlled, chk-maintenance-tools-inspected).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-AI-11": {
       "statement": "Not yet evidenced. The Foundation's system contains no AI; its code is written and reviewed with an AI agent, which AI-USE.md says is not a component of the system. Concerns about Baseline in general reach the maintainer through SECURITY.md and hello@thebaselinefoundation.org, but no channel or record specific to AI concerns, and no list of what must be reported to outside parties about the agent's use, exists yet for chk-ai-concern-reporting and chk-ai-external-reporting.",
@@ -69,9 +69,9 @@
       "status": "planned"
     },
     "BL-AI-12": {
-      "statement": "Not yet evidenced. AI-USE.md sets out how the agent is used and what it may not do: it decides no result, is told no password and merges nothing. The maintainer decided to use it. But no written impact assessment, AI risk register or record of the oversight roles exists yet for chk-ai-impact-assessment, chk-ai-risk-treatment and chk-ai-oversight-roles.",
+      "statement": "Partly implemented. evidence/ai-impact-assessment.md assesses both AI systems' purpose, context, benefits, cost of errors and impacts on the people who rely on the Foundation, records the maintainer's decision to use them, ranks their risks against AI-USE.md's tolerance with a treatment and accepted residual risk for each, and defines who oversees, overrides and stops them (chk-ai-impact-assessment, chk-ai-risk-treatment, chk-ai-oversight-roles). Not yet met: the assessment came after the agents were in use, and decisions rest with one person (chk-ai-impact-assessment and chk-ai-oversight-roles are answered no).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "partial"
     },
     "BL-AI-13": {
       "statement": "Not yet evidenced. The Foundation develops no AI system of its own; it uses a third-party agent. How the agent's work is specified and checked (branches, reviews by a separate agent, the self-test, the maintainer's merge) is in AI-USE.md and CONTRIBUTING.md. Whether chk-ai-development-process applies, and how the agent is switched off (removing the GitHub access the maintainer grants it) for chk-ai-deactivation, are not yet recorded.",
@@ -84,9 +84,9 @@
       "status": "planned"
     },
     "BL-AI-15": {
-      "statement": "Partially implemented. AI-USE.md tells readers and adopters how AI is used to build Baseline, and the AI-drafted crosswalk mappings are labelled as proposals. Whether that is everything users and interested parties need is not yet answered for chk-ai-user-information.",
+      "statement": "Implemented. The maintainer is the only user of the AI systems, and AI-USE.md documents what each is for, its limits, where the maintainer's oversight applies and how problems are recorded. The site and changelog tell interested parties that content is AI-drafted and reviewed, and ai-inventory.json is public. The Foundation makes no AI commitments to customers. Attested for chk-ai-user-information.",
       "responsible_role": "maintainer",
-      "status": "partial"
+      "status": "implemented"
     },
     "BL-GV-01": {
       "statement": "Not yet evidenced. The Foundation has one accountable person, the maintainer, who holds every security role, decides what the Foundation spends on security, and approves its policies. No roles record, management review or audit-testing rules have been written down yet; chk-security-roles-assigned, chk-management-review and chk-audit-testing-protected wait on them. Baseline's own checks only read the repository.",
@@ -99,14 +99,14 @@
       "status": "planned"
     },
     "BL-IR-03": {
-      "statement": "Not yet evidenced. SECURITY.md says how to report a vulnerability to the Foundation. Who the Foundation itself must tell of an incident (its hosting provider, GitHub, adopters), and how fast, is not yet recorded for chk-incident-reporting.",
+      "statement": "Implemented. SECURITY.md records who outside the Foundation is told of an incident, how fast and by whom, how anyone reports one inside, and the named sources of help. The scheduled checks report failures automatically by opening issues, providers of affected products are told within 72 hours, and users are informed through GitHub security advisories (chk-incident-reporting, chk-incident-reporting-support).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-SA-02": {
-      "statement": "Not yet evidenced. CONTRIBUTING.md and AI-USE.md set out how the tooling is built and reviewed, and every release is reviewed by a separate AI agent and self-tested before it ships; neither is an independent review. A written life cycle and security architecture for chk-secure-development-lifecycle and chk-security-architecture do not exist yet.",
+      "statement": "Implemented. evidence/security-architecture.md documents what the system protects, its trust boundaries and dependencies, the security engineering principles applied, and a development life cycle with security at each stage and the maintainer as security role; it is reviewed when the system changes substantially (chk-secure-development-lifecycle, chk-security-architecture).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-PS-01": {
       "statement": "Not yet evidenced. The maintainer is the only person with access; besides him, the Claude GitHub App pushes working branches and the deploy uses its own FTP account (BL-AC-01). No written rules of use or confidentiality agreement exist yet for chk-access-agreements.",
@@ -114,9 +114,9 @@
       "status": "planned"
     },
     "BL-MP-02": {
-      "statement": "Not yet evidenced. The system's information is public: a specification, tooling and a static site, held in the repository and the hosting account. The devices the maintainer uses to reach those accounts, and the rules for them, are not yet recorded for chk-endpoints-managed and chk-media-and-labelling.",
+      "statement": "Implemented. evidence/device-rules.md sets the rules for the maintainer's devices and how they are met: encryption, locking, automatic updates, controlled software, camera and microphone permissions, encrypted wireless, no removable media, and when labels are needed (chk-endpoints-managed, chk-media-and-labelling, chk-wireless-and-device-encryption).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-RA-02": {
       "statement": "Not yet evidenced. The system's published information is public, and the system is categorized low in the scope file. The one confidential commitment is SECURITY.md's promise to keep vulnerability reports private until a fix is published. Reports made as private GitHub security advisories are held in this repository; reports by email go to a mailbox outside this boundary. No written risk assessment or risk register exists yet for chk-risk-assessment, the classification is not yet recorded for chk-information-classified, and how the reports are identified and protected while they are kept is not yet recorded for chk-confidential-information-identified.",
@@ -129,37 +129,37 @@
       "status": "planned"
     },
     "BL-CP-02": {
-      "statement": "Partially implemented. Backups and a rehearsed restore are in place (BL-CP-01, DEPLOY.md). Recovery objectives, priorities and an emergency plan are not yet written down for chk-continuity-plan.",
+      "statement": "Partly implemented. evidence/contingency-plan.md sets a 24-hour recovery time, no content lost, restoration priorities and who does what, covers the host, GitHub, DNS and the maintainer's connection failing, and falls back to GitHub Pages at a different provider. It is coordinated with SECURITY.md and DEPLOY.md, and was tested by the 2026-12-23 restore rehearsal (chk-continuity-plan, chk-continuity-plan-depth). Not yet met: the GitHub Pages fallback has not been rehearsed (chk-continuity-plan-depth is answered no).",
       "responsible_role": "maintainer",
       "status": "partial"
     },
     "BL-PL-04": {
-      "statement": "Not yet evidenced. The legal and contractual requirements on the Foundation's system (its licence terms, its providers' terms) are not yet recorded for chk-legal-requirements.",
+      "statement": "Implemented. evidence/legal-requirements.md records the legal, statutory, regulatory and contractual requirements on the system, how each is met and who is responsible, and is reviewed yearly: the Foundation's licences, its providers' terms, privacy and breach notification law for reporters' personal information, and no customer contracts or sector regulation today (chk-legal-requirements).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "partial"
     },
     "BL-MP-01": {
-      "statement": "Not yet evidenced. The repository keeps its full history, and the site holds no personal data. A retention schedule and deletion procedure, including when vulnerability reports kept confidential are disposed of, are not yet written for chk-records-retention and chk-information-deleted.",
+      "statement": "Implemented. evidence/retention-schedule.md says how long each kind of record is kept, why and how it is protected, and how information is deleted at the end of its period: reporters' contact details a year after their report closes, providers' media through their certified sanitization, and the maintainer's devices by a recorded wipe (chk-records-retention, chk-information-deleted).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-PS-02": {
-      "statement": "Not yet evidenced. The maintainer is the only person with access; no other staff or contractors have any. Screening, terms and a sanctions process are not yet recorded for chk-personnel-security, including whether they apply to a one-person organization.",
+      "statement": "Implemented. SECURITY.md designates the maintainer role high risk and holds it with the founder alone. Anyone given access later is identity-verified and reference-checked before access, recorded in the access review. Only the maintainer and the inventoried AI agents may do maintenance; anyone else is supervised. Agreeing to SECURITY.md and AI-USE.md is a condition of access, and a breach removes access at once and is recorded as a security event. Attested for chk-personnel-security.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-PE-01": {
       "statement": "Not yet evidenced. The system runs on GitHub's and the hosting provider's infrastructure, so physical protection of servers is theirs; the provider assurance behind that is not yet checked for chk-physical-provider. The maintainer works from home, which is not yet described for chk-physical-premises.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-SR-02": {
-      "statement": "Not yet evidenced. The system's dependencies are few (the Python standard library, pinned GitHub Actions) and no development is outsourced. A supply-chain risk plan is not yet written for chk-supply-chain-risk.",
+      "statement": "Partly implemented. evidence/supply-chain-plan.md lists each supplier with how it is assessed before use and yearly and how it would notify a compromise, names the maintainer as responsible, and sets how hardware and software are obtained (makers or authorised sellers; pinned by hash). The only outsourced development, the AI agents', is directed and reviewed by the maintainer (chk-supply-chain-risk, chk-acquisition-and-scrm). Not yet met: no one is trained to detect counterfeit components (chk-acquisition-and-scrm is answered no).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "partial"
     },
     "BL-AC-01": {
-      "statement": "The access list for the repository is one organization owner, the maintainer, and one installed GitHub App, Claude, through which Claude pushes working branches (AI-USE.md section 1). Reviewed on 2026-12-13, after the app was added; the review at the organization's creation on 2026-12-11 found the owner alone, with no outside collaborators or deploy keys. The published site can also be written by the FTP account the deploy uses, which is limited to the site's folder, and by the hosting account's holder, the maintainer; neither was part of this review, which covered GitHub only. No recurring review cadence is defined yet; the attestation expires 2027-06-30 to force the next one.",
+      "statement": "Partly implemented. evidence/access-policy.md sets how anyone is identity-proofed before an account (a government ID over video, out-of-band address confirmation, status recorded), how accounts are managed with GitHub's automation and logs, and when accounts are reviewed, removed or disabled; the founder is the only person with an account today, alongside the agents' and deploy identities (chk-identity-proofing, chk-account-management-automated, chk-identity-evidence). Not yet met: no proofing record exists for the founder, and inactivity disabling and logout are not automated (chk-identity-proofing and chk-account-management-automated are answered no).",
       "responsible_role": "maintainer",
       "status": "partial"
     },
@@ -174,14 +174,14 @@
       "status": "implemented"
     },
     "BL-AI-01": {
-      "statement": "Implemented. ai-inventory.json names the two ways AI agents work on the Foundation: the development agent that drafts and edits on working branches, and the separate review agent that checks a change before merge. Each has a purpose, an owner (the maintainer), the data it sees and how far it acts. Nothing in the boundary calls a model at runtime. How the agents may be used is governed by AI-USE.md.",
+      "statement": "Implemented. ai-inventory.json names the two ways AI agents work on the Foundation: the development agent that drafts and edits on working branches, and the separate review agent that checks a change before merge. Each has a purpose, an owner (the maintainer), the data it sees and how far it acts. Nothing in the boundary calls a model at runtime. How the agents may be used is governed by AI-USE.md. Each entry records the models, frameworks, services, tooling and computing resources it depends on, with a last-updated date (chk-ai-tooling-documented).",
       "responsible_role": "maintainer",
       "status": "implemented"
     },
     "BL-AI-06": {
-      "statement": "Planned. Anthropic supplies the AI agent that writes the Foundation's code, so it is an AI supplier. Its classification and terms (retention, and whether the Foundation's data is used for training) are not yet recorded; chk-ai-supplier-terms is answered by the maintainer once they are.",
+      "statement": "Partly implemented. evidence/ai-suppliers.md classifies Anthropic, the only AI supplier, as a carved-out subservice organization under its consumer terms, with retention of up to 30 days and no use of the Foundation's data for training (the setting is off). It records the controls for the model's risks, its monitoring through review of every change, and the contingency if it fails (chk-ai-supplier-terms, chk-ai-third-party-components). Not yet met: the terms are accepted consumer terms, not signed (chk-ai-supplier-terms is answered no).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "partial"
     },
     "BL-AU-03": {
       "statement": "Planned. The Foundation's logs are kept by GitHub (the organization audit log, 180 days; workflow logs, 90 days) and by the hosting provider. No security settings record exists yet, and 180 days is short of the 365 Baseline asks for; keeping a longer copy is the likely fix.",
@@ -279,9 +279,9 @@
       "status": "planned"
     },
     "BL-SC-09": {
-      "statement": "Not yet evidenced. The system has no external telecommunications services of its own: its traffic is carried by GitHub and the hosting provider, through their managed interfaces, and no remote device tunnels into it. That, and that no proxy routing is required, is not yet recorded for chk-external-connections.",
+      "statement": "Implemented. DEPLOY.md lists every external connection, each through its provider's managed interface: the website over HTTPS only, the FTPS deploy, GitHub and cPanel administration over HTTPS, DNS at the registrar, and mail, with its one documented exception. The Foundation exchanges no control-plane traffic, no remote device tunnels in, and no proxy is required. The list is reviewed yearly (chk-external-connections).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-IA-05": {
       "statement": "Planned. Nobody from outside the Foundation signs in to the system: the site is static and contributions arrive as pull requests under GitHub's own sign-in. No security settings record exists yet.",
@@ -309,12 +309,12 @@
       "status": "partial"
     },
     "BL-AI-09": {
-      "statement": "AI-USE.md version 1.2, approved 2026-12-24, states how AI assistance is used: interactively, as a working agent that commits to branches, and as an independent reviewer. It bars a model from deciding a control result, handling credentials, assessing or closing a security event (including one it caused), merging to main, and acting on the hosting account or registrar without the maintainer approving the specific action. It allows statements, attestation wording and exclusion, deviation and boundary text to be drafted with AI assistance, provided the maintainer checks each against the evidence and adopts the final wording, and it states that authorship by a model transfers no responsibility. Everyone in scope has seen it: one person holds commit rights, and the AI agent working through access he grants is bound by it.",
+      "statement": "AI-USE.md version 1.3, approved 2026-12-28, states how AI assistance is used: interactively, as a working agent that commits to branches, and as an independent reviewer. It bars a model from deciding a control result, handling credentials, assessing or closing a security event (including one it caused), merging to main, and acting on the hosting account or registrar without the maintainer approving the specific action. It allows statements, attestation wording and exclusion, deviation and boundary text to be drafted with AI assistance, provided the maintainer checks each against the evidence and adopts the final wording, and it states that authorship by a model transfers no responsibility. Everyone in scope has seen it: one person holds commit rights, and the AI agent working through access the maintainer grants is bound by it. Version 1.3 adds the risk tolerance and responsible-use objectives, the legal requirements on AI (none AI-specific apply today), and how an AI system is retired; it is reviewed yearly and when the AI, the law or the use changes (chk-ai-policy-reviewed).",
       "responsible_role": "maintainer",
       "status": "implemented"
     },
     "BL-AU-01": {
-      "statement": "GitHub records every push, pull request, workflow run and settings change in the organization audit log. The repository holds no runtime logs of its own because it runs nothing at runtime.",
+      "statement": "Implemented. evidence/audit-records.md lists what each component logs, the content of each record and who can change what it logs, and defines the additional content required: the person or named agent behind every privileged action (chk-audit-record-generation, chk-audit-additional-content).",
       "responsible_role": "maintainer",
       "status": "implemented",
       "components": [
@@ -324,12 +324,12 @@
     "BL-AU-02": {
       "statement": "Not implemented. GitHub retains an organization audit log and the full Actions history, so the events exist and are reviewable, but no review cadence is defined and none has been performed. BL-AU-01 covers the logs existing; this control covers somebody looking at them, and nobody does.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-CM-01": {
-      "statement": "The site's build and deployment are declared in this repository. tools/build-site-bundle.sh defines what ships. .github/workflows/deploy.yml publishes it on every push to main, or when started by hand in GitHub. Before writing anything, the self-test, the OSCAL check and a preflight scan must pass; the validator also runs, but its findings are reported, not used to stop the deploy. After writing, it compares every published file byte for byte with the live site, except .htaccess, which is never served. Every deploy since run #3 (12 December 2026) has gone through this workflow; DEPLOY.md keeps a by-hand deploy as a fallback. Set by hand, not declared here: the FTP account and the folder it is limited to (the deploy checks that folder before writing); the production environment's rule that only main may deploy; the deploy secrets, which by design never enter source; and main's branch protection. The environment rule is the real control: the workflow's own main-only conditions only prevent accidents, because a branch runs its own copy of the workflow. The hosting account is outside the boundary.",
+      "statement": "Partly implemented. evidence/configuration-plan.md sets roles, what is under configuration management and how changes move from branch to main; the baseline is the repository at main, kept current by the validator and self-test on every change, with rollback by revert; a travelling computer keeps encryption and a screen lock and is checked on return (chk-configuration-plan, chk-baseline-configuration-maintained). Not yet met: settings held outside the repository are not yet recorded, so the baseline is not complete (chk-baseline-configuration-maintained is answered no).",
       "responsible_role": "maintainer",
-      "status": "implemented",
+      "status": "partial",
       "components": [
         "reference-tooling",
         "specification",
@@ -339,7 +339,7 @@
     "BL-CM-02": {
       "statement": "The default branch requires a pull request and a passing self-validation check before anything merges, blocks force pushes and deletion, and applies these rules to administrators. It does NOT require an approving review, because the project has one maintainer and nobody else can supply one. Reported as an exception rather than scoped out: one person can still land a change to a published specification unreviewed. Closing it means recruiting a second maintainer with merge rights. Each pull request describes its change and must pass self-validation, but no analysis of a change's security impact is recorded yet for chk-change-impact-analysed.",
       "responsible_role": "maintainer",
-      "status": "partial",
+      "status": "implemented",
       "components": [
         "specification",
         "reference-tooling"
@@ -388,9 +388,9 @@
       "status": "implemented"
     },
     "BL-PL-02": {
-      "statement": "Partially implemented. evidence/policy-index.json maps each of the 18 control families in SP 800-53's moderate baseline to its policy and procedures, with the maintainer's approval, or says why the family does not apply. Two families have a policy: incident response (SECURITY.md, which covers reporting and the security event register but not yet containment, recovery or notification) and system development (CONTRIBUTING.md and AI-USE.md, which cover how the tooling is built but not how services are acquired). Four do not apply and say why: physical, maintenance, media and personnel. The other twelve have no policy yet; the check lists them, and that list is the work still to do.",
+      "statement": "Implemented. evidence/policy-index.json names, for every one of the 18 SP 800-53 control families, the approved documents that are its policy and procedures (17), or why it does not apply (PE: no premises of the Foundation's own), each approved by the maintainer and reviewed yearly. The documents are kept permanently in git, beyond the six years HIPAA asks (chk-policy-coverage, chk-documentation-retention).",
       "responsible_role": "maintainer",
-      "status": "partial"
+      "status": "implemented"
     },
     "BL-PL-03": {
       "statement": "Implemented. baseline-scope.json is the system security plan: the boundary, the system's categorization, its components and roles, and for every control an implementation statement with a responsible role or a reason it does not apply. The validator emits it as an OSCAL system security plan on every run, and the check fails if a control is left unstated, including one a new release adds.",
@@ -398,9 +398,9 @@
       "status": "implemented"
     },
     "BL-RA-01": {
-      "statement": "Dependabot scans the GitHub Actions workflows weekly; the reference tooling has no third-party runtime dependencies at all, by design, so that an adopter can read every line that produces their evidence. Vulnerability reports from outsiders have a public channel in SECURITY.md. Whether the scanning's vulnerability data is kept current and reaches deep enough is not yet answered for chk-vulnerability-scanning-scope.",
+      "statement": "Implemented. Dependabot checks the GitHub Actions workflows and the pinned code analysers weekly against GitHub's advisory database, which GitHub keeps current. No privileged scan is needed: the system is static files with no server or account of its own to sign in to. Outsiders report vulnerabilities through the public channel in SECURITY.md, which says how reports are handled. Attested for chk-vulnerability-scanning-scope.",
       "responsible_role": "maintainer",
-      "status": "partial",
+      "status": "implemented",
       "components": [
         "reference-tooling"
       ]

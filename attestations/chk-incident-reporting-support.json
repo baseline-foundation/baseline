@@ -1,0 +1,17 @@
+{
+  "check": "chk-incident-reporting-support",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "Incidents found by the scheduled checks are reported automatically: the live site check, heartbeat watch and self-validation each open an issue when they fail. Incident information is shared with the provider of an affected product within 72 hours. Users get incident information and support through published GitHub security advisories.",
+      "location": "SECURITY.md; .github/workflows/",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

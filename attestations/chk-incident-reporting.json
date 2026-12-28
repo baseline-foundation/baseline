@@ -1,0 +1,17 @@
+{
+  "check": "chk-incident-reporting",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "SECURITY.md records who outside the Foundation must be told of an incident, within what time and by whom: affected people within 7 days and never past the legal limit (as the breach notification laws of the states where they live require), the involved provider within 72 hours, adopters by public advisory and the CHANGELOG, and law enforcement when a crime is suspected; where current contacts are kept; that anyone with access reports a suspected incident at once by advisory or security@; and the named sources of help (GitHub Security, the hosting provider's support, Anthropic's security contact), with the maintainer as handler.",
+      "location": "SECURITY.md, \"Who is told about an incident, and how fast\"",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

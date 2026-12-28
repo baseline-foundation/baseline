@@ -1,0 +1,17 @@
+{
+  "check": "chk-records-retention",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "The retention schedule, approved 2026-12-28, says how long each kind of record is kept, why, and how it is protected for that time.",
+      "location": "evidence/retention-schedule.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

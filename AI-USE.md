@@ -1,9 +1,10 @@
 # AI acceptable use — Baseline Foundation
 
-**Version 1.2 · 2026-12-24 · Approved by: the Maintainer**
-Review period: 12 months. Next review due 2027-12-24.
+**Version 1.3 · 2026-12-28 · Approved by: the Maintainer**
+Review period: 12 months, and sooner when the AI used, the law on it, or the Foundation's use of
+it changes. Next review due 2027-12-28.
 
-Baseline publishes ten controls covering AI governance. A project that asks others to
+Baseline publishes fifteen controls covering AI governance. A project that asks others to
 declare how they use AI, and does not declare its own, is asking for a courtesy it will
 not extend. This document is that declaration. It is deliberately short, because a policy
 nobody reads governs nothing.
@@ -20,12 +21,13 @@ in three ways:
   `main`; only the maintainer does. That is a practice, not something GitHub enforces: with
   one maintainer, `main` requires a pull request and a passing check but no approving review
   (BL-CM-02).
-- **As an independent reviewer.** Before the maintainer proposes a change for merge, his
-  practice is to have a separate Claude agent that did not write it look for what is false
-  in it. Its findings go to him. The repository does not enforce this.
+- **As an independent reviewer.** Before the maintainer proposes a change for merge, the
+  maintainer's practice is to have a separate Claude agent that did not write it look for what is false
+  in it. Its findings go to the maintainer. The repository does not enforce this.
 
-This is disclosed rather than inventoried under BL-AI-01, because the assistance is used
-*to build* the system and is not a component *of* it. Nothing in the boundary calls a
+Both agents are listed in [`ai-inventory.json`](ai-inventory.json) under BL-AI-01, with the
+tools and resources each depends on, although the assistance is used *to build* the system
+and is not a component *of* it. Nothing in the boundary calls a
 model at runtime. The reference tooling is Python standard library and POSIX shell with no
 inference path anywhere in it, deliberately, so that an adopter can read every line that
 produces their evidence.
@@ -47,7 +49,7 @@ produces their evidence.
   signatory record names them.
 - **Handling credentials.** No model is told, types or stores a password for the
   system's accounts: GitHub, cPanel, the FTP account or the registrar. The maintainer
-  enters them himself. The agent reaches the repository only through the GitHub connection
+  enters them. The agent reaches the repository only through the GitHub connection
   the maintainer set up; the tool environment holds that connection's token, and the agent
   never types or stores it.
 - **Assessing or closing a security event,** including one the agent caused. The agent
@@ -63,8 +65,8 @@ produces their evidence.
 Implementation statements, attestation wording, not-applicable and deviation reasons, and
 boundary text may be drafted with AI assistance. A model may propose the words. It may not
 decide what is true. The maintainer checks each draft against the evidence, corrects it, and
-adopts the final wording. From then on the statement is the maintainer's, and he answers
-for it.
+adopts the final wording. From then on the statement is the maintainer's, and the maintainer
+answers for it.
 
 A security baseline should not need a specialist to write every sentence. It needs one
 accountable person, named in the Foundation's records if not on its site, who has read each statement, understands what it claims, and stands behind it.
@@ -72,7 +74,7 @@ accountable person, named in the Foundation's records if not on its site, who ha
 ## 5. Review
 
 Every change reaches `main` only through a pull request, which the maintainer merges after
-the self-test passes. He approves each change before merging it, however it was drafted,
+the self-test passes. The maintainer approves each change before merging it, however it was drafted,
 and reads the independent reviewer's findings. Authorship by a model is not a defence for a
 mistake and does not transfer responsibility: the maintainer owns everything published here.
 
@@ -87,7 +89,41 @@ through access they grant. Today that is one person.
 A second maintainer accepts this document as a condition of merge rights, and BL-CM-02
 stays an open exception until there is one.
 
-## 7. Changes
+## 7. Risk tolerance and objectives
+
+The Foundation accepts AI drafting only where a person can check the result before it
+counts. So the tolerance is set by §3: a model never decides a control result, merges, holds
+a credential or closes a security event, and anything it drafts is published only after the
+maintainer adopts it. A risk that would need more than that, such as a model acting on its
+own in production, is not accepted.
+
+The objectives for using AI responsibly here are:
+
+- every published claim can be traced to evidence a person checked;
+- AI-drafted material is labelled as such until it has been reviewed (`status: "seed"`);
+- every change an agent makes is independently reviewed before it is merged;
+- the AI systems in use are inventoried and kept current.
+
+They are reviewed with this document.
+
+## 8. Legal and contractual requirements
+
+No law that governs AI systems specifically applies to the Foundation today. It deploys no
+AI system to others and puts none on the market. The obligations that do apply are its
+providers' terms of use for the AI it uses, and the general law on the content it publishes.
+This is checked again at every review of this document, and whenever the Foundation's use of
+AI changes.
+
+## 9. Retiring an AI system
+
+When an AI system or agent stops being used, the maintainer:
+
+1. removes its access: the GitHub App installation or token, and any connection it used;
+2. marks it retired, with the date, in `ai-inventory.json`;
+3. keeps the record of what it produced, which stays in the repository's history;
+4. records any open concern about it as a security event.
+
+## 10. Changes
 
 This document is version controlled. Material changes increment the version and reset the
 review date. The attestation for `chk-ai-acceptable-use` cites a specific version; if this

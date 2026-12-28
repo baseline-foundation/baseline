@@ -1,0 +1,17 @@
+{
+  "check": "chk-documentation-retention",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "The security policies, procedures and records are kept in the repository's git history, permanently, which is longer than six years from creation or last effect. The oldest version still held is the repository's first commit, 2026-12-11.",
+      "location": "evidence/retention-schedule.md; git history",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

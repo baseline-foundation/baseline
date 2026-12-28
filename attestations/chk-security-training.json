@@ -1,0 +1,18 @@
+{
+  "check": "chk-security-training",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "Competence expectations for the maintainer role; the maintainer's annual security awareness training, completed March 2026 and due March 2027; role training in the Foundation's own policies and contingency plan; the rules for training before access and yearly, reminders between, and updating the training with lessons from security events; records kept for three years after access ends.",
+      "location": "evidence/training-records.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "scope_note": "The awareness training is taken through the maintainer's employment, and its certificate is held there; the Foundation records the completion and the month.",
+  "expires": "2027-03-31",
+  "attester_kind": "human"
+}

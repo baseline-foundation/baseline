@@ -1,0 +1,18 @@
+{
+  "check": "chk-legal-requirements",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "The register of legal, statutory, regulatory and contractual requirements on the system, each with what it asks, how it is met and who is responsible (the maintainer): the Foundation's own licences, upstream standards' and tools' terms, GitHub's, the host's, the registrar's and the AI provider's terms, privacy law on reporters' personal information, breach notification law, and customer contracts (none). It records that no sector regulation applies today. Recorded and reviewed 2026-12-28; next review by 2027-12-28.",
+      "location": "evidence/legal-requirements.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "scope_note": "The Foundation is not a group health plan, so the 45 CFR 164.314(b) plan-document provisions do not apply. The register was drafted with AI assistance and is not legal advice; the maintainer adopted it.",
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

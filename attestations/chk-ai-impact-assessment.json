@@ -1,0 +1,18 @@
+{
+  "check": "chk-ai-impact-assessment",
+  "answer": "no",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "The impact assessment for both AI systems, dated 2026-12-28, by the maintainer (the only person in the organization): purpose and value, context, requirements, benefits and the cost of errors, limits of intended use, impacts on adopters and auditors, and how they are engaged (the public repository, advisories and the CHANGELOG) for as long as the agents are used. Repeated when an agent changes substantially and yearly.",
+      "location": "evidence/ai-impact-assessment.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "scope_note": "No: the agents were in use before this written assessment; the check asks for one made before use. What is met: the assessment now exists and is repeated on substantial change and yearly. The plan is to record a deviation for the past, and to assess any new AI system before it is used.",
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

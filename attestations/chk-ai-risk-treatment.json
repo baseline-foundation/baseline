@@ -1,0 +1,17 @@
+{
+  "check": "chk-ai-risk-treatment",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "The maintainer, as the Foundation's leadership, took the decision to use both agents. The AI risk tolerance is AI-USE.md section 7; the register ranks five risks against it, each with a treatment and a residual risk the maintainer accepts, with responses ready for the highest (a false pass). Risks the agents find are recorded in reviews and the event register.",
+      "location": "evidence/ai-impact-assessment.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

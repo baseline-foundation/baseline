@@ -1,0 +1,17 @@
+{
+  "check": "chk-configuration-plan",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "The configuration management plan, approved 2026-12-28: roles, what is under configuration management, how items move through the life cycle, and that the plan is itself protected by branch protection.",
+      "location": "evidence/configuration-plan.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

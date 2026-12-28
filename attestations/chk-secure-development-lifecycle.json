@@ -1,0 +1,17 @@
+{
+  "check": "chk-secure-development-lifecycle",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "The development life cycle, with security at each stage (requirements, design, build, test, review, release) and the maintainer named as the security role. Every change that alters the system is a pull request, so its security consideration is recorded there and in the CHANGELOG.",
+      "location": "evidence/security-architecture.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

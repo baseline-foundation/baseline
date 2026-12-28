@@ -1,0 +1,28 @@
+{
+  "check": "chk-external-connections",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "Every external connection is listed, each through its provider's managed interface and protected in transit: the website (HTTPS only, plain HTTP redirected, TLS 1.2 or higher, HSTS), the deploy (FTPS to a folder-limited account), repository administration (GitHub over HTTPS), hosting administration (cPanel over HTTPS), DNS at the registrar, and mail to the two addresses. The one exception, mail between servers that uses TLS only when the sender offers it, is documented with the safer channel to use instead.",
+      "location": "DEPLOY.md, \"External connections (BL-SC-09)\"",
+      "collected_on": "2026-12-28"
+    },
+    {
+      "description": "The Foundation runs no routing protocols and exchanges no control-plane traffic; no VPN or remote device tunnels into the system, so split tunnelling cannot occur; no traffic is required to pass through a proxy. The list is reviewed at each yearly policy review and when a connection changes.",
+      "location": "DEPLOY.md",
+      "collected_on": "2026-12-28"
+    },
+    {
+      "description": "The TLS minimum and the security headers are tested daily from a GitHub runner by the live site check.",
+      "location": ".github/workflows/site-check.yml",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "scope_note": "The redirect from plain HTTP is in .htaccess from 0.27.0 and was tested on a local Apache; it takes effect on the live site when 0.27.0 deploys, and the daily site check confirms it from then.",
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

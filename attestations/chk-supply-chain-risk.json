@@ -1,0 +1,17 @@
+{
+  "check": "chk-supply-chain-risk",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "The supply-chain risk plan, approved 2026-12-28: each supplier, what it provides, how it is assessed before use and yearly, and how it would notify a compromise. Security requirements are the providers' standard terms, which the Foundation accepts; a material change triggers reassessment. The only outsourced development, the AI agents', is directed and reviewed by the maintainer.",
+      "location": "evidence/supply-chain-plan.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

@@ -1,0 +1,18 @@
+{
+  "check": "chk-ai-policy-reviewed",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "AI-USE.md version 1.3, approved 2026-12-28: reviewed every 12 months and sooner when the AI used, the law on it, or the Foundation's use of it changes (header and section 10); the risk tolerance and four responsible-use objectives (section 7); the legal and contractual requirements on AI, with the finding that no AI-specific law applies today (section 8); and the process for retiring an AI system (section 9). The trustworthiness characteristics it builds in: human decision on every result, traceability to checked evidence, independent review, and labelling of unreviewed AI drafts. It is the fourth version: 1.0 (2026-12-11), 1.1 (2026-12-13), 1.2 (2026-12-24) and 1.3 (2026-12-28).",
+      "location": "AI-USE.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "scope_note": "Cites version 1.3. A material change to AI-USE.md makes this stale.",
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

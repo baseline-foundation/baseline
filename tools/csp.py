@@ -18,6 +18,7 @@ import os
 import re
 import subprocess  # nosec B404 - git ls-files, with a fixed argument list, to list the tracked pages
 import sys
+import urllib.error
 import urllib.request
 
 HOME = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -97,11 +98,26 @@ def live(base):
             sent = got.get_all(name) or []
             if sent != [value]:
                 problems.append(f"{url}: {name} is sent as {sent!r}, expected exactly {value!r} once")
+    # Plain HTTP must be sent to HTTPS, not served.
+    plain = "http://" + base[len("https://"):].rstrip("/") + "/"
+
+    class NoFollow(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self, *a, **k):
+            return None
+    try:
+        urllib.request.build_opener(NoFollow).open(plain, timeout=20)  # nosec B310 - fixed http:// address of the site, to see that it redirects
+        problems.append(f"{plain}: served over plain HTTP instead of redirecting to HTTPS")
+    except urllib.error.HTTPError as exc:
+        loc = exc.headers.get("Location", "")
+        if exc.code not in (301, 308) or not loc.startswith("https://"):
+            problems.append(f"{plain}: answered {exc.code} {loc!r}, expected a permanent redirect to https://")
+    except Exception as exc:  # noqa: BLE001
+        problems.append(f"{plain}: could not be fetched ({exc})")
     for p_ in problems:
         print("FAIL: " + p_)
     if problems:
         return 1
-    print(f"ok: {checked} live page(s) send all {len(want)} security headers exactly as .htaccess sets them")
+    print(f"ok: {checked} live page(s) send all {len(want)} security headers exactly as .htaccess sets them, and plain HTTP redirects to HTTPS")
     return 0
 
 

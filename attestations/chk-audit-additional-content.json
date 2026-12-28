@@ -1,0 +1,17 @@
+{
+  "check": "chk-audit-additional-content",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "The additional content required beyond the basic record is defined: the person or named agent behind every privileged action. With no shared accounts and agents acting through their own identities, every record names who acted.",
+      "location": "evidence/audit-records.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

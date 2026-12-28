@@ -55,8 +55,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-28T13:09:53Z",
-     "endTimeUtc": "2026-12-28T13:09:56Z"
+     "startTimeUtc": "2026-12-28T18:45:48Z",
+     "endTimeUtc": "2026-12-28T18:45:50Z"
     }
    ],
    "results": [
@@ -740,7 +740,7 @@
          "uri": "tools/baseline_dashboard.py"
         },
         "region": {
-         "startLine": 167
+         "startLine": 189
         }
        }
       }
@@ -1436,7 +1436,7 @@
          "uri": "tools/csp.py"
         },
         "region": {
-         "startLine": 30
+         "startLine": 31
         }
        }
       }
@@ -1465,7 +1465,7 @@
          "uri": "tools/csp.py"
         },
         "region": {
-         "startLine": 30
+         "startLine": 31
         }
        }
       }
@@ -1494,7 +1494,7 @@
          "uri": "tools/csp.py"
         },
         "region": {
-         "startLine": 91
+         "startLine": 92
         }
        }
       }
@@ -1710,6 +1710,93 @@
        "kind": "external",
        "status": "accepted",
        "justification": "The fetch function checks that the address's scheme is https before calling urlopen (added 2026-12-22 for this finding), so file:// and custom schemes cannot be opened. Bandit flags every urlopen call and cannot see the guard."
+      }
+     ]
+    },
+    {
+     "ruleId": "B404",
+     "level": "note",
+     "message": {
+      "text": "Consider possible security implications associated with the subprocess module. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/nonpublic_scan.py"
+        },
+        "region": {
+         "startLine": 18
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "56afa39d3ae955425a04e7b43e2fb573"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Importing subprocess is the purpose of this tooling: it runs git, the check scripts and the analysers. Each call is reviewed under B603."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/nonpublic_scan.py"
+        },
+        "region": {
+         "startLine": 30
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "c04f199416cb7c8e3fc2d5dbeb3b7a30"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, gates 22 and 23 build scratch git fixtures and run the validator on them, and auditor_outputs.py lists the target's committed files with git ls-files) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/nonpublic_scan.py"
+        },
+        "region": {
+         "startLine": 30
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "9c5dca53ddd24fac90dbd04888b58bc4"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
       }
      ]
     },
@@ -7602,7 +7689,7 @@
     }
    ],
    "properties": {
-    "configDigest": "9a8ec808e4ab58b92b719e3bac172c2af3297f2afacf95950d21d4f4f62f57cc"
+    "configDigest": "8d90a2c0f21efdd10a91ad0045df40735412eab0d7a766e6e38fa1b0e65c978a"
    }
   },
   {
@@ -7626,8 +7713,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-28T13:09:56Z",
-     "endTimeUtc": "2026-12-28T13:09:58Z"
+     "startTimeUtc": "2026-12-28T18:45:50Z",
+     "endTimeUtc": "2026-12-28T18:45:51Z"
     }
    ],
    "results": [
@@ -7749,7 +7836,7 @@
     }
    ],
    "properties": {
-    "configDigest": "9a8ec808e4ab58b92b719e3bac172c2af3297f2afacf95950d21d4f4f62f57cc"
+    "configDigest": "8d90a2c0f21efdd10a91ad0045df40735412eab0d7a766e6e38fa1b0e65c978a"
    }
   }
  ]

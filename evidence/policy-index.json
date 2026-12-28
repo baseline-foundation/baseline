@@ -1,13 +1,138 @@
 {
   "$comment": "The Baseline Foundation's policy index (BL-PL-02), read by chk-policy-coverage. One entry per SP 800-53 control family: the committed documents that are its policy and procedures, when the maintainer approved them, or why the family does not apply. A family missing here has no policy yet; the check lists it, and the finding is the list of policies still to write.",
-  "reviewed_at": "2026-12-24T16:26:00Z",
+  "reviewed_at": "2026-12-28T16:32:00Z",
   "review_months": 12,
   "families": {
+    "AC": {
+      "documents": [
+        "evidence/access-policy.md"
+      ],
+      "approved_on": "2026-12-28",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
+    },
+    "AT": {
+      "documents": [
+        "evidence/training-records.md"
+      ],
+      "approved_on": "2026-12-28",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
+    },
+    "AU": {
+      "documents": [
+        "evidence/audit-records.md"
+      ],
+      "approved_on": "2026-12-28",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
+    },
+    "CA": {
+      "documents": [
+        "evidence/authorization-to-operate.md"
+      ],
+      "approved_on": "2026-12-28",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
+    },
+    "CM": {
+      "documents": [
+        "evidence/configuration-plan.md"
+      ],
+      "approved_on": "2026-12-28",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
+    },
+    "CP": {
+      "documents": [
+        "evidence/contingency-plan.md"
+      ],
+      "approved_on": "2026-12-28",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
+    },
+    "IA": {
+      "documents": [
+        "evidence/access-policy.md"
+      ],
+      "approved_on": "2026-12-28",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
+    },
     "IR": {
       "documents": [
         "SECURITY.md"
       ],
-      "approved_on": "2026-12-24",
+      "approved_on": "2026-12-28",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
+    },
+    "MA": {
+      "documents": [
+        "evidence/maintenance.md"
+      ],
+      "approved_on": "2026-12-28",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
+    },
+    "MP": {
+      "documents": [
+        "evidence/retention-schedule.md",
+        "evidence/device-rules.md"
+      ],
+      "approved_on": "2026-12-28",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
+    },
+    "PE": {
+      "not_applicable": "No premises: the site is hosted by a provider and the repository by GitHub, and the Foundation has no office, server room or equipment of its own."
+    },
+    "PL": {
+      "documents": [
+        "baseline-scope.json"
+      ],
+      "approved_on": "2026-12-28",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
+    },
+    "PS": {
+      "documents": [
+        "SECURITY.md"
+      ],
+      "approved_on": "2026-12-28",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
+    },
+    "RA": {
+      "documents": [
+        "SECURITY.md",
+        "evidence/supply-chain-plan.md"
+      ],
+      "approved_on": "2026-12-28",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"
@@ -16,25 +141,45 @@
     "SA": {
       "documents": [
         "CONTRIBUTING.md",
-        "AI-USE.md"
+        "AI-USE.md",
+        "evidence/security-architecture.md"
       ],
-      "approved_on": "2026-12-24",
+      "approved_on": "2026-12-28",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"
       }
     },
-    "MA": {
-      "not_applicable": "No hardware or servers are maintained inside the boundary: the published site is static files on a hosting provider's servers, which the provider maintains, and the tooling runs wherever it is checked out."
+    "SC": {
+      "documents": [
+        "evidence/security-architecture.md",
+        "DEPLOY.md"
+      ],
+      "approved_on": "2026-12-28",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
     },
-    "MP": {
-      "not_applicable": "Nothing inside the boundary is confidential: the repository and the site are public by design, so copies on contributors' machines or any other media hold nothing that needs media protection. Credentials are outside the boundary, in GitHub's and the host's stores."
+    "SI": {
+      "documents": [
+        "evidence/access-policy.md"
+      ],
+      "approved_on": "2026-12-28",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
     },
-    "PE": {
-      "not_applicable": "No premises: the site is hosted by a provider and the repository by GitHub, and the Foundation has no office, server room or equipment of its own."
-    },
-    "PS": {
-      "not_applicable": "One person, the maintainer, holds every role; there are no staff or contractors to screen, transfer or remove, and any AI agent works only through access the maintainer grants (AI-USE.md)."
+    "SR": {
+      "documents": [
+        "evidence/supply-chain-plan.md"
+      ],
+      "approved_on": "2026-12-28",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
     }
   }
 }

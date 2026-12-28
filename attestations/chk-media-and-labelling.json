@@ -1,0 +1,17 @@
+{
+  "check": "chk-media-and-labelling",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "Removable media are never used for Foundation files. The Foundation's information is public unless it is in a private GitHub advisory or the security mailbox, which those systems mark as private, so no other labels are needed. Anyone who leaves returns devices and media and loses access; there is no one else today.",
+      "location": "evidence/device-rules.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}
