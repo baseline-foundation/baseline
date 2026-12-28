@@ -62,6 +62,8 @@ a{color:#000}.anchor{display:none}h2{break-after:avoid}pre,table{break-inside:av
 </li><li>
 <strong><code>tools/settings_sheet.py</code></strong> writes the security settings questionnaire as a spreadsheet of every setting, with whether it applies. It then turns the filled-in answers into <code>evidence/security-settings.json</code>, holding only what the person answered, with where each setting is set and who checked it. Self-test step 29.
 </li><li>
+<strong>The first fallback rehearsal found a real gap.</strong> Publishing the site to GitHub Pages served 371 of 374 files identically, but <code>actions/upload-pages-artifact</code> leaves out hidden files, so <code>/.well-known/baseline.json</code> would have been missing from the alternate site. The workflow now packs the bundle itself, hidden files included. The run is recorded in <code>evidence/fallback-rehearsal-2026-12-28.md</code>, and the rehearsal is run again once this is on main.
+</li><li>
 Gate 14 holds the adopter's four cases for BL-PS-01. A staff gap and a product-user gap both leave the control partly met, and the record names which check failed.
 </li></ul>
 <h2 id="0-27-0-2026-12-28">[0.27.0] — 2026-12-28<a class="anchor" href="#0-27-0-2026-12-28" aria-label="Link to this section">#</a></h2>
