@@ -134,9 +134,9 @@
       "status": "partial"
     },
     "BL-PL-04": {
-      "statement": "Not yet evidenced. The legal and contractual requirements on the Foundation's system (its licence terms, its providers' terms) are not yet recorded for chk-legal-requirements.",
+      "statement": "Implemented. evidence/legal-requirements.md records the legal, statutory, regulatory and contractual requirements on the system, how each is met and who is responsible, and is reviewed yearly: the Foundation's licences, its providers' terms, privacy and breach notification law for reporters' personal information, and no customer contracts or sector regulation today (chk-legal-requirements).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-MP-01": {
       "statement": "Not yet evidenced. The repository keeps its full history, and the site holds no personal data. A retention schedule and deletion procedure, including when vulnerability reports kept confidential are disposed of, are not yet written for chk-records-retention and chk-information-deleted.",
