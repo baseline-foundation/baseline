@@ -1,22 +1,29 @@
 {
   "check": "chk-remediation-sla",
-  "answer": "no",
+  "answer": "yes",
   "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
   "attester_shown_as": "role",
   "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-  "attested_on": "2026-12-11",
+  "attested_on": "2026-12-28",
   "evidence": [
     {
-      "description": "Three Dependabot pull requests opened and merged the same day, 2026-12-11, closing a Node 20 deprecation across three actions.",
-      "location": "github.com/baseline-foundation/baseline/pulls?q=is:pr+is:merged",
-      "collected_on": "2026-12-11"
+      "description": "The access policy sets fix times by severity: a false pass at once, critical or high within 30 days, others within 90 days.",
+      "location": "evidence/access-policy.md",
+      "collected_on": "2026-12-28"
     },
     {
-      "description": "Nine defects reported from the first external run were fixed and released as 0.4.0 the same day.",
-      "location": "CHANGELOG.md",
-      "collected_on": "2026-12-11"
+      "description": "The Foundation's record lists 36 open findings, each with a severity (12 high, 24 moderate) and a due date 30 or 90 days from when it was first opened; none is past due, and the earliest falls due 2027-01-25.",
+      "location": "registry/blr-baseline-foundation/artifact.json (findings)",
+      "collected_on": "2026-12-28"
+    },
+    {
+      "description": "Defects found in the 0.27.0 review, including false claims, were fixed before that release merged.",
+      "location": "CHANGELOG.md [0.27.0]",
+      "collected_on": "2026-12-28"
     }
   ],
-  "scope_note": "Answered 'no' although remediation has in practice been immediate. The control asks whether severities are assigned and whether findings are closed within a DEFINED window, and no window is written down anywhere. Fast is not the same as governed: a project that fixes things quickly because the maintainer happens to be attentive has no control, it has a habit. Defining the window is on the remediation list.",
-  "expires": "2027-06-30"
+  "scope_note": "Answered yes because severities are assigned and no deadline has been missed, so no exception was needed. But no deadline has yet come due, so this has not been tested against a real deadline. It expires on 2027-02-01, after the first deadlines fall due on 2027-01-25, and must be answered again then from what actually happened.",
+  "expires": "2027-02-01",
+  "attester_kind": "human",
+  "supersedes": "attestations/superseded/chk-remediation-sla.2026-12-11.json"
 }
