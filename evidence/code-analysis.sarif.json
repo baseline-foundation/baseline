@@ -55,8 +55,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-28T00:02:39Z",
-     "endTimeUtc": "2026-12-28T00:02:42Z"
+     "startTimeUtc": "2026-12-28T00:03:34Z",
+     "endTimeUtc": "2026-12-28T00:03:36Z"
     }
    ],
    "results": [
@@ -747,7 +747,14 @@
      ],
      "partialFingerprints": {
       "baselineLineText/v1": "126987ac3cf7e6bbbdb153257c0ca0c1"
-     }
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "A false positive: Bandit reads the HTML page's text (it holds the words 'select' and 'from') as a SQL query. The tool builds an HTML page; there is no database and no SQL anywhere in it."
+      }
+     ]
     },
     {
      "ruleId": "B104",
@@ -7566,7 +7573,7 @@
     }
    ],
    "properties": {
-    "configDigest": "5bca37736cb3eafee02fd2d8f47e1d82851ec157f28895b1ded4c44d11d9137f"
+    "configDigest": "24f812cadbc39bc1a1098adfa3f7c7994e0a2b879c06bad86dac683d96270f42"
    }
   },
   {
@@ -7590,8 +7597,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-28T00:02:42Z",
-     "endTimeUtc": "2026-12-28T00:02:43Z"
+     "startTimeUtc": "2026-12-28T00:03:37Z",
+     "endTimeUtc": "2026-12-28T00:03:38Z"
     }
    ],
    "results": [
@@ -7713,7 +7720,7 @@
     }
    ],
    "properties": {
-    "configDigest": "5bca37736cb3eafee02fd2d8f47e1d82851ec157f28895b1ded4c44d11d9137f"
+    "configDigest": "24f812cadbc39bc1a1098adfa3f7c7994e0a2b879c06bad86dac683d96270f42"
    }
   }
  ]

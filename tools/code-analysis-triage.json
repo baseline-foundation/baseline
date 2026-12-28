@@ -102,6 +102,13 @@
       "path": "tools/selftest_auditor.py",
       "justification": "Gate 22 parses only the workbook parts that auditor_outputs.py has just written in a scratch folder (see B405 for this file). Nothing from outside the self-test is parsed.",
       "count": 2
+    },
+    {
+      "tool": "Bandit",
+      "rule": "B608",
+      "path": "tools/baseline_dashboard.py",
+      "count": 1,
+      "justification": "A false positive: Bandit reads the HTML page's text (it holds the words 'select' and 'from') as a SQL query. The tool builds an HTML page; there is no database and no SQL anywhere in it."
     }
   ]
 }
