@@ -1,6 +1,6 @@
 # Devices and media — the Baseline Foundation's system
 
-DRAFT for the maintainer's approval · Reviewed every 12 months (BL-MP-02)
+Approved 2026-12-28 by the Maintainer · Reviewed every 12 months (BL-MP-02)
 
 The Foundation's work is done on the maintainer's own Mac and phone.
 

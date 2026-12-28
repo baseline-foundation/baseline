@@ -1,6 +1,6 @@
 # AI impact and risk assessment — the Baseline Foundation's AI systems
 
-DRAFT for the maintainer's approval · Assessed 2026-12-28 · Repeated when an AI system changes substantially, and yearly (BL-AI-12)
+Approved 2026-12-28 by the Maintainer · Assessed 2026-12-28 · Repeated when an AI system changes substantially, and yearly (BL-AI-12)
 
 Covers the two AI systems in `ai-inventory.json`: the development agent and the review agent.
 

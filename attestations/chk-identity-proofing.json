@@ -1,0 +1,18 @@
+{
+  "check": "chk-identity-proofing",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "Before anyone is given an account, their identity is checked against a government ID over a video call and resolved to one person, and the evidence checked is recorded in the access review. The founder's identity was established when the founder created the organization.",
+      "location": "evidence/access-policy.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "scope_note": "No one has been added since the founder; the rule applies to the first.",
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

@@ -1,6 +1,6 @@
 # Access, identity and system integrity — the Baseline Foundation's system
 
-DRAFT for the maintainer's approval · Reviewed every 12 months (policy for the AC, IA and SI families)
+Approved 2026-12-28 by the Maintainer · Reviewed every 12 months (policy for the AC, IA and SI families)
 
 ## Accounts and access (AC)
 

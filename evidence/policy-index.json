@@ -3,6 +3,16 @@
   "reviewed_at": "2026-12-28T16:32:00Z",
   "review_months": 12,
   "families": {
+    "AC": {
+      "documents": [
+        "evidence/access-policy.md"
+      ],
+      "approved_on": "2026-12-28",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
+    },
     "AT": {
       "documents": [
         "evidence/training-records.md"
@@ -46,6 +56,16 @@
     "CP": {
       "documents": [
         "evidence/contingency-plan.md"
+      ],
+      "approved_on": "2026-12-28",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
+    },
+    "IA": {
+      "documents": [
+        "evidence/access-policy.md"
       ],
       "approved_on": "2026-12-28",
       "approved_by": {
@@ -132,6 +152,16 @@
       "documents": [
         "evidence/security-architecture.md",
         "DEPLOY.md"
+      ],
+      "approved_on": "2026-12-28",
+      "approved_by": {
+        "kind": "human",
+        "role": "maintainer"
+      }
+    },
+    "SI": {
+      "documents": [
+        "evidence/access-policy.md"
       ],
       "approved_on": "2026-12-28",
       "approved_by": {

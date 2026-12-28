@@ -1,0 +1,17 @@
+{
+  "check": "chk-wireless-and-device-encryption",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "Wireless access at home is authenticated and encrypted (WPA2 or WPA3 with a password). Wireless that is not used, such as Bluetooth sharing, is turned off. The Mac uses FileVault and the phone its built-in encryption. The lock screen hides what was shown.",
+      "location": "evidence/device-rules.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

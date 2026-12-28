@@ -69,9 +69,9 @@
       "status": "planned"
     },
     "BL-AI-12": {
-      "statement": "Not yet evidenced. AI-USE.md sets out how the agent is used and what it may not do: it decides no result, is told no password and merges nothing. The maintainer decided to use it. But no written impact assessment, AI risk register or record of the oversight roles exists yet for chk-ai-impact-assessment, chk-ai-risk-treatment and chk-ai-oversight-roles.",
+      "statement": "Implemented. evidence/ai-impact-assessment.md assesses both AI systems' purpose, context, benefits, cost of errors and impacts on the people who rely on the Foundation, records the maintainer's decision to use them, ranks their risks against AI-USE.md's tolerance with a treatment and accepted residual risk for each, and defines who oversees, overrides and stops them (chk-ai-impact-assessment, chk-ai-risk-treatment, chk-ai-oversight-roles).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-AI-13": {
       "statement": "Not yet evidenced. The Foundation develops no AI system of its own; it uses a third-party agent. How the agent's work is specified and checked (branches, reviews by a separate agent, the self-test, the maintainer's merge) is in AI-USE.md and CONTRIBUTING.md. Whether chk-ai-development-process applies, and how the agent is switched off (removing the GitHub access the maintainer grants it) for chk-ai-deactivation, are not yet recorded.",
@@ -114,9 +114,9 @@
       "status": "planned"
     },
     "BL-MP-02": {
-      "statement": "Not yet evidenced. The system's information is public: a specification, tooling and a static site, held in the repository and the hosting account. The devices the maintainer uses to reach those accounts, and the rules for them, are not yet recorded for chk-endpoints-managed and chk-media-and-labelling.",
+      "statement": "Implemented. evidence/device-rules.md sets the rules for the maintainer's devices and how they are met: encryption, locking, automatic updates, controlled software, camera and microphone permissions, encrypted wireless, no removable media, and when labels are needed (chk-endpoints-managed, chk-media-and-labelling, chk-wireless-and-device-encryption).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-RA-02": {
       "statement": "Not yet evidenced. The system's published information is public, and the system is categorized low in the scope file. The one confidential commitment is SECURITY.md's promise to keep vulnerability reports private until a fix is published. Reports made as private GitHub security advisories are held in this repository; reports by email go to a mailbox outside this boundary. No written risk assessment or risk register exists yet for chk-risk-assessment, the classification is not yet recorded for chk-information-classified, and how the reports are identified and protected while they are kept is not yet recorded for chk-confidential-information-identified.",
@@ -159,9 +159,9 @@
       "status": "implemented"
     },
     "BL-AC-01": {
-      "statement": "The access list for the repository is one organization owner, the maintainer, and one installed GitHub App, Claude, through which Claude pushes working branches (AI-USE.md section 1). Reviewed on 2026-12-13, after the app was added; the review at the organization's creation on 2026-12-11 found the owner alone, with no outside collaborators or deploy keys. The published site can also be written by the FTP account the deploy uses, which is limited to the site's folder, and by the hosting account's holder, the maintainer; neither was part of this review, which covered GitHub only. No recurring review cadence is defined yet; the attestation expires 2027-06-30 to force the next one.",
+      "statement": "Implemented. evidence/access-policy.md sets how anyone is identity-proofed before an account (a government ID over video, out-of-band address confirmation, status recorded), how accounts are managed with GitHub's automation and logs, and when accounts are reviewed, removed or disabled; the founder is the only person with an account today, alongside the agents' and deploy identities (chk-identity-proofing, chk-account-management-automated, chk-identity-evidence).",
       "responsible_role": "maintainer",
-      "status": "partial"
+      "status": "implemented"
     },
     "BL-AC-02": {
       "statement": "Access is decided by GitHub organization membership and repository role, not by convention. The system itself makes no runtime authorization decision: it is a static site and a repository, with no authenticated users of its own. The finer points of least privilege the SP 800-53 enhancements ask for (privileged accounts limited and reviewed, a non-privileged account for everyday work, privileged functions logged) are not yet answered for chk-least-privilege-depth.",
