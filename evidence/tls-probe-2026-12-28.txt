@@ -1,0 +1,16 @@
+##[endgroup]
+ok   thebaselinefoundation.org: valid, issued by Let's Encrypt, expires 2027-03-23 (85 days)
+ok   www.thebaselinefoundation.org: valid, issued by Let's Encrypt, expires 2027-03-23 (85 days)
+##[group]Run bash tools/checks/tls_minimum_version.sh
+bash tools/checks/tls_minimum_version.sh
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+env:
+  BASELINE_HOME: /home/runner/work/baseline/baseline
+##[endgroup]
+ok: thebaselinefoundation.org refuses TLS 1.0 and 1.1 and completes TLS 1.2 or higher
+PASS: 1 endpoint(s) refuse TLS 1.0 and 1.1 and negotiate TLS 1.2 or higher
+##[group]Run python3 tools/csp.py --live https://thebaselinefoundation.org/
+python3 tools/csp.py --live https://thebaselinefoundation.org/
+shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+##[endgroup]
+ok: 6 live page(s) send all 6 security headers exactly as .htaccess sets them, and plain HTTP redirects to HTTPS
