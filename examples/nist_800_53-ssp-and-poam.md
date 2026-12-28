@@ -2,7 +2,7 @@
 
 - **Requirements:** NIST SP 800-53 Rev. 5, the moderate baseline's controls and their enhancements.
 - **System and boundary:** acme-api. The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics.
-- **Record:** 2026-12-28, commit d886d63565b8, run and reported by the organization itself.
+- **Record:** 2026-12-28, commit 86ffe0ba47a6, run and reported by the organization itself.
 - **What this is:** a summary of the system security plan's control implementation and a plan of action and milestones, as workbook tables. The OSCAL system security plan, assessment results and POA&M from the same record (--oscal-dir) are the machine-readable versions. An authorization to operate is the authorizing official's decision, which no record makes. It is generated from the record, so it cannot disagree with it, and it is a draft for the organization to adopt, not an assessment or an authorization. The mappings are Baseline's proposals.
 
 287 requirements: 261 apply, 17 do not, 9 wait on a decision.
