@@ -3,6 +3,23 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.26.0] — 2026-12-28
+
+**A dashboard, security headers, and the Foundation's AI inventory.** Validator 0.20.0, Protocol 0.5.2 and crosswalk 0.11.0 are unchanged.
+
+- **`tools/baseline_dashboard.py`** writes one HTML page from a record:
+  - how many of the requirements that apply are evidenced as met, waiting on a person's answer or held back by a failing control, for each standard and in all, as colored bars;
+  - each control's status, failing first, with a status filter.
+
+  The page loads nothing from anywhere and the tool makes no network call, so it can stay wherever the record is kept. Its percentage is the share evidenced as met, not a compliance score. An example is at `examples/example-dashboard.html`. Self-test step 27 checks that the example is reproducible and self-contained.
+- **Security headers for the site.** `tools/csp.py` writes them into `.htaccess`:
+  - a Content Security Policy that lets a page run only this site's scripts and the inline scripts the pages ship, each named by its SHA-256 hash;
+  - HSTS for a year;
+  - nosniff, a strict referrer policy, no framing, and no camera, microphone, location or payment access.
+
+  They sit inside `<IfModule mod_headers.c>`, so a host without that module serves the site as before. Self-test step 26 fails when a page's inline script changes until the headers are written again. Every page was loaded under the policy with no violation.
+- **The Foundation's AI inventory.** `ai-inventory.json` names the development agent and the review agent, with their purpose, owner, data and autonomy. BL-AI-01's statement is updated to match, as a draft for the maintainer's approval.
+
 ## [0.25.0] — 2026-12-27
 
 **Results that were hidden or faked are fixed.** Validator 0.20.0, discovery 0.2.0. Protocol 0.5.2 and crosswalk 0.11.0 are unchanged. Every item comes from the independent review of 0.24.0. Each was reproduced before it was fixed, and a second review of the fixes found more, which are fixed here too.

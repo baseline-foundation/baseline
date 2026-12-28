@@ -191,6 +191,9 @@ python3 baseline/tools/validate_oscal.py oscal/</code></pre>
 <p>Moving to a declarative tool later turns these back into tests, with no change on Baseline's side.</p>
 <h2 id="5-close-gaps-then-re-run-don-t-re-audit">5. Close gaps, then re-run — don't re-audit<a class="anchor" href="#5-close-gaps-then-re-run-don-t-re-audit" aria-label="Link to this section">#</a></h2>
 <p>Each <code>fail</code> is tied to one control and one piece of evidence. Fix it, re-run, and the same trail updates in minutes. There is no assessment cycle to restart.</p>
+<p>To see where you stand at a glance, write a dashboard page from the record:</p>
+<pre><code>python3 baseline/tools/baseline_dashboard.py artifact.json baseline-dashboard.html</code></pre>
+<p>It shows how many of the requirements that apply are evidenced as met, waiting on a person's answer or held back by a failing control, for each standard and in all, and each control's status. It is one HTML file that loads nothing from anywhere and makes no network call, so it can stay wherever the record is kept. It holds only statuses, counts and control titles. Its percentage is the share evidenced as met, not a compliance score. An example is at <a href="/examples/example-dashboard.html"><code>examples/example-dashboard.html</code></a>.</p>
 <h2 id="6-wire-it-into-ci">6. Wire it into CI<a class="anchor" href="#6-wire-it-into-ci" aria-label="Link to this section">#</a></h2>
 <pre><code># .github/workflows/baseline.yml
 name: baseline

@@ -780,6 +780,25 @@ python3 tools/coverage_page.py --check || fail=1
 step "25. the readable pages say what their Markdown says, and no document can inject markup"
 python3 tools/selftest_docs.py || fail=1
 
+step "26. the site's security headers allow exactly the inline scripts the pages ship"
+python3 tools/csp.py --check || fail=1
+# A changed inline script must fail the check until tools/csp.py runs again.
+csp_tmp=$(mktemp -d)
+cp .htaccess "$csp_tmp/htaccess" && cp index.html "$csp_tmp/index.html"
+sed -i 's#</script>#/* changed */</script>#' index.html
+if python3 tools/csp.py --check >/dev/null; then echo "  FAIL a changed inline script still passes the header check"; fail=1
+else echo "  ok   a changed inline script fails the header check until the headers are written again"; fi
+cp "$csp_tmp/index.html" index.html && cp "$csp_tmp/htaccess" .htaccess && rm -rf "$csp_tmp"
+
+step "27. the dashboard page is reproducible from its record, and makes no network call"
+dash_tmp=$(mktemp -d)
+python3 tools/baseline_dashboard.py examples/example-artifact.json "$dash_tmp/d.html" >/dev/null || fail=1
+if cmp -s "$dash_tmp/d.html" examples/example-dashboard.html; then echo "  ok   examples/example-dashboard.html is what the tool writes from the example record"
+else echo "  FAIL examples/example-dashboard.html differs from what the tool writes; run it again"; fail=1; fi
+if grep -Eq 'https?://|<link |src=' "$dash_tmp/d.html"; then echo "  FAIL the dashboard page loads or links something from elsewhere"; fail=1
+else echo "  ok   the dashboard page loads nothing from anywhere"; fi
+rm -rf "$dash_tmp"
+
 rm -rf "$tmp"
 printf "\n%s\n" "$([ "$fail" -eq 0 ] && echo 'SELF-TEST PASSED' || echo 'SELF-TEST FAILED')"
 exit "$fail"

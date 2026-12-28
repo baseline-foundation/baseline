@@ -76,6 +76,8 @@ REACHABLE = [
     ("examples/nist_800_171-ssp-and-poam.html", "text/html"),
     ("examples/nist_ai_rmf-profile.md", "text/plain"),
     ("examples/nist_ai_rmf-profile.html", "text/html"),
+    ("examples/example-dashboard.html", "text/html"),
+    ("ai-inventory.json", "application/json"),
     ("examples/management-system.example.json", "application/json"),
     ("templates/management-system/README.md", "text/plain"),
     ("checks/", "text/html"),
