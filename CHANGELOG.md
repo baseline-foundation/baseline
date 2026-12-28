@@ -3,6 +3,19 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.27.0] — 2026-12-28
+
+**The Foundation's own record: 13 more controls evidenced.** Validator 0.21.0, Protocol 0.5.2 and crosswalk 0.11.0 are unchanged. The maintainer reviewed and approved each document below and gave each answer; the AI agent drafted them (AI-USE.md section 4).
+
+- **Policies.** AI-USE.md 1.3 adds the risk tolerance and responsible-use objectives, the legal requirements on AI and how an AI system is retired, and uses "the maintainer" throughout. SECURITY.md gains "Who may have access, and what is expected of them": role risk, screening, who may do maintenance, duties and sanctions.
+- **New records in `evidence/`:** the authorization to operate, the legal and contractual register, the contingency plan, the supply-chain risk plan, the retention schedule, the configuration management plan and the training records. DEPLOY.md lists every external connection.
+- **The AI inventory** records each agent's models, services, tooling and computing resources.
+- **Plain HTTP now redirects to HTTPS** (`.htaccess`, tested on a local Apache), and the daily live site check confirms it.
+- **`tools/nonpublic_scan.py`** searches every tracked file and file name for words held in a repository secret, which it never prints, on every pull request. Self-test step 27.
+- **Answers recorded:** BL-RA-01, AI-01, AI-09, AI-15, PS-02, SC-09, PL-04, CA-03, CP-02, SR-02, MP-01, CM-01 and AT-01 are now evidenced; the acceptable-use and policy approvals are renewed for the changed policies, with the earlier ones kept under `attestations/superseded/`.
+
+The Foundation's record moves from 6 to 19 passing controls, and from 18 to 117 of the 551 requirements that apply evidenced as met.
+
 ## [0.26.0] — 2026-12-28
 
 **A dashboard, security headers, the Foundation's AI inventory, and two checks that answered wrongly.** Validator 0.21.0. Protocol 0.5.2 and crosswalk 0.11.0 are unchanged.

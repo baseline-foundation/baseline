@@ -2,7 +2,7 @@
   "$comment": "Machine-readable entry point for the Baseline methodology. Stable path; fetch this first.",
   "organization": "Baseline Foundation",
   "site": "https://thebaselinefoundation.org",
-  "release": "0.26.0",
+  "release": "0.27.0",
   "protocol_version": "0.5.2",
   "crosswalk_version": "0.11.0",
   "crosswalk_status": "seed",
