@@ -9,11 +9,11 @@ Baseline Protocol 0.5.2 · crosswalk 0.11.0 (seed) · validator 0.21.0
 | Subject | acme-api |
 | Boundary | The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics. |
 | Repository | https://github.com/baseline-foundation/baseline.git |
-| Commit assessed | `deb28ddef2542778261d947be081ceb0b276fb3a` |
+| Commit assessed | `d886d63565b8b2d70ee533cf0a00de97fd04dc2e` |
 | Coverage | point-in-time as at 2026-12-28 |
 | Executed by | self-hosted |
 | Verification tier | attested |
-| Run | 2026-12-28T17:12:19+00:00 → 2026-12-28T17:12:28+00:00 |
+| Run | 2026-12-28T17:39:45+00:00 → 2026-12-28T17:39:53+00:00 |
 | Finding dates carried from | --no-previous: every finding opened today, any earlier dates discarded |
 
 **Independence.** Execution and reporting were controlled by the assessed organization. This record supports the Attested tier only and carries no independence claim.
@@ -37,27 +37,27 @@ The checks also do not search binary, empty or untracked files, submodules or hi
 
 | Result | Controls |
 |---|---|
-| Exception | 30 |
-| Partially satisfied | 2 |
+| Exception | 31 |
+| Partially satisfied | 8 |
 | Undetermined (not tested) | 5 |
 | Awaiting attestation | 20 |
 | Not applicable | 1 |
-| Satisfied | 26 |
+| Satisfied | 19 |
 | **Total** | **84** |
 
-**32 exception(s)** are listed in §5 with remediation dates.
+**39 exception(s)** are listed in §5 with remediation dates.
 
 ### 2.1 Coverage by framework
 
 | Framework | References touched | Satisfied | Exceptions | Not tested | Not applicable |
 |---|---|---|---|---|---|
 | HIPAA Security Rule, 45 CFR Part 164 Subpart C | 65 | 0 | 0 | 0 | 65 |
-| ISO/IEC 27001:2022 Annex A | 93 | 26 | 33 | 23 | 11 |
-| ISO/IEC 42001:2023 Annex A (AI management) | 38 | 21 | 6 | 11 | 0 |
-| NIST SP 800-171 Rev. 3 | 97 | 28 | 44 | 20 | 5 |
-| NIST SP 800-53 Rev. 5 | 290 | 100 | 115 | 53 | 22 |
-| NIST AI Risk Management Framework 1.0 | 72 | 40 | 3 | 29 | 0 |
-| AICPA Trust Services Criteria (SOC 2) | 61 | 8 | 11 | 39 | 3 |
+| ISO/IEC 27001:2022 Annex A | 93 | 19 | 42 | 22 | 10 |
+| ISO/IEC 42001:2023 Annex A (AI management) | 38 | 14 | 13 | 11 | 0 |
+| NIST SP 800-171 Rev. 3 | 97 | 21 | 51 | 20 | 5 |
+| NIST SP 800-53 Rev. 5 | 290 | 55 | 161 | 52 | 22 |
+| NIST AI Risk Management Framework 1.0 | 72 | 13 | 30 | 29 | 0 |
+| AICPA Trust Services Criteria (SOC 2) | 61 | 6 | 15 | 37 | 3 |
 
 > Coverage is not compliance. These counts describe the control references this assessment reached, not an opinion on the framework as a whole.
 
@@ -67,7 +67,7 @@ Baseline control identifiers. Each framework's own numbering follows in §4.
 
 | Control | Implementation | Result | Method | Evidence |
 |---|---|---|---|---|
-| **BL-AC-01** — Account lifecycle is managed and evidenced | — not stated | Satisfied | Examine / Interview | E-002, E-094, E-080, E-003, E-079 |
+| **BL-AC-01** — Account lifecycle is managed and evidenced | — not stated | Partially satisfied | Examine / Interview | E-002, E-094, E-080, E-003, E-079 |
 | **BL-AC-02** — Access is enforced by policy, not convention | — not stated | Awaiting attestation | Examine / Interview / Examine / Interview (test not executable) | E-035, E-036, E-096 |
 | **BL-IA-01** — Multi-factor authentication for privileged and remote access | implemented | Exception | Examine / Interview / Examine / Interview (test not executable) | E-106, E-107, E-131, E-118, E-071, E-111 |
 | **BL-IA-02** — Secrets are not stored in source | implemented | Satisfied | Test | E-110, E-017 |
@@ -75,7 +75,7 @@ Baseline control identifiers. Each framework's own numbering follows in §4.
 | **BL-AU-02** — Logs are reviewed and anomalies are actioned | — not stated | Exception | Examine / Interview | E-099, E-032, E-109 |
 | **BL-CA-01** — Automated security controls show they are still running | — not stated | Awaiting attestation | Examine / Interview / Test | E-057, E-100, E-056 |
 | **BL-CA-02** — The system is assessed and open findings are tracked to closure | — not stated | Exception | Examine / Interview / Test | E-028, E-085 |
-| **BL-CM-01** — A baseline configuration exists and is version controlled | implemented | Satisfied | Examine / Interview / Test | E-077, E-053, E-042 |
+| **BL-CM-01** — A baseline configuration exists and is version controlled | implemented | Partially satisfied | Examine / Interview / Test | E-077, E-053, E-042 |
 | **BL-CM-02** — Changes are reviewed before they reach production | implemented | Exception | Examine / Interview / Examine / Interview (test not executable) | E-044, E-045, E-146, E-048, E-049 |
 | **BL-CM-03** — Least functionality — unused services and ports are off | — not stated | Undetermined (not tested) | Examine / Interview / Test | E-095, E-145 |
 | **BL-SC-01** — Data in transit is encrypted with current protocols | — not stated | Undetermined (not tested) | Examine / Interview / Test | E-154, E-058 |
@@ -94,7 +94,7 @@ Baseline control identifiers. Each framework's own numbering follows in §4.
 | **BL-AI-03** — AI credentials and service accounts are scoped and owned | — not stated | Satisfied | Test | E-017 |
 | **BL-AI-04** — Adversarial and red-team testing is performed and recorded | — not stated | Awaiting attestation | Examine / Interview | E-006 |
 | **BL-AI-05** — Guardrail decisions are logged and reviewable | — not stated | Undetermined (not tested) | Test | E-076 |
-| **BL-AI-06** — AI suppliers are classified and contracted | — not stated | Satisfied | Examine / Interview | E-022, E-023 |
+| **BL-AI-06** — AI suppliers are classified and contracted | — not stated | Partially satisfied | Examine / Interview | E-022, E-023 |
 | **BL-AI-07** — Unsanctioned AI use is detected | — not stated | Satisfied | Examine / Interview | E-143 |
 | **BL-AI-08** — AI incident scenarios have been exercised | — not stated | Awaiting attestation | Examine / Interview | E-015 |
 | **BL-AI-09** — AI acceptable use is governed and understood | — not stated | Satisfied | Examine / Interview | E-005, E-020 |
@@ -130,7 +130,7 @@ Baseline control identifiers. Each framework's own numbering follows in §4.
 | **BL-MP-02** — The devices and media that hold the system's information are controlled | — not stated | Satisfied | Examine / Interview | E-067, E-105, E-156 |
 | **BL-RA-02** — Risks to the system are assessed and treated, and its information is classified | — not stated | Awaiting attestation | Examine / Interview | E-133, E-086, E-052, E-149 |
 | **BL-SR-01** — Suppliers, cloud services and information exchanges are under agreement | — not stated | Awaiting attestation | Examine / Interview | E-148, E-050, E-088, E-073 |
-| **BL-CP-02** — A continuity plan keeps the system available through disruption, and it is tested | — not stated | Satisfied | Examine / Interview | E-055, E-054 |
+| **BL-CP-02** — A continuity plan keeps the system available through disruption, and it is tested | — not stated | Partially satisfied | Examine / Interview | E-055, E-054 |
 | **BL-PL-04** — The legal, regulatory and contractual requirements on the system are known | — not stated | Satisfied | Examine / Interview | E-097 |
 | **BL-PT-01** — Personal information is protected, and its use is limited | — not stated | Awaiting attestation | Examine / Interview | E-113, E-112 |
 | **BL-PI-01** — Processing is specified, and its inputs, processing, outputs and stored data are complete and accurate | — not stated | Awaiting attestation | Examine / Interview | E-125, E-124 |
@@ -140,15 +140,15 @@ Baseline control identifiers. Each framework's own numbering follows in §4.
 | **BL-MP-01** — Records are kept as long as required and information is deleted when it is not | — not stated | Satisfied | Examine / Interview | E-128, E-087 |
 | **BL-PS-02** — People are screened and bound to security, with sanctions for breaches | — not stated | Satisfied | Examine / Interview | E-114 |
 | **BL-PE-01** — The places that hold the system's equipment and information are physically protected | — not stated | Awaiting attestation | Examine / Interview | E-117, E-116, E-115 |
-| **BL-SR-02** — Supply-chain risk is managed, including for outsourced development | — not stated | Satisfied | Examine / Interview | E-150, E-004 |
+| **BL-SR-02** — Supply-chain risk is managed, including for outsourced development | — not stated | Partially satisfied | Examine / Interview | E-150, E-004 |
 | **BL-AI-11** — Concerns about AI systems can be raised, and outside parties are told what they must be | — not stated | Awaiting attestation | Examine / Interview | E-007, E-013 |
-| **BL-AI-12** — AI risks and impacts are assessed and treated, with human oversight defined | — not stated | Satisfied | Examine / Interview | E-014, E-021, E-019 |
+| **BL-AI-12** — AI risks and impacts are assessed and treated, with human oversight defined | — not stated | Partially satisfied | Examine / Interview | E-014, E-021, E-019 |
 | **BL-AI-13** — AI systems are developed responsibly to a specification, and can be switched off | — not stated | Awaiting attestation | Examine / Interview | E-010, E-009 |
 | **BL-AI-14** — AI system performance and trustworthiness are measured and monitored | — not stated | Awaiting attestation | Examine / Interview | E-011, E-012, E-018 |
 | **BL-AI-15** — Users and interested parties get the information they need about AI systems | — not stated | Satisfied | Examine / Interview | E-025 |
 | **BL-AC-08** — What is made public is checked for nonpublic information | — not stated | Awaiting attestation | Examine / Interview | E-127 |
 | **BL-AT-01** — People are trained for security, for their role, and for incidents and contingencies | — not stated | Satisfied | Examine / Interview | E-140, E-039 |
-| **BL-CA-03** — A senior official authorizes the system to operate | — not stated | Satisfied | Examine / Interview | E-037 |
+| **BL-CA-03** — A senior official authorizes the system to operate | — not stated | Exception | Examine / Interview | E-037 |
 | **BL-CM-05** — Where the system's information lives, and its components, are recorded | — not stated | Awaiting attestation | Examine / Interview | E-090, E-092 |
 | **BL-MA-01** — Maintenance of the system is controlled, timely and done by authorized people | — not stated | Satisfied | Examine / Interview | E-101, E-102 |
 
@@ -297,12 +297,12 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `A.5.13` | Satisfied | BL-MP-02 | E-067, E-105, E-156 |
 | `A.5.14` | Awaiting attestation | BL-SR-01 | E-050, E-073, E-088, E-148 |
 | `A.5.15` | Awaiting attestation | BL-AC-02 | E-035, E-036, E-096 |
-| `A.5.16` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `A.5.16` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
 | `A.5.17` | Satisfied | BL-AI-03, BL-IA-02 | E-017, E-110 |
-| `A.5.18` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
-| `A.5.19` | Awaiting attestation | BL-AI-06, BL-SR-01 | E-022, E-023, E-050, E-073, E-088, E-148 |
+| `A.5.18` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `A.5.19` | Partially satisfied | BL-AI-06, BL-SR-01 | E-022, E-023, E-050, E-073, E-088, E-148 |
 | `A.5.20` | Awaiting attestation | BL-SR-01 | E-050, E-073, E-088, E-148 |
-| `A.5.21` | Satisfied | BL-AI-06, BL-SR-02 | E-004, E-022, E-023, E-150 |
+| `A.5.21` | Partially satisfied | BL-AI-06, BL-SR-02 | E-004, E-022, E-023, E-150 |
 | `A.5.22` | Awaiting attestation | BL-SR-01 | E-050, E-073, E-088, E-148 |
 | `A.5.23` | Awaiting attestation | BL-SR-01 | E-050, E-073, E-088, E-148 |
 | `A.5.24` | Exception | BL-AI-08, BL-IR-01 | E-015, E-081, E-084, E-093 |
@@ -310,8 +310,8 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `A.5.26` | Exception | BL-AI-08, BL-IR-01, BL-IR-02 | E-015, E-069, E-070, E-081, E-084, E-093, E-136 |
 | `A.5.27` | Exception | BL-IR-01 | E-081, E-084, E-093 |
 | `A.5.28` | Partially satisfied | BL-IR-02 | E-069, E-070, E-136 |
-| `A.5.29` | Not applicable | BL-CP-01, BL-CP-02 | E-040, E-041, E-054, E-055, E-132 |
-| `A.5.30` | Satisfied | BL-CP-02 | E-054, E-055 |
+| `A.5.29` | Partially satisfied | BL-CP-01, BL-CP-02 | E-040, E-041, E-054, E-055, E-132 |
+| `A.5.30` | Partially satisfied | BL-CP-02 | E-054, E-055 |
 | `A.5.31` | Satisfied | BL-PL-04 | E-097 |
 | `A.5.32` | Exception | BL-CM-04 | E-038, E-139 |
 | `A.5.33` | Satisfied | BL-MP-01 | E-087, E-128 |
@@ -323,7 +323,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `A.6.2` | Satisfied | BL-PS-02 | E-114 |
 | `A.6.3` | Satisfied | BL-AI-09, BL-AT-01 | E-005, E-020, E-039, E-140 |
 | `A.6.4` | Satisfied | BL-PS-02 | E-114 |
-| `A.6.5` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `A.6.5` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
 | `A.6.6` | Awaiting attestation | BL-PS-01 | E-001, E-144 |
 | `A.6.7` | Exception | BL-AC-07 | E-130, E-139 |
 | `A.6.8` | Partially satisfied | BL-IR-02 | E-069, E-070, E-136 |
@@ -349,7 +349,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `A.8.6` | Exception | BL-SC-05 | E-046, E-139 |
 | `A.8.7` | Exception | BL-SI-02 | E-103, E-139 |
 | `A.8.8` | Exception | BL-AI-04, BL-RA-01, BL-SI-01 | E-006, E-062, E-075, E-129, E-153, E-155 |
-| `A.8.9` | Satisfied | BL-CM-01 | E-042, E-053, E-077 |
+| `A.8.9` | Partially satisfied | BL-CM-01 | E-042, E-053, E-077 |
 | `A.8.10` | Satisfied | BL-MP-01 | E-087, E-128 |
 | `A.8.11` | Exception | BL-SC-07 | E-059, E-139 |
 | `A.8.12` | Exception | BL-AI-10, BL-MP-02 | E-008, E-060, E-067, E-105, E-156 |
@@ -370,7 +370,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `A.8.27` | Satisfied | BL-SA-02 | E-134, E-135 |
 | `A.8.28` | Satisfied | BL-SA-01 | E-051 |
 | `A.8.29` | Exception | BL-AI-04, BL-CM-02, BL-SA-01 | E-006, E-044, E-045, E-048, E-049, E-051, E-146 |
-| `A.8.30` | Satisfied | BL-SR-02 | E-004, E-150 |
+| `A.8.30` | Partially satisfied | BL-SR-02 | E-004, E-150 |
 | `A.8.31` | Exception | BL-SC-08 | E-068, E-139 |
 | `A.8.32` | Exception | BL-AI-02, BL-CM-02 | E-044, E-045, E-048, E-049, E-108, E-126, E-146 |
 | `A.8.33` | Exception | BL-SC-07 | E-059, E-139 |
@@ -388,12 +388,12 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `A.4.2` | Satisfied | BL-AI-01 | E-016, E-024 |
 | `A.4.3` | Exception | BL-AI-10 | E-008, E-060 |
 | `A.4.4` | Satisfied | BL-AI-01 | E-016, E-024 |
-| `A.4.5` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `A.4.5` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
 | `A.4.6` | Satisfied | BL-AI-09 | E-005, E-020 |
-| `A.5.2` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `A.5.3` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `A.5.4` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `A.5.5` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `A.5.2` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `A.5.3` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `A.5.4` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `A.5.5` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
 | `A.6.1.2` | Awaiting attestation | BL-AI-13 | E-009, E-010 |
 | `A.6.1.3` | Awaiting attestation | BL-AI-13 | E-009, E-010 |
 | `A.6.2.2` | Awaiting attestation | BL-AI-13 | E-009, E-010 |
@@ -415,15 +415,15 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `A.9.2` | Satisfied | BL-AI-07 | E-143 |
 | `A.9.3` | Satisfied | BL-AI-09 | E-005, E-020 |
 | `A.9.4` | Satisfied | BL-AI-07 | E-143 |
-| `A.10.2` | Satisfied | BL-AI-06 | E-022, E-023 |
-| `A.10.3` | Satisfied | BL-AI-03, BL-AI-06 | E-017, E-022, E-023 |
+| `A.10.2` | Partially satisfied | BL-AI-06 | E-022, E-023 |
+| `A.10.3` | Partially satisfied | BL-AI-03, BL-AI-06 | E-017, E-022, E-023 |
 | `A.10.4` | Satisfied | BL-AI-15 | E-025 |
 
 ### 4.4 NIST SP 800-171 Rev. 3
 
 | Requirement | Result | Baseline control | Evidence |
 |---|---|---|---|
-| `03.01.01` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `03.01.01` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
 | `03.01.02` | Awaiting attestation | BL-AC-02 | E-035, E-036, E-096 |
 | `03.01.03` | Exception | BL-AC-03 | E-089, E-139 |
 | `03.01.04` | Awaiting attestation | BL-AC-04 | E-065 |
@@ -449,8 +449,8 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `03.03.06` | Exception | BL-AU-02 | E-032, E-099, E-109 |
 | `03.03.07` | Exception | BL-AU-03 | E-098, E-139 |
 | `03.03.08` | Exception | BL-AU-03 | E-098, E-139 |
-| `03.04.01` | Satisfied | BL-CM-01 | E-042, E-053, E-077 |
-| `03.04.02` | Satisfied | BL-CM-01 | E-042, E-053, E-077 |
+| `03.04.01` | Partially satisfied | BL-CM-01 | E-042, E-053, E-077 |
+| `03.04.02` | Partially satisfied | BL-CM-01 | E-042, E-053, E-077 |
 | `03.04.03` | Exception | BL-CM-02 | E-044, E-045, E-048, E-049, E-146 |
 | `03.04.04` | Exception | BL-CM-02 | E-044, E-045, E-048, E-049, E-146 |
 | `03.04.05` | Exception | BL-CM-02 | E-044, E-045, E-048, E-049, E-146 |
@@ -483,7 +483,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `03.08.07` | Satisfied | BL-MP-02 | E-067, E-105, E-156 |
 | `03.08.09` | Not applicable | BL-CP-01 | E-040, E-041, E-132 |
 | `03.09.01` | Satisfied | BL-PS-02 | E-114 |
-| `03.09.02` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `03.09.02` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
 | `03.10.01` | Not applicable | BL-PE-01 | E-115, E-116, E-117 |
 | `03.10.02` | Not applicable | BL-PE-01 | E-115, E-116, E-117 |
 | `03.10.06` | Awaiting attestation | BL-PE-01 | E-115, E-116, E-117 |
@@ -517,22 +517,22 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `03.16.01` | Satisfied | BL-SA-02 | E-134, E-135 |
 | `03.16.02` | Exception | BL-SA-03 | E-139, E-151 |
 | `03.16.03` | Awaiting attestation | BL-SR-01 | E-050, E-073, E-088, E-148 |
-| `03.17.01` | Satisfied | BL-SR-02 | E-004, E-150 |
-| `03.17.02` | Satisfied | BL-SR-02 | E-004, E-150 |
-| `03.17.03` | Satisfied | BL-SR-02 | E-004, E-150 |
+| `03.17.01` | Partially satisfied | BL-SR-02 | E-004, E-150 |
+| `03.17.02` | Partially satisfied | BL-SR-02 | E-004, E-150 |
+| `03.17.03` | Partially satisfied | BL-SR-02 | E-004, E-150 |
 
 ### 4.5 NIST SP 800-53 Rev. 5
 
 | Control | Result | Baseline control | Evidence |
 |---|---|---|---|
 | `AC-1` | Partially satisfied | BL-PL-02 | E-064, E-120 |
-| `AC-2` | Satisfied | BL-AC-01, BL-AI-03 | E-002, E-003, E-017, E-079, E-080, E-094 |
-| `AC-2(1)` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
-| `AC-2(2)` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
-| `AC-2(3)` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
-| `AC-2(4)` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
-| `AC-2(5)` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
-| `AC-2(13)` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `AC-2` | Partially satisfied | BL-AC-01, BL-AI-03 | E-002, E-003, E-017, E-079, E-080, E-094 |
+| `AC-2(1)` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `AC-2(2)` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `AC-2(3)` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `AC-2(4)` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `AC-2(5)` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `AC-2(13)` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
 | `AC-3` | Awaiting attestation | BL-AC-02 | E-035, E-036, E-096 |
 | `AC-4` | Exception | BL-AC-03 | E-089, E-139 |
 | `AC-5` | Awaiting attestation | BL-AC-04 | E-065 |
@@ -591,24 +591,24 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `CA-2(1)` | Exception | BL-CA-02 | E-028, E-085 |
 | `CA-3` | Awaiting attestation | BL-SR-01 | E-050, E-073, E-088, E-148 |
 | `CA-5` | Exception | BL-CA-02 | E-028, E-085 |
-| `CA-6` | Satisfied | BL-CA-03 | E-037 |
+| `CA-6` | Exception | BL-CA-03 | E-037 |
 | `CA-7` | Awaiting attestation | BL-CA-01 | E-056, E-057, E-100 |
 | `CA-7(1)` | Awaiting attestation | BL-CA-01 | E-056, E-057, E-100 |
 | `CA-7(4)` | Awaiting attestation | BL-CA-01 | E-056, E-057, E-100 |
 | `CA-8` | Awaiting attestation | BL-AI-04 | E-006 |
 | `CA-9` | Exception | BL-AC-03 | E-089, E-139 |
 | `CM-1` | Partially satisfied | BL-PL-02 | E-064, E-120 |
-| `CM-2` | Satisfied | BL-CM-01 | E-042, E-053, E-077 |
-| `CM-2(2)` | Satisfied | BL-CM-01 | E-042, E-053, E-077 |
-| `CM-2(3)` | Satisfied | BL-CM-01 | E-042, E-053, E-077 |
-| `CM-2(7)` | Satisfied | BL-CM-01 | E-042, E-053, E-077 |
+| `CM-2` | Partially satisfied | BL-CM-01 | E-042, E-053, E-077 |
+| `CM-2(2)` | Partially satisfied | BL-CM-01 | E-042, E-053, E-077 |
+| `CM-2(3)` | Partially satisfied | BL-CM-01 | E-042, E-053, E-077 |
+| `CM-2(7)` | Partially satisfied | BL-CM-01 | E-042, E-053, E-077 |
 | `CM-3` | Exception | BL-AI-02, BL-CM-02 | E-044, E-045, E-048, E-049, E-108, E-126, E-146 |
 | `CM-3(2)` | Exception | BL-CM-02 | E-044, E-045, E-048, E-049, E-146 |
 | `CM-3(4)` | Exception | BL-CM-02 | E-044, E-045, E-048, E-049, E-146 |
 | `CM-4` | Exception | BL-AI-02, BL-CM-02 | E-044, E-045, E-048, E-049, E-108, E-126, E-146 |
 | `CM-4(2)` | Exception | BL-CM-02 | E-044, E-045, E-048, E-049, E-146 |
 | `CM-5` | Exception | BL-CM-02 | E-044, E-045, E-048, E-049, E-146 |
-| `CM-6` | Satisfied | BL-CM-01 | E-042, E-053, E-077 |
+| `CM-6` | Partially satisfied | BL-CM-01 | E-042, E-053, E-077 |
 | `CM-7` | Undetermined (not tested) | BL-AI-07, BL-CM-03 | E-095, E-143, E-145 |
 | `CM-7(1)` | Undetermined (not tested) | BL-CM-03 | E-095, E-145 |
 | `CM-7(2)` | Undetermined (not tested) | BL-CM-03 | E-095, E-145 |
@@ -616,29 +616,29 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `CM-8` | Awaiting attestation | BL-AI-01, BL-AI-07, BL-CM-05 | E-016, E-024, E-090, E-092, E-143 |
 | `CM-8(1)` | Awaiting attestation | BL-CM-05 | E-090, E-092 |
 | `CM-8(3)` | Awaiting attestation | BL-CM-05 | E-090, E-092 |
-| `CM-9` | Satisfied | BL-CM-01 | E-042, E-053, E-077 |
+| `CM-9` | Partially satisfied | BL-CM-01 | E-042, E-053, E-077 |
 | `CM-10` | Exception | BL-CM-04 | E-038, E-139 |
 | `CM-11` | Satisfied | BL-MP-02 | E-067, E-105, E-156 |
 | `CM-12` | Awaiting attestation | BL-CM-05 | E-090, E-092 |
 | `CM-12(1)` | Awaiting attestation | BL-CM-05 | E-090, E-092 |
 | `CP-1` | Partially satisfied | BL-PL-02 | E-064, E-120 |
-| `CP-2` | Satisfied | BL-CP-02 | E-054, E-055 |
-| `CP-2(1)` | Satisfied | BL-CP-02 | E-054, E-055 |
-| `CP-2(3)` | Satisfied | BL-CP-02 | E-054, E-055 |
-| `CP-2(8)` | Satisfied | BL-CP-02 | E-054, E-055 |
+| `CP-2` | Partially satisfied | BL-CP-02 | E-054, E-055 |
+| `CP-2(1)` | Partially satisfied | BL-CP-02 | E-054, E-055 |
+| `CP-2(3)` | Partially satisfied | BL-CP-02 | E-054, E-055 |
+| `CP-2(8)` | Partially satisfied | BL-CP-02 | E-054, E-055 |
 | `CP-3` | Satisfied | BL-AT-01 | E-039, E-140 |
-| `CP-4` | Satisfied | BL-CP-02 | E-054, E-055 |
-| `CP-4(1)` | Satisfied | BL-CP-02 | E-054, E-055 |
+| `CP-4` | Partially satisfied | BL-CP-02 | E-054, E-055 |
+| `CP-4(1)` | Partially satisfied | BL-CP-02 | E-054, E-055 |
 | `CP-6` | Exception | BL-CP-03 | E-026, E-139 |
 | `CP-6(1)` | Exception | BL-CP-03 | E-026, E-139 |
-| `CP-6(3)` | Satisfied | BL-CP-02 | E-054, E-055 |
+| `CP-6(3)` | Partially satisfied | BL-CP-02 | E-054, E-055 |
 | `CP-7` | Exception | BL-CP-03 | E-026, E-139 |
 | `CP-7(1)` | Exception | BL-CP-03 | E-026, E-139 |
-| `CP-7(2)` | Satisfied | BL-CP-02 | E-054, E-055 |
-| `CP-7(3)` | Satisfied | BL-CP-02 | E-054, E-055 |
-| `CP-8` | Satisfied | BL-CP-02 | E-054, E-055 |
-| `CP-8(1)` | Satisfied | BL-CP-02 | E-054, E-055 |
-| `CP-8(2)` | Satisfied | BL-CP-02 | E-054, E-055 |
+| `CP-7(2)` | Partially satisfied | BL-CP-02 | E-054, E-055 |
+| `CP-7(3)` | Partially satisfied | BL-CP-02 | E-054, E-055 |
+| `CP-8` | Partially satisfied | BL-CP-02 | E-054, E-055 |
+| `CP-8(1)` | Partially satisfied | BL-CP-02 | E-054, E-055 |
+| `CP-8(2)` | Partially satisfied | BL-CP-02 | E-054, E-055 |
 | `CP-9` | Not applicable | BL-CP-01 | E-040, E-041, E-132 |
 | `CP-9(1)` | Not applicable | BL-CP-01 | E-040, E-041, E-132 |
 | `CP-9(8)` | Not applicable | BL-CP-01 | E-040, E-041, E-132 |
@@ -651,7 +651,7 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `IA-2(12)` | Exception | BL-IA-01 | E-071, E-106, E-107, E-111, E-118, E-131 |
 | `IA-3` | Exception | BL-IA-04 | E-078, E-139 |
 | `IA-4` | Exception | BL-IA-04 | E-078, E-139 |
-| `IA-4(4)` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `IA-4(4)` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
 | `IA-5` | Satisfied | BL-AI-03, BL-IA-02 | E-017, E-110 |
 | `IA-5(1)` | Exception | BL-IA-01 | E-071, E-106, E-107, E-111, E-118, E-131 |
 | `IA-5(2)` | Exception | BL-IA-01 | E-071, E-106, E-107, E-111, E-118, E-131 |
@@ -663,10 +663,10 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `IA-8(2)` | Exception | BL-IA-01 | E-071, E-106, E-107, E-111, E-118, E-131 |
 | `IA-8(4)` | Exception | BL-IA-01 | E-071, E-106, E-107, E-111, E-118, E-131 |
 | `IA-11` | Exception | BL-IA-03 | E-034, E-139 |
-| `IA-12` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
-| `IA-12(2)` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
-| `IA-12(3)` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
-| `IA-12(5)` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `IA-12` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `IA-12(2)` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `IA-12(3)` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `IA-12(5)` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
 | `IR-1` | Partially satisfied | BL-PL-02 | E-064, E-120 |
 | `IR-2` | Satisfied | BL-AT-01 | E-039, E-140 |
 | `IR-3` | Exception | BL-IR-01 | E-081, E-084, E-093 |
@@ -726,8 +726,8 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `PS-1` | Partially satisfied | BL-PL-02 | E-064, E-120 |
 | `PS-2` | Satisfied | BL-PS-02 | E-114 |
 | `PS-3` | Satisfied | BL-PS-02 | E-114 |
-| `PS-4` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
-| `PS-5` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `PS-4` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `PS-5` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
 | `PS-6` | Awaiting attestation | BL-PS-01 | E-001, E-144 |
 | `PS-7` | Awaiting attestation | BL-SR-01 | E-050, E-073, E-088, E-148 |
 | `PS-8` | Satisfied | BL-PS-02 | E-114 |
@@ -745,14 +745,14 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `SA-1` | Partially satisfied | BL-PL-02 | E-064, E-120 |
 | `SA-2` | Awaiting attestation | BL-GV-01 | E-033, E-104, E-138 |
 | `SA-3` | Satisfied | BL-SA-02 | E-134, E-135 |
-| `SA-4` | Satisfied | BL-SR-02 | E-004, E-150 |
-| `SA-4(1)` | Satisfied | BL-SR-02 | E-004, E-150 |
-| `SA-4(2)` | Satisfied | BL-SR-02 | E-004, E-150 |
-| `SA-4(9)` | Satisfied | BL-SR-02 | E-004, E-150 |
+| `SA-4` | Partially satisfied | BL-SR-02 | E-004, E-150 |
+| `SA-4(1)` | Partially satisfied | BL-SR-02 | E-004, E-150 |
+| `SA-4(2)` | Partially satisfied | BL-SR-02 | E-004, E-150 |
+| `SA-4(9)` | Partially satisfied | BL-SR-02 | E-004, E-150 |
 | `SA-4(10)` | Exception | BL-IA-01 | E-071, E-106, E-107, E-111, E-118, E-131 |
 | `SA-5` | Exception | BL-SA-04 | E-139, E-152 |
 | `SA-8` | Satisfied | BL-SA-02 | E-134, E-135 |
-| `SA-9` | Awaiting attestation | BL-AI-06, BL-SR-01 | E-022, E-023, E-050, E-073, E-088, E-148 |
+| `SA-9` | Partially satisfied | BL-AI-06, BL-SR-01 | E-022, E-023, E-050, E-073, E-088, E-148 |
 | `SA-9(2)` | Awaiting attestation | BL-SR-01 | E-050, E-073, E-088, E-148 |
 | `SA-10` | Exception | BL-CM-02 | E-044, E-045, E-048, E-049, E-146 |
 | `SA-11` | Exception | BL-AI-04, BL-CM-02, BL-SA-01 | E-006, E-044, E-045, E-048, E-049, E-051, E-146 |
@@ -804,16 +804,16 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `SI-12` | Exception | BL-AI-10, BL-MP-01 | E-008, E-060, E-087, E-128 |
 | `SI-16` | Exception | BL-SI-05 | E-027, E-139 |
 | `SR-1` | Partially satisfied | BL-PL-02 | E-064, E-120 |
-| `SR-2` | Satisfied | BL-SR-02 | E-004, E-150 |
-| `SR-2(1)` | Satisfied | BL-SR-02 | E-004, E-150 |
-| `SR-3` | Satisfied | BL-AI-06, BL-RA-01 | E-022, E-023, E-062, E-155 |
-| `SR-5` | Satisfied | BL-SR-02 | E-004, E-150 |
-| `SR-6` | Satisfied | BL-SR-02 | E-004, E-150 |
-| `SR-8` | Satisfied | BL-SR-02 | E-004, E-150 |
+| `SR-2` | Partially satisfied | BL-SR-02 | E-004, E-150 |
+| `SR-2(1)` | Partially satisfied | BL-SR-02 | E-004, E-150 |
+| `SR-3` | Partially satisfied | BL-AI-06, BL-RA-01 | E-022, E-023, E-062, E-155 |
+| `SR-5` | Partially satisfied | BL-SR-02 | E-004, E-150 |
+| `SR-6` | Partially satisfied | BL-SR-02 | E-004, E-150 |
+| `SR-8` | Partially satisfied | BL-SR-02 | E-004, E-150 |
 | `SR-10` | Exception | BL-SI-03 | E-091, E-139 |
 | `SR-11` | Exception | BL-SI-03 | E-091, E-139 |
-| `SR-11(1)` | Satisfied | BL-SR-02 | E-004, E-150 |
-| `SR-11(2)` | Satisfied | BL-SR-02 | E-004, E-150 |
+| `SR-11(1)` | Partially satisfied | BL-SR-02 | E-004, E-150 |
+| `SR-11(2)` | Partially satisfied | BL-SR-02 | E-004, E-150 |
 | `SR-12` | Satisfied | BL-MP-01 | E-087, E-128 |
 
 ### 4.6 NIST AI Risk Management Framework 1.0
@@ -829,47 +829,47 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `GOVERN 1.7` | Satisfied | BL-AI-09 | E-005, E-020 |
 | `GOVERN 2.1` | Satisfied | BL-AI-09 | E-005, E-020 |
 | `GOVERN 2.2` | Satisfied | BL-AI-09 | E-005, E-020 |
-| `GOVERN 2.3` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `GOVERN 3.1` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `GOVERN 3.2` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `GOVERN 4.1` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `GOVERN 4.2` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `GOVERN 4.3` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `GOVERN 2.3` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `GOVERN 3.1` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `GOVERN 3.2` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `GOVERN 4.1` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `GOVERN 4.2` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `GOVERN 4.3` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
 | `GOVERN 5.1` | Awaiting attestation | BL-AI-11 | E-007, E-013 |
 | `GOVERN 5.2` | Awaiting attestation | BL-AI-11 | E-007, E-013 |
-| `GOVERN 6.1` | Satisfied | BL-AI-03, BL-AI-06 | E-017, E-022, E-023 |
-| `GOVERN 6.2` | Satisfied | BL-AI-06 | E-022, E-023 |
-| `MANAGE 1.1` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `MANAGE 1.2` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `MANAGE 1.3` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `MANAGE 1.4` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `GOVERN 6.1` | Partially satisfied | BL-AI-03, BL-AI-06 | E-017, E-022, E-023 |
+| `GOVERN 6.2` | Partially satisfied | BL-AI-06 | E-022, E-023 |
+| `MANAGE 1.1` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `MANAGE 1.2` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `MANAGE 1.3` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `MANAGE 1.4` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
 | `MANAGE 2.1` | Awaiting attestation | BL-AI-13 | E-009, E-010 |
 | `MANAGE 2.2` | Awaiting attestation | BL-AI-14 | E-011, E-012, E-018 |
 | `MANAGE 2.3` | Awaiting attestation | BL-AI-13 | E-009, E-010 |
 | `MANAGE 2.4` | Awaiting attestation | BL-AI-13 | E-009, E-010 |
 | `MANAGE 3.1` | Satisfied | BL-AI-03 | E-017 |
-| `MANAGE 3.2` | Satisfied | BL-AI-06 | E-022, E-023 |
+| `MANAGE 3.2` | Partially satisfied | BL-AI-06 | E-022, E-023 |
 | `MANAGE 4.1` | Undetermined (not tested) | BL-AI-02, BL-AI-05 | E-076, E-108, E-126 |
 | `MANAGE 4.2` | Awaiting attestation | BL-AI-14 | E-011, E-012, E-018 |
 | `MANAGE 4.3` | Partially satisfied | BL-AI-08, BL-IR-02 | E-015, E-069, E-070, E-136 |
 | `MAP 1.1` | Satisfied | BL-AI-01 | E-016, E-024 |
-| `MAP 1.2` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `MAP 1.3` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `MAP 1.4` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `MAP 1.5` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `MAP 1.6` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `MAP 1.2` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `MAP 1.3` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `MAP 1.4` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `MAP 1.5` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `MAP 1.6` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
 | `MAP 2.1` | Satisfied | BL-AI-01 | E-016, E-024 |
 | `MAP 2.2` | Satisfied | BL-AI-15 | E-025 |
 | `MAP 2.3` | Exception | BL-AI-10 | E-008, E-060 |
-| `MAP 3.1` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `MAP 3.2` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `MAP 3.3` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `MAP 3.4` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `MAP 3.5` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `MAP 4.1` | Satisfied | BL-AI-06 | E-022, E-023 |
-| `MAP 4.2` | Satisfied | BL-AI-06 | E-022, E-023 |
-| `MAP 5.1` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
-| `MAP 5.2` | Satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `MAP 3.1` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `MAP 3.2` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `MAP 3.3` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `MAP 3.4` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `MAP 3.5` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `MAP 4.1` | Partially satisfied | BL-AI-06 | E-022, E-023 |
+| `MAP 4.2` | Partially satisfied | BL-AI-06 | E-022, E-023 |
+| `MAP 5.1` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
+| `MAP 5.2` | Partially satisfied | BL-AI-12 | E-014, E-019, E-021 |
 | `MEASURE 1.1` | Awaiting attestation | BL-AI-14 | E-011, E-012, E-018 |
 | `MEASURE 1.2` | Awaiting attestation | BL-AI-14 | E-011, E-012, E-018 |
 | `MEASURE 1.3` | Awaiting attestation | BL-AI-14 | E-011, E-012, E-018 |
@@ -920,8 +920,8 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `CC5.2` | Awaiting attestation | BL-RA-02 | E-052, E-086, E-133, E-149 |
 | `CC5.3` | Satisfied | BL-PL-01 | E-119 |
 | `CC6.1` | Exception | BL-AC-01, BL-AC-02, BL-AI-01, BL-AI-03, BL-IA-01, BL-IA-02 | E-002, E-003, E-016, E-017, E-024, E-035, E-036, E-071, E-079, E-080, E-094, E-096, E-106, E-107, E-110, E-111, E-118, E-131 |
-| `CC6.2` | Satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
-| `CC6.3` | Awaiting attestation | BL-AC-01, BL-AC-02, BL-AI-03 | E-002, E-003, E-017, E-035, E-036, E-079, E-080, E-094, E-096 |
+| `CC6.2` | Partially satisfied | BL-AC-01 | E-002, E-003, E-079, E-080, E-094 |
+| `CC6.3` | Partially satisfied | BL-AC-01, BL-AC-02, BL-AI-03 | E-002, E-003, E-017, E-035, E-036, E-079, E-080, E-094, E-096 |
 | `CC6.4` | Not applicable | BL-PE-01 | E-115, E-116, E-117 |
 | `CC6.5` | Satisfied | BL-MP-01 | E-087, E-128 |
 | `CC6.6` | Undetermined (not tested) | BL-CM-03 | E-095, E-145 |
@@ -933,8 +933,8 @@ The same evidence, pivoted onto the reference numbers an assessor works from.
 | `CC7.4` | Exception | BL-AI-08, BL-IR-01, BL-IR-02 | E-015, E-069, E-070, E-081, E-084, E-093, E-136 |
 | `CC7.5` | Exception | BL-AI-08, BL-IR-01 | E-015, E-081, E-084, E-093 |
 | `CC8.1` | Exception | BL-AI-02, BL-CM-01, BL-CM-02, BL-SA-01 | E-042, E-044, E-045, E-048, E-049, E-051, E-053, E-077, E-108, E-126, E-146 |
-| `CC9.1` | Satisfied | BL-CP-02 | E-054, E-055 |
-| `CC9.2` | Awaiting attestation | BL-AI-06, BL-SR-01 | E-022, E-023, E-050, E-073, E-088, E-148 |
+| `CC9.1` | Partially satisfied | BL-CP-02 | E-054, E-055 |
+| `CC9.2` | Partially satisfied | BL-AI-06, BL-SR-01 | E-022, E-023, E-050, E-073, E-088, E-148 |
 | `P1.1` | Awaiting attestation | BL-PT-02 | E-122 |
 | `P2.1` | Awaiting attestation | BL-PT-02 | E-122 |
 | `P3.1` | Awaiting attestation | BL-PT-01 | E-112, E-113 |
@@ -997,7 +997,7 @@ Discovery 0.2.0 read 501 files: the files git tracks, as they are in the working
 | The system holds personal information about people | not known yet | not known: a question below |  |
 | The organization has made privacy commitments about personal information | not known yet | not known: a question below |  |
 | The system itself uses an AI model | not known yet | not known: a question below |  |
-| AI agents write code for, or operate, the system | yes | found in the system | commit `deb28dd` (author); commit `5612b37` (author); and 313 more |
+| AI agents write code for, or operate, the system | yes | found in the system | commit `d886d63` (author); commit `548a70a` (author); and 319 more |
 | AI is part of the system or of how it is run | yes | follows from other facts | the system uses an AI model, AI agents work on it, or the organization prepares data for AI |
 | The organization prepares data for an AI model | not known yet | not known: a question below |  |
 | The system handles electronic protected health information | no | answered in the scope file | acme-api handles order and account data only; no health information for anyone. (security-lead) |
@@ -1072,178 +1072,216 @@ None.
 
 | Finding | Control | Severity | Condition | Evidence | Owner | Opened | Due |
 |---|---|---|---|---|---|---|---|
-| **F-001** | BL-IA-01 | high | Multi-factor authentication is enforced for privileged access | E-106, E-107 | Head of Security (Dana Reyes) | 2026-12-28 | 2027-01-27 |
-| **F-002** | BL-AU-02 | moderate | Security events are reviewed on the stated cadence | E-099 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-003** | BL-CA-02 | moderate | The system was assessed recently and its open findings are tracked; Someone independent of the work has reviewed the system's security | E-028, E-085 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-004** | BL-CM-02 | high | The default branch requires review before merge | E-044, E-045 | Engineering Manager (Jo Park) | 2026-12-28 | 2027-01-27 |
-| **F-005** | BL-SI-01 | moderate | Findings are remediated within the defined window | E-129 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-006** | BL-IR-01 | moderate | The incident response process has been exercised | E-093 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-007** | BL-IR-02 | moderate | Security events were recorded, assessed and closed only on evidence | E-069 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-008** | BL-PL-02 | moderate | A policy and procedures cover every control family | E-120 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-009** | BL-PL-03 | moderate | The system security plan states every control | E-137 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-010** | BL-AI-10 | high | Training and fine-tuning data provenance is recorded | E-060 | unassigned | 2026-12-28 | 2027-01-27 |
-| **F-011** | BL-AU-03 | moderate | The log retention, protection and time settings are recorded, complete, and meet Baseline's floors | E-098 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-012** | BL-SC-03 | high | The network boundary and isolation settings are recorded, complete, and meet Baseline's floors | E-043 | unassigned | 2026-12-28 | 2027-01-27 |
-| **F-013** | BL-AC-06 | moderate | The session and device-lock settings are recorded, complete, and meet Baseline's floors | E-141 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-014** | BL-IA-03 | high | The sign-in hardening settings are recorded, complete, and meet Baseline's floors | E-034 | unassigned | 2026-12-28 | 2027-01-27 |
-| **F-015** | BL-IA-04 | high | The account and authenticator settings are recorded, complete, and meet Baseline's floors | E-078 | unassigned | 2026-12-28 | 2027-01-27 |
-| **F-016** | BL-AC-07 | high | The remote access settings are recorded, complete, and meet Baseline's floors | E-130 | unassigned | 2026-12-28 | 2027-01-27 |
-| **F-017** | BL-AC-05 | high | The privileged account settings are recorded, complete, and meet Baseline's floors | E-123 | unassigned | 2026-12-28 | 2027-01-27 |
-| **F-018** | BL-SI-02 | high | The malicious-code protection settings are recorded, complete, and meet Baseline's floors | E-103 | unassigned | 2026-12-28 | 2027-01-27 |
-| **F-019** | BL-SA-03 | high | The supported component settings are recorded, complete, and meet Baseline's floors | E-151 | unassigned | 2026-12-28 | 2027-01-27 |
-| **F-020** | BL-SC-06 | moderate | The certificate and DNS settings are recorded, complete, and meet Baseline's floors | E-047 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-021** | BL-SC-08 | moderate | The environment separation settings are recorded, complete, and meet Baseline's floors | E-068 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-022** | BL-SC-07 | moderate | The masking and test data settings are recorded, complete, and meet Baseline's floors | E-059 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-023** | BL-SI-04 | moderate | The spam filtering settings are recorded, complete, and meet Baseline's floors | E-147 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-024** | BL-CP-03 | moderate | The alternate storage and processing settings are recorded, complete, and meet Baseline's floors | E-026 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-025** | BL-SC-05 | moderate | The capacity and flood protection settings are recorded, complete, and meet Baseline's floors | E-046 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-026** | BL-SC-04 | moderate | The browser session and mobile code settings are recorded, complete, and meet Baseline's floors | E-142 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-027** | BL-SI-03 | high | The integrity settings are recorded, complete, and meet Baseline's floors | E-091 | unassigned | 2026-12-28 | 2027-01-27 |
-| **F-028** | BL-CM-04 | moderate | The authorized software and licence settings are recorded, complete, and meet Baseline's floors | E-038 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-029** | BL-IA-05 | high | The outside user settings are recorded, complete, and meet Baseline's floors | E-074 | unassigned | 2026-12-28 | 2027-01-27 |
-| **F-030** | BL-AC-03 | moderate | The information flow settings are recorded, complete, and meet Baseline's floors | E-089 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-031** | BL-SI-05 | moderate | The application safety settings are recorded, complete, and meet Baseline's floors | E-027 | unassigned | 2026-12-28 | 2027-03-28 |
-| **F-032** | BL-SA-04 | moderate | The system documentation settings are recorded, complete, and meet Baseline's floors | E-152 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-001** | BL-AC-01 | moderate | People are identity-proofed before they get accounts; Account management is automated, and accounts are disabled when they should be | E-003, E-080 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-002** | BL-IA-01 | high | Multi-factor authentication is enforced for privileged access | E-106, E-107 | Head of Security (Dana Reyes) | 2026-12-28 | 2027-01-27 |
+| **F-003** | BL-AU-02 | moderate | Security events are reviewed on the stated cadence | E-099 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-004** | BL-CA-02 | moderate | The system was assessed recently and its open findings are tracked; Someone independent of the work has reviewed the system's security | E-028, E-085 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-005** | BL-CM-01 | moderate | The baseline configuration is kept current by automation, previous versions are kept, and devices for high-risk areas are configured specially | E-042 | SRE Lead (Sam Idris) | 2026-12-28 | 2027-03-28 |
+| **F-006** | BL-CM-02 | high | The default branch requires review before merge | E-044, E-045 | Engineering Manager (Jo Park) | 2026-12-28 | 2027-01-27 |
+| **F-007** | BL-SI-01 | moderate | Findings are remediated within the defined window | E-129 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-008** | BL-IR-01 | moderate | The incident response process has been exercised | E-093 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-009** | BL-IR-02 | moderate | Security events were recorded, assessed and closed only on evidence | E-069 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-010** | BL-PL-02 | moderate | A policy and procedures cover every control family | E-120 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-011** | BL-PL-03 | moderate | The system security plan states every control | E-137 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-012** | BL-AI-06 | high | AI suppliers are classified and their terms recorded | E-022 | unassigned | 2026-12-28 | 2027-01-27 |
+| **F-013** | BL-AI-10 | high | Training and fine-tuning data provenance is recorded | E-060 | unassigned | 2026-12-28 | 2027-01-27 |
+| **F-014** | BL-AU-03 | moderate | The log retention, protection and time settings are recorded, complete, and meet Baseline's floors | E-098 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-015** | BL-SC-03 | high | The network boundary and isolation settings are recorded, complete, and meet Baseline's floors | E-043 | unassigned | 2026-12-28 | 2027-01-27 |
+| **F-016** | BL-AC-06 | moderate | The session and device-lock settings are recorded, complete, and meet Baseline's floors | E-141 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-017** | BL-IA-03 | high | The sign-in hardening settings are recorded, complete, and meet Baseline's floors | E-034 | unassigned | 2026-12-28 | 2027-01-27 |
+| **F-018** | BL-IA-04 | high | The account and authenticator settings are recorded, complete, and meet Baseline's floors | E-078 | unassigned | 2026-12-28 | 2027-01-27 |
+| **F-019** | BL-AC-07 | high | The remote access settings are recorded, complete, and meet Baseline's floors | E-130 | unassigned | 2026-12-28 | 2027-01-27 |
+| **F-020** | BL-AC-05 | high | The privileged account settings are recorded, complete, and meet Baseline's floors | E-123 | unassigned | 2026-12-28 | 2027-01-27 |
+| **F-021** | BL-SI-02 | high | The malicious-code protection settings are recorded, complete, and meet Baseline's floors | E-103 | unassigned | 2026-12-28 | 2027-01-27 |
+| **F-022** | BL-SA-03 | high | The supported component settings are recorded, complete, and meet Baseline's floors | E-151 | unassigned | 2026-12-28 | 2027-01-27 |
+| **F-023** | BL-SC-06 | moderate | The certificate and DNS settings are recorded, complete, and meet Baseline's floors | E-047 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-024** | BL-SC-08 | moderate | The environment separation settings are recorded, complete, and meet Baseline's floors | E-068 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-025** | BL-SC-07 | moderate | The masking and test data settings are recorded, complete, and meet Baseline's floors | E-059 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-026** | BL-SI-04 | moderate | The spam filtering settings are recorded, complete, and meet Baseline's floors | E-147 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-027** | BL-CP-03 | moderate | The alternate storage and processing settings are recorded, complete, and meet Baseline's floors | E-026 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-028** | BL-SC-05 | moderate | The capacity and flood protection settings are recorded, complete, and meet Baseline's floors | E-046 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-029** | BL-SC-04 | moderate | The browser session and mobile code settings are recorded, complete, and meet Baseline's floors | E-142 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-030** | BL-SI-03 | high | The integrity settings are recorded, complete, and meet Baseline's floors | E-091 | unassigned | 2026-12-28 | 2027-01-27 |
+| **F-031** | BL-CM-04 | moderate | The authorized software and licence settings are recorded, complete, and meet Baseline's floors | E-038 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-032** | BL-IA-05 | high | The outside user settings are recorded, complete, and meet Baseline's floors | E-074 | unassigned | 2026-12-28 | 2027-01-27 |
+| **F-033** | BL-AC-03 | moderate | The information flow settings are recorded, complete, and meet Baseline's floors | E-089 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-034** | BL-SI-05 | moderate | The application safety settings are recorded, complete, and meet Baseline's floors | E-027 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-035** | BL-SA-04 | moderate | The system documentation settings are recorded, complete, and meet Baseline's floors | E-152 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-036** | BL-CP-02 | moderate | The continuity plan is coordinated, identifies critical assets, and covers alternate sites and telecommunications | E-054 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-037** | BL-SR-02 | moderate | Developers describe their controls and services, a supply chain team exists, and counterfeits are guarded against | E-004 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-038** | BL-AI-12 | moderate | Each AI system's purpose, context and impacts are assessed and recorded; Human oversight of each AI system is defined, staffed and supported | E-014, E-019 | unassigned | 2026-12-28 | 2027-03-28 |
+| **F-039** | BL-CA-03 | moderate | A senior official has authorized the system to operate, and renews it | E-037 | unassigned | 2026-12-28 | 2027-03-28 |
 
-**F-001 — Multi-factor authentication for privileged and remote access**  
+**F-001 — Account lifecycle is managed and evidenced**  
+Affects ISO/IEC 27001:2022 Annex A: A.5.16, A.5.18, A.6.5; NIST SP 800-171 Rev. 3: 03.01.01, 03.09.02; NIST SP 800-53 Rev. 5: AC-2, PS-4, PS-5, IA-12, AC-2(1), AC-2(2), AC-2(3), AC-2(4), AC-2(5), AC-2(13), IA-12(2), IA-12(3), IA-12(5), IA-4(4); AICPA Trust Services Criteria (SOC 2): CC6.1, CC6.2, CC6.3.  
+Not counted against requirements this system's facts rule out: HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(3), 164.308(a)(4), 164.308(a)(3)(ii)(A), 164.308(a)(3)(ii)(C), 164.308(a)(4)(ii)(B), 164.308(a)(4)(ii)(C).  
+Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
+
+**F-002 — Multi-factor authentication for privileged and remote access**  
 Affects ISO/IEC 27001:2022 Annex A: A.8.5; NIST SP 800-171 Rev. 3: 03.05.03; NIST SP 800-53 Rev. 5: IA-2(1), IA-2(2), IA-2(8), IA-2(12), IA-8(1), SA-4(10), IA-8(2), IA-8(4), IA-5(1), IA-5(2); AICPA Trust Services Criteria (SOC 2): CC6.1.  
 Not counted against requirements this system's facts rule out: HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.312(d).  
 Remediation due 2027-01-27 (30 days, high severity). Owner: Head of Security (Dana Reyes).
 
-**F-002 — Logs are reviewed and anomalies are actioned**  
+**F-003 — Logs are reviewed and anomalies are actioned**  
 Affects ISO/IEC 27001:2022 Annex A: A.8.15, A.8.16; NIST SP 800-171 Rev. 3: 03.03.05, 03.14.06, 03.03.06; NIST SP 800-53 Rev. 5: AU-6, SI-4, AU-7, AU-6(1), AU-6(3), AU-7(1), SI-4(2), SI-4(4), SI-4(5); AICPA Trust Services Criteria (SOC 2): CC7.2, CC7.3.  
 Not counted against requirements this system's facts rule out: HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(1)(ii)(D).  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-003 — The system is assessed and open findings are tracked to closure**  
+**F-004 — The system is assessed and open findings are tracked to closure**  
 Affects ISO/IEC 27001:2022 Annex A: A.5.35, A.5.36; NIST SP 800-171 Rev. 3: 03.12.01, 03.12.02; NIST SP 800-53 Rev. 5: CA-2, CA-2(1), CA-5; AICPA Trust Services Criteria (SOC 2): CC4.2.  
 Not counted against requirements this system's facts rule out: HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(8).  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-004 — Changes are reviewed before they reach production**  
+**F-005 — A baseline configuration exists and is version controlled**  
+Affects ISO/IEC 27001:2022 Annex A: A.8.9; NIST SP 800-171 Rev. 3: 03.04.01, 03.04.02; NIST SP 800-53 Rev. 5: CM-2, CM-6, CM-9, CM-2(2), CM-2(3), CM-2(7); AICPA Trust Services Criteria (SOC 2): CC8.1.  
+Not counted against requirements this system's facts rule out: HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(8).  
+Remediation due 2027-03-28 (90 days, moderate severity). Owner: SRE Lead (Sam Idris).
+
+**F-006 — Changes are reviewed before they reach production**  
 Affects ISO/IEC 27001:2022 Annex A: A.8.32, A.8.29, A.8.4; NIST SP 800-171 Rev. 3: 03.04.03, 03.04.04, 03.04.05; NIST SP 800-53 Rev. 5: CM-3, SA-11, CM-5, SA-10, CM-4, CM-3(2), CM-3(4), CM-4(2); AICPA Trust Services Criteria (SOC 2): CC8.1.  
 Not counted against requirements this system's facts rule out: HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(8).  
 Remediation due 2027-01-27 (30 days, high severity). Owner: Engineering Manager (Jo Park).
 
-**F-005 — Flaws are remediated within a defined window**  
+**F-007 — Flaws are remediated within a defined window**  
 Affects ISO/IEC 27001:2022 Annex A: A.8.8, A.5.6, A.5.7; NIST SP 800-171 Rev. 3: 03.14.01, 03.14.03; NIST SP 800-53 Rev. 5: SI-2, SI-5, SI-2(2); AICPA Trust Services Criteria (SOC 2): CC7.1.  
 Not counted against requirements this system's facts rule out: HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(5)(ii)(B).  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-006 — An incident response process exists and has been exercised**  
+**F-008 — An incident response process exists and has been exercised**  
 Affects ISO/IEC 27001:2022 Annex A: A.5.24, A.5.26, A.5.27; NIST SP 800-171 Rev. 3: 03.06.01, 03.06.03, 03.06.05; NIST SP 800-53 Rev. 5: IR-4, IR-8, IR-3, IR-3(2), IR-4(1), SI-7(7); AICPA Trust Services Criteria (SOC 2): CC7.4, CC7.5.  
 Not counted against requirements this system's facts rule out: HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(6)(ii), 164.308(a)(6)(i).  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-007 — Security events are assessed and closed only with evidence**  
+**F-009 — Security events are assessed and closed only with evidence**  
 Affects ISO/IEC 27001:2022 Annex A: A.5.25, A.5.26, A.5.28, A.6.8; NIST SP 800-171 Rev. 3: 03.06.01, 03.06.02; NIST SP 800-53 Rev. 5: IR-4, IR-5; NIST AI Risk Management Framework 1.0: MANAGE 4.3; AICPA Trust Services Criteria (SOC 2): CC7.3, CC7.4.  
 Not counted against requirements this system's facts rule out: HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(6)(ii).  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-008 — A policy and procedures cover every control family**  
+**F-010 — A policy and procedures cover every control family**  
 Affects NIST SP 800-171 Rev. 3: 03.15.01; NIST SP 800-53 Rev. 5: AC-1, AT-1, AU-1, CA-1, CM-1, CP-1, IA-1, IR-1, MA-1, MP-1, PS-1, RA-1, SA-1, SC-1, SI-1, SR-1.  
 Not counted against requirements this system's facts rule out: HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.316(b)(2)(ii), 164.316(b)(2)(iii), 164.316(b)(2)(i); NIST SP 800-53 Rev. 5: PE-1.  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-009 — The system security plan states every control**  
+**F-011 — The system security plan states every control**  
 Affects NIST SP 800-171 Rev. 3: 03.15.02; NIST SP 800-53 Rev. 5: PL-2, PL-10, PL-11.  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-010 — Training and fine-tuning data provenance is recorded**  
+**F-012 — AI suppliers are classified and contracted**  
+Affects ISO/IEC 27001:2022 Annex A: A.5.19, A.5.21; ISO/IEC 42001:2023 Annex A (AI management): A.10.2, A.10.3; NIST SP 800-53 Rev. 5: SR-3, SA-9; NIST AI Risk Management Framework 1.0: GOVERN 6.1, GOVERN 6.2, MAP 4.1, MAP 4.2, MANAGE 3.2; AICPA Trust Services Criteria (SOC 2): CC9.2.  
+Remediation due 2027-01-27 (30 days, high severity). Owner: unassigned.
+
+**F-013 — Training and fine-tuning data provenance is recorded**  
 Affects ISO/IEC 27001:2022 Annex A: A.5.34, A.8.12; ISO/IEC 42001:2023 Annex A (AI management): A.7.3, A.7.4, A.7.5, A.4.3, A.7.2, A.7.6; NIST SP 800-53 Rev. 5: SI-12, PM-5; NIST AI Risk Management Framework 1.0: MAP 2.3, MEASURE 2.2; AICPA Trust Services Criteria (SOC 2): CC3.2, P4.1.  
 Remediation due 2027-01-27 (30 days, high severity). Owner: unassigned.
 
-**F-011 — Security logs are kept long enough, protected from change and correctly timed**  
+**F-014 — Security logs are kept long enough, protected from change and correctly timed**  
 Affects ISO/IEC 27001:2022 Annex A: A.8.17; NIST SP 800-171 Rev. 3: 03.03.07, 03.03.08; NIST SP 800-53 Rev. 5: AU-4, AU-8, AU-9, AU-11, AU-9(4).  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-012 — No administrative interface is open to the internet, and workloads are isolated**  
+**F-015 — No administrative interface is open to the internet, and workloads are isolated**  
 Affects ISO/IEC 27001:2022 Annex A: A.8.20, A.8.21, A.8.22; NIST SP 800-171 Rev. 3: 03.13.01, 03.13.04, 03.13.06; NIST SP 800-53 Rev. 5: SC-2, SC-4, SC-7, SC-39, SC-7(5).  
 Not counted against requirements this system's facts rule out: HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(4)(ii)(A).  
 Remediation due 2027-01-27 (30 days, high severity). Owner: unassigned.
 
-**F-013 — Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use**  
+**F-016 — Idle devices lock, idle sessions end, and sign-in shows a notice of authorized use**  
 Affects NIST SP 800-171 Rev. 3: 03.01.09, 03.01.10, 03.01.11, 03.13.09; NIST SP 800-53 Rev. 5: AC-8, AC-11, AC-12, SC-10.  
 Not counted against requirements this system's facts rule out: HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.312(a)(2)(iii).  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-014 — Sign-in resists guessing and replay, and failed sign-ins are watched**  
+**F-017 — Sign-in resists guessing and replay, and failed sign-ins are watched**  
 Affects NIST SP 800-171 Rev. 3: 03.01.08, 03.05.01, 03.05.04, 03.05.11; NIST SP 800-53 Rev. 5: AC-7, IA-6, IA-11.  
 Not counted against requirements this system's facts rule out: HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(5)(ii)(C).  
 Remediation due 2027-01-27 (30 days, high severity). Owner: unassigned.
 
-**F-015 — Every person has their own account, and authenticators are managed**  
+**F-018 — Every person has their own account, and authenticators are managed**  
 Affects NIST SP 800-171 Rev. 3: 03.05.01, 03.05.02, 03.05.05, 03.05.07, 03.05.12; NIST SP 800-53 Rev. 5: IA-3, IA-4, IA-5(6).  
 Not counted against requirements this system's facts rule out: HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.312(a)(2)(i).  
 Remediation due 2027-01-27 (30 days, high severity). Owner: unassigned.
 
-**F-016 — Remote access is authorized, encrypted, routed through managed points and monitored**  
+**F-019 — Remote access is authorized, encrypted, routed through managed points and monitored**  
 Affects ISO/IEC 27001:2022 Annex A: A.6.7; NIST SP 800-171 Rev. 3: 03.01.12, 03.07.05; NIST SP 800-53 Rev. 5: AC-17, MA-4, AC-17(1), AC-17(2), AC-17(3), AC-17(4).  
 Remediation due 2027-01-27 (30 days, high severity). Owner: unassigned.
 
-**F-017 — Privileged accounts and functions are limited to the people who need them**  
+**F-020 — Privileged accounts and functions are limited to the people who need them**  
 Affects ISO/IEC 27001:2022 Annex A: A.8.18; NIST SP 800-171 Rev. 3: 03.01.06, 03.01.07.  
 Remediation due 2027-01-27 (30 days, high severity). Owner: unassigned.
 
-**F-018 — Malicious code is detected and stopped where it can enter**  
+**F-021 — Malicious code is detected and stopped where it can enter**  
 Affects ISO/IEC 27001:2022 Annex A: A.8.7; NIST SP 800-171 Rev. 3: 03.14.02; NIST SP 800-53 Rev. 5: SI-3.  
 Remediation due 2027-01-27 (30 days, high severity). Owner: unassigned.
 
-**F-019 — Components are still supported by their makers**  
+**F-022 — Components are still supported by their makers**  
 Affects NIST SP 800-171 Rev. 3: 03.16.02; NIST SP 800-53 Rev. 5: SA-22.  
 Remediation due 2027-01-27 (30 days, high severity). Owner: unassigned.
 
-**F-020 — Certificates and DNS are trustworthy**  
+**F-023 — Certificates and DNS are trustworthy**  
 Affects NIST SP 800-53 Rev. 5: SC-17, SC-20, SC-21, SC-22.  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-021 — Development, test and production are kept apart**  
+**F-024 — Development, test and production are kept apart**  
 Affects ISO/IEC 27001:2022 Annex A: A.8.31.  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-022 — Sensitive data is masked where it need not be seen, and test data is protected**  
+**F-025 — Sensitive data is masked where it need not be seen, and test data is protected**  
 Affects ISO/IEC 27001:2022 Annex A: A.8.11, A.8.33.  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-023 — Email the organization runs, or has hosted in its domain, is filtered for spam**  
+**F-026 — Email the organization runs, or has hosted in its domain, is filtered for spam**  
 Affects NIST SP 800-53 Rev. 5: SI-8, SI-8(2).  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-024 — Backups and processing can continue somewhere else**  
+**F-027 — Backups and processing can continue somewhere else**  
 Affects ISO/IEC 27001:2022 Annex A: A.8.14; NIST SP 800-53 Rev. 5: CP-6, CP-7, CP-6(1), CP-7(1).  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-025 — The system withstands floods of traffic and does not run out of capacity**  
+**F-028 — The system withstands floods of traffic and does not run out of capacity**  
 Affects ISO/IEC 27001:2022 Annex A: A.8.6; NIST SP 800-53 Rev. 5: SC-5; AICPA Trust Services Criteria (SOC 2): A1.1.  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-026 — Browser sessions are authentic and mobile code is controlled**  
+**F-029 — Browser sessions are authentic and mobile code is controlled**  
 Affects NIST SP 800-171 Rev. 3: 03.13.13, 03.13.15; NIST SP 800-53 Rev. 5: SC-18, SC-23.  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-027 — Software, components and protected health information are checked for tampering**  
+**F-030 — Software, components and protected health information are checked for tampering**  
 Affects NIST SP 800-53 Rev. 5: SI-7, SR-10, SR-11, SI-7(1).  
 Not counted against requirements this system's facts rule out: HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.312(c)(1), 164.312(c)(2), 164.312(e)(2)(i).  
 Remediation due 2027-01-27 (30 days, high severity). Owner: unassigned.
 
-**F-028 — Only authorized software runs, used within its licences**  
+**F-031 — Only authorized software runs, used within its licences**  
 Affects ISO/IEC 27001:2022 Annex A: A.5.32; NIST SP 800-171 Rev. 3: 03.04.08; NIST SP 800-53 Rev. 5: CM-10.  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-029 — Users from outside the organization are identified and authenticated**  
+**F-032 — Users from outside the organization are identified and authenticated**  
 Affects NIST SP 800-53 Rev. 5: IA-8.  
 Remediation due 2027-01-27 (30 days, high severity). Owner: unassigned.
 
-**F-030 — Information flows only where it is allowed**  
+**F-033 — Information flows only where it is allowed**  
 Affects NIST SP 800-171 Rev. 3: 03.01.03; NIST SP 800-53 Rev. 5: AC-4, AC-14, CA-9.  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-031 — Applications check their input, fail safely and protect memory**  
+**F-034 — Applications check their input, fail safely and protect memory**  
 Affects ISO/IEC 27001:2022 Annex A: A.8.26; NIST SP 800-53 Rev. 5: SI-10, SI-11, SI-16.  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
-**F-032 — Administrators and users have documentation for using the system securely**  
+**F-035 — Administrators and users have documentation for using the system securely**  
 Affects NIST SP 800-53 Rev. 5: SA-5.  
+Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
+
+**F-036 — A continuity plan keeps the system available through disruption, and it is tested**  
+Affects ISO/IEC 27001:2022 Annex A: A.5.30, A.5.29; NIST SP 800-53 Rev. 5: CP-2, CP-4, CP-8, CP-2(1), CP-2(3), CP-2(8), CP-4(1), CP-6(3), CP-7(2), CP-7(3), CP-8(1), CP-8(2); AICPA Trust Services Criteria (SOC 2): CC9.1.  
+Not counted against requirements this system's facts rule out: HIPAA Security Rule, 45 CFR Part 164 Subpart C: 164.308(a)(7)(i), 164.308(a)(7)(ii)(B), 164.308(a)(7)(ii)(C), 164.312(a)(2)(ii).  
+Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
+
+**F-037 — Supply-chain risk is managed, including for outsourced development**  
+Affects ISO/IEC 27001:2022 Annex A: A.5.21, A.8.30; NIST SP 800-171 Rev. 3: 03.17.01, 03.17.02, 03.17.03; NIST SP 800-53 Rev. 5: SA-4, SR-2, SR-5, SR-6, SR-8, SA-4(1), SA-4(2), SA-4(9), SR-2(1), SR-11(1), SR-11(2).  
+Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
+
+**F-038 — AI risks and impacts are assessed and treated, with human oversight defined**  
+Affects ISO/IEC 42001:2023 Annex A (AI management): A.5.2, A.5.3, A.5.4, A.5.5, A.4.5; NIST AI Risk Management Framework 1.0: GOVERN 2.3, GOVERN 3.1, GOVERN 3.2, GOVERN 4.1, GOVERN 4.2, GOVERN 4.3, MAP 1.2, MAP 1.3, MAP 1.4, MAP 1.6, MAP 3.1, MAP 3.2, MAP 3.3, MAP 3.4, MAP 3.5, MAP 5.1, MAP 5.2, MANAGE 1.1, MANAGE 1.2, MANAGE 1.3, MANAGE 1.4, MAP 1.5.  
+Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
+
+**F-039 — A senior official authorizes the system to operate**  
+Affects NIST SP 800-53 Rev. 5: CA-6.  
 Remediation due 2027-03-28 (90 days, moderate severity). Owner: unassigned.
 
 ### 5.1 Accepted deviations
@@ -1285,162 +1323,162 @@ Every status above resolves to a row here. Hashes are of the captured content at
 
 | ID | Type | Source | Collected | SHA-256 | Supports |
 |---|---|---|---|---|---|
-| E-001 | note | `validator` | 2026-12-28T17:12:19 | `75ce638403ddf07c…` | chk-access-agreements |
-| E-002 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-28T17:12:19 | `440fe9e194460fca…` | chk-access-review-recorded |
-| E-003 | attestation | `attestations/chk-account-management-automated…` | 2026-12-28T17:12:19 | `cc8b760720d18ac0…` | chk-account-management-automated |
-| E-004 | attestation | `attestations/chk-acquisition-and-scrm.json` | 2026-12-28T17:12:19 | `2794e49d7997bc5c…` | chk-acquisition-and-scrm |
-| E-005 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-28T17:12:19 | `a9b6c623259bc5e0…` | chk-ai-acceptable-use |
-| E-006 | note | `validator` | 2026-12-28T17:12:19 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
-| E-007 | note | `validator` | 2026-12-28T17:12:19 | `5c86c380510414b8…` | chk-ai-concern-reporting |
-| E-008 | note | `validator` | 2026-12-28T17:12:19 | `bed5be92dea1075f…` | chk-ai-data-documented |
-| E-009 | note | `validator` | 2026-12-28T17:12:19 | `41a801f66583e290…` | chk-ai-deactivation |
-| E-010 | note | `validator` | 2026-12-28T17:12:19 | `e07add5890db3b34…` | chk-ai-development-process |
-| E-011 | note | `validator` | 2026-12-28T17:12:19 | `912e8c97034f1483…` | chk-ai-evaluation-plan |
-| E-012 | note | `validator` | 2026-12-28T17:12:19 | `854368601b788331…` | chk-ai-evaluation-results |
-| E-013 | note | `validator` | 2026-12-28T17:12:19 | `bdad093c5a42cc00…` | chk-ai-external-reporting |
-| E-014 | attestation | `attestations/chk-ai-impact-assessment.json` | 2026-12-28T17:12:19 | `f9be55d00d29a708…` | chk-ai-impact-assessment |
-| E-015 | note | `validator` | 2026-12-28T17:12:19 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
-| E-016 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-28T17:12:19 | `06c36bb97ed35b09…` | chk-ai-inventory-present |
-| E-017 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-28T17:12:20 | `5349052f5de8a720…` | chk-ai-keys-not-in-source |
-| E-018 | note | `validator` | 2026-12-28T17:12:20 | `a2c9144bbfd9dd6a…` | chk-ai-monitoring-feedback |
-| E-019 | attestation | `attestations/chk-ai-oversight-roles.json` | 2026-12-28T17:12:20 | `d2a3f63c3cf3b134…` | chk-ai-oversight-roles |
-| E-020 | attestation | `attestations/chk-ai-policy-reviewed.json` | 2026-12-28T17:12:20 | `71c0b7b072f29b5a…` | chk-ai-policy-reviewed |
-| E-021 | attestation | `attestations/chk-ai-risk-treatment.json` | 2026-12-28T17:12:20 | `e9abb543286ed8d3…` | chk-ai-risk-treatment |
-| E-022 | attestation | `attestations/chk-ai-supplier-terms.json` | 2026-12-28T17:12:20 | `22f503ea205fabf1…` | chk-ai-supplier-terms |
-| E-023 | attestation | `attestations/chk-ai-third-party-components.json` | 2026-12-28T17:12:20 | `5b8bd542ea3f6208…` | chk-ai-third-party-components |
-| E-024 | attestation | `attestations/chk-ai-tooling-documented.json` | 2026-12-28T17:12:20 | `1200d81473600bf4…` | chk-ai-tooling-documented |
-| E-025 | attestation | `attestations/chk-ai-user-information.json` | 2026-12-28T17:12:20 | `97bc5ab81949f69c…` | chk-ai-user-information |
-| E-026 | command-output | `bash tools/checks/alternate_sites.sh` | 2026-12-28T17:12:21 | `c9534a60f16db420…` | chk-alternate-sites |
-| E-027 | command-output | `bash tools/checks/application_safety.sh` | 2026-12-28T17:12:21 | `ca76c79e14440799…` | chk-application-safety |
-| E-028 | command-output | `bash tools/checks/assessment_current.sh` | 2026-12-28T17:12:21 | `1d63010726da9081…` | chk-assessment-current |
-| E-029 | attestation | `attestations/chk-audit-additional-content.json` | 2026-12-28T17:12:21 | `c31393fbda50949a…` | chk-audit-additional-content |
-| E-030 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-28T17:12:21 | `0b16b196f04e2765…` | chk-audit-logging-configured |
-| E-031 | attestation | `attestations/chk-audit-record-generation.json` | 2026-12-28T17:12:21 | `49ea614b2e28cc80…` | chk-audit-record-generation |
-| E-032 | note | `validator` | 2026-12-28T17:12:21 | `06f643c7b56b2260…` | chk-audit-reduction |
-| E-033 | note | `validator` | 2026-12-28T17:12:21 | `f8a44012c3737f69…` | chk-audit-testing-protected |
-| E-034 | command-output | `bash tools/checks/auth_hardening.sh` | 2026-12-28T17:12:21 | `0893bbd9f009b277…` | chk-auth-hardening |
-| E-035 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-28T17:12:22 | `ac02532a6d053fa1…` | chk-authorization-enforced |
-| E-036 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-28T17:12:22 | `f988987932445fbb…` | chk-authorization-enforced |
-| E-037 | attestation | `attestations/chk-authorization-to-operate.json` | 2026-12-28T17:12:22 | `c8d0ede481c8cdfc…` | chk-authorization-to-operate |
-| E-038 | command-output | `bash tools/checks/authorized_software.sh` | 2026-12-28T17:12:22 | `aca41887ac6dab3c…` | chk-authorized-software |
-| E-039 | attestation | `attestations/chk-awareness-insider-social.json` | 2026-12-28T17:12:22 | `1058af0330128a51…` | chk-awareness-insider-social |
-| E-040 | note | `validator` | 2026-12-28T17:12:22 | `78f264b914c1bc68…` | chk-backup-before-moving |
-| E-041 | note | `validator` | 2026-12-28T17:12:22 | `1f6923e67602cd14…` | chk-backup-integrity |
-| E-042 | attestation | `attestations/chk-baseline-configuration-maint…` | 2026-12-28T17:12:22 | `8ff00434b7f6a1bb…` | chk-baseline-configuration-maintained |
-| E-043 | command-output | `bash tools/checks/boundary_protection.sh` | 2026-12-28T17:12:22 | `a39d8e61761a16c9…` | chk-boundary-protection |
-| E-044 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-28T17:12:22 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
-| E-045 | attestation | `attestations/chk-branch-protection.json` | 2026-12-28T17:12:22 | `36ad8d8e207ff923…` | chk-branch-protection |
-| E-046 | command-output | `bash tools/checks/capacity.sh` | 2026-12-28T17:12:22 | `7f3913e652708801…` | chk-capacity |
-| E-047 | command-output | `bash tools/checks/certificates_dns.sh` | 2026-12-28T17:12:22 | `bfae572b21a87a44…` | chk-certificates-dns |
-| E-048 | note | `validator` | 2026-12-28T17:12:22 | `c9001c72c196e9a7…` | chk-change-impact-analysed |
-| E-049 | note | `validator` | 2026-12-28T17:12:22 | `548fe3ab7b8ec192…` | chk-change-testing-representation |
-| E-050 | note | `validator` | 2026-12-28T17:12:22 | `d70d8d7a0c002ce7…` | chk-cloud-services |
-| E-051 | command-output | `bash tools/checks/code_analysis.sh` | 2026-12-28T17:12:22 | `f488987ceacbbd31…` | chk-code-analysis |
-| E-052 | note | `validator` | 2026-12-28T17:12:23 | `d24e57f5598807cb…` | chk-confidential-information-identified |
-| E-053 | attestation | `attestations/chk-configuration-plan.json` | 2026-12-28T17:12:23 | `3a20f4f33fe2f824…` | chk-configuration-plan |
-| E-054 | attestation | `attestations/chk-continuity-plan-depth.json` | 2026-12-28T17:12:23 | `3316003945a3e10f…` | chk-continuity-plan-depth |
-| E-055 | attestation | `attestations/chk-continuity-plan.json` | 2026-12-28T17:12:23 | `3c8eb76a95ad11bc…` | chk-continuity-plan |
-| E-056 | note | `validator` | 2026-12-28T17:12:23 | `d8b516cf36e965d4…` | chk-continuous-monitoring-independence |
-| E-057 | command-output | `bash tools/checks/control_heartbeats.sh` | 2026-12-28T17:12:23 | `2f3c0058ce017639…` | chk-control-heartbeats |
-| E-058 | note | `validator` | 2026-12-28T17:12:23 | `89ba7a8e5fa6912d…` | chk-crypto-module-authentication |
-| E-059 | command-output | `bash tools/checks/data_in_use.sh` | 2026-12-28T17:12:23 | `f75247a84fff65ac…` | chk-data-in-use |
-| E-060 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-28T17:12:23 | `41586faf1fcdd503…` | chk-data-provenance-recorded |
-| E-061 | note | `validator` | 2026-12-28T17:12:23 | `2836d8193133ae54…` | chk-data-subject-requests |
-| E-062 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-28T17:12:23 | `a2c2cbe27228a723…` | chk-dependency-scan |
-| E-063 | note | `validator` | 2026-12-28T17:12:23 | `618434ba54840bd7…` | chk-disclosures-recorded |
-| E-064 | attestation | `attestations/chk-documentation-retention.json` | 2026-12-28T17:12:23 | `0fc83aae2bdab61f…` | chk-documentation-retention |
-| E-065 | note | `validator` | 2026-12-28T17:12:23 | `86e4af9aeab586df…` | chk-duties-separated |
-| E-066 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-28T17:12:23 | `a92368777bb27542…` | chk-encryption-at-rest |
-| E-067 | attestation | `attestations/chk-endpoints-managed.json` | 2026-12-28T17:12:23 | `be790971be93d33d…` | chk-endpoints-managed |
-| E-068 | command-output | `bash tools/checks/environment_separation.sh` | 2026-12-28T17:12:23 | `9dc30964fb564b78…` | chk-environment-separation |
-| E-069 | attestation | `attestations/chk-event-closure-evidence.json` | 2026-12-28T17:12:23 | `a2ce0abdf2af32a5…` | chk-event-closure-evidence |
-| E-070 | note | `validator` | 2026-12-28T17:12:23 | `ca7a562ad481eb62…` | chk-event-reporting-and-evidence |
-| E-071 | note | `validator` | 2026-12-28T17:12:23 | `204dcbadc70025e7…` | chk-external-authenticators |
-| E-072 | attestation | `attestations/chk-external-connections.json` | 2026-12-28T17:12:23 | `6f571d195cfc6d6e…` | chk-external-connections |
-| E-073 | note | `validator` | 2026-12-28T17:12:23 | `d8b94170afa7706a…` | chk-external-systems-use |
-| E-074 | command-output | `bash tools/checks/external_users.sh` | 2026-12-28T17:12:23 | `02ff95cb118591c2…` | chk-external-users |
-| E-075 | note | `validator` | 2026-12-28T17:12:23 | `4f29bdfa8e3d62ae…` | chk-flaw-remediation-status-automated |
-| E-076 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-28T17:12:23 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
-| E-077 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-28T17:12:24 | `ada0aa0c9ea01e86…` | chk-iac-present |
-| E-078 | command-output | `bash tools/checks/identifiers.sh` | 2026-12-28T17:12:24 | `b88519ca2d84d87c…` | chk-identifiers |
-| E-079 | attestation | `attestations/chk-identity-evidence.json` | 2026-12-28T17:12:24 | `da006c931fb4f68a…` | chk-identity-evidence |
-| E-080 | attestation | `attestations/chk-identity-proofing.json` | 2026-12-28T17:12:24 | `2aaca0a240dacb80…` | chk-identity-proofing |
-| E-081 | note | `validator` | 2026-12-28T17:12:24 | `07cef93c746f016f…` | chk-incident-handling-integration |
-| E-082 | attestation | `attestations/chk-incident-reporting-support.json` | 2026-12-28T17:12:24 | `fc5ab6318958c59f…` | chk-incident-reporting-support |
-| E-083 | attestation | `attestations/chk-incident-reporting.json` | 2026-12-28T17:12:24 | `47b5536f3985c58c…` | chk-incident-reporting |
-| E-084 | note | `validator` | 2026-12-28T17:12:24 | `ca840e3ea87ca98a…` | chk-incident-response-plan |
-| E-085 | attestation | `attestations/chk-independent-review.json` | 2026-12-28T17:12:24 | `de216748949b1188…` | chk-independent-review |
-| E-086 | note | `validator` | 2026-12-28T17:12:24 | `cbc4a6227e3af4d4…` | chk-information-classified |
-| E-087 | attestation | `attestations/chk-information-deleted.json` | 2026-12-28T17:12:24 | `246fa339976bc18d…` | chk-information-deleted |
-| E-088 | note | `validator` | 2026-12-28T17:12:24 | `93b4bb1456c7c7e5…` | chk-information-exchange |
-| E-089 | command-output | `bash tools/checks/information_flow.sh` | 2026-12-28T17:12:24 | `b6a323becc83fb7e…` | chk-information-flow |
-| E-090 | note | `validator` | 2026-12-28T17:12:24 | `ed365c047e6f8f37…` | chk-information-location |
-| E-091 | command-output | `bash tools/checks/integrity.sh` | 2026-12-28T17:12:24 | `2b90e9d2ff25327a…` | chk-integrity |
-| E-092 | note | `validator` | 2026-12-28T17:12:24 | `a41778fa95c94a81…` | chk-inventory-automation |
-| E-093 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-28T17:12:24 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
-| E-094 | attestation | `attestations/chk-joiners-movers-leavers.json` | 2026-12-28T17:12:24 | `2ab8e207766114b5…` | chk-joiners-movers-leavers |
-| E-095 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-28T17:12:24 | `bd39132f3df26dce…` | chk-least-functionality |
-| E-096 | note | `validator` | 2026-12-28T17:12:24 | `ad294bbcb7515380…` | chk-least-privilege-depth |
-| E-097 | attestation | `attestations/chk-legal-requirements.json` | 2026-12-28T17:12:24 | `c618c6a9c691d33a…` | chk-legal-requirements |
-| E-098 | command-output | `bash tools/checks/log_protection.sh` | 2026-12-28T17:12:24 | `4dedea55c11298bb…` | chk-log-protection |
-| E-099 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-28T17:12:24 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
-| E-100 | note | `validator` | 2026-12-28T17:12:24 | `a5e72d2665180d7a…` | chk-logging-failure-alerts |
-| E-101 | attestation | `attestations/chk-maintenance-controlled.json` | 2026-12-28T17:12:24 | `f6a06d909ac5afa5…` | chk-maintenance-controlled |
-| E-102 | attestation | `attestations/chk-maintenance-tools-inspected.…` | 2026-12-28T17:12:24 | `037ce89b07ecfff5…` | chk-maintenance-tools-inspected |
-| E-103 | command-output | `bash tools/checks/malicious_code.sh` | 2026-12-28T17:12:24 | `cd0f78999ac850c3…` | chk-malicious-code |
-| E-104 | note | `validator` | 2026-12-28T17:12:24 | `c1de1d72260510c2…` | chk-management-review |
-| E-105 | attestation | `attestations/chk-media-and-labelling.json` | 2026-12-28T17:12:24 | `27c4cbc5ac7ce267…` | chk-media-and-labelling |
-| E-106 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-28T17:12:24 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
-| E-107 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-28T17:12:24 | `4e644d32626fdcfe…` | chk-mfa-enforced |
-| E-108 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-28T17:12:24 | `6a75291060913038…` | chk-model-registry-versioned |
-| E-109 | note | `validator` | 2026-12-28T17:12:24 | `32925400d401fac8…` | chk-monitoring-automation |
-| E-110 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-28T17:12:26 | `3b8857fe5be45804…` | chk-no-secrets-in-repo |
-| E-111 | note | `validator` | 2026-12-28T17:12:26 | `601de8023c6df31c…` | chk-password-authentication |
-| E-112 | note | `validator` | 2026-12-28T17:12:26 | `fabaee70cd47407f…` | chk-personal-information-lifecycle |
-| E-113 | note | `validator` | 2026-12-28T17:12:26 | `79f8ae5f571500f1…` | chk-personal-information-protected |
-| E-114 | attestation | `attestations/chk-personnel-security.json` | 2026-12-28T17:12:26 | `9be4dcf23c71ca4e…` | chk-personnel-security |
-| E-115 | note | `validator` | 2026-12-28T17:12:26 | `ffd4a2f3b31d1685…` | chk-physical-monitoring-alarms |
-| E-116 | note | `validator` | 2026-12-28T17:12:26 | `ab147d4dd5932f18…` | chk-physical-premises |
-| E-117 | note | `validator` | 2026-12-28T17:12:26 | `c27bf7ea4664e65f…` | chk-physical-provider |
-| E-118 | note | `validator` | 2026-12-28T17:12:26 | `b2bbb9cedf63a0a5…` | chk-pki-authentication |
-| E-119 | attestation | `attestations/chk-policy-approved.json` | 2026-12-28T17:12:26 | `3bc788d1d466f437…` | chk-policy-approved |
-| E-120 | command-output | `bash tools/checks/policy_coverage.sh` | 2026-12-28T17:12:26 | `fd63c390b5e4c824…` | chk-policy-coverage |
-| E-121 | note | `validator` | 2026-12-28T17:12:26 | `57b7b46c1fbb689f…` | chk-privacy-breach-notification |
-| E-122 | note | `validator` | 2026-12-28T17:12:26 | `b1f259fc7f570596…` | chk-privacy-notice-and-consent |
-| E-123 | command-output | `bash tools/checks/privileged_accounts.sh` | 2026-12-28T17:12:26 | `03452b5838f1334c…` | chk-privileged-accounts |
-| E-124 | note | `validator` | 2026-12-28T17:12:26 | `321c4a8d14ff0c67…` | chk-processing-integrity |
-| E-125 | note | `validator` | 2026-12-28T17:12:26 | `e1c76ea212b1c78f…` | chk-processing-specified |
-| E-126 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-28T17:12:27 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
-| E-127 | note | `validator` | 2026-12-28T17:12:27 | `43a80eb1628b68bb…` | chk-public-content-reviewed |
-| E-128 | attestation | `attestations/chk-records-retention.json` | 2026-12-28T17:12:27 | `9d53b66ab984f3e3…` | chk-records-retention |
-| E-129 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-28T17:12:27 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
-| E-130 | command-output | `bash tools/checks/remote_access.sh` | 2026-12-28T17:12:27 | `acc16d75bd6787be…` | chk-remote-access |
-| E-131 | note | `validator` | 2026-12-28T17:12:27 | `772ebe735521c463…` | chk-replay-resistant-authentication |
-| E-132 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-28T17:12:27 | `82e0026ce2d94c52…` | chk-restore-test-evidence |
-| E-133 | note | `validator` | 2026-12-28T17:12:27 | `3bc44a930fd758aa…` | chk-risk-assessment |
-| E-134 | attestation | `attestations/chk-secure-development-lifecycle…` | 2026-12-28T17:12:27 | `4aed134e84d38b64…` | chk-secure-development-lifecycle |
-| E-135 | attestation | `attestations/chk-security-architecture.json` | 2026-12-28T17:12:27 | `fd8b8390c4347d26…` | chk-security-architecture |
-| E-136 | command-output | `bash tools/checks/security_event_register.sh` | 2026-12-28T17:12:27 | `2f3f5c53432d0e5f…` | chk-security-event-register |
-| E-137 | command-output | `bash tools/checks/security_plan_complete.sh` | 2026-12-28T17:12:27 | `f7a5f860abfa085d…` | chk-security-plan-complete |
-| E-138 | note | `validator` | 2026-12-28T17:12:27 | `a017397b9571d44e…` | chk-security-roles-assigned |
-| E-139 | note | `validator` | 2026-12-28T17:12:27 | `42bd14b1df601512…` | chk-security-settings-attested |
-| E-140 | attestation | `attestations/chk-security-training.json` | 2026-12-28T17:12:27 | `0625ba20314d563b…` | chk-security-training |
-| E-141 | command-output | `bash tools/checks/session_controls.sh` | 2026-12-28T17:12:27 | `39e49c2cad1fe48a…` | chk-session-controls |
-| E-142 | command-output | `bash tools/checks/sessions_and_code.sh` | 2026-12-28T17:12:27 | `98fc3c6550f940fa…` | chk-sessions-and-code |
-| E-143 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-28T17:12:27 | `15313be48acc11bc…` | chk-shadow-ai-detection |
-| E-144 | note | `validator` | 2026-12-28T17:12:27 | `75287cd5f26ba69b…` | chk-social-media-rules |
-| E-145 | note | `validator` | 2026-12-28T17:12:27 | `3b450616b0eab700…` | chk-software-allowlist |
-| E-146 | note | `validator` | 2026-12-28T17:12:27 | `5267a5a7fb571375…` | chk-source-and-change-access |
-| E-147 | command-output | `bash tools/checks/spam_protection.sh` | 2026-12-28T17:12:27 | `f238e46ac48d04e7…` | chk-spam-protection |
-| E-148 | note | `validator` | 2026-12-28T17:12:27 | `9508991a5e01cf2e…` | chk-supplier-agreements |
-| E-149 | note | `validator` | 2026-12-28T17:12:27 | `a8ba5bbdf126f9db…` | chk-supply-chain-and-criticality |
-| E-150 | attestation | `attestations/chk-supply-chain-risk.json` | 2026-12-28T17:12:27 | `279bafdcde352b25…` | chk-supply-chain-risk |
-| E-151 | command-output | `bash tools/checks/supported_components.sh` | 2026-12-28T17:12:27 | `810489099b4b9ea9…` | chk-supported-components |
-| E-152 | command-output | `bash tools/checks/system_documentation.sh` | 2026-12-28T17:12:27 | `2b2afb1ab5a17e88…` | chk-system-documentation |
-| E-153 | note | `validator` | 2026-12-28T17:12:27 | `6f7681162ae603f4…` | chk-threat-intelligence |
-| E-154 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-28T17:12:28 | `0dcede5f624fb269…` | chk-tls-minimum-version |
-| E-155 | attestation | `attestations/chk-vulnerability-scanning-scope…` | 2026-12-28T17:12:28 | `794d2148ecda4e75…` | chk-vulnerability-scanning-scope |
-| E-156 | attestation | `attestations/chk-wireless-and-device-encrypti…` | 2026-12-28T17:12:28 | `5d1502bc55c7ec84…` | chk-wireless-and-device-encryption |
+| E-001 | note | `validator` | 2026-12-28T17:39:45 | `75ce638403ddf07c…` | chk-access-agreements |
+| E-002 | attestation | `attestations/chk-access-review-recorded.json` | 2026-12-28T17:39:45 | `440fe9e194460fca…` | chk-access-review-recorded |
+| E-003 | attestation | `attestations/chk-account-management-automated…` | 2026-12-28T17:39:45 | `cc8b760720d18ac0…` | chk-account-management-automated |
+| E-004 | attestation | `attestations/chk-acquisition-and-scrm.json` | 2026-12-28T17:39:45 | `2794e49d7997bc5c…` | chk-acquisition-and-scrm |
+| E-005 | attestation | `attestations/chk-ai-acceptable-use.json` | 2026-12-28T17:39:45 | `a9b6c623259bc5e0…` | chk-ai-acceptable-use |
+| E-006 | note | `validator` | 2026-12-28T17:39:45 | `96dbb841d0c00700…` | chk-ai-adversarial-testing |
+| E-007 | note | `validator` | 2026-12-28T17:39:45 | `5c86c380510414b8…` | chk-ai-concern-reporting |
+| E-008 | note | `validator` | 2026-12-28T17:39:45 | `bed5be92dea1075f…` | chk-ai-data-documented |
+| E-009 | note | `validator` | 2026-12-28T17:39:45 | `41a801f66583e290…` | chk-ai-deactivation |
+| E-010 | note | `validator` | 2026-12-28T17:39:45 | `e07add5890db3b34…` | chk-ai-development-process |
+| E-011 | note | `validator` | 2026-12-28T17:39:45 | `912e8c97034f1483…` | chk-ai-evaluation-plan |
+| E-012 | note | `validator` | 2026-12-28T17:39:45 | `854368601b788331…` | chk-ai-evaluation-results |
+| E-013 | note | `validator` | 2026-12-28T17:39:45 | `bdad093c5a42cc00…` | chk-ai-external-reporting |
+| E-014 | attestation | `attestations/chk-ai-impact-assessment.json` | 2026-12-28T17:39:45 | `f9be55d00d29a708…` | chk-ai-impact-assessment |
+| E-015 | note | `validator` | 2026-12-28T17:39:45 | `4aa985915b4d37ea…` | chk-ai-incident-exercise |
+| E-016 | command-output | `bash tools/checks/ai_inventory_present.sh` | 2026-12-28T17:39:45 | `06c36bb97ed35b09…` | chk-ai-inventory-present |
+| E-017 | command-output | `bash tools/checks/ai_keys_not_in_source.sh` | 2026-12-28T17:39:46 | `5349052f5de8a720…` | chk-ai-keys-not-in-source |
+| E-018 | note | `validator` | 2026-12-28T17:39:46 | `a2c9144bbfd9dd6a…` | chk-ai-monitoring-feedback |
+| E-019 | attestation | `attestations/chk-ai-oversight-roles.json` | 2026-12-28T17:39:46 | `2c58546e2650cb4f…` | chk-ai-oversight-roles |
+| E-020 | attestation | `attestations/chk-ai-policy-reviewed.json` | 2026-12-28T17:39:46 | `1beb1909442787f5…` | chk-ai-policy-reviewed |
+| E-021 | attestation | `attestations/chk-ai-risk-treatment.json` | 2026-12-28T17:39:46 | `e9abb543286ed8d3…` | chk-ai-risk-treatment |
+| E-022 | attestation | `attestations/chk-ai-supplier-terms.json` | 2026-12-28T17:39:46 | `22f503ea205fabf1…` | chk-ai-supplier-terms |
+| E-023 | attestation | `attestations/chk-ai-third-party-components.json` | 2026-12-28T17:39:46 | `5b8bd542ea3f6208…` | chk-ai-third-party-components |
+| E-024 | attestation | `attestations/chk-ai-tooling-documented.json` | 2026-12-28T17:39:46 | `1200d81473600bf4…` | chk-ai-tooling-documented |
+| E-025 | attestation | `attestations/chk-ai-user-information.json` | 2026-12-28T17:39:46 | `97bc5ab81949f69c…` | chk-ai-user-information |
+| E-026 | command-output | `bash tools/checks/alternate_sites.sh` | 2026-12-28T17:39:46 | `c9534a60f16db420…` | chk-alternate-sites |
+| E-027 | command-output | `bash tools/checks/application_safety.sh` | 2026-12-28T17:39:46 | `ca76c79e14440799…` | chk-application-safety |
+| E-028 | command-output | `bash tools/checks/assessment_current.sh` | 2026-12-28T17:39:46 | `1d63010726da9081…` | chk-assessment-current |
+| E-029 | attestation | `attestations/chk-audit-additional-content.json` | 2026-12-28T17:39:46 | `c31393fbda50949a…` | chk-audit-additional-content |
+| E-030 | command-output | `bash tools/checks/audit_logging_configured.sh` | 2026-12-28T17:39:46 | `0b16b196f04e2765…` | chk-audit-logging-configured |
+| E-031 | attestation | `attestations/chk-audit-record-generation.json` | 2026-12-28T17:39:46 | `49ea614b2e28cc80…` | chk-audit-record-generation |
+| E-032 | note | `validator` | 2026-12-28T17:39:46 | `06f643c7b56b2260…` | chk-audit-reduction |
+| E-033 | note | `validator` | 2026-12-28T17:39:46 | `f8a44012c3737f69…` | chk-audit-testing-protected |
+| E-034 | command-output | `bash tools/checks/auth_hardening.sh` | 2026-12-28T17:39:46 | `0893bbd9f009b277…` | chk-auth-hardening |
+| E-035 | command-output | `bash tools/checks/authorization_enforced.sh` | 2026-12-28T17:39:47 | `2860cad6a2ecb9bc…` | chk-authorization-enforced |
+| E-036 | attestation | `attestations/chk-authorization-enforced.json` | 2026-12-28T17:39:47 | `f988987932445fbb…` | chk-authorization-enforced |
+| E-037 | attestation | `attestations/chk-authorization-to-operate.json` | 2026-12-28T17:39:47 | `c8d0ede481c8cdfc…` | chk-authorization-to-operate |
+| E-038 | command-output | `bash tools/checks/authorized_software.sh` | 2026-12-28T17:39:47 | `aca41887ac6dab3c…` | chk-authorized-software |
+| E-039 | attestation | `attestations/chk-awareness-insider-social.json` | 2026-12-28T17:39:47 | `1058af0330128a51…` | chk-awareness-insider-social |
+| E-040 | note | `validator` | 2026-12-28T17:39:47 | `78f264b914c1bc68…` | chk-backup-before-moving |
+| E-041 | note | `validator` | 2026-12-28T17:39:47 | `1f6923e67602cd14…` | chk-backup-integrity |
+| E-042 | attestation | `attestations/chk-baseline-configuration-maint…` | 2026-12-28T17:39:47 | `8ff00434b7f6a1bb…` | chk-baseline-configuration-maintained |
+| E-043 | command-output | `bash tools/checks/boundary_protection.sh` | 2026-12-28T17:39:48 | `a39d8e61761a16c9…` | chk-boundary-protection |
+| E-044 | command-output | `bash tools/checks/branch_protection.sh` | 2026-12-28T17:39:48 | `b1f0ffa0aa5cb696…` | chk-branch-protection |
+| E-045 | attestation | `attestations/chk-branch-protection.json` | 2026-12-28T17:39:48 | `36ad8d8e207ff923…` | chk-branch-protection |
+| E-046 | command-output | `bash tools/checks/capacity.sh` | 2026-12-28T17:39:48 | `7f3913e652708801…` | chk-capacity |
+| E-047 | command-output | `bash tools/checks/certificates_dns.sh` | 2026-12-28T17:39:48 | `bfae572b21a87a44…` | chk-certificates-dns |
+| E-048 | note | `validator` | 2026-12-28T17:39:48 | `c9001c72c196e9a7…` | chk-change-impact-analysed |
+| E-049 | note | `validator` | 2026-12-28T17:39:48 | `548fe3ab7b8ec192…` | chk-change-testing-representation |
+| E-050 | note | `validator` | 2026-12-28T17:39:48 | `d70d8d7a0c002ce7…` | chk-cloud-services |
+| E-051 | command-output | `bash tools/checks/code_analysis.sh` | 2026-12-28T17:39:48 | `f488987ceacbbd31…` | chk-code-analysis |
+| E-052 | note | `validator` | 2026-12-28T17:39:48 | `d24e57f5598807cb…` | chk-confidential-information-identified |
+| E-053 | attestation | `attestations/chk-configuration-plan.json` | 2026-12-28T17:39:48 | `3a20f4f33fe2f824…` | chk-configuration-plan |
+| E-054 | attestation | `attestations/chk-continuity-plan-depth.json` | 2026-12-28T17:39:48 | `3316003945a3e10f…` | chk-continuity-plan-depth |
+| E-055 | attestation | `attestations/chk-continuity-plan.json` | 2026-12-28T17:39:48 | `3c8eb76a95ad11bc…` | chk-continuity-plan |
+| E-056 | note | `validator` | 2026-12-28T17:39:48 | `d8b516cf36e965d4…` | chk-continuous-monitoring-independence |
+| E-057 | command-output | `bash tools/checks/control_heartbeats.sh` | 2026-12-28T17:39:48 | `2f3c0058ce017639…` | chk-control-heartbeats |
+| E-058 | note | `validator` | 2026-12-28T17:39:48 | `89ba7a8e5fa6912d…` | chk-crypto-module-authentication |
+| E-059 | command-output | `bash tools/checks/data_in_use.sh` | 2026-12-28T17:39:48 | `f75247a84fff65ac…` | chk-data-in-use |
+| E-060 | command-output | `bash tools/checks/data_provenance_recorded.sh` | 2026-12-28T17:39:48 | `41586faf1fcdd503…` | chk-data-provenance-recorded |
+| E-061 | note | `validator` | 2026-12-28T17:39:48 | `2836d8193133ae54…` | chk-data-subject-requests |
+| E-062 | command-output | `bash tools/checks/dependency_scan.sh` | 2026-12-28T17:39:49 | `a2c2cbe27228a723…` | chk-dependency-scan |
+| E-063 | note | `validator` | 2026-12-28T17:39:49 | `618434ba54840bd7…` | chk-disclosures-recorded |
+| E-064 | attestation | `attestations/chk-documentation-retention.json` | 2026-12-28T17:39:49 | `0fc83aae2bdab61f…` | chk-documentation-retention |
+| E-065 | note | `validator` | 2026-12-28T17:39:49 | `86e4af9aeab586df…` | chk-duties-separated |
+| E-066 | command-output | `bash tools/checks/encryption_at_rest.sh` | 2026-12-28T17:39:49 | `a92368777bb27542…` | chk-encryption-at-rest |
+| E-067 | attestation | `attestations/chk-endpoints-managed.json` | 2026-12-28T17:39:49 | `be790971be93d33d…` | chk-endpoints-managed |
+| E-068 | command-output | `bash tools/checks/environment_separation.sh` | 2026-12-28T17:39:49 | `9dc30964fb564b78…` | chk-environment-separation |
+| E-069 | attestation | `attestations/chk-event-closure-evidence.json` | 2026-12-28T17:39:49 | `a2ce0abdf2af32a5…` | chk-event-closure-evidence |
+| E-070 | note | `validator` | 2026-12-28T17:39:49 | `ca7a562ad481eb62…` | chk-event-reporting-and-evidence |
+| E-071 | note | `validator` | 2026-12-28T17:39:49 | `204dcbadc70025e7…` | chk-external-authenticators |
+| E-072 | attestation | `attestations/chk-external-connections.json` | 2026-12-28T17:39:49 | `6f571d195cfc6d6e…` | chk-external-connections |
+| E-073 | note | `validator` | 2026-12-28T17:39:49 | `d8b94170afa7706a…` | chk-external-systems-use |
+| E-074 | command-output | `bash tools/checks/external_users.sh` | 2026-12-28T17:39:49 | `02ff95cb118591c2…` | chk-external-users |
+| E-075 | note | `validator` | 2026-12-28T17:39:49 | `4f29bdfa8e3d62ae…` | chk-flaw-remediation-status-automated |
+| E-076 | command-output | `bash tools/checks/guardrail_logging_configure…` | 2026-12-28T17:39:49 | `39dbc28a2edcc47d…` | chk-guardrail-logging-configured |
+| E-077 | command-output | `bash tools/checks/iac_present.sh` | 2026-12-28T17:39:49 | `ada0aa0c9ea01e86…` | chk-iac-present |
+| E-078 | command-output | `bash tools/checks/identifiers.sh` | 2026-12-28T17:39:49 | `b88519ca2d84d87c…` | chk-identifiers |
+| E-079 | attestation | `attestations/chk-identity-evidence.json` | 2026-12-28T17:39:49 | `da006c931fb4f68a…` | chk-identity-evidence |
+| E-080 | attestation | `attestations/chk-identity-proofing.json` | 2026-12-28T17:39:49 | `2aaca0a240dacb80…` | chk-identity-proofing |
+| E-081 | note | `validator` | 2026-12-28T17:39:49 | `07cef93c746f016f…` | chk-incident-handling-integration |
+| E-082 | attestation | `attestations/chk-incident-reporting-support.json` | 2026-12-28T17:39:49 | `fc5ab6318958c59f…` | chk-incident-reporting-support |
+| E-083 | attestation | `attestations/chk-incident-reporting.json` | 2026-12-28T17:39:49 | `d0080cff0f1dc29b…` | chk-incident-reporting |
+| E-084 | note | `validator` | 2026-12-28T17:39:49 | `ca840e3ea87ca98a…` | chk-incident-response-plan |
+| E-085 | attestation | `attestations/chk-independent-review.json` | 2026-12-28T17:39:49 | `de216748949b1188…` | chk-independent-review |
+| E-086 | note | `validator` | 2026-12-28T17:39:49 | `cbc4a6227e3af4d4…` | chk-information-classified |
+| E-087 | attestation | `attestations/chk-information-deleted.json` | 2026-12-28T17:39:49 | `246fa339976bc18d…` | chk-information-deleted |
+| E-088 | note | `validator` | 2026-12-28T17:39:49 | `93b4bb1456c7c7e5…` | chk-information-exchange |
+| E-089 | command-output | `bash tools/checks/information_flow.sh` | 2026-12-28T17:39:49 | `b6a323becc83fb7e…` | chk-information-flow |
+| E-090 | note | `validator` | 2026-12-28T17:39:49 | `ed365c047e6f8f37…` | chk-information-location |
+| E-091 | command-output | `bash tools/checks/integrity.sh` | 2026-12-28T17:39:49 | `2b90e9d2ff25327a…` | chk-integrity |
+| E-092 | note | `validator` | 2026-12-28T17:39:49 | `a41778fa95c94a81…` | chk-inventory-automation |
+| E-093 | attestation | `attestations/chk-ir-exercise-evidence.json` | 2026-12-28T17:39:49 | `f2e1b3e749076b1a…` | chk-ir-exercise-evidence |
+| E-094 | attestation | `attestations/chk-joiners-movers-leavers.json` | 2026-12-28T17:39:49 | `2ab8e207766114b5…` | chk-joiners-movers-leavers |
+| E-095 | command-output | `bash tools/checks/least_functionality.sh` | 2026-12-28T17:39:50 | `bd39132f3df26dce…` | chk-least-functionality |
+| E-096 | note | `validator` | 2026-12-28T17:39:50 | `ad294bbcb7515380…` | chk-least-privilege-depth |
+| E-097 | attestation | `attestations/chk-legal-requirements.json` | 2026-12-28T17:39:50 | `c618c6a9c691d33a…` | chk-legal-requirements |
+| E-098 | command-output | `bash tools/checks/log_protection.sh` | 2026-12-28T17:39:50 | `4dedea55c11298bb…` | chk-log-protection |
+| E-099 | attestation | `attestations/chk-log-review-cadence.json` | 2026-12-28T17:39:50 | `d5fe4336a70d57d9…` | chk-log-review-cadence |
+| E-100 | note | `validator` | 2026-12-28T17:39:50 | `a5e72d2665180d7a…` | chk-logging-failure-alerts |
+| E-101 | attestation | `attestations/chk-maintenance-controlled.json` | 2026-12-28T17:39:50 | `f6a06d909ac5afa5…` | chk-maintenance-controlled |
+| E-102 | attestation | `attestations/chk-maintenance-tools-inspected.…` | 2026-12-28T17:39:50 | `037ce89b07ecfff5…` | chk-maintenance-tools-inspected |
+| E-103 | command-output | `bash tools/checks/malicious_code.sh` | 2026-12-28T17:39:50 | `cd0f78999ac850c3…` | chk-malicious-code |
+| E-104 | note | `validator` | 2026-12-28T17:39:50 | `c1de1d72260510c2…` | chk-management-review |
+| E-105 | attestation | `attestations/chk-media-and-labelling.json` | 2026-12-28T17:39:50 | `27c4cbc5ac7ce267…` | chk-media-and-labelling |
+| E-106 | command-output | `bash tools/checks/mfa_enforced.sh` | 2026-12-28T17:39:50 | `8bd3ccf6727ed392…` | chk-mfa-enforced |
+| E-107 | attestation | `attestations/chk-mfa-enforced.json` | 2026-12-28T17:39:50 | `4e644d32626fdcfe…` | chk-mfa-enforced |
+| E-108 | command-output | `bash tools/checks/model_registry_versioned.sh` | 2026-12-28T17:39:50 | `6a75291060913038…` | chk-model-registry-versioned |
+| E-109 | note | `validator` | 2026-12-28T17:39:50 | `32925400d401fac8…` | chk-monitoring-automation |
+| E-110 | command-output | `bash tools/checks/no_secrets_in_repo.sh` | 2026-12-28T17:39:52 | `3b8857fe5be45804…` | chk-no-secrets-in-repo |
+| E-111 | note | `validator` | 2026-12-28T17:39:52 | `601de8023c6df31c…` | chk-password-authentication |
+| E-112 | note | `validator` | 2026-12-28T17:39:52 | `fabaee70cd47407f…` | chk-personal-information-lifecycle |
+| E-113 | note | `validator` | 2026-12-28T17:39:52 | `79f8ae5f571500f1…` | chk-personal-information-protected |
+| E-114 | attestation | `attestations/chk-personnel-security.json` | 2026-12-28T17:39:52 | `9be4dcf23c71ca4e…` | chk-personnel-security |
+| E-115 | note | `validator` | 2026-12-28T17:39:52 | `ffd4a2f3b31d1685…` | chk-physical-monitoring-alarms |
+| E-116 | note | `validator` | 2026-12-28T17:39:52 | `ab147d4dd5932f18…` | chk-physical-premises |
+| E-117 | note | `validator` | 2026-12-28T17:39:52 | `c27bf7ea4664e65f…` | chk-physical-provider |
+| E-118 | note | `validator` | 2026-12-28T17:39:52 | `b2bbb9cedf63a0a5…` | chk-pki-authentication |
+| E-119 | attestation | `attestations/chk-policy-approved.json` | 2026-12-28T17:39:52 | `7ca961b649d613b7…` | chk-policy-approved |
+| E-120 | command-output | `bash tools/checks/policy_coverage.sh` | 2026-12-28T17:39:52 | `fd63c390b5e4c824…` | chk-policy-coverage |
+| E-121 | note | `validator` | 2026-12-28T17:39:52 | `57b7b46c1fbb689f…` | chk-privacy-breach-notification |
+| E-122 | note | `validator` | 2026-12-28T17:39:52 | `b1f259fc7f570596…` | chk-privacy-notice-and-consent |
+| E-123 | command-output | `bash tools/checks/privileged_accounts.sh` | 2026-12-28T17:39:52 | `03452b5838f1334c…` | chk-privileged-accounts |
+| E-124 | note | `validator` | 2026-12-28T17:39:52 | `321c4a8d14ff0c67…` | chk-processing-integrity |
+| E-125 | note | `validator` | 2026-12-28T17:39:52 | `e1c76ea212b1c78f…` | chk-processing-specified |
+| E-126 | command-output | `bash tools/checks/prompts_version_controlled.sh` | 2026-12-28T17:39:53 | `bb2eea120a72445c…` | chk-prompts-version-controlled |
+| E-127 | note | `validator` | 2026-12-28T17:39:53 | `43a80eb1628b68bb…` | chk-public-content-reviewed |
+| E-128 | attestation | `attestations/chk-records-retention.json` | 2026-12-28T17:39:53 | `9d53b66ab984f3e3…` | chk-records-retention |
+| E-129 | attestation | `attestations/chk-remediation-sla.json` | 2026-12-28T17:39:53 | `bdb336ea53dc9b6c…` | chk-remediation-sla |
+| E-130 | command-output | `bash tools/checks/remote_access.sh` | 2026-12-28T17:39:53 | `acc16d75bd6787be…` | chk-remote-access |
+| E-131 | note | `validator` | 2026-12-28T17:39:53 | `772ebe735521c463…` | chk-replay-resistant-authentication |
+| E-132 | attestation | `attestations/chk-restore-test-evidence.json` | 2026-12-28T17:39:53 | `82e0026ce2d94c52…` | chk-restore-test-evidence |
+| E-133 | note | `validator` | 2026-12-28T17:39:53 | `3bc44a930fd758aa…` | chk-risk-assessment |
+| E-134 | attestation | `attestations/chk-secure-development-lifecycle…` | 2026-12-28T17:39:53 | `4aed134e84d38b64…` | chk-secure-development-lifecycle |
+| E-135 | attestation | `attestations/chk-security-architecture.json` | 2026-12-28T17:39:53 | `fd8b8390c4347d26…` | chk-security-architecture |
+| E-136 | command-output | `bash tools/checks/security_event_register.sh` | 2026-12-28T17:39:53 | `2f3f5c53432d0e5f…` | chk-security-event-register |
+| E-137 | command-output | `bash tools/checks/security_plan_complete.sh` | 2026-12-28T17:39:53 | `f7a5f860abfa085d…` | chk-security-plan-complete |
+| E-138 | note | `validator` | 2026-12-28T17:39:53 | `a017397b9571d44e…` | chk-security-roles-assigned |
+| E-139 | note | `validator` | 2026-12-28T17:39:53 | `42bd14b1df601512…` | chk-security-settings-attested |
+| E-140 | attestation | `attestations/chk-security-training.json` | 2026-12-28T17:39:53 | `0625ba20314d563b…` | chk-security-training |
+| E-141 | command-output | `bash tools/checks/session_controls.sh` | 2026-12-28T17:39:53 | `39e49c2cad1fe48a…` | chk-session-controls |
+| E-142 | command-output | `bash tools/checks/sessions_and_code.sh` | 2026-12-28T17:39:53 | `98fc3c6550f940fa…` | chk-sessions-and-code |
+| E-143 | attestation | `attestations/chk-shadow-ai-detection.json` | 2026-12-28T17:39:53 | `15313be48acc11bc…` | chk-shadow-ai-detection |
+| E-144 | note | `validator` | 2026-12-28T17:39:53 | `75287cd5f26ba69b…` | chk-social-media-rules |
+| E-145 | note | `validator` | 2026-12-28T17:39:53 | `3b450616b0eab700…` | chk-software-allowlist |
+| E-146 | note | `validator` | 2026-12-28T17:39:53 | `5267a5a7fb571375…` | chk-source-and-change-access |
+| E-147 | command-output | `bash tools/checks/spam_protection.sh` | 2026-12-28T17:39:53 | `f238e46ac48d04e7…` | chk-spam-protection |
+| E-148 | note | `validator` | 2026-12-28T17:39:53 | `9508991a5e01cf2e…` | chk-supplier-agreements |
+| E-149 | note | `validator` | 2026-12-28T17:39:53 | `a8ba5bbdf126f9db…` | chk-supply-chain-and-criticality |
+| E-150 | attestation | `attestations/chk-supply-chain-risk.json` | 2026-12-28T17:39:53 | `279bafdcde352b25…` | chk-supply-chain-risk |
+| E-151 | command-output | `bash tools/checks/supported_components.sh` | 2026-12-28T17:39:53 | `810489099b4b9ea9…` | chk-supported-components |
+| E-152 | command-output | `bash tools/checks/system_documentation.sh` | 2026-12-28T17:39:53 | `2b2afb1ab5a17e88…` | chk-system-documentation |
+| E-153 | note | `validator` | 2026-12-28T17:39:53 | `6f7681162ae603f4…` | chk-threat-intelligence |
+| E-154 | command-output | `bash tools/checks/tls_minimum_version.sh` | 2026-12-28T17:39:53 | `0dcede5f624fb269…` | chk-tls-minimum-version |
+| E-155 | attestation | `attestations/chk-vulnerability-scanning-scope…` | 2026-12-28T17:39:53 | `794d2148ecda4e75…` | chk-vulnerability-scanning-scope |
+| E-156 | attestation | `attestations/chk-wireless-and-device-encrypti…` | 2026-12-28T17:39:53 | `5d1502bc55c7ec84…` | chk-wireless-and-device-encryption |
 
 ### 6.1 Test detail
 
@@ -1458,14 +1496,14 @@ Attested by Maintainer (name held in the Foundation's signatory record, disclose
 Cited: {'description': "Review of the organization's access on 2026-12-13, after Claude's GitHub connection was added: one member, the maintainer, who is the owner; one installed GitHub App, Claude, through which Claude pushes working branches (AI-USE.md section 1).", 'location': "github.com/orgs/baseline-foundation/people; the organization's installed GitHub Apps", 'collected_on': '2026-12-13'}, {'description': 'Review of the complete access list at the creation of the baseline-foundation organization: one owner, no other members, no outside collaborators, no deploy keys on the repository, no stale access to remove.', 'location': 'github.com/orgs/baseline-foundation/people', 'collected_on': '2026-12-11'}
 
 **chk-account-management-automated** — Account management is automated, and accounts are disabled when they should be  
-Method: Examine / Interview · Controls: BL-AC-01 · Result: pass · Evidence: E-003  
+Method: Examine / Interview · Controls: BL-AC-01 · Result: fail · Evidence: E-003  
 Objective: Are accounts managed with automated support; are temporary and emergency accounts removed or disabled automatically after a set time; are accounts disabled when they expire, are no longer associated with a user or function, break policy, or go unused for a set time; are account creation, change, enabling, disabling and removal audited automatically; are users required to log out when a set period of inactivity is expected (for example at the end of the day or when leaving their workstation); and are the accounts of people found to pose significant risk disabled promptly?  
 Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-28  
 
 Cited: {'description': "Accounts are managed with GitHub's automated support: invitations expire after seven days and every account and permission change is logged automatically. There are no temporary or emergency accounts. An account unused for 90 days is reviewed and removed, an account posing significant risk is disabled at once, and devices lock within 15 minutes when left.", 'location': 'evidence/access-policy.md', 'collected_on': '2026-12-28'}
 
 **chk-acquisition-and-scrm** — Developers describe their controls and services, a supply chain team exists, and counterfeits are guarded against  
-Method: Examine / Interview · Controls: BL-SR-02 · Result: pass · Evidence: E-004  
+Method: Examine / Interview · Controls: BL-SR-02 · Result: fail · Evidence: E-004  
 Objective: Are developers of the system or its components required to describe the functional properties of the controls they build, give design and implementation information for them, and identify the functions, ports, protocols and services they intend to use; is there a team responsible for supply chain risk management; are people trained to detect counterfeit components; and are components kept under configuration control while being serviced or repaired?  
 Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-28  
 
@@ -1527,7 +1565,7 @@ Objective: Is it recorded what the organization must or has committed to report 
 > no attestation at attestations/chk-ai-external-reporting.json
 
 **chk-ai-impact-assessment** — Each AI system's purpose, context and impacts are assessed and recorded  
-Method: Examine / Interview · Controls: BL-AI-12 · Result: pass · Evidence: E-014  
+Method: Examine / Interview · Controls: BL-AI-12 · Result: fail · Evidence: E-014  
 Objective: For each AI system, is there a recorded assessment, made before it is used and again when it changes substantially, of its intended purpose and business value, the context it is used in (with people from the relevant disciplines involved), the requirements it must meet, its benefits and the costs of its errors, the limits of its intended use, and the likelihood and size of its impacts on individuals, groups and society, with the people affected or their representatives consulted where that is appropriate, and that engagement kept up while the system is in use?  
 Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-28  
 
@@ -1567,18 +1605,18 @@ Objective: Are each AI system's functioning and behaviour monitored while it is 
 > no attestation at attestations/chk-ai-monitoring-feedback.json
 
 **chk-ai-oversight-roles** — Human oversight of each AI system is defined, staffed and supported  
-Method: Examine / Interview · Controls: BL-AI-12 · Result: pass · Evidence: E-019  
+Method: Examine / Interview · Controls: BL-AI-12 · Result: fail · Evidence: E-019  
 Objective: Are the roles and responsibilities for overseeing each AI system defined (who reviews its outputs, who can override or stop it, and when), are the people in those roles, and the other human resources the system needs, identified and proficient for it, are decisions about it taken by people with a range of relevant backgrounds, and do the organization's practices encourage raising problems, testing and sharing information about incidents?  
 Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-28  
 
-Cited: {'description': 'Oversight roles are defined and held: the maintainer reviews every output and merges, and can override or stop either agent at any time; the review agent checks changes it did not write. The maintainer is proficient as a systems security manager. Problems are raised and fixed in the open.', 'location': 'evidence/ai-impact-assessment.md', 'collected_on': '2026-12-28'}
+Cited: {'description': 'Oversight roles are defined and held: the maintainer reviews every output and merges, and can override or stop either agent at any time; the review agent checks changes it did not write. The maintainer is proficient: experienced in information security. Problems are raised and fixed in the open.', 'location': 'evidence/ai-impact-assessment.md', 'collected_on': '2026-12-28'}
 
 **chk-ai-policy-reviewed** — The AI policy is reviewed, and sets risk tolerance, objectives and decommissioning  
 Method: Examine / Interview · Controls: BL-AI-09 · Result: pass · Evidence: E-020  
 Objective: Is the AI policy reviewed at planned intervals and when things change; are the legal and regulatory requirements involving AI understood and documented, and the characteristics of trustworthy AI built into the policy and practices; does the AI risk management it sets out follow the organization's stated risk tolerance and stay transparent; are objectives for the responsible use of AI systems set; and are there processes for decommissioning AI systems safely?  
 Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-28  
 
-Cited: {'description': "AI-USE.md version 1.3, approved 2026-12-28: reviewed every 12 months and sooner when the AI used, the law on it, or the Foundation's use of it changes (header and section 10); the risk tolerance and four responsible-use objectives (section 7); the legal and contractual requirements on AI, with the finding that no AI-specific law applies today (section 8); and the process for retiring an AI system (section 9). The trustworthiness characteristics it builds in: human decision on every result, traceability to checked evidence, independent review, and labelling of unreviewed AI drafts.", 'location': 'AI-USE.md', 'collected_on': '2026-12-28'}, {'description': "Review history: versions 1.0 (2026-12-11), 1.1 (2026-12-13), 1.2 (2026-12-24) and 1.3 (2026-12-28), each in the repository's history.", 'location': 'git log -- AI-USE.md', 'collected_on': '2026-12-28'}
+Cited: {'description': "AI-USE.md version 1.3, approved 2026-12-28: reviewed every 12 months and sooner when the AI used, the law on it, or the Foundation's use of it changes (header and section 10); the risk tolerance and four responsible-use objectives (section 7); the legal and contractual requirements on AI, with the finding that no AI-specific law applies today (section 8); and the process for retiring an AI system (section 9). The trustworthiness characteristics it builds in: human decision on every result, traceability to checked evidence, independent review, and labelling of unreviewed AI drafts. It is the fourth version: 1.0 (2026-12-11), 1.1 (2026-12-13), 1.2 (2026-12-24) and 1.3 (2026-12-28).", 'location': 'AI-USE.md', 'collected_on': '2026-12-28'}
 
 **chk-ai-risk-treatment** — Each AI risk has a decided treatment, a decision-maker, and its residual risk recorded  
 Method: Examine / Interview · Controls: BL-AI-12 · Result: pass · Evidence: E-021  
@@ -1588,7 +1626,7 @@ Attested by Maintainer (name held in the Foundation's signatory record, disclose
 Cited: {'description': "The maintainer, as the Foundation's leadership, took the decision to use both agents. The AI risk tolerance is AI-USE.md section 7; the register ranks five risks against it, each with a treatment and a residual risk the maintainer accepts, with responses ready for the highest (a false pass). Risks the agents find are recorded in reviews and the event register.", 'location': 'evidence/ai-impact-assessment.md', 'collected_on': '2026-12-28'}
 
 **chk-ai-supplier-terms** — AI suppliers are classified and their terms recorded  
-Method: Examine / Interview · Controls: BL-AI-06 · Result: pass · Evidence: E-022  
+Method: Examine / Interview · Controls: BL-AI-06 · Result: fail · Evidence: E-022  
 Objective: For every third-party model or AI service in the inventory, has it been classified as a subservice organization (carved out or included), and do the signed terms state retention and whether your data trains their models?  
 Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-28  
 
@@ -1715,13 +1753,13 @@ authorization is enforced rather than merely mentioned.
 
 Authorization calls appear here — a reviewer can confirm in a minute whether these
 sit on the request path or are incidental:
-  examples/example-artifact.json:1078:          "stdout": "INCONCLUSIVE: no policy artifact found, so this check cannot establish that\nauthorization is enforced 
+  examples/example-artifact.json:1300:          "stdout": "INCONCLUSIVE: no policy artifact found, so this check cannot establish that\nauthorization is enforced 
 ```
 
 Cited: {'description': 'GitHub organization and repository permission model. The baseline-foundation organization has one owner and no other members or outside collaborators; push to the default branch requires org membership with write access, which is granted by role rather than by convention.', 'location': 'github.com/orgs/baseline-foundation/people', 'collected_on': '2026-12-11'}
 
 **chk-authorization-to-operate** — A senior official has authorized the system to operate, and renews it  
-Method: Examine / Interview · Controls: BL-CA-03 · Result: pass · Evidence: E-037  
+Method: Examine / Interview · Controls: BL-CA-03 · Result: fail · Evidence: E-037  
 Objective: Is a named senior official assigned as the system's authorizing official; did that person, before the system began operating, accept the use of any controls it inherits from others and authorize it to operate in writing; and is that authorization renewed on a set cadence and when the risk changes?  
 Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-28  
 
@@ -1760,7 +1798,7 @@ Objective: Are backups tested on a set cadence to verify the media are reliable 
 > no attestation at attestations/chk-backup-integrity.json
 
 **chk-baseline-configuration-maintained** — The baseline configuration is kept current by automation, previous versions are kept, and devices for high-risk areas are configured specially  
-Method: Examine / Interview · Controls: BL-CM-01 · Result: pass · Evidence: E-042  
+Method: Examine / Interview · Controls: BL-CM-01 · Result: fail · Evidence: E-042  
 Objective: Is the baseline configuration kept complete, accurate and current with automated support; are previous versions kept so a rollback is possible; and are devices taken to high-risk areas (for example on travel) issued with a configuration set for that, and checked or reset when they return?  
 Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-28  
 
@@ -1861,7 +1899,7 @@ Attested by Maintainer (name held in the Foundation's signatory record, disclose
 Cited: {'description': 'The configuration management plan, approved 2026-12-28: roles, what is under configuration management, how items move through the life cycle, and that the plan is itself protected by branch protection.', 'location': 'evidence/configuration-plan.md', 'collected_on': '2026-12-28'}
 
 **chk-continuity-plan-depth** — The continuity plan is coordinated, identifies critical assets, and covers alternate sites and telecommunications  
-Method: Examine / Interview · Controls: BL-CP-02 · Result: pass · Evidence: E-054  
+Method: Examine / Interview · Controls: BL-CP-02 · Result: fail · Evidence: E-054  
 Objective: Is the continuity plan developed and tested in coordination with the plans it depends on (incident response, recovery, supplier and facility plans); does it plan to resume essential functions within a set time and identify the critical assets that support them; are problems reaching alternate storage and processing sites in a wide-area disruption identified, with actions planned; do agreements give priority of service at the alternate processing site and from telecommunications providers, with Telecommunications Service Priority requested where a common carrier provides the service; and are single points of failure in telecommunications avoided?  
 Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-28  
 
@@ -2082,7 +2120,7 @@ Attested by Maintainer (name held in the Foundation's signatory record, disclose
 Cited: {'description': "Evidence of identity is required and checked (a government ID over video) before an account is given; the person's email address is confirmed by a code sent to it separately (out of band); and each person's status is recorded in the access review.", 'location': 'evidence/access-policy.md', 'collected_on': '2026-12-28'}
 
 **chk-identity-proofing** — People are identity-proofed before they get accounts  
-Method: Examine / Interview · Controls: BL-AC-01 · Result: pass · Evidence: E-080  
+Method: Examine / Interview · Controls: BL-AC-01 · Result: fail · Evidence: E-080  
 Objective: Before someone is given an account on the system, is their identity proofed to the assurance level the system needs, resolved to one unique individual, with the evidence of identity collected and checked?  
 Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-28  
 
@@ -2106,7 +2144,7 @@ Method: Examine / Interview · Controls: BL-IR-03 · Result: pass · Evidence: E
 Objective: Is it recorded who must be told of a security incident outside the organization (authorities, regulators, customers, insurers and others), within what time and by whom, with current contact details; do the people who use and run the system know how and how quickly to report a suspected incident inside the organization; and is there a named source of help for handling one (an internal person or a contracted service)?  
 Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-28  
 
-Cited: {'description': "SECURITY.md records who outside the Foundation must be told of an incident, within what time and by whom: affected people within 7 days and never past the legal limit (45 days under Tennessee Code § 47-18-2107, or shorter where their state requires), the involved provider within 72 hours, adopters by public advisory and the CHANGELOG, and law enforcement when a crime is suspected; where current contacts are kept; that anyone with access reports a suspected incident at once by advisory or security@; and the named sources of help (GitHub Security, the hosting provider's support, Anthropic's security contact), with the maintainer as handler.", 'location': 'SECURITY.md, "Who is told about an incident, and how fast"', 'collected_on': '2026-12-28'}
+Cited: {'description': "SECURITY.md records who outside the Foundation must be told of an incident, within what time and by whom: affected people within 7 days and never past the legal limit (as the breach notification laws of the states where they live require), the involved provider within 72 hours, adopters by public advisory and the CHANGELOG, and law enforcement when a crime is suspected; where current contacts are kept; that anyone with access reports a suspected incident at once by advisory or security@; and the named sources of help (GitHub Security, the hosting provider's support, Anthropic's security contact), with the maintainer as handler.", 'location': 'SECURITY.md, "Who is told about an incident, and how fast"', 'collected_on': '2026-12-28'}
 
 **chk-incident-response-plan** — An incident response plan sets out how incidents are handled and what is learned  
 Method: Examine / Interview · Controls: BL-IR-01 · Result: requires-attestation · Evidence: E-084  
@@ -2382,7 +2420,7 @@ Method: Examine / Interview · Controls: BL-PL-01 · Result: pass · Evidence: E
 Objective: Is each policy in scope within its review period and approved by the named accountable role — and for generated policy, did that role review the generated text rather than only the request to generate it?  
 Attested by Maintainer (name held in the Foundation's signatory record, disclosed on request) on 2026-12-28  
 
-Cited: {'description': 'SECURITY.md: vulnerability reporting; how security events are recorded, assessed within 72 hours, closed only with evidence and decided by the maintainer; and (from 2026-12-28) who may have access and what is expected of them. Current, in version control, approved by the maintainer.', 'location': 'SECURITY.md', 'collected_on': '2026-12-28'}, {'description': 'CONTRIBUTING.md: how changes are proposed and what a crosswalk correction must carry.', 'location': 'CONTRIBUTING.md', 'collected_on': '2026-12-11'}, {'description': 'AI-USE.md version 1.3: AI acceptable use, approved 2026-12-28, review period 12 months. Drafted with AI assistance; the maintainer approved the final text.', 'location': 'AI-USE.md', 'collected_on': '2026-12-28'}
+Cited: {'description': 'The policy and procedure documents for every control family that applies, each approved by the maintainer and current: AI-USE.md, CONTRIBUTING.md, DEPLOY.md, SECURITY.md, baseline-scope.json, evidence/access-policy.md, evidence/audit-records.md, evidence/authorization-to-operate.md, evidence/configuration-plan.md, evidence/contingency-plan.md, evidence/device-rules.md, evidence/maintenance.md, evidence/retention-schedule.md, evidence/security-architecture.md, evidence/supply-chain-plan.md, evidence/training-records.md. Each is version controlled and named per family in evidence/policy-index.json, with PE scoped out with its reason.', 'location': 'evidence/policy-index.json', 'collected_on': '2026-12-28'}
 
 **chk-policy-coverage** — A policy and procedures cover every control family  
 Method: Test · Controls: BL-PL-02 · Result: fail · Evidence: E-120  
