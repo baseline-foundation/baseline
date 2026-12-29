@@ -894,13 +894,38 @@ e = rec["settings"][rows[0]["setting"]]
 sys.exit(bad)
 PY
 
-step "30. the dashboard page is reproducible from its record, and makes no network call"
+step "30. the dashboard page is reproducible from its record, makes no network call, and carries the auditor reports of that same record"
 dash_tmp=$(mktemp -d)
-python3 tools/baseline_dashboard.py examples/example-artifact.json "$dash_tmp/d.html" >/dev/null || fail=1
+python3 tools/baseline_dashboard.py examples/example-artifact.json "$dash_tmp/d.html" --target . \
+    --management-register examples/management-system.example.json >/dev/null || fail=1
 if cmp -s "$dash_tmp/d.html" examples/example-dashboard.html; then echo "  ok   examples/example-dashboard.html is what the tool writes from the example record"
 else echo "  FAIL examples/example-dashboard.html differs from what the tool writes; run it again"; fail=1; fi
-if grep -Eq 'https?://|<link |src=' "$dash_tmp/d.html"; then echo "  FAIL the dashboard page loads or links something from elsewhere"; fail=1
-else echo "  ok   the dashboard page loads nothing from anywhere"; fi
+DASH="$dash_tmp/d.html" python3 - <<'PY' || fail=1
+import html, os, re, sys
+page = open(os.environ["DASH"], encoding="utf-8").read()
+outside = re.sub(r"<template\b.*?</template>", "", page, flags=re.S)
+inside = "".join(re.findall(r"<template\b.*?</template>", page, flags=re.S))
+bad = 0
+if re.search(r"https?://|<link |src=", outside):
+    print("  FAIL the dashboard page loads or links something from elsewhere"); bad = 1
+else:
+    print("  ok   the dashboard page loads nothing from anywhere")
+if re.search(r"<script|<img|<link|<iframe|src=|url\(|<a\b|@import", inside, re.I):
+    print("  FAIL an auditor report in the page loads, runs or links something"); bad = 1
+else:
+    print("  ok   the auditor reports in the page load, run and link nothing")
+seen = 0
+for m in re.finditer(r'<template id="rm-([a-z0-9_]+)"><pre>(.*?)</pre></template>', page, re.S):
+    name = re.search(r'<template id="rh-%s" data-name="([^"]+)"' % m.group(1), page).group(1)
+    if html.unescape(m.group(2)) != open(f"examples/{name}.md", encoding="utf-8").read():
+        print(f"  FAIL the {m.group(1)} report in the page is not what the validator wrote from the same record"); bad = 1
+    seen += 1
+if seen != 7 or "No report for HIPAA Security Rule" not in page:
+    print(f"  FAIL expected seven reports and HIPAA named as not applying; found {seen}"); bad = 1
+else:
+    print("  ok   each of the 7 reports in the page is exactly what the validator wrote from the same record, and the standard that does not apply is named")
+sys.exit(bad)
+PY
 python3 - <<'PY' || fail=1
 import json, sys
 sys.path.insert(0, "tools")

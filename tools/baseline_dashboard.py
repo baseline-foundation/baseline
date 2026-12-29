@@ -1,18 +1,29 @@
 #!/usr/bin/env python3
 """Baseline dashboard: one self-contained HTML page from one Baseline record.
 
-    python3 tools/baseline_dashboard.py artifact.json baseline-dashboard.html
+    python3 tools/baseline_dashboard.py artifact.json baseline-dashboard.html [--target DIR]
+                                         [--management-register PATH] [--no-reports]
 
 Run it where the record already is. It reads the record and writes one HTML file, and that is all: it makes no
 network call, and the page it writes loads nothing from anywhere. Open the page in a browser on the same machine,
-or keep it wherever the record itself may be kept. What the page holds is a summary of the record: statuses,
-counts, and each control's title. It holds no file contents, no evidence and no secrets, because the record holds
-none.
+or keep it wherever the record itself may be kept. What the page holds is a summary of the record (statuses,
+counts, and each control's title) and, unless --no-reports, the auditor reports below, which also carry the
+record's implementation statements, evidence ids and owners, and what the management-system register names. It holds
+no file contents and no secrets, because the record and the reports hold none; treat the page like the record.
 
 The page shows how many of the requirements that apply are evidenced as met, waiting on a person's answer, or
 held back by a failing control, for each standard and in all; and each Baseline control's status, with a list, opened
 from the control, of every requirement it serves, by standard, and where that requirement stands. It is not a
-compliance score: only an auditor decides that. Python 3.9 or newer, standard library only.
+compliance score: only an auditor decides that.
+
+It also holds the reports an auditor of each standard expects (the ISO statements of applicability and the ISO 9001
+evidence map, the SOC 2 and HIPAA matrices, the SP 800-53 and SP 800-171 SSP and POA&M, the AI RMF profile). They are
+written by tools/auditor_outputs.py from this same record, in this same run, so they cannot disagree with the page.
+Pick a standard and a format (HTML or Markdown) to view one inside the page or save it as a file. Like the rest of
+the page they load nothing and link nowhere. --target and --management-register say where the system and its
+management-system register are, as for the validator, so the ISO clause results are judged from the register; without
+them each ISO report says it was built without one. --no-reports leaves the reports out.
+Python 3.9 or newer, standard library only.
 """
 import collections
 import html
@@ -20,6 +31,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 
 NAMES = {"nist_800_53_r5": "NIST SP 800-53 (moderate)", "nist_800_171_r3": "NIST SP 800-171 Rev 3",
          "iso_27001_2022": "ISO 27001 Annex A", "soc2_tsc": "SOC 2", "hipaa_security_rule": "HIPAA Security Rule",
@@ -101,7 +113,14 @@ def bar(r: dict, big: bool = False) -> str:
     return f'<div class="bar{" big" if big else ""}" role="img" aria-label="{html.escape(label)}">{parts}</div>'
 
 
-CSS = """
+CSS = """.btn{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);cursor:pointer}
+#rs,#rf{max-width:100%}
+.btn:focus-visible,#rs:focus-visible,#rf:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.rview{margin-top:12px;border-top:1px solid var(--line);padding-top:8px;overflow-x:auto}.rview table{font-size:13px}
+.rview th,.rview td{border:1px solid var(--line);padding:5px 7px;vertical-align:top;text-align:left}.rview h1{font-size:20px}
+.rview h2{font-size:17px;margin-top:22px}.rview pre{white-space:pre-wrap;font:12px ui-monospace,Menlo,Consolas,monospace}
+.rview blockquote{margin:8px 0;padding:4px 12px;border-left:3px solid var(--line);color:var(--muted)}
+
 :root{--bg:#F7F4ED;--panel:#FCFAF5;--fg:#161D2B;--muted:#5F6878;--line:#DCD5C6;--ok:#1E6B4B;--warn:#A9782A;
 --bad:#A3302A;--grey:#B9B4A8;--ref:#7C8597}
 @media (prefers-color-scheme:dark){:root{--bg:#12161F;--panel:#1A2030;--fg:#ECE7DC;--muted:#9AA2B2;--line:#2E3647;
@@ -196,7 +215,83 @@ def req_list(reqs: list) -> str:
     return "".join(out)
 
 
-def page(a: dict) -> str:
+REPORT_STD = {"iso_27001": "iso_27001_2022", "iso_42001": "iso_42001", "soc2": "soc2_tsc",
+              "hipaa": "hipaa_security_rule", "nist_800_53": "nist_800_53_r5", "nist_800_171": "nist_800_171_r3",
+              "nist_ai_rmf": "nist_ai_rmf", "iso_9001": None}
+REPORT_ORDER = ["nist_800_53", "nist_800_171", "iso_27001", "soc2", "hipaa", "iso_42001", "nist_ai_rmf", "iso_9001"]
+DOC_CSS = """body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#161d2b;background:#fff}
+.doc{max-width:1100px;margin:0 auto;padding:24px}h1{font-size:24px}h2{font-size:19px;margin-top:28px}h3{font-size:16px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}th,td{border:1px solid #d5d9e0;padding:5px 7px;
+text-align:left;vertical-align:top}th{background:#f2f4f7}code{font:12px ui-monospace,Menlo,Consolas,monospace;
+background:#f2f4f7;padding:1px 3px;border-radius:3px}pre{white-space:pre-wrap;font:12px ui-monospace,Menlo,Consolas,monospace}
+blockquote{margin:8px 0;padding:4px 12px;border-left:3px solid #d5d9e0;color:#4a5363}
+@media (prefers-color-scheme:dark){body{color:#e6e9ef;background:#14171c}th{background:#20242b}th,td{border-color:#3a404a}
+code{background:#20242b}blockquote{border-color:#3a404a;color:#b5bcc8}}"""
+
+
+def _plain_links(body: str) -> str:
+    """A report is read where it is kept, so its links become their words and the heading anchors go: the page links
+    nowhere, and no id in a report can clash with one of the page's own."""
+    body = re.sub(r'<a class="anchor"[^>]*>#</a>', "", body)
+    body = re.sub(r"(<h[1-6]) id=\"[^\"]*\"", r"\1", body)
+    return re.sub(r"<a\b[^>]*>(.*?)</a>", r"\1", body, flags=re.S)
+
+
+def reports(a: dict, target: str | None, register: str | None) -> list[dict]:
+    """Each auditor report this record supports, written by tools/auditor_outputs.py from this record, read back."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import auditor_outputs
+    import render_docs
+    fw = (a.get("applicability") or {}).get("frameworks") or {}
+    out = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for key in REPORT_ORDER:
+            fkey = REPORT_STD[key]
+            if fkey is not None:
+                detail = (fw.get(fkey) or {}).get("detail", [])
+                if detail and not any(x.get("state") not in ("not-applicable",) for x in detail):
+                    out.append({"key": key, "skipped": NAMES.get(fkey, key)})
+                    continue  # the standard does not apply here: no report rather than an empty one
+            try:
+                docs = auditor_outputs.write(a, key, tmp, register, target)
+                md_name = next(d for d in docs if d.endswith(".md"))
+                with open(os.path.join(tmp, md_name), encoding="utf-8") as fh:
+                    md = fh.read()
+                body, _ = render_docs.render(md, "reports/" + md_name)
+            except Exception as exc:  # one report's failure is named, never hidden, and stops no other
+                out.append({"key": key, "error": f"{type(exc).__name__}: {exc}"})
+                continue
+            first = next((l[2:].strip() for l in md.splitlines() if l.startswith("# ")), key)
+            out.append({"key": key, "name": md_name[:-3], "title": first, "md": md, "html": _plain_links(body)})
+    return out
+
+
+def report_panel(reps: list[dict]) -> str:
+    if not reps:
+        return ""
+    e = html.escape
+    skipped = [r["skipped"] for r in reps if "skipped" in r]
+    reps = [r for r in reps if "skipped" not in r]
+    if not reps:
+        return ""
+    opts = "".join(f'<option value="{e(r["key"])}"{" disabled" if "error" in r else ""}>'
+                   f'{e(r.get("title") or r["key"])}{" (could not be built)" if "error" in r else ""}</option>' for r in reps)
+    errs = "".join(f'<li>{e(r["key"])}: {e(r["error"])}</li>' for r in reps if "error" in r)
+    tpls = "".join(f'<template id="rh-{e(r["key"])}" data-name="{e(r["name"])}" data-title="{e(r["title"])}">{r["html"]}</template>'
+                   f'<template id="rm-{e(r["key"])}"><pre>{e(r["md"])}</pre></template>' for r in reps if "error" not in r)
+    return (f'<section class="panel" id="reports"><h2>Reports for auditors</h2><p class="sub">What an auditor of each standard '
+            f'expects, written from this same record. Pick a standard and a format, then view it here or save it as a file. '
+            f'Nothing leaves this page.</p><div class="tools"><select id="rs" aria-label="Standard">{opts}</select>'
+            f'<select id="rf" aria-label="Format"><option value="html">HTML</option><option value="md">Markdown</option></select>'
+            f'<button type="button" class="btn" id="rv">View</button><button type="button" class="btn" id="rd">Save as a file</button></div>'
+            + (f'<ul class="sub">{errs}</ul>' if errs else "")
+            + (f'<p class="sub">No report for {e(", ".join(skipped))}: it does not apply to this system.</p>' if skipped else "")
+            + f'<div id="rview" class="rview" hidden></div><template id="rcss">{e(DOC_CSS)}</template>{tpls}</section>')
+
+
+def page(a: dict, reps: list | None = None) -> str:
     stds, ctl = summarize(a)
     t = {k: sum(s[k] for s in stds) for k in ORDER + ["applies", "not_applicable", "question", "total"]}
     pct = round(100 * t["met"] / t["applies"], 1) if t["applies"] else 0
@@ -265,6 +360,7 @@ control behind it passes. The table below shows how many requirements each contr
 {next_panel(a)}
 <section class="panel"><h2>By standard</h2><p class="sub">The share on the right is evidenced as met. It is not a compliance score: only an auditor decides that.</p>
 {''.join(rows)}</section>
+{report_panel(reps or [])}
 <section class="panel"><h2>Control by control</h2><p class="sub">Baseline's {len(ctl)} controls, failing first. Each one answers requirements in several standards at once.
 Select a control to see every requirement it serves, by standard, and where each requirement stands across all the controls behind it.</p>
 <div class="tools"><select id="f" aria-label="Status">{opts}</select><span class="foot" id="shown">{len(ctl)} controls shown</span></div>
@@ -280,24 +376,48 @@ rows.forEach(function(r){{var b=r.querySelector('button.open');b.addEventListene
 b.setAttribute('aria-expanded',String(o));det(r).hidden=!o;}});}});
 f.addEventListener('change',function(){{var n=0;rows.forEach(function(r){{var on=!f.value||r.getAttribute('data-status')===f.value;
 r.hidden=!on;det(r).hidden=!on||r.querySelector('button.open').getAttribute('aria-expanded')!=='true';if(on)n++;}});shown.textContent=n+' controls shown';}});}})();
+(function(){{var rs=document.getElementById('rs');if(!rs)return;var rf=document.getElementById('rf'),view=document.getElementById('rview');
+function pick(){{return document.getElementById((rf.value==='md'?'rm-':'rh-')+rs.value);}}
+document.getElementById('rv').addEventListener('click',function(){{var t=pick();if(!t)return;view.replaceChildren(t.content.cloneNode(true));
+view.className='rview'+(rf.value==='md'?' md':'');view.hidden=false;view.scrollIntoView({{block:'start'}});}});
+document.getElementById('rd').addEventListener('click',function(){{var h=document.getElementById('rh-'+rs.value);if(!h)return;var t=pick(),text,type,ext;
+if(rf.value==='md'){{text=t.content.querySelector('pre').textContent;type='text/markdown';ext='.md';}}
+else{{var d=document.createElement('div');d.appendChild(t.content.cloneNode(true));
+text='<!DOCTYPE html>\\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>'
++h.getAttribute('data-title').replace(/[<&]/g,'')+'</title><style>'+document.getElementById('rcss').content.textContent+'</style></head><body><main class="doc">'+d.innerHTML+'</main></body></html>\\n';type='text/html';ext='.html';}}
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{{type:type+';charset=utf-8'}}));a.download=h.getAttribute('data-name')+ext;
+document.body.appendChild(a);a.click();setTimeout(function(){{URL.revokeObjectURL(a.href);a.remove();}},0);}});}})();
 </script></body></html>
 """
 
 
 def main(argv):
-    if len(argv) != 3:
-        print(__doc__.strip().splitlines()[2].strip(), file=sys.stderr)
-        return 2
-    with open(argv[1], encoding="utf-8") as fh:
+    import argparse
+    ap = argparse.ArgumentParser(prog="baseline_dashboard.py", description="One self-contained HTML page from one Baseline record.")
+    ap.add_argument("record")
+    ap.add_argument("out")
+    ap.add_argument("--target", default=None, help="the system the record is of, for the ISO clause results")
+    ap.add_argument("--management-register", default=None,
+                    help="its management-system register (default: TARGET/evidence/management-system.json)")
+    ap.add_argument("--no-reports", action="store_true", help="leave the auditor reports out of the page")
+    args = ap.parse_args(argv[1:])
+    with open(args.record, encoding="utf-8") as fh:
         a = json.load(fh)
+    register = args.management_register or (os.path.join(args.target, "evidence", "management-system.json")
+                                            if args.target else None)
     try:
-        out = page(a)
+        reps = [] if args.no_reports else reports(a, args.target, register)
+        out = page(a, reps)
     except (AttributeError, TypeError, KeyError, ValueError) as exc:
-        print(f"baseline_dashboard: {argv[1]} is not a Baseline record this tool can read ({exc.__class__.__name__})", file=sys.stderr)
+        print(f"baseline_dashboard: {args.record} is not a Baseline record this tool can read ({exc.__class__.__name__})", file=sys.stderr)
         return 1
-    with open(argv[2], "w", encoding="utf-8") as fh:
+    with open(args.out, "w", encoding="utf-8") as fh:
         fh.write(out)
-    print(f"wrote {argv[2]}")
+    built = [r["key"] for r in reps if "error" not in r and "skipped" not in r]
+    print(f"wrote {args.out}" + (f" with {len(built)} auditor report(s)" if reps else ""))
+    for r in reps:
+        if "error" in r:
+            print(f"  auditor report for {r['key']} NOT included: {r['error']}", file=sys.stderr)
     return 0
 
 

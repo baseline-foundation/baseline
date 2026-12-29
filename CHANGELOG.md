@@ -3,6 +3,19 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.30.0] — 2026-12-29
+
+**The dashboard carries each standard's auditor report.** Validator 0.21.0, Protocol 0.5.2 and crosswalk 0.12.0 are unchanged.
+
+- **Reports for auditors, in the page.** `tools/baseline_dashboard.py` now writes into the page the report an auditor of each standard that applies expects: the ISO 27001 and ISO 42001 statements of applicability, the ISO 9001 evidence map, the SOC 2 controls matrix, the HIPAA safeguard matrix, the SP 800-53 and SP 800-171 SSP and POA&M, and the NIST AI RMF profile. Pick a standard and a format (HTML or Markdown), then view it in the page or save it as a file.
+  - Each report is written by `tools/auditor_outputs.py` from the same record, in the same run, so it cannot disagree with the page.
+  - The page still loads nothing and links nowhere. A report's links become their words, and a saved HTML report is one file with its own styles.
+  - A standard that does not apply gets no report, and the page names it. A report that cannot be built is named with the reason, and the others are still included.
+  - New options: `--target` and `--management-register`, as for the validator, so the ISO clause results are judged from the register. `--no-reports` leaves the reports out.
+  - With the reports, the page holds what they hold (implementation statements, evidence ids, owners, register locations). ADOPTING.md now says to keep it like the record.
+- **Self-test step 30** now checks three things: each report in the example page is byte-for-byte what the validator wrote from the same record; the reports load, run and link nothing; and the standard that does not apply is named.
+- Checked in light and dark mode and at phone width. Viewing and saving work, and no network request is made.
+
 ## [0.29.0] — 2026-12-29
 
 **The dashboard shows the requirements behind each control.** Validator 0.21.0, Protocol 0.5.2 and crosswalk 0.12.0 are unchanged.
