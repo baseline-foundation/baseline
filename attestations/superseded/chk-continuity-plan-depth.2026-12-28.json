@@ -1,0 +1,18 @@
+{
+  "check": "chk-continuity-plan-depth",
+  "answer": "no",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "The plan is written with the incident handling in SECURITY.md and the restore procedure in DEPLOY.md, and relies on the providers' own recovery. Essential functions resume within the 24-hour objective, and the assets behind them are named. A wide-area disruption is planned for by a fallback at a different provider. Priority-of-service agreements and Telecommunications Service Priority are not requested, because the Foundation buys no alternate processing site or carrier service. The two providers are separate networks, so the Foundation has no single telecommunications point of failure of its own.",
+      "location": "evidence/contingency-plan.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "scope_note": "No: the GitHub Pages fallback has never been rehearsed, so the plan's alternate is untested. What is met: the plan is written with the incident and restore procedures, objectives and assets are set, and priority-of-service and TSP are recorded as not applicable. Plan: rehearse the fallback by 2027-12-23.",
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}
