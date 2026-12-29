@@ -2,8 +2,8 @@
   "$comment": "Machine-readable entry point for the Baseline methodology. Stable path; fetch this first.",
   "organization": "Baseline Foundation",
   "site": "https://thebaselinefoundation.org",
-  "release": "0.31.0",
-  "protocol_version": "0.5.2",
+  "release": "0.32.0",
+  "protocol_version": "0.6.0",
   "crosswalk_version": "0.12.0",
   "crosswalk_status": "seed",
   "last_verified": "2026-12-11",
@@ -62,6 +62,8 @@
     "example_management_register": "https://thebaselinefoundation.org/examples/management-system.example.json",
     "management_system_templates": "https://thebaselinefoundation.org/templates/management-system/README.md",
     "remediation_templates": "https://thebaselinefoundation.org/templates/remediation/README.md",
+    "evidence_locker_tool": "https://raw.githubusercontent.com/baseline-foundation/baseline/main/tools/evidence_add.py",
+    "github_settings_collector": "https://raw.githubusercontent.com/baseline-foundation/baseline/main/tools/collect_github.py",
     "auditor_outputs_tool": "https://raw.githubusercontent.com/baseline-foundation/baseline/main/tools/auditor_outputs.py",
     "repository": "https://github.com/baseline-foundation/baseline",
     "scope_example": "https://thebaselinefoundation.org/examples/baseline-scope.example.json",
@@ -95,7 +97,7 @@
     "ISO/IEC 42001:2023 (AI management)",
     "NIST AI RMF 1.0"
   ],
-  "validator_version": "0.21.0",
+  "validator_version": "0.22.0",
   "oscal": {
     "version": "1.2.3",
     "documents": [

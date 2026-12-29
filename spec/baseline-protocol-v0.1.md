@@ -1,6 +1,6 @@
 # The Baseline Protocol
 
-**Version 0.5.2 · 2026-12-27 · Status: draft for public comment**
+**Version 0.6.0 · 2026-12-29 · Status: draft for public comment**
 Published by the Baseline Foundation · <https://thebaselinefoundation.org>
 Licensed CC BY 4.0. Implementations are not required to be licensed to anyone.
 
@@ -178,6 +178,19 @@ MUST record an attestation answering yes as `inconclusive` where a bound file is
 has no recorded hash, or has changed since: an attestation vouches for the record its
 attester saw, not for later edits. A "no" is not changed. The record MUST show, for each
 bound file, the attested and current hashes.
+
+3.12 **Evidence in a locker.** An attestation MAY cite a piece of evidence (a screenshot, an
+export read from the system by a tool, a document or a record) by an identifier, where an
+evidence manifest in the repository lists each piece with what it shows, the checks it
+supports, its kind, who or what added it and when, the date it stops counting, and the
+SHA-256 of its bytes. A piece kept outside the repository MAY be listed with its hash and
+where it is held instead of a file. An implementation MUST record an attestation answering
+yes as `inconclusive` where a piece it cites is not in the manifest, is missing, has
+changed since it was added, or has stopped counting at the run. A "no" is not changed. A
+piece held outside the repository counts, and the record MUST say it is held privately and
+give its recorded hash, so an assessor can ask to see it. The record MUST show, for each
+cited piece, its kind and its state. An implementation that adds pieces SHOULD remove
+hidden metadata from pictures and SHOULD refuse text that holds a credential.
 
 ---
 
@@ -414,7 +427,7 @@ denotes Attested and is named "Baseline Self-run"; the two-check mark denotes Ce
 
 ## 9. Conformance
 
-An implementation conforms to Protocol 0.5.2 when it:
+An implementation conforms to Protocol 0.6.0 when it:
 
 1. resolves controls from a published catalog and states the crosswalk version used;
 2. distinguishes deterministic from judgment checks, and never converts one to the other;
@@ -455,9 +468,11 @@ An implementation conforms to Protocol 0.5.2 when it:
     counts a requirement whose only controls are scoped out as tested, reports a scoped-out
     control that a true fact contradicts, and shows every answer that contradicts a
     detection or derivation and every per-requirement override, each with its reason (§3.10);
-    and
 20. records as inconclusive an attestation answering yes whose bound records are missing,
-    unhashed or changed since it was made (§3.11).
+    unhashed or changed since it was made (§3.11); and
+21. records as inconclusive an attestation answering yes that cites a piece of evidence that
+    is not in the manifest, is missing, has changed or has stopped counting, and shows each
+    cited piece's kind and state (§3.12).
 
 ---
 
