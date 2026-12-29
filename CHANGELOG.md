@@ -3,6 +3,19 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.33.0] — 2026-12-29
+
+**The site shows what a run gives you beyond the record.** Validator 0.22.0, Protocol 0.6.0 and crosswalk 0.12.0 are unchanged.
+
+- **"What you get"** on the home page has three new lines, in wording the maintainer approved:
+  - the dashboard, with a link to the example;
+  - what to work on next;
+  - evidence tied to the answer.
+
+  Below them is a picture of the example dashboard for the fictional system. It shows a control that does not pass, opened to show why and what would fix it. The picture has light and dark versions and is served from the site itself.
+- **"Scale and scope"** gains an Evidence row. **"Where Baseline stands"** says the evidence locker reads GitHub's settings, and that collectors for other providers are still to come.
+- Checked in light and dark mode and at phone width.
+
 ## [0.32.0] — 2026-12-29
 
 **The evidence locker: an answer tied to the exact evidence it rests on.** Protocol 0.6.0 (new §3.12 and conformance item 21), validator 0.22.0; crosswalk 0.12.0 is unchanged.

@@ -450,6 +450,8 @@
     .lede{font-size:18px}
     .cost .big{font-size:28px}
   }
+  .shot{margin:28px 0 0}.shot img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:8px}
+  .shot figcaption{margin-top:8px;font-size:14px;color:var(--ink-mute)}
 </style>
 </head>
 <body>
@@ -499,7 +501,7 @@
         <a class="btn btn--ghost" href="#outputs">See what your auditor gets</a>
       </div>
       <p class="note-line">Pre-1.0 · free, no account · mappings are AI-drafted proposals, open for review · <a class="site-link" href="#status">Read the status</a></p>
-      <p class="note-line">Release 0.32.0 · Protocol 0.6.0 · Crosswalk 0.12.0 (seed)</p>
+      <p class="note-line">Release 0.33.0 · Protocol 0.6.0 · Crosswalk 0.12.0 (seed)</p>
 
       <div class="standards">
         <div class="std-head">
@@ -542,7 +544,18 @@
           <a class="site-link" href="/examples/iso_9001-evidence-map.html">ISO 9001 evidence map</a>, and an
           <a class="site-link" href="/examples/oscal/">OSCAL package</a>. The examples are for a fictional system.</li>
         <li><b>A record anyone can check,</b> hashed and in open formats.</li>
+        <li><b>A dashboard of where you stand.</b> One page, kept with your record, that loads nothing from anywhere. It shows each standard and each control, and every requirement behind a control. Open a control that does not pass to see why, and what would fix it. Save any standard's auditor report from it, as HTML or Markdown. <a class="site-link" href="/examples/example-dashboard.html">See the example dashboard</a></li>
+        <li><b>What to work on next.</b> The five controls that would raise your number most, each with its question, the evidence that would satisfy it, and a template to start from.</li>
+        <li><b>Evidence tied to the answer.</b> Add a screenshot, export or record to the evidence locker, and the answer that cites it counts only while that exact file is unchanged and current. Where a tool can read a setting straight from the system, such as GitHub's, it does, because that is stronger than a screenshot.</li>
       </ul>
+      <figure class="shot rv">
+        <a href="/examples/example-dashboard.html"><picture>
+          <source srcset="/examples/img/example-dashboard-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="/examples/img/example-dashboard-light.png" width="1100" height="840" loading="lazy"
+               alt="The example dashboard: the auditor reports, and a failing control opened to show why it fails and how to fix it">
+        </picture></a>
+        <figcaption>The example dashboard, for a fictional system: a control that does not pass, opened to show why and what would fix it.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -560,6 +573,7 @@
         <tr><th scope="row">Checks</th><td>154: 44 automatic, 110 answered by a person</td></tr>
         <tr><th scope="row">Deciding what applies</th><td>12 of 32 facts can be detected from your repository, 3 follow from others, and the rest are asked; 75 rules</td></tr>
         <tr><th scope="row">Auditor outputs</th><td>One for every standard, plus OSCAL</td></tr>
+        <tr><th scope="row">Evidence</th><td>A locker that ties each answer to the exact files it cites; settings read straight from GitHub; screenshots, exports and records kept with their hash and an expiry date</td></tr>
       </table>
       <p class="sec-sub rv"><em>What it can't see:</em> live cloud consoles, identity providers, endpoints and HR systems. Settings there rest on a person's attestation, and the record says so. <em>What "mapped" means:</em> each requirement is linked to a Baseline control. It does not mean your system meets it; your run shows that.</p>
     </div>
@@ -570,12 +584,13 @@
     <div class="wrap">
       <div class="sec-head rv">
         <h2>Where Baseline stands</h2>
-        <div class="aside">Release 0.32.0 · December 2026</div>
+        <div class="aside">Release 0.33.0 · December 2026</div>
       </div>
       <ul class="get-list rv">
         <li><b>The mappings are proposals.</b> They were drafted with AI assistance and have not yet been reviewed by an independent, qualified assessor. Corrections are the most useful thing you can send us.</li>
         <li><b>One maintainer.</b> Changes are not yet reviewed by a second person. Finding one is a 1.0 requirement.</li>
         <li><b>No outside adopters on the current version yet.</b> We run it on ourselves and publish the result, gaps included: <a class="site-link" href="/registry/">our record</a>.</li>
+        <li><b>The evidence locker reads settings straight from GitHub.</b> Collectors for other providers are still to come.</li>
         <li><b>The record format may still change</b> before 1.0.</li>
         <li><b>It is not a certification.</b> Only accredited bodies certify.</li>
       </ul>
@@ -1092,7 +1107,7 @@
       <span>Built on OSCAL &amp; the Secure Controls Framework</span>
     </div>
     <div class="frow">
-      <span>Release 0.32.0 (pre-1.0) · Protocol 0.6.0 · Crosswalk 0.12.0 (seed) · Upstream standards verified 2026-12-11</span>
+      <span>Release 0.33.0 (pre-1.0) · Protocol 0.6.0 · Crosswalk 0.12.0 (seed) · Upstream standards verified 2026-12-11</span>
       <span>Spec CC BY 4.0 · Code Apache-2.0 · Marks reserved</span>
       <span><a class="site-link" href="/.well-known/baseline.json">/.well-known/baseline.json</a></span>
     </div>
