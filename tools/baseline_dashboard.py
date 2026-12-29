@@ -10,13 +10,15 @@ counts, and each control's title. It holds no file contents, no evidence and no 
 none.
 
 The page shows how many of the requirements that apply are evidenced as met, waiting on a person's answer, or
-held back by a failing control, for each standard and in all; and each Baseline control's status. It is not a
+held back by a failing control, for each standard and in all; and each Baseline control's status, with a list, opened
+from the control, of every requirement it serves, by standard, and where that requirement stands. It is not a
 compliance score: only an auditor decides that. Python 3.9 or newer, standard library only.
 """
 import collections
 import html
 import json
 import os
+import re
 import sys
 
 NAMES = {"nist_800_53_r5": "NIST SP 800-53 (moderate)", "nist_800_171_r3": "NIST SP 800-171 Rev 3",
@@ -59,12 +61,22 @@ def summarize(a: dict):
                      "question": c["question"], "total": len(detail),
                      **{k: c[k] for k in ORDER}})
     serves = collections.Counter()
-    for f in fw.values():
+    reqs = collections.defaultdict(list)
+    for key, f in fw.items():
         for x in f.get("detail", []):
-            if x.get("state") not in ("not-applicable", "question"):
-                for k in x.get("controls", []) if isinstance(x.get("controls"), list) else []:
-                    if isinstance(k, dict):
-                        serves[k.get("id")] += 1
+            st = x.get("state")
+            if st in ("not-applicable", "question"):
+                continue
+            if st == "checked":
+                live = [k.get("status") for k in x.get("controls", []) if isinstance(k, dict) and k.get("status") != "not-applicable"]
+                overall = min([BUCKET.get(s, "undecided") for s in live] or ["not_tested"], key=ORDER.index)
+            else:
+                overall = "not_tested" if st in ("scoped-out", "no-check-yet") else "undecided"
+            for k in x.get("controls", []) if isinstance(x.get("controls"), list) else []:
+                if isinstance(k, dict):
+                    serves[k.get("id")] += 1
+                    reqs[k.get("id")].append({"standard": NAMES.get(key, key), "id": str(x.get("id", "")),
+                                              "title": str(x.get("title", "")), "overall": overall})
     checks = {k.get("id"): k for k in a.get("checks", [])}
     ctl = []
     for c in a.get("controls", []):
@@ -74,7 +86,7 @@ def summarize(a: dict):
                     "pass": sum(k.get("status") == "pass" for k in ks),
                     "fail": sum(k.get("status") == "fail" for k in ks),
                     "wait": sum(k.get("status") == "requires-attestation" for k in ks),
-                    "serves": serves[c.get("id")]})
+                    "serves": serves[c.get("id")], "reqs": reqs[c.get("id")]})
     ctl.sort(key=lambda r: (STATUS_ORDER.index(r["status"]) if r["status"] in STATUS_ORDER else 99, -r["serves"]))
     return stds, ctl
 
@@ -128,6 +140,14 @@ vertical-align:top;font-variant-numeric:tabular-nums}.num{text-align:right}
 .nums .v{font-family:Georgia,serif;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.mt{margin:10px 0 0}
 .nx{margin:6px 0 0;padding-left:22px}.nx li{margin:6px 0}
 .foot{font-size:13px;color:var(--muted);max-width:80ch}
+button.open{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--fg);white-space:nowrap}
+button.open:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
+button.open .caret::before{content:"\\25B8";color:var(--muted)}button.open[aria-expanded=true] .caret::before{content:"\\25BE"}
+tr.reqs td{background:var(--bg)}.grp{margin:6px 0 14px}.grp h3{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 4px}
+.grp ul{list-style:none;margin:0;padding:0}.grp li{display:grid;grid-template-columns:9em 1fr auto;gap:4px 12px;align-items:baseline;
+padding:4px 0;border-top:1px solid var(--line)}.grp .rid{font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.grp li{grid-template-columns:1fr auto}.grp .rt{grid-column:1/-1;grid-row:2}}
+@media print{tr.reqs{display:none}}
 """
 
 
@@ -149,6 +169,31 @@ def next_panel(a: dict) -> str:
             'each answer or fix they still need. Run <code>tools/baseline_next.py</code> on this record for each '
             'check\'s question, the evidence it needs and a template to start from. A person approves every document '
             'and answers every judgment check; an AI may only draft.</p><ol class="nx">' + items + '</ol></section>')
+
+
+REQ_CHIP = {"met": "ok", "waiting": "warn", "failing": "bad"}
+
+
+def _natural(v: str):
+    return [int(p) if p.isdigit() else p for p in re.split(r"(\d+)", v)]
+
+
+def req_list(reqs: list) -> str:
+    """The requirements one control serves, grouped by standard in the usual order, each with where it stands."""
+    if not reqs:
+        return '<p class="sub">This control serves no requirement that applies here.</p>'
+    e = html.escape
+    order = list(NAMES.values())
+    out = []
+    by = collections.defaultdict(list)
+    for q in reqs:
+        by[q["standard"]].append(q)
+    for std in sorted(by, key=lambda n: order.index(n) if n in order else 99):
+        items = sorted(by[std], key=lambda q: _natural(q["id"]))
+        lis = "".join(f'<li><span class="rid">{e(q["id"])}</span><span class="rt">{e(q["title"])}</span>'
+                      f'<span class="chip {REQ_CHIP.get(q["overall"], "")}">{LABEL[q["overall"]]}</span></li>' for q in items)
+        out.append(f'<div class="grp"><h3>{e(std)} · {len(items)}</h3><ul>{lis}</ul></div>')
+    return "".join(out)
 
 
 def page(a: dict) -> str:
@@ -179,9 +224,11 @@ def page(a: dict) -> str:
         rows.append(f'<div class="std"><div><div class="n">{e(s["name"])}</div><div class="m">{m}</div></div>'
                     f'<div class="b">{bar(s)}</div><div class="p">{p}</div></div>')
     trs = "".join(
-        f'<tr data-status="{e(r["status"])}"><td>{e(r["id"])}</td><td>{e(r["title"])}</td>'
+        f'<tr data-status="{e(r["status"])}"><td><button type="button" class="open" aria-expanded="false" '
+        f'aria-controls="r-{e(r["id"])}"><span class="caret" aria-hidden="true"></span>{e(r["id"])}</button></td><td>{e(r["title"])}</td>'
         f'<td><span class="chip {CHIP.get(r["status"], "")}">{e(r["status"])}</span></td><td class="num">{r["pass"]}</td>'
-        f'<td class="num">{r["fail"]}</td><td class="num">{r["wait"]}</td><td class="num">{r["serves"]}</td></tr>' for r in ctl)
+        f'<td class="num">{r["fail"]}</td><td class="num">{r["wait"]}</td><td class="num">{r["serves"]}</td></tr>'
+        f'<tr class="reqs" id="r-{e(r["id"])}" hidden><td colspan="7">{req_list(r["reqs"])}</td></tr>' for r in ctl)
     counts = collections.Counter(r["status"] for r in ctl)
     opts = '<option value="">All statuses</option>' + "".join(
         f'<option value="{e(s)}">{e(s)} ({counts[s]})</option>' for s in STATUS_ORDER if counts[s])
@@ -218,7 +265,8 @@ control behind it passes. The table below shows how many requirements each contr
 {next_panel(a)}
 <section class="panel"><h2>By standard</h2><p class="sub">The share on the right is evidenced as met. It is not a compliance score: only an auditor decides that.</p>
 {''.join(rows)}</section>
-<section class="panel"><h2>Control by control</h2><p class="sub">Baseline's {len(ctl)} controls, failing first. Each one answers requirements in several standards at once.</p>
+<section class="panel"><h2>Control by control</h2><p class="sub">Baseline's {len(ctl)} controls, failing first. Each one answers requirements in several standards at once.
+Select a control to see every requirement it serves, by standard, and where each requirement stands across all the controls behind it.</p>
 <div class="tools"><select id="f" aria-label="Status">{opts}</select><span class="foot" id="shown">{len(ctl)} controls shown</span></div>
 <div class="tw"><table><thead><tr><th>Control</th><th>What it covers</th><th>Status</th><th class="num">Checks passing</th>
 <th class="num">Failing</th><th class="num">Waiting</th><th class="num">Requirements served</th></tr></thead><tbody id="rows">{trs}</tbody></table></div></section>
@@ -226,9 +274,12 @@ control behind it passes. The table below shows how many requirements each contr
 own record. Each requirement is counted once, by the worst status among the Baseline controls behind it.</p>
 </main>
 <script>
-(function(){{var f=document.getElementById('f'),rows=document.querySelectorAll('#rows tr'),shown=document.getElementById('shown');
+(function(){{var f=document.getElementById('f'),rows=document.querySelectorAll('#rows tr[data-status]'),shown=document.getElementById('shown');
+function det(r){{return document.getElementById(r.querySelector('button.open').getAttribute('aria-controls'));}}
+rows.forEach(function(r){{var b=r.querySelector('button.open');b.addEventListener('click',function(){{var o=b.getAttribute('aria-expanded')!=='true';
+b.setAttribute('aria-expanded',String(o));det(r).hidden=!o;}});}});
 f.addEventListener('change',function(){{var n=0;rows.forEach(function(r){{var on=!f.value||r.getAttribute('data-status')===f.value;
-r.hidden=!on;if(on)n++;}});shown.textContent=n+' controls shown';}});}})();
+r.hidden=!on;det(r).hidden=!on||r.querySelector('button.open').getAttribute('aria-expanded')!=='true';if(on)n++;}});shown.textContent=n+' controls shown';}});}})();
 </script></body></html>
 """
 

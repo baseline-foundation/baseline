@@ -1,0 +1,25 @@
+{
+  "check": "chk-tls-minimum-version",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "The check's own script, run against thebaselinefoundation.org from a GitHub-hosted runner by the live site check (run 52393165166, 2026-12-28): TLS 1.0 and TLS 1.1 refused, TLS 1.2 or higher completed. The same run confirmed every page sends the security headers and plain HTTP redirects to HTTPS.",
+      "location": "evidence/tls-probe-2026-12-28.txt",
+      "collected_on": "2026-12-28",
+      "sha256": "12c977823c05cd2062dd56bce599d7b3710dfd71d9dca9b6bdce5af420b4cb54"
+    }
+  ],
+  "out_of_band": {
+    "reason": "The workspace where the Foundation's record is generated has no network route to the site, so the check cannot reach the endpoint it tests there.",
+    "collected_at": "2026-12-28T21:53:27Z",
+    "collected_from": "a GitHub-hosted Ubuntu runner, workflow \"live site check\", run https://github.com/baseline-foundation/baseline/actions/runs/52393165166",
+    "procedure": "BASELINE_HOME=$GITHUB_WORKSPACE bash tools/checks/tls_minimum_version.sh (with evidence/endpoints.txt listing thebaselinefoundation.org); the same step runs daily",
+    "output_digest": "e6c843c1c2e22d003dfe1277437d06088c03eef9fa832c47477687d6cde68337"
+  },
+  "expires": "2027-03-28",
+  "attester_kind": "human"
+}

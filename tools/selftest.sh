@@ -901,6 +901,20 @@ if cmp -s "$dash_tmp/d.html" examples/example-dashboard.html; then echo "  ok   
 else echo "  FAIL examples/example-dashboard.html differs from what the tool writes; run it again"; fail=1; fi
 if grep -Eq 'https?://|<link |src=' "$dash_tmp/d.html"; then echo "  FAIL the dashboard page loads or links something from elsewhere"; fail=1
 else echo "  ok   the dashboard page loads nothing from anywhere"; fi
+python3 - <<'PY' || fail=1
+import json, sys
+sys.path.insert(0, "tools")
+import baseline_dashboard as b
+rec = json.load(open("examples/example-artifact.json", encoding="utf-8"))
+_, ctl = b.summarize(rec)
+bad = [r["id"] for r in ctl if len(r["reqs"]) != r["serves"]]
+page = b.page(rec)
+if bad:
+    print("  FAIL these controls' requirement lists do not match their counts: " + ", ".join(bad)); sys.exit(1)
+if page.count('class="reqs"') != len(ctl):
+    print("  FAIL not every control has a requirement list on the page"); sys.exit(1)
+print(f"  ok   each control's requirement list holds exactly the {sum(r['serves'] for r in ctl)} requirements its counts say")
+PY
 rm -rf "$dash_tmp"
 
 rm -rf "$tmp"
