@@ -1,9 +1,9 @@
 {
   "system-security-plan": {
-    "uuid": "421c3134-651e-5c8e-8a97-dd3b2882a081",
+    "uuid": "a4e08e5f-b76b-512f-a94a-6cfd33ff0eb9",
     "metadata": {
       "title": "acme-api \u2014 system security plan (Baseline-generated)",
-      "last-modified": "2026-12-28T21:49:03+00:00",
+      "last-modified": "2026-12-29T00:41:46+00:00",
       "version": "0.12.0",
       "oscal-version": "1.2.3",
       "roles": [
