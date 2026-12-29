@@ -390,13 +390,21 @@ same trail updates in minutes. There is no assessment cycle to restart.
 To see where you stand at a glance, write a dashboard page from the record:
 
 ```
-python3 baseline/tools/baseline_dashboard.py artifact.json baseline-dashboard.html
+python3 baseline/tools/baseline_dashboard.py artifact.json baseline-dashboard.html --target .
 ```
 
 It shows how many of the requirements that apply are evidenced as met, waiting on a person's answer or held
-back by a failing control, for each standard and in all, and each control's status. It is one HTML file that
-loads nothing from anywhere and makes no network call, so it can stay wherever the record is kept. It holds
-only statuses, counts and control titles. Its percentage is the share evidenced as met, not a compliance score.
+back by a failing control, for each standard and in all, and each control's status. Select a control to see every
+requirement it serves. It also carries the report an auditor of each standard that applies expects (statements of
+applicability, the SOC 2 and HIPAA matrices, the SSP and POA&M, the AI RMF profile, the ISO 9001 evidence map),
+written from the same record in the same run: pick one, view it in the page, or save it as HTML or Markdown.
+`--target` (and `--management-register`, if yours is not at `evidence/management-system.json`) lets the ISO
+clause results be judged from your register; `--no-reports` leaves the reports out.
+
+It is one HTML file that loads nothing from anywhere and makes no network call. Keep it wherever the record is
+kept. With the reports it holds what they hold: your implementation statements, evidence ids, owners and the
+locations named in your register, so treat it like the record itself. Its percentage is the share evidenced as
+met, not a compliance score.
 An example is at [`examples/example-dashboard.html`](examples/example-dashboard.html).
 
 ### Raise your number five at a time

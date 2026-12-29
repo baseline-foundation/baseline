@@ -31,7 +31,7 @@ a relationship with the Baseline Foundation.
 | Give a SOC 2 service auditor a controls matrix | `--auditor-output soc2` · [`examples/soc2-controls-matrix.md`](examples/soc2-controls-matrix.md) |
 | Give a HIPAA reviewer a safeguard matrix | `--auditor-output hipaa` · [`examples/hipaa-safeguard-matrix.md`](examples/hipaa-safeguard-matrix.md) |
 | Find the five controls to work on next | `tools/baseline_next.py artifact.json` · [`templates/remediation/`](templates/remediation/README.md) |
-| See where a system stands at a glance | `tools/baseline_dashboard.py artifact.json dashboard.html` · [`examples/example-dashboard.html`](examples/example-dashboard.html) |
+| See where a system stands at a glance, and save each standard's auditor report | `tools/baseline_dashboard.py artifact.json dashboard.html --target .` · [`examples/example-dashboard.html`](examples/example-dashboard.html) |
 | Give a federal or DoD assessor an SSP summary and POA&M | `--auditor-output nist_800_53` or `nist_800_171` · [`examples/nist_800_53-ssp-and-poam.md`](examples/nist_800_53-ssp-and-poam.md), [`examples/nist_800_171-ssp-and-poam.md`](examples/nist_800_171-ssp-and-poam.md) |
 | Show an AI RMF profile | `--auditor-output nist_ai_rmf` · [`examples/nist_ai_rmf-profile.md`](examples/nist_ai_rmf-profile.md) |
 | Map your evidence for ISO 9001:2026 | `--auditor-output iso_9001` · [`examples/iso_9001-evidence-map.md`](examples/iso_9001-evidence-map.md) · [`templates/management-system/`](templates/management-system/) |
