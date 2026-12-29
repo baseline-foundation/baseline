@@ -3,6 +3,16 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.29.0] — 2026-12-29
+
+**The dashboard shows the requirements behind each control.** Validator 0.21.0, Protocol 0.5.2 and crosswalk 0.12.0 are unchanged.
+
+- **Select a control, see every requirement it serves.** In `tools/baseline_dashboard.py`, each control in the control-by-control table now opens a list of every requirement it serves, grouped by standard (SP 800-53, SP 800-171, ISO 27001, SOC 2, HIPAA, ISO 42001, NIST AI RMF). Each line gives the requirement's id and title, and where that requirement stands across every control behind it: met, waiting on an answer, failing, could not decide, or not tested here. Select the control again to close the list. The status filter closes the lists of the controls it hides. The page is still one file that loads nothing from anywhere. Self-test step 30 now checks that each control's list holds exactly the requirements its count says.
+- **The Foundation's own record.** On the maintainer's approval:
+  - The TLS check is recorded as a test performed elsewhere, from the live site check's GitHub run, which found TLS 1.0 and 1.1 refused.
+  - The remediation-deadlines check is answered yes. No deadline has come due yet, so it expires on 2027-02-01.
+  - The continuity-plan check is answered yes after a second fallback rehearsal served all 377 files from the alternate site.
+
 ## [0.28.0] — 2026-12-28
 
 **People who work on the system, and people who use the product, are asked about separately.** Crosswalk 0.12.0. Validator 0.21.0 and Protocol 0.5.2 are unchanged. This change comes from an adopter's note.
