@@ -13,7 +13,10 @@ no file contents and no secrets, because the record and the reports hold none; t
 
 The page shows how many of the requirements that apply are evidenced as met, waiting on a person's answer, or
 held back by a failing control, for each standard and in all; and each Baseline control's status, with a list, opened
-from the control, of every requirement it serves, by standard, and where that requirement stands. It is not a
+from the control, of every requirement it serves, by standard, and where that requirement stands; for a control that
+does not pass, the same list says why each open check is open (what the check printed, or the state of its answer),
+the open findings with their due dates, and what would close it: the check's question, the evidence that would satisfy
+it and the remediation template to start from, as tools/baseline_next.py gives them. It is not a
 compliance score: only an auditor decides that.
 
 It also holds the reports an auditor of each standard expects (the ISO statements of applicability and the ISO 9001
@@ -113,7 +116,11 @@ def bar(r: dict, big: bool = False) -> str:
     return f'<div class="bar{" big" if big else ""}" role="img" aria-label="{html.escape(label)}">{parts}</div>'
 
 
-CSS = """.btn{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);cursor:pointer}
+CSS = """.fx{margin:4px 0 10px}.fx h3{font-size:13px;font-weight:600;color:var(--muted);margin:8px 0 4px}
+.fx-c{margin:0;padding-left:20px}.fx-c li{padding:6px 0;border-top:1px solid var(--line)}.fx-c li div{margin-top:3px}
+.fx-why{color:var(--bad)}.fx-f{margin:0 0 6px;padding-left:20px}
+@media (max-width:760px){tr.reqs td>.fx,tr.reqs td>.grp,tr.reqs td>p{position:sticky;left:12px;max-width:calc(100vw - 104px)}}
+.btn{font:inherit;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);cursor:pointer}
 #rs,#rf{max-width:100%}
 .btn:focus-visible,#rs:focus-visible,#rf:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .rview{margin-top:12px;border-top:1px solid var(--line);padding-top:8px;overflow-x:auto}.rview table{font-size:13px}
@@ -188,6 +195,84 @@ def next_panel(a: dict) -> str:
             'each answer or fix they still need. Run <code>tools/baseline_next.py</code> on this record for each '
             'check\'s question, the evidence it needs and a template to start from. A person approves every document '
             'and answers every judgment check; an AI may only draft.</p><ol class="nx">' + items + '</ol></section>')
+
+
+def _why(k: dict) -> str:
+    """Why one check does not pass, in the record's own words: what the check printed, or the state of its answer."""
+    st = k.get("status")
+    if k.get("kind") == "judgment" or st == "requires-attestation":
+        if st == "requires-attestation":
+            return "Waiting for a person's answer: nobody has answered it yet."
+        if k.get("attested_answer") == "no":
+            return ("Answered no" + (f" on {k['attested_on']}" if k.get("attested_on") else "")
+                    + (f" by the {k['attester_shown_as'] if k.get('attester_shown_as') not in (None, 'role') else 'accountable person'}"))
+        return {"fail": "The answer given does not meet it.", "inconclusive": "The answer could not be judged."}.get(st, st or "")
+    lines = []
+    for ev in k.get("evidence") or []:
+        if isinstance(ev, dict) and ev.get("type") == "command-output":
+            for line in str(ev.get("stdout", "")).splitlines():
+                if re.match(r"\s*(FAIL|INCONCLUSIVE)\b", line):
+                    lines.append(line.strip())
+    text = " ".join(lines[:3]) or ("The check failed." if st == "fail" else "The check could not decide.")
+    return text if len(text) <= 400 else text[:397] + "..."
+
+
+def fix_lists(a: dict) -> dict:
+    """For each control that does not pass: its open checks, why each is open, and what would close it, from
+    tools/baseline_next.py and the record's findings. Nothing here is written by a model."""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import baseline_next  # noqa: E402 - beside this file in the toolkit
+    except ImportError:
+        return {}
+    checks = {c.get("id"): c for c in a.get("checks", [])}
+    findings = collections.defaultdict(list)
+    for f in a.get("findings", []):
+        if isinstance(f, dict) and f.get("state") != "closed":
+            findings[f.get("control")].append(f)
+    out = {}
+    for r in baseline_next.plan(a, 10 ** 6)["next"]:
+        items = []
+        for c in r["checks"]:
+            k = checks.get(c["check"], {})
+            if c["kind"] == "deterministic" and c["status"] == "fail":
+                what = "Fix what it found, then run Baseline again."
+            elif c["status"] == "inconclusive":
+                what = "Give the check what it needs to decide, then run Baseline again."
+            elif c["status"] == "requires-attestation":
+                what = "The accountable person answers it, with evidence, in an attestation."
+            else:
+                what = "Change what it asks about, then answer it again, with evidence."
+            items.append({"check": c["check"], "title": k.get("title", ""), "why": _why(k), "what": what,
+                          "asks": c["question"], "evidence": c["evidence"], "template": c["template"]})
+        out[r["control"]] = {"gain": r["gain"], "checks": items, "findings": findings.get(r["control"], [])}
+    return out
+
+
+def fix_block(fx: dict | None) -> str:
+    if not fx:
+        return ""
+    e = html.escape
+    fs = "".join(f'<li>{e(str(f.get("id", "")))}: {e(str(f.get("severity", "")))} severity, opened {e(str(f.get("opened", "")))}, '
+                 f'due {e(str(f.get("due", "")))}</li>' for f in fx["findings"])
+    items = []
+    for c in fx["checks"]:
+        bits = [f'<div class="fx-why"><b>Why:</b> {e(c["why"])}</div>',
+                f'<div><b>To fix:</b> {e(c["what"])}</div>']
+        if c["asks"]:
+            bits.append(f'<div><b>It asks:</b> {e(c["asks"])}</div>')
+        if c["evidence"]:
+            bits.append(f'<div><b>Evidence that would satisfy it:</b> {e(c["evidence"])}</div>')
+        if c["template"]:
+            bits.append(f'<div><b>Start from:</b> <code>{e(c["template"])}</code> in the Baseline toolkit</div>')
+        items.append(f'<li><span class="rid">{e(c["check"])}</span> {e(c["title"])}{"".join(bits)}</li>')
+    gain = (f' Passing it would meet about {fx["gain"]} more requirement{"s" if fx["gain"] != 1 else ""}.'
+            if fx["gain"] else "")
+    return (f'<div class="fx"><h3>Why it does not pass, and how to fix it</h3><p class="sub">{len(fx["checks"])} check'
+            f'{"s" if len(fx["checks"]) != 1 else ""} still open.{gain} A person approves every document and answers every '
+            f'judgment check; an AI may only draft.</p>'
+            + (f'<p class="sub">Open findings:</p><ul class="fx-f">{fs}</ul>' if fs else "")
+            + f'<ol class="fx-c">{"".join(items)}</ol><h3>Requirements it serves</h3></div>')
 
 
 REQ_CHIP = {"met": "ok", "waiting": "warn", "failing": "bad"}
@@ -293,6 +378,7 @@ def report_panel(reps: list[dict]) -> str:
 
 def page(a: dict, reps: list | None = None) -> str:
     stds, ctl = summarize(a)
+    fixes = fix_lists(a)
     t = {k: sum(s[k] for s in stds) for k in ORDER + ["applies", "not_applicable", "question", "total"]}
     pct = round(100 * t["met"] / t["applies"], 1) if t["applies"] else 0
     cc = collections.Counter(r["status"] for r in ctl)
@@ -323,7 +409,7 @@ def page(a: dict, reps: list | None = None) -> str:
         f'aria-controls="r-{e(r["id"])}"><span class="caret" aria-hidden="true"></span>{e(r["id"])}</button></td><td>{e(r["title"])}</td>'
         f'<td><span class="chip {CHIP.get(r["status"], "")}">{e(r["status"])}</span></td><td class="num">{r["pass"]}</td>'
         f'<td class="num">{r["fail"]}</td><td class="num">{r["wait"]}</td><td class="num">{r["serves"]}</td></tr>'
-        f'<tr class="reqs" id="r-{e(r["id"])}" hidden><td colspan="7">{req_list(r["reqs"])}</td></tr>' for r in ctl)
+        f'<tr class="reqs" id="r-{e(r["id"])}" hidden><td colspan="7">{fix_block(fixes.get(r["id"]))}{req_list(r["reqs"])}</td></tr>' for r in ctl)
     counts = collections.Counter(r["status"] for r in ctl)
     opts = '<option value="">All statuses</option>' + "".join(
         f'<option value="{e(s)}">{e(s)} ({counts[s]})</option>' for s in STATUS_ORDER if counts[s])
@@ -362,7 +448,8 @@ control behind it passes. The table below shows how many requirements each contr
 {''.join(rows)}</section>
 {report_panel(reps or [])}
 <section class="panel"><h2>Control by control</h2><p class="sub">Baseline's {len(ctl)} controls, failing first. Each one answers requirements in several standards at once.
-Select a control to see every requirement it serves, by standard, and where each requirement stands across all the controls behind it.</p>
+Select a control to see every requirement it serves, by standard, and where each requirement stands across all the controls behind it.
+For a control that does not pass, it also says why each open check is open and what would close it.</p>
 <div class="tools"><select id="f" aria-label="Status">{opts}</select><span class="foot" id="shown">{len(ctl)} controls shown</span></div>
 <div class="tw"><table><thead><tr><th>Control</th><th>What it covers</th><th>Status</th><th class="num">Checks passing</th>
 <th class="num">Failing</th><th class="num">Waiting</th><th class="num">Requirements served</th></tr></thead><tbody id="rows">{trs}</tbody></table></div></section>

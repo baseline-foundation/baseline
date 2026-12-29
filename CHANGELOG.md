@@ -3,6 +3,20 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.31.0] — 2026-12-29
+
+**The dashboard says why a control does not pass, and how to fix it.** Validator 0.21.0, Protocol 0.5.2 and crosswalk 0.12.0 are unchanged.
+
+- **Why and how, in the control's list.** In `tools/baseline_dashboard.py`, a control that does not pass now opens with each of its open checks. For each one it gives:
+  - **why it is open**, in the record's own words: what an automatic check printed, or that a person answered no (and when), or that nobody has answered yet;
+  - **what would close it**;
+  - **the question the check asks, and the evidence that would satisfy it**;
+  - **the remediation template to start from**, where there is one.
+
+  The list also gives the control's open findings with their due dates, and about how many more requirements passing it would meet. All of it comes from the record and from `tools/baseline_next.py`: nothing is written by a model.
+- **Self-test step 30** now checks that every control that does not pass explains each of its open checks, and that no passing control carries such a list.
+- Checked in light and dark mode and at phone width, where the list now wraps to the screen.
+
 ## [0.30.0] — 2026-12-29
 
 **The dashboard carries each standard's auditor report.** Validator 0.21.0, Protocol 0.5.2 and crosswalk 0.12.0 are unchanged.
