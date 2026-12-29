@@ -2,7 +2,7 @@
 
 - **Requirements:** NIST AI RMF 1.0 (AI 100-1), its 72 subcategories.
 - **System and boundary:** acme-api. The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics.
-- **Record:** 2026-12-29, commit ccd43984288f, run and reported by the organization itself.
+- **Record:** 2026-12-29, commit 45119afb02a4, run and reported by the organization itself.
 - **What this is:** a current profile: for each subcategory, whether it applies and how far the organization's AI risk management meets it. The AI RMF is voluntary; there is nothing to certify against it. It is generated from the record, so it cannot disagree with it, and it is a draft for the organization to adopt, not an assessment or an authorization. The mappings are Baseline's proposals.
 
 72 requirements: 61 apply, 0 do not, 11 wait on a decision.
