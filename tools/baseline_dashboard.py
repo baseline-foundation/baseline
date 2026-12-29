@@ -144,8 +144,9 @@ button.open{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:
 button.open:focus-visible{outline:2px solid var(--fg);outline-offset:2px;border-radius:2px}
 button.open .caret::before{content:"\\25B8";color:var(--muted)}button.open[aria-expanded=true] .caret::before{content:"\\25BE"}
 tr.reqs td{background:var(--bg)}.grp{margin:6px 0 14px}.grp h3{font-size:13px;font-weight:600;color:var(--muted);margin:0 0 4px}
-.grp ul{list-style:none;margin:0;padding:0}.grp li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:4px 0;
-border-top:1px solid var(--line)}.grp .rid{min-width:6.5em;font-weight:600;font-variant-numeric:tabular-nums}.grp .rt{flex:1 1 14em}
+.grp ul{list-style:none;margin:0;padding:0}.grp li{display:grid;grid-template-columns:9em 1fr auto;gap:4px 12px;align-items:baseline;
+padding:4px 0;border-top:1px solid var(--line)}.grp .rid{font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.grp li{grid-template-columns:1fr auto}.grp .rt{grid-column:1/-1;grid-row:2}}
 @media print{tr.reqs{display:none}}
 """
 
