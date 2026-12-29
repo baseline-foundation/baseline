@@ -15,6 +15,8 @@ What this tool does with the file, before anything is written:
 - refuses a file over 10 MB, a symbolic link, and a kind it does not know;
 - removes hidden metadata from PNG and JPEG images (text chunks, EXIF, XMP, comments: these can hold
   where and on what device a picture was taken); other images are refused, so nothing passes unread;
+- leaves a PDF as it is, and says so: a PDF can carry its author and the software that made it, so check it
+  before adding it;
 - refuses a text file (Markdown, text, CSV, JSON, YAML, HTML) that looks like it holds a credential,
   naming the line and the kind, never the value;
 - with --private, copies nothing: it records the hash and where the file is kept, for evidence that
@@ -226,6 +228,8 @@ def main(argv=None) -> int:
     where = item.get("file") or f"held privately ({item['held_privately']})"
     print(f"added {item['id']}: {where}; counts until {item['expires']}"
           + (f"; removed {', '.join(item['metadata_removed'])}" if item["metadata_removed"] else ""))
+    if item["original_name"].lower().endswith(".pdf"):
+        print("note: a PDF keeps its own metadata (author, software); check it is fine to keep")
     print(f'cite it in the attestation\'s evidence as {{"artifact": "{item["id"]}"}}, then commit both')
     return 0
 
