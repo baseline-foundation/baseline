@@ -7,7 +7,7 @@
       "rule": "B404",
       "path": "tools/*",
       "justification": "Importing subprocess is the purpose of this tooling: it runs git, the check scripts and the analysers. Each call is reviewed under B603.",
-      "count": 28
+      "count": 29
     },
     {
       "tool": "Bandit",
@@ -30,14 +30,14 @@
       "rule": "B603",
       "path": "tools/*",
       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, gates 22 and 23 build scratch git fixtures and run the validator on them, and auditor_outputs.py lists the target's committed files with git ls-files) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above.",
-      "count": 128
+      "count": 129
     },
     {
       "tool": "Bandit",
       "rule": "B607",
       "path": "tools/*",
       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection.",
-      "count": 91
+      "count": 92
     },
     {
       "tool": "Bandit",
@@ -116,6 +116,13 @@
       "path": "tools/csp.py",
       "count": 1,
       "justification": "--live opens only an address that starts with https:// (checked before the loop), with the paths fixed in the code; no file: or custom scheme can reach urlopen."
+    },
+    {
+      "tool": "Bandit",
+      "rule": "B310",
+      "path": "tools/collect_github.py",
+      "justification": "The address is always https://api.github.com/ followed by a repository or organization path; the scheme and host are fixed in the code, so file:// and custom schemes cannot be opened. Bandit flags every urlopen call.",
+      "count": 1
     }
   ]
 }
