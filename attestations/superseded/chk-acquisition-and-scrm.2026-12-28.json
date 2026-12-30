@@ -1,0 +1,18 @@
+{
+  "check": "chk-acquisition-and-scrm",
+  "answer": "no",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "The Foundation develops its own system; the AI agents' functions and services are in ai-inventory.json, and the system's ports, protocols and services in DEPLOY.md. The maintainer is responsible for supply-chain risk. Hardware is bought only from makers or authorised sellers, software is pinned by hash where the Foundation pins it, and a device sent for repair is wiped or encrypted first and checked before reuse.",
+      "location": "evidence/supply-chain-plan.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "scope_note": "No: no one is trained to detect counterfeit components; the check asks for that. What is met: developers' functions and services are recorded, the maintainer is responsible for supply-chain risk, and components come from makers or authorised sellers and are pinned by hash. Plan: a short counterfeit-awareness module in the yearly training.",
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

@@ -1,0 +1,28 @@
+{
+  "check": "chk-flaw-remediation-status-automated",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-30",
+  "evidence": [
+    {
+      "description": "How each component's updates are found.",
+      "location": "evidence/advisories.md",
+      "collected_on": "2026-12-30"
+    },
+    {
+      "description": "Dependabot's weekly checks.",
+      "location": ".github/dependabot.yml",
+      "collected_on": "2026-12-30"
+    },
+    {
+      "description": "The daily check that Dependabot is still running.",
+      "location": "evidence/control-heartbeats.json",
+      "collected_on": "2026-12-30"
+    }
+  ],
+  "scope_note": "The host's servers are the hosting provider's to update, and are not checked by the Foundation.",
+  "expires": "2027-06-30",
+  "attester_kind": "human"
+}

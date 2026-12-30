@@ -1,6 +1,6 @@
 # Security advisories and updates — the Baseline Foundation's system
 
-DRAFT, for the maintainer's approval · Reviewed every 12 months (BL-SI-01)
+Approved 2026-12-30 by the Maintainer · Reviewed every 12 months (BL-SI-01)
 
 The maintainer receives these, decides what each means for the system, and acts on it. The build agent
 may read them and draft what to do.

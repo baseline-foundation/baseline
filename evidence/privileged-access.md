@@ -1,6 +1,6 @@
 # Privileged access — the Baseline Foundation's system
 
-DRAFT, for the maintainer's approval · Reviewed every 12 months, and when anyone joins or leaves (BL-AC-02)
+Approved 2026-12-30 by the Maintainer · Reviewed every 12 months, and when anyone joins or leaves (BL-AC-02)
 
 ## Who holds it
 
