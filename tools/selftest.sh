@@ -954,7 +954,7 @@ for c in rec["controls"]:
     row = re.search(r'<tr class="reqs" id="r-%s" hidden><td colspan="7">(.*?)</td></tr>' % re.escape(c["id"]), page, re.S).group(1)
     open_checks = [k for k in c.get("checks", []) if k in checks and checks[k]["status"] not in ("pass", "not-applicable")]
     if c["status_detail"] in ("satisfied", "not-applicable") or not open_checks:
-        if 'class="fx"' in row:
+        if "Why it does not pass" in row:
             extra.append(c["id"])
         continue
     for k in open_checks:
@@ -963,6 +963,25 @@ for c in rec["controls"]:
 if missing or extra:
     print("  FAIL fix lists wrong; missing: " + ", ".join(missing[:8]) + "; on passing controls: " + ", ".join(extra[:8])); sys.exit(1)
 print("  ok   every control that does not pass says, for each open check, why it is open and what would close it")
+# Every passing check says what it rests on: the script's result, or a person's answer with each piece it cites.
+import copy, html
+r2 = copy.deepcopy(rec)
+k2 = next(k for k in r2["checks"] if k["status"] == "pass")
+k2["evidence"] = [{"type": "attestation", "answer": "yes", "cites": [{"artifact": "EV-009"}, {"description": "a <b>cited</b> record", "location": "docs/x.md"}],
+                   "artifacts": [{"artifact": "EV-009", "kind": "screenshot", "shows": "the settings <page>", "expires": "2027-01-01", "state": "changed"}]}]
+p2 = b.page(r2)
+c2 = {k["id"]: k for k in r2["checks"]}
+lost = []
+for c in r2["controls"]:
+    row = re.search(r'<tr class="reqs" id="r-%s" hidden><td colspan="7">(.*?)</td></tr>' % re.escape(c["id"]), p2, re.S).group(1)
+    rests = row.split("What it rests on", 1)[1].split("Requirements it serves", 1)[0] if "What it rests on" in row else ""
+    lost += [f"{c['id']}/{k}" for k in c.get("checks", []) if c2.get(k, {}).get("status") == "pass" and f'<span class="rid">{k}</span>' not in rests]
+if lost:
+    print("  FAIL passing checks that do not say what they rest on: " + ", ".join(lost[:8])); sys.exit(1)
+for want in ("Evidence EV-009:", html.escape("the settings <page>"), html.escape("a <b>cited</b> record"), "changed since it was added", "Answered by a person: yes."):
+    if want not in p2:
+        print(f"  FAIL a passing check's evidence is not shown: {want}"); sys.exit(1)
+print("  ok   every passing check says what it rests on, and shows each piece of evidence its answer cites and whether it still matches")
 PY
 rm -rf "$dash_tmp"
 
