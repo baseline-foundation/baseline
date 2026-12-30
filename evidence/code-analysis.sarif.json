@@ -55,8 +55,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-30T19:31:15Z",
-     "endTimeUtc": "2026-12-30T19:31:18Z"
+     "startTimeUtc": "2026-12-30T19:43:38Z",
+     "endTimeUtc": "2026-12-30T19:43:42Z"
     }
    ],
    "results": [
@@ -73,7 +73,7 @@
          "uri": "tools/account_watch.py"
         },
         "region": {
-         "startLine": 45
+         "startLine": 47
         }
        }
       }
@@ -102,7 +102,7 @@
          "uri": "tools/advisory_watch.py"
         },
         "region": {
-         "startLine": 56
+         "startLine": 59
         }
        }
       }
@@ -537,7 +537,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 913
+         "startLine": 916
         }
        }
       }
@@ -566,7 +566,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 913
+         "startLine": 916
         }
        }
       }
@@ -595,7 +595,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 916
+         "startLine": 919
         }
        }
       }
@@ -624,7 +624,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 916
+         "startLine": 919
         }
        }
       }
@@ -653,7 +653,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1128
+         "startLine": 1131
         }
        }
       }
@@ -682,7 +682,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1403
+         "startLine": 1406
         }
        }
       }
@@ -711,7 +711,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1403
+         "startLine": 1406
         }
        }
       }
@@ -740,7 +740,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1412
+         "startLine": 1415
         }
        }
       }
@@ -769,7 +769,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1412
+         "startLine": 1415
         }
        }
       }
@@ -798,7 +798,7 @@
          "uri": "tools/baseline_dashboard.py"
         },
         "region": {
-         "startLine": 470
+         "startLine": 475
         }
        }
       }
@@ -3466,7 +3466,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 1101
+         "startLine": 1100
         }
        }
       }
@@ -3495,7 +3495,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 1105
+         "startLine": 1104
         }
        }
       }
@@ -7887,8 +7887,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-30T19:31:18Z",
-     "endTimeUtc": "2026-12-30T19:31:19Z"
+     "startTimeUtc": "2026-12-30T19:43:42Z",
+     "endTimeUtc": "2026-12-30T19:43:43Z"
     }
    ],
    "results": [
