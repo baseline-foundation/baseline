@@ -1,7 +1,7 @@
 {
   "$comment": "Baseline's own scope declaration. The Foundation runs the validator against this repository and publishes the result in registry/blr-baseline-foundation/. Nothing here is decorative: a project that asks adopters to declare their boundary, name their owners and justify their exclusions has no standing to leave its own blank. For the annotated template, see examples/baseline-scope.example.json.",
   "subject": "baseline",
-  "boundary": "The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from.",
+  "boundary": "The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from and the registrar's account that holds its domain. Both are the providers' own services; the risk they carry is listed in evidence/privileged-access.md.",
   "output_paths": [],
   "$output_paths_comment": "Empty on purpose. This repository does not commit its own assessment output \u2014 registry/blr-baseline-foundation/ holds a published record, not a working artifact. Test fixtures are built at run time, so no tracked file holds a credential-shaped value and no path needs excluding. Excluding a path hides a real key committed there. The secret checks do skip attestations/ and evidence/ by rule; each check's definition says so.",
   "system": {
@@ -194,7 +194,7 @@
       "status": "planned"
     },
     "BL-AC-06": {
-      "statement": "Planned. Sessions are GitHub's and the hosting panel's, and administration is from the maintainer's computer. The settings record does not cover this control yet: not their idle limits or for a notice of authorized use.",
+      "statement": "Planned. Sessions are GitHub's and the hosting panel's, and administration is from the maintainer's computer. The settings record does not cover this control yet: neither their idle limits nor a notice of authorized use is recorded.",
       "responsible_role": "maintainer",
       "status": "planned"
     },

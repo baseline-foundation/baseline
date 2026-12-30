@@ -1009,6 +1009,8 @@ def main():
                 source = item["command"]
             elif item.get("type") == "attestation":
                 content = json.dumps(item.get("cites", []), sort_keys=True)
+                if item.get("scope_note"):   # the limits are part of what was said, so the hash covers them too
+                    content += "\n" + item["scope_note"]
                 source = item.get("path", "")
             else:
                 content = item.get("detail", "")

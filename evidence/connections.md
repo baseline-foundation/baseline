@@ -29,7 +29,7 @@ side is compromised.
 
 | From | To | Why |
 |---|---|---|
-| The workflows | PyPI, Ubuntu's archive and NIST's published files | to install and use pinned tools, and check the OSCAL output |
+| The workflows | PyPI, Ubuntu's archive and NIST's published files | to install tools (packages from PyPI pinned by hash, Ubuntu's signed by Ubuntu) and check the OSCAL output |
 | The workflows | CISA, the standards bodies' pages, and the live site | the advisory watch, the monthly standards check, the live site check |
 | The hosting account | Let's Encrypt | to renew the certificate |
 
