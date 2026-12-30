@@ -14,6 +14,7 @@ Kept for as long as the person has access, and three years after (BL-AT-01).
 |---|---|---|---|
 | Maintainer | Annual security awareness training, including insider threat and social engineering, taken through the maintainer's employment | March 2026 | March 2027 |
 | Maintainer | The Foundation's policies and the contingency plan, which the maintainer wrote and approved | 2026-12-28 | at each yearly review |
+| Maintainer | Counterfeit awareness (`evidence/counterfeit-awareness.md`) | 2026-12-30 | December 2027 |
 
 ## Rules
 

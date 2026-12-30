@@ -25,6 +25,8 @@ Approved 2026-12-30 by the Maintainer · Reviewed every 12 months (policy for th
   seven days, GitHub logs every account and permission change, and there are no temporary or
   emergency accounts. An account not used for 90 days is reviewed and removed, and an account that poses
   significant risk is disabled at once.
+- **Signing out:** people sign out of the hosting panel when they finish with it, and lock the computer
+  whenever they leave it.
 - **Sign-in:** two-factor sign-in on every account that can change the system,
   required by GitHub for everyone in the organization; passwords in a password manager, never shared.
 
