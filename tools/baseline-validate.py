@@ -41,7 +41,7 @@ import shutil
 import subprocess
 import sys
 
-VALIDATOR_VERSION = "0.21.0"
+VALIDATOR_VERSION = "0.22.0"
 OSCAL_TARGET = "1.2.3"
 
 # worst-wins ordering for check results
@@ -504,6 +504,56 @@ def check_binds(check, att, target):
     return rows, notes
 
 
+def check_artifacts(cited, target):
+    """Protocol §3.12 (0.6.0): an attestation may cite evidence from the locker by id ({"artifact": "EV-001"}).
+    Each cited piece must be in evidence/artifacts/manifest.json, unexpired at the run, and, unless it is held
+    privately, still hash to what the manifest recorded. Returns (rows, notes); a note means the piece does not
+    support the answer as it stands."""
+    ids = [c.get("artifact") for c in cited if isinstance(c, dict) and c.get("artifact") is not None]
+    if not ids:
+        return [], []
+    path = os.path.join(target, "evidence", "artifacts", "manifest.json")
+    try:
+        items = {x.get("id"): x for x in load_json(path).get("items", []) if isinstance(x, dict)}
+    except (OSError, ValueError, AttributeError):
+        items = None
+    rows, notes = [], []
+    for ev in ids:
+        if items is None:
+            rows.append({"artifact": str(ev), "state": "no-manifest"})
+            notes.append(f"cites {ev}, but evidence/artifacts/manifest.json cannot be read (Protocol §3.12)")
+            continue
+        x = items.get(ev)
+        if x is None:
+            rows.append({"artifact": str(ev), "state": "unknown"})
+            notes.append(f"cites {ev}, which is not in the evidence locker (Protocol §3.12)")
+            continue
+        row = {"artifact": ev, "kind": x.get("kind"), "shows": x.get("shows"), "added_on": x.get("added_on"),
+               "expires": x.get("expires"), "recorded": x.get("sha256")}
+        try:
+            expired = dt.date.fromisoformat(str(x.get("expires"))) < today()
+        except ValueError:
+            expired = True
+        if x.get("held_privately"):
+            row.update({"state": "held-privately", "held_at": x["held_privately"]})
+        else:
+            cur, why = bound_digest(target, str(x.get("file", "")))
+            row.update({"file": x.get("file"), "current": cur})
+            if cur is None:
+                row["state"] = "missing"
+                notes.append(f"{ev} ({x.get('file')}) {why} (Protocol §3.12)")
+            elif cur != str(x.get("sha256", "")).lower():
+                row["state"] = "changed"
+                notes.append(f"{ev} ({x.get('file')}) has changed since it was added to the locker (Protocol §3.12)")
+            else:
+                row["state"] = "matches"
+        if expired:
+            row["state"] = "expired" if row["state"] in ("matches", "held-privately") else row["state"]
+            notes.append(f"{ev} stopped counting on {x.get('expires')} (Protocol §3.12)")
+        rows.append(row)
+    return rows, notes
+
+
 def with_binds(rows):
     """The binding rows, as a fragment to merge into an evidence item, so a rejected attestation
     still shows the attested and current hashes (Protocol §3.11)."""
@@ -583,10 +633,16 @@ def read_attestation(check, target, required=True):
     if bind_rows:
         evidence[0]["binds"] = bind_rows
         notes.extend(bind_notes)
+    art_rows, art_notes = check_artifacts(cited, target)
+    if art_rows:
+        evidence[0]["artifacts"] = art_rows
+        notes.extend(art_notes)
     if notes:
         evidence[0]["detail"] = "; ".join(notes)
     if answer in ATTESTATION_YES:
         if bind_rows and not all(r["matches"] for r in bind_rows.values()):
+            return "inconclusive", evidence, attester, date
+        if art_notes:
             return "inconclusive", evidence, attester, date
         return "pass", evidence, attester, date
     if answer in ATTESTATION_NO:
@@ -2001,6 +2057,24 @@ def render_report(a):
                 L.append(f"\nCited: {', '.join(map(str, e['cites']))}")
             else:
                 L.append(f"\n> {e.get('detail','')}")
+        L.append("")
+
+    # 6a. the evidence locker (Protocol §3.12)
+    locker = [(c["id"], r) for c in a.get("checks", []) for e in c.get("evidence", []) if isinstance(e, dict)
+              for r in e.get("artifacts", []) or []]
+    if locker:
+        L.append("## 6a. Evidence from the locker\n")
+        L.append("Pieces of evidence that attestations cite from evidence/artifacts/ (Protocol §3.12). A piece that "
+                 "has changed, gone missing or expired does not support a yes. One held privately is not in the "
+                 "repository: its hash is recorded so it can be compared when it is shown.\n")
+        L.append("| Piece | Check | Kind | Shows | Added | Counts until | State |")
+        L.append("|---|---|---|---|---|---|---|")
+        word = {"matches": "matches what was added", "held-privately": "held privately; hash recorded",
+                "changed": "CHANGED since added", "missing": "MISSING", "expired": "EXPIRED",
+                "unknown": "not in the locker", "no-manifest": "locker manifest unreadable"}
+        for cid, r in locker:
+            L.append(f"| {r.get('artifact')} | {cid} | {r.get('kind') or ''} | {str(r.get('shows') or '').replace('|', '/')} "
+                     f"| {r.get('added_on') or ''} | {r.get('expires') or ''} | {word.get(r.get('state'), r.get('state'))} |")
         L.append("")
 
     # 7. sign-off

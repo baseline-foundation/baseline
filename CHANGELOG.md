@@ -3,6 +3,34 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.32.0] — 2026-12-29
+
+**The evidence locker: an answer tied to the exact evidence it rests on.** Protocol 0.6.0 (new §3.12 and conformance item 21), validator 0.22.0; crosswalk 0.12.0 is unchanged.
+
+- **`tools/evidence_add.py`** puts a screenshot, an export, a document or a record in `evidence/artifacts/`. It lists the piece in `evidence/artifacts/manifest.json` with:
+  - what it shows and the checks it supports;
+  - its kind, who added it and when;
+  - when it stops counting, and the SHA-256 of its bytes.
+
+  Before writing, the tool:
+  - removes hidden metadata from PNG and JPEG pictures: text chunks, EXIF, XMP and comments, which can hold where and on what device a picture was taken;
+  - refuses other pictures, files over 10 MB and unknown kinds;
+  - refuses text that holds a credential, naming the line and kind, never the value.
+
+  `--private "where it is kept"` copies nothing: it records only the hash and where the evidence is held, for evidence that should not sit in the repository.
+- **Answers tied to their evidence (Protocol §3.12).** An attestation cites a piece as `{"artifact": "EV-001"}`.
+  - A yes counts only while every piece it cites is in the manifest, unchanged and unexpired. Otherwise it is recorded as inconclusive, with the reason. A no stays a no.
+  - A piece held privately counts, and the record says so and gives its hash.
+  - The report has a new section, 6a, listing every cited piece and its state.
+- **`tools/collect_github.py`**, the first collector. It reads from GitHub's API a repository's branch protection, rulesets, secret scanning and push protection, Dependabot alerts and security updates, and the organization's two-factor requirement.
+  - It keeps only those settings, with each request, its status and a hash of each answer, and adds them to the locker as an export, added by a tool.
+  - A setting the token cannot see is written as "not visible to this token", never guessed.
+  - It only reads, and never writes the token.
+- **Dashboard:** each open judgment check shows the evidence its answer cites, with each piece's state. Where none is cited, it shows the command to add some.
+- **ADOPTING §4b** explains the locker and recommends exports over screenshots where a collector exists.
+- **Self-test gate 31** (step 31): 26 cases covering metadata removal, every refusal, each state of a cited piece, and the collector's output. Four mutations, all caught.
+- **Protocol 0.6.0** is a minor version: conforming implementations must now apply §3.12.
+
 ## [0.31.0] — 2026-12-29
 
 **The dashboard says why a control does not pass, and how to fix it.** Validator 0.21.0, Protocol 0.5.2 and crosswalk 0.12.0 are unchanged.

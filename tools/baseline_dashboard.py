@@ -243,8 +243,10 @@ def fix_lists(a: dict) -> dict:
                 what = "The accountable person answers it, with evidence, in an attestation."
             else:
                 what = "Change what it asks about, then answer it again, with evidence."
+            arts = [r for ev in k.get("evidence") or [] if isinstance(ev, dict) for r in ev.get("artifacts") or []]
             items.append({"check": c["check"], "title": k.get("title", ""), "why": _why(k), "what": what,
-                          "asks": c["question"], "evidence": c["evidence"], "template": c["template"]})
+                          "asks": c["question"], "evidence": c["evidence"], "template": c["template"],
+                          "kind": c["kind"], "artifacts": arts})
         out[r["control"]] = {"gain": r["gain"], "checks": items, "findings": findings.get(r["control"], [])}
     return out
 
@@ -265,6 +267,17 @@ def fix_block(fx: dict | None) -> str:
             bits.append(f'<div><b>Evidence that would satisfy it:</b> {e(c["evidence"])}</div>')
         if c["template"]:
             bits.append(f'<div><b>Start from:</b> <code>{e(c["template"])}</code> in the Baseline toolkit</div>')
+        state = {"matches": "matches what was added", "held-privately": "held privately, hash recorded",
+                 "changed": "changed since it was added", "missing": "missing", "expired": "expired",
+                 "unknown": "not in the evidence locker", "no-manifest": "the locker's manifest cannot be read"}
+        for r in c["artifacts"]:
+            bits.append(f'<div><b>Evidence {e(str(r.get("artifact")))}:</b> {e(str(r.get("shows") or ""))} '
+                        f'({e(str(r.get("kind") or ""))}, counts until {e(str(r.get("expires") or ""))}): '
+                        f'<span class="{"fx-why" if r.get("state") not in ("matches", "held-privately") else ""}">'
+                        f'{e(state.get(r.get("state"), str(r.get("state"))))}</span></div>')
+        if c["kind"] != "deterministic" and not c["artifacts"]:
+            bits.append(f'<div><b>Add evidence:</b> <code>tools/evidence_add.py FILE --check {e(c["check"])} '
+                        f'--shows "what it shows"</code>, then cite it in the answer</div>')
         items.append(f'<li><span class="rid">{e(c["check"])}</span> {e(c["title"])}{"".join(bits)}</li>')
     gain = (f' Passing it would meet about {fx["gain"]} more requirement{"s" if fx["gain"] != 1 else ""}.'
             if fx["gain"] else "")

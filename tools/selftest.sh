@@ -959,6 +959,9 @@ print("  ok   every control that does not pass says, for each open check, why it
 PY
 rm -rf "$dash_tmp"
 
+step "31. the evidence locker holds an answer to the exact pieces it cites (Protocol 3.12)"
+if out=$(python3 tools/selftest_locker.py 2>&1); then echo "  $out"; else while IFS= read -r line; do echo "  $line"; done <<<"$out"; echo "  FAIL gate 31"; fail=1; fi
+
 rm -rf "$tmp"
 printf "\n%s\n" "$([ "$fail" -eq 0 ] && echo 'SELF-TEST PASSED' || echo 'SELF-TEST FAILED')"
 exit "$fail"

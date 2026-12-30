@@ -382,6 +382,39 @@ whatever the checks say:
 Moving to a declarative tool later turns these back into tests, with no change on
 Baseline's side.
 
+## 4b. Evidence a person vouches for: the locker
+
+Many judgment checks need evidence: a screenshot of a console setting, an export, a signed record. Put it in the
+evidence locker and cite it from the attestation, so the answer is tied to that exact file:
+
+```
+python3 baseline/tools/evidence_add.py org-2fa.png --check chk-mfa-enforced \
+    --shows "The organization requires two-factor sign-in for every member" --expires-days 90
+```
+
+The tool copies the file to `evidence/artifacts/`, removes hidden metadata from PNG and JPEG pictures (where and on
+what device they were taken), refuses text that holds a credential, and lists the piece in
+`evidence/artifacts/manifest.json` with what it shows, who added it, when it stops counting and the SHA-256 of its
+bytes. Cite it in the attestation's evidence as `{"artifact": "EV-001"}`. From then on a "yes" counts only while every
+piece it cites is unchanged and current: a piece that is edited, removed or past its date makes the answer
+inconclusive until someone answers again (Protocol §3.12). Evidence that should not sit in the repository (a public
+one above all) can be listed with `--private "where it is kept"`: only its hash is recorded, and the record says it is
+held privately so an assessor can ask to see it.
+
+Prefer stronger evidence where you can. An export read from the system by a tool is harder to fake than a
+screenshot, says exactly how it was read, and can be read again. `tools/collect_github.py` is the first collector: it
+reads a repository's branch protection, rulesets, secret scanning and push protection, Dependabot settings and the
+organization's two-factor requirement from GitHub's API, and adds them to the locker as an export, with each request
+and a hash of each answer. A setting the token cannot see is written as such, never guessed.
+
+```
+GITHUB_TOKEN=... python3 baseline/tools/collect_github.py --repo OWNER/REPO --org ORG \
+    --check chk-branch-protection --check chk-mfa-enforced
+```
+
+A person still reads each piece and answers the check. An AI may describe what a picture seems to show; it may not
+decide.
+
 ## 5. Close gaps, then re-run — don't re-audit
 
 Each `fail` is tied to one control and one piece of evidence. Fix it, re-run, and the
