@@ -1162,6 +1162,58 @@ for o, rec in MATRIX_REFUSE:
     except ValueError:
         ok(f"{o}: a record that disagrees with itself is refused", True)
 
+
+
+def _scoped_out_test_fails(r, std):
+    """A satisfied requirement that a scoped-out control also names, where that control's test fails: the
+    test of a control that does not apply decides nothing, so the record does not disagree with itself."""
+    applies = {x["id"]: x for x in r["applicability"]["frameworks"][std]["detail"]}
+    ctl = {c["id"]: c for c in r["controls"]}
+    chk = {c["id"]: c for c in r["checks"]}
+    x = next(x for x in applies.values() if x["state"] == "checked" and len(x["controls"]) > 1
+             and any(set(ctl[c["id"]]["checks"]) - {k for d in x["controls"] if d is not c for k in ctl[d["id"]]["checks"]}
+                     for c in x["controls"]))
+    out = next(c for c in x["controls"] if set(ctl[c["id"]]["checks"])
+               - {k for d in x["controls"] if d is not c for k in ctl[d["id"]]["checks"]})
+    keep = [c for c in x["controls"] if c is not out]
+    ctl[out["id"]].update(status="not-evidenced", status_detail="not-applicable", justification="Not in this system.")
+    for c in keep:
+        ctl[c["id"]].update(status="pass", status_detail="satisfied")
+        for k in ctl[c["id"]]["checks"]:
+            chk[k]["status"] = "pass"
+    own = sorted(set(ctl[out["id"]]["checks"]) - {k for c in keep for k in ctl[c["id"]]["checks"]})
+    for k in own:
+        chk[k]["status"] = "fail"
+    for d in applies.values():
+        for c in d.get("controls", []):
+            c["status"] = ctl[c["id"]]["status_detail"]
+    for f in r["findings"]:
+        f["affects"][std] = [i for i in f.get("affects", {}).get(std, []) if i != x["id"]]
+    applies_only = [x]
+    r["applicability"]["frameworks"][std]["detail"][:] = applies_only
+    for f in r["findings"]:
+        f["affects"][std] = []
+
+
+SCOPED_FAIL = []
+for _std, _row in (("soc2_tsc", "soc2_rows"), ("hipaa_security_rule", "hipaa_rows"), ("nist_800_53_r5", "nist_rows")):
+    SCOPED_FAIL.append((_row, _std, soc2_record((lambda st: lambda r: _scoped_out_test_fails(
+        _applies_everywhere(r, st) if st == "hipaa_security_rule" else r, st))(_std))))
+
+
+def scoped_fail_accepted(M):
+    """Every output reads the record above without refusing it."""
+    for row, std, rec in SCOPED_FAIL:
+        try:
+            getattr(M, row)(rec, std) if row == "nist_rows" else getattr(M, row)(rec)
+        except ValueError:
+            return False
+    return True
+
+
+ok("a scoped-out control's failed test does not make a satisfied requirement disagree with itself (SOC 2, HIPAA, NIST)",
+   scoped_fail_accepted(A))
+
 # --- end to end: the validator's flag, the artifact field and the report appendix ----------------------
 e2e = tempfile.mkdtemp(prefix="bl-gate22-e2e-")
 subprocess.run(["git", "init", "-q", e2e], check=True)
@@ -1236,6 +1288,12 @@ MUTATIONS = [
     ("a row with no control yet may list controls", '    if state == "no-check-yet" and listed:', '    if False:'),
     ("a tested row may have only not-applicable controls", '    if state == "checked" and listed and len(na) == len(listed):',
      '    if False:'),
+    ("a scoped-out control's failed test counts in SOC 2", '@soc2_rows@(k["status"] == "fail" and dc.get("status") != "not-applicable")',
+     '(k["status"] == "fail")'),
+    ("a scoped-out control's failed test counts in HIPAA", '@hipaa_rows@(k["status"] == "fail" and dc.get("status") != "not-applicable")',
+     '(k["status"] == "fail")'),
+    ("a scoped-out control's failed test counts in NIST", '@nist_rows@(k["status"] == "fail" and dc.get("status") != "not-applicable")',
+     '(k["status"] == "fail")'),
     ("the rollup covers only (1) standards", '    parent = sid[:-3] if sid.endswith(("(1)", "(i)")) else None',
      '    parent = sid[:-3] if sid.endswith("(1)") else None'),
     ("the rollup ignores addressable specifications", '            and x["kind"] in ("required", "addressable") and x["applies"] in ("Yes", "Decision needed")]',
@@ -1393,6 +1451,8 @@ for what, old, new in MUTATIONS:
     if not noticed:
         noticed = (any(verify_matrix(M, ART, o_) for o_ in MATRIX)
                    or any(verify_matrix(M, r_, o_) for r_, o_ in POS_MATRIX))
+    if not noticed:
+        noticed = not scoped_fail_accepted(M)
     for o_, rec_ in ([] if noticed else MATRIX_REFUSE):
         try:
             M.write(rec_, o_, tempfile.mkdtemp(prefix="bl-gate22-mxm-"))
