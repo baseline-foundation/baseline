@@ -8,8 +8,8 @@ branches (AI-USE.md). No one else can change the system.
 **What is under configuration management.** Everything that makes up the system is a tracked file in
 the repository: the specification, catalog, checks, tooling, the site's pages and `.htaccess`, the
 workflows, `baseline-scope.json`, attestations and evidence. Settings held outside it (GitHub's
-organisation settings, the hosting account, DNS) are recorded in `evidence/security-settings.json`
-once that record exists, and attested.
+organisation settings, the hosting account, DNS) are recorded in `evidence/security-settings.json`,
+and attested. The first eight controls' settings are in it; the rest are being added.
 
 **Through the life cycle.** A change is made on a branch, checked by the self-test and the validator
 on its pull request, approved by the maintainer there, and merged to `main` by the maintainer

@@ -22,7 +22,7 @@
       "collected_on": "2026-12-30"
     }
   ],
-  "scope_note": "GitHub removes unanswered invitations and logs every account change by itself. The watch finds an unused account; the maintainer then removes it. It sees only accounts that have acted: one given access and never used is found by the yearly access review. There are no temporary or emergency accounts.",
+  "scope_note": "Covers the accounts in the system's boundary, which are GitHub's. GitHub removes unanswered invitations and logs every account change by itself. The watch finds an unused account; the maintainer then removes it. It sees only accounts that have acted: one given access and never used is found by the yearly access review. There are no temporary or emergency accounts. The hosting and registrar accounts are outside the boundary, held only by the maintainer, and not watched.",
   "expires": "2027-06-30",
   "attester_kind": "human",
   "supersedes": {

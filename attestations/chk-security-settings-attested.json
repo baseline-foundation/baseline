@@ -32,6 +32,6 @@
   "expires": "2027-06-30",
   "attester_kind": "human",
   "binds": {
-    "evidence/security-settings.json": "2cc4ab34a3fb8020007e0b7339f70d22fef00dcef213d1a525aa25a71b0e301f"
+    "evidence/security-settings.json": "e615cff0537edc29f713b279e42adbf94c73cf656ae60034dbb000ecd4468920"
   }
 }

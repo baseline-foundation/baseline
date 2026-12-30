@@ -34,7 +34,7 @@ what you can actually defend — applied to our own credential.
 
 ### Two jobs, and only one holds the credential
 
-Validation installs compliance-trestle and its dependency tree from PyPI, unpinned. Any
+Validation installs compliance-trestle and its dependency tree from PyPI, pinned by hash. Any
 of those packages runs code on the machine that installs it — and could, for instance,
 put a fake `lftp` earlier on the `PATH` to catch the password on its way past. So the
 workflow has two jobs on two separate machines:

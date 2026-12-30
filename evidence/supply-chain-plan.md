@@ -12,7 +12,7 @@ Approved 2026-12-30 by the Maintainer · Reviewed every 12 months (BL-SR-02)
 | The hosting provider | servers, the site's disk, mail, backups | its terms and published security practice, at engagement and yearly | notice under its terms; the daily live site check detects a changed site |
 | The registrar | domain and DNS | its terms and its accreditation, yearly | notice under its terms |
 | Anthropic | the AI agents and their workspace | its published security and usage terms, yearly | notice under its terms; recorded in the security event register |
-| PyPI: compliance-trestle, for validating the OSCAL output in CI | the OSCAL validator | **not pinned**: the latest release is installed on each run, so a compromised release could run in CI; CI holds no write credential in that job | GitHub's advisory database, through Dependabot alerts |
+| PyPI: compliance-trestle, for validating the OSCAL output in CI | the OSCAL validator | pinned by hash with everything it needs in `tools/requirements-oscal.txt`, updated only through reviewed pull requests; CI holds no write credential in that job | GitHub's advisory database, through Dependabot |
 | PyPI (Bandit and its dependencies, for code analysis only) | analysers used in CI | pinned by hash in `tools/requirements-analysis.txt`, updated only through reviewed Dependabot pull requests | GitHub's advisory database, through Dependabot |
 
 The Foundation signs no custom contracts: it accepts the providers' standard terms, which set their

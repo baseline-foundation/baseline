@@ -280,7 +280,12 @@ def proof_block(control: dict, checks: dict) -> str:
                          if isinstance(ev, dict) and ev.get("type") == "command-output"), [])
             bits.append("<div><b>Tested by a script.</b>" + (f" It said: {e(said[0][:300])}" if said else "") + "</div>")
         for ev in answers:
-            bits.append(f'<div><b>Answered by a person: {e(str(ev.get("answer") or ""))}.</b></div>')
+            kind = "" if ev.get("attester_kind") == "human" else " (the answer does not say it was a person)"
+            bits.append(f'<div><b>Answered: {e(str(ev.get("answer") or ""))}{kind}.</b></div>')
+            if ev.get("scope_note"):
+                bits.append(f'<div><b>Limits stated with it:</b> {e(str(ev["scope_note"]))}</div>')
+            if any(isinstance(x, dict) and x.get("type") == "command-output" for x in k.get("evidence") or []):
+                bits.append('<div class="sub">A script tried this first and could not decide.</div>')
             bits += [piece(r) for r in ev.get("artifacts") or []]
             for c in ev.get("cites") or []:
                 if isinstance(c, dict) and c.get("description"):

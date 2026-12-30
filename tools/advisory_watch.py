@@ -5,7 +5,7 @@
 
 Prints each entry added in the last N days (default 15, so weekly runs overlap) whose vendor and product is one the
 system or its maintainer's devices use. Exit 1 when there is one, for a person to look at; exit 1 too when the
-catalog could not be read, or is older than 30 days, because then nothing was checked. The list below
+catalog could not be read, or is so old that a week could go unread between two runs, because then nothing was checked. The list below
 follows evidence/supply-chain-plan.md; change both together. Standard library only.
 """
 from __future__ import annotations
@@ -21,7 +21,9 @@ URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabil
 # (vendor, product): each a pattern for whole words; None is any product of that vendor.
 OURS = [("github", None), ("git", None), ("python|python software foundation", None), ("cpanel", None), ("webpros", None),
         ("apache", "http server"), ("litespeed", None), ("openssl", None), ("canonical|ubuntu", None), ("linux", "kernel"),
-        ("apple", None), ("google", "chrom(e|ium).*"), ("anthropic", None), ("namecheap", None), ("isc", "bind.*"), ("proftpd|pureftpd|pure-ftpd", None)]
+        ("apple", None), ("google", "chrom(e|ium).*"), ("anthropic", None), ("namecheap", None), ("isc", "bind.*"), ("proftpd|pureftpd|pure-ftpd", None),
+        ("cloudlinux", None), ("exim", None), ("openbsd|openssh", None), ("apache", "spamassassin"), ("dovecot", None), ("php|php group", None),
+        ("red hat", None)]
 
 
 def ours(vendor: str, product: str) -> bool:
@@ -31,7 +33,8 @@ def ours(vendor: str, product: str) -> bool:
 
 def read(cat: dict, today: dt.date, days: int) -> list[dict]:
     released = dt.date.fromisoformat(cat["dateReleased"][:10])
-    if not 0 <= (today - released).days + 1 <= 31:
+    # A run each week must overlap the last: what this copy is too old to hold, the next run must still reach back to.
+    if not -1 <= (today - released).days <= days - 7:
         raise ValueError(f"the catalog is dated {released}, so it is not current")
     rows = cat["vulnerabilities"]
     if len(rows) < 1000:

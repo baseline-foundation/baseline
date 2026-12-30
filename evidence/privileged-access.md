@@ -27,4 +27,6 @@ approve, merge and administer, not to write changes.
 - **Every day** the account watch (`tools/account_watch.py`) reads who changed the repository, and
   opens an issue if an account nobody approved has acted, if the build account changed `main`, or if
   an account has gone 90 days unused.
-- **The hosting provider** records sign-ins to its panel.
+- **The hosting account and the registrar** are outside the system's boundary (`baseline-scope.json`).
+  Their logs are the providers' own, and the Foundation cannot show them. They are listed here because
+  they can affect the site.

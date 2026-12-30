@@ -17,7 +17,7 @@
       "collected_on": "2026-12-30"
     }
   ],
-  "scope_note": "One person receives, assesses and acts on them, so there is no one else to pass them to. The weekly check of CISA's catalog is new in this release and has not yet run on its schedule.",
+  "scope_note": "One person receives, assesses and acts on them, so there is no one else to pass them to. The record is short: two entries, the newest an Apache release checked against the hosting provider's server on 2026-12-30. The weekly reading of CISA's catalog starts with this release and has not yet run.",
   "expires": "2027-06-30",
   "attester_kind": "human"
 }

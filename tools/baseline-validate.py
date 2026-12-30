@@ -41,7 +41,7 @@ import shutil
 import subprocess
 import sys
 
-VALIDATOR_VERSION = "0.22.0"
+VALIDATOR_VERSION = "0.23.0"
 OSCAL_TARGET = "1.2.3"
 
 # worst-wins ordering for check results
@@ -608,6 +608,9 @@ def read_attestation(check, target, required=True):
                  "attester_shown_as": shown, "attester_kind": kind or "not stated", "answer": answer}]
     if shown == "role":
         evidence[0]["signatory_record"] = record
+    # What the person said the answer does not cover. It belongs beside the answer wherever the answer is shown.
+    if isinstance(att.get("scope_note"), str) and att["scope_note"].strip():
+        evidence[0]["scope_note"] = att["scope_note"].strip()
     # Protocol §3.8: an attestation that replaces an earlier one says what it replaced. Every
     # declared replacement is carried into the record, a malformed one included and marked.
     sup = att.get("supersedes")

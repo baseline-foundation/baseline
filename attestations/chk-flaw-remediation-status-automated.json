@@ -22,7 +22,7 @@
       "collected_on": "2026-12-30"
     }
   ],
-  "scope_note": "The host's servers are the hosting provider's to update, and are not checked by the Foundation.",
+  "scope_note": "Dependabot checks the workflow actions and the pinned packages. The host's servers are the hosting provider's to update, and are not checked by the Foundation. macOS and iOS update themselves.",
   "expires": "2027-06-30",
   "attester_kind": "human"
 }

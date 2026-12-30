@@ -6,7 +6,10 @@ Approved 2026-12-30 by the Maintainer · Reviewed every 12 months, and when a co
 |---|---|---|---|
 | The workflows' machines | Ubuntu 26.04 LTS | about May 2031 | <https://ubuntu.com/about/release-cycle> |
 | Python in the workflows | 3.12 | October 2028 | <https://devguide.python.org/versions/> |
-| The pinned GitHub actions and analysers | as pinned | supported by their makers; Dependabot proposes each new version | the workflow files and `tools/requirements-analysis.txt` |
+| Python in the publish job and the watches | the one Ubuntu 26.04 carries | about May 2031, with Ubuntu | the workflow files |
+| The pinned GitHub actions, analysers and OSCAL validator | as pinned | supported by their makers; Dependabot proposes each new version | the workflow files and `tools/requirements-*.txt` |
+| acme.sh, which renews the certificate | installed in the hosting account | supported by its maker | DEPLOY.md "Certificate" |
+| The mail server and its filters | the hosting provider's | the provider's to maintain | the hosting panel |
 | The web server's operating system | CloudLinux 8, as the hosting panel shows | May 2029 | <https://cloudlinux.zendesk.com/hc/en-us/articles/5743930542620-CloudLinux-OS-life-cycle> |
 | The web server | Apache 2.4, updated by the hosting provider; the newest release on 2026-12-30 | supported by its maker | the hosting panel, and <https://httpd.apache.org/> |
 | The maintainer's computer and phone | Apple's newest releases, installed automatically | supported by its maker | Apple's security releases page |

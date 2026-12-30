@@ -49,8 +49,7 @@ jobs:
 
       - name: Validate the OSCAL package against the NIST models
         run: |
-          python -m pip install --quiet --upgrade pip
-          python -m pip install --quiet compliance-trestle
+          python -m pip install --quiet --require-hashes -r tools/requirements-oscal.txt
           python3 tools/validate_oscal.py oscal
 
       - name: Check the published examples are current

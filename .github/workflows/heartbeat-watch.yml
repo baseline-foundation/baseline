@@ -44,7 +44,10 @@ jobs:
           rc=0
           BASELINE_HOME="$PWD" bash tools/checks/control_heartbeats.sh > "$RUNNER_TEMP/watch.txt" || rc=$?
           # BL-AC-01: every account that changes the repository is an approved one, and none is unused.
-          python3 tools/account_watch.py >> "$RUNNER_TEMP/watch.txt" || rc=1
+          # Its few lines go first, so a long heartbeat report can never push them out of the issue.
+          python3 tools/account_watch.py > "$RUNNER_TEMP/accounts.txt" || rc=1
+          cat "$RUNNER_TEMP/accounts.txt" "$RUNNER_TEMP/watch.txt" > "$RUNNER_TEMP/both.txt"
+          mv "$RUNNER_TEMP/both.txt" "$RUNNER_TEMP/watch.txt"
           cat "$RUNNER_TEMP/watch.txt"
           { echo "report<<END_OF_REPORT"; head -c 4000 "$RUNNER_TEMP/watch.txt"; echo; echo "END_OF_REPORT"; } >> "$GITHUB_OUTPUT"
           exit "$rc"

@@ -16,6 +16,9 @@
       "artifact": "EV-004"
     },
     {
+      "artifact": "EV-007"
+    },
+    {
       "description": "The maintainer's own GitHub account has two-factor sign-in on, as the maintainer stated on 2026-12-30.",
       "location": "The maintainer's answer, recorded in the Foundation's working notes",
       "collected_on": "2026-12-30"

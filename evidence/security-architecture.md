@@ -26,7 +26,7 @@ It depends on GitHub, the hosting provider, the registrar and Anthropic (`eviden
 
 Least privilege (read-only tokens, a folder-limited deploy account, agents on branches only); fail
 closed (a check that cannot look is inconclusive, never a pass); no inference at runtime (nothing in
-the boundary calls a model); minimal dependencies (the toolkit is Python's standard library and POSIX shell; CI also installs analysers pinned by hash, and an unpinned OSCAL validator);
+the boundary calls a model); minimal dependencies (the toolkit is Python's standard library and POSIX shell; CI also installs analysers and an OSCAL validator, all pinned by hash);
 every claim traceable to evidence a person checked; defence in depth (self-test, independent review,
 deploy verification and the daily live check each catch what another misses).
 

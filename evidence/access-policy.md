@@ -23,7 +23,7 @@ Approved 2026-12-30 by the Maintainer · Reviewed every 12 months (policy for th
   identity was established when the organization was created, by the maintainer creating it.
 - **Account management is automated** where the providers allow: GitHub invitations expire after
   seven days, GitHub logs every account and permission change, and there are no temporary or
-  emergency accounts. An account not used for 90 days is reviewed and removed, and an account that poses
+  emergency accounts. An account in the system not used for 90 days is reviewed and removed, and an account that poses
   significant risk is disabled at once.
 - **Signing out:** people sign out of the hosting panel when they finish with it, and lock the computer
   whenever they leave it.

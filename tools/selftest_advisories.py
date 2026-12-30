@@ -26,11 +26,12 @@ for name, c, want in [("our host's panel", cat(e("cPanel", "cPanel and WHM")), 1
                       ("Chromium", cat(e("Google", "Chromium V8")), 1), ("Linux kernel", cat(e("Linux", "Kernel")), 1),
                       ("Apache's web server", cat(e("Apache", "HTTP Server")), 1), ("another Apache product", cat(e("Apache", "Struts")), 0),
                       ("a vendor whose name holds ours", cat(e("GitLab", "GitLab CE")), 0), ("old news", cat(e("Apple", "macOS", "2026-12-01")), 0),
-                      ("Google Android", cat(e("Google", "Android")), 0)]:
+                      ("Google Android", cat(e("Google", "Android")), 0), ("our host's mail server", cat(e("Exim", "Exim Internet Mailer")), 1),
+                      ("our host's system", cat(e("CloudLinux", "CloudLinux OS")), 1)]:
     got = len(w.read(c, TODAY, 15))
     if got != want:
         bad.append(f"{name}: {got}, expected {want}")
-for name, c in [("a stale catalog", cat(released="2026-11-01T00:00:00Z")), ("a cut-off catalog", {"dateReleased": "2027-01-19", "vulnerabilities": FILL[:5]}),
+for name, c in [("a stale catalog", cat(released="2026-11-01T00:00:00Z")), ("a catalog too old for weekly runs to overlap", cat(released="2027-01-11T00:00:00Z")), ("a cut-off catalog", {"dateReleased": "2027-01-19", "vulnerabilities": FILL[:5]}),
                 ("a catalog with no date", {"vulnerabilities": FILL})]:
     try:
         w.read(c, TODAY, 15)
@@ -40,4 +41,4 @@ for name, c in [("a stale catalog", cat(released="2026-11-01T00:00:00Z")), ("a c
 if bad:
     print("advisory watch FAILED:\n  " + "\n  ".join(bad))
     sys.exit(1)
-print("  ok   advisory watch: 12 cases; what we use is found by vendor and product, look-alike names are not, and a stale or cut-off catalog is never clean")
+print("  ok   advisory watch: 15 cases; what we use is found by vendor and product, look-alike names are not, and a stale or cut-off catalog is never clean")

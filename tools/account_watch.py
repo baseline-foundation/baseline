@@ -4,19 +4,19 @@
     python3 tools/account_watch.py [--activity FILE] [--today YYYY-MM-DD]
 
 GitHub lists who pushed, merged or created a branch in the last 90 days. This reads that list and fails when:
-- an account acts that is neither the build agent's, the maintainer's, nor a GitHub bot;
-- the build agent's account merged anything, or pushed to main;
-- more than one other account merged;
+- an account acts that is not on the approved list below: the maintainer's, the build agent's, Dependabot, GitHub Actions;
+- main changed in any way but the maintainer's account merging a pull request;
 - an account that should be in use has not acted for 90 days, so it is due to be disabled (evidence/access-policy.md).
 
-The maintainer's account is the one that merges. It is never named in the output: this log is public, and the
-Foundation shows its maintainer by role. It sees only accounts that act: one that was given access and has done
+The maintainer's account is known by the SHA-256 of its name, and never named here or in the output: this log is
+public, and the Foundation shows its maintainer by role. A changed account name is a stranger until the list is updated. It sees only accounts that act: one that was given access and has done
 nothing is found by the access review, not here. Reads GITHUB_TOKEN when set. Standard library only.
 """
 from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import os
 import re
@@ -25,6 +25,8 @@ import urllib.request
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "baseline-foundation/baseline")
 BUILD = "ao-build-agent"
+KEEPER_SHA256 = "4ab782fad7133f497e79408fa42af8d35b0776d3d868929b2639b080f6cb7280"
+BOTS = {"dependabot[bot]", "github-actions[bot]"}
 # The build agent has worked from its own account since this moment. Before it, the agent acted through the maintainer's.
 SINCE = "2026-12-30T15:35:00Z"
 LIMIT_DAYS = 90
@@ -53,38 +55,32 @@ def judge(rows: list[dict], now: dt.datetime) -> tuple[list[str], list[str]]:
     """(problems, notes). Raises on a row it cannot read: an unread row is not a clean one."""
     since = parse(SINCE)
     last: dict[str, dt.datetime] = {}
-    problems, mergers = [], set()
+    problems, strangers, kept = [], set(), set()
     for r in rows:
         who = (r.get("actor") or {})["login"]
         when, kind, ref = parse(r["timestamp"]), r["activity_type"], r["ref"]
+        keeper = hashlib.sha256(who.lower().encode()).hexdigest() == KEEPER_SHA256
         last[who] = max(when, last.get(who, when))
+        if keeper:
+            kept.add(who)
         if when < since:
             continue
-        if kind in MERGES and ref == "refs/heads/main":
-            mergers.add(who)
-        if who == BUILD and ref == "refs/heads/main":
-            problems.append(f"the build agent's account changed main ({kind}, {when:%Y-%m-%d %H:%M} UTC)")
-    people = {w for w in last if not w.endswith("[bot]")}
-    keepers = mergers - {BUILD}
-    if len(keepers) > 1:
-        problems.append(f"{len(keepers)} accounts merged to main; only the maintainer's may")
-    if not keepers:
-        problems.append(f"no account has merged to main in {LIMIT_DAYS} days, so the maintainer's cannot be told apart; "
-                        "if it is unused it is due to be disabled")
-    recent = {w for w in people if last[w] >= since}
-    strangers = recent - keepers - {BUILD}
-    if keepers and strangers:
-        problems.append(f"{len(strangers)} account(s) acted that are neither the maintainer's nor the build agent's; "
-                        "see the repository's Activity page")
+        if not keeper and who != BUILD and who not in BOTS:
+            strangers.add(who)
+        if ref == "refs/heads/main" and not (keeper and kind in MERGES):
+            name = "the maintainer's account" if keeper else "the build agent's account" if who == BUILD else "another account"
+            problems.append(f"{name} changed main by {kind}, not by the maintainer merging a pull request ({when:%Y-%m-%d %H:%M} UTC)")
+    if strangers:
+        problems.append(f"{len(strangers)} account(s) acted that nobody approved; see the repository's Activity page")
     notes = []
-    for name, accounts in (("the maintainer's account", keepers), ("the build agent's account", {BUILD})):
+    for name, accounts in (("the maintainer's account", kept), ("the build agent's account", {BUILD})):
         seen = [last[w] for w in accounts if w in last]
         if seen:
             days = (now - max(seen)).days
             notes.append(f"{name} last acted {days} day(s) ago")
             if days >= LIMIT_DAYS:
                 problems.append(f"{name} has not acted for {days} days: disable it, or record why it is kept")
-        elif name != "the maintainer's account" and now - since >= dt.timedelta(days=LIMIT_DAYS):
+        elif now - since >= dt.timedelta(days=LIMIT_DAYS):
             problems.append(f"{name} has not acted for {LIMIT_DAYS} days: disable it, or record why it is kept")
     return problems, notes
 
@@ -108,7 +104,7 @@ def main(argv=None) -> int:
     for p in problems:
         print("FAIL: " + p)
     if not problems:
-        print("ok: every account that acted is an approved one, and none is due to be disabled")
+        print("ok: every account that acted is an approved one, main changed only by the maintainer merging, and none is due to be disabled")
     return 1 if problems else 0
 
 

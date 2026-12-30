@@ -1,5 +1,5 @@
 {
-  "reviewed_at": "2026-12-30T19:30:49Z",
+  "reviewed_at": "2026-12-30T19:43:38Z",
   "settings": {
     "flow.enforced": {
       "value": true,
@@ -142,7 +142,7 @@
     },
     "env.tools_kept_out": {
       "value": true,
-      "where": "The deploy publishes only finished pages; the tools are not in what it publishes",
+      "where": "The bundle script leaves the tools folder out of what is published. The hosting panel's own terminal and file manager can be reached only by the maintainer, and are needed for the certificate and for restoring",
       "checked_on": "2026-12-30",
       "checked_by": {
         "kind": "human",
@@ -168,7 +168,7 @@
     },
     "integrity.components_genuine": {
       "value": true,
-      "where": "Actions and analysers are pinned by hash; hardware comes from its maker or an authorised seller",
+      "where": "Every action, and everything the workflows install from PyPI, is pinned by hash; hardware comes from its maker or an authorised seller",
       "checked_on": "2026-12-30",
       "checked_by": {
         "kind": "human",
@@ -177,7 +177,8 @@
       "evidence": [
         "evidence/supply-chain-plan.md",
         "evidence/counterfeit-awareness.md",
-        "tools/requirements-analysis.txt"
+        "tools/requirements-analysis.txt",
+        "tools/requirements-oscal.txt"
       ]
     },
     "integrity.hardware_inspected": {
@@ -189,8 +190,7 @@
         "role": "maintainer"
       },
       "evidence": [
-        "evidence/supply-chain-plan.md",
-        "evidence/configuration-plan.md"
+        "evidence/device-rules.md"
       ]
     },
     "email.spam_filtered": {

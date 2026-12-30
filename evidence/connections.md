@@ -25,7 +25,15 @@ side is compromised.
 | The publish job to the hosting account | FTPS | the built site | a login limited to the site's folder, held as a secret of the `production` environment |
 | The scheduled checks to GitHub issues | GitHub's API | what a check found | the workflow's own token, limited to what the job needs |
 
-Connections from outside are in DEPLOY.md "External connections".
+## Connections out
+
+| From | To | Why |
+|---|---|---|
+| The workflows | PyPI, Ubuntu's archive and NIST's published files | to install and use pinned tools, and check the OSCAL output |
+| The workflows | CISA, the standards bodies' pages, and the live site | the advisory watch, the monthly standards check, the live site check |
+| The hosting account | Let's Encrypt | to renew the certificate |
+
+None of them carries anything private. Connections from outside are in DEPLOY.md "External connections".
 
 ## What enforces it
 

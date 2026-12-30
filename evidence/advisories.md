@@ -9,9 +9,9 @@ may read them and draft what to do.
 
 | Source | What it tells us | How it arrives |
 |---|---|---|
-| GitHub Dependabot | a known weakness, or a newer version, in the workflow actions and the pinned analysers | alerts at once; updates proposed weekly as pull requests |
+| GitHub Dependabot | a newer version of the workflow actions and the pinned packages, and a known weakness in the packages | updates proposed weekly as pull requests; alerts for the packages (GitHub gives no alerts for actions pinned by hash, so those rest on the weekly updates) |
 | GitHub's advisory database and status | weaknesses in GitHub's own services and in open-source packages | Dependabot, and GitHub's notices to account owners |
-| CISA's Known Exploited Vulnerabilities catalog | weaknesses being used in attacks now | read by the advisory watch each week |
+| CISA's Known Exploited Vulnerabilities catalog | weaknesses being used in attacks now | read by the advisory watch each week, starting with release 0.36.0 |
 | The hosting provider and the registrar | incidents and maintenance on their services | email to the account owner |
 | Apple | security updates for the maintainer's computer and phone | installed automatically |
 | NIST, SCF and the other standards bodies | changes to the standards Baseline maps | the monthly standards check opens an issue |
@@ -38,3 +38,4 @@ provider's to patch.
 | Date | Advisory or update | Touches us? | What was done |
 |---|---|---|---|
 | 2026-12-27 | pygments update, proposed by Dependabot (pull request 22) | yes, used by code analysis | merged the same day |
+| 2026-12-30 | Apache HTTP Server 2.4.72, released 2026-12-09, fixes 14 weaknesses, one critical | yes: the hosting provider's web server | looked at the hosting panel: the provider had already installed it. Nothing for the Foundation to do |

@@ -22,7 +22,7 @@
       "collected_on": "2026-12-30"
     }
   ],
-  "scope_note": "Building is done from an account with no administrative rights; the maintainer's own account is used only to approve, merge and change settings. One person owns both. The hosting panel and the registrar have one account each, used rarely and only for administration.",
+  "scope_note": "Within the system's boundary, which is GitHub and what is published from it, building is done from an account with no administrator rights, and GitHub logs every privileged action. The maintainer owns both accounts. The hosting account and the registrar are outside the boundary, and the Foundation cannot show their logs. On the maintainer's computer, everyday work is done from an administrator's account; that is BL-AC-05's to settle, and it does not pass.",
   "expires": "2027-06-30",
   "attester_kind": "human"
 }
