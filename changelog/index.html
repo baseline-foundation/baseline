@@ -62,6 +62,10 @@ a{color:#000}.anchor{display:none}h2{break-after:avoid}pre,table{break-inside:av
 </li><li>
 <strong>AI-USE.md 1.4</strong> says so in place of "a practice, not something GitHub enforces". The access review and three answers that cited 1.3 are renewed. Each replaced answer is kept under <code>attestations/superseded/</code>.
 </li><li>
+<strong>Two-factor sign-in is required</strong> for everyone in the Foundation's GitHub organization, by secure methods only. This closes the Foundation's oldest high-severity finding (BL-IA-01). The control still waits on three answers.
+</li><li>
+<strong>Access is removed the same day</strong> when someone leaves; the policy had set no time.
+</li><li>
 <strong>The pull request template</strong> asks for a change's effect on security and personal information.
 </li><li>
 <strong><code>tools/evidence_add.py</code> no longer assumes a person.</strong> It wrote that a person had added a piece of evidence whoever ran it. <code>--added-by human</code> or <code>--added-by agent --by NAME</code> is now required. An adopter reported this. Check the <code>added_by</code> of anything an agent added with 0.32.0 to 0.34.0.

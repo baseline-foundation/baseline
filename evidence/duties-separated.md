@@ -23,7 +23,7 @@ GitHub (`evidence/merge-refusal-test-2026-12-30.md`).
 | Conflict | Why it remains | What makes up for it |
 |---|---|---|
 | The maintainer could still get a change through alone | the maintainer owns both accounts and can change GitHub's settings | in practice changes are written by the agent; every change passes the self-test and code analysis first; the whole history is public, so anyone can see and question it |
-| The split rests on two sign-ins | F-001 | see finding F-001 in the Foundation's record |
+| One person can sign in to both accounts | The maintainer owns both | each account has its own two-factor sign-in, which GitHub requires, so a stolen password alone opens neither |
 | The maintainer runs the system and reads its logs | one person | the daily checks open public issues when they fail, and GitHub's own audit log cannot be edited by its users |
 | The maintainer grants access and reviews it | one person | GitHub records every change to access; each review is written down |
 | The build agent's work is reviewed by another agent from the same supplier | no second person | the maintainer decides; the reviewing agent did not write the work |
