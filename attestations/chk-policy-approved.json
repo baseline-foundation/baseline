@@ -16,9 +16,9 @@
   "expires": "2027-06-30",
   "attester_kind": "human",
   "supersedes": {
-    "attested_on": "2026-12-28",
+    "attested_on": "2026-12-30",
     "answer": "yes",
-    "kept_at": "attestations/superseded/chk-policy-approved.2026-12-28.json",
-    "reason": "AI-USE.md 1.4 says the build agent works from its own account and that GitHub enforces the maintainer's approval and merge. The access policy names that account, and two documents are added: change control, and who builds and who approves."
+    "kept_at": "attestations/superseded/chk-policy-approved.2026-12-30.json",
+    "reason": "The access policy gained a rule on signing out of the hosting panel and locking the computer."
   }
 }

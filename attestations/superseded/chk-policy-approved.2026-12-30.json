@@ -1,0 +1,24 @@
+{
+  "check": "chk-policy-approved",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-30",
+  "evidence": [
+    {
+      "description": "The policy and procedure documents for every control family that applies, each approved by the maintainer and current: AI-USE.md, CONTRIBUTING.md, DEPLOY.md, SECURITY.md, baseline-scope.json, evidence/access-policy.md, evidence/audit-records.md, evidence/authorization-to-operate.md, evidence/change-control.md, evidence/configuration-plan.md, evidence/contingency-plan.md, evidence/device-rules.md, evidence/duties-separated.md, evidence/maintenance.md, evidence/retention-schedule.md, evidence/security-architecture.md, evidence/supply-chain-plan.md, evidence/training-records.md. Each is version controlled and named per family in evidence/policy-index.json, with PE scoped out with its reason.",
+      "location": "evidence/policy-index.json",
+      "collected_on": "2026-12-30"
+    }
+  ],
+  "scope_note": "Covers every document the policy index names. A material change to one of them makes this stale and it is renewed.",
+  "expires": "2027-06-30",
+  "attester_kind": "human",
+  "supersedes": {
+    "attested_on": "2026-12-28",
+    "answer": "yes",
+    "kept_at": "attestations/superseded/chk-policy-approved.2026-12-28.json",
+    "reason": "AI-USE.md 1.4 says the build agent works from its own account and that GitHub enforces the maintainer's approval and merge. The access policy names that account, and two documents are added: change control, and who builds and who approves."
+  }
+}
