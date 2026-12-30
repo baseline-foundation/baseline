@@ -1,11 +1,12 @@
 # Remote working rules — the Baseline Foundation
 
-Approved 2026-12-28 by the Maintainer · Reviewed with the policies, at least once a year (BL-AC-07)
+Approved 2026-12-30 by the Maintainer · Reviewed with the policies, at least once a year (BL-AC-07)
 
 The Foundation has one maintainer, who works from home. These rules cover any computer or phone used to
 work on the repository, the hosting account or the Foundation's email.
 
-1. **The device.** Use your own computer, kept on a supported operating system with automatic updates on.
+1. **The device.** Use a computer that only you use, with permission if someone else owns it, kept on a
+   supported operating system with automatic updates on.
    Full-disk encryption (FileVault) is on. The screen locks after at most 15 minutes idle and needs your
    password or Touch ID to unlock.
 2. **Sign-in.** Every account that can change the Foundation's code, site or email uses two-factor sign-in.

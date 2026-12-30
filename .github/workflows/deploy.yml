@@ -17,7 +17,7 @@ name: deploy the site
 #  3. This workflow runs on `push` to main and on manual dispatch. It deliberately does
 #     NOT run on `pull_request`, which is the usual way a secret leaves a repository.
 #  4. TWO JOBS, and only the second holds the credential. Validation installs
-#     compliance-trestle and its dependency tree from PyPI, unpinned; any one of those
+#     compliance-trestle and its dependency tree from PyPI, pinned by hash; any one of those
 #     packages runs code on the machine it installs on. Each job gets a fresh machine,
 #     so that code never shares a runner with the password. The credentialed job runs
 #     only this repository's own scripts, the standard library, lftp from Ubuntu's signed
@@ -88,8 +88,7 @@ jobs:
         run: |
           python3 tools/baseline-validate.py --target . --fail-on never \
             --oscal-dir /tmp/oscal --out /tmp/artifact.json --report /tmp/report.md
-          python -m pip install --quiet --upgrade pip
-          python -m pip install --quiet compliance-trestle
+          python -m pip install --quiet --require-hashes -r tools/requirements-oscal.txt
           python3 tools/validate_oscal.py /tmp/oscal
 
       - name: Build the site bundle

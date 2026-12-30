@@ -5,7 +5,8 @@ updates:
     schedule: {interval: "weekly"}
     open-pull-requests-limit: 5
     commit-message: {prefix: "ci"}
-  # The code analysers behind BL-SA-01 (tools/requirements-analysis.txt, pinned by hash).
+  # The code analysers behind BL-SA-01 (tools/requirements-analysis.txt) and the OSCAL validator
+  # (tools/requirements-oscal.txt), pinned by hash.
   - package-ecosystem: "pip"
     directory: "/tools"
     schedule: {interval: "weekly"}

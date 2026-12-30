@@ -1067,8 +1067,7 @@ else:
     BUILD_RUN = 'bash tools/build-site-bundle.sh "$RUNNER_TEMP/site"'
     VALIDATE_RUN = ('python3 tools/baseline-validate.py --target . --fail-on never \\\n'
                     '  --oscal-dir /tmp/oscal --out /tmp/artifact.json --report /tmp/report.md\n'
-                    'python -m pip install --quiet --upgrade pip\n'
-                    'python -m pip install --quiet compliance-trestle\n'
+                    'python -m pip install --quiet --require-hashes -r tools/requirements-oscal.txt\n'
                     'python3 tools/validate_oscal.py /tmp/oscal')
     exact = [(cj, "Build the site bundle", by_name.get("Build the site bundle", ""), BUILD_RUN)]
     if gate_jobs_all:

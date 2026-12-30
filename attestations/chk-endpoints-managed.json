@@ -4,14 +4,20 @@
   "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
   "attester_shown_as": "role",
   "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-  "attested_on": "2026-12-28",
+  "attested_on": "2026-12-30",
   "evidence": [
     {
-      "description": "The maintainer's Mac and phone are encrypted, lock when unattended, update automatically, allow only signed software installed by the maintainer, ask before any app uses the camera or microphone, and keep Foundation files only in the repository and providers' consoles. Web filtering is not used, with the reason recorded. Wireless access is WPA2 or WPA3 at home, and public Wi-Fi only for HTTPS under the remote-working rules.",
+      "description": "The Mac the maintainer uses, supplied by the maintainer's employer, and the maintainer's own phone are encrypted, lock when unattended, update automatically, allow only signed software installed by the maintainer, ask before any app uses the camera or microphone, and keep Foundation files only in the repository and providers' consoles. Web filtering is not used, with the reason recorded. Wireless access is WPA2 or WPA3 at home, and public Wi-Fi only for HTTPS under the remote-working rules.",
       "location": "evidence/device-rules.md",
-      "collected_on": "2026-12-28"
+      "collected_on": "2026-12-30"
     }
   ],
   "expires": "2027-12-28",
-  "attester_kind": "human"
+  "attester_kind": "human",
+  "supersedes": {
+    "attested_on": "2026-12-28",
+    "answer": "yes",
+    "kept_at": "attestations/superseded/chk-endpoints-managed.2026-12-28.json",
+    "reason": "It called the computer the maintainer's own. The maintainer's employer supplies it."
+  }
 }

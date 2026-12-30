@@ -1,0 +1,272 @@
+{
+  "reviewed_at": "2026-12-30T19:43:38Z",
+  "settings": {
+    "flow.enforced": {
+      "value": true,
+      "where": "GitHub's permissions and environment rules, the deploy's checks, and the site's Content Security Policy in .htaccess",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "evidence/connections.md",
+        ".htaccess"
+      ]
+    },
+    "flow.unauthenticated_actions_listed": {
+      "value": true,
+      "where": "evidence/connections.md",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "evidence/connections.md"
+      ]
+    },
+    "flow.internal_connections_authorized": {
+      "value": true,
+      "where": "evidence/connections.md and the workflow files",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "evidence/connections.md",
+        ".github/workflows/deploy.yml"
+      ]
+    },
+    "components.supported": {
+      "value": true,
+      "where": "The hosting panel's Server Information page, the workflow files, and automatic updates on the computer and phone",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "evidence/components.md"
+      ]
+    },
+    "components.end_of_support_tracked": {
+      "value": true,
+      "where": "evidence/components.md",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "evidence/components.md"
+      ]
+    },
+    "docs.administrators": {
+      "value": true,
+      "where": "DEPLOY.md",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "DEPLOY.md",
+        "evidence/maintenance.md"
+      ]
+    },
+    "docs.available": {
+      "value": true,
+      "where": "The public repository; the documents change in the same pull request as the system",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "DEPLOY.md",
+        "evidence/configuration-plan.md"
+      ]
+    },
+    "data.masked": {
+      "value": true,
+      "where": "Private reports are GitHub advisories only the reporter and the maintainer can open; published records show people by role",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "evidence/retention-schedule.md",
+        "SECURITY.md"
+      ]
+    },
+    "data.test_data_protected": {
+      "value": true,
+      "where": "The self-test makes its own data; no production data is copied into it",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "tools/selftest.sh"
+      ]
+    },
+    "env.production_separated": {
+      "value": true,
+      "where": "Work is on GitHub branches and in workflows; the site is on the hosting account",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "evidence/connections.md",
+        "DEPLOY.md"
+      ]
+    },
+    "env.production_changes_controlled": {
+      "value": true,
+      "where": "The deploy workflow, which publishes only main; the maintainer does not edit the site's files in the hosting panel",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        ".github/workflows/deploy.yml",
+        "evidence/change-control.md"
+      ]
+    },
+    "env.tools_kept_out": {
+      "value": true,
+      "where": "The bundle script leaves the tools folder out of what is published. The hosting panel's own terminal and file manager can be reached only by the maintainer, and are needed for the certificate and for restoring",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "tools/build-site-bundle.sh",
+        "DEPLOY.md"
+      ]
+    },
+    "integrity.software_verified": {
+      "value": true,
+      "where": "The deploy verifies every published file, and the daily live site check repeats it and opens an issue on a difference",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "tools/verify-deployment.py",
+        ".github/workflows/site-check.yml"
+      ]
+    },
+    "integrity.components_genuine": {
+      "value": true,
+      "where": "Every action, and everything the workflows install from PyPI, is pinned by hash; hardware comes from its maker or an authorised seller",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "evidence/supply-chain-plan.md",
+        "evidence/counterfeit-awareness.md",
+        "tools/requirements-analysis.txt",
+        "tools/requirements-oscal.txt"
+      ]
+    },
+    "integrity.hardware_inspected": {
+      "value": true,
+      "where": "The maintainer looks the computer over when it is new, and after travel or repair",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "evidence/device-rules.md"
+      ]
+    },
+    "email.spam_filtered": {
+      "value": true,
+      "where": "The hosting panel's Spam Filters page (on, with a separate spam folder), and the provider's own filter on mail in and out",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "evidence/email-filtering.md"
+      ]
+    },
+    "email.filters_updated": {
+      "value": true,
+      "where": "The provider's servers",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "evidence/email-filtering.md"
+      ]
+    },
+    "app.input_validated": {
+      "value": true,
+      "where": "The tools' own code: a malformed record is refused, not guessed at",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "tools/selftest_mutations.py",
+        "tools/checks/security_settings.py"
+      ]
+    },
+    "app.errors_safe": {
+      "value": true,
+      "where": "The site is static files with no accounts and no code of its own on the server",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "DEPLOY.md",
+        "evidence/security-architecture.md"
+      ]
+    },
+    "app.memory_protected": {
+      "value": true,
+      "where": "The tools are Python and shell, run on supported systems with their protections left on",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "evidence/components.md"
+      ]
+    },
+    "app.security_requirements": {
+      "value": true,
+      "where": "evidence/security-architecture.md",
+      "checked_on": "2026-12-30",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "evidence/security-architecture.md"
+      ]
+    }
+  },
+  "not_applicable": {}
+}

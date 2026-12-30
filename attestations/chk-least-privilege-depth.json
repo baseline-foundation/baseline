@@ -1,0 +1,28 @@
+{
+  "check": "chk-least-privilege-depth",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-30",
+  "evidence": [
+    {
+      "description": "Who holds each privilege, how it is used, and how its use is recorded.",
+      "location": "evidence/privileged-access.md",
+      "collected_on": "2026-12-30"
+    },
+    {
+      "description": "GitHub refused the build account's attempt to merge.",
+      "location": "evidence/merge-refusal-test-2026-12-30.md",
+      "collected_on": "2026-12-30"
+    },
+    {
+      "description": "The yearly review of access, and same-day removal.",
+      "location": "evidence/access-policy.md",
+      "collected_on": "2026-12-30"
+    }
+  ],
+  "scope_note": "Within the system's boundary, which is GitHub and what is published from it, building is done from an account with no administrator rights, and GitHub logs every privileged action. The maintainer owns both accounts. The hosting account and the registrar are outside the boundary, and the Foundation cannot show their logs. On the maintainer's computer, everyday work is done from an administrator's account; that is BL-AC-05's to settle, and it does not pass.",
+  "expires": "2027-06-30",
+  "attester_kind": "human"
+}

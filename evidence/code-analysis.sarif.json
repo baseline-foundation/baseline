@@ -55,11 +55,69 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-30T17:23:38Z",
-     "endTimeUtc": "2026-12-30T17:23:40Z"
+     "startTimeUtc": "2026-12-30T20:11:17Z",
+     "endTimeUtc": "2026-12-30T20:11:20Z"
     }
    ],
    "results": [
+    {
+     "ruleId": "B310",
+     "level": "warning",
+     "message": {
+      "text": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected. (severity medium, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/account_watch.py"
+        },
+        "region": {
+         "startLine": 47
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "b917ce7d0cc36bfab656b9ca261a9480"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "The first address is https://api.github.com/ followed by a repository path, and each next address must match https://api.github.com/ before it is followed; no file: or custom scheme can reach urlopen."
+      }
+     ]
+    },
+    {
+     "ruleId": "B310",
+     "level": "warning",
+     "message": {
+      "text": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected. (severity medium, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/advisory_watch.py"
+        },
+        "region": {
+         "startLine": 59
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "cf76de40ec2f4a70c1198e590ee99464"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "The address is one constant in the code, CISA's https catalog; no input can change it."
+      }
+     ]
+    },
     {
      "ruleId": "B404",
      "level": "note",
@@ -479,7 +537,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 913
+         "startLine": 916
         }
        }
       }
@@ -508,7 +566,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 913
+         "startLine": 916
         }
        }
       }
@@ -537,7 +595,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 916
+         "startLine": 919
         }
        }
       }
@@ -566,7 +624,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 916
+         "startLine": 919
         }
        }
       }
@@ -595,7 +653,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1128
+         "startLine": 1133
         }
        }
       }
@@ -624,7 +682,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1403
+         "startLine": 1408
         }
        }
       }
@@ -653,7 +711,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1403
+         "startLine": 1408
         }
        }
       }
@@ -682,7 +740,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1412
+         "startLine": 1417
         }
        }
       }
@@ -711,7 +769,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1412
+         "startLine": 1417
         }
        }
       }
@@ -740,7 +798,7 @@
          "uri": "tools/baseline_dashboard.py"
         },
         "region": {
-         "startLine": 430
+         "startLine": 475
         }
        }
       }
@@ -1726,7 +1784,7 @@
          "uri": "tools/heartbeats.py"
         },
         "region": {
-         "startLine": 72
+         "startLine": 73
         }
        }
       }
@@ -3408,7 +3466,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 1101
+         "startLine": 1100
         }
        }
       }
@@ -3437,7 +3495,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 1105
+         "startLine": 1104
         }
        }
       }
@@ -7805,7 +7863,7 @@
     }
    ],
    "properties": {
-    "configDigest": "ef87e3d04909637cda591615439c49d96e73541f6bdc476d5dbbd488351b9f4a"
+    "configDigest": "0148c15eb6ddffb379e331ecaa8d4256d3217d6f20f7f76a32c2d099658465ea"
    }
   },
   {
@@ -7829,8 +7887,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-30T17:23:41Z",
-     "endTimeUtc": "2026-12-30T17:23:42Z"
+     "startTimeUtc": "2026-12-30T20:11:21Z",
+     "endTimeUtc": "2026-12-30T20:11:22Z"
     }
    ],
    "results": [
@@ -7952,7 +8010,7 @@
     }
    ],
    "properties": {
-    "configDigest": "ef87e3d04909637cda591615439c49d96e73541f6bdc476d5dbbd488351b9f4a"
+    "configDigest": "0148c15eb6ddffb379e331ecaa8d4256d3217d6f20f7f76a32c2d099658465ea"
    }
   }
  ]

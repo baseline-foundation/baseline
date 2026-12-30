@@ -1,0 +1,23 @@
+{
+  "check": "chk-threat-intelligence",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-30",
+  "evidence": [
+    {
+      "description": "Where advisories come from, how each is assessed, and what was done.",
+      "location": "evidence/advisories.md",
+      "collected_on": "2026-12-30"
+    },
+    {
+      "description": "The weekly check of CISA's catalog of weaknesses being used in attacks.",
+      "location": ".github/workflows/advisory-watch.yml",
+      "collected_on": "2026-12-30"
+    }
+  ],
+  "scope_note": "One person receives, assesses and acts on them, so there is no one else to pass them to. The record is short: two entries, the newest an Apache release checked against the hosting provider's server on 2026-12-30. The weekly reading of CISA's catalog starts with this release and has not yet run.",
+  "expires": "2027-06-30",
+  "attester_kind": "human"
+}

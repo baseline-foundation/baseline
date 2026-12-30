@@ -3,6 +3,18 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.36.0] — 2026-12-30
+
+**A passing control now shows its evidence.** Validator 0.23.0. Protocol 0.6.0 and crosswalk 0.12.0 are unchanged.
+
+- **The dashboard** shows what a passing control rests on: what each script found, each answer a person gave and the limits stated with it, and every piece of evidence cited, with how long it counts and whether it is published or held privately. For that, the record now carries an answer's `scope_note`. **If you publish your record, read your scope notes first:** they were not in it before. Before, only a control that did not pass could be opened for detail.
+- **An account watch** (`tools/account_watch.py`), run daily by the heartbeat watch. It opens an issue if an account nobody approved has changed the repository, if `main` changed in any way but the maintainer merging a pull request, or if an account has gone 90 days unused. It sees only accounts that act: one that was given access and never used is found by the yearly access review.
+- **An advisory watch** (`tools/advisory_watch.py`), run weekly. It reads CISA's catalog of weaknesses being used in attacks and opens an issue when one touches the Foundation's components. If the catalog cannot be read, that is a failure, not a pass.
+- **Eleven more of the Foundation's controls pass:** BL-AC-02, BL-SI-01 and BL-SR-02, and the first eight of the 22 settings controls (BL-AC-03, BL-SA-03, BL-SA-04, BL-SC-07, BL-SC-08, BL-SI-03, BL-SI-04 and BL-SI-05). New documents, approved by the maintainer: who holds each privilege, where security advisories come from, connections, components and their support dates, and email filtering. The first settings record is `evidence/security-settings.json`. The other 14 settings controls now read "partial" instead of "exception", because the shared question about the record is answered; their own checks still fail, and they do not pass.
+- **The OSCAL validator is pinned by hash,** with everything it needs (`tools/requirements-oscal.txt`). Until now CI installed its newest release on every run.
+- **Corrected:** the device rules called the maintainer's computer the maintainer's own. The maintainer's employer supplies it. The device rules, supply-chain plan, retention schedule and remote working rules now say so or allow for it, and two answers are restated.
+- **Corrected:** `chk-authorization-enforced` said there were no outside collaborators. The build agent's account has been one since 2026-12-30.
+
 ## [0.35.0] — 2026-12-30
 
 **Who builds and who approves are now two different accounts, and GitHub enforces it.** Validator 0.22.0, Protocol 0.6.0 and crosswalk 0.12.0 are unchanged.

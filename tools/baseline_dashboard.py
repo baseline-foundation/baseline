@@ -251,6 +251,55 @@ def fix_lists(a: dict) -> dict:
     return out
 
 
+LOCKER_STATE = {"matches": "matches what was added", "held-privately": "held privately, hash recorded",
+                "changed": "changed since it was added", "missing": "missing", "expired": "expired",
+                "unknown": "not in the evidence locker", "no-manifest": "the locker's manifest cannot be read"}
+
+
+def piece(r: dict) -> str:
+    """One piece from the evidence locker: what it shows, how long it counts, and whether it still matches."""
+    e = html.escape
+    bad = r.get("state") not in ("matches", "held-privately")
+    return (f'<div><b>Evidence {e(str(r.get("artifact")))}:</b> {e(str(r.get("shows") or ""))} '
+            f'({e(str(r.get("kind") or ""))}, counts until {e(str(r.get("expires") or ""))}): '
+            f'<span class="{"fx-why" if bad else ""}">{e(LOCKER_STATE.get(r.get("state"), str(r.get("state"))))}</span></div>')
+
+
+def proof_block(control: dict, checks: dict) -> str:
+    """What the control's passing checks rest on: a script's own result, or a person's answer with what it cites."""
+    e = html.escape
+    items = []
+    for cid in control.get("checks", []):
+        k = checks.get(cid)
+        if not k or k.get("status") != "pass":
+            continue
+        answers = [ev for ev in k.get("evidence") or [] if isinstance(ev, dict) and ev.get("type") == "attestation"]
+        bits = []
+        if not answers:
+            said = next((str(ev.get("stdout") or "").strip().splitlines() for ev in k.get("evidence") or []
+                         if isinstance(ev, dict) and ev.get("type") == "command-output"), [])
+            bits.append("<div><b>Tested by a script.</b>" + (f" It said: {e(said[0][:300])}" if said else "") + "</div>")
+        for ev in answers:
+            kind = "" if ev.get("attester_kind") == "human" else " (the answer does not say it was a person)"
+            bits.append(f'<div><b>Answered: {e(str(ev.get("answer") or ""))}{kind}.</b></div>')
+            if ev.get("scope_note"):
+                bits.append(f'<div><b>Limits stated with it:</b> {e(str(ev["scope_note"]))}</div>')
+            if any(isinstance(x, dict) and x.get("type") == "command-output" for x in k.get("evidence") or []):
+                bits.append('<div class="sub">A script tried this first and could not decide.</div>')
+            bits += [piece(r) for r in ev.get("artifacts") or []]
+            for c in ev.get("cites") or []:
+                if isinstance(c, dict) and c.get("description"):
+                    where = f' <span class="sub">({e(str(c["location"]))})</span>' if c.get("location") else ""
+                    bits.append(f'<div><b>Cites:</b> {e(str(c["description"]))}{where}</div>')
+                elif isinstance(c, str):
+                    bits.append(f'<div><b>Cites:</b> {e(c)}</div>')
+        items.append(f'<li><span class="rid">{e(cid)}</span> {e(str(k.get("title") or ""))}{"".join(bits)}</li>')
+    if not items:
+        return ""
+    return (f'<div class="fx"><h3>What it rests on</h3><p class="sub">{len(items)} check{"s" if len(items) != 1 else ""} '
+            f'passing, and the evidence behind {"each" if len(items) != 1 else "it"}.</p><ol class="fx-c">{"".join(items)}</ol></div>')
+
+
 def fix_block(fx: dict | None) -> str:
     if not fx:
         return ""
@@ -267,14 +316,7 @@ def fix_block(fx: dict | None) -> str:
             bits.append(f'<div><b>Evidence that would satisfy it:</b> {e(c["evidence"])}</div>')
         if c["template"]:
             bits.append(f'<div><b>Start from:</b> <code>{e(c["template"])}</code> in the Baseline toolkit</div>')
-        state = {"matches": "matches what was added", "held-privately": "held privately, hash recorded",
-                 "changed": "changed since it was added", "missing": "missing", "expired": "expired",
-                 "unknown": "not in the evidence locker", "no-manifest": "the locker's manifest cannot be read"}
-        for r in c["artifacts"]:
-            bits.append(f'<div><b>Evidence {e(str(r.get("artifact")))}:</b> {e(str(r.get("shows") or ""))} '
-                        f'({e(str(r.get("kind") or ""))}, counts until {e(str(r.get("expires") or ""))}): '
-                        f'<span class="{"fx-why" if r.get("state") not in ("matches", "held-privately") else ""}">'
-                        f'{e(state.get(r.get("state"), str(r.get("state"))))}</span></div>')
+        bits += [piece(r) for r in c["artifacts"]]
         if c["kind"] != "deterministic" and not c["artifacts"]:
             bits.append(f'<div><b>Add evidence:</b> <code>tools/evidence_add.py FILE --check {e(c["check"])} '
                         f'--shows "what it shows" --added-by human|agent</code>, then cite it in the answer</div>')
@@ -285,9 +327,10 @@ def fix_block(fx: dict | None) -> str:
             f'{"s" if len(fx["checks"]) != 1 else ""} still open.{gain} A person approves every document and answers every '
             f'judgment check; an AI may only draft.</p>'
             + (f'<p class="sub">Open findings:</p><ul class="fx-f">{fs}</ul>' if fs else "")
-            + f'<ol class="fx-c">{"".join(items)}</ol><h3>Requirements it serves</h3></div>')
+            + f'<ol class="fx-c">{"".join(items)}</ol></div>')
 
 
+SERVES = '<div class="fx"><h3>Requirements it serves</h3></div>'
 REQ_CHIP = {"met": "ok", "waiting": "warn", "failing": "bad"}
 
 
@@ -392,6 +435,8 @@ def report_panel(reps: list[dict]) -> str:
 def page(a: dict, reps: list | None = None) -> str:
     stds, ctl = summarize(a)
     fixes = fix_lists(a)
+    by_id = {c.get("id"): c for c in a.get("controls", [])}
+    by_check = {c.get("id"): c for c in a.get("checks", [])}
     t = {k: sum(s[k] for s in stds) for k in ORDER + ["applies", "not_applicable", "question", "total"]}
     pct = round(100 * t["met"] / t["applies"], 1) if t["applies"] else 0
     cc = collections.Counter(r["status"] for r in ctl)
@@ -422,7 +467,7 @@ def page(a: dict, reps: list | None = None) -> str:
         f'aria-controls="r-{e(r["id"])}"><span class="caret" aria-hidden="true"></span>{e(r["id"])}</button></td><td>{e(r["title"])}</td>'
         f'<td><span class="chip {CHIP.get(r["status"], "")}">{e(r["status"])}</span></td><td class="num">{r["pass"]}</td>'
         f'<td class="num">{r["fail"]}</td><td class="num">{r["wait"]}</td><td class="num">{r["serves"]}</td></tr>'
-        f'<tr class="reqs" id="r-{e(r["id"])}" hidden><td colspan="7">{fix_block(fixes.get(r["id"]))}{req_list(r["reqs"])}</td></tr>' for r in ctl)
+        f'<tr class="reqs" id="r-{e(r["id"])}" hidden><td colspan="7">{fix_block(fixes.get(r["id"]))}{proof_block(by_id.get(r["id"], {}), by_check)}{SERVES}{req_list(r["reqs"])}</td></tr>' for r in ctl)
     counts = collections.Counter(r["status"] for r in ctl)
     opts = '<option value="">All statuses</option>' + "".join(
         f'<option value="{e(s)}">{e(s)} ({counts[s]})</option>' for s in STATUS_ORDER if counts[s])

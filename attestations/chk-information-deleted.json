@@ -4,15 +4,21 @@
   "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
   "attester_shown_as": "role",
   "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-  "attested_on": "2026-12-28",
+  "attested_on": "2026-12-30",
   "evidence": [
     {
-      "description": "Reporters' contact details are deleted a year after their report closes, and each deletion is recorded in the security event register. Information at GitHub and the host is deleted through their own deletion, relying on their certified media sanitization. The maintainer's devices are wiped before disposal or reuse, and the wipe is recorded.",
+      "description": "Reporters' contact details are deleted a year after their report closes, and each deletion is recorded in the security event register. Information at GitHub and the host is deleted through their own deletion, relying on their certified media sanitization. The maintainer's own devices are wiped before disposal or reuse. The Mac belongs to the maintainer's employer, so the Foundation's files are removed before it goes back or changes hands. Each is recorded.",
       "location": "evidence/retention-schedule.md",
-      "collected_on": "2026-12-28"
+      "collected_on": "2026-12-30"
     }
   ],
   "scope_note": "No deletion has fallen due yet; the rule applies to the first.",
   "expires": "2027-12-28",
-  "attester_kind": "human"
+  "attester_kind": "human",
+  "supersedes": {
+    "attested_on": "2026-12-28",
+    "answer": "yes",
+    "kept_at": "attestations/superseded/chk-information-deleted.2026-12-28.json",
+    "reason": "It called the computer the maintainer's own. The maintainer's employer supplies it."
+  }
 }

@@ -123,6 +123,20 @@
       "path": "tools/collect_github.py",
       "justification": "The address is always https://api.github.com/ followed by a repository or organization path; the scheme and host are fixed in the code, so file:// and custom schemes cannot be opened. Bandit flags every urlopen call.",
       "count": 1
+    },
+    {
+      "tool": "Bandit",
+      "rule": "B310",
+      "path": "tools/account_watch.py",
+      "count": 1,
+      "justification": "The first address is https://api.github.com/ followed by a repository path, and each next address must match https://api.github.com/ before it is followed; no file: or custom scheme can reach urlopen."
+    },
+    {
+      "tool": "Bandit",
+      "rule": "B310",
+      "path": "tools/advisory_watch.py",
+      "count": 1,
+      "justification": "The address is one constant in the code, CISA's https catalog; no input can change it."
     }
   ]
 }
