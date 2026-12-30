@@ -55,8 +55,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-29T19:48:25Z",
-     "endTimeUtc": "2026-12-29T19:48:27Z"
+     "startTimeUtc": "2026-12-29T22:47:49Z",
+     "endTimeUtc": "2026-12-29T22:47:52Z"
     }
    ],
    "results": [
@@ -479,7 +479,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 857
+         "startLine": 913
         }
        }
       }
@@ -508,7 +508,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 857
+         "startLine": 913
         }
        }
       }
@@ -537,7 +537,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 860
+         "startLine": 916
         }
        }
       }
@@ -566,7 +566,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 860
+         "startLine": 916
         }
        }
       }
@@ -595,7 +595,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1072
+         "startLine": 1128
         }
        }
       }
@@ -624,7 +624,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1347
+         "startLine": 1403
         }
        }
       }
@@ -653,7 +653,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1347
+         "startLine": 1403
         }
        }
       }
@@ -682,7 +682,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1356
+         "startLine": 1412
         }
        }
       }
@@ -711,7 +711,7 @@
          "uri": "tools/baseline-validate.py"
         },
         "region": {
-         "startLine": 1356
+         "startLine": 1412
         }
        }
       }
@@ -740,7 +740,7 @@
          "uri": "tools/baseline_dashboard.py"
         },
         "region": {
-         "startLine": 331
+         "startLine": 430
         }
        }
       }
@@ -1391,6 +1391,35 @@
        "kind": "external",
        "status": "accepted",
        "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, gates 22 and 23 build scratch git fixtures and run the validator on them, and auditor_outputs.py lists the target's committed files with git ls-files) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B310",
+     "level": "warning",
+     "message": {
+      "text": "Audit url open for permitted schemes. Allowing use of file:/ or custom schemes is often unexpected. (severity medium, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/collect_github.py"
+        },
+        "region": {
+         "startLine": 45
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "b751171faf335b62316e0bd971f27492"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "The address is always https://api.github.com/ followed by a repository or organization path; the scheme and host are fixed in the code, so file:// and custom schemes cannot be opened. Bandit flags every urlopen call."
       }
      ]
     },
@@ -5638,6 +5667,93 @@
       {
        "physicalLocation": {
         "artifactLocation": {
+         "uri": "tools/selftest_locker.py"
+        },
+        "region": {
+         "startLine": 17
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "b385a0d2ebb483b352f18125eed1d088"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Importing subprocess is the purpose of this tooling: it runs git, the check scripts and the analysers. Each call is reviewed under B603."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_locker.py"
+        },
+        "region": {
+         "startLine": 68
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "cb40a0f17c291e9225e8d0f34bec2cd3"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, gates 22 and 23 build scratch git fixtures and run the validator on them, and auditor_outputs.py lists the target's committed files with git ls-files) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_locker.py"
+        },
+        "region": {
+         "startLine": 68
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "3483280a2bd8ce2549d226d102cc9afa"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B404",
+     "level": "note",
+     "message": {
+      "text": "Consider possible security implications associated with the subprocess module. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
          "uri": "tools/selftest_management.py"
         },
         "region": {
@@ -7689,7 +7805,7 @@
     }
    ],
    "properties": {
-    "configDigest": "8d90a2c0f21efdd10a91ad0045df40735412eab0d7a766e6e38fa1b0e65c978a"
+    "configDigest": "ef87e3d04909637cda591615439c49d96e73541f6bdc476d5dbbd488351b9f4a"
    }
   },
   {
@@ -7713,8 +7829,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-29T19:48:28Z",
-     "endTimeUtc": "2026-12-29T19:48:29Z"
+     "startTimeUtc": "2026-12-29T22:47:52Z",
+     "endTimeUtc": "2026-12-29T22:47:53Z"
     }
    ],
    "results": [
@@ -7836,7 +7952,7 @@
     }
    ],
    "properties": {
-    "configDigest": "8d90a2c0f21efdd10a91ad0045df40735412eab0d7a766e6e38fa1b0e65c978a"
+    "configDigest": "ef87e3d04909637cda591615439c49d96e73541f6bdc476d5dbbd488351b9f4a"
    }
   }
  ]
