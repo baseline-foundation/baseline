@@ -55,8 +55,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-30T01:51:07Z",
-     "endTimeUtc": "2026-12-30T01:51:10Z"
+     "startTimeUtc": "2026-12-30T13:26:30Z",
+     "endTimeUtc": "2026-12-30T13:26:33Z"
     }
    ],
    "results": [
@@ -3350,7 +3350,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 952
+         "startLine": 971
         }
        }
       }
@@ -3379,7 +3379,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 981
+         "startLine": 1000
         }
        }
       }
@@ -3408,7 +3408,7 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 1082
+         "startLine": 1101
         }
        }
       }
@@ -3437,13 +3437,13 @@
          "uri": "tools/selftest_deploy.py"
         },
         "region": {
-         "startLine": 1086
+         "startLine": 1105
         }
        }
       }
      ],
      "partialFingerprints": {
-      "baselineLineText/v1": "b1039f31b0f7e708579fe8207a1e419e"
+      "baselineLineText/v1": "413a90d850530779e291a6517b1fc08c"
      },
      "suppressions": [
       {
@@ -6453,7 +6453,7 @@
          "uri": "tools/selftest_mutations.py"
         },
         "region": {
-         "startLine": 295
+         "startLine": 304
         }
        }
       }
@@ -7829,8 +7829,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-30T01:51:10Z",
-     "endTimeUtc": "2026-12-30T01:51:12Z"
+     "startTimeUtc": "2026-12-30T13:26:33Z",
+     "endTimeUtc": "2026-12-30T13:26:35Z"
     }
    ],
    "results": [

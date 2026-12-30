@@ -1,21 +1,21 @@
 {
   "$comment": "Written by tools/heartbeats.py from GitHub's run history; not edited by hand. Read by chk-control-heartbeats (BL-CA-01).",
-  "generated_at": "2026-12-30T01:51:16Z",
+  "generated_at": "2026-12-30T13:26:24Z",
   "repository": "baseline-foundation/baseline",
   "jobs": [
     {
       "name": "self-test and reference validator (each change, and weekly)",
       "interval_days": 7,
       "source": ".github/workflows/self-validate.yml",
-      "last_success": "2026-12-30T00:57:52Z",
-      "run": "https://github.com/baseline-foundation/baseline/actions/runs/52643234951"
+      "last_success": "2026-12-30T12:15:39Z",
+      "run": "https://github.com/baseline-foundation/baseline/actions/runs/52743252022"
     },
     {
       "name": "code analysis, Bandit and ShellCheck (each change, and weekly)",
       "interval_days": 7,
       "source": ".github/workflows/code-analysis.yml",
-      "last_success": "2026-12-30T00:10:21Z",
-      "run": "https://github.com/baseline-foundation/baseline/actions/runs/52643234968"
+      "last_success": "2026-12-30T12:40:14Z",
+      "run": "https://github.com/baseline-foundation/baseline/actions/runs/52751847728"
     },
     {
       "name": "live site matches main byte for byte (daily)",

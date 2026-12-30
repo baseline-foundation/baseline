@@ -3,6 +3,17 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.34.0] — 2026-12-30
+
+**The Foundation's emergency instructions now match what was rehearsed, and its record says what is true today.** Validator 0.22.0, Protocol 0.6.0 and crosswalk 0.12.0 are unchanged.
+
+- **The backup site.** DEPLOY.md told a reader to publish GitHub Pages from a branch. That is not what was rehearsed on 2026-12-28, and it would have published files the site leaves out. It now gives the rehearsed method step by step: the mail records to check first, the DNS changes, the certificate wait, and how to switch back. The DNS change has still not been carried out for real. A reader who had never seen Baseline found this by following the instructions.
+- **Restore and certificate.** DEPLOY.md says how to check a real restore onto the live address, which the restore check refuses, and what to look at when certificate renewal fails.
+- **The private-words check** (BL-AC-08) moves from pull requests to the publish job. Its secret now belongs in the `production` environment, which only `main` can use. As a repository secret, any account able to push a branch could have read it. A word found, or a search that could not run, stops the publish. The self-test runs the new gate, and three new mutations prove it notices when the gate is broken.
+- **What a passing check is worth.** DEPLOY.md says the results on a pull request are advice: an account that can push branches can make a commit carry a check of its own making. The approval is the maintainer's merge, after which everything is tested again from `main` before publishing.
+- **Four implementation statements corrected**, in wording the maintainer approved: BL-CA-01, BL-SI-01, BL-CP-02 and BL-SC-06. Three said something was missing that is now in place, and one named the wrong party as renewing the certificate. No control's result changes because of them.
+- The contingency plan records the 2026-12-28 backup site rehearsal, which it still said had not happened.
+
 ## [0.33.0] — 2026-12-29
 
 **The site shows what a run gives you beyond the record.** Validator 0.22.0, Protocol 0.6.0 and crosswalk 0.12.0 are unchanged.

@@ -96,7 +96,11 @@ independent reviews in 0.7.4 found 44 it had missed, which is why the list is lo
 Two limits the self-test cannot remove. The required `validate` check that guards `main`
 is defined by files in the pull request it is judging — the workflow, `tools/selftest.sh`
 and the self-tests themselves — so a pull request that weakens the check is judged by the
-weakened check; the defence is that every change is read before it merges. And the reference validator runs over this repository with `--fail-on never`:
+weakened check; the defence is that every change is read before it merges, and a change to a workflow
+or a test is read most closely. The results shown on a pull request are advice, not approval: an
+account that can push branches can make a commit carry a passing check of its own making. The
+approval is the maintainer's merge, and after it the deploy runs the self-test and the validator
+again from `main` before anything is published. And the reference validator runs over this repository with `--fail-on never`:
 it must *execute* cleanly, but this repository's own exceptions do not fail the build,
 because they are recorded honestly rather than hidden.
 

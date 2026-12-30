@@ -129,9 +129,9 @@
       "status": "planned"
     },
     "BL-CP-02": {
-      "statement": "Partly implemented. evidence/contingency-plan.md sets a 24-hour recovery time, no content lost, restoration priorities and who does what, covers the host, GitHub, DNS and the maintainer's connection failing, and falls back to GitHub Pages at a different provider. It is coordinated with SECURITY.md and DEPLOY.md, and was tested by the 2026-12-23 restore rehearsal (chk-continuity-plan, chk-continuity-plan-depth). Not yet met: the GitHub Pages fallback has not been rehearsed (chk-continuity-plan-depth is answered no).",
+      "statement": "Implemented. The plan sets a 24-hour recovery time, priorities and who does what. The restore was rehearsed on December 23, 2026 and the backup site on December 28, and both passed. The backup site's DNS change has not been tried for real, and it can't send the security headers.",
       "responsible_role": "maintainer",
-      "status": "partial"
+      "status": "implemented"
     },
     "BL-PL-04": {
       "statement": "Implemented. evidence/legal-requirements.md records the legal, statutory, regulatory and contractual requirements on the system, how each is met and who is responsible, and is reviewed yearly: the Foundation's licences, its providers' terms, privacy and breach notification law for reporters' personal information, and no customer contracts or sector regulation today (chk-legal-requirements).",
@@ -229,7 +229,7 @@
       "status": "planned"
     },
     "BL-SC-06": {
-      "statement": "Planned. The site's certificate is renewed automatically by the hosting provider (its issuer is confirmed when the record is written); whether the domain is DNSSEC-signed, and the name-server arrangement, are not yet recorded. No security settings record exists yet.",
+      "statement": "Planned. The certificate comes from Let's Encrypt and is renewed by a job in the hosting account. A daily check opens an issue if fewer than 21 days remain. Whether the domain is DNSSEC-signed, and its name servers, are not yet recorded.",
       "responsible_role": "maintainer",
       "status": "planned"
     },
@@ -422,7 +422,7 @@
       ]
     },
     "BL-SI-01": {
-      "statement": "Partially implemented. Findings have in practice been remediated the same day \u2014 three dependency pull requests and nine reported defects on 2026-12-11 \u2014 but no severity scheme or remediation window is written down. Prompt because the maintainer is attentive, which is a habit rather than a control.",
+      "statement": "Partly implemented. The access policy sets deadlines by severity: a false pass at once, critical or high within 30 days, others within 90. Every open finding has a severity and a due date. The first are due January 25, 2027, so no deadline has been tested yet. Not yet recorded: who follows outside security advisories, and whether update status is reported automatically.",
       "responsible_role": "maintainer",
       "status": "partial"
     },
@@ -435,9 +435,9 @@
       ]
     },
     "BL-CA-01": {
-      "statement": "Not implemented. The automated controls are the self-test on every pull request, the deploy's byte-for-byte verification, the scheduled upstream currency check and Dependabot's weekly scan. Each reports in GitHub Actions or as a pull request, and a failure shows there. Nothing records when each last succeeded, so one that stopped running altogether (a disabled schedule, an expired token) would go unnoticed. Planned: a record of each automated control's interval and last success, kept current by the system itself.",
+      "statement": "Partly implemented. Six automatic checks run on a schedule, and a record shows when each last succeeded. A daily watch opens an issue if one is overdue or switched off. Not yet in place: an alert if logging itself fails, and monitoring by someone independent.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "partial"
     },
     "BL-CA-02": {
       "statement": "Partially implemented. The reference validator assesses the Foundation on every change to main and weekly in CI, against the last published record, which is committed in the repository and regenerated with each release; every open finding in it has an owner and a due date. No one independent of the work has reviewed the Foundation's security: the reviews of each release are by separate AI agents, which are not independent of the organization that runs them.",
