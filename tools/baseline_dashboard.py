@@ -277,7 +277,7 @@ def fix_block(fx: dict | None) -> str:
                         f'{e(state.get(r.get("state"), str(r.get("state"))))}</span></div>')
         if c["kind"] != "deterministic" and not c["artifacts"]:
             bits.append(f'<div><b>Add evidence:</b> <code>tools/evidence_add.py FILE --check {e(c["check"])} '
-                        f'--shows "what it shows"</code>, then cite it in the answer</div>')
+                        f'--shows "what it shows" --added-by human</code>, then cite it in the answer</div>')
         items.append(f'<li><span class="rid">{e(c["check"])}</span> {e(c["title"])}{"".join(bits)}</li>')
     gain = (f' Passing it would meet about {fx["gain"]} more requirement{"s" if fx["gain"] != 1 else ""}.'
             if fx["gain"] else "")

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Add a piece of evidence (a screenshot, an export, a document, a record) to the evidence locker.
 
-    python3 tools/evidence_add.py FILE --check CHECK_ID --shows "what it shows" [--kind KIND]
+    python3 tools/evidence_add.py FILE --check CHECK_ID --shows "what it shows" --added-by human|agent [--kind KIND]
         [--expires-days N] [--by ROLE] [--private "where it is kept"] [--target DIR]
 
 The locker is evidence/artifacts/ in the system's repository, with one manifest,
@@ -23,6 +23,9 @@ What this tool does with the file, before anything is written:
   should not sit in the repository (a public one above all). The validator then reports it as held
   privately, with its hash, for an assessor to ask to see.
 
+Whoever runs it says which they are, a person or an AI agent (--added-by): it is never assumed, so the
+manifest does not say a person did what an agent did.
+
 It never decides whether the evidence is good enough. A person reads it and answers the check; an AI may
 describe what a picture seems to show, but may not decide. Python 3.9 or newer, standard library only.
 """
@@ -42,6 +45,7 @@ sys.path.insert(0, os.path.join(HERE, "checks"))
 
 MAX_BYTES = 10 * 1024 * 1024
 KINDS = ("screenshot", "export", "document", "record")
+ADDED_BY = ("human", "agent", "tool")
 # How strong each kind is, strongest first, so a report can say what an answer rests on.
 STRENGTH = {"export": "an export read from the system by a tool", "record": "a dated record kept as work is done",
             "document": "a document", "screenshot": "a screenshot, with a person's word for what it shows"}
@@ -143,9 +147,11 @@ def slug(text: str) -> str:
 
 
 def add(path: str, check: list[str], shows: str, kind: str | None, expires_days: int, by: str,
-        private: str | None, target: str, today: dt.date | None = None, captured_by_kind: str = "human",
+        private: str | None, target: str, today: dt.date | None = None, *, captured_by_kind: str,
         collector: dict | None = None) -> dict:
     today = today or dt.date.today()
+    if captured_by_kind not in ADDED_BY:
+        raise Refused(f"who added it must be one of {', '.join(ADDED_BY)}")
     if not shows.strip():
         raise Refused("--shows must say what the evidence shows")
     if not check:
@@ -213,15 +219,22 @@ def main(argv=None) -> int:
     ap.add_argument("--kind", choices=KINDS, help="default: screenshot for an image, document otherwise")
     ap.add_argument("--expires-days", type=int, default=365,
                     help="how long it counts (default 365; a settings screenshot is better at 90)")
-    ap.add_argument("--by", default="maintainer", help="the role of the person adding it (default maintainer)")
+    ap.add_argument("--added-by", required=True, choices=("human", "agent"),
+                    help="who is adding it: a person, or an AI agent. Never assumed")
+    ap.add_argument("--by", help="the role of the person, or the name of the agent as the AI inventory lists it "
+                    "(default for a person: maintainer; required for an agent)")
     ap.add_argument("--private", metavar="WHERE", help="do not copy it; record its hash and where it is kept")
     ap.add_argument("--target", default=".", help="the system's repository (default: here)")
     a = ap.parse_args(argv)
     if a.expires_days < 1 or a.expires_days > 3 * 366:
         print("evidence_add: --expires-days must be between 1 and 1098", file=sys.stderr)
         return 2
+    if a.added_by == "agent" and not (a.by or "").strip():
+        print("evidence_add: an agent must be named, with --by", file=sys.stderr)
+        return 2
     try:
-        item = add(a.file, a.check, a.shows, a.kind, a.expires_days, a.by, a.private, a.target)
+        item = add(a.file, a.check, a.shows, a.kind, a.expires_days, a.by or "maintainer", a.private, a.target,
+                   captured_by_kind=a.added_by)
     except Refused as exc:
         print(f"evidence_add: not added: {exc}", file=sys.stderr)
         return 1

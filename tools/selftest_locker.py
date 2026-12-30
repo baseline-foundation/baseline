@@ -10,7 +10,9 @@ then broken on purpose (a mutation) to show this gate catches it.
 from __future__ import annotations
 
 import datetime as dt
+import contextlib
 import importlib.util
+import io
 import json
 import os
 import struct
@@ -104,13 +106,13 @@ def run(quiet=False):
     # 1. pictures lose their hidden metadata; the picture itself is kept
     d = repo()
     it = ea.add(src(d, "a.png", png([(b"tEXt", b"Author\x00someone"), (b"eXIf", b"GPS")])), ["chk-x"],
-                "Org settings page", None, 90, "maintainer", None, d)
+                "Org settings page", None, 90, "maintainer", None, d, captured_by_kind="human")
     data = open(os.path.join(d, it["file"]), "rb").read()
     expect("png text and EXIF chunks removed", sorted(it["metadata_removed"]), ["eXIf", "tEXt"])
     expect("png still a picture", data.startswith(ea.PNG_SIG) and b"IDAT" in data and b"someone" not in data, True)
     expect("png kind defaults to screenshot", it["kind"], "screenshot")
     expect("png hash is of the stripped bytes", it["sha256"], __import__("hashlib").sha256(data).hexdigest())
-    it2 = ea.add(src(d, "b.jpg", jpeg_with_exif()), ["chk-x"], "A JPEG", None, 90, "maintainer", None, d)
+    it2 = ea.add(src(d, "b.jpg", jpeg_with_exif()), ["chk-x"], "A JPEG", None, 90, "maintainer", None, d, captured_by_kind="human")
     jd = open(os.path.join(d, it2["file"]), "rb").read()
     expect("jpeg EXIF and comment removed", (b"GPS" in jd, b"secret!" in jd, sorted(it2["metadata_removed"])),
            (False, False, ["APP1", "COM"]))
@@ -125,19 +127,40 @@ def run(quiet=False):
             return str(exc)
         return None
     tok = "ghp_" + "A1b2C3d4E5f6G7h8I9j0K1l2M3n4O5p6Q7r8"
-    r = refused(lambda: ea.add(src(d, "c.md", f"token = \"{tok}\"\n".encode()), ["chk-x"], "x", None, 90, "m", None, d))
+    r = refused(lambda: ea.add(src(d, "c.md", f"token = \"{tok}\"\n".encode()), ["chk-x"], "x", None, 90, "m", None, d, captured_by_kind="human"))
     expect("text holding a credential refused, value not echoed", (r is not None and "line 1" in r and tok not in r), True)
-    expect("unknown kind of file refused", refused(lambda: ea.add(src(d, "d.exe", b"MZ"), ["chk-x"], "x", None, 90, "m", None, d)) is not None, True)
-    expect("a .png that is not a PNG refused", refused(lambda: ea.add(src(d, "e.png", b"GIF89a"), ["chk-x"], "x", None, 90, "m", None, d)) is not None, True)
+    expect("unknown kind of file refused", refused(lambda: ea.add(src(d, "d.exe", b"MZ"), ["chk-x"], "x", None, 90, "m", None, d, captured_by_kind="human")) is not None, True)
+    expect("a .png that is not a PNG refused", refused(lambda: ea.add(src(d, "e.png", b"GIF89a"), ["chk-x"], "x", None, 90, "m", None, d, captured_by_kind="human")) is not None, True)
     big = src(d, "f.txt", b"a" * (ea.MAX_BYTES + 1))
-    expect("over 10 MB refused", refused(lambda: ea.add(big, ["chk-x"], "x", None, 90, "m", None, d)) is not None, True)
+    expect("over 10 MB refused", refused(lambda: ea.add(big, ["chk-x"], "x", None, 90, "m", None, d, captured_by_kind="human")) is not None, True)
     expect("the same file twice refused", refused(lambda: ea.add(src(d, "a2.png", png([(b"tEXt", b"Author\x00someone")])),
-                                                                ["chk-x"], "x", None, 90, "m", None, d)) is not None, True)
-    expect("no check named refused", refused(lambda: ea.add(src(d, "g.md", b"ok\n"), [], "x", None, 90, "m", None, d)) is not None, True)
-    expect("nothing said about what it shows refused", refused(lambda: ea.add(src(d, "h.md", b"ok\n"), ["chk-x"], " ", None, 90, "m", None, d)) is not None, True)
+                                                                ["chk-x"], "x", None, 90, "m", None, d, captured_by_kind="human")) is not None, True)
+    expect("no check named refused", refused(lambda: ea.add(src(d, "g.md", b"ok\n"), [], "x", None, 90, "m", None, d, captured_by_kind="human")) is not None, True)
+    expect("nothing said about what it shows refused", refused(lambda: ea.add(src(d, "h.md", b"ok\n"), ["chk-x"], " ", None, 90, "m", None, d, captured_by_kind="human")) is not None, True)
     priv = ea.add(src(d, "i.md", b"private notes\n"), ["chk-x"], "Board minutes", "record", 365, "maintainer",
-                  "the maintainer's records, disclosed on request", d)
+                  "the maintainer's records, disclosed on request", d, captured_by_kind="human")
     expect("private piece is not copied", ("file" not in priv, priv["held_privately"].startswith("the maintainer")), (True, True))
+
+    # 2b. who added it is said, never assumed
+    def cli(*args):
+        err = io.StringIO()
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(err):
+            try:
+                return ea.main(list(args))
+            except SystemExit as exc:
+                return exc.code
+    who = repo()
+    base = (src(who, "w.md", b"who added this\n"), "--check", "chk-x", "--shows", "x", "--target", who)
+    expect("not saying who added it is refused", cli(*base), 2)
+    expect("an unnamed agent is refused", cli(*base, "--added-by", "agent"), 2)
+    expect("nothing was written by either", os.path.exists(os.path.join(who, ea.MANIFEST)), False)
+    expect("a named agent is accepted", cli(*base, "--added-by", "agent", "--by", "development-agent"), 0)
+    expect("the manifest says an agent added it", json.load(open(os.path.join(who, ea.MANIFEST)))["items"][0]["added_by"],
+           {"kind": "agent", "role": "development-agent"})
+    base2 = (src(who, "w2.md", b"a person added this\n"), "--check", "chk-x", "--shows", "x", "--target", who)
+    expect("a person is accepted", cli(*base2, "--added-by", "human"), 0)
+    expect("the manifest says a person added it", json.load(open(os.path.join(who, ea.MANIFEST)))["items"][1]["added_by"],
+           {"kind": "human", "role": "maintainer"})
 
     # 3. the validator holds the attestation to the pieces it cites
     commit(d)
@@ -226,6 +249,12 @@ def mutations():
     V.today = lambda: dt.date(2000, 1, 1)
     caught += caught_by(run)
     V.today = orig_today
+    # 5. the tool says a person added everything, whoever ran it (its fault up to 0.34.0)
+    total += 1
+    orig_add = ea.add
+    ea.add = lambda *a, **k: orig_add(*a, **{**k, "captured_by_kind": "human"})
+    caught += caught_by(run)
+    ea.add = orig_add
     return caught, total
 
 
