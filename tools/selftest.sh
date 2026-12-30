@@ -992,6 +992,12 @@ python3 tools/selftest_accounts.py || fail=1
 step "33. the advisory watch finds what touches the Foundation in CISA's catalog, and never passes on one it could not read (BL-SI-01)"
 python3 tools/selftest_advisories.py || fail=1
 
+step "34. a client's security overview names no other client, counts what is open, and is refused when it would be wrong"
+python3 tools/selftest_clients.py || fail=1
+
+step "35. the AWS reader only reads, names nothing in what is committed, and catches a record AWS contradicts"
+python3 tools/selftest_aws.py || fail=1
+
 step "31. the evidence locker holds an answer to the exact pieces it cites (Protocol 3.12)"
 if out=$(python3 tools/selftest_locker.py 2>&1); then echo "  $out"; else while IFS= read -r line; do echo "  $line"; done <<<"$out"; echo "  FAIL gate 31"; fail=1; fi
 

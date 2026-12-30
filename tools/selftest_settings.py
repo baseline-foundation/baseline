@@ -923,7 +923,7 @@ for what, old_text, new_text, case in MUTATIONS:
     os.makedirs(os.path.join(home, "tools", "checks"))
     os.makedirs(os.path.join(home, "catalog"))
     shutil.copy(os.path.join(HOME, "catalog", "settings.json"), os.path.join(home, "catalog", "settings.json"))
-    for f in ("_records.py", *[s + ".sh" for s in SCRIPTS.values()]):
+    for f in ("_records.py", "_aws_readings.py", *[s + ".sh" for s in SCRIPTS.values()]):
         shutil.copy(os.path.join(HOME, "tools", "checks", f), os.path.join(home, "tools", "checks", f))
     open(os.path.join(home, "tools", "checks", "security_settings.py"), "w", encoding="utf-8").write(src.replace(old_text, new_text))
     if case(home):

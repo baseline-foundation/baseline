@@ -3,6 +3,17 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.37.0] — 2026-12-31
+
+**Baseline can read AWS's own settings, and write a security overview for each client you host.** Validator 0.23.0, Protocol 0.6.0 and crosswalk 0.12.0 are unchanged.
+
+- **`tools/collect_aws.py`** reads an AWS account and writes what it found as counts, with no names. It can only send read requests, stops if it is signed in to the wrong account, and says what it could not see. The names of the weak points go in a separate private file. It has been tested against a made-up account and AWS's published definitions, not yet against a real account.
+- **A setting AWS contradicts now fails.** Where a system commits `evidence/aws-readings.json`, the checks for BL-AU-03, BL-SC-03, BL-IA-03 and BL-IA-04 compare it with the settings record. Agreement never passes a setting: a person still answers for it. A system with no such file sees no change.
+- **`tools/client_overview.py`** writes one page for each client, from the record of the platform they share and the record of each client's own part. It says what is in place and how much is not yet, by area; the AI used for that client; and what stays with the client. It names no other client, says DRAFT until a person approves it, and refuses a record over 100 days old. See ADOPTING.md.
+- **A stricter Content Security Policy.** The site's style blocks are now named one by one, as its scripts were. Only style attributes stay open, and `tools/csp.py` says why.
+- **The advisory watch remembers.** Its first run found five weaknesses being used in attacks in products the Foundation uses. All five were already fixed here. The watch now reads `evidence/advisories.md` and stops raising one when every row that names it says DONE.
+- **Fewer update requests that can't work.** `compliance-trestle` needs 19 of its packages at one exact version, so Dependabot no longer proposes raising one alone. Its alerts for known weaknesses stay on.
+
 ## [0.36.0] — 2026-12-30
 
 **A passing control now shows its evidence.** Validator 0.23.0. Protocol 0.6.0 and crosswalk 0.12.0 are unchanged.

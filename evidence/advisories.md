@@ -9,7 +9,7 @@ may read them and draft what to do.
 
 | Source | What it tells us | How it arrives |
 |---|---|---|
-| GitHub Dependabot | a newer version of the workflow actions and the pinned packages, and a known weakness in the packages | updates proposed weekly as pull requests; alerts for the packages (GitHub gives no alerts for actions pinned by hash, so those rest on the weekly updates) |
+| GitHub Dependabot | a newer version of the workflow actions and the pinned packages, and a known weakness in the packages | updates proposed weekly as pull requests, except for packages that `compliance-trestle` holds at one exact version, which move when it does; alerts for the packages (GitHub gives no alerts for actions pinned by hash, so those rest on the weekly updates) |
 | GitHub's advisory database and status | weaknesses in GitHub's own services and in open-source packages | Dependabot, and GitHub's notices to account owners |
 | CISA's Known Exploited Vulnerabilities catalog | weaknesses being used in attacks now | read by the advisory watch each week, starting with release 0.36.0 |
 | The hosting provider and the registrar | incidents and maintenance on their services | email to the account owner |
@@ -23,6 +23,9 @@ may read them and draft what to do.
    within 90. One being used in attacks now is fixed at once.
 3. **Write it down** in the table below, with what was done. One that does not touch us needs no entry,
    unless it was close enough to have to check.
+
+Write the advisory's CVE number in the row, and start the last column with `DONE:` once nothing is left to
+do anywhere. The advisory watch reads this table. It stops raising a CVE only when every row that names it says so.
 
 If it affects people who use Baseline, they are told in the changelog and by a public advisory.
 
@@ -39,3 +42,7 @@ provider's to patch.
 |---|---|---|---|
 | 2026-12-27 | pygments update, proposed by Dependabot (pull request 22) | yes, used by code analysis | merged the same day |
 | 2026-12-30 | Apache HTTP Server 2.4.72, released 2026-12-09, fixes 14 weaknesses, one critical | yes: the hosting provider's web server | looked at the hosting panel: the provider had already installed it. Nothing for the Foundation to do |
+| 2026-12-30 | CVE-2026-145459, Apple iOS, being used in attacks; fixed in iOS 27.3.1 | yes: the maintainer's phone | DONE: the maintainer confirmed his phone already runs 27.3.1 |
+| 2026-12-30 | CVE-2022-32793 and CVE-2022-26771, Apple; fixed in 2022 | no: the maintainer's computer and phone run far newer releases | DONE: nothing to do |
+| 2026-12-30 | CVE-2024-3157, Google Chromium; fixed in 2024 | no: browsers here update themselves, and are years past it | DONE: nothing to do |
+| 2026-12-30 | CVE-2024-38474, Apache HTTP Server; fixed in 2.4.60 | no: the hosting provider runs 2.4.72 | DONE: nothing to do |

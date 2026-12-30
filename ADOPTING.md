@@ -416,6 +416,33 @@ GITHUB_TOKEN=... python3 baseline/tools/collect_github.py --repo OWNER/REPO --or
     --check chk-branch-protection --check chk-mfa-enforced
 ```
 
+### If the system runs on AWS
+
+`tools/collect_aws.py` reads the account's own settings: open administrative ports, disks and databases that are not
+encrypted, how long logs are kept, IAM users with no second factor, unused keys, activity trails and more. It then holds
+them against `evidence/security-settings.json` and says where AWS contradicts what was recorded.
+
+```
+python3 baseline/tools/collect_aws.py --expect-account 111122223333 --profile audit \
+    --out evidence/aws-readings.json --details ~/private/aws-details.json --compare evidence/security-settings.json
+```
+
+- **It only reads.** Every request it can make is in one short list in the file. Give it a role that can read settings and
+  nothing else; AWS's `SecurityAudit` policy is made for this. It uses the AWS command-line tool and never handles a credential.
+- **`--out` holds counts and yes-or-no answers.** It names no account, person, server, bucket or address. It does say how
+  many weak points there are, so do not commit it to a public repository.
+- **`--details` names each weak point** for whoever will fix it. It is refused inside a git repository. Keep it private, and
+  delete it when the work is done.
+- **What it could not see is written as such,** never as "none".
+- **It has limits.** It reads IAM users, not people who sign in through IAM Identity Center or another provider. It does not
+  read network ACLs. An open port on something with no public IPv4 address, or open only over
+  IPv6, is reported (`network.open_groups_to_look_at`) but never fails a check. It can still be a real opening, so look. In
+  GovCloud, name the regions with `--region`, `us-gov-west-1` first.
+
+Commit `evidence/aws-readings.json` in a private repository and the settings checks make the same comparison on every
+run: a setting AWS contradicts fails. Agreement never passes a setting, because AWS is one part of the system and a person
+answers for the whole. Read it again at least every 100 days.
+
 A person still reads each piece and answers the check. An AI may describe what a picture seems to show; it may not
 decide.
 
@@ -664,6 +691,38 @@ To exclude a requirement, give the accountable person's reason in `not_applicabl
 The same register feeds `--auditor-output iso_27001`, for clauses no Baseline control tests. `--management-register` reads a register from another path inside the target repository. Wherever it is, it counts only when it is committed and unchanged since the last commit.
 
 The clause numbers follow published summaries of the 2026 edition. Check them against your licensed copy.
+
+### A security overview for each client you host
+
+If you host several clients, each will ask how its own system is protected. Run Baseline once for what they share (for
+example, your AWS organization and its shared services) and once for each client's own part (its account, stack or
+site). List the records in one file, and write a page for each client:
+
+```bash
+python3 baseline/tools/client_overview.py clients.json --out-dir overviews/
+```
+
+[`examples/clients.example.json`](examples/clients.example.json) shows the file. Each page says how many safeguards are
+in place, partly in place and not yet shown, by area; which systems it covers and when each was checked; the AI used
+for that client, the data it sees and what it may do by itself; and what stays with the client. In the AI list, say whose it is
+(`client`, the client's id) and when it was last checked (`reviewed_on`).
+
+- **A safeguard counts as in place only when every record behind that client says so.** A gap in the shared platform is
+  a gap for every client on it.
+- **What is open is counted, but not named,** because which safeguard is missing helps an attacker. The page tells the
+  client to ask you.
+- **A record belongs to one client.** Give each system's `subject`, as its own scope file has it. No two
+  systems may share a subject. A record or AI list put beside the wrong client, or used twice, is refused.
+- **It prints what you type.** Use roles rather than people's names, and leave out account numbers.
+- **No client is named to another.** The tool looks for every other client's name and id in each page, and writes
+  nothing if it finds one, whatever the spacing, punctuation, accents or company ending. A name of under six
+  letters is found only as a word of its own. It cannot know a nickname, a project name or a misspelling, so read each page
+  before you send it.
+- **It says DRAFT until a person approves that exact page.** Each run prints a fingerprint of the page and the files
+  behind it; the approval records it. If a record, the AI list or a word changes, the page is a draft again.
+- **It is a summary, not a certificate,** and says so.
+
+Keep `clients.json` and the pages private: together they are your client list.
 
 ## 8. Claiming a tier
 

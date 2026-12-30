@@ -7,8 +7,9 @@
                                    fail if the live site does not send exactly those headers
 
 The Content Security Policy lets a page run only scripts from this site and the inline scripts the site itself
-ships, each named by its SHA-256 hash, so a script injected into a page would not run. The hashes are worked out
-from every tracked HTML page, so a page whose inline script changes needs this run again; the self-test fails
+ships, each named by its SHA-256 hash, so a script injected into a page would not run. Style blocks are named the
+same way; only style attributes are allowed without a hash (the reason is beside that line below). The hashes are worked out
+from every tracked HTML page, so a page whose inline script or style block changes needs this run again; the self-test fails
 until it is. The block sits inside <IfModule mod_headers.c>: a host without that module serves the site as before
 rather than failing every request. Python 3.9, standard library only.
 """
@@ -42,11 +43,27 @@ def hashes():
     return sorted(found)
 
 
+def style_hashes():
+    """Each <style> block the site ships. A block built by a page's own script is not one, and would not apply."""
+    found = set()
+    for p in pages():
+        with open(os.path.join(HOME, p), encoding="utf-8") as fh:
+            text = re.sub(r"<script\b.*?</script>", "", fh.read(), flags=re.S | re.I)
+        for body in re.findall(r"<style[^>]*>(.*?)</style>", text, flags=re.S | re.I):
+            found.add("'sha256-" + base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode() + "'")
+    return sorted(found)
+
+
 def block():
     csp = "; ".join([
         "default-src 'self'",
         "script-src 'self' " + " ".join(hashes()),
-        "style-src 'self' 'unsafe-inline'",  # the pages carry <style> blocks and style attributes
+        # Browsers from 2022 on follow the two lines below it. An older one knows only this line, and keeps its styles.
+        "style-src 'self' 'unsafe-inline'",
+        "style-src-elem 'self' " + " ".join(style_hashes()),
+        # Style attributes only. The dashboard and coverage pages draw each bar with its own width, so no fixed list of
+        # hashes could hold them. An attribute can change how one element looks; it cannot run a script or add a rule.
+        "style-src-attr 'unsafe-inline'",
         "img-src 'self' data:",
         "connect-src 'self'",
         "font-src 'self'",

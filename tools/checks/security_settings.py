@@ -35,6 +35,8 @@ missing, fails its test (a maximum needs at least 1 unless the catalog says what
 entry is incomplete; on a short not-applicable reason, an unknown setting id, or a malformed
 record.
 
+Where evidence/aws-readings.json exists (tools/collect_aws.py writes it), a setting it contradicts fails.
+
 Infrastructure code is read too, as far as this check can read it, as committed at HEAD (so a
 file missing from, staged in or edited in the work tree is read as committed, and a tracked
 symlink is followed to the tracked file it names). For BL-SC-03, a Terraform or OpenTofu (.tf, .tofu,
@@ -78,6 +80,7 @@ except Exception as exc:  # the toolkit's fault, not the target's
     print(f"FAIL: the toolkit's settings catalog could not be read ({type(exc).__name__}: {exc})")
     sys.exit(1)
 sys.path.insert(0, os.path.join(home, "tools", "checks"))
+import _aws_readings as AWS  # noqa: E402
 import _records as R  # noqa: E402
 
 R.fail_on_error(RECORD)
@@ -1091,6 +1094,29 @@ for s in MINE:
         continue
     if not why:
         attested.append(sid)
+
+# What tools/collect_aws.py read from AWS, where the system commits it. It can only add a failure.
+if control in ("BL-AU-03", "BL-SC-03", "BL-IA-03", "BL-IA-04") and os.path.lexists(AWS.READINGS):
+    aws = R.load(AWS.READINGS)
+    bad = AWS.problem_with(aws)
+    read_on = None if bad else R.when(aws["collected_at"])
+    if bad:
+        problems.append(f"{AWS.READINGS} {bad}")
+    elif read_on is None or read_on > R.now() + R.SKEW:
+        problems.append(f"{AWS.READINGS} has no usable time it was read")
+    else:
+        mine = {s["id"] for s in MINE}
+        clash, compared = AWS.compare(doc, aws["readings"])
+        clash, compared = [(k, v) for k, v in clash if k in mine], sorted(compared & mine)
+        problems += [f"{k}: AWS contradicts the record: {say(v)}" for k, v in clash]
+        age = (R.now() - read_on).days
+        if age > 100:
+            notes.append(f"{AWS.READINGS} was read {age} days ago; read it again (tools/collect_aws.py)")
+        elif not compared:
+            notes.append(f"{AWS.READINGS} has nothing to hold these settings against, so AWS was not compared")
+        elif not clash:
+            notes.append(f"held against AWS as read on {read_on.date()}, with no contradiction: {', '.join(compared)}. That "
+                         f"alone does not show they are met")
 
 
 if control in ("BL-SC-03", "BL-AU-03"):

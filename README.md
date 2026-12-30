@@ -36,6 +36,7 @@ a relationship with the Baseline Foundation.
 | Show an AI RMF profile | `--auditor-output nist_ai_rmf` · [`examples/nist_ai_rmf-profile.md`](examples/nist_ai_rmf-profile.md) |
 | Map your evidence for ISO 9001:2026 | `--auditor-output iso_9001` · [`examples/iso_9001-evidence-map.md`](examples/iso_9001-evidence-map.md) · [`templates/management-system/`](templates/management-system/) |
 | Keep the evidence a person vouches for, tied to the exact file | `tools/evidence_add.py FILE --check CHECK --shows "..." --added-by human\|agent` · `tools/collect_github.py` · [ADOPTING §4b](ADOPTING.md#4b-evidence-a-person-vouches-for-the-locker) |
+| Set what your record says beside what AWS says | `tools/collect_aws.py` · [ADOPTING §4b](ADOPTING.md#if-the-system-runs-on-aws) |
 | Look up a registered system | [`registry/`](registry/) |
 | Know what changed since last time | [`tools/baseline-diff.py`](https://github.com/baseline-foundation/baseline/blob/main/tools/baseline-diff.py) |
 | Check the OSCAL output yourself | [`tools/validate_oscal.py`](https://github.com/baseline-foundation/baseline/blob/main/tools/validate_oscal.py) |
