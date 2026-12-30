@@ -1,21 +1,21 @@
 {
   "$comment": "Written by tools/heartbeats.py from GitHub's run history; not edited by hand. Read by chk-control-heartbeats (BL-CA-01).",
-  "generated_at": "2026-12-30T20:11:33Z",
+  "generated_at": "2026-12-30T23:15:21Z",
   "repository": "baseline-foundation/baseline",
   "jobs": [
     {
       "name": "self-test and reference validator (each change, and weekly)",
       "interval_days": 7,
       "source": ".github/workflows/self-validate.yml",
-      "last_success": "2026-12-30T17:17:30Z",
-      "run": "https://github.com/baseline-foundation/baseline/actions/runs/52792846150"
+      "last_success": "2026-12-30T23:12:05Z",
+      "run": "https://github.com/baseline-foundation/baseline/actions/runs/52850421149"
     },
     {
       "name": "code analysis, Bandit and ShellCheck (each change, and weekly)",
       "interval_days": 7,
       "source": ".github/workflows/code-analysis.yml",
-      "last_success": "2026-12-30T19:18:56Z",
-      "run": "https://github.com/baseline-foundation/baseline/actions/runs/52821862650"
+      "last_success": "2026-12-30T22:11:38Z",
+      "run": "https://github.com/baseline-foundation/baseline/actions/runs/52850421147"
     },
     {
       "name": "live site matches main byte for byte (daily)",
@@ -42,8 +42,8 @@
       "name": "Dependabot update scan (weekly)",
       "interval_days": 7,
       "source": "dynamic/dependabot/dependabot-updates",
-      "last_success": "2026-12-25T18:34:41Z",
-      "run": "https://github.com/baseline-foundation/baseline/actions/runs/51829937571"
+      "last_success": "2026-12-30T22:12:09Z",
+      "run": "https://github.com/baseline-foundation/baseline/actions/runs/52850429262"
     }
   ]
 }
