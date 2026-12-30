@@ -1,0 +1,23 @@
+{
+  "check": "chk-change-testing-representation",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-30",
+  "evidence": [
+    {
+      "description": "The change control procedure: tested before approval and again before publishing; the maintainer, who holds the security and privacy roles, is the change control body; the record is regenerated and compared with each release.",
+      "location": "evidence/change-control.md",
+      "collected_on": "2026-12-30"
+    },
+    {
+      "description": "0.34.0: its checks, approval and merge.",
+      "location": "https://github.com/baseline-foundation/baseline/pull/45",
+      "collected_on": "2026-12-30"
+    }
+  ],
+  "scope_note": "The self-test runs before and after the merge. The maintainer holds the security role. The deploy compares every published file with the repository.",
+  "expires": "2027-06-30",
+  "attester_kind": "human"
+}

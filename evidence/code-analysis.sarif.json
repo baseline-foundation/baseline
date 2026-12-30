@@ -55,8 +55,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-30T13:26:30Z",
-     "endTimeUtc": "2026-12-30T13:26:33Z"
+     "startTimeUtc": "2026-12-30T16:39:35Z",
+     "endTimeUtc": "2026-12-30T16:39:38Z"
     }
    ],
    "results": [
@@ -5670,7 +5670,7 @@
          "uri": "tools/selftest_locker.py"
         },
         "region": {
-         "startLine": 17
+         "startLine": 19
         }
        }
       }
@@ -5699,7 +5699,7 @@
          "uri": "tools/selftest_locker.py"
         },
         "region": {
-         "startLine": 68
+         "startLine": 70
         }
        }
       }
@@ -5728,7 +5728,7 @@
          "uri": "tools/selftest_locker.py"
         },
         "region": {
-         "startLine": 68
+         "startLine": 70
         }
        }
       }
@@ -7829,8 +7829,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-30T13:26:33Z",
-     "endTimeUtc": "2026-12-30T13:26:35Z"
+     "startTimeUtc": "2026-12-30T16:39:38Z",
+     "endTimeUtc": "2026-12-30T16:39:40Z"
     }
    ],
    "results": [

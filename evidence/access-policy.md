@@ -1,12 +1,12 @@
 # Access, identity and system integrity — the Baseline Foundation's system
 
-Approved 2026-12-28 by the Maintainer · Reviewed every 12 months (policy for the AC, IA and SI families)
+Approved 2026-12-30 by the Maintainer · Reviewed every 12 months (policy for the AC, IA and SI families)
 
 ## Accounts and access (AC)
 
-- **Accounts:** one per person; no shared accounts. Today: the maintainer, the Claude GitHub App
-  for the agents, and the folder-limited deploy account.
-- **Least privilege:** owner rights only where needed; the agents push branches and cannot merge;
+- **Accounts:** one per person; no shared accounts. Today: the maintainer; `ao-build-agent`,
+  which the build agent works from, through the Claude GitHub App; and the folder-limited deploy account.
+- **Least privilege:** owner rights only where needed; the agents push branches and GitHub refuses their merges to `main`;
   the deploy account reaches only the site's folder.
 - **Reviews:** access is reviewed yearly and whenever someone joins or leaves, and recorded.
 - **Sessions:** devices lock within 15 minutes; administrative sign-ins are the providers'.

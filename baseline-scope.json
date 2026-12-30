@@ -94,9 +94,9 @@
       "status": "planned"
     },
     "BL-AC-04": {
-      "statement": "Not yet evidenced. With one maintainer, duties cannot be split between people. Branch protection on main means changes go through a pull request, and Claude drafts and pushes branches that only the maintainer merges; that separation, and what compensates for the rest, has not yet been recorded for chk-duties-separated.",
+      "statement": "Implemented. The build agent writes changes from its own GitHub account and the maintainer approves and merges them from another. GitHub enforces it, and refused the build account's merge in a test on December 30, 2026. With one maintainer, some duties cannot be split. Each is listed with what makes up for it.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-IR-03": {
       "statement": "Implemented. SECURITY.md records who outside the Foundation is told of an incident, how fast and by whom, how anyone reports one inside, and the named sources of help. The scheduled checks report failures automatically by opening issues, providers of affected products are told within 72 hours, and users are informed through GitHub security advisories (chk-incident-reporting, chk-incident-reporting-support).",
@@ -309,7 +309,7 @@
       "status": "partial"
     },
     "BL-AI-09": {
-      "statement": "AI-USE.md version 1.3, approved 2026-12-28, states how AI assistance is used: interactively, as a working agent that commits to branches, and as an independent reviewer. It bars a model from deciding a control result, handling credentials, assessing or closing a security event (including one it caused), merging to main, and acting on the hosting account or registrar without the maintainer approving the specific action. It allows statements, attestation wording and exclusion, deviation and boundary text to be drafted with AI assistance, provided the maintainer checks each against the evidence and adopts the final wording, and it states that authorship by a model transfers no responsibility. Everyone in scope has seen it: one person holds commit rights, and the AI agent working through access the maintainer grants is bound by it. Version 1.3 adds the risk tolerance and responsible-use objectives, the legal requirements on AI (none AI-specific apply today), and how an AI system is retired; it is reviewed yearly and when the AI, the law or the use changes (chk-ai-policy-reviewed).",
+      "statement": "AI-USE.md version 1.4, approved 2026-12-30, states how AI assistance is used: interactively, as a working agent that commits to branches, and as an independent reviewer. It bars a model from deciding a control result, handling credentials, assessing or closing a security event (including one it caused), merging to main, and acting on the hosting account or registrar without the maintainer approving the specific action. It allows statements, attestation wording and exclusion, deviation and boundary text to be drafted with AI assistance, provided the maintainer checks each against the evidence and adopts the final wording, and it states that authorship by a model transfers no responsibility. Everyone in scope has seen it: one person holds commit rights, and the AI agent working through access the maintainer grants is bound by it. Version 1.3 adds the risk tolerance and responsible-use objectives, the legal requirements on AI (none AI-specific apply today), and how an AI system is retired; it is reviewed yearly and when the AI, the law or the use changes (chk-ai-policy-reviewed).",
       "responsible_role": "maintainer",
       "status": "implemented"
     },
@@ -337,7 +337,7 @@
       ]
     },
     "BL-CM-02": {
-      "statement": "The default branch requires a pull request and a passing self-validation check before anything merges, blocks force pushes and deletion, and applies these rules to administrators. It does NOT require an approving review, because the project has one maintainer and nobody else can supply one. Reported as an exception rather than scoped out: one person can still land a change to a published specification unreviewed. Closing it means recruiting a second maintainer with merge rights. Each pull request describes its change and must pass self-validation, but no analysis of a change's security impact is recorded yet for chk-change-impact-analysed.",
+      "statement": "Implemented. Every change needs a pull request that states its security effect, passing checks and the maintainer's approval before GitHub allows a merge. The deploy tests it again and compares the live site with the repository. The maintainer decides on each change, usually after a separate AI agent has reviewed it. No second person reviews changes.",
       "responsible_role": "maintainer",
       "status": "implemented",
       "components": [

@@ -1,0 +1,28 @@
+{
+  "manifest": "baseline-evidence-locker",
+  "version": 1,
+  "items": [
+    {
+      "id": "EV-001",
+      "kind": "screenshot",
+      "shows": "GitHub's branch protection for main, saved by the maintainer on 2026-12-30: a pull request is required, with one approval, and approvals are dismissed when new commits are pushed. The picture shows these three settings only",
+      "checks": [
+        "chk-branch-protection"
+      ],
+      "added_on": "2026-12-30",
+      "expires": "2027-06-30",
+      "added_by": {
+        "kind": "agent",
+        "role": "development-agent"
+      },
+      "sha256": "8c786663fb0f36af697a0e3e8e3be0074817899f7e4323e18439617c2d817339",
+      "original_name": "branch-protection-main-2026-12-30.png",
+      "metadata_removed": [
+        "eXIf",
+        "iTXt",
+        "iDOT"
+      ],
+      "held_privately": "the maintainer's private project notes, disclosed to an assessor on request"
+    }
+  ]
+}

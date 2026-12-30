@@ -4,19 +4,21 @@
   "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
   "attester_shown_as": "role",
   "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-  "attested_on": "2026-12-13",
+  "attested_on": "2026-12-30",
   "evidence": [
     {
-      "description": "Review of the organization's access on 2026-12-13, after Claude's GitHub connection was added: one member, the maintainer, who is the owner; one installed GitHub App, Claude, through which Claude pushes working branches (AI-USE.md section 1).",
-      "location": "github.com/orgs/baseline-foundation/people; the organization's installed GitHub Apps",
-      "collected_on": "2026-12-13"
-    },
-    {
-      "description": "Review of the complete access list at the creation of the baseline-foundation organization: one owner, no other members, no outside collaborators, no deploy keys on the repository, no stale access to remove.",
-      "location": "github.com/orgs/baseline-foundation/people",
-      "collected_on": "2026-12-11"
+      "description": "Review of who can change the system: the maintainer's GitHub account, the build agent's account (added 2026-12-30, write access, no administrative rights), the deploy's FTP account and the hosting account. The maintainer found no deploy keys and no other outside collaborator.",
+      "location": "evidence/change-control.md",
+      "collected_on": "2026-12-30"
     }
   ],
-  "scope_note": "The review covered GitHub: one person and one app. It did not itemise the Claude app's permissions, and outside collaborators and deploy keys were last checked on 2026-12-11. The published site can also be written by the deploy's FTP account and by the hosting account's holder; those were not reviewed here. No recurring review cadence is yet defined; that is a weaker position than this 'yes' suggests on its own, and it is why the next review date is recorded as an expiry on this attestation rather than left open.",
-  "expires": "2027-06-30"
+  "scope_note": "Reviewed because the build account was added. The access policy sets a yearly review, and one whenever someone joins or leaves.",
+  "expires": "2027-06-30",
+  "attester_kind": "human",
+  "supersedes": {
+    "attested_on": "2026-12-13",
+    "answer": "yes",
+    "kept_at": "attestations/superseded/chk-access-review-recorded.2026-12-13.json",
+    "reason": "The build agent's own GitHub account was added on 2026-12-30, so the 2026-12-13 review was out of date."
+  }
 }

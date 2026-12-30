@@ -1,8 +1,8 @@
 # AI acceptable use — Baseline Foundation
 
-**Version 1.3 · 2026-12-28 · Approved by: the Maintainer**
+**Version 1.4 · 2026-12-30 · Approved by: the Maintainer**
 Review period: 12 months, and sooner when the AI used, the law on it, or the Foundation's use of
-it changes. Next review due 2027-12-28.
+it changes. Next review due 2027-12-30.
 
 Baseline publishes fifteen controls covering AI governance. A project that asks others to
 declare how they use AI, and does not declare its own, is asking for a courtesy it will
@@ -17,10 +17,10 @@ in three ways:
 
 - **Interactively,** by the maintainer, in conversation.
 - **As a working agent.** Claude edits files, runs the self-test, and commits and pushes to
-  working branches, through GitHub access the maintainer grants. It does not merge to
-  `main`; only the maintainer does. That is a practice, not something GitHub enforces: with
-  one maintainer, `main` requires a pull request and a passing check but no approving review
-  (BL-CM-02).
+  working branches, through GitHub access the maintainer grants. It works from a
+  GitHub account of its own, `ao-build-agent`, which has no administrative rights. It does not
+  merge to `main`; only the maintainer does, and GitHub enforces that. A change also needs the
+  maintainer's approval on its pull request before it can be merged (BL-CM-02, BL-AC-04).
 - **As an independent reviewer.** Before the maintainer proposes a change for merge, the
   maintainer's practice is to have a separate Claude agent that did not write it look for what is false
   in it. Its findings go to the maintainer. The repository does not enforce this.
@@ -118,7 +118,8 @@ AI changes.
 
 When an AI system or agent stops being used, the maintainer:
 
-1. removes its access: the GitHub App installation or token, and any connection it used;
+1. removes its access: its GitHub account's place in the repository, the GitHub App installation or
+   token, and any connection it used;
 2. marks it retired, with the date, in `ai-inventory.json`;
 3. keeps the record of what it produced, which stays in the repository's history;
 4. records any open concern about it as a security event.
