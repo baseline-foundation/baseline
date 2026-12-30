@@ -5,7 +5,7 @@
     term two" python3 tools/nonpublic_scan.py
 
 The terms (a person's name, a private domain, an account name, a home path) are given in
-the environment, from a repository secret, because writing them into a tracked file would
+the environment, from a secret of the production environment, because writing them into a tracked file would
 publish them. Every tracked file, and every file name, is searched for each term, ignoring
 case. A finding is reported by file and line only: the term itself is never printed, so the
 log of a public workflow does not publish it either.

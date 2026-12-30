@@ -172,6 +172,22 @@ jobs:
           fi
           echo "publishing the head of main, ${GITHUB_SHA:0:12}"
 
+      # BL-AC-08: nothing nonpublic is published. The terms are a secret of the production
+      # environment, which only main can use. As a repository secret, any account that can push
+      # a branch could read them by writing a workflow of its own.
+      - name: Refuse nonpublic words in tracked files
+        env:
+          BASELINE_NONPUBLIC_TERMS: ${{ secrets.NONPUBLIC_TERMS }}
+        run: |
+          set -euo pipefail
+          rc=0; python3 tools/nonpublic_scan.py || rc=$?
+          case "$rc" in
+            0) ;;
+            2) echo "::warning::NONPUBLIC_TERMS is not set in the production environment, so tracked files were not searched for nonpublic words" ;;
+            *) echo "::error::the nonpublic-words search found a term or could not run. Nothing was written."
+               exit 1 ;;
+          esac
+
       - name: Install lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
