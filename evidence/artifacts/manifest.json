@@ -92,6 +92,68 @@
         "iDOT"
       ],
       "held_privately": "the maintainer's private project notes, disclosed to an assessor on request"
+    },
+    {
+      "id": "EV-005",
+      "kind": "screenshot",
+      "shows": "The hosting panel's Spam Filters page on 2026-12-30: SpamAssassin is on, suspected spam goes to a separate folder, and automatic deletion is off",
+      "checks": [
+        "chk-security-settings-attested",
+        "chk-spam-protection"
+      ],
+      "added_on": "2026-12-30",
+      "expires": "2027-06-30",
+      "added_by": {
+        "kind": "agent",
+        "role": "development-agent"
+      },
+      "sha256": "4fe69b9a92e5b0e6dfc74d452b7295cacc90c38aba0f1afa0249b6bcae84b79c",
+      "original_name": "spam-filters-2026-12-30.jpg",
+      "metadata_removed": [
+        "APP2"
+      ],
+      "held_privately": "the maintainer's private project notes, disclosed to an assessor on request"
+    },
+    {
+      "id": "EV-006",
+      "kind": "screenshot",
+      "shows": "The hosting panel's Server Information page on 2026-12-30: the web server's version and the operating system's kernel",
+      "checks": [
+        "chk-security-settings-attested",
+        "chk-supported-components"
+      ],
+      "added_on": "2026-12-30",
+      "expires": "2027-06-30",
+      "added_by": {
+        "kind": "agent",
+        "role": "development-agent"
+      },
+      "sha256": "34f54860a5d3850d1db4b3546900c9abe786e3e9abac9a431f6b4600c1336b1b",
+      "original_name": "server-information-2026-12-30.jpg",
+      "metadata_removed": [
+        "APP2"
+      ],
+      "held_privately": "the maintainer's private project notes, disclosed to an assessor on request"
+    },
+    {
+      "id": "EV-007",
+      "kind": "screenshot",
+      "shows": "The registrar's account page on 2026-12-30, while the maintainer was signed in: two-factor sign-in is on",
+      "checks": [
+        "chk-mfa-enforced"
+      ],
+      "added_on": "2026-12-30",
+      "expires": "2027-06-30",
+      "added_by": {
+        "kind": "agent",
+        "role": "development-agent"
+      },
+      "sha256": "8134f406425af9e8dfb45322b41e0f3be611bedbded3e894fbc0ffd019538ef5",
+      "original_name": "registrar-2fa-2026-12-30.jpg",
+      "metadata_removed": [
+        "APP2"
+      ],
+      "held_privately": "the maintainer's private project notes, disclosed to an assessor on request"
     }
   ]
 }

@@ -20,6 +20,12 @@
       "description": "The server's software was seen in the hosting panel.",
       "location": "evidence/components.md",
       "collected_on": "2026-12-30"
+    },
+    {
+      "artifact": "EV-005"
+    },
+    {
+      "artifact": "EV-006"
     }
   ],
   "scope_note": "Covers the eight controls recorded so far. Fourteen more have no settings recorded, and their own checks fail for that. Outgoing mail filtering and daily rule updates rest on the hosting provider's and the panel maker's documentation, not on something the maintainer could see.",
