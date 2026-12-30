@@ -3,6 +3,18 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.35.0] — 2026-12-30
+
+**Who builds and who approves are now two different accounts, and GitHub enforces it.** Validator 0.22.0, Protocol 0.6.0 and crosswalk 0.12.0 are unchanged.
+
+- **The build agent works from its own GitHub account.** It opened a pull request and tried to merge it with every check passed, and GitHub refused (`evidence/merge-refusal-test-2026-12-30.md`). A change to `main` now needs the maintainer's approval, which GitHub cancels if anything is added.
+- **BL-CM-02 and BL-AC-04 pass.** New documents, approved by the maintainer: `evidence/change-control.md` and `evidence/duties-separated.md`. The second also says what is not split: one person owns both accounts, so the split cannot stop that person acting alone.
+- **AI-USE.md 1.4** says so in place of "a practice, not something GitHub enforces". The access review and three answers that cited 1.3 are renewed. Each replaced answer is kept under `attestations/superseded/`.
+- **The pull request template** asks for a change's effect on security and personal information.
+- **`tools/evidence_add.py` no longer assumes a person.** It wrote that a person had added a piece of evidence whoever ran it. `--added-by human` or `--added-by agent --by NAME` is now required. An adopter reported this. Check the `added_by` of anything an agent added with 0.32.0 to 0.34.0.
+- **An auditor output could refuse a sound record.** A failed test on a control the system had scoped out counted against a requirement that its other controls satisfy, so the SOC 2, HIPAA or NIST output stopped with an error. It no longer counts. The dashboard was leaving the NIST SP 800-53 report out of the Foundation's own record for this reason.
+- **`chk-data-provenance-recorded`** read a staff training log (`training-records.md`) as a model's training data. It no longer does, and a failure now names the files it read. The same name as a data file, or in a data folder, still counts.
+
 ## [0.34.0] — 2026-12-30
 
 **The Foundation's emergency instructions now match what was rehearsed, and its record says what is true today.** Validator 0.22.0, Protocol 0.6.0 and crosswalk 0.12.0 are unchanged.
