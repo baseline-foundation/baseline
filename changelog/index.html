@@ -56,7 +56,7 @@ a{color:#000}.anchor{display:none}h2{break-after:avoid}pre,table{break-inside:av
 <h2 id="0-36-0-2026-12-30">[0.36.0] — 2026-12-30<a class="anchor" href="#0-36-0-2026-12-30" aria-label="Link to this section">#</a></h2>
 <p><strong>A passing control now shows its evidence.</strong> Validator 0.23.0. Protocol 0.6.0 and crosswalk 0.12.0 are unchanged.</p>
 <ul><li>
-<strong>The dashboard</strong> shows what a passing control rests on: what each script found, each answer a person gave and the limits stated with it, and every piece of evidence cited, with how long it counts and whether it is published or held privately. For that, the record now carries an answer's <code>scope_note</code>. Before, only a control that did not pass could be opened for detail.
+<strong>The dashboard</strong> shows what a passing control rests on: what each script found, each answer a person gave and the limits stated with it, and every piece of evidence cited, with how long it counts and whether it is published or held privately. For that, the record now carries an answer's <code>scope_note</code>. <strong>If you publish your record, read your scope notes first:</strong> they were not in it before. Before, only a control that did not pass could be opened for detail.
 </li><li>
 <strong>An account watch</strong> (<code>tools/account_watch.py</code>), run daily by the heartbeat watch. It opens an issue if an account nobody approved has changed the repository, if <code>main</code> changed in any way but the maintainer merging a pull request, or if an account has gone 90 days unused. It sees only accounts that act: one that was given access and never used is found by the yearly access review.
 </li><li>
