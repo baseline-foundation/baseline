@@ -393,6 +393,15 @@ those are the providers'. No VPN or remote device tunnels into the system, so th
 tunnelling to prevent, and no traffic is required to pass through a proxy. The design-partner form
 sends nothing to a third party while `ENDPOINT` below is empty, which it is: it opens an email.
 
+## What administrators must know about these privileges
+
+| Privilege | Its weak point | What to do about it |
+|---|---|---|
+| Owner of the GitHub organization | can turn off the rule on `main`, so the rule cannot stop the owner | change a setting only on purpose; the audit log shows it |
+| The hosting panel | reaches everything in the hosting account, not only this site | sign in only when needed, and sign out when finished |
+| The registrar | can point the domain elsewhere, which no check inside the repository can prevent | two-factor sign-in; the daily live site check notices a changed site |
+| The deploy's login | can write any file in the site's folder | it is held only in the `production` environment; if it may have leaked, change it and publish again |
+
 ## Wiring the design-partner form
 
 `pricing/index.html` posts the form as JSON to one endpoint, set at the bottom of the

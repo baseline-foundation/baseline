@@ -100,7 +100,7 @@
         "evidence/retention-schedule.md",
         "evidence/device-rules.md"
       ],
-      "approved_on": "2026-12-28",
+      "approved_on": "2026-12-30",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"
@@ -134,7 +134,7 @@
         "SECURITY.md",
         "evidence/supply-chain-plan.md"
       ],
-      "approved_on": "2026-12-28",
+      "approved_on": "2026-12-30",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"
@@ -177,7 +177,7 @@
       "documents": [
         "evidence/supply-chain-plan.md"
       ],
-      "approved_on": "2026-12-28",
+      "approved_on": "2026-12-30",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"

@@ -1,0 +1,18 @@
+{
+  "check": "chk-information-deleted",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-28",
+  "evidence": [
+    {
+      "description": "Reporters' contact details are deleted a year after their report closes, and each deletion is recorded in the security event register. Information at GitHub and the host is deleted through their own deletion, relying on their certified media sanitization. The maintainer's devices are wiped before disposal or reuse, and the wipe is recorded.",
+      "location": "evidence/retention-schedule.md",
+      "collected_on": "2026-12-28"
+    }
+  ],
+  "scope_note": "No deletion has fallen due yet; the rule applies to the first.",
+  "expires": "2027-12-28",
+  "attester_kind": "human"
+}

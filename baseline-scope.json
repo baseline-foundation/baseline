@@ -448,7 +448,7 @@
   "$facts_comment": "Answers to discovery's questions (Protocol section 3.10), approved by the maintainer on 2026-12-24. What discovery found on its own (code, packages, CI, a hosting provider, a website, AI agents writing the code) is not repeated here.",
   "facts": {
     "data.ephi": {"value": false, "reason": "The Foundation publishes a method and public files; it handles no health information for anyone.", "answered_by": "maintainer"},
-    "endpoints.devices": {"value": true, "reason": "The maintainer builds and administers the repository and the hosting account from his own computer.", "answered_by": "maintainer"},
+    "endpoints.devices": {"value": true, "reason": "The maintainer builds and administers the repository and the hosting account from a computer supplied by the maintainer's employer, and from the maintainer's own phone.", "answered_by": "maintainer"},
     "hardware.org_managed": {"value": false, "reason": "The Foundation owns and administers no servers or network equipment; GitHub and the hosting provider run theirs.", "answered_by": "maintainer"},
     "facility.controlled": {"value": false, "reason": "No premises: the code is on GitHub, the site on the hosting provider's servers, and the maintainer works from home.", "answered_by": "maintainer"},
     "ai.in_product": {"value": false, "reason": "The tooling is deterministic Python and shell with no model call anywhere in it.", "answered_by": "maintainer"},

@@ -1,6 +1,6 @@
 # Records retention and deletion — the Baseline Foundation's system
 
-Approved 2026-12-28 by the Maintainer · Reviewed every 12 months (BL-MP-01)
+Approved 2026-12-30 by the Maintainer · Reviewed every 12 months (BL-MP-01)
 
 | Record | Kept for | Why | Protected by |
 |---|---|---|---|
@@ -18,4 +18,6 @@ Approved 2026-12-28 by the Maintainer · Reviewed every 12 months (BL-MP-01)
 - Information at the providers (GitHub, the host) is deleted through their own deletion, and
   their media are sanitized under their own certified practice, which the Foundation relies on.
 - The maintainer's own devices are wiped (a full erase of an encrypted disk) before disposal, sale
-  or reuse, and the wipe is recorded in the register.
+  or reuse, and the wipe is recorded in the register. The Mac belongs to the maintainer's employer:
+  the Foundation's files are removed from it before it goes back or changes hands, and that is
+  recorded too.

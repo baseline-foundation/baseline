@@ -1,6 +1,6 @@
 # Supply-chain risk plan — the Baseline Foundation's system
 
-Approved 2026-12-28 by the Maintainer · Reviewed every 12 months (BL-SR-02)
+Approved 2026-12-30 by the Maintainer · Reviewed every 12 months (BL-SR-02)
 
 **Responsible for supply-chain risk:** the maintainer.
 
@@ -28,7 +28,8 @@ connections".
 
 ## Components
 
-Hardware (the maintainer's computer) is bought from its maker or an authorised seller. Software is
+Hardware is bought from its maker or an authorised seller. The Mac in use today came new from Apple
+through the maintainer's employer. Software is
 taken from the publisher's own channel and, where the Foundation pins it, by hash, so a substituted
 package fails to install. A device sent for repair is wiped or encrypted before it goes and checked
 before it is used again.

@@ -1,8 +1,12 @@
 # Devices and media — the Baseline Foundation's system
 
-Approved 2026-12-28 by the Maintainer · Reviewed every 12 months (BL-MP-02)
+Approved 2026-12-30 by the Maintainer · Reviewed every 12 months (BL-MP-02)
 
-The Foundation's work is done on the maintainer's own Mac and phone.
+The Foundation's work is done on a Mac supplied by the maintainer's employer and on the maintainer's
+own iPhone. Only the maintainer installs software on the Mac. The employer's device management
+enforces its security settings. No one else signs in to it or sees its files. The maintainer has
+permission to use it for this work, though not in writing. The work moves to a separate computer the
+maintainer owns by June 30, 2027.
 
 ## The rules, and how they are met today
 
