@@ -109,7 +109,7 @@
       "status": "implemented"
     },
     "BL-PS-01": {
-      "statement": "Partly implemented. The Foundation's outside users are anonymous readers with no accounts; their rules of use are the licences shown on the site, CC BY 4.0 and Apache 2.0 (chk-product-user-rules). The maintainer is the only person who works on the system; the Claude GitHub App pushes working branches and the deploy uses its own FTP account (BL-AC-01). No written confidentiality or access agreement exists yet for the people who work on the system (chk-access-agreements).",
+      "statement": "Partly implemented. The Foundation's outside users are anonymous readers with no accounts; their rules of use are the licences shown on the site, CC BY 4.0 and Apache 2.0 (chk-product-user-rules). The maintainer is the only person who works on the system; the build agent pushes working branches from its own GitHub account and the deploy uses its own FTP account (BL-AC-01). No written confidentiality or access agreement exists yet for the people who work on the system (chk-access-agreements).",
       "responsible_role": "maintainer",
       "status": "partial"
     },
@@ -159,7 +159,7 @@
       "status": "partial"
     },
     "BL-AC-01": {
-      "statement": "Partly implemented. evidence/access-policy.md sets how anyone is identity-proofed before an account (a government ID over video, out-of-band address confirmation, status recorded), how accounts are managed with GitHub's automation and logs, and when accounts are reviewed, removed or disabled; the founder is the only person with an account today, alongside the agents' and deploy identities (chk-identity-proofing, chk-account-management-automated, chk-identity-evidence). Not yet met: no proofing record exists for the founder, and inactivity disabling and logout are not automated (chk-identity-proofing and chk-account-management-automated are answered no).",
+      "statement": "Partly implemented. evidence/access-policy.md sets how anyone is identity-proofed before an account (a government ID over video, out-of-band address confirmation, status recorded), how accounts are managed with GitHub's automation and logs, and when accounts are reviewed, removed or disabled; the founder is the only person with an account today, alongside the build agent's own GitHub account and the deploy's (chk-identity-proofing, chk-account-management-automated, chk-identity-evidence). Not yet met: no proofing record exists for the founder, and inactivity disabling and logout are not automated (chk-identity-proofing and chk-account-management-automated are answered no).",
       "responsible_role": "maintainer",
       "status": "partial"
     },
@@ -204,7 +204,7 @@
       "status": "planned"
     },
     "BL-IA-04": {
-      "statement": "Planned. One maintainer account, with the AI agent and the deploy account as separate identities. GitHub accepts passwords from eight characters, short of the fifteen Baseline asks for while two-factor sign-in is off (F-001); no security settings record exists yet.",
+      "statement": "Planned. One maintainer account, with the build agent's GitHub account and the deploy account as separate identities. GitHub accepts passwords from eight characters, short of the fifteen Baseline asks for while two-factor sign-in is off (F-001); no security settings record exists yet.",
       "responsible_role": "maintainer",
       "status": "planned"
     },
@@ -309,7 +309,7 @@
       "status": "partial"
     },
     "BL-AI-09": {
-      "statement": "AI-USE.md version 1.4, approved 2026-12-30, states how AI assistance is used: interactively, as a working agent that commits to branches, and as an independent reviewer. It bars a model from deciding a control result, handling credentials, assessing or closing a security event (including one it caused), merging to main, and acting on the hosting account or registrar without the maintainer approving the specific action. It allows statements, attestation wording and exclusion, deviation and boundary text to be drafted with AI assistance, provided the maintainer checks each against the evidence and adopts the final wording, and it states that authorship by a model transfers no responsibility. Everyone in scope has seen it: one person holds commit rights, and the AI agent working through access the maintainer grants is bound by it. Version 1.3 adds the risk tolerance and responsible-use objectives, the legal requirements on AI (none AI-specific apply today), and how an AI system is retired; it is reviewed yearly and when the AI, the law or the use changes (chk-ai-policy-reviewed).",
+      "statement": "AI-USE.md version 1.4, approved 2026-12-30, states how AI assistance is used: interactively, as a working agent that commits to branches, and as an independent reviewer. It bars a model from deciding a control result, handling credentials, assessing or closing a security event (including one it caused), merging to main, and acting on the hosting account or registrar without the maintainer approving the specific action. It allows statements, attestation wording and exclusion, deviation and boundary text to be drafted with AI assistance, provided the maintainer checks each against the evidence and adopts the final wording, and it states that authorship by a model transfers no responsibility. Everyone in scope has seen it: one person holds commit rights, and the AI agent working through access the maintainer grants is bound by it. Version 1.4 says the build agent works from its own account and that GitHub enforces the maintainer's approval. Version 1.3 added the risk tolerance and responsible-use objectives, the legal requirements on AI (none AI-specific apply today), and how an AI system is retired; it is reviewed yearly and when the AI, the law or the use changes (chk-ai-policy-reviewed).",
       "responsible_role": "maintainer",
       "status": "implemented"
     },
@@ -455,7 +455,7 @@
     "privacy.commitments": {"value": false, "reason": "The site collects no personal information, and the Foundation has made no privacy commitments for a SOC 2 report to cover.", "answered_by": "maintainer"},
     "media.physical": {"value": false, "reason": "The system's data is files in the repository and on the host; none is kept on drives, tapes or paper the Foundation handles.", "answered_by": "maintainer"},
     "people.hired": {"value": true, "reason": "A second maintainer with merge rights is planned before 1.0.", "answered_by": "maintainer"},
-    "people.others_have_access": {"value": false, "reason": "Only the maintainer has access today; AI agents act through his accounts and under his approvals.", "answered_by": "maintainer"},
+    "people.others_have_access": {"value": false, "reason": "Only the maintainer has access today; the AI agents work from an account the maintainer owns and under the maintainer's approvals.", "answered_by": "maintainer"},
     "auth.users": {"value": false, "reason": "Nobody signs in to the site; it is static files.", "answered_by": "maintainer"},
     "ai.data_for_ai": {"value": false, "reason": "Nothing is trained, tuned or grounded on the Foundation's data.", "answered_by": "maintainer"},
     "processing.for_others": {"value": false, "reason": "The system processes no transactions or data on anyone's behalf; adopters run the tools themselves.", "answered_by": "maintainer"},

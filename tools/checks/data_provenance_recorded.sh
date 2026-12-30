@@ -10,12 +10,13 @@ git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "INCONCLUSIVE: not
 people='(security|awareness|staff|employee|compliance|privacy|onboarding|personnel|role[-_]based|phishing|hipaa|new[-_]hire|sales|safety|harassment|ethics)[._-]?training[^/]*\.(md|txt|pdf|docx?|html?|json|ya?ml|rst)$'
 # A log of who was trained is people's too, but only as a document: training-records.json could be a dataset.
 logs='(^|/)training[._-](records?|log|register|policy|plan|matrix)\.(md|pdf|docx?|html?|rst)$'
+modelish='(^|/)([^/]*[._-])?(models?|ml|ai|train(ing)?|fine[-_]?tun(e|ed|ing)|experiments?|notebooks?|checkpoints?)([._-][^/]*)?/'
 dataish='(^|/)(datasets?|corpus|corpora|data)(/|$)|\.(csv|tsv|jsonl|parquet|arrow|tfrecords?|npy|npz|h5|pkl|pt)$'
 train=$(git -c core.quotePath=false ls-files \
   | grep -iE '(^|/|[._-])(train(ing)?|fine[-_]?tun(e|ed|ing)|datasets?|corpus|corpora)([._/-]|$)' \
   | while IFS= read -r f; do
       base=${f##*/}
-      if { grep -qiE "^[^/]*$people" <<< "$base" || grep -qiE "$logs" <<< "$base"; } && ! grep -qiE "$dataish" <<< "$f"; then continue; fi
+      if { grep -qiE "^[^/]*$people" <<< "$base" || { grep -qiE "$logs" <<< "$base" && ! grep -qiE "$modelish" <<< "$f"; }; } && ! grep -qiE "$dataish" <<< "$f"; then continue; fi
       printf '%s\n' "$f"
     done | head -5 || true)
 prov=$(git -c core.quotePath=false ls-files | grep -iE '((data[-_]provenance|datasets?|data[-_]cards?)\.(json|ya?ml)|DATASETS?\.md|data[-_]card.*\.md)$' || true)

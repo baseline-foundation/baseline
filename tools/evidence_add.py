@@ -2,7 +2,7 @@
 """Add a piece of evidence (a screenshot, an export, a document, a record) to the evidence locker.
 
     python3 tools/evidence_add.py FILE --check CHECK_ID --shows "what it shows" --added-by human|agent [--kind KIND]
-        [--expires-days N] [--by ROLE] [--private "where it is kept"] [--target DIR]
+        [--expires-days N] [--by ROLE] (required for an agent: its name) [--private "where it is kept"] [--target DIR]
 
 The locker is evidence/artifacts/ in the system's repository, with one manifest,
 evidence/artifacts/manifest.json, that lists every piece: what it is, what it shows, which checks it

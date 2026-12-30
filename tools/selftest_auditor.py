@@ -461,7 +461,9 @@ def soc2_expected(artifact) -> list[dict]:
     for x in artifact["applicability"]["frameworks"]["soc2_tsc"]["detail"]:
         st, cc = x["state"], x["id"].startswith("CC")
         e = {"id": x["id"], "exceptions": affected.get(x["id"], []), "controls": [c["id"] for c in x.get("controls", [])],
-             "tests": [f"{k}: {SOC2_WORDS[checks[k]['status']]}" for c in x.get("controls", [])
+             "tests": [f"{k}: {SOC2_WORDS[checks[k]['status']]}"
+                       + (" (its control is scoped out)" if c.get("status") == "not-applicable" else "")
+                       for c in x.get("controls", [])
                        for k in controls[c["id"]].get("checks", [])],
              "why": x.get("why", ""),
              "evidence": artifact.get("standards", {}).get("soc2_tsc", {}).get("references", {})
@@ -725,7 +727,9 @@ def matrix_expected(artifact, std):
     for x in artifact["applicability"]["frameworks"][std]["detail"]:
         st = x["state"]
         e = {"id": x["id"], "controls": [c["id"] for c in x.get("controls", [])],
-             "tests": [f"{k}: {SOC2_WORDS[checks[k]['status']]}" for c in x.get("controls", [])
+             "tests": [f"{k}: {SOC2_WORDS[checks[k]['status']]}"
+                       + (" (its control is scoped out)" if c.get("status") == "not-applicable" else "")
+                       for c in x.get("controls", [])
                        for k in controls[c["id"]].get("checks", [])], "why": x.get("why", "")}
         if st == "checked":
             w = next(s_ for s_ in SEV if s_ in [c["status"] for c in x["controls"]])
@@ -1210,6 +1214,30 @@ def scoped_fail_accepted(M):
             return False
     return True
 
+
+
+
+def _shared_test_fails(r, std):
+    """The same record, with a failing test the scoped-out control shares with one that applies: that failure
+    is the applying control's too, so the record does disagree with itself."""
+    _scoped_out_test_fails(r, std)
+    x = r["applicability"]["frameworks"][std]["detail"][0]
+    ctl = {c["id"]: c for c in r["controls"]}
+    out = next(c for c in x["controls"] if c["status"] == "not-applicable")
+    live = next(c for c in x["controls"] if c["status"] != "not-applicable")
+    ctl[live["id"]]["checks"].append(next(k for k in ctl[out["id"]]["checks"]
+                                          if any(y["id"] == k and y["status"] == "fail" for y in r["checks"])))
+
+
+SHARED_FAIL = [(_row, _std, soc2_record((lambda st: lambda r: _shared_test_fails(
+    _applies_everywhere(r, st) if st == "hipaa_security_rule" else r, st))(_std)))
+    for _std, _row in (("soc2_tsc", "soc2_rows"), ("hipaa_security_rule", "hipaa_rows"), ("nist_800_53_r5", "nist_rows"))]
+for _row, _std, _rec in SHARED_FAIL:
+    try:
+        getattr(A, _row)(_rec, _std) if _row == "nist_rows" else getattr(A, _row)(_rec)
+        ok(f"{_row}: a failed test shared with a control that applies still counts", False)
+    except ValueError as exc:
+        ok(f"{_row}: a failed test shared with a control that applies still counts", "yet a test failed" in str(exc), str(exc))
 
 ok("a scoped-out control's failed test does not make a satisfied requirement disagree with itself (SOC 2, HIPAA, NIST)",
    scoped_fail_accepted(A))

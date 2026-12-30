@@ -30,12 +30,13 @@ the record committed with each release.
 
 Reviewed 2026-12-30, because the build agent's account was added.
 
-| Account | Whose | What it can do |
-|---|---|---|
-| The maintainer's GitHub account | the maintainer | everything: owner of the organization, the only account that may merge to `main` |
-| `ao-build-agent` on GitHub | the maintainer; the build agent works from it | write: push branches and open pull requests. No administrative rights, and cannot merge to `main`. It is also used for the maintainer's other projects |
-| The deploy's FTP account | the deploy workflow | write to the site's folder only |
-| The hosting account | the maintainer | everything at the host, including the site's files |
+| Account or connection | Whose | What it can do | Decision |
+|---|---|---|---|
+| The maintainer's GitHub account | the maintainer | everything: owner of the organization, the only account that may merge to `main` | keep |
+| `ao-build-agent` on GitHub | the maintainer; the build agent works from it | write: push branches and open pull requests. No administrative rights, and cannot merge to `main`. It is also used for the maintainer's other projects | added |
+| The Claude GitHub App | the maintainer installed it; the build agent connects through it | acts for the account that signed in, so today for `ao-build-agent`, and no further than that account can | keep |
+| The deploy's FTP account | the deploy workflow | write to the site's folder only | keep |
+| The hosting account | the maintainer | everything at the host, including the site's files | keep |
 
 There are no deploy keys and no other outside collaborator: checked by the maintainer in the
 repository's settings on 2026-12-30.

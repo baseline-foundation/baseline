@@ -668,6 +668,9 @@ cases = [
     ("data_provenance_recorded", {"evidence/training-records.md": "x\n"}, 2, 2, INCON),
     ("data_provenance_recorded", {"evidence/training-records.json": "[]\n"}, 1, 1, "training-records.json"),
     ("data_provenance_recorded", {"data/training-records.md": "x\n"}, 1, 1, "no provenance record"),
+    ("data_provenance_recorded", {"models/training-log.md": "x\n"}, 1, 1, "no provenance record"),
+    ("data_provenance_recorded", {"training/training-log.md": "x\n"}, 1, 1, "no provenance record"),
+    ("data_provenance_recorded", {"ml/fine-tune/training-plan.md": "x\n"}, 1, 1, "no provenance record"),
     # 0.25.0, after its own review: the cases that still fooled the first fixes.
     ("encryption_at_rest", {"infra/s3 enc.tf": 'resource "aws_s3_bucket" "b" {\n  bucket = "b"\n}\n'
                             'resource "aws_s3_bucket_server_side_encryption_configuration" "e" {\n  bucket = aws_s3_bucket.b.id\n}\n'

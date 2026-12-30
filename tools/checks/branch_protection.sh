@@ -71,7 +71,8 @@ if present:
     for p in present:
         print(f"  {p}")
     print("That constrains how a change lands; it does not supply review.")
-print("A single maintainer cannot satisfy this control alone — closing it means a second")
-print("person with merge rights, not a settings change.")
+print("The host will not let an account approve its own change, so whoever writes a change and")
+print("whoever approves it need different accounts: a second person, or, where an agent writes the")
+print("changes, an account of the agent's own that cannot merge.")
 sys.exit(1)
 PY
