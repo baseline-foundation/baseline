@@ -129,7 +129,7 @@ def sg(*rules):
 def record(**over):
     s = {"network.admin_not_public": True, "network.deny_by_default": True, "auth.replay_resistant": True,
          "logs.retention_days": 365, "ids.inactive_disabled_days": 90, "ids.password_min_length": 12,
-         "ids.single_factor_password_min_length": 0}  # nosec B105 - a setting's name, not a password
+         "ids.single_factor_password_min_length": 0}
     s.update({k.replace("__", "."): v for k, v in over.items()})
     return {"settings": {k: {"value": v} for k, v in s.items()}}
 

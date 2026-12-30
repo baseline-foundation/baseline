@@ -55,8 +55,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-30T23:17:54Z",
-     "endTimeUtc": "2026-12-30T23:17:57Z"
+     "startTimeUtc": "2026-12-30T23:19:01Z",
+     "endTimeUtc": "2026-12-30T23:19:04Z"
     }
    ],
    "results": [
@@ -2312,8 +2312,15 @@
       }
      ],
      "partialFingerprints": {
-      "baselineLineText/v1": "74fc23bca2bde27239d7fdde719bd344"
-     }
+      "baselineLineText/v1": "c1b71bf39d23153aad0ebd09382e3d94"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Not a password: the name of a setting ('ids.single_factor_password_min_length') with the number 0, in a made-up settings record."
+      }
+     ]
     },
     {
      "ruleId": "B603",
@@ -8117,7 +8124,7 @@
     }
    ],
    "properties": {
-    "configDigest": "62169d44f98f399840d348ed4afaee8157d8d59c935628e29559000e3085fc29"
+    "configDigest": "5d3bf71a3d30ab7dcdbfa8962f57e27655b96d85f12b60e4da1043e5cfc1df1c"
    }
   },
   {
@@ -8141,8 +8148,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-30T23:17:57Z",
-     "endTimeUtc": "2026-12-30T23:17:59Z"
+     "startTimeUtc": "2026-12-30T23:19:04Z",
+     "endTimeUtc": "2026-12-30T23:19:05Z"
     }
    ],
    "results": [
@@ -8264,7 +8271,7 @@
     }
    ],
    "properties": {
-    "configDigest": "62169d44f98f399840d348ed4afaee8157d8d59c935628e29559000e3085fc29"
+    "configDigest": "5d3bf71a3d30ab7dcdbfa8962f57e27655b96d85f12b60e4da1043e5cfc1df1c"
    }
   }
  ]

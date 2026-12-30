@@ -137,6 +137,13 @@
       "path": "tools/advisory_watch.py",
       "count": 1,
       "justification": "The address is one constant in the code, CISA's https catalog; no input can change it."
+    },
+    {
+      "tool": "Bandit",
+      "rule": "B105",
+      "path": "tools/selftest_aws.py",
+      "justification": "Not a password: the name of a setting ('ids.single_factor_password_min_length') with the number 0, in a made-up settings record.",
+      "count": 1
     }
   ]
 }
