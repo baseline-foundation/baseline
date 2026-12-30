@@ -224,9 +224,9 @@
       "status": "planned"
     },
     "BL-SA-03": {
-      "statement": "Planned. Components are the hosting provider's servers, GitHub's runners and the Python and shell tools the toolkit uses; their support dates are not yet tracked. No security settings record exists yet.",
+      "statement": "Implemented. evidence/components.md lists each component, the version in use and the date its security fixes end. Python is moved at least six months before its date, and a component whose maker stops fixing it is replaced or the reason for keeping it is written down.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-SC-06": {
       "statement": "Planned. The certificate comes from Let's Encrypt and is renewed by a job in the hosting account. A daily check opens an issue if fewer than 21 days remain. Whether the domain is DNSSEC-signed, and its name servers, are not yet recorded.",
@@ -234,19 +234,19 @@
       "status": "planned"
     },
     "BL-SC-08": {
-      "statement": "Planned. Changes are made on branches and in pull requests, and reach the site only through the deploy workflow on main; there is no separate test site. No security settings record exists yet.",
+      "statement": "Implemented. Work is done on branches and in GitHub's workflows; the site is on the hosting account. Changes reach it only through the deploy, which publishes only main, and the maintainer does not edit the site's files in the hosting panel. The tools are not in what the deploy publishes. There is no separate test site.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-SC-07": {
-      "statement": "Planned. The Foundation keeps no personal or confidential data in a data store, and the self-test uses generated fixtures, not production data. No security settings record exists yet.",
+      "statement": "Implemented. Private vulnerability reports can be opened only by the reporter and the maintainer, and published records show people by role. The self-test makes its own data; no production data is copied into it.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-SI-04": {
-      "statement": "Planned. The security mailbox is hosted by the hosting provider, whose spam filtering is not yet recorded. No security settings record exists yet.",
+      "statement": "Implemented. Mail coming in is filtered by the hosting provider's spam service and by SpamAssassin, which was seen to be on in the hosting panel on 2026-12-30. That outgoing mail is filtered, and that the rules update daily, rest on the provider's and the panel maker's documentation (evidence/email-filtering.md).",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-CP-03": {
       "statement": "Planned. The repository is held by GitHub and every clone, and the site can be rebuilt from it on another host; where backups sit and how fast the site can move are not yet recorded. No security settings record exists yet.",
@@ -264,9 +264,9 @@
       "status": "planned"
     },
     "BL-SI-03": {
-      "statement": "Planned. Every change is a reviewed Git commit, and the deploy workflow verifies the published files against the repository; signed releases and component verification are not yet in place. No security settings record exists yet.",
+      "statement": "Implemented. The deploy checks every published file against the repository, and the live site check repeats that daily and opens an issue on a difference. Actions and analysers are pinned by hash; hardware comes from its maker or an authorised seller, and the maintainer looks the computer over when it is new and after travel or repair.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-CM-04": {
       "statement": "Planned. The toolkit uses only the Python standard library and named, pinned tools in CI; an approved-software list for the maintainer's computer and a licence record are not yet kept. No security settings record exists yet.",
@@ -289,19 +289,19 @@
       "status": "planned"
     },
     "BL-AC-03": {
-      "statement": "Planned. Information leaves the system only as the published site and the public repository; the internal connections (GitHub to the hosting account through the deploy workflow) are not yet recorded as authorized. No security settings record exists yet.",
+      "statement": "Implemented. evidence/connections.md lists what anyone can do without signing in, and each connection inside the system: its interface, what it carries, how it is protected and when it ends. GitHub's permissions and environment rules, the deploy's checks and the site's Content Security Policy enforce it.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-SI-05": {
-      "statement": "Planned. The tools check their input and fail on malformed records, and are written in Python and shell; error handling and security requirements are not yet recorded as settings. No security settings record exists yet.",
+      "statement": "Implemented. The tools refuse a malformed record instead of guessing. The site is static files with no accounts and no code of its own on the server, so its errors reveal nothing. The tools are Python and shell. Security requirements are in evidence/security-architecture.md.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-SA-04": {
-      "statement": "Planned. ADOPTING.md, the evidence README and the check descriptions are the user documentation; administrator documentation for the hosting and deploy setup is in the project's private notes. No security settings record exists yet.",
+      "statement": "Implemented. DEPLOY.md is the administrator documentation: setup, operation, restoring, the backup site, and the weak points of each privilege. It is in the public repository and changes in the same pull request as the system. The system has no user accounts, so user documentation of security functions does not apply.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-AI-07": {
       "statement": "AI assistance used to build this project is declared in AI-USE.md section 1 and is therefore known, sanctioned and disclosed rather than shadow. With one person holding commit rights, and the only other access being the AI agent that section declares, this is self-knowledge, not a detection capability, and the attestation expires accordingly.",

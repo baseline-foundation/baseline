@@ -157,7 +157,7 @@
         "evidence/security-architecture.md",
         "DEPLOY.md"
       ],
-      "approved_on": "2026-12-28",
+      "approved_on": "2026-12-30",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"

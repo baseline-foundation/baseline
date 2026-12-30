@@ -10,6 +10,9 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
 - **The dashboard** shows what a passing control rests on: what each script found, who answered each question, and every piece of evidence cited, with how long it counts and whether it is published or held privately. Before, only a control that did not pass could be opened for detail.
 - **An account watch** (`tools/account_watch.py`), run daily by the heartbeat watch. It opens an issue if an account nobody approved has changed the repository, if the build account changed `main`, or if an account has gone 90 days unused. It sees only accounts that act: one that was given access and never used is found by the yearly access review.
 - **An advisory watch** (`tools/advisory_watch.py`), run weekly. It reads CISA's catalog of weaknesses being used in attacks and opens an issue when one touches the Foundation's components. If the catalog cannot be read, that is a failure, not a pass.
+- **Eleven more of the Foundation's controls pass:** BL-AC-02, BL-SI-01 and BL-SR-02, and the first eight of the 22 settings controls (BL-AC-03, BL-SA-03, BL-SA-04, BL-SC-07, BL-SC-08, BL-SI-03, BL-SI-04 and BL-SI-05). New documents, approved by the maintainer: who holds each privilege, where security advisories come from, connections, components and their support dates, and email filtering. The first settings record is `evidence/security-settings.json`.
+- **Corrected:** the device rules called the maintainer's computer the maintainer's own. The maintainer's employer supplies it. The device rules, supply-chain plan, retention schedule and remote working rules now say so or allow for it, and two answers are restated.
+- **Corrected:** `chk-authorization-enforced` said there were no outside collaborators. The build agent's account has been one since 2026-12-30.
 
 ## [0.35.0] — 2026-12-30
 

@@ -1,6 +1,6 @@
 # Components and their support — the Baseline Foundation's system
 
-DRAFT, not yet approved · Reviewed every 12 months, and when a component changes (BL-SA-03)
+Approved 2026-12-30 by the Maintainer · Reviewed every 12 months, and when a component changes (BL-SA-03)
 
 | Component | Version in use | Security fixes until | Source |
 |---|---|---|---|

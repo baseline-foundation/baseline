@@ -1,6 +1,6 @@
 # Information flows and connections — the Baseline Foundation's system
 
-DRAFT, not yet approved · Reviewed every 12 months, and when a connection is added or removed (BL-AC-03)
+Approved 2026-12-30 by the Maintainer · Reviewed every 12 months, and when a connection is added or removed (BL-AC-03)
 
 ## What anyone can do without signing in
 

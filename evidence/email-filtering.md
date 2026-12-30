@@ -1,6 +1,6 @@
 # Email filtering — the Baseline Foundation's system
 
-Checked in the hosting panel 2026-12-30 · Reviewed every 12 months (BL-SI-04)
+Approved 2026-12-30 by the Maintainer, after a look at the hosting panel that day · Reviewed every 12 months (BL-SI-04)
 
 - **Mail coming in** is filtered twice: by the hosting provider's own spam service before delivery, and
   by Apache SpamAssassin, which is on for the hosting account. Suspected spam goes to a separate folder
