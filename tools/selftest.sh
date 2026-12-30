@@ -939,6 +939,23 @@ if bad:
 if page.count('class="reqs"') != len(ctl):
     print("  FAIL not every control has a requirement list on the page"); sys.exit(1)
 print(f"  ok   each control's requirement list holds exactly the {sum(r['serves'] for r in ctl)} requirements its counts say")
+# Every control that does not pass says why for each of its open checks, and nothing for a control that passes.
+import re
+checks = {k["id"]: k for k in rec["checks"]}
+missing, extra = [], []
+for c in rec["controls"]:
+    row = re.search(r'<tr class="reqs" id="r-%s" hidden><td colspan="7">(.*?)</td></tr>' % re.escape(c["id"]), page, re.S).group(1)
+    open_checks = [k for k in c.get("checks", []) if k in checks and checks[k]["status"] not in ("pass", "not-applicable")]
+    if c["status_detail"] in ("satisfied", "not-applicable") or not open_checks:
+        if 'class="fx"' in row:
+            extra.append(c["id"])
+        continue
+    for k in open_checks:
+        if f'<span class="rid">{k}</span>' not in row or "<b>Why:</b>" not in row or "<b>To fix:</b>" not in row:
+            missing.append(f"{c['id']}/{k}")
+if missing or extra:
+    print("  FAIL fix lists wrong; missing: " + ", ".join(missing[:8]) + "; on passing controls: " + ", ".join(extra[:8])); sys.exit(1)
+print("  ok   every control that does not pass says, for each open check, why it is open and what would close it")
 PY
 rm -rf "$dash_tmp"
 
