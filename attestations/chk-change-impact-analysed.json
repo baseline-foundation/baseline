@@ -15,6 +15,11 @@
       "description": "0.34.0: the effect written on the pull request before approval.",
       "location": "https://github.com/baseline-foundation/baseline/pull/45",
       "collected_on": "2026-12-30"
+    },
+    {
+      "description": "The check made after that change: the deploy of 0.34.0 ran the self-test and the validator again, published it, and found every published file identical to the repository (run 52792846422, passed 2026-12-30); the self-validation on main passed too (run 52792846150).",
+      "location": "https://github.com/baseline-foundation/baseline/actions/runs/52792846422",
+      "collected_on": "2026-12-30"
     }
   ],
   "scope_note": "This started with 0.34.0, so only one release shows it so far.",
