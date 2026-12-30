@@ -1,6 +1,6 @@
 # Contingency plan — the Baseline Foundation's system
 
-Approved 2026-12-28 by the Maintainer · Tested 2026-12-23 · Reviewed and tested every 12 months (BL-CP-02)
+Approved 2026-12-28 by the Maintainer · Tested 2026-12-23 and 2026-12-28 · Reviewed and tested every 12 months (BL-CP-02)
 
 ## Objectives
 
@@ -30,7 +30,8 @@ The AI agents may prepare bundles and checks under AI-USE.md. There is no one el
 | A compromise | Handle as a security event (SECURITY.md); restore from a known-good commit, then rotate the deploy credential |
 
 **Emergency access:** the maintainer, through the host's and GitHub's own sign-ins. No break-glass
-account exists, because no one else would use it.
+account exists. If the maintainer cannot act, the site keeps serving, but no one else can yet sign in
+to change it.
 
 **Alternate telecommunications:** the Foundation buys no carrier service of its own. Its traffic is
 carried by GitHub's and the host's networks, so their provision applies, and the GitHub Pages
@@ -49,5 +50,7 @@ account at the same host.
 | Date | What was tested | Result | Acted on |
 |---|---|---|---|
 | 2026-12-23 | Restore of the published site from its off-GitHub backup into an empty document root, verified byte for byte (`evidence/restore-test-2026-12-23.md`) | passed | the certificate step took about 30 minutes; the 24-hour objective allows for it |
+| 2026-12-28 | The GitHub Pages fallback, by the `fallback rehearsal` workflow at its default address, compared byte for byte (`evidence/fallback-rehearsal-2026-12-28.md`) | first run failed: three hidden files were not served. Second run passed: all 377 files identical | 0.28.0 packs hidden files into what Pages publishes |
 
-The GitHub Pages fallback has not been rehearsed; it is the next test, due by 2027-12-23.
+Both tests are repeated by 2027-12-23. Two things the fallback rehearsal cannot show: the DNS change
+has never been made for real, and GitHub Pages does not send the security headers `.htaccess` sets.

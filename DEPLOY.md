@@ -96,7 +96,11 @@ independent reviews in 0.7.4 found 44 it had missed, which is why the list is lo
 Two limits the self-test cannot remove. The required `validate` check that guards `main`
 is defined by files in the pull request it is judging — the workflow, `tools/selftest.sh`
 and the self-tests themselves — so a pull request that weakens the check is judged by the
-weakened check; the defence is that every change is read before it merges. And the reference validator runs over this repository with `--fail-on never`:
+weakened check; the defence is that every change is read before it merges, and a change to a workflow
+or a test is read most closely. The results shown on a pull request are advice, not approval: an
+account that can push branches can make a commit carry a passing check of its own making. The
+approval is the maintainer's merge, and after it the deploy runs the self-test and the validator
+again from `main` before anything is published. And the reference validator runs over this repository with `--fail-on never`:
 it must *execute* cleanly, but this repository's own exceptions do not fail the build,
 because they are recorded honestly rather than hidden.
 
@@ -189,6 +193,9 @@ certificate covered one address and lasted one year, so it was replaced on 2026-
   `~/.acme.sh/acme.sh --renew -d thebaselinefoundation.org --ecc --force`. That renews and
   reinstalls it. If the domain or its `www` record moves off this host, renewal fails and
   the check says so.
+- **If renewal fails:** check that both addresses still point at this host, that a file placed under
+  `.well-known/acme-challenge/` can be opened from outside, and that the acme.sh cron job is still
+  listed in cPanel → Cron Jobs.
 
 ## Restoring from backup (BL-CP-01)
 
@@ -199,7 +206,8 @@ home folder under `_site-backups/` (outside every document root, so it is never 
 GitHub and every clone are further copies. If GitHub were lost, the bundle alone rebuilds
 the site; if the host were lost, any copy does.
 
-**Take a backup** after each release:
+**Take a backup** after each release, on Linux (the script uses GNU `realpath` and `sha256sum`, and
+the offline restore uses `unshare`):
 
 ```bash
 bash tools/restore-rehearsal.sh backup /tmp/baseline-YYYY-MM-DD.bundle
@@ -235,6 +243,8 @@ checksum kept only next to the file it vouches for proves nothing if both are ch
    Without GitHub, `restore-rehearsal.sh verify <folder> <address>` checks the copy
    against the offline build from any machine that can reach it; it does not compare the
    build with GitHub's or prove the copy is not the live site.
+   For a real restore onto the live address, *restore check* does not apply: it accepts only a copy
+   on a subdomain. Use `restore-rehearsal.sh verify <folder> https://thebaselinefoundation.org`.
 5. For a real restore, follow *One-time setup* to give the deploy a credential for the new
    document root and let the workflow take over. Delete `restore-marker.txt` from the
    server by hand: the deploy does not ship it, and does not delete files either.
@@ -279,24 +289,57 @@ domain as it always has; only the toolkit is served from GitHub. Moving the whol
 would mean a DNS cutover for no benefit the FTPS deploy does not already provide, and the
 deploy is now automated either way.
 
-The option stays open and costs nothing to take later: `CNAME` is in the repository and
-the A records are below. If the cPanel account ever becomes the awkward part — another
+The option stays open and costs nothing to take later: the workflow is in the repository and
+the DNS records are below. If the cPanel account ever becomes the awkward part — another
 malware-scanner false positive, a host migration — Pages is the fallback, and the
 `build-site-bundle.sh` definition of what ships carries over unchanged.
 
 ## GitHub Pages setup, when that happens
 
-1. Create the repository (`baseline`) and push this tree to the default branch.
-2. **Settings → Pages →** Source: *Deploy from a branch*, branch `main`, folder `/`.
-3. **Settings → Pages → Custom domain:** `thebaselinefoundation.org`. The `CNAME` file
-   in this repo already holds that value. Tick **Enforce HTTPS** once the certificate
-   issues.
-4. DNS at your registrar (Namecheap — the apex currently points at the cPanel server, so
-   this is the cutover):
-   - Apex `thebaselinefoundation.org` → four A records: `185.199.108.153`,
-     `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-     (and the matching AAAA records if you want IPv6)
-   - `www` → CNAME to `baseline-foundation.github.io`
+This is the contingency plan's alternate site (`evidence/contingency-plan.md`): use it when the host
+stays down past 12 hours. It publishes the same bundle the deploy builds, through the
+`fallback rehearsal` workflow, which was rehearsed on 2026-12-28. **Do not choose *Deploy from a
+branch*:** that would publish the whole repository, including the files *What is excluded* keeps
+off the site. The DNS steps have never been carried out for real.
+
+**Switch to it**
+
+1. **Stop merging.** A merge starts a deploy to the host that is down.
+2. **Settings → Pages →** Source: *GitHub Actions*. Then **Actions → fallback rehearsal → Run
+   workflow** on `main`, and wait for it to pass. The copy is then at
+   `https://baseline-foundation.github.io/baseline/`.
+3. **Write down every DNS record as it is now**, at the registrar (Namecheap). Before this change,
+   `@` and `www` are A records for the host, `198.54.125.250` when last recorded on 2026-12-23.
+4. **Check the mail records before touching anything.** Leave MX and TXT records alone. If an MX
+   record names `thebaselinefoundation.org` itself, moving that name also moves its mail, and
+   `hello@` and `security@` stop working: point the MX record at a name that still resolves to the
+   mail server first.
+5. **Settings → Pages → Custom domain:** `thebaselinefoundation.org`, then Save. Do this before the
+   DNS change. With *GitHub Actions* as the source, GitHub ignores the `CNAME` file in this
+   repository, so the setting is the only thing that counts.
+6. **Change DNS:**
+   - `@`: replace the host's A record with four, `185.199.108.153`, `185.199.109.153`,
+     `185.199.110.153` and `185.199.111.153`. Leave no other A or AAAA record on `@`: an extra one can
+     stop GitHub issuing the certificate.
+   - `www`: delete its A record, then add a CNAME to `baseline-foundation.github.io`.
+7. **Wait for GitHub's certificate**, then tick **Enforce HTTPS**. Until it is issued, browsers that
+   have visited before refuse the site and offer no way past, because the site asks for HTTPS
+   only (HSTS) for a year.
+8. Open both addresses. GitHub Pages cannot send the headers `.htaccess` sets, so the daily live
+   site check will fail on them until the site is back on the host.
+
+**Switch back**
+
+1. Confirm the host is up and still holds the site, in cPanel's File Manager. If the files are gone,
+   restore them first (*Restoring from backup*).
+2. Put the DNS records back as written down in step 3: remove the four GitHub A records and the
+   `www` CNAME, and restore the host's A record on both names.
+3. When both addresses reach the host again, check the certificate. Renewal fails while the domain
+   points elsewhere, so renew by hand if it has run out (*Certificate*).
+4. **Actions → deploy the site → Run workflow**, then **live site check**. Both must pass.
+5. **Settings → Pages:** remove the custom domain, then unpublish the site. A custom domain left on a
+   site nobody watches is a way for it to be taken over.
+6. Record what happened in `evidence/`, and correct these steps where they were wrong.
 
 The repository moved from a personal account to the `baseline-foundation` organization on
 2026-12-11, which is what the governance story needs: a specification that lives under one

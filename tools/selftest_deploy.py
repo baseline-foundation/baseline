@@ -922,6 +922,7 @@ else:
 
     DIGEST = "Confirm this is the bundle the validating job approved"
     HEAD = "Confirm this commit is still the head of main"
+    WORDS = "Refuse nonpublic words in tracked files"
     CRED = "Check the credential is present and well-formed"
     PWSCAN = "Refuse a bundle that contains the deploy password"
     TARGET = "Confirm the FTP account points at Baseline's document root"
@@ -942,6 +943,24 @@ else:
               "a commit when main could not be read")
     if len(problems) == before:
         notes.append("run: only the head of main is published; an unreadable main stops it")
+
+    # The scanner itself is tested by self-test gate 27. Here it is a stand-in that exits as
+    # told, to show what the step does with each answer: 0 clean, 1 found, 2 no terms given
+    # (said aloud, does not block), anything else could not run.
+    def scanner_exiting(rc):
+        def setup(rt, box, env):
+            os.makedirs(os.path.join(box, "repo", "tools"))
+            with open(os.path.join(box, "repo", "tools", "nonpublic_scan.py"), "w") as fh:
+                fh.write(f"raise SystemExit({rc})\n")
+            return os.path.join(box, "repo")
+        return setup
+    before = len(problems)
+    gate_case(WORDS, {}, True, "a clean tree", scanner_exiting(0))
+    gate_case(WORDS, {}, True, "a tree when no terms are set", scanner_exiting(2))
+    gate_case(WORDS, {}, False, "a tree holding a nonpublic word", scanner_exiting(1))
+    gate_case(WORDS, {}, False, "a search that could not run", scanner_exiting(3))
+    if len(problems) == before:
+        notes.append("run: a nonpublic word, or a search that could not run, stops the publish")
 
     before = len(problems)
     gate_case(CRED, good, True, "a well-formed credential")
@@ -1083,7 +1102,8 @@ else:
     want_env = {DIGEST: {"APPROVED": "${{ needs.gate.outputs.digest }}",
                          "BUILT": "${{ steps.preflight.outputs.BUNDLE_DIGEST }}"},
                 CRED: cred_env, TARGET: cred_env, "Publish over FTPS": cred_env,
-                PWSCAN: {"LFTP_PASSWORD": "${{ secrets.CPANEL_FTP_PASSWORD }}"}}
+                PWSCAN: {"LFTP_PASSWORD": "${{ secrets.CPANEL_FTP_PASSWORD }}"},
+                WORDS: {"BASELINE_NONPUBLIC_TERMS": "${{ secrets.NONPUBLIC_TERMS }}"}}
     wrong_env = [n for n, e in want_env.items() if env_of(by_name.get(n, "")) != e]
     if wrong_env:
         problems.append(f"deploy.yml/{cj}: these gates no longer receive exactly the inputs "
@@ -1093,7 +1113,8 @@ else:
 
     # Order, and no step switched off. Every gate must run, in this order, unconditionally;
     # only the summary step may run after a failure.
-    PUBLISH_ORDER = ["", "Build the site bundle", "Preflight", DIGEST, HEAD, "Install lftp",
+    PUBLISH_ORDER = ["", "Build the site bundle", "Preflight", DIGEST, HEAD, WORDS,
+                     "Install lftp",
                      CRED, PWSCAN, TARGET, "Publish over FTPS", "Verify the deployment",
                      "Record what was published"]
     if order != PUBLISH_ORDER:
@@ -1195,7 +1216,13 @@ else:
     if foreign:
         problems.append(f"deploy.yml/{cj} runs actions other than checkout where the "
                         f"credential is: {', '.join(foreign)}")
-    expected = {"CPANEL_FTP_HOST", "CPANEL_FTP_USER", "CPANEL_FTP_PASSWORD"}
+    expected = {"CPANEL_FTP_HOST", "CPANEL_FTP_USER", "CPANEL_FTP_PASSWORD", "NONPUBLIC_TERMS"}
+    # The private words are readable only from main: no other workflow may ask for them.
+    elsewhere = sorted(f for f, t in workflows.items()
+                       if f != "deploy.yml" and "NONPUBLIC_TERMS" in t)
+    if elsewhere:
+        problems.append("NONPUBLIC_TERMS is read outside the production environment, in "
+                        + ", ".join(elsewhere))
     extra = set(re.findall(r"secrets\.([A-Za-z0-9_]+)", whole)) - expected
     if extra:
         problems.append("deploy.yml reads unexpected secrets: " + ", ".join(sorted(extra)))
