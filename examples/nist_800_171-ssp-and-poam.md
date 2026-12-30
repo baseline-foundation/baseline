@@ -2,7 +2,7 @@
 
 - **Requirements:** NIST SP 800-171 Rev. 3.
 - **System and boundary:** acme-api. The production API, its PostgreSQL datastore, and the CI pipeline that deploys them. Excludes the marketing site and internal analytics.
-- **Record:** 2026-12-30, commit 59fa1a014b21, run and reported by the organization itself.
+- **Record:** 2026-12-30, commit 5cdaf03f769c, run and reported by the organization itself.
 - **What this is:** a summary of the system security plan (requirement 03.15.02) and a plan of action and milestones (03.12.02). It gives no SPRS score: the DoD Assessment Methodology scores SP 800-171 Rev. 2, which DoD contracts still require, and this record assesses Rev. 3; a Rev. 3 score would not be the one DoD accepts. It is generated from the record, so it cannot disagree with it, and it is a draft for the organization to adopt, not an assessment or an authorization. The mappings are Baseline's proposals.
 
 97 requirements: 91 apply, 4 do not, 2 wait on a decision.
