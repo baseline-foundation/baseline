@@ -967,7 +967,8 @@ print("  ok   every control that does not pass says, for each open check, why it
 import copy, html
 r2 = copy.deepcopy(rec)
 k2 = next(k for k in r2["checks"] if k["status"] == "pass")
-k2["evidence"] = [{"type": "attestation", "answer": "yes", "cites": [{"artifact": "EV-009"}, {"description": "a <b>cited</b> record", "location": "docs/x.md"}],
+k2["evidence"] = [{"type": "command-output", "stdout": "SKIP"},
+                  {"type": "attestation", "answer": "yes", "attester_kind": "human", "scope_note": "only <half> of it", "cites": [{"artifact": "EV-009"}, {"description": "a <b>cited</b> record", "location": "docs/x.md"}],
                    "artifacts": [{"artifact": "EV-009", "kind": "screenshot", "shows": "the settings <page>", "expires": "2027-01-01", "state": "changed"}]}]
 p2 = b.page(r2)
 c2 = {k["id"]: k for k in r2["checks"]}
@@ -978,7 +979,7 @@ for c in r2["controls"]:
     lost += [f"{c['id']}/{k}" for k in c.get("checks", []) if c2.get(k, {}).get("status") == "pass" and f'<span class="rid">{k}</span>' not in rests]
 if lost:
     print("  FAIL passing checks that do not say what they rest on: " + ", ".join(lost[:8])); sys.exit(1)
-for want in ("Evidence EV-009:", html.escape("the settings <page>"), html.escape("a <b>cited</b> record"), "changed since it was added", "Answered by a person: yes."):
+for want in ("Evidence EV-009:", html.escape("the settings <page>"), html.escape("a <b>cited</b> record"), "changed since it was added", "Answered: yes.", html.escape("only <half> of it"), "A script tried this first"):
     if want not in p2:
         print(f"  FAIL a passing check's evidence is not shown: {want}"); sys.exit(1)
 print("  ok   every passing check says what it rests on, and shows each piece of evidence its answer cites and whether it still matches")
