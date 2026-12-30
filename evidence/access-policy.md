@@ -8,6 +8,10 @@ Approved 2026-12-30 by the Maintainer · Reviewed every 12 months (policy for th
   which the build agent works from, through the Claude GitHub App; and the folder-limited deploy account.
 - **Least privilege:** owner rights only where needed; the agents push branches and GitHub refuses their merges to `main`;
   the deploy account reaches only the site's folder.
+- **Before access is given,** the maintainer approves it, and the approval is recorded in the access review.
+- **When someone leaves, or no longer needs access,** it is removed the same day: accounts and
+  credentials are revoked, anything of the Foundation's is returned, and they are reminded in writing
+  of what they must still keep confidential. The same applies to an agent's account.
 - **Reviews:** access is reviewed yearly and whenever someone joins or leaves, and recorded.
 - **Sessions:** devices lock within 15 minutes; administrative sign-ins are the providers'.
 

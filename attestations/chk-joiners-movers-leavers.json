@@ -5,19 +5,25 @@
   "attester_kind": "human",
   "attester_shown_as": "role",
   "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-  "attested_on": "2026-12-25",
+  "attested_on": "2026-12-30",
   "evidence": [
     {
-      "description": "The maintainer's statement on 2026-12-25: nobody else is involved in the system. No person has joined, moved or left, so there has been no access to authorize for anyone else, change, or remove.",
-      "location": "The maintainer's answer, recorded in the Foundation's working notes",
-      "collected_on": "2026-12-25"
+      "description": "The rule: the maintainer approves access before it is given, and it is removed the same day when someone leaves or no longer needs it.",
+      "location": "evidence/access-policy.md",
+      "collected_on": "2026-12-30"
     },
     {
-      "description": "The latest access review, which found one member, the maintainer (the owner), and one installed GitHub App, Claude, which the maintainer authorized himself.",
-      "location": "attestations/chk-access-review-recorded.json; github.com/orgs/baseline-foundation/people",
-      "collected_on": "2026-12-13"
+      "description": "The one recent change: the build agent's GitHub account, approved by the maintainer before it was given write access, and listed in the access review of 2026-12-30.",
+      "location": "evidence/change-control.md",
+      "collected_on": "2026-12-30"
     }
   ],
-  "scope_note": "This yes holds because the Foundation is one person. No time for removing a leaver's access is written down, because there has never been anyone to remove. If anyone else is ever given access, this answer no longer stands: their access must be authorized before it is granted, a removal time set, and the check answered again.",
-  "expires": "2027-06-30"
+  "scope_note": "No other person has ever had access, and nobody has left, so the same-day removal has not been used yet.",
+  "expires": "2027-06-30",
+  "supersedes": {
+    "attested_on": "2026-12-25",
+    "answer": "yes",
+    "kept_at": "attestations/superseded/chk-joiners-movers-leavers.2026-12-25.json",
+    "reason": "The build agent's account was added, and the time for removing access is now set: the same day."
+  }
 }
