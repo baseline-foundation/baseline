@@ -16,7 +16,7 @@ someone joins or leaves. A privilege no longer needed is removed the same day.
 ## Ordinary work is done without it
 
 The specification, code and site are written from `ao-build-agent`, an account with no administrative
-rights. It cannot change settings, read secrets, or merge to `main`: GitHub refuses, and refused in a
+rights. It cannot change settings, read the deploy's secrets, or merge to `main`: GitHub refuses, and refused in a
 test on 2026-12-30 (`evidence/merge-refusal-test-2026-12-30.md`). The maintainer's account is used to
 approve, merge and administer, not to write changes.
 
