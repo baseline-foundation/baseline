@@ -55,8 +55,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-30T23:15:08Z",
-     "endTimeUtc": "2026-12-30T23:15:10Z"
+     "startTimeUtc": "2026-12-30T23:17:54Z",
+     "endTimeUtc": "2026-12-30T23:17:57Z"
     }
    ],
    "results": [
@@ -2312,29 +2312,7 @@
       }
      ],
      "partialFingerprints": {
-      "baselineLineText/v1": "c1b71bf39d23153aad0ebd09382e3d94"
-     }
-    },
-    {
-     "ruleId": "B103",
-     "level": "warning",
-     "message": {
-      "text": "Chmod setting a permissive mask 0o755 on file (aws). (severity medium, confidence high)"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "tools/selftest_aws.py"
-        },
-        "region": {
-         "startLine": 284
-        }
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "baselineLineText/v1": "709833de3c80e29b0424769b29ad91e1"
+      "baselineLineText/v1": "74fc23bca2bde27239d7fdde719bd344"
      }
     },
     {
@@ -8163,8 +8141,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-30T23:15:10Z",
-     "endTimeUtc": "2026-12-30T23:15:12Z"
+     "startTimeUtc": "2026-12-30T23:17:57Z",
+     "endTimeUtc": "2026-12-30T23:17:59Z"
     }
    ],
    "results": [

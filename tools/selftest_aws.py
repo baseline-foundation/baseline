@@ -129,7 +129,7 @@ def sg(*rules):
 def record(**over):
     s = {"network.admin_not_public": True, "network.deny_by_default": True, "auth.replay_resistant": True,
          "logs.retention_days": 365, "ids.inactive_disabled_days": 90, "ids.password_min_length": 12,
-         "ids.single_factor_password_min_length": 0}
+         "ids.single_factor_password_min_length": 0}  # nosec B105 - a setting's name, not a password
     s.update({k.replace("__", "."): v for k, v in over.items()})
     return {"settings": {k: {"value": v} for k, v in s.items()}}
 
@@ -281,7 +281,7 @@ def run():
         os.makedirs(os.path.join(d, "bin"))
         aws = os.path.join(d, "bin", "aws")
         open(aws, "w").write('#!/bin/sh\necho "An error occurred ($AWS_FAKE) when calling the X operation: no" >&2\nexit 254\n')
-        os.chmod(aws, 0o755)
+        os.chmod(aws, 0o700)
         old = os.environ["PATH"]
         os.environ["PATH"] = os.path.join(d, "bin") + os.pathsep + old
         try:
