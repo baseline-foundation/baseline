@@ -12,5 +12,5 @@ Approved 2026-12-28 by the Maintainer · Reviewed every 12 months (BL-AU-01)
 
 **Additional content the Foundation requires:** the person or named agent behind every privileged
 action. The Foundation has no shared accounts: every account belongs to one person, and the agents
-act through their own identities (the Claude GitHub App, the deploy job), so every record names who
+act through their own identities (`ao-build-agent` on GitHub for the build agent, and the deploy job), so every record names who
 acted.

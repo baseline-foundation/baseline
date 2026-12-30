@@ -1,6 +1,6 @@
 # Configuration management plan — the Baseline Foundation's system
 
-Approved 2026-12-28 by the Maintainer · Reviewed every 12 months (BL-CM-01)
+Approved 2026-12-30 by the Maintainer · Reviewed every 12 months (BL-CM-01)
 
 **Roles.** The maintainer approves every change, by merging it. The AI agents may propose changes on
 branches (AI-USE.md). No one else can change the system.
@@ -12,8 +12,9 @@ organisation settings, the hosting account, DNS) are recorded in `evidence/secur
 once that record exists, and attested.
 
 **Through the life cycle.** A change is made on a branch, checked by the self-test and the validator
-on its pull request, reviewed, and merged to `main` by the maintainer. `main` is protected: a pull
-request and passing checks are required, and force pushes are refused. The deploy publishes only
+on its pull request, approved by the maintainer there, and merged to `main` by the maintainer
+(`evidence/change-control.md`). `main` is protected: a pull request, the maintainer's approval and
+passing checks are required, and force pushes are refused. The deploy publishes only
 `main`, and verifies the published files against it.
 
 **The baseline is kept current automatically.** The repository at `main` is the baseline

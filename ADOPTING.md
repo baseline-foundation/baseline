@@ -389,8 +389,12 @@ evidence locker and cite it from the attestation, so the answer is tied to that 
 
 ```
 python3 baseline/tools/evidence_add.py org-2fa.png --check chk-mfa-enforced \
-    --shows "The organization requires two-factor sign-in for every member" --expires-days 90
+    --shows "The organization requires two-factor sign-in for every member" --expires-days 90 --added-by human
 ```
+
+Whoever runs the tool says which they are: `--added-by human`, or `--added-by agent --by NAME` for an AI agent, named
+as your AI inventory lists it. It is never assumed. Up to 0.34.0 the tool wrote "human" whoever ran it, so check the
+`added_by` of anything an agent added with an earlier release.
 
 The tool copies the file to `evidence/artifacts/`, removes hidden metadata from PNG and JPEG pictures (where and on
 what device they were taken), refuses text that holds a credential, and lists the piece in

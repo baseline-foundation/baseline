@@ -1,0 +1,21 @@
+{
+  "check": "chk-pki-authentication",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-30",
+  "evidence": [
+    {
+      "artifact": "EV-004"
+    },
+    {
+      "description": "GitHub's description of passkeys: a key pair whose private half stays with an authenticator the owner controls.",
+      "location": "https://docs.github.com/en/authentication/authenticating-with-a-passkey/about-passkeys",
+      "collected_on": "2026-12-30"
+    }
+  ],
+  "scope_note": "The build account signs in with a passkey. It belongs to that one account and can be removed there. No certificates are used to sign in, so checking a certificate's path and status does not apply.",
+  "expires": "2027-06-30",
+  "attester_kind": "human"
+}

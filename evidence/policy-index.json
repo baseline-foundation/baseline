@@ -1,13 +1,14 @@
 {
   "$comment": "The Baseline Foundation's policy index (BL-PL-02), read by chk-policy-coverage. One entry per SP 800-53 control family: the committed documents that are its policy and procedures, when the maintainer approved them, or why the family does not apply. A family missing here has no policy yet; the check lists it, and the finding is the list of policies still to write.",
-  "reviewed_at": "2026-12-28T16:32:00Z",
+  "reviewed_at": "2026-12-30T16:40:00Z",
   "review_months": 12,
   "families": {
     "AC": {
       "documents": [
-        "evidence/access-policy.md"
+        "evidence/access-policy.md",
+        "evidence/duties-separated.md"
       ],
-      "approved_on": "2026-12-28",
+      "approved_on": "2026-12-30",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"
@@ -45,9 +46,10 @@
     },
     "CM": {
       "documents": [
-        "evidence/configuration-plan.md"
+        "evidence/configuration-plan.md",
+        "evidence/change-control.md"
       ],
-      "approved_on": "2026-12-28",
+      "approved_on": "2026-12-30",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"
@@ -67,7 +69,7 @@
       "documents": [
         "evidence/access-policy.md"
       ],
-      "approved_on": "2026-12-28",
+      "approved_on": "2026-12-30",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"
@@ -144,7 +146,7 @@
         "AI-USE.md",
         "evidence/security-architecture.md"
       ],
-      "approved_on": "2026-12-28",
+      "approved_on": "2026-12-30",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"
@@ -165,7 +167,7 @@
       "documents": [
         "evidence/access-policy.md"
       ],
-      "approved_on": "2026-12-28",
+      "approved_on": "2026-12-30",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"

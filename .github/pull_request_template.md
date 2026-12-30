@@ -10,3 +10,12 @@
 - [ ] Version strings agree (`VERSION`, `catalog/crosswalk.json`, `index.html` footer,
       `.well-known/baseline.json`) if this is a release
 - [ ] `CHANGELOG.md` updated
+
+## Effect on security and personal information
+
+<!-- Which controls does this touch? Does it change who can do what, what is published, or what
+personal information is held? Write "None" if so; do not leave it empty (evidence/change-control.md). -->
+
+## What to look at closely
+
+<!-- Always name changes to workflows, tests or checks. -->

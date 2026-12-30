@@ -1,13 +1,17 @@
 # Access, identity and system integrity — the Baseline Foundation's system
 
-Approved 2026-12-28 by the Maintainer · Reviewed every 12 months (policy for the AC, IA and SI families)
+Approved 2026-12-30 by the Maintainer · Reviewed every 12 months (policy for the AC, IA and SI families)
 
 ## Accounts and access (AC)
 
-- **Accounts:** one per person; no shared accounts. Today: the maintainer, the Claude GitHub App
-  for the agents, and the folder-limited deploy account.
-- **Least privilege:** owner rights only where needed; the agents push branches and cannot merge;
+- **Accounts:** one per person; no shared accounts. Today: the maintainer; `ao-build-agent`,
+  which the build agent works from, through the Claude GitHub App; and the folder-limited deploy account.
+- **Least privilege:** owner rights only where needed; the agents push branches and GitHub refuses their merges to `main`;
   the deploy account reaches only the site's folder.
+- **Before access is given,** the maintainer approves it, and the approval is recorded in the access review.
+- **When someone leaves, or no longer needs access,** it is removed the same day: accounts and
+  credentials are revoked, anything of the Foundation's is returned, and they are reminded in writing
+  of what they must still keep confidential. The same applies to an agent's account.
 - **Reviews:** access is reviewed yearly and whenever someone joins or leaves, and recorded.
 - **Sessions:** devices lock within 15 minutes; administrative sign-ins are the providers'.
 
@@ -21,8 +25,8 @@ Approved 2026-12-28 by the Maintainer · Reviewed every 12 months (policy for th
   seven days, GitHub logs every account and permission change, and there are no temporary or
   emergency accounts. An account not used for 90 days is reviewed and removed, and an account that poses
   significant risk is disabled at once.
-- **Sign-in:** two-factor sign-in on every account that can change the system (finding F-001 until it
-  is done); passwords in a password manager, never shared.
+- **Sign-in:** two-factor sign-in on every account that can change the system,
+  required by GitHub for everyone in the organization; passwords in a password manager, never shared.
 
 ## System integrity (SI)
 

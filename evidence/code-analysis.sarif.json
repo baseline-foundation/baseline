@@ -55,8 +55,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-30T13:26:30Z",
-     "endTimeUtc": "2026-12-30T13:26:33Z"
+     "startTimeUtc": "2026-12-30T17:23:38Z",
+     "endTimeUtc": "2026-12-30T17:23:40Z"
     }
    ],
    "results": [
@@ -1958,7 +1958,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1167
+         "startLine": 1247
         }
        }
       }
@@ -1987,7 +1987,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1167
+         "startLine": 1247
         }
        }
       }
@@ -2016,7 +2016,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1169
+         "startLine": 1249
         }
        }
       }
@@ -2045,7 +2045,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1169
+         "startLine": 1249
         }
        }
       }
@@ -2074,7 +2074,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1170
+         "startLine": 1250
         }
        }
       }
@@ -2103,7 +2103,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1170
+         "startLine": 1250
         }
        }
       }
@@ -2132,7 +2132,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1174
+         "startLine": 1254
         }
        }
       }
@@ -5670,7 +5670,7 @@
          "uri": "tools/selftest_locker.py"
         },
         "region": {
-         "startLine": 17
+         "startLine": 19
         }
        }
       }
@@ -5699,7 +5699,7 @@
          "uri": "tools/selftest_locker.py"
         },
         "region": {
-         "startLine": 68
+         "startLine": 70
         }
        }
       }
@@ -5728,7 +5728,7 @@
          "uri": "tools/selftest_locker.py"
         },
         "region": {
-         "startLine": 68
+         "startLine": 70
         }
        }
       }
@@ -7829,8 +7829,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-30T13:26:33Z",
-     "endTimeUtc": "2026-12-30T13:26:35Z"
+     "startTimeUtc": "2026-12-30T17:23:41Z",
+     "endTimeUtc": "2026-12-30T17:23:42Z"
     }
    ],
    "results": [

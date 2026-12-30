@@ -723,9 +723,10 @@ def soc2_rows(artifact: dict) -> list[dict]:
                     raise ValueError(f"{cid}: lists {chk}, which the record's checks do not hold")
                 if k.get("status") not in CHECK_RESULT:
                     raise ValueError(f"{chk}: the record has a check status this tool does not know: {k.get('status')!r}")
-                failed = failed or k["status"] == "fail"
+                failed = failed or (k["status"] == "fail" and dc.get("status") != "not-applicable")  # a scoped-out control's test decides nothing
                 how = "script" if k.get("kind") == "deterministic" else "a person's attested answer"
-                row["tests"].append(f"{chk} ({how}, {k.get('method', '')}): {CHECK_RESULT[k['status']]}")
+                row["tests"].append(f"{chk} ({how}, {k.get('method', '')}): {CHECK_RESULT[k['status']]}"
+                                    + (" (its control is scoped out)" if dc.get("status") == "not-applicable" else ""))
         if state == "checked":
             w = worst([c.get("status", "") for c in d.get("controls", [])])
             if w == "satisfied" and (failed or row["exceptions"]):
@@ -918,9 +919,10 @@ def hipaa_rows(artifact: dict) -> list[dict]:
                     raise ValueError(f"{cid}: lists {chk}, which the record's checks do not hold")
                 if k.get("status") not in CHECK_RESULT:
                     raise ValueError(f"{chk}: the record has a check status this tool does not know: {k.get('status')!r}")
-                failed = failed or k["status"] == "fail"
+                failed = failed or (k["status"] == "fail" and dc.get("status") != "not-applicable")  # a scoped-out control's test decides nothing
                 how = "script" if k.get("kind") == "deterministic" else "a person's attested answer"
-                row["tests"].append(f"{chk} ({how}, {k.get('method', '')}): {CHECK_RESULT[k['status']]}")
+                row["tests"].append(f"{chk} ({how}, {k.get('method', '')}): {CHECK_RESULT[k['status']]}"
+                                    + (" (its control is scoped out)" if dc.get("status") == "not-applicable" else ""))
         if state == "checked":
             w = worst([c.get("status", "") for c in d.get("controls", [])])
             if w == "satisfied" and (failed or row["findings"]):
@@ -1135,9 +1137,10 @@ def nist_rows(artifact: dict, std: str) -> list[dict]:
                     raise ValueError(f"{cid}: lists {chk}, which the record's checks do not hold")
                 if k.get("status") not in CHECK_RESULT:
                     raise ValueError(f"{chk}: the record has a check status this tool does not know: {k.get('status')!r}")
-                failed = failed or k["status"] == "fail"
+                failed = failed or (k["status"] == "fail" and dc.get("status") != "not-applicable")  # a scoped-out control's test decides nothing
                 how = "script" if k.get("kind") == "deterministic" else "a person's attested answer"
-                row["tests"].append(f"{chk} ({how}, {k.get('method', '')}): {CHECK_RESULT[k['status']]}")
+                row["tests"].append(f"{chk} ({how}, {k.get('method', '')}): {CHECK_RESULT[k['status']]}"
+                                    + (" (its control is scoped out)" if dc.get("status") == "not-applicable" else ""))
         known = [x for x in stated if x in STATED]
         status_stated = (STATED[min(known, key=STATED_ORDER.index)] + ("" if len(known) == len(stated) else
                          "; some controls state none") if known else ("Not stated" if stated else ""))

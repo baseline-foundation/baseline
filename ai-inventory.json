@@ -9,7 +9,7 @@
    "owner": "maintainer",
    "data": "the public repository and drafts the maintainer shares; no production data and no credentials",
    "autonomy": "acts on working branches; every change reaches main only by the maintainer's merge",
-   "access": "the GitHub access the maintainer grants, as AI-USE.md section 1 describes",
+   "access": "its own GitHub account, ao-build-agent, with write access and no administrative rights; GitHub refuses its merges to main (AI-USE.md section 1)",
    "tooling": {
     "models": [
      "Claude by Anthropic, the current model offered in Claude Code and claude.ai"
