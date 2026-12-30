@@ -23,6 +23,75 @@
         "iDOT"
       ],
       "held_privately": "the maintainer's private project notes, disclosed to an assessor on request"
+    },
+    {
+      "id": "EV-002",
+      "kind": "screenshot",
+      "shows": "The organization's settings on GitHub, saved by the maintainer on 2026-12-30: two-factor sign-in is required for everyone, and only secure methods are allowed (authenticator apps, passkeys, security keys and the GitHub mobile app)",
+      "checks": [
+        "chk-mfa-enforced",
+        "chk-replay-resistant-authentication"
+      ],
+      "added_on": "2026-12-30",
+      "expires": "2027-06-30",
+      "added_by": {
+        "kind": "agent",
+        "role": "development-agent"
+      },
+      "sha256": "8bd678c5b0f5f3c32fb79d186d198736bb83a67eefe5466b670646939dffcff5",
+      "original_name": "org-requires-2fa.png",
+      "metadata_removed": [
+        "eXIf",
+        "iTXt",
+        "iDOT"
+      ],
+      "held_privately": "the maintainer's private project notes, disclosed to an assessor on request"
+    },
+    {
+      "id": "EV-003",
+      "kind": "screenshot",
+      "shows": "The build agent's GitHub account on 2026-12-30: an authenticator app is set up for two-factor sign-in",
+      "checks": [
+        "chk-mfa-enforced",
+        "chk-replay-resistant-authentication"
+      ],
+      "added_on": "2026-12-30",
+      "expires": "2027-06-30",
+      "added_by": {
+        "kind": "agent",
+        "role": "development-agent"
+      },
+      "sha256": "81f27e5b8357a714f32fb1c571a9c1f27e9c54632430fedb9b060e8ff0b22f2e",
+      "original_name": "build-agent-2fa-methods.png",
+      "metadata_removed": [
+        "eXIf",
+        "iTXt",
+        "iDOT"
+      ],
+      "held_privately": "the maintainer's private project notes, disclosed to an assessor on request"
+    },
+    {
+      "id": "EV-004",
+      "kind": "screenshot",
+      "shows": "The build agent's GitHub account on 2026-12-30: one passkey is set up",
+      "checks": [
+        "chk-mfa-enforced",
+        "chk-replay-resistant-authentication"
+      ],
+      "added_on": "2026-12-30",
+      "expires": "2027-06-30",
+      "added_by": {
+        "kind": "agent",
+        "role": "development-agent"
+      },
+      "sha256": "f3198bdd90f229d6d7e3df0b81c05eafc3c2098469a5465fed86ba8535e7e6b1",
+      "original_name": "build-agent-sign-in.png",
+      "metadata_removed": [
+        "eXIf",
+        "iTXt",
+        "iDOT"
+      ],
+      "held_privately": "the maintainer's private project notes, disclosed to an assessor on request"
     }
   ]
 }
