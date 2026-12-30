@@ -36,11 +36,15 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 tools/heartbeats.py --out evidence/control-heartbeats.json
 
-      - name: Every control is on time
+      - name: Every control is on time, and every account is an approved one
         id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           rc=0
           BASELINE_HOME="$PWD" bash tools/checks/control_heartbeats.sh > "$RUNNER_TEMP/watch.txt" || rc=$?
+          # BL-AC-01: every account that changes the repository is an approved one, and none is unused.
+          python3 tools/account_watch.py >> "$RUNNER_TEMP/watch.txt" || rc=1
           cat "$RUNNER_TEMP/watch.txt"
           { echo "report<<END_OF_REPORT"; head -c 4000 "$RUNNER_TEMP/watch.txt"; echo; echo "END_OF_REPORT"; } >> "$GITHUB_OUTPUT"
           exit "$rc"
@@ -63,11 +67,11 @@ jobs:
           GH_REPO: ${{ github.repository }}
           REPORT: ${{ needs.watch.outputs.report }}
         run: |
-          title="An automated control has stopped running"
+          title="The daily watch found a problem"
           body="The heartbeat watch failed: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
 
           ${REPORT:-The watch could not read the run history; see the run log.}
 
-          Re-enable or repair the control named above, then close this issue."
+          Repair the control named above, or remove or approve the account it describes, then close this issue."
           existing=$(gh issue list --search "$title in:title" --state open --json number -q '.[0].number')
           if [ -n "$existing" ]; then gh issue comment "$existing" --body "$body"; else gh issue create --title "$title" --body "$body"; fi

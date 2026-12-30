@@ -913,7 +913,7 @@ page = open(os.environ["DASH"], encoding="utf-8").read()
 outside = re.sub(r"<template\b.*?</template>", "", page, flags=re.S)
 inside = "".join(re.findall(r"<template\b.*?</template>", page, flags=re.S))
 bad = 0
-if re.search(r"https?://|<link |src=", outside):
+if re.search(r"""(?:href|action|src|srcset|data|poster)\s*=\s*["']?\s*(?:https?:)?//|<link |src=|url\(|@import|fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|import\(""", outside):
     print("  FAIL the dashboard page loads or links something from elsewhere"); bad = 1
 else:
     print("  ok   the dashboard page loads nothing from anywhere")
@@ -984,6 +984,12 @@ for want in ("Evidence EV-009:", html.escape("the settings <page>"), html.escape
 print("  ok   every passing check says what it rests on, and shows each piece of evidence its answer cites and whether it still matches")
 PY
 rm -rf "$dash_tmp"
+
+step "32. the account watch notices an account nobody approved, a merge by the build account, and an unused account (BL-AC-01)"
+python3 tools/selftest_accounts.py || fail=1
+
+step "33. the advisory watch finds what touches the Foundation in CISA's catalog, and never passes on one it could not read (BL-SI-01)"
+python3 tools/selftest_advisories.py || fail=1
 
 step "31. the evidence locker holds an answer to the exact pieces it cites (Protocol 3.12)"
 if out=$(python3 tools/selftest_locker.py 2>&1); then echo "  $out"; else while IFS= read -r line; do echo "  $line"; done <<<"$out"; echo "  FAIL gate 31"; fail=1; fi

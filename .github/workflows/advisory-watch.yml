@@ -1,0 +1,62 @@
+name: advisory watch
+
+# BL-SI-01. Once a week, read CISA's catalog of weaknesses being used in attacks, for the components the
+# Foundation uses (tools/advisory_watch.py). One that touches us, or a catalog that cannot be read, fails
+# the run and opens an issue for the maintainer (evidence/advisories.md).
+on:
+  schedule:
+    - cron: '11 8 * * 3'   # 08:11 UTC every Wednesday
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash
+    outputs:
+      report: ${{ steps.check.outputs.report }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Nothing being used in attacks touches what we use
+        id: check
+        run: |
+          rc=0
+          python3 tools/advisory_watch.py > "$RUNNER_TEMP/watch.txt" || rc=$?
+          cat "$RUNNER_TEMP/watch.txt"
+          { echo "report<<END_OF_REPORT"; head -c 4000 "$RUNNER_TEMP/watch.txt"; echo; echo "END_OF_REPORT"; } >> "$GITHUB_OUTPUT"
+          exit "$rc"
+
+  # A separate job holds the only token that can write issues, so the step that reads
+  # the catalog never has it.
+  alert:
+    needs: watch
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Open or update an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REPORT: ${{ needs.watch.outputs.report }}
+        run: |
+          title="A weakness being used in attacks may touch us"
+          body="The advisory watch failed: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+
+          ${REPORT:-The watch could not run; see the run log.}
+
+          Follow evidence/advisories.md: decide whether it touches us, act, and record it. Then close this issue."
+          existing=$(gh issue list --search "$title in:title" --state open --json number -q '.[0].number')
+          if [ -n "$existing" ]; then gh issue comment "$existing" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
