@@ -46,6 +46,7 @@ jobs:
             rm -rf "$RUNNER_TEMP/at"
             git worktree prune
             git worktree add --quiet --detach "$RUNNER_TEMP/at" "$(cat "$RUNNER_TEMP/site.commit")"
+            echo "built=yes" >> "$GITHUB_OUTPUT"
           }
           published
           if python3 "$RUNNER_TEMP/at/tools/verify-deployment.py" "$RUNNER_TEMP/site"; then exit 0; fi
@@ -75,7 +76,7 @@ jobs:
 
       - name: Security headers are sent
         id: headers
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.content.outputs.built == 'yes' }}
         # With the pages of the release that is published, for the same reason as above.
         run: python3 "$RUNNER_TEMP/at/tools/csp.py" --live https://thebaselinefoundation.org/
 
@@ -85,7 +86,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          title="The live site does not match main"
+          title="The live site does not match what was published"
           body="The daily live site check failed: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
 
           Something on the published site differs from what was last published. Find out what changed on the host before redeploying over it. Close this issue when the check passes again."

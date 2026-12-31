@@ -65,8 +65,9 @@ An unexpected change to software or published files is always treated as a possi
 4. **Remove the cause,** and look for the same thing elsewhere.
 5. **Recover** with the steps in the contingency plan and DEPLOY.md. Publishing again puts our files back, but does not remove
    a file someone added: delete those in the hosting panel. Then run the live site check and the host file check by
-   hand: together they show that every file is ours, that nothing was added (a file the hosting
-   panel itself makes, such as `error_log`, is named and must be read by hand), and that `.htaccess` is ours. Look for new
+   hand. Together they show that every file is ours, that nothing was added, and that `.htaccess` is ours. Two things they
+   leave to a person: a file the hosting panel makes, such as `error_log`, is named and must be read; and a file whose name
+   holds a control character may be missing from every list, so look through the panel's file manager too. Look for new
    accounts and logins as well.
 6. **Tell people,** as SECURITY.md says. Visitors who may have been harmed are told within 24 hours, before every answer is
    known: what happened, that we are looking into it, and that we will post what we learn.

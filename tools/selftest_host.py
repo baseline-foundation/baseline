@@ -152,11 +152,24 @@ def run():
         clean = listing(host)
         entry = "-rw-r--r--   1 u u 5 Jan 01 10:00 "
         for rel in ("index.html\nindex.html", "index.html\nVERSION", "a/b.json\nb.json", "index.html\n" + entry + "index.html",
-                    "x\n" + h.MARK.strip(), "index.html\n" + h.MARK.replace("/", "")):
+                    "error_log\ntotal 3", "x\n" + h.MARK.strip(), "index.html\n" + h.MARK.replace("/", "")):
             write(host, rel, b"bad")
             expect(f"hidden from the first list, {rel!r}", bool(judge(*at, text=clean)[0]), True)
             os.remove(os.path.join(host, rel))
+        # A folder that looks like the "." and ".." of every listing. Both lists agree, so only the count shows it.
+        for name in (".\ntotal 3", "..\ntotal 3", ".\ndrwxr-xr-x   2 u u 5 Jan 01 10:00 .."):
+            for where in ("", "a/"):
+                os.makedirs(os.path.join(host, where, name))
+                write(host, os.path.join(where, name, "evil.html"), b"bad")
+                seen = raw(host)
+                seen = "".join(h.MARK + x for x in seen.split(h.MARK)[1:] if x.split("\n")[0] in ("", "a/"))
+                expect(f"a folder named {name!r} in {where!r}", bool(judge(*at, text=clean, server=seen)[0]), True)
+                bare = "\n".join(x for x in raw(host).replace(name, "NAME").split("\n") if not x.endswith((" .\r", " ..\r")))
+                bare = "".join(h.MARK + x for x in bare.replace("NAME", name).split(h.MARK)[1:] if x.split("\n")[0] in ("", "a/"))
+                expect(f"the same, on a server that prints no dots, {name!r}", bool(judge(*at, text=clean, server=bare)[0]), True)
+                shutil.rmtree(os.path.join(host, where, name))
         write(host, "old/page.html", b"old one")
+        expect("a listing that starts with a total", h.folders(h.MARK + "\ntotal 8\n" + entry + "x\n")[1], 0)
         expect("lines that are not plain names are counted", h.listed("./\n./a\n./a\nb\n./c\u2028d\n")[1], 3)
         expect("an old folder, both lists", judge(*at)[0], [])
         expect("a folder with no listing of its own", bool(judge(*at, server=raw(host).split(h.MARK + "old/")[0])[0]), True)

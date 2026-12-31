@@ -70,16 +70,21 @@ def folders(raw: str) -> tuple[dict[str, set[str]], int]:
     """({folder: what the server says is in it}, how many lines are not one plain entry).
 
     A name may hold a line break, to look like two harmless files. In the server's own listing the second half is then a
-    line with no permissions and date, or a name that comes twice. lftp's `find` merges such lines, so it is not enough."""
-    out, odd, here = {}, 0, None
+    line with no permissions and date, or a name that comes twice. lftp's `find` merges such lines, so it is not enough.
+
+    One limit: some servers leave a name with a control character out of every listing. No check over FTP can see that file;
+    the hosting panel's file manager can (evidence/incident-plan.md, step 5)."""
+    out, odd, here, first, dots = {}, 0, None, False, {}
     for line in (raw[:-1] if raw.endswith("\n") else raw).split("\n"):
         line = line[:-1] if line.endswith("\r") else line
         if line.startswith(MARK):
             here = line[len(MARK):]
             odd += here in out
-            out[here] = set()
+            out[here], dots[here], first = set(), [], True
             continue
-        if re.fullmatch(r"total \d+", line):
+        top, first = first, False
+        # Only as the first line: "total 3" can be the second half of a name.
+        if top and re.fullmatch(r"total \d+", line):
             continue
         m = ENTRY.fullmatch(line)
         if not m or here is None or not line.isprintable() or m[1] == "l":
@@ -87,9 +92,13 @@ def folders(raw: str) -> tuple[dict[str, set[str]], int]:
             continue
         name = m[2] + ("/" if m[1] == "d" else "")
         if name in ("./", "../"):
+            dots[here].append(name)
             continue
         odd += here + name in out[here]
         out[here].add(here + name)
+    # "." and ".." come once in each folder, or in none: a folder named to look like them would hide what is in it.
+    kinds = [sorted(d) for d in dots.values()]
+    odd += sum(d not in ([], ["../", "./"]) for d in kinds) or int([] in kinds and ["../", "./"] in kinds)
     return out, odd
 
 
