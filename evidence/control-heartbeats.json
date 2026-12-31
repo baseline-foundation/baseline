@@ -1,6 +1,6 @@
 {
   "$comment": "Written by tools/heartbeats.py from GitHub's run history; not edited by hand. Read by chk-control-heartbeats (BL-CA-01).",
-  "generated_at": "2026-12-31T13:53:11Z",
+  "generated_at": "2026-12-31T15:28:58Z",
   "repository": "baseline-foundation/baseline",
   "jobs": [
     {
@@ -21,8 +21,8 @@
       "name": "live site matches main byte for byte (daily)",
       "interval_days": 1,
       "source": ".github/workflows/site-check.yml",
-      "last_success": "2026-12-30T17:39:53Z",
-      "run": "https://github.com/baseline-foundation/baseline/actions/runs/52798664108"
+      "last_success": "2026-12-31T14:27:20Z",
+      "run": "https://github.com/baseline-foundation/baseline/actions/runs/52981311975"
     },
     {
       "name": "heartbeat watch (daily)",
