@@ -9,7 +9,9 @@ Approved 2026-12-31 by the Maintainer · Reviewed every 12 months (BL-MP-01)
 | Published site and releases | permanently | adopters cite specific releases | GitHub Releases; the off-GitHub backup |
 | Vulnerability reports | private until the fix is published; then the advisory is published and kept | people who relied on the affected version need it | private GitHub advisories or the mailbox until then |
 | Vulnerability reporters' contact details | until one year after their report is closed | needed only to handle the report | private GitHub advisories or the mailbox; never committed |
-| Provider logs (GitHub audit log, Actions logs, host logs) | as long as each provider keeps them | the providers set them | held read-only by the providers |
+| The website's access logs, which hold visitors' addresses | one year | to look back after an incident, and to count visits | in the hosting account, readable only with its sign-in; the host deletes them after a year |
+| Daily visit counts | permanently | they name nobody | in the hosting account |
+| Provider logs (GitHub audit log, Actions logs, the host's other logs) | as long as each provider keeps them | the providers set them | held read-only by the providers |
 
 ## Deletion
 

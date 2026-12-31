@@ -142,7 +142,7 @@
     },
     "env.tools_kept_out": {
       "value": true,
-      "where": "The bundle script leaves the tools folder out of what is published. The hosting panel's own terminal and file manager can be reached only by the maintainer, and are needed for the certificate and for restoring",
+      "where": "The bundle script leaves the tools folder out of what is published. The hosting panel's own terminal and file manager can be reached only with the maintainer's sign-in, and are needed for the certificate, for restoring and for the daily traffic report",
       "checked_on": "2026-12-30",
       "checked_by": {
         "kind": "human",

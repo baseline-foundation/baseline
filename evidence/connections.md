@@ -33,6 +33,7 @@ side is compromised.
 | The workflows | PyPI, Ubuntu's archive and NIST's published files | to install tools (packages from PyPI pinned by hash, Ubuntu's signed by Ubuntu) and check the OSCAL output |
 | The workflows | CISA, the standards bodies' pages, and the live site | the advisory watch, the monthly standards check, the live site check |
 | The hosting account | Let's Encrypt | to renew the certificate |
+| The hosting account | the maintainer's mailbox | once a day, how many visits the site had and where they came from: counts, never a visitor's address |
 
 None of them carries anything private. Connections from outside are in DEPLOY.md "External connections".
 
