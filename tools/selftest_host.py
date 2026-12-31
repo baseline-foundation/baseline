@@ -96,35 +96,43 @@ def run():
         expect("a file left from an older release, unchanged", (wrong, len(notes), "old/page.html" in notes[0] if notes else None), ([], 1, True))
         write(host, "old/page.html", b"old one, with a script")
         wrong, notes = judge(*at)
-        expect("an old file that was changed", (len(wrong), "not what we published" in wrong[0] if wrong else None), (1, True))
+        expect("an old file that was changed, and not named", (bool(wrong), "old/page" in " ".join(wrong)), (True, False))
         shutil.rmtree(os.path.join(host, "old"))
         for rel in ("secret-door.php", ".hidden", "a/secret-door.html", "newdir/x.html", ".well-known/acme-challenge/secret-door.php",
-                    ".well-known/acme-challenge/short", "line\nbreak.php", "index.html "):
+                    ".well-known/acme-challenge/short", "line\nbreak.php", "index.html ", "index.html\u2028index.html", "index.html\nindex.html",
+                    "index.html\r", "index.html\n./index.html", "cgi-bin/secret-door.cgi", "a/error_log"):
             write(host, rel, b"bad")
             wrong, _ = judge(*at)
-            expect(f"an added file, {rel!r}", len(wrong), 1)
+            expect(f"an added file, {rel!r}", bool(wrong), True)
             expect(f"{rel!r} is not named", any(w in " ".join(wrong) for w in ("secret-door", "hidden", "newdir", "break.php")), False)
             top = rel.split("/")[0]
             p = os.path.join(host, top if top not in ("a",) else rel)
             shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
         os.makedirs(os.path.join(host, "emptydir"))
-        expect("an added empty folder", len(judge(*at)[0]), 1)
+        expect("an added empty folder", bool(judge(*at)[0]), True)
         os.rmdir(os.path.join(host, "emptydir"))
-        write(host, ".well-known/acme-challenge/" + "aB3_-" * 9, b"token")
+        write(host, ".well-known/acme-challenge/" + "aB3_-" * 9, b"aB3_-" * 9 + b"." + b"k" * 43)
         wrong, _ = judge(*at)
-        expect("the certificate's own check, in a folder we did not publish", len(wrong), 1)
+        expect("the certificate's own check, in a folder we did not publish", bool(wrong), True)
         os.makedirs(os.path.join(bundle, ".well-known"))
         write(bundle, ".well-known/baseline.json", b"{}")
         write(host, ".well-known/baseline.json", b"{}")
         expect("the certificate's own check, in the usual place", judge(*at)[0], [])
-        for rel in (".well-known/acme-challenge/secret-door.php", ".well-known/acme-challenge/short", ".well-known/acme-challenge/x/" + "a" * 43):
+        for rel in (".well-known/acme-challenge/secret-door.php", ".well-known/acme-challenge/short", ".well-known/acme-challenge/x/" + "a" * 43,
+                    ".well-known/acme-challenge/" + "b" * 43):
             write(host, rel, b"bad")
-            expect(f"something else in the certificate's folder, {rel[27:]!r}", len(judge(*at)[0]), 1)
+            expect(f"something else in the certificate's folder, {rel[27:]!r}", bool(judge(*at)[0]), True)
             os.remove(os.path.join(host, rel))
         os.rmdir(os.path.join(host, ".well-known/acme-challenge/x"))
+        write(host, "error_log", b"x")
+        os.makedirs(os.path.join(host, "cgi-bin"))
+        wrong, notes = judge(*at)
+        expect("what the hosting panel makes", (wrong, "error_log" in " ".join(notes)), ([], True))
+        os.remove(os.path.join(host, "error_log"))
+        os.rmdir(os.path.join(host, "cgi-bin"))
         expect("a changed .htaccess", len(judge(*at, ht=b"rules\nRedirect / https://elsewhere.example/")[0]), 1)
         expect(".htaccess not fetched", len(judge(*at, ht=None)[0]), 1)
-        expect("an empty list", len(judge(*at, text="")[0]), 1)
+        expect("an empty list", bool(judge(*at, text="")[0]), True)
         cut = "\n".join(x for x in listing(host).splitlines() if not x.endswith("a/b.json"))
         expect("a list with one file missing", len(judge(*at, text=cut)[0]), 1)
         nohidden = "\n".join(x for x in listing(host).splitlines() if "/." not in x)
@@ -239,6 +247,38 @@ def last_published():
                 expect("it is the published page, not main's", open(os.path.join(out, "index.html")).read(), "one")
 
 
+def folder_addresses():
+    """The hourly check asks for "/" as visitors do, not only for /index.html."""
+    with tempfile.TemporaryDirectory() as d:
+        bundle, host = os.path.join(d, "b"), os.path.join(d, "h")
+        for rel in ("index.html", "a/index.html", "VERSION"):
+            write(bundle, rel, b"ours " + rel.encode())
+            write(host, rel, b"ours " + rel.encode())
+
+        class Swapped(Quiet):
+            swap = None
+
+            def do_GET(self):
+                if self.path.split("?")[0] == self.swap:
+                    self.send_response(200)
+                    self.send_header("Content-Length", "3")
+                    self.end_headers()
+                    self.wfile.write(b"bad")
+                    return
+                super().do_GET()
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Swapped, directory=host))
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            for swap, want in ((None, 0), ("/", 1), ("/a/", 1), ("/index.html", 1)):
+                Swapped.swap = swap
+                r = subprocess.run([sys.executable, os.path.join(HERE, "verify-deployment.py"), bundle, "--base", f"http://127.0.0.1:{srv.server_port}",
+                                    "--retries", "1", "--only", "index.html", "--only", "a/index.html"], capture_output=True, text=True)
+                expect(f"another page served at {swap}", r.returncode, want)
+        finally:
+            srv.shutdown()
+            srv.server_close()
+
+
 def caught(target, name, new):
     global problems
     keep, problems = problems, []
@@ -257,10 +297,13 @@ def caught(target, name, new):
 run()
 workflows()
 last_published()
+folder_addresses()
 if not problems:
     real = h.compare
-    for label, args in (("the certificate folder accepts anything", (h, "CHALLENGE", re.compile(r"\.well-known/acme-challenge/.+"))),
-                        ("an old name is enough", (h, "serves", lambda base, p: next(iter(h.history(h.HOME).get(p, {"x"})), "x"))),
+    for label, args in (("a certificate file is judged by its name", (h, "is_challenge", lambda p, ask: bool(h.CHALLENGE.fullmatch(p)))),
+                        ("odd lines are let through", (h, "listed", lambda t, f=h.listed: (f(t)[0], 0))),
+                        ("the certificate folder accepts anything", (h, "CHALLENGE", re.compile(r"\.well-known/acme-challenge/.+"))),
+                        ("an old name is enough", (h, "serves", lambda base, p: b"old one")),
                         ("hidden files not required in the list", (h, "published", lambda b, f=h.published: {p for p in f(b) if not p.startswith(".")})),
                         ("nothing is ever wrong", (h, "compare", lambda *a: ([], real(*a)[1])))):
         if not caught(*args):
@@ -269,4 +312,4 @@ if problems:
     print("gate 36 FAILED:\n  " + "\n  ".join(problems))
     sys.exit(1)
 print("  ok   the host file check: an added, changed or missing file and a changed .htaccess all fail, an added file is never named, "
-      "the job with the login only reads, and the check compares with what was last published; 12 broken guards caught")
+      "the job with the login only reads, and the check compares with what was last published; 14 broken guards caught")

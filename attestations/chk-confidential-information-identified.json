@@ -17,7 +17,7 @@
       "collected_on": "2026-12-31"
     }
   ],
-  "scope_note": "Reports sent by email are held in a mailbox outside the boundary.",
+  "scope_note": "Reports sent by email are held in a mailbox outside the boundary, which its host could reach. Nothing technical stops the maintainer deleting a report early; the schedule and the fact that nobody else can delete one are the protection.",
   "expires": "2027-12-30",
   "attester_kind": "human"
 }

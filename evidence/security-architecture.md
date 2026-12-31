@@ -1,6 +1,6 @@
 # Security architecture and development life cycle — the Baseline Foundation's system
 
-Approved 2026-12-28 by the Maintainer · Reviewed when the system changes substantially, and yearly (BL-SA-02)
+Approved 2026-12-31 by the Maintainer · Reviewed when the system changes substantially, and yearly (BL-SA-02)
 
 ## What the system protects
 

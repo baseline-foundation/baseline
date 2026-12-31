@@ -22,6 +22,7 @@ import hashlib
 import subprocess
 import json
 import os
+import posixpath
 import sys
 import time
 import urllib.error
@@ -183,7 +184,7 @@ def main() -> int:
     problems: list[str] = []
     checked = 0
 
-    for rel in EXACT:
+    for rel in [] if args.only else EXACT:
         if not os.path.exists(os.path.join(args.bundle, rel)):
             problems.append(f"{rel}: not in the bundle, so nothing to compare")
 
@@ -224,6 +225,26 @@ def main() -> int:
         if got not in (want, "error"):
             problems.append(f"{rel}: the live file differs from what was published "
                             f"(sent {want[:12]}…, serving {got[:12]}…)")
+
+    # People open "/", not "/index.html". The host could answer the two differently (an added index.php, a rule in .htaccess).
+    for rel in (r for r in chosen if posixpath.basename(r) == "index.html"):
+        folder = rel[:-len("index.html")]
+        with open(os.path.join(args.bundle, rel), "rb") as fh:
+            want = fh.read()
+        for attempt in range(args.retries):
+            try:
+                status, _, body = fetch(f"{base}/{urllib.parse.quote(folder)}?v={int(time.time())}")
+                said = None if status == 200 and body == want else f"HTTP {status}, and not the page we published"
+            except urllib.error.HTTPError as exc:
+                said = f"HTTP {exc.code}"
+            except OSError as exc:
+                said = f"could not fetch ({exc})"
+            if said is None or attempt == args.retries - 1:
+                break
+            time.sleep(args.delay)
+        checked += 1
+        if said:
+            problems.append(f"/{folder}: {said}")
 
     for rel, expect_type in [] if args.only else REACHABLE:
         url = f"{base}/{rel}"

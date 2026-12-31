@@ -1,6 +1,6 @@
 # Records retention and deletion — the Baseline Foundation's system
 
-Approved 2026-12-30 by the Maintainer · Reviewed every 12 months (BL-MP-01)
+Approved 2026-12-31 by the Maintainer · Reviewed every 12 months (BL-MP-01)
 
 | Record | Kept for | Why | Protected by |
 |---|---|---|---|

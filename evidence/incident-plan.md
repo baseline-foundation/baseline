@@ -63,7 +63,8 @@ An unexpected change to software or published files is always treated as a possi
    - a wrong check: say so on the release, and tell people not to rely on it.
 3. **Keep the evidence.** Save the logs and screenshots before anything is cleaned up. GitHub's run logs last 90 days.
 4. **Remove the cause,** and look for the same thing elsewhere.
-5. **Recover** with the steps in the contingency plan and DEPLOY.md. Then run the live site check and the host file check by
+5. **Recover** with the steps in the contingency plan and DEPLOY.md. Publishing again puts our files back, but does not remove
+   a file someone added: delete those in the hosting panel. Then run the live site check and the host file check by
    hand: together they show that every file is ours, that nothing was added, and that `.htaccess` is ours. Look for new
    accounts and logins as well.
 6. **Tell people,** as SECURITY.md says. Visitors who may have been harmed are told within 24 hours, before every answer is

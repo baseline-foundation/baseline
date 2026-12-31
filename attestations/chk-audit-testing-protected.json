@@ -7,12 +7,12 @@
   "attested_on": "2026-12-31",
   "evidence": [
     {
-      "description": "The rules for anything that touches the live system: written agreement first, read-only where that is enough, and a way to stop.",
+      "description": "The rules for anything that touches the live system: what the scheduled checks do and how often, written agreement first for anything more, read-only where that is enough, and a way to stop.",
       "location": "evidence/roles-and-review.md",
       "collected_on": "2026-12-31"
     }
   ],
-  "scope_note": "Baseline's own checks read the repository and public pages, and from release 0.38.0 one lists the host's files without changing any. No penetration test has been done.",
+  "scope_note": "The scheduled checks read. One of them, new in release 0.38.0, signs in to the hosting account with a login that could write, because the host offers no read-only one; it sends no command that does. No penetration test has been done.",
   "expires": "2027-12-30",
   "attester_kind": "human"
 }

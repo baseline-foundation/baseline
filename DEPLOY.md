@@ -169,8 +169,9 @@ It does not delete. `mirror --reverse` uploads and overwrites, but a file remove
 this repository stays on the server until someone removes it by hand. That is deliberate:
 cPanel keeps its own files in a document root — the certificate's `.well-known/acme-challenge/`,
 `cgi-bin/`, `error_log` — and a mirror that deleted whatever it did not send would break
-certificate renewal. The verifier checks every file in the bundle, so a file left on the
-server that is no longer in the bundle is not caught. When a page is retired from the repo, retire it from the server too.
+certificate renewal. The verifier checks every file in the bundle, so it does not see a file
+left on the server that is no longer in it. The daily host file check does (`tools/host_files.py`): it notes one that is
+unchanged since we published it, and fails on any other. When a page is retired from the repo, retire it from the server too.
 
 ### Certificate
 

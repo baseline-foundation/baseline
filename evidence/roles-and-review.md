@@ -40,13 +40,15 @@ They are told to people through this page, SECURITY.md and CONTRIBUTING.md. Anyo
 ## Audits and tests that touch the live system
 
 - Baseline's own checks read the repository and change nothing.
-- The daily site check and the certificate check only read public pages, once a day.
+- The site and certificate checks only read public pages: the main ones every hour, all of them once a day.
+- The host file check signs in to the hosting account once a day with the deploy's login. It lists the site's files, reads
+  `.htaccess`, and changes nothing. The owner approved it on 2026-12-31.
 - Anything more, such as a penetration test, needs the owner's written agreement first: what, when, by whom, how it
   stops, and read-only access where that is enough. The hosting provider's rules apply too. None has been done.
 
-## Management review, 2026-12-30
+## Management review, 2026-12-31
 
-**By** the maintainer, as owner. **Using** the Foundation's record for release 0.36.0, its open findings, the event
+**By** the maintainer, as owner, from a draft prepared the day before. **Using** the Foundation's record for release 0.36.0, its open findings, the event
 register, the independent AI reviews of 0.35.0 and 0.36.0, and the pull requests of the last month.
 
 **What it showed**
@@ -64,4 +66,4 @@ register, the independent AI reviews of 0.35.0 and 0.36.0, and the pull requests
 4. Look for a second maintainer and an outside reviewer before 1.0.
 5. People who run the system follow the security policies. Breaking them means losing access, as SECURITY.md says.
 
-**Next review:** by 2027-12-30.
+**Next review:** by 2027-12-31.

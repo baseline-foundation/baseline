@@ -1,6 +1,6 @@
 # Contingency plan — the Baseline Foundation's system
 
-Approved 2026-12-28 by the Maintainer · Tested 2026-12-23 and 2026-12-28 · Reviewed and tested every 12 months (BL-CP-02)
+Approved 2026-12-31 by the Maintainer · Tested 2026-12-23 and 2026-12-28 · Reviewed and tested every 12 months (BL-CP-02)
 
 ## Objectives
 

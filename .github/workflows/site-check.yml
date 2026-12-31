@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   issues: write
 
 jobs:
@@ -28,20 +29,25 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       # The runner's own python3; the build and the verifier are standard-library only.
-      # A deploy that is mid-upload when this runs looks like a mismatch, so a failure is
-      # retried once, fifteen minutes later, against main as it is then.
+      # Compared with what was last published, not with main: after a merge, the deploy takes most of
+      # an hour. One that is mid-upload when this runs looks like a mismatch, so a failure is
+      # retried once, fifteen minutes later, against whatever was last published by then.
       - name: Live site matches main
         id: content
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          bash tools/build-site-bundle.sh "$RUNNER_TEMP/site"
+          bash tools/last-published.sh "$RUNNER_TEMP/site"
           if python3 tools/verify-deployment.py "$RUNNER_TEMP/site"; then exit 0; fi
           echo "Mismatch. Retrying in 15 minutes in case a deploy was in progress."
           sleep 900
-          git fetch --quiet --depth 1 origin main
-          git checkout --quiet FETCH_HEAD
-          bash tools/build-site-bundle.sh "$RUNNER_TEMP/site"
+          git fetch --quiet origin main
+          git checkout --quiet --detach FETCH_HEAD
+          bash tools/last-published.sh "$RUNNER_TEMP/site"
           python3 tools/verify-deployment.py "$RUNNER_TEMP/site"
 
       # Both site addresses must present a certificate a browser accepts, with at least 21

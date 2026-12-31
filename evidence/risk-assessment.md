@@ -22,11 +22,14 @@ AI has its own assessment (`evidence/ai-impact-assessment.md`). This one covers 
 
 **The system is categorized low**, for all three: a loss of confidentiality, integrity or availability would have a
 limited effect. Integrity is the highest of the three. A wrong or tampered tool could mislead people about their own
-security, but they can read the code, and each release is checked against the repository every day.
+security, but they can read the code, and each release is checked against the repository every day. This rates the harm to
+people and organizations, today, with few of them using Baseline. The table of risks below rates the effect on Baseline's
+own purpose, which is why a false pass is "high" there. The category is looked at again when more organizations rely on it.
 
 **What we have promised to keep private** is one thing: a vulnerability report, and who sent it. It is known by how it
-arrives: a private advisory or the security mailbox. Only the reporter and the maintainer can open it. How long
-each is kept is in `evidence/retention-schedule.md`, and neither is deleted before then.
+arrives: a private advisory or the security mailbox. On GitHub, only the reporter and the maintainer can open it. The
+mailbox is the maintainer's, and its host could reach it. How long
+each is kept is in `evidence/retention-schedule.md`, and only the maintainer could delete either; neither is deleted before then.
 
 ## What the system cannot do without
 
@@ -52,7 +55,7 @@ Likelihood and effect are the maintainer's judgment: low, medium or high. Every 
 |---|---|---|---|---|---|
 | 1 | A check passes when it should not | medium | high | each check is tested against broken examples; a separate reviewer looks for false passes; a found one is announced | low to medium: accepted, and the reason for the planned outside review |
 | 2 | Someone takes over an account that can change the system | low | high | two-factor sign-in for everyone; the build account cannot merge; a daily watch of who changed what | low: accepted |
-| 3 | A tool or package we install is tampered with | low | high | every action and package is pinned by hash; the job that installs packages never holds the deploy's login | low: accepted |
+| 3 | A tool or package we install is tampered with | low | high | every action, and every package from PyPI, is pinned by hash; a job that holds the deploy's login installs only `lftp`, from Ubuntu's signed archive | low: accepted |
 | 4 | The hosting account is broken into through another site on it | low | medium | the site is compared with the repository every day; it can be restored in a day | medium: accepted. The hosting account is outside the boundary |
 | 5 | The domain is lost or pointed elsewhere | low | high | two-factor sign-in at the registrar; the daily check notices | low: accepted |
 | 6 | The one maintainer cannot act | medium | high | the repository holds what is needed to run it; a private guide says how to take over; the site needs no daily work. Nobody else can sign in yet | medium: accepted until there is a second maintainer |

@@ -93,7 +93,7 @@
       "status": "implemented"
     },
     "BL-GV-01": {
-      "statement": "Implemented. evidence/roles-and-review.md names each role, who holds it, what it may decide and whom it answers to. It records the owner's review of 2026-12-30 with its decisions, and the rules for any test that touches the live system. One person holds every human role, and there is no independent oversight; the document says so.",
+      "statement": "Implemented. evidence/roles-and-review.md names each role, who holds it, what it may decide and whom it answers to. It records the owner's review of 2026-12-31 with its decisions, and the rules for any test that touches the live system. One person holds every human role, and there is no independent oversight; the document says so.",
       "responsible_role": "maintainer",
       "status": "implemented"
     },

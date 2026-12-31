@@ -40,6 +40,20 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
 
+      # A deploy that is uploading would look like a change. Two hours is far longer than one takes.
+      - name: Wait for a deploy to finish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for _ in $(seq 40); do
+            n="$(gh run list --workflow deploy.yml --branch main --status in_progress --json databaseId --jq length)"
+            if [ "$n" = 0 ]; then exit 0; fi
+            echo "a deploy is running; looking again in 3 minutes"
+            sleep 180
+          done
+          echo "::error::a deploy has been running for two hours"; exit 1
+
       # Compared with the release that was last published, not with main: after a merge, the
       # deploy takes most of an hour, and until it ends the site is rightly the one before.
       - name: Build what was last published
