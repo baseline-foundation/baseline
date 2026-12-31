@@ -11,7 +11,7 @@ Dates are UTC. Upstream-version drift is recorded here even when nothing else ch
 - **Every file on the host is compared with what we published**, once a day (`tools/host_files.py`, `host-files.yml`). The live site check asks for the files we published, so it could not see one that someone added, or read `.htaccess`. The job uses the deploy's login, because the host offers no read-only one; it sends no command that writes.
 - **The main pages are compared every hour** (`hourly-pages.yml`), instead of only once a day.
 - **Four documents, approved by the maintainer:** a risk assessment, roles with a yearly review, rules for people who work on the system, and an incident plan. SECURITY.md now says visitors who may have been harmed are told within 24 hours.
-- **The Foundation's own record:** NUMBERS
+- **The Foundation's own record:** 40 of 74 controls pass, up from 36, and 285 of 551 requirements are met, up from 244. BL-RA-02, BL-GV-01, BL-PS-01 and BL-IR-01 are new. BL-SC-04 is partly met.
 - **The advisory watch** is one of the controls the heartbeat watch checks. Four weaknesses in `orjson`, which `compliance-trestle` needs, are recorded as open: no fix has been released.
 
 ## [0.37.0] — 2026-12-31
