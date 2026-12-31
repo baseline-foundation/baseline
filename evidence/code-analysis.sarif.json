@@ -22,10 +22,6 @@
        "name": "hardcoded_password_string"
       },
       {
-       "id": "B108",
-       "name": "hardcoded_tmp_directory"
-      },
-      {
        "id": "B310",
        "name": "blacklist"
       },
@@ -59,8 +55,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-31T13:40:55Z",
-     "endTimeUtc": "2026-12-31T13:40:58Z"
+     "startTimeUtc": "2026-12-31T13:42:36Z",
+     "endTimeUtc": "2026-12-31T13:42:39Z"
     }
    ],
    "results": [
@@ -6155,50 +6151,6 @@
      ]
     },
     {
-     "ruleId": "B108",
-     "level": "warning",
-     "message": {
-      "text": "Probable insecure usage of temp file/directory. (severity medium, confidence medium)"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "tools/selftest_host.py"
-        },
-        "region": {
-         "startLine": 171
-        }
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "baselineLineText/v1": "a231a661fd0580d060ad624a232202a7"
-     }
-    },
-    {
-     "ruleId": "B108",
-     "level": "warning",
-     "message": {
-      "text": "Probable insecure usage of temp file/directory. (severity medium, confidence medium)"
-     },
-     "locations": [
-      {
-       "physicalLocation": {
-        "artifactLocation": {
-         "uri": "tools/selftest_host.py"
-        },
-        "region": {
-         "startLine": 176
-        }
-       }
-      }
-     ],
-     "partialFingerprints": {
-      "baselineLineText/v1": "08838977028bbcdf6e7b2fc3e0e3f516"
-     }
-    },
-    {
      "ruleId": "B603",
      "level": "note",
      "message": {
@@ -8515,8 +8467,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-31T13:40:58Z",
-     "endTimeUtc": "2026-12-31T13:41:00Z"
+     "startTimeUtc": "2026-12-31T13:42:39Z",
+     "endTimeUtc": "2026-12-31T13:42:40Z"
     }
    ],
    "results": [
