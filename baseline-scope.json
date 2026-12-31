@@ -263,9 +263,9 @@
       "status": "planned"
     },
     "BL-SC-04": {
-      "statement": "Implemented. evidence/security-architecture.md says which code may run on the site and in the work. The site's Content Security Policy names every script and style block by its hash; style attributes are allowed, with the reason in writing. The site has no sign-in and no sessions, so the session settings do not apply.",
+      "statement": "Partly implemented. evidence/security-architecture.md says which code may run on the site and in the work. The site's Content Security Policy names every script and style block by its hash; style attributes are allowed, with the reason in writing. The three settings about sessions are not recorded: the site has no sign-in and no sessions, and Baseline's rule for them does not yet allow for such a site.",
       "responsible_role": "maintainer",
-      "status": "implemented"
+      "status": "partial"
     },
     "BL-SI-03": {
       "statement": "Implemented. The deploy checks every published file against the repository, the live site check repeats that daily, and an hourly check covers the main pages. A daily check lists the host's files, so an added file or a changed .htaccess is found too. Each opens an issue on a difference. Everything the workflows install from PyPI, and every action, is pinned by hash; hardware comes from its maker or an authorized seller, and the maintainer looks the computer over when it is new and after travel or repair.",

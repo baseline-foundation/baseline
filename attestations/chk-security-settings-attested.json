@@ -7,7 +7,7 @@
   "attested_on": "2026-12-31",
   "evidence": [
     {
-      "description": "The 23 settings of nine controls, each with where it is set, who checked it and when, and three that do not apply, with the reason.",
+      "description": "The 23 settings recorded so far, each with where it is set, who checked it and when.",
       "location": "evidence/security-settings.json",
       "collected_on": "2026-12-31"
     },
@@ -33,16 +33,16 @@
       "artifact": "EV-006"
     }
   ],
-  "scope_note": "Covers the nine controls recorded so far. Thirteen more have no settings recorded, and their own checks fail for that. Outgoing mail filtering and daily rule updates rest on the hosting provider's and the panel maker's documentation, not on something the maintainer could see.",
+  "scope_note": "Covers the 23 settings of nine controls recorded so far. BL-SC-04 has two of its five: the three about sessions are not recorded, because the site has no sign-in and Baseline does not yet let a website say so. Thirteen more controls have no settings recorded. The checks of all of these fail for that. Outgoing mail filtering and daily rule updates rest on the hosting provider's and the panel maker's documentation, not on something the maintainer could see.",
   "expires": "2027-06-30",
   "attester_kind": "human",
   "binds": {
-    "evidence/security-settings.json": "1af458c1f076f4e59aaffb06d7ee3427da97d0f1e14895787f913c301947dc1e"
+    "evidence/security-settings.json": "cd633c0cd7fa39842df942f6c95af232676089b5ed74110ab60a3f3b857d49af"
   },
   "supersedes": {
     "attested_on": "2026-12-30",
     "answer": "yes",
     "kept_at": "attestations/superseded/chk-security-settings-attested.2026-12-30.json",
-    "reason": "BL-SC-04's settings were added."
+    "reason": "Two of BL-SC-04's settings were added."
   }
 }

@@ -296,9 +296,5 @@
       ]
     }
   },
-  "not_applicable": {
-    "web.session_cookies_protected": "The site is static files with no sign-in, no accounts and no sessions, so there is no session to protect, end or forge. It sets no cookies.",
-    "web.sessions_ended": "The site is static files with no sign-in, no accounts and no sessions, so there is no session to protect, end or forge.",
-    "web.forgery_protected": "The site is static files with no sign-in, no accounts and no sessions, so there is no session to protect, end or forge. No request changes anything on it."
-  }
+  "not_applicable": {}
 }
