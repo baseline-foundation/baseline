@@ -48,6 +48,17 @@ def listing(root):
     return "\n".join(out) + "\n"
 
 
+def raw(root):
+    """The same folder as a server prints it: one line an entry, except that a name's own line break is printed too."""
+    out = ""
+    for d, dirs, files in os.walk(root):
+        rel = os.path.relpath(d, root)
+        out += h.MARK + ("" if rel == "." else rel + "/") + "\n"
+        for x, kind in [(".", "d"), ("..", "d"), *((x, "d") for x in dirs), *((x, "-") for x in files)]:
+            out += f"{kind}rw-r--r--   1 owner    group        1234 Dec 31 13:01 {x}\r\n"
+    return out
+
+
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
@@ -82,9 +93,9 @@ def site():
             srv.server_close()
 
 
-def judge(repo, bundle, host, base, text=None, ht="same"):
+def judge(repo, bundle, host, base, text=None, ht="same", server=None):
     ht = open(os.path.join(host, ".htaccess"), "rb").read() if ht == "same" else ht
-    return h.compare(bundle, listing(host) if text is None else text, ht, h.history(repo), lambda p: h.serves(base, p))
+    return h.compare(bundle, listing(host) if text is None else text, raw(host) if server is None else server, ht, h.history(repo), lambda p: h.serves(base, p))
 
 
 def run():
@@ -133,22 +144,54 @@ def run():
         expect(".htaccess not fetched", len(judge(*at, ht=None)[0]), 1)
         expect("an empty list", bool(judge(*at, text="")[0]), True)
         cut = "\n".join(x for x in listing(host).splitlines() if not x.endswith("a/b.json"))
-        expect("a list with one file missing", len(judge(*at, text=cut)[0]), 1)
+        expect("a list with one file missing", len(judge(*at, text=cut)[0]), 2)
         nohidden = "\n".join(x for x in listing(host).splitlines() if "/." not in x)
-        expect("a list without hidden files", len(judge(*at, text=nohidden)[0]), 1)
+        expect("a list without hidden files", len(judge(*at, text=nohidden)[0]), 2)
+
+        # What lftp's own list hides: it reads the second half of a name as another file, and merges it with the real one.
+        clean = listing(host)
+        entry = "-rw-r--r--   1 u u 5 Jan 01 10:00 "
+        for rel in ("index.html\nindex.html", "index.html\nVERSION", "a/b.json\nb.json", "index.html\n" + entry + "index.html",
+                    "x\n" + h.MARK.strip(), "index.html\n" + h.MARK.replace("/", "")):
+            write(host, rel, b"bad")
+            expect(f"hidden from the first list, {rel!r}", bool(judge(*at, text=clean)[0]), True)
+            os.remove(os.path.join(host, rel))
+        write(host, "old/page.html", b"old one")
+        expect("lines that are not plain names are counted", h.listed("./\n./a\n./a\nb\n./c\u2028d\n")[1], 3)
+        expect("an old folder, both lists", judge(*at)[0], [])
+        expect("a folder with no listing of its own", bool(judge(*at, server=raw(host).split(h.MARK + "old/")[0])[0]), True)
+        clean = listing(host)
+        write(host, "old/page.html\npage.html", b"bad")
+        expect("hidden in a folder of an older release", bool(judge(*at, text=clean)[0]), True)
+        shutil.rmtree(os.path.join(host, "old"))
+        os.symlink("index.html", os.path.join(host, "a", "link"))
+        expect("a link", bool(judge(*at)[0]), True)
+        os.remove(os.path.join(host, "a", "link"))
+        expect("the server's own listing is empty", bool(judge(*at, server="")[0]), True)
+        cmds = h.commands(bundle, "/tmp/raw.txt", h.history(repo))
+        expect("the commands name each folder", sorted(re.findall(r"cd '\./(.*?)'", cmds)), sorted(["", ".well-known/", ".well-known/acme-challenge/", "a/", "cgi-bin/", "old/"]))
+        rest = re.sub(r"\( cd '[^']*' && echo '[^']*' >> '/tmp/raw\.txt' && ls >> '/tmp/raw\.txt' \)|set cmd:fail-exit (true|false)", "", cmds)
+        expect("the commands only read", rest.strip(), "")
+        try:
+            h.commands(bundle, "/tmp/x'; rm y", {})
+            expect("an output name with a quote", "accepted", "refused")
+        except ValueError:
+            pass
 
         # The command: exit codes.
         lf, hf = os.path.join(repo, "l.txt"), os.path.join(host, ".htaccess")
         open(lf, "w").write(listing(host))
+        rf = os.path.join(repo, "r.txt")
+        open(rf, "w", newline="").write(raw(host))
         home, h.HOME = h.HOME, repo
         try:
-            for label, args, want in (("as published", [bundle, lf, hf, "--base", base], 0), ("no list", [bundle, lf + "x", hf, "--base", base], 2),
-                                      ("no .htaccess", [bundle, lf, hf + "x", "--base", base], 1)):
+            for label, args, want in (("as published", [bundle, lf, rf, hf, "--base", base], 0), ("no list", [bundle, lf + "x", rf, hf, "--base", base], 2),
+                                      ("no .htaccess", [bundle, lf, rf, hf + "x", "--base", base], 1)):
                 with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                     expect(f"the command, {label}", h.main(args), want)
             os.rename(os.path.join(repo, ".git"), os.path.join(repo, "git-away"))
             with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
-                expect("the command, no history to compare with", h.main([bundle, lf, hf, "--base", base]), 2)
+                expect("the command, no history to compare with", h.main([bundle, lf, rf, hf, "--base", base]), 2)
         finally:
             h.HOME = home
     try:
@@ -181,7 +224,7 @@ def workflow_problems(text: str) -> list[str]:
     lines = [x.strip().rstrip(";") for x in session[1].strip().splitlines()] if session else []
     need = ["set ftp:ssl-force true", "set ftp:ssl-protect-data true", "set ssl:verify-certificate true", "set ftp:list-options -a", "set cmd:fail-exit true",
             "set net:max-retries 3", "set net:timeout 20", "open -u '$FTP_USER' --env-password 'ftp://$FTP_HOST'",
-            "find . > '$RUNNER_TEMP/listing.txt'", "get .htaccess -o '$RUNNER_TEMP/htaccess'", "bye"]
+            "find . > '$RUNNER_TEMP/listing.txt'", "source '$RUNNER_TEMP/read.lftp'", "get .htaccess -o '$RUNNER_TEMP/htaccess'", "bye"]
     if sorted(lines) != sorted(need) or holders[0].count("lftp ") != 1:
         out.append("the session with the host is not exactly the reads it should be")
     if "continue-on-error" in code or "|| true" in job:
@@ -197,7 +240,7 @@ def workflows():
     for label, a, b in (("a write to the host", "find . >", "put x; find . >"), ("a pull request can start it", "  workflow_dispatch:", "  pull_request_target:\n  workflow_dispatch:"),
                         ("not held to main", "if: github.ref == 'refs/heads/main'", "if: true"), ("a package installed beside the login", "sudo apt-get update -qq", "pip install x && sudo apt-get update -qq"),
                         ("the certificate not verified", "set ssl:verify-certificate true", "set ssl:verify-certificate false"),
-                        ("the login in a second step", 'run: python3 tools/host_files.py', 'env:\n          P: ${{ secrets.CPANEL_FTP_PASSWORD }}\n        run: python3 tools/host_files.py'),
+                        ("the login in a second step", 'run: python3 tools/host_files.py "', 'env:\n          P: ${{ secrets.CPANEL_FTP_PASSWORD }}\n        run: python3 tools/host_files.py "'),
                         ("the job may write", "      contents: read\n      actions: read", "      contents: write\n      actions: read"),
                         ("an unpinned action", re.search(r"checkout@[0-9a-f]{40}", text)[0], "checkout@v7")):
         if text.count(a) < 1 or not workflow_problems(text.replace(a, b, 1)):
@@ -301,6 +344,8 @@ if not problems:
     real = h.compare
     for label, args in (("a certificate file is judged by its name", (h, "is_challenge", lambda p, ask: bool(h.CHALLENGE.fullmatch(p)))),
                         ("odd lines are let through", (h, "listed", lambda t, f=h.listed: (f(t)[0], 0))),
+                        ("odd lines of the server's own listing are let through", (h, "folders", lambda t, f=h.folders: (f(t)[0], 0))),
+                        ("the server's own listing is not read", (h, "folders", lambda t: ({}, 0))),
                         ("the certificate folder accepts anything", (h, "CHALLENGE", re.compile(r"\.well-known/acme-challenge/.+"))),
                         ("an old name is enough", (h, "serves", lambda base, p: b"old one")),
                         ("hidden files not required in the list", (h, "published", lambda b, f=h.published: {p for p in f(b) if not p.startswith(".")})),
@@ -311,4 +356,4 @@ if problems:
     print("gate 36 FAILED:\n  " + "\n  ".join(problems))
     sys.exit(1)
 print("  ok   the host file check: an added, changed or missing file and a changed .htaccess all fail, an added file is never named, "
-      "the job with the login only reads, and the check compares with what was last published; 14 broken guards caught")
+      "the job with the login only reads, and the check compares with what was last published; 16 broken guards caught")

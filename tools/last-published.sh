@@ -18,4 +18,5 @@ tree="$(mktemp -d)"
 trap 'git worktree remove --force "$tree/at" >/dev/null 2>&1 || true; rm -rf "$tree"' EXIT
 git worktree add --quiet --detach "$tree/at" "$sha"
 bash "$tree/at/tools/build-site-bundle.sh" "$out"
+echo "$sha" > "$out.commit"
 echo "last published: ${sha:0:12}"

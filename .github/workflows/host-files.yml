@@ -65,6 +65,13 @@ jobs:
       - name: Install lftp
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
 
+      # The list of files is taken twice: lftp's own, and the server's listing of each folder. A name
+      # with a line break in it can hide in the first.
+      - name: Prepare the list of folders to read
+        run: |
+          python3 tools/host_files.py "$RUNNER_TEMP/site" --commands "$RUNNER_TEMP/raw.txt" > "$RUNNER_TEMP/read.lftp"
+          : > "$RUNNER_TEMP/raw.txt"
+
       - name: List the host's files and read .htaccess
         env:
           FTP_HOST: ${{ secrets.CPANEL_FTP_HOST }}
@@ -87,12 +94,13 @@ jobs:
             set cmd:fail-exit true;
             open -u '$FTP_USER' --env-password 'ftp://$FTP_HOST';
             find . > '$RUNNER_TEMP/listing.txt';
+            source '$RUNNER_TEMP/read.lftp';
             get .htaccess -o '$RUNNER_TEMP/htaccess';
             bye
           "
 
       - name: The folder holds what we published and nothing else
-        run: python3 tools/host_files.py "$RUNNER_TEMP/site" "$RUNNER_TEMP/listing.txt" "$RUNNER_TEMP/htaccess"
+        run: python3 tools/host_files.py "$RUNNER_TEMP/site" "$RUNNER_TEMP/listing.txt" "$RUNNER_TEMP/raw.txt" "$RUNNER_TEMP/htaccess"
 
   report:
     needs: list

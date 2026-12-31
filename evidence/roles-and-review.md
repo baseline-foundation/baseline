@@ -56,7 +56,8 @@ register, the independent AI reviews of 0.35.0 and 0.36.0, and the pull requests
 - 36 of 74 controls pass and 244 of 551 requirements are met, up from 6 and 18 on 2026-12-27.
 - Every open finding has a due date. None is overdue. The first are due 2027-01-25.
 - No incident. One event is still open, due 2027-01-31 (EV-2026-002). The reviews found answers that claimed too much, which were corrected before release.
-- The largest gaps: one person, nobody independent, logs that nobody regularly reads, and no practiced incident.
+- The largest gaps: one person, nobody independent, logs that nobody regularly reads, and no practiced incident at the time of
+  this review. The first one was held later the same day (`evidence/incident-exercise-2026-12-31.md`).
 
 **Decisions**
 

@@ -29,7 +29,7 @@ own purpose, which is why a false pass is "high" there. The category is looked a
 **What we have promised to keep private** is one thing: a vulnerability report, and who sent it. It is known by how it
 arrives: a private advisory or the security mailbox. On GitHub, only the reporter and the maintainer can open it. The
 mailbox is the maintainer's, and its host could reach it. How long
-each is kept is in `evidence/retention-schedule.md`, and only the maintainer could delete either; neither is deleted before then.
+each is kept is in `evidence/retention-schedule.md`, and neither is deleted before then.
 
 ## What the system cannot do without
 
