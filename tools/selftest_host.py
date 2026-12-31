@@ -168,12 +168,12 @@ def run():
         expect("a link", bool(judge(*at)[0]), True)
         os.remove(os.path.join(host, "a", "link"))
         expect("the server's own listing is empty", bool(judge(*at, server="")[0]), True)
-        cmds = h.commands(bundle, "/tmp/raw.txt", h.history(repo))
+        cmds = h.commands(bundle, "/out/raw.txt", h.history(repo))
         expect("the commands name each folder", sorted(re.findall(r"cd '\./(.*?)'", cmds)), sorted(["", ".well-known/", ".well-known/acme-challenge/", "a/", "cgi-bin/", "old/"]))
-        rest = re.sub(r"\( cd '[^']*' && echo '[^']*' >> '/tmp/raw\.txt' && ls >> '/tmp/raw\.txt' \)|set cmd:fail-exit (true|false)", "", cmds)
+        rest = re.sub(r"\( cd '[^']*' && echo '[^']*' >> '/out/raw\.txt' && ls >> '/out/raw\.txt' \)|set cmd:fail-exit (true|false)", "", cmds)
         expect("the commands only read", rest.strip(), "")
         try:
-            h.commands(bundle, "/tmp/x'; rm y", {})
+            h.commands(bundle, "/out/x'; rm y", {})
             expect("an output name with a quote", "accepted", "refused")
         except ValueError:
             pass
