@@ -22,6 +22,10 @@
        "name": "hardcoded_password_string"
       },
       {
+       "id": "B108",
+       "name": "hardcoded_tmp_directory"
+      },
+      {
        "id": "B310",
        "name": "blacklist"
       },
@@ -55,8 +59,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-31T13:07:19Z",
-     "endTimeUtc": "2026-12-31T13:07:22Z"
+     "startTimeUtc": "2026-12-31T13:40:55Z",
+     "endTimeUtc": "2026-12-31T13:40:58Z"
     }
    ],
    "results": [
@@ -1871,7 +1875,7 @@
          "uri": "tools/host_files.py"
         },
         "region": {
-         "startLine": 28
+         "startLine": 29
         }
        }
       }
@@ -1900,7 +1904,7 @@
          "uri": "tools/host_files.py"
         },
         "region": {
-         "startLine": 63
+         "startLine": 120
         }
        }
       }
@@ -1929,7 +1933,7 @@
          "uri": "tools/host_files.py"
         },
         "region": {
-         "startLine": 63
+         "startLine": 120
         }
        }
       }
@@ -6105,7 +6109,7 @@
          "uri": "tools/selftest_host.py"
         },
         "region": {
-         "startLine": 61
+         "startLine": 72
         }
        }
       }
@@ -6134,7 +6138,7 @@
          "uri": "tools/selftest_host.py"
         },
         "region": {
-         "startLine": 61
+         "startLine": 72
         }
        }
       }
@@ -6151,6 +6155,50 @@
      ]
     },
     {
+     "ruleId": "B108",
+     "level": "warning",
+     "message": {
+      "text": "Probable insecure usage of temp file/directory. (severity medium, confidence medium)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_host.py"
+        },
+        "region": {
+         "startLine": 171
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "a231a661fd0580d060ad624a232202a7"
+     }
+    },
+    {
+     "ruleId": "B108",
+     "level": "warning",
+     "message": {
+      "text": "Probable insecure usage of temp file/directory. (severity medium, confidence medium)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_host.py"
+        },
+        "region": {
+         "startLine": 176
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "08838977028bbcdf6e7b2fc3e0e3f516"
+     }
+    },
+    {
      "ruleId": "B603",
      "level": "note",
      "message": {
@@ -6163,7 +6211,7 @@
          "uri": "tools/selftest_host.py"
         },
         "region": {
-         "startLine": 212
+         "startLine": 262
         }
        }
       }
@@ -6192,7 +6240,7 @@
          "uri": "tools/selftest_host.py"
         },
         "region": {
-         "startLine": 212
+         "startLine": 262
         }
        }
       }
@@ -6221,7 +6269,7 @@
          "uri": "tools/selftest_host.py"
         },
         "region": {
-         "startLine": 235
+         "startLine": 285
         }
        }
       }
@@ -6250,7 +6298,7 @@
          "uri": "tools/selftest_host.py"
         },
         "region": {
-         "startLine": 235
+         "startLine": 285
         }
        }
       }
@@ -6263,6 +6311,35 @@
        "kind": "external",
        "status": "accepted",
        "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_host.py"
+        },
+        "region": {
+         "startLine": 316
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "16a83bf8ad227bc9ce2912a6bde8e7a2"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, gates 22 and 23 build scratch git fixtures and run the validator on them, and auditor_outputs.py lists the target's committed files with git ls-files) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -8367,7 +8444,7 @@
          "uri": "tools/verify-deployment.py"
         },
         "region": {
-         "startLine": 99
+         "startLine": 100
         }
        }
       }
@@ -8396,7 +8473,7 @@
          "uri": "tools/verify-deployment.py"
         },
         "region": {
-         "startLine": 99
+         "startLine": 100
         }
        }
       }
@@ -8414,7 +8491,7 @@
     }
    ],
    "properties": {
-    "configDigest": "61666569dc7385023a7e7fab0f64d015f2459a0b9e971777417b6eda6304cbb0"
+    "configDigest": "f02f9a0bfa45a23495d905ce9c8079b4c15dcedcf6396b3e8866656960d09aa2"
    }
   },
   {
@@ -8438,8 +8515,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-31T13:07:23Z",
-     "endTimeUtc": "2026-12-31T13:07:24Z"
+     "startTimeUtc": "2026-12-31T13:40:58Z",
+     "endTimeUtc": "2026-12-31T13:41:00Z"
     }
    ],
    "results": [
@@ -8561,7 +8638,7 @@
     }
    ],
    "properties": {
-    "configDigest": "61666569dc7385023a7e7fab0f64d015f2459a0b9e971777417b6eda6304cbb0"
+    "configDigest": "f02f9a0bfa45a23495d905ce9c8079b4c15dcedcf6396b3e8866656960d09aa2"
    }
   }
  ]
