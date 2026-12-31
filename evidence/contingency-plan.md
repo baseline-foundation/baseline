@@ -27,7 +27,7 @@ The AI agents may prepare bundles and checks under AI-USE.md. There is no one el
 | GitHub is unavailable | Nothing is lost: every clone holds the full history. Changes wait; the site keeps serving from the host |
 | The registrar or DNS fails | The site keeps its address while cached; the maintainer works with the registrar, and the repository is unaffected |
 | The maintainer's own connection fails | Work from another network (a phone hotspot). No essential function needs the maintainer online: the site serves without them |
-| A compromise | Handle as a security event (SECURITY.md); restore from a known-good commit, then rotate the deploy credential |
+| A compromise | Handle as a security event (SECURITY.md); change the misused login first, then restore from a known-good commit (evidence/incident-plan.md) |
 
 **Emergency access:** the maintainer, through the host's and GitHub's own sign-ins. No break-glass
 account exists. If the maintainer cannot act, the site keeps serving, but no one else can yet sign in

@@ -3,6 +3,17 @@
 All notable changes to the Baseline Protocol, crosswalk and reference tooling.
 Dates are UTC. Upstream-version drift is recorded here even when nothing else changes.
 
+## [0.38.0] — 2026-12-31
+
+**The Foundation's first practice incident, and what it changed.** Validator 0.23.0, Protocol 0.6.0 and crosswalk 0.12.0 are unchanged. Nothing changes for adopters.
+
+- **The practice** (`evidence/incident-exercise-2026-12-31.md`): a changed link on the home page, a stolen login, and visitors to tell. It found that the plan did not say which system it was for, that the order of steps was unclear, and that the daily site check has two blind spots.
+- **Every file on the host is compared with what we published**, once a day (`tools/host_files.py`, `host-files.yml`). The live site check asks for the files we published, so it could not see one that someone added, or read `.htaccess`. The job uses the deploy's login, because the host offers no read-only one; it sends no command that writes.
+- **The main pages are compared every hour** (`hourly-pages.yml`), instead of only once a day.
+- **Four documents, approved by the maintainer:** a risk assessment, roles with a yearly review, rules for people who work on the system, and an incident plan. SECURITY.md now says visitors who may have been harmed are told within 24 hours.
+- **The Foundation's own record:** NUMBERS
+- **The advisory watch** is one of the controls the heartbeat watch checks. Four weaknesses in `orjson`, which `compliance-trestle` needs, are recorded as open: no fix has been released.
+
 ## [0.37.0] — 2026-12-31
 
 **Baseline can read AWS's own settings, and write a security overview for each client you host.** Validator 0.23.0, Protocol 0.6.0 and crosswalk 0.12.0 are unchanged.

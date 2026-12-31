@@ -1,6 +1,6 @@
 {
   "$comment": "The Baseline Foundation's policy index (BL-PL-02), read by chk-policy-coverage. One entry per SP 800-53 control family: the committed documents that are its policy and procedures, when the maintainer approved them, or why the family does not apply. A family missing here has no policy yet; the check lists it, and the finding is the list of policies still to write.",
-  "reviewed_at": "2026-12-30T16:40:00Z",
+  "reviewed_at": "2026-12-31T13:06:49Z",
   "review_months": 12,
   "families": {
     "AC": {
@@ -59,7 +59,7 @@
       "documents": [
         "evidence/contingency-plan.md"
       ],
-      "approved_on": "2026-12-28",
+      "approved_on": "2026-12-31",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"
@@ -77,9 +77,10 @@
     },
     "IR": {
       "documents": [
-        "SECURITY.md"
+        "SECURITY.md",
+        "evidence/incident-plan.md"
       ],
-      "approved_on": "2026-12-28",
+      "approved_on": "2026-12-31",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"
@@ -100,7 +101,7 @@
         "evidence/retention-schedule.md",
         "evidence/device-rules.md"
       ],
-      "approved_on": "2026-12-30",
+      "approved_on": "2026-12-31",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"
@@ -121,9 +122,10 @@
     },
     "PS": {
       "documents": [
-        "SECURITY.md"
+        "SECURITY.md",
+        "evidence/rules-of-behavior.md"
       ],
-      "approved_on": "2026-12-28",
+      "approved_on": "2026-12-31",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"
@@ -132,9 +134,10 @@
     "RA": {
       "documents": [
         "SECURITY.md",
-        "evidence/supply-chain-plan.md"
+        "evidence/supply-chain-plan.md",
+        "evidence/risk-assessment.md"
       ],
-      "approved_on": "2026-12-30",
+      "approved_on": "2026-12-31",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"
@@ -146,7 +149,7 @@
         "AI-USE.md",
         "evidence/security-architecture.md"
       ],
-      "approved_on": "2026-12-30",
+      "approved_on": "2026-12-31",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"
@@ -157,7 +160,7 @@
         "evidence/security-architecture.md",
         "DEPLOY.md"
       ],
-      "approved_on": "2026-12-30",
+      "approved_on": "2026-12-31",
       "approved_by": {
         "kind": "human",
         "role": "maintainer"

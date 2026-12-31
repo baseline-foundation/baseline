@@ -1,0 +1,18 @@
+{
+  "check": "chk-audit-testing-protected",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-31",
+  "evidence": [
+    {
+      "description": "The rules for anything that touches the live system: written agreement first, read-only where that is enough, and a way to stop.",
+      "location": "evidence/roles-and-review.md",
+      "collected_on": "2026-12-31"
+    }
+  ],
+  "scope_note": "Baseline's own checks read the repository and public pages, and from release 0.38.0 one lists the host's files without changing any. No penetration test has been done.",
+  "expires": "2027-12-30",
+  "attester_kind": "human"
+}

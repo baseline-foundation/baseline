@@ -46,3 +46,4 @@ provider's to patch.
 | 2026-12-30 | CVE-2022-32793 and CVE-2022-26771, Apple; fixed in 2022 | no: the maintainer's computer and phone run far newer releases | DONE: nothing to do |
 | 2026-12-30 | CVE-2024-3157, Google Chromium; fixed in 2024 | no: browsers here update themselves, and are years past it | DONE: nothing to do |
 | 2026-12-30 | CVE-2024-38474, Apache HTTP Server; fixed in 2.4.60 | no: the hosting provider runs 2.4.72 | DONE: nothing to do |
+| 2026-12-30 | CVE-2026-120506 (critical), CVE-2026-111182, CVE-2026-111186 and CVE-2026-111189, in orjson up to 3.13.0, a package `compliance-trestle` needs | yes, slightly: it runs only in the checks on GitHub, on documents Baseline made itself, on a fresh machine that never holds the deploy's login | waiting: its makers have released no fix. `compliance-trestle` holds it at 3.13.0, so it moves when both release. Look again by 2027-01-29; if there is still none, decide whether to stop using it |

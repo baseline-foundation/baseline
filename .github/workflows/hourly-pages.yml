@@ -1,0 +1,65 @@
+name: main pages check
+
+# Every hour, compare the pages most people open, and the file that says where our code is,
+# with what was last published. The full comparison stays daily (site-check.yml). Added
+# after the practice incident of 2026-12-31, where a changed link could have stayed up for a
+# day. GitHub may start a scheduled run late, so this shortens the wait; it is not instant.
+# Holds no login: it only reads the site.
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hourly-pages
+  cancel-in-progress: false
+
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+      issues: write
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      # A deploy that is uploading right now looks like a change, so a mismatch is looked at
+      # again ten minutes later, against whatever was last published by then.
+      - name: The main pages are as published
+        run: |
+          check() {
+            bash tools/last-published.sh "$RUNNER_TEMP/site" || return 1
+            python3 tools/verify-deployment.py "$RUNNER_TEMP/site" --retries 2 \
+              --only index.html --only .well-known/baseline.json --only VERSION --only adopting/index.html \
+              --only pricing/index.html --only spec/index.html --only checks/index.html --only registry/index.html \
+              --only changelog/index.html --only coverage/index.html
+          }
+          if check; then exit 0; fi
+          echo "Not as published. Looking again in 10 minutes in case a deploy is uploading."
+          sleep 600
+          git fetch --quiet origin main
+          git checkout --quiet --detach FETCH_HEAD
+          check
+
+      - name: Open or update an issue
+        if: failure()
+        run: |
+          title="A main page of the site is not what we published"
+          body="The hourly check failed: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+
+          Either a main page changed on the host, or the check could not reach it. Treat it as a possible incident (evidence/incident-plan.md) until the run says otherwise. Close this issue when the check passes again."
+          existing=$(gh issue list --search "$title in:title" --state open --json number -q '.[0].number')
+          if [ -n "$existing" ]; then echo "issue $existing is already open"; else gh issue create --title "$title" --body "$body"; fi

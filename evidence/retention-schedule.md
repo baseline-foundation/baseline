@@ -7,6 +7,7 @@ Approved 2026-12-30 by the Maintainer · Reviewed every 12 months (BL-MP-01)
 | The repository and its history (specification, catalog, tooling, statements) | permanently | it is the Foundation's record, and published versions are cited by adopters | git history on GitHub and in every clone; branch protection on `main` |
 | Attestations, the security event register, assessment records | permanently, in git | evidence for every published result | as above; superseded attestations are kept, not deleted |
 | Published site and releases | permanently | adopters cite specific releases | GitHub Releases; the off-GitHub backup |
+| Vulnerability reports | private until the fix is published; then the advisory is published and kept | people who relied on the affected version need it | private GitHub advisories or the mailbox until then |
 | Vulnerability reporters' contact details | until one year after their report is closed | needed only to handle the report | private GitHub advisories or the mailbox; never committed |
 | Provider logs (GitHub audit log, Actions logs, host logs) | as long as each provider keeps them | the providers set them | held read-only by the providers |
 

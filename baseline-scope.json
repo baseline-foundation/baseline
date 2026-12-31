@@ -3,7 +3,7 @@
   "subject": "baseline",
   "boundary": "The Baseline Protocol specification, the control crosswalk, the check registry and the reference tooling in this repository, together with the static site published from it. Excludes any system assessed using Baseline, and excludes the hosting account the site is served from and the registrar's account that holds its domain. Both are the providers' own services; the risk they carry is listed in evidence/privileged-access.md.",
   "output_paths": [],
-  "$output_paths_comment": "Empty on purpose. This repository does not commit its own assessment output \u2014 registry/blr-baseline-foundation/ holds a published record, not a working artifact. Test fixtures are built at run time, so no tracked file holds a credential-shaped value and no path needs excluding. Excluding a path hides a real key committed there. The secret checks do skip attestations/ and evidence/ by rule; each check's definition says so.",
+  "$output_paths_comment": "Empty on purpose. This repository does not commit its own assessment output — registry/blr-baseline-foundation/ holds a published record, not a working artifact. Test fixtures are built at run time, so no tracked file holds a credential-shaped value and no path needs excluding. Excluding a path hides a real key committed there. The secret checks do skip attestations/ and evidence/ by rule; each check's definition says so.",
   "system": {
     "status": "under-development",
     "sensitivity": "low",
@@ -11,6 +11,10 @@
       {
         "title": "Published specification and mappings",
         "description": "The Protocol text, the crosswalk, the check registry and the reference tooling. All of it is intended to be public."
+      },
+      {
+        "title": "Vulnerability reports and reporters' contact details",
+        "description": "Confidential until the fix is published. The system is categorized low because losing the confidentiality, integrity or availability of what it holds would have a limited effect; the reasons, and how each kind of information is classified, are in evidence/risk-assessment.md."
       }
     ]
   },
@@ -24,12 +28,12 @@
     {
       "name": "specification",
       "type": "documentation",
-      "description": "spec/, catalog/ and schema/ \u2014 the Protocol, the crosswalk and the record formats."
+      "description": "spec/, catalog/ and schema/ — the Protocol, the crosswalk and the record formats."
     },
     {
       "name": "reference-tooling",
       "type": "software",
-      "description": "tools/ \u2014 the validator, the OSCAL exporter, the impact diff and the check scripts. Runs on the assessed repository from outside it."
+      "description": "tools/ — the validator, the OSCAL exporter, the impact diff and the check scripts. Runs on the assessed repository from outside it."
     },
     {
       "name": "site",
@@ -89,9 +93,9 @@
       "status": "implemented"
     },
     "BL-GV-01": {
-      "statement": "Not yet evidenced. The Foundation has one accountable person, the maintainer, who holds every security role, decides what the Foundation spends on security, and approves its policies. No roles record, management review or audit-testing rules have been written down yet; chk-security-roles-assigned, chk-management-review and chk-audit-testing-protected wait on them. Baseline's own checks only read the repository.",
+      "statement": "Implemented. evidence/roles-and-review.md names each role, who holds it, what it may decide and whom it answers to. It records the owner's review of 2026-12-30 with its decisions, and the rules for any test that touches the live system. One person holds every human role, and there is no independent oversight; the document says so.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-AC-04": {
       "statement": "Implemented. The build agent writes changes from its own GitHub account and the maintainer approves and merges them from another. GitHub enforces it, and refused the build account's merge in a test on December 30, 2026. With one maintainer, some duties cannot be split. Each is listed with what makes up for it.",
@@ -109,9 +113,9 @@
       "status": "implemented"
     },
     "BL-PS-01": {
-      "statement": "Partly implemented. The Foundation's outside users are anonymous readers with no accounts; their rules of use are the licences shown on the site, CC BY 4.0 and Apache 2.0 (chk-product-user-rules). The maintainer is the only person who works on the system; the build agent pushes working branches from its own GitHub account and the deploy uses its own FTP account (BL-AC-01). No written confidentiality or access agreement exists yet for the people who work on the system (chk-access-agreements).",
+      "statement": "Implemented. evidence/rules-of-behavior.md sets the rules for anyone who can change, run or administer the system, confidentiality and outside sites included. The maintainer, the only person who does, agreed on 2026-12-31 and then approved that access again. Outside users are anonymous readers with no accounts; their rules of use are the licenses shown on the site, CC BY 4.0 and Apache 2.0.",
       "responsible_role": "maintainer",
-      "status": "partial"
+      "status": "implemented"
     },
     "BL-MP-02": {
       "statement": "Implemented. evidence/device-rules.md sets the rules for the maintainer's devices and how they are met: encryption, locking, automatic updates, controlled software, camera and microphone permissions, encrypted wireless, no removable media, and when labels are needed (chk-endpoints-managed, chk-media-and-labelling, chk-wireless-and-device-encryption).",
@@ -119,9 +123,9 @@
       "status": "implemented"
     },
     "BL-RA-02": {
-      "statement": "Not yet evidenced. The system's published information is public, and the system is categorized low in the scope file. The one confidential commitment is SECURITY.md's promise to keep vulnerability reports private until a fix is published. Reports made as private GitHub security advisories are held in this repository; reports by email go to a mailbox outside this boundary. No written risk assessment or risk register exists yet for chk-risk-assessment, the classification is not yet recorded for chk-information-classified, and how the reports are identified and protected while they are kept is not yet recorded for chk-confidential-information-identified.",
+      "statement": "Implemented. evidence/risk-assessment.md rates ten risks, says what is done about each and what is left, names the critical components, and classifies the information the system holds. The system is categorized low. The one confidential commitment is vulnerability reports, and evidence/retention-schedule.md says how long they are kept. The assessment is repeated each December and when a component, a supplier or the kind of information changes.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-SR-01": {
       "statement": "Not yet evidenced. The system depends on GitHub (source, CI and releases), its hosting provider (the site) and its domain registrar. Their terms, the split of responsibilities with each, and their assurance are not yet recorded for chk-supplier-agreements, chk-cloud-services and chk-information-exchange.",
@@ -259,12 +263,12 @@
       "status": "planned"
     },
     "BL-SC-04": {
-      "statement": "Planned. The site is static, with no sign-in and no session cookies; it sends a Content Security Policy that allows inline styles, for which no written reason exists yet, and how macros and scripts are controlled on the maintainer's computer is not yet recorded. The settings record does not cover this control yet.",
+      "statement": "Implemented. evidence/security-architecture.md says which code may run on the site and in the work. The site's Content Security Policy names every script and style block by its hash; style attributes are allowed, with the reason in writing. The site has no sign-in and no sessions, so the session settings do not apply.",
       "responsible_role": "maintainer",
-      "status": "planned"
+      "status": "implemented"
     },
     "BL-SI-03": {
-      "statement": "Implemented. The deploy checks every published file against the repository, and the live site check repeats that daily and opens an issue on a difference. Everything the workflows install from PyPI, and every action, is pinned by hash; hardware comes from its maker or an authorised seller, and the maintainer looks the computer over when it is new and after travel or repair.",
+      "statement": "Implemented. The deploy checks every published file against the repository, the live site check repeats that daily, and an hourly check covers the main pages. A daily check lists the host's files, so an added file or a changed .htaccess is found too. Each opens an issue on a difference. Everything the workflows install from PyPI, and every action, is pinned by hash; hardware comes from its maker or an authorized seller, and the maintainer looks the computer over when it is new and after travel or repair.",
       "responsible_role": "maintainer",
       "status": "implemented"
     },
@@ -373,9 +377,9 @@
       ]
     },
     "BL-IR-01": {
-      "statement": "Partially implemented. SECURITY.md sets out how to report a vulnerability and how the project responds, and names a false pass as the most serious defect class. The process has never been exercised, by incident or tabletop, so nobody knows whether it works.",
+      "statement": "Implemented. evidence/incident-plan.md says which system it is for, who does what, how an incident is found, contained and recovered from, and who is told. It was first practiced on 2026-12-31 (evidence/incident-exercise-2026-12-31.md), and the practice changed it. Six scheduled checks open an issue when something is wrong. A person does the containing and recovering.",
       "responsible_role": "maintainer",
-      "status": "partial"
+      "status": "implemented"
     },
     "BL-IR-02": {
       "statement": "Partially implemented. SECURITY.md says how security events are handled: they are kept in a register at evidence/security-events.json, checked on every run; each is assessed by the maintainer, and closed only with the actions taken, cited evidence and a statement of what the evidence shows. The AI agent that works on the repository may draft an entry, including for an event it caused, but never assesses or closes one (Protocol 3.9). The Foundation has one accountable person, so no closure is independent of the work, and each closure says so. The register was begun on 2026-12-24; earlier events were reconstructed from the commit history, so the last twelve months were not recorded as they happened.",
@@ -447,30 +451,110 @@
   },
   "$facts_comment": "Answers to discovery's questions (Protocol section 3.10), approved by the maintainer on 2026-12-24. What discovery found on its own (code, packages, CI, a hosting provider, a website, AI agents writing the code) is not repeated here.",
   "facts": {
-    "data.ephi": {"value": false, "reason": "The Foundation publishes a method and public files; it handles no health information for anyone.", "answered_by": "maintainer"},
-    "endpoints.devices": {"value": true, "reason": "The maintainer builds and administers the repository and the hosting account from a computer supplied by the maintainer's employer, and from the maintainer's own phone.", "answered_by": "maintainer"},
-    "hardware.org_managed": {"value": false, "reason": "The Foundation owns and administers no servers or network equipment; GitHub and the hosting provider run theirs.", "answered_by": "maintainer"},
-    "facility.controlled": {"value": false, "reason": "No premises: the code is on GitHub, the site on the hosting provider's servers, and the maintainer works from home.", "answered_by": "maintainer"},
-    "ai.in_product": {"value": false, "reason": "The tooling is deterministic Python and shell with no model call anywhere in it.", "answered_by": "maintainer"},
-    "privacy.commitments": {"value": false, "reason": "The site collects no personal information, and the Foundation has made no privacy commitments for a SOC 2 report to cover.", "answered_by": "maintainer"},
-    "media.physical": {"value": false, "reason": "The system's data is files in the repository and on the host; none is kept on drives, tapes or paper the Foundation handles.", "answered_by": "maintainer"},
-    "people.hired": {"value": true, "reason": "A second maintainer with merge rights is planned before 1.0.", "answered_by": "maintainer"},
-    "people.others_have_access": {"value": false, "reason": "Only the maintainer has access today; the AI agents work from an account the maintainer owns and under the maintainer's approvals.", "answered_by": "maintainer"},
-    "auth.users": {"value": false, "reason": "Nobody signs in to the site; it is static files.", "answered_by": "maintainer"},
-    "ai.data_for_ai": {"value": false, "reason": "Nothing is trained, tuned or grounded on the Foundation's data.", "answered_by": "maintainer"},
-    "processing.for_others": {"value": false, "reason": "The system processes no transactions or data on anyone's behalf; adopters run the tools themselves.", "answered_by": "maintainer"},
-    "data.store": {"value": false, "reason": "The site is static files, and the records are files in the repository, not a database or storage service.", "answered_by": "maintainer"},
-    "people.remote_work": {"value": true, "reason": "The maintainer works from home; there are no premises.", "answered_by": "maintainer"},
-    "service.availability_commitment": {"value": false, "reason": "No uptime or service level has been promised to anyone.", "answered_by": "maintainer"},
-    "data.confidential": {"value": true, "reason": "SECURITY.md commits to keeping vulnerability reports private until a fix is published.", "answered_by": "maintainer"},
-    "network.wireless": {"value": false, "reason": "The Foundation runs no network; the maintainer's home network is not the Foundation's.", "answered_by": "maintainer"},
-    "data.personal": {"value": true, "reason": "A vulnerability report made as a private GitHub security advisory is held in this repository with the reporter's GitHub identity; reports by email go to a mailbox outside this boundary. The site collects nothing about visitors.", "answered_by": "maintainer"},
-    "development.outsourced": {"value": false, "reason": "Only the maintainer, and AI agents working under his approvals, write the code.", "answered_by": "maintainer"},
-    "email.org_operated": {"value": true, "reason": "security@thebaselinefoundation.org is a hosted mailbox in the Foundation's domain.", "answered_by": "maintainer"}
+    "data.ephi": {
+      "value": false,
+      "reason": "The Foundation publishes a method and public files; it handles no health information for anyone.",
+      "answered_by": "maintainer"
+    },
+    "endpoints.devices": {
+      "value": true,
+      "reason": "The maintainer builds and administers the repository and the hosting account from a computer supplied by the maintainer's employer, and from the maintainer's own phone.",
+      "answered_by": "maintainer"
+    },
+    "hardware.org_managed": {
+      "value": false,
+      "reason": "The Foundation owns and administers no servers or network equipment; GitHub and the hosting provider run theirs.",
+      "answered_by": "maintainer"
+    },
+    "facility.controlled": {
+      "value": false,
+      "reason": "No premises: the code is on GitHub, the site on the hosting provider's servers, and the maintainer works from home.",
+      "answered_by": "maintainer"
+    },
+    "ai.in_product": {
+      "value": false,
+      "reason": "The tooling is deterministic Python and shell with no model call anywhere in it.",
+      "answered_by": "maintainer"
+    },
+    "privacy.commitments": {
+      "value": false,
+      "reason": "The site collects no personal information, and the Foundation has made no privacy commitments for a SOC 2 report to cover.",
+      "answered_by": "maintainer"
+    },
+    "media.physical": {
+      "value": false,
+      "reason": "The system's data is files in the repository and on the host; none is kept on drives, tapes or paper the Foundation handles.",
+      "answered_by": "maintainer"
+    },
+    "people.hired": {
+      "value": true,
+      "reason": "A second maintainer with merge rights is planned before 1.0.",
+      "answered_by": "maintainer"
+    },
+    "people.others_have_access": {
+      "value": false,
+      "reason": "Only the maintainer has access today; the AI agents work from an account the maintainer owns and under the maintainer's approvals.",
+      "answered_by": "maintainer"
+    },
+    "auth.users": {
+      "value": false,
+      "reason": "Nobody signs in to the site; it is static files.",
+      "answered_by": "maintainer"
+    },
+    "ai.data_for_ai": {
+      "value": false,
+      "reason": "Nothing is trained, tuned or grounded on the Foundation's data.",
+      "answered_by": "maintainer"
+    },
+    "processing.for_others": {
+      "value": false,
+      "reason": "The system processes no transactions or data on anyone's behalf; adopters run the tools themselves.",
+      "answered_by": "maintainer"
+    },
+    "data.store": {
+      "value": false,
+      "reason": "The site is static files, and the records are files in the repository, not a database or storage service.",
+      "answered_by": "maintainer"
+    },
+    "people.remote_work": {
+      "value": true,
+      "reason": "The maintainer works from home; there are no premises.",
+      "answered_by": "maintainer"
+    },
+    "service.availability_commitment": {
+      "value": false,
+      "reason": "No uptime or service level has been promised to anyone.",
+      "answered_by": "maintainer"
+    },
+    "data.confidential": {
+      "value": true,
+      "reason": "SECURITY.md commits to keeping vulnerability reports private until a fix is published.",
+      "answered_by": "maintainer"
+    },
+    "network.wireless": {
+      "value": false,
+      "reason": "The Foundation runs no network; the maintainer's home network is not the Foundation's.",
+      "answered_by": "maintainer"
+    },
+    "data.personal": {
+      "value": true,
+      "reason": "A vulnerability report made as a private GitHub security advisory is held in this repository with the reporter's GitHub identity; reports by email go to a mailbox outside this boundary. The site collects nothing about visitors.",
+      "answered_by": "maintainer"
+    },
+    "development.outsourced": {
+      "value": false,
+      "reason": "Only the maintainer, and AI agents working under his approvals, write the code.",
+      "answered_by": "maintainer"
+    },
+    "email.org_operated": {
+      "value": true,
+      "reason": "security@thebaselinefoundation.org is a hosted mailbox in the Foundation's domain.",
+      "answered_by": "maintainer"
+    }
   },
-  "$not_applicable_comment": "Each exclusion is a claim this project makes and must defend, not a way of shortening the list. The test applied to every one of them: could a reasonable assessor read the boundary above and disagree? Where the answer was yes, the control stays in scope and is reported as untested or as an exception, however that reads. Seven AI controls are excluded because the system operates no model \u2014 the repository documents AI governance, which is not the same as doing AI. Two AI controls are deliberately NOT excluded (BL-AI-07, BL-AI-09): they ask whether the people building this use AI tools, and they do.",
+  "$not_applicable_comment": "Each exclusion is a claim this project makes and must defend, not a way of shortening the list. The test applied to every one of them: could a reasonable assessor read the boundary above and disagree? Where the answer was yes, the control stays in scope and is reported as untested or as an exception, however that reads. Seven AI controls are excluded because the system operates no model — the repository documents AI governance, which is not the same as doing AI. Two AI controls are deliberately NOT excluded (BL-AI-07, BL-AI-09): they ask whether the people building this use AI tools, and they do.",
   "not_applicable": {
-    "BL-AI-02": "No model, prompt or inference configuration exists in the boundary. The reference tooling is deterministic Python and shell with no model call anywhere in it \u2014 deliberately, so that an adopter can read every line that produces their evidence.",
+    "BL-AI-02": "No model, prompt or inference configuration exists in the boundary. The reference tooling is deterministic Python and shell with no model call anywhere in it — deliberately, so that an adopter can read every line that produces their evidence.",
     "BL-AI-04": "Adversarial testing presumes a model to test. The tooling has no inference path and no prompt surface; the thing worth attacking here is the crosswalk's correctness, which is handled by review and by the check-defect issue template, not by red-teaming.",
     "BL-AI-05": "No guardrail exists because no model output is accepted or refused anywhere in the system. Declaring one to satisfy the control would be inventing a control point that does not exist.",
     "BL-AI-08": "An AI incident scenario presumes an AI system that could have one. BL-IR-01 covers incident response for the system that does exist.",
@@ -479,7 +563,7 @@
     "BL-PT-02": "The Foundation has made no privacy commitments for a SOC 2 report to cover (fact privacy.commitments), so the privacy criteria this control maps do not apply. The only personal information the system holds is a reporter's GitHub identity on a private security advisory, which the reporter gives in making the report.",
     "BL-PT-03": "The Foundation has made no privacy commitments for a SOC 2 report to cover (fact privacy.commitments), so the privacy criteria this control maps do not apply. A reporter can see and edit their own private security advisory on GitHub.",
     "BL-PT-04": "The Foundation has made no privacy commitments for a SOC 2 report to cover (fact privacy.commitments), so the privacy criteria this control maps do not apply. A reporter's identity on a private security advisory is not disclosed: the advisory stays private until the reporter and the maintainer agree to publish it.",
-    "BL-CM-03": "The boundary excludes the hosting account the site is served from, and that account is where this control's subject lives: the services running on the server and the ports it listens on are administered by the hosting provider, not by this project. What is inside the boundary \u2014 static files with no server-side execution and tooling with no third-party runtime dependency \u2014 has no service surface to reduce. Note what this exclusion does not claim: that the server is minimally configured. Nobody here can see that, and saying so would be asserting something we cannot check."
+    "BL-CM-03": "The boundary excludes the hosting account the site is served from, and that account is where this control's subject lives: the services running on the server and the ports it listens on are administered by the hosting provider, not by this project. What is inside the boundary — static files with no server-side execution and tooling with no third-party runtime dependency — has no service surface to reduce. Note what this exclusion does not claim: that the server is minimally configured. Nobody here can see that, and saying so would be asserting something we cannot check."
   },
   "deviations": {},
   "$deviations_comment": "None declared. The one declared on 2026-12-11 against chk-ai-keys-not-in-source (test fixtures) was withdrawn by the maintainer in 0.7.4: the check passes, because the tests build their fake keys at run time, so no tracked file contains an AI provider key. A deviation standing against a check that passes is clutter at best and a quiet licence at worst, and the report flags any that are declared but unused."

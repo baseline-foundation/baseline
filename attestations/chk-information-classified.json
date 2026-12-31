@@ -1,0 +1,23 @@
+{
+  "check": "chk-information-classified",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-31",
+  "evidence": [
+    {
+      "description": "Each kind of information, its class and where it is held, and the categorization (low) with its reasons.",
+      "location": "evidence/risk-assessment.md",
+      "collected_on": "2026-12-31"
+    },
+    {
+      "description": "The same categorization in the security plan.",
+      "location": "baseline-scope.json",
+      "collected_on": "2026-12-31"
+    }
+  ],
+  "scope_note": "Three classes are used: public, confidential and restricted.",
+  "expires": "2027-12-30",
+  "attester_kind": "human"
+}

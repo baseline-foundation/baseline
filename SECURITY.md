@@ -69,13 +69,15 @@ exactly the kind of report this page is for.
 
 Inside the Foundation, anyone who suspects an incident reports it to the maintainer at once, by a
 private security advisory or `security@`, and it is recorded in the register (above). The scheduled
-checks report by themselves: the live site check, the heartbeat watch and the self-validation each
-open an issue when they fail.
+checks report by themselves: the hourly page check, the live site check, the host file check, the
+heartbeat watch and the self-validation each open an issue when they fail. What is then done is in
+`evidence/incident-plan.md`.
 
 Outside the Foundation:
 
 | Who | When | By whom |
 |---|---|---|
+| Visitors who may have been harmed by something published in our place (a false link or download, say) | within 24 hours of finding it, before every answer is known: what happened, that we are looking into it, and that we will post what we learn | the maintainer, by a notice on the site and on GitHub |
 | People whose personal information was exposed (a reporter's contact details, say) | as soon as possible, aiming for 7 days and never later than the breach notification laws of the states where the affected people live allow | the maintainer, by email |
 | The provider whose product or service is involved (GitHub, the hosting provider, the registrar, Anthropic) | within 72 hours, through its security contact | the maintainer |
 | Adopters, when a result they rely on was affected | when it is fixed, by a public advisory and the CHANGELOG, as "What to report" says | the maintainer |

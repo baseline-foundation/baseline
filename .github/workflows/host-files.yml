@@ -1,0 +1,101 @@
+name: host file check
+
+# Once a day, list every file in the site's folder on the host and compare the list with what
+# was published, and compare .htaccess byte for byte (tools/host_files.py). The live site
+# check cannot see either: it asks for the files we published, and Apache never serves
+# .htaccess. Added after the practice incident of 2026-12-31.
+#
+# This job holds the deploy's login, because the host offers no read-only one. So, like the
+# publish job, it runs only this repository's own scripts, the standard library and lftp from
+# Ubuntu's signed archive, on a fresh machine, from main only. It sends no command that writes.
+# The issue is opened by a second job that holds no login.
+on:
+  schedule:
+    - cron: '53 9 * * *'    # 09:53 UTC daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: host-files
+  cancel-in-progress: false
+
+jobs:
+  list:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+    permissions:
+      contents: read
+      actions: read
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # Full history: a file left from an older release is compared with every version we had.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      # Compared with the release that was last published, not with main: after a merge, the
+      # deploy takes most of an hour, and until it ends the site is rightly the one before.
+      - name: Build what was last published
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: bash tools/last-published.sh "$RUNNER_TEMP/site"
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: List the host's files and read .htaccess
+        env:
+          FTP_HOST: ${{ secrets.CPANEL_FTP_HOST }}
+          FTP_USER: ${{ secrets.CPANEL_FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.CPANEL_FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          case "$FTP_HOST$FTP_USER" in
+            ''|*[\'\"\;\&\|\$\`\ ]*|*$'\n'*|*$'\r'*)
+              echo "::error::the host or user is missing, or holds a character that is not valid here"
+              exit 1 ;;
+          esac
+          lftp -c "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set ssl:verify-certificate true;
+            set ftp:list-options -a;
+            set net:max-retries 3;
+            set net:timeout 20;
+            set cmd:fail-exit true;
+            open -u '$FTP_USER' --env-password 'ftp://$FTP_HOST';
+            find . > '$RUNNER_TEMP/listing.txt';
+            get .htaccess -o '$RUNNER_TEMP/htaccess';
+            bye
+          "
+
+      - name: The folder holds what we published and nothing else
+        run: python3 tools/host_files.py "$RUNNER_TEMP/site" "$RUNNER_TEMP/listing.txt" "$RUNNER_TEMP/htaccess"
+
+  report:
+    needs: list
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update an issue
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          title="The host's files are not what we published"
+          body="The daily host file check failed: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+
+          Either the site's folder holds a file we did not publish, or lacks one we did, or .htaccess changed, or the check could not run. Treat it as a possible incident (evidence/incident-plan.md) until the run says otherwise. Close this issue when the check passes again."
+          existing=$(gh issue list --search "$title in:title" --state open --json number -q '.[0].number')
+          if [ -n "$existing" ]; then gh issue comment "$existing" --body "$body"; else gh issue create --title "$title" --body "$body"; fi

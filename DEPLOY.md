@@ -382,7 +382,7 @@ interface. Reviewed at each yearly policy review, and whenever one is added or r
 | Connection | Who connects | How it is protected |
 |---|---|---|
 | The website, port 443 | anyone | HTTPS only (HTTP redirects), TLS 1.2 or higher, HSTS; checked daily by the live site check |
-| The deploy | the GitHub Actions deploy job | FTPS to an FTP account limited to the site's folder, credential held as a GitHub environment secret |
+| The deploy, and the daily host file check | two GitHub Actions jobs, from `main` only | FTPS to an FTP account limited to the site's folder, credential held as a GitHub environment secret |
 | Administration of the repository | the maintainer and the AI agents | GitHub over HTTPS, through GitHub's own sign-in and the Claude GitHub App |
 | Administration of the hosting account | the maintainer | cPanel over HTTPS, the host's own sign-in |
 | DNS | the registrar's name servers | managed at the registrar; changed only by the maintainer |

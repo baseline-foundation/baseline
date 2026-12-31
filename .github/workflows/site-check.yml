@@ -3,7 +3,8 @@ name: live site check
 # Once a day, confirm the published site is still exactly what main says it should be:
 # every file byte-for-byte, and the toolkit and workflows absent. The deploy checks this
 # once, at publish time; this catches anything that changes the site afterwards (a file
-# altered or added on the host, a restore from an old backup, a host-side cache). It is
+# altered on the host, a restore from an old backup, a host-side cache). A file added on the
+# host is found by host-files.yml. It is
 # also this control's heartbeat (BL-CA-01). It also checks the site's certificates (both
 # addresses valid, at least 21 days left), that TLS 1.1 is refused and TLS 1.2 or higher
 # completes (BL-SC-01), and that every page sends the security headers .htaccess sets

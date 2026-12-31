@@ -1,0 +1,18 @@
+{
+  "check": "chk-management-review",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-31",
+  "evidence": [
+    {
+      "description": "The review of 2026-12-30: what was used, what it showed and the five decisions. It says how people are held to the policies.",
+      "location": "evidence/roles-and-review.md",
+      "collected_on": "2026-12-31"
+    }
+  ],
+  "scope_note": "There is no independent oversight: the Foundation is one person and has no board. The record says so, and what makes up for it.",
+  "expires": "2027-12-30",
+  "attester_kind": "human"
+}

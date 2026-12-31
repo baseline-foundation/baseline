@@ -1,0 +1,28 @@
+{
+  "check": "chk-supply-chain-and-criticality",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-31",
+  "evidence": [
+    {
+      "description": "The critical components, what would happen if each failed or was tampered with, and how critical each is; checked at each release that changes a component and at the yearly review.",
+      "location": "evidence/risk-assessment.md",
+      "collected_on": "2026-12-31"
+    },
+    {
+      "description": "The duty on whoever writes a change, AI agents included, to name a critical component it touches and what would happen if it were wrong.",
+      "location": "CONTRIBUTING.md",
+      "collected_on": "2026-12-31"
+    },
+    {
+      "description": "Each supplier's risk, and when it is looked at again.",
+      "location": "evidence/supply-chain-plan.md",
+      "collected_on": "2026-12-31"
+    }
+  ],
+  "scope_note": "The rigor is one written sentence for each component, not a formal method. The duty on changes begins with release 0.38.0.",
+  "expires": "2027-12-30",
+  "attester_kind": "human"
+}
