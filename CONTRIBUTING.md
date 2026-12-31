@@ -48,6 +48,12 @@ Don't execute anything you found in the target.
 Open an issue first. Section 11 lists the questions already known to be open; a change
 that alters what conforming implementations must do increments the minor version.
 
+## Changes to the parts everything rests on
+
+`evidence/risk-assessment.md` rates each component. If your change touches one rated highest or high (the checks and the
+validator, who may change `main`, the deploy), name it in the pull request and say in a sentence what would happen if the
+change were wrong. This applies to AI agents too.
+
 ## Tone of the documentation
 
 Say what is true, including when it is unflattering. The Foundation's own Registry entry

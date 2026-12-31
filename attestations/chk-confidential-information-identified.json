@@ -1,0 +1,23 @@
+{
+  "check": "chk-confidential-information-identified",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-31",
+  "evidence": [
+    {
+      "description": "The one commitment, vulnerability reports and who sent them, how a report is identified when it arrives, and who can open it.",
+      "location": "evidence/risk-assessment.md",
+      "collected_on": "2026-12-31"
+    },
+    {
+      "description": "How long each is kept, and why.",
+      "location": "evidence/retention-schedule.md",
+      "collected_on": "2026-12-31"
+    }
+  ],
+  "scope_note": "Reports sent by email are held in a mailbox outside the boundary, which its host could reach. Nothing technical stops the maintainer deleting a report early; the schedule and the fact that nobody else at the Foundation can open them are the protection.",
+  "expires": "2027-12-30",
+  "attester_kind": "human"
+}

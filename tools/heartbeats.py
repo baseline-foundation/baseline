@@ -51,7 +51,10 @@ CONTROLS = [
      "workflow": ".github/workflows/heartbeat-watch.yml", "interval_days": 1},
     {"name": "upstream standards currency check (monthly)",
      "workflow": ".github/workflows/upstream-check.yml", "interval_days": 31},
-    # advisory-watch.yml joins this list in the release after it first runs: a control with no run yet fails the record.
+    {"name": "advisory watch, weaknesses being used in attacks (weekly)",
+     "workflow": ".github/workflows/advisory-watch.yml", "interval_days": 7},
+    # hourly-pages.yml and host-files.yml join this list in the release after they first run: a control with no run yet
+    # fails the record.
     {"name": "Dependabot update scan (weekly)",
      "workflow": "dynamic/dependabot/dependabot-updates", "interval_days": 7},
 ]

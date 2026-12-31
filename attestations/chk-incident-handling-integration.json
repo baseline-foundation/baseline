@@ -1,0 +1,33 @@
+{
+  "check": "chk-incident-handling-integration",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-31",
+  "evidence": [
+    {
+      "description": "The practice used the incident plan with the steps for publishing, restoring and telling people.",
+      "location": "evidence/incident-exercise-2026-12-31.md",
+      "collected_on": "2026-12-31"
+    },
+    {
+      "description": "The scheduled checks open an issue by themselves when a published file, an account or main changes unexpectedly, and the plan treats each as a possible incident.",
+      "location": "evidence/incident-plan.md",
+      "collected_on": "2026-12-31"
+    },
+    {
+      "description": "The restore from backup was rehearsed on 2026-12-23.",
+      "location": "evidence/restore-test-2026-12-23.md",
+      "collected_on": "2026-12-31"
+    },
+    {
+      "description": "The second place to serve the site was rehearsed on 2026-12-28.",
+      "location": "evidence/fallback-rehearsal-2026-12-28.md",
+      "collected_on": "2026-12-31"
+    }
+  ],
+  "scope_note": "The practice was a 19-minute conversation; it walked through the steps for publishing, restoring and telling people without carrying them out. Restoring the site and serving it from a second place were rehearsed separately earlier in December; telling people has not been. One person is responsible for every plan. Finding and reporting are automated; containing and recovering are done by a person. The hourly page check and the host file check begin with release 0.38.0.",
+  "expires": "2027-12-30",
+  "attester_kind": "human"
+}

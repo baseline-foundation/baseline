@@ -1,17 +1,24 @@
 {
   "check": "chk-ir-exercise-evidence",
-  "answer": "no",
+  "answer": "yes",
   "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
   "attester_shown_as": "role",
   "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-  "attested_on": "2026-12-11",
+  "attested_on": "2026-12-31",
   "evidence": [
     {
-      "description": "SECURITY.md describes how to report a vulnerability and how the project will respond. No incident has occurred and no tabletop exercise has been run against that process in the last twelve months.",
-      "location": "SECURITY.md",
-      "collected_on": "2026-12-11"
+      "description": "A practice on 2026-12-31: who took part, the timeline, what worked, what did not, and six changes with an owner and a date.",
+      "location": "evidence/incident-exercise-2026-12-31.md",
+      "collected_on": "2026-12-31"
     }
   ],
-  "scope_note": "A documented process that has never been exercised is a document. The control asks whether it works, and nobody has found out.",
-  "expires": "2027-06-30"
+  "scope_note": "A practice in conversation, not on the live system. One person decided everything, helped by an AI agent. No real incident has happened.",
+  "expires": "2027-12-30",
+  "attester_kind": "human",
+  "supersedes": {
+    "attested_on": "2026-12-11",
+    "answer": "no",
+    "kept_at": "attestations/superseded/chk-ir-exercise-evidence.2026-12-11.json",
+    "reason": "The first practice was held."
+  }
 }

@@ -126,7 +126,7 @@ MUTATIONS = [
     ("builder skips the .htaccess check", B,
      'if [ ! -f "$OUT/.htaccess" ]; then', 'if false; then'),
     ("verifier compares only the six named files", V,
-     "    for rel in bundle_files(args.bundle):", "    for rel in EXACT:"),
+     "    chosen = bundle_files(args.bundle)", "    chosen = list(EXACT)"),
     ("verifier counts unreachable as absent", V,
      'problems.append(f"{rel}: could not confirm it is absent ({exc})")', "checked += 1"),
     # --- the second 0.7.4 review: gates broken in ways a text check cannot see ----------

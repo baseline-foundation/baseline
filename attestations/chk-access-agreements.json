@@ -1,0 +1,18 @@
+{
+  "check": "chk-access-agreements",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-31",
+  "evidence": [
+    {
+      "description": "The rules, confidentiality among them, reviewed every 12 months and agreed to again when they change; and who has agreed, and when.",
+      "location": "evidence/rules-of-behavior.md",
+      "collected_on": "2026-12-31"
+    }
+  ],
+  "scope_note": "The maintainer is the only person who works on the system, and had access before the rules were written. The maintainer agreed on 2026-12-31, and only then approved that access again. Nobody else gets access before agreeing. The agreement was given in writing and is kept in the Foundation's private record. AI agents are bound by AI-USE.md instead.",
+  "expires": "2027-12-30",
+  "attester_kind": "human"
+}

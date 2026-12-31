@@ -1,0 +1,18 @@
+{
+  "check": "chk-security-roles-assigned",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-31",
+  "evidence": [
+    {
+      "description": "Each role, who holds it, what it may decide and whom it answers to; what security needs and how it is met; the objectives, and how they are told to people. The maintainer accepted these roles on 2026-12-31.",
+      "location": "evidence/roles-and-review.md",
+      "collected_on": "2026-12-31"
+    }
+  ],
+  "scope_note": "One person holds every human role. The name is in the Foundation's private record.",
+  "expires": "2027-12-30",
+  "attester_kind": "human"
+}

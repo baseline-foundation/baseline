@@ -55,8 +55,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-30T23:19:01Z",
-     "endTimeUtc": "2026-12-30T23:19:04Z"
+     "startTimeUtc": "2026-12-31T15:28:42Z",
+     "endTimeUtc": "2026-12-31T15:28:46Z"
     }
    ],
    "results": [
@@ -1842,7 +1842,7 @@
          "uri": "tools/heartbeats.py"
         },
         "region": {
-         "startLine": 73
+         "startLine": 76
         }
        }
       }
@@ -1855,6 +1855,93 @@
        "kind": "external",
        "status": "accepted",
        "justification": "The fetch function checks that the address's scheme is https before calling urlopen (added 2026-12-22 for this finding), so file:// and custom schemes cannot be opened. Bandit flags every urlopen call and cannot see the guard."
+      }
+     ]
+    },
+    {
+     "ruleId": "B404",
+     "level": "note",
+     "message": {
+      "text": "Consider possible security implications associated with the subprocess module. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/host_files.py"
+        },
+        "region": {
+         "startLine": 29
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "04e221cbd656e7081f6985113f5675df"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Importing subprocess is the purpose of this tooling: it runs git, the check scripts and the analysers. Each call is reviewed under B603."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/host_files.py"
+        },
+        "region": {
+         "startLine": 129
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "fb2d4db4d4f3fa5497c0d8a6fd7c6d8f"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, gates 22 and 23 build scratch git fixtures and run the validator on them, and auditor_outputs.py lists the target's committed files with git ls-files) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/host_files.py"
+        },
+        "region": {
+         "startLine": 129
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "82371bd238f89959d926191e33d23181"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
       }
      ]
     },
@@ -2074,7 +2161,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1247
+         "startLine": 1249
         }
        }
       }
@@ -2103,7 +2190,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1247
+         "startLine": 1249
         }
        }
       }
@@ -2132,7 +2219,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1249
+         "startLine": 1251
         }
        }
       }
@@ -2161,7 +2248,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1249
+         "startLine": 1251
         }
        }
       }
@@ -2190,7 +2277,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1250
+         "startLine": 1252
         }
        }
       }
@@ -2219,7 +2306,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1250
+         "startLine": 1252
         }
        }
       }
@@ -2248,7 +2335,7 @@
          "uri": "tools/selftest_auditor.py"
         },
         "region": {
-         "startLine": 1254
+         "startLine": 1256
         }
        }
       }
@@ -5986,6 +6073,238 @@
       {
        "physicalLocation": {
         "artifactLocation": {
+         "uri": "tools/selftest_host.py"
+        },
+        "region": {
+         "startLine": 17
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "2fdb99aecb6f484198da8dbaf880d231"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Importing subprocess is the purpose of this tooling: it runs git, the check scripts and the analysers. Each call is reviewed under B603."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_host.py"
+        },
+        "region": {
+         "startLine": 72
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "105801f875898cab6d7d40dfe48fc991"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, gates 22 and 23 build scratch git fixtures and run the validator on them, and auditor_outputs.py lists the target's committed files with git ls-files) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_host.py"
+        },
+        "region": {
+         "startLine": 72
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "7b091bc623562a7e3360ab489c44f967"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_host.py"
+        },
+        "region": {
+         "startLine": 275
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "78c3516d389e8a87c5bede8451ba6dfa"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, gates 22 and 23 build scratch git fixtures and run the validator on them, and auditor_outputs.py lists the target's committed files with git ls-files) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_host.py"
+        },
+        "region": {
+         "startLine": 275
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "535eef410a95b8dd21821bf5e362bd57"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_host.py"
+        },
+        "region": {
+         "startLine": 298
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "d01450f9ead87d3ea2ad3d79a3a18447"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, gates 22 and 23 build scratch git fixtures and run the validator on them, and auditor_outputs.py lists the target's committed files with git ls-files) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_host.py"
+        },
+        "region": {
+         "startLine": 298
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "5dfd7d36633f7f89dc1e3722492df1dc"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_host.py"
+        },
+        "region": {
+         "startLine": 329
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "16a83bf8ad227bc9ce2912a6bde8e7a2"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, gates 22 and 23 build scratch git fixtures and run the validator on them, and auditor_outputs.py lists the target's committed files with git ls-files) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B404",
+     "level": "note",
+     "message": {
+      "text": "Consider possible security implications associated with the subprocess module. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
          "uri": "tools/selftest_locker.py"
         },
         "region": {
@@ -8077,7 +8396,7 @@
          "uri": "tools/verify-deployment.py"
         },
         "region": {
-         "startLine": 99
+         "startLine": 100
         }
        }
       }
@@ -8106,7 +8425,7 @@
          "uri": "tools/verify-deployment.py"
         },
         "region": {
-         "startLine": 99
+         "startLine": 100
         }
        }
       }
@@ -8124,7 +8443,7 @@
     }
    ],
    "properties": {
-    "configDigest": "5d3bf71a3d30ab7dcdbfa8962f57e27655b96d85f12b60e4da1043e5cfc1df1c"
+    "configDigest": "f02f9a0bfa45a23495d905ce9c8079b4c15dcedcf6396b3e8866656960d09aa2"
    }
   },
   {
@@ -8148,8 +8467,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-30T23:19:04Z",
-     "endTimeUtc": "2026-12-30T23:19:05Z"
+     "startTimeUtc": "2026-12-31T15:28:46Z",
+     "endTimeUtc": "2026-12-31T15:28:48Z"
     }
    ],
    "results": [
@@ -8271,7 +8590,7 @@
     }
    ],
    "properties": {
-    "configDigest": "5d3bf71a3d30ab7dcdbfa8962f57e27655b96d85f12b60e4da1043e5cfc1df1c"
+    "configDigest": "f02f9a0bfa45a23495d905ce9c8079b4c15dcedcf6396b3e8866656960d09aa2"
    }
   }
  ]

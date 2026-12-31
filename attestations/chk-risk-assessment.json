@@ -1,0 +1,18 @@
+{
+  "check": "chk-risk-assessment",
+  "answer": "yes",
+  "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
+  "attester_shown_as": "role",
+  "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
+  "attested_on": "2026-12-31",
+  "evidence": [
+    {
+      "description": "Ten risks, fraud and misuse among them, assessed 2026-12-30 against the system's objectives: each with its likelihood, effect, treatment, owner and what is left, the changes this year that affected risk, where findings go, and which controls treat which risk.",
+      "location": "evidence/risk-assessment.md",
+      "collected_on": "2026-12-31"
+    }
+  ],
+  "scope_note": "The ratings are the maintainer's own judgment, with nobody independent. AI has its own assessment (evidence/ai-impact-assessment.md).",
+  "expires": "2027-12-30",
+  "attester_kind": "human"
+}

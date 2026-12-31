@@ -4,12 +4,17 @@
   "attested_by": "Maintainer (name held in the Foundation's signatory record, disclosed on request)",
   "attester_shown_as": "role",
   "signatory_record": "The Baseline Foundation's signatory record (non-public), disclosed to an assessor or relying party on request",
-  "attested_on": "2026-12-30",
+  "attested_on": "2026-12-31",
   "evidence": [
     {
-      "description": "The 21 settings of eight controls, each with where it is set, who checked it and when.",
+      "description": "The 23 settings recorded so far, each with where it is set, who checked it and when.",
       "location": "evidence/security-settings.json",
-      "collected_on": "2026-12-30"
+      "collected_on": "2026-12-31"
+    },
+    {
+      "description": "Which code may run on the site and on the computer.",
+      "location": "evidence/security-architecture.md",
+      "collected_on": "2026-12-31"
     },
     {
       "description": "Spam filtering was seen to be on in the hosting panel; what rests on the provider's documentation is said there.",
@@ -28,10 +33,16 @@
       "artifact": "EV-006"
     }
   ],
-  "scope_note": "Covers the eight controls recorded so far. Fourteen more have no settings recorded, and their own checks fail for that. Outgoing mail filtering and daily rule updates rest on the hosting provider's and the panel maker's documentation, not on something the maintainer could see.",
+  "scope_note": "Covers the 23 settings of nine controls recorded so far. BL-SC-04 has two of its five: the three about sessions are not recorded, because the site has no sign-in and Baseline does not yet let a website say so. Thirteen more controls have no settings recorded. The checks of all of these fail for that. Outgoing mail filtering and daily rule updates rest on the hosting provider's and the panel maker's documentation, not on something the maintainer could see.",
   "expires": "2027-06-30",
   "attester_kind": "human",
   "binds": {
-    "evidence/security-settings.json": "e615cff0537edc29f713b279e42adbf94c73cf656ae60034dbb000ecd4468920"
+    "evidence/security-settings.json": "f24ad4f89ebc2f16f04fc1f549ee1a15295e540ca8ebf83ab9d7d3e454b97708"
+  },
+  "supersedes": {
+    "attested_on": "2026-12-30",
+    "answer": "yes",
+    "kept_at": "attestations/superseded/chk-security-settings-attested.2026-12-30.json",
+    "reason": "Two of BL-SC-04's settings were added."
   }
 }

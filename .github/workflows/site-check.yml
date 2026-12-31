@@ -1,9 +1,10 @@
 name: live site check
 
-# Once a day, confirm the published site is still exactly what main says it should be:
+# Once a day, confirm the published site is still exactly what we last published:
 # every file byte-for-byte, and the toolkit and workflows absent. The deploy checks this
 # once, at publish time; this catches anything that changes the site afterwards (a file
-# altered or added on the host, a restore from an old backup, a host-side cache). It is
+# altered on the host, a restore from an old backup, a host-side cache). A file added on the
+# host is found by host-files.yml. It is
 # also this control's heartbeat (BL-CA-01). It also checks the site's certificates (both
 # addresses valid, at least 21 days left), that TLS 1.1 is refused and TLS 1.2 or higher
 # completes (BL-SC-01), and that every page sends the security headers .htaccess sets
@@ -15,6 +16,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   issues: write
 
 jobs:
@@ -27,21 +29,33 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       # The runner's own python3; the build and the verifier are standard-library only.
-      # A deploy that is mid-upload when this runs looks like a mismatch, so a failure is
-      # retried once, fifteen minutes later, against main as it is then.
-      - name: Live site matches main
+      # Compared with what was last published, not with main: after a merge, the deploy takes most of
+      # an hour. One that is mid-upload when this runs looks like a mismatch, so a failure is
+      # retried once, fifteen minutes later, against whatever was last published by then.
+      - name: Live site matches what was last published
         id: content
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          bash tools/build-site-bundle.sh "$RUNNER_TEMP/site"
-          if python3 tools/verify-deployment.py "$RUNNER_TEMP/site"; then exit 0; fi
+          published() {
+            bash tools/last-published.sh "$RUNNER_TEMP/site"
+            rm -rf "$RUNNER_TEMP/at"
+            git worktree prune
+            git worktree add --quiet --detach "$RUNNER_TEMP/at" "$(cat "$RUNNER_TEMP/site.commit")"
+            echo "built=yes" >> "$GITHUB_OUTPUT"
+          }
+          published
+          if python3 "$RUNNER_TEMP/at/tools/verify-deployment.py" "$RUNNER_TEMP/site"; then exit 0; fi
           echo "Mismatch. Retrying in 15 minutes in case a deploy was in progress."
           sleep 900
-          git fetch --quiet --depth 1 origin main
-          git checkout --quiet FETCH_HEAD
-          bash tools/build-site-bundle.sh "$RUNNER_TEMP/site"
-          python3 tools/verify-deployment.py "$RUNNER_TEMP/site"
+          git fetch --quiet origin main
+          git checkout --quiet --detach FETCH_HEAD
+          published
+          python3 "$RUNNER_TEMP/at/tools/verify-deployment.py" "$RUNNER_TEMP/site"
 
       # Both site addresses must present a certificate a browser accepts, with at least 21
       # days left. It renews itself about 30 days before expiry (DEPLOY.md, "Certificate"),
@@ -62,8 +76,9 @@ jobs:
 
       - name: Security headers are sent
         id: headers
-        if: ${{ !cancelled() }}
-        run: python3 tools/csp.py --live https://thebaselinefoundation.org/
+        if: ${{ !cancelled() && steps.content.outputs.built == 'yes' }}
+        # With the pages of the release that is published, for the same reason as above.
+        run: python3 "$RUNNER_TEMP/at/tools/csp.py" --live https://thebaselinefoundation.org/
 
       - name: Open or update an issue (site content)
         if: failure() && steps.content.outcome == 'failure'
@@ -71,10 +86,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          title="The live site does not match main"
+          title="The live site does not match what was published"
           body="The daily live site check failed: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
 
-          Something on the published site differs from what main builds. Find out what changed on the host before redeploying over it. Close this issue when the check passes again."
+          Something on the published site differs from what was last published. Find out what changed on the host before redeploying over it. Close this issue when the check passes again."
           existing=$(gh issue list --search "$title in:title" --state open --json number -q '.[0].number')
           if [ -n "$existing" ]; then gh issue comment "$existing" --body "$body"; else gh issue create --title "$title" --body "$body"; fi
 

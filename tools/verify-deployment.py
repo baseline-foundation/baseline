@@ -8,8 +8,8 @@ An automated deploy that reports success because the upload returned no error ha
 checked the transport, not the result. This fetches the published site and compares it
 with what was sent: every file in the bundle byte-for-byte (except .htaccess, which Apache
 never serves), media types on a sample, and every tracked file under tools/ and .github/
-confirmed absent. It does not list the server, so a file left there from an older release
-and no longer in the bundle is not seen. A partial upload, a stale cache, a permissions problem or a file the host
+confirmed absent. It does not list the server, so a file someone added, or one left there from an
+older release, is not seen here: tools/host_files.py looks for those, and reads .htaccess. A partial upload, a stale cache, a permissions problem or a file the host
 rejected all look like success to the uploader and like a failure here.
 
 Exit 0 when the live site matches, non-zero otherwise. Standard library only.
@@ -22,6 +22,7 @@ import hashlib
 import subprocess
 import json
 import os
+import posixpath
 import sys
 import time
 import urllib.error
@@ -168,6 +169,8 @@ def main() -> int:
     ap.add_argument("--retries", type=int, default=4,
                     help="the host's cache can serve the previous file briefly")
     ap.add_argument("--delay", type=int, default=15)
+    ap.add_argument("--only", action="append", metavar="FILE",
+                    help="compare just this file from the bundle (repeat); for a quick check between full ones")
     ap.add_argument("--no-redirects", action="store_true",
                     help="fail on any redirect, so every file is proven to come from --base itself")
     args = ap.parse_args()
@@ -181,11 +184,17 @@ def main() -> int:
     problems: list[str] = []
     checked = 0
 
-    for rel in EXACT:
+    for rel in [] if args.only else EXACT:
         if not os.path.exists(os.path.join(args.bundle, rel)):
             problems.append(f"{rel}: not in the bundle, so nothing to compare")
 
-    for rel in bundle_files(args.bundle):
+    chosen = bundle_files(args.bundle)
+    if args.only:
+        unknown = sorted(set(args.only) - set(chosen))
+        problems += [f"{rel}: not in the bundle, so nothing to compare" for rel in unknown]
+        chosen = [rel for rel in chosen if rel in args.only]
+
+    for rel in chosen:
         local_path = os.path.join(args.bundle, rel)
         with open(local_path, "rb") as fh:
             want = hashlib.sha256(fh.read()).hexdigest()
@@ -217,7 +226,27 @@ def main() -> int:
             problems.append(f"{rel}: the live file differs from what was published "
                             f"(sent {want[:12]}…, serving {got[:12]}…)")
 
-    for rel, expect_type in REACHABLE:
+    # People open "/", not "/index.html". The host could answer the two differently (an added index.php, a rule in .htaccess).
+    for rel in (r for r in chosen if posixpath.basename(r) == "index.html"):
+        folder = rel[:-len("index.html")]
+        with open(os.path.join(args.bundle, rel), "rb") as fh:
+            want = fh.read()
+        for attempt in range(args.retries):
+            try:
+                status, _, body = fetch(f"{base}/{urllib.parse.quote(folder)}?v={int(time.time())}")
+                said = None if status == 200 and body == want else f"HTTP {status}, and not the page we published"
+            except urllib.error.HTTPError as exc:
+                said = f"HTTP {exc.code}"
+            except OSError as exc:
+                said = f"could not fetch ({exc})"
+            if said is None or attempt == args.retries - 1:
+                break
+            time.sleep(args.delay)
+        checked += 1
+        if said:
+            problems.append(f"/{folder}: {said}")
+
+    for rel, expect_type in [] if args.only else REACHABLE:
         url = f"{base}/{rel}"
         try:
             status, ctype, _ = fetch(f"{url}?v={int(time.time())}")
@@ -235,7 +264,7 @@ def main() -> int:
                             f"{expect_type} — .htaccess may not have landed, and the "
                             f"published source files will download instead of display")
 
-    absent = absent_paths(problems)
+    absent = [] if args.only else absent_paths(problems)
     for rel in absent:
         try:
             status, _, _ = fetch(f"{base}/{urllib.parse.quote(rel)}?v={int(time.time())}")
@@ -264,7 +293,10 @@ def main() -> int:
               "state and should be checked by hand.", file=sys.stderr)
         return 1
 
-    compared = len(bundle_files(args.bundle))
+    if args.only:
+        print(f"{len(chosen)} file(s) on {base} are as published")
+        return 0
+    compared = len(chosen)
     print(f"deployment verified: {compared} files byte-for-byte, "
           f"{len(REACHABLE)} media types, {len(absent)} paths confirmed absent — "
           f"{checked} checks against {base}")

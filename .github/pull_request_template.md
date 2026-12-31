@@ -14,7 +14,9 @@
 ## Effect on security and personal information
 
 <!-- Which controls does this touch? Does it change who can do what, what is published, or what
-personal information is held? Write "None" if so; do not leave it empty (evidence/change-control.md). -->
+personal information is held? Write "None" if so; do not leave it empty (evidence/change-control.md).
+If it touches a component rated highest or high in evidence/risk-assessment.md, name it and say in a sentence what would
+happen if this change were wrong. -->
 
 ## What to look at closely
 

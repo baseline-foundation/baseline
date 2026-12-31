@@ -671,8 +671,10 @@ REFUSE = [
     ("an unknown SOC 2 criterion", lambda r: SOC2(r).append({"id": "ZZ1.1", "title": "x", "state": "checked",
                                                              "controls": json.loads(json.dumps(next(
                                                                  x for x in SOC2(r) if x["state"] == "checked")["controls"]))})),
-    ("a check result the tool does not know", lambda r: next(c for c in r["checks"] if c["status"] == "pass")
-     .update(status="skipped")),
+    ("a check result the tool does not know", lambda r: next(
+        c for c in r["checks"] if c["status"] == "pass" and any(
+            c["id"] in k["checks"] for k in r["controls"] if k["id"] in
+            {y["id"] for x in SOC2(r) for y in x.get("controls", [])})).update(status="skipped")),
     ("a criterion not applicable with no reason", lambda r: next(x for x in SOC2(r) if x["state"] == "not-applicable")
      .update(why="")),
     ("a control the record does not hold", lambda r: next(x for x in SOC2(r) if x["state"] == "checked")["controls"]

@@ -998,6 +998,9 @@ python3 tools/selftest_clients.py || fail=1
 step "35. the AWS reader only reads, names nothing in what is committed, and catches a record AWS contradicts"
 python3 tools/selftest_aws.py || fail=1
 
+step "36. the host's files are only what was published, and the job that looks only reads"
+python3 tools/selftest_host.py || fail=1
+
 step "31. the evidence locker holds an answer to the exact pieces it cites (Protocol 3.12)"
 if out=$(python3 tools/selftest_locker.py 2>&1); then echo "  $out"; else while IFS= read -r line; do echo "  $line"; done <<<"$out"; echo "  FAIL gate 31"; fail=1; fi
 

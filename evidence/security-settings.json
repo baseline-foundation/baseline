@@ -1,5 +1,5 @@
 {
-  "reviewed_at": "2026-12-30T19:43:38Z",
+  "reviewed_at": "2026-12-31T13:06:49Z",
   "settings": {
     "flow.enforced": {
       "value": true,
@@ -142,7 +142,7 @@
     },
     "env.tools_kept_out": {
       "value": true,
-      "where": "The bundle script leaves the tools folder out of what is published. The hosting panel's own terminal and file manager can be reached only by the maintainer, and are needed for the certificate and for restoring",
+      "where": "The bundle script leaves the tools folder out of what is published. The hosting panel's own terminal and file manager can be reached only with the maintainer's sign-in, and are needed for the certificate, for restoring and for the daily traffic report",
       "checked_on": "2026-12-30",
       "checked_by": {
         "kind": "human",
@@ -264,6 +264,34 @@
         "role": "maintainer"
       },
       "evidence": [
+        "evidence/security-architecture.md"
+      ]
+    },
+    "code.mobile_code_controlled": {
+      "value": true,
+      "where": "evidence/security-architecture.md, 'Which code may run', and the site's Content Security Policy in .htaccess; the daily live site check confirms the policy is sent",
+      "checked_on": "2026-12-31",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        "evidence/security-architecture.md",
+        ".htaccess",
+        ".github/workflows/site-check.yml"
+      ]
+    },
+    "web.content_security_policy": {
+      "value": true,
+      "where": "The site's .htaccess, written by tools/csp.py. Scripts and style blocks are named by hash; style attributes are allowed, with the reason in writing",
+      "checked_on": "2026-12-31",
+      "checked_by": {
+        "kind": "human",
+        "role": "maintainer"
+      },
+      "evidence": [
+        ".htaccess",
+        "tools/csp.py",
         "evidence/security-architecture.md"
       ]
     }
