@@ -27,7 +27,7 @@
       "collected_on": "2026-12-31"
     }
   ],
-  "scope_note": "The practice was a 19-minute conversation; it walked through the steps for publishing, restoring and telling people without carrying them out. Those steps were rehearsed separately earlier in December. One person is responsible for every plan. Finding and reporting are automated; containing and recovering are done by a person. The hourly page check and the host file check begin with release 0.38.0.",
+  "scope_note": "The practice was a 19-minute conversation; it walked through the steps for publishing, restoring and telling people without carrying them out. Restoring the site and serving it from a second place were rehearsed separately earlier in December; telling people has not been. One person is responsible for every plan. Finding and reporting are automated; containing and recovering are done by a person. The hourly page check and the host file check begin with release 0.38.0.",
   "expires": "2027-12-30",
   "attester_kind": "human"
 }

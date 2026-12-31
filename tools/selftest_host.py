@@ -118,8 +118,7 @@ def run():
         write(bundle, ".well-known/baseline.json", b"{}")
         write(host, ".well-known/baseline.json", b"{}")
         expect("the certificate's own check, in the usual place", judge(*at)[0], [])
-        for rel in (".well-known/acme-challenge/secret-door.php", ".well-known/acme-challenge/short", ".well-known/acme-challenge/x/" + "a" * 43,
-                    ".well-known/acme-challenge/" + "b" * 43):
+        for rel in (".well-known/acme-challenge/" + "b" * 43, ".well-known/acme-challenge/secret-door.php", ".well-known/acme-challenge/short", ".well-known/acme-challenge/x/" + "a" * 43):
             write(host, rel, b"bad")
             expect(f"something else in the certificate's folder, {rel[27:]!r}", bool(judge(*at)[0]), True)
             os.remove(os.path.join(host, rel))
