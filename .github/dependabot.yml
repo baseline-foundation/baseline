@@ -12,3 +12,28 @@ updates:
     schedule: {interval: "weekly"}
     open-pull-requests-limit: 5
     commit-message: {prefix: "analysis"}
+    # compliance-trestle (tools/requirements-oscal.txt) asks for these at one exact version, so raising one alone
+    # can never install. They move when trestle does. This is meant for routine
+    # updates only. Dependabot's alerts for known weaknesses do not depend on this file, and stay on.
+    ignore:
+      - {dependency-name: "attrs", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "cmarkgfm", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "cryptography", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "defusedxml", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "furl", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "ilcli", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "importlib-resources", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "jinja2", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "openpyxl", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "orjson", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "paramiko", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "pydantic", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "pydantic-core", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "python-dotenv", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "python-frontmatter", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "pywin32", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "requests", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "rfc8785", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "ruamel-yaml", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "ruamel.yaml", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}
+      - {dependency-name: "securesystemslib", update-types: ["version-update:semver-major", "version-update:semver-minor", "version-update:semver-patch"]}

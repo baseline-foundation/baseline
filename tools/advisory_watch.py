@@ -3,6 +3,8 @@
 
     python3 tools/advisory_watch.py [--catalog FILE] [--days N] [--today YYYY-MM-DD]
 
+An entry whose CVE has a row in evidence/advisories.md that says DONE has been dealt with: it is named, not raised.
+
 Prints each entry added in the last N days (default 15, so weekly runs overlap) whose vendor and product is one the
 system or its maintainer's devices use. Exit 1 when there is one, for a person to look at; exit 1 too when the
 catalog could not be read, or is so old that a week could go unread between two runs, because then nothing was checked. The list below
@@ -13,6 +15,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import re
 import sys
 import urllib.request
@@ -29,6 +32,21 @@ OURS = [("github", None), ("git", None), ("python|python software foundation", N
 def ours(vendor: str, product: str) -> bool:
     v, p = vendor.strip().lower(), product.strip().lower()
     return any(re.fullmatch(f"(?:{a})", v) and (b is None or re.search(rf"\b(?:{b})", p)) for a, b in OURS)
+
+
+LOG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "evidence", "advisories.md")
+
+
+def dealt_with(text: str) -> set[str]:
+    """The CVEs in the table under "Advisories acted on" with nothing left to do: every row that names one says DONE,
+    alone or followed by a colon and what was done. One unfinished row keeps the CVE raised."""
+    done, waiting = set(), set()
+    for line in text.partition("## Advisories acted on")[2].splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line.strip().startswith("|"):
+            cves = set(re.findall(r"\bCVE-\d{4}-\d{4,}\b", cells[1] if len(cells) > 1 else line))
+            (done if len(cells) == 4 and re.fullmatch(r"DONE(: .+)?", cells[3]) else waiting).update(cves)
+    return done - waiting
 
 
 def read(cat: dict, today: dt.date, days: int) -> list[dict]:
@@ -48,6 +66,7 @@ def main(argv=None) -> int:
     ap.add_argument("--catalog", help="read the catalog from this file instead of CISA")
     ap.add_argument("--days", type=int, default=15)
     ap.add_argument("--today")
+    ap.add_argument("--log", default=LOG, help="the record of what was done (default: evidence/advisories.md)")
     a = ap.parse_args(argv)
     today = dt.date.fromisoformat(a.today) if a.today else dt.datetime.now(dt.timezone.utc).date()
     try:
@@ -62,12 +81,21 @@ def main(argv=None) -> int:
     except Exception as exc:  # noqa: BLE001 - whatever went wrong, nothing was checked
         print(f"FAIL: CISA's catalog could not be read ({type(exc).__name__}: {exc})")
         return 1
+    try:
+        with open(a.log, encoding="utf-8") as fh:
+            done = dealt_with(fh.read())
+    except OSError:
+        done = set()      # without the log, everything is raised
+    old = [h["cveID"] for h in hits if h["cveID"] in done]
+    hits = [h for h in hits if h["cveID"] not in done]
+    if old:
+        print("already dealt with (evidence/advisories.md): " + ", ".join(old))
     for h in hits:
         print(f"LOOK: {h['cveID']} {h['vendorProject']} {h['product']}, added {h['dateAdded']}: {h.get('vulnerabilityName', '')}")
     if hits:
         print(f"{len(hits)} weakness(es) used in attacks now, in something we use. Follow evidence/advisories.md and record what was done.")
         return 1
-    print(f"ok: nothing added in the last {a.days} days touches what we use ({len(cat['vulnerabilities'])} entries read)")
+    print(f"ok: nothing added in the last {a.days} days needs a look ({len(cat['vulnerabilities'])} entries read)")
     return 0
 
 

@@ -1,0 +1,46 @@
+{
+  "organization": "Example Hosting",
+  "contact": "security@example.com",
+  "shared": [
+    {
+      "name": "AWS platform",
+      "where": "AWS, us-east-1",
+      "record": "records/platform.json",
+      "subject": "aws-platform"
+    }
+  ],
+  "clients": [
+    {
+      "id": "harbor-museum",
+      "name": "Harbor Museum",
+      "systems": [
+        {
+          "name": "Website and ticketing",
+          "where": "AWS, us-east-1, its own account",
+          "record": "records/harbor-museum.json",
+          "subject": "harbor-museum-site"
+        }
+      ],
+      "ai_inventory": "records/harbor-museum-ai.json",
+      "client_does": [
+        "You decide who on your staff may sign in, and tell us the same day when someone leaves"
+      ],
+      "approved_by": "",
+      "approved_on": "",
+      "approved_sha256": ""
+    },
+    {
+      "id": "northwind-tours",
+      "name": "Northwind Tours",
+      "systems": [
+        {
+          "name": "Booking site",
+          "where": "AWS, us-west-2, its own account",
+          "record": "records/northwind-tours.json",
+          "subject": "northwind-tours-site"
+        }
+      ],
+      "ai_inventory": "records/northwind-tours-ai.json"
+    }
+  ]
+}

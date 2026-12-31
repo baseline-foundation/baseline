@@ -55,8 +55,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-30T20:11:17Z",
-     "endTimeUtc": "2026-12-30T20:11:20Z"
+     "startTimeUtc": "2026-12-30T23:19:01Z",
+     "endTimeUtc": "2026-12-30T23:19:04Z"
     }
    ],
    "results": [
@@ -102,7 +102,7 @@
          "uri": "tools/advisory_watch.py"
         },
         "region": {
-         "startLine": 59
+         "startLine": 78
         }
        }
       }
@@ -1204,7 +1204,7 @@
          "uri": "tools/checks/security_settings.py"
         },
         "region": {
-         "startLine": 68
+         "startLine": 70
         }
        }
       }
@@ -1233,7 +1233,7 @@
          "uri": "tools/checks/security_settings.py"
         },
         "region": {
-         "startLine": 348
+         "startLine": 351
         }
        }
       }
@@ -1262,7 +1262,7 @@
          "uri": "tools/checks/security_settings.py"
         },
         "region": {
-         "startLine": 348
+         "startLine": 351
         }
        }
       }
@@ -1453,6 +1453,64 @@
      ]
     },
     {
+     "ruleId": "B404",
+     "level": "note",
+     "message": {
+      "text": "Consider possible security implications associated with the subprocess module. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/collect_aws.py"
+        },
+        "region": {
+         "startLine": 37
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "f1ca01a960790d0b7f5b2beb42673121"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Importing subprocess is the purpose of this tooling: it runs git, the check scripts and the analysers. Each call is reviewed under B603."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/collect_aws.py"
+        },
+        "region": {
+         "startLine": 84
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "ed6192afb7105fcd032134a3088edc28"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, gates 22 and 23 build scratch git fixtures and run the validator on them, and auditor_outputs.py lists the target's committed files with git ls-files) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
      "ruleId": "B310",
      "level": "warning",
      "message": {
@@ -1494,7 +1552,7 @@
          "uri": "tools/csp.py"
         },
         "region": {
-         "startLine": 19
+         "startLine": 20
         }
        }
       }
@@ -1523,7 +1581,7 @@
          "uri": "tools/csp.py"
         },
         "region": {
-         "startLine": 31
+         "startLine": 32
         }
        }
       }
@@ -1552,7 +1610,7 @@
          "uri": "tools/csp.py"
         },
         "region": {
-         "startLine": 31
+         "startLine": 32
         }
        }
       }
@@ -1581,7 +1639,7 @@
          "uri": "tools/csp.py"
         },
         "region": {
-         "startLine": 92
+         "startLine": 109
         }
        }
       }
@@ -2197,6 +2255,151 @@
      ],
      "partialFingerprints": {
       "baselineLineText/v1": "37cf41c1bd7987b0d413f69c1d975e33"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, gates 22 and 23 build scratch git fixtures and run the validator on them, and auditor_outputs.py lists the target's committed files with git ls-files) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B404",
+     "level": "note",
+     "message": {
+      "text": "Consider possible security implications associated with the subprocess module. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_aws.py"
+        },
+        "region": {
+         "startLine": 18
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "99bc99064ff1edcba2430a445c3534c4"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Importing subprocess is the purpose of this tooling: it runs git, the check scripts and the analysers. Each call is reviewed under B603."
+      }
+     ]
+    },
+    {
+     "ruleId": "B105",
+     "level": "note",
+     "message": {
+      "text": "Possible hardcoded password: '0' (severity low, confidence medium)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_aws.py"
+        },
+        "region": {
+         "startLine": 132
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "c1b71bf39d23153aad0ebd09382e3d94"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Not a password: the name of a setting ('ids.single_factor_password_min_length') with the number 0, in a made-up settings record."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_aws.py"
+        },
+        "region": {
+         "startLine": 338
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "839adc4641338a58dcc47925cd1a68e6"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, gates 22 and 23 build scratch git fixtures and run the validator on them, and auditor_outputs.py lists the target's committed files with git ls-files) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
+      }
+     ]
+    },
+    {
+     "ruleId": "B607",
+     "level": "note",
+     "message": {
+      "text": "Starting a process with a partial executable path (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_aws.py"
+        },
+        "region": {
+         "startLine": 338
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "f71ced94646b31b6763b706ea5ad3454"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_aws.py"
+        },
+        "region": {
+         "startLine": 361
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "61c7b6e9045f427fd2de386477ef4037"
      },
      "suppressions": [
       {
@@ -3073,6 +3276,64 @@
        "kind": "external",
        "status": "accepted",
        "justification": "git, gh, python3, bash, trestle and the analysers are found on PATH on purpose: the self-test puts failing stand-ins first on PATH to prove that every check is inconclusive, never passing, when a tool fails. Whoever can change the operator's PATH can already run code as the operator, so an absolute path would add no protection."
+      }
+     ]
+    },
+    {
+     "ruleId": "B404",
+     "level": "note",
+     "message": {
+      "text": "Consider possible security implications associated with the subprocess module. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_clients.py"
+        },
+        "region": {
+         "startLine": 7
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "63890c409a320a88b5615087a9daf5c9"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Importing subprocess is the purpose of this tooling: it runs git, the check scripts and the analysers. Each call is reviewed under B603."
+      }
+     ]
+    },
+    {
+     "ruleId": "B603",
+     "level": "note",
+     "message": {
+      "text": "subprocess call - check for execution of untrusted input. (severity low, confidence high)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "tools/selftest_clients.py"
+        },
+        "region": {
+         "startLine": 137
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "baselineLineText/v1": "d34dba90f89f0d400917b7d396a93265"
+     },
+     "suppressions": [
+      {
+       "kind": "external",
+       "status": "accepted",
+       "justification": "Every other subprocess call passes an argument list, not a shell string, so no argument can be read as a shell command. The arguments are fixed tool names (gate 21 also runs the Registry page's code under Node, with a fixed script, gates 22 and 23 build scratch git fixtures and run the validator on them, and auditor_outputs.py lists the target's committed files with git ls-files) plus paths and options from the repository being checked or the operator's own command line. The two bash -c calls have their own entries above."
       }
      ]
     },
@@ -7863,7 +8124,7 @@
     }
    ],
    "properties": {
-    "configDigest": "0148c15eb6ddffb379e331ecaa8d4256d3217d6f20f7f76a32c2d099658465ea"
+    "configDigest": "5d3bf71a3d30ab7dcdbfa8962f57e27655b96d85f12b60e4da1043e5cfc1df1c"
    }
   },
   {
@@ -7887,8 +8148,8 @@
    "invocations": [
     {
      "executionSuccessful": true,
-     "startTimeUtc": "2026-12-30T20:11:21Z",
-     "endTimeUtc": "2026-12-30T20:11:22Z"
+     "startTimeUtc": "2026-12-30T23:19:04Z",
+     "endTimeUtc": "2026-12-30T23:19:05Z"
     }
    ],
    "results": [
@@ -8010,7 +8271,7 @@
     }
    ],
    "properties": {
-    "configDigest": "0148c15eb6ddffb379e331ecaa8d4256d3217d6f20f7f76a32c2d099658465ea"
+    "configDigest": "5d3bf71a3d30ab7dcdbfa8962f57e27655b96d85f12b60e4da1043e5cfc1df1c"
    }
   }
  ]
